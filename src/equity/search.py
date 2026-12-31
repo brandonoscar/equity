@@ -17,6 +17,8 @@ sorted), so word order and punctuation never matter:
   sounds_like  every query word is in the name or has the same        0.82
                sound as a name word (3+ letters): Soundex after the first
                letters' sound (PH = F, CHR = KR, C = K...); counts within 1
+  company_begins  a company whose longer name begins with the words   0.84 to 0.78
+               typed (MIDLAND: MIDLAND CREDIT MANAGEMENT INC), 3+ words more
   joint_name   one of the people in a record of several (SMITH JOHN R    0.83 to 0.77
                & MARY ELLEN), when the record has 3+ words more
   similar      each query word's best Jaro-Winkler similarity to a    0.80 x similarity
@@ -49,7 +51,7 @@ import argparse
 import json
 import re
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
 from dataclasses import asdict, dataclass, field, replace
 from datetime import UTC, date, datetime
@@ -61,6 +63,7 @@ import duckdb
 
 from equity import address_lines as al
 from equity import name_spellings as ns
+from equity.matching import orgs
 from equity.matching.names import trust_facts
 from equity.matching.resolve import STOP
 from equity.search_index import (
@@ -98,6 +101,7 @@ MAX_CANDIDATES = 20000  # name_keys per candidate branch that are scored
 # does not favor names early in the alphabet.
 _CAPPED = f"GROUP BY name_key ORDER BY hash(name_key), name_key LIMIT {MAX_CANDIDATES}"
 JOINT = 0.86  # one of several names in a record, less 0.01 for each word that is not asked for
+COMPANY = 0.87  # a longer company name that begins with the words typed, less 0.01 for each other
 MAX_JOINT = 9  # more other words than this is a list of people, not two owners
 MAX_KEYS = 500  # best-scored name_keys whose parties are fetched
 STRICT_ENOUGH = 50  # strict candidates that make the capped fallback unnecessary
@@ -132,6 +136,7 @@ class Hit:
     bankruptcy: bool = False  # the matcher flagged a bankruptcy case for this party
     gate: str | None = None  # equity.matching.gate: "eligible", or "blocked: <reasons>"
     deceased: bool = False  # equity.matching.deaths: the name is on a death list
+    same_name: int = 0  # records found under this very name, this one included (_by_name)
     change: str | None = None  # what the rule changed in the name typed: "BILL -> WILLIAM";
     # for case_number, the party's role, the number as printed, the court and the case's ref
 
@@ -577,6 +582,7 @@ class Match:
     change: str | None = None
     accented: bool = False  # holds only for a record printed with accents
     form: str | None = None  # holds only for a record printed with this legal form
+    begins: frozenset[str] = frozenset()  # holds only for a company whose name begins with these
     joint: frozenset[str] = frozenset()  # holds only when one of the record's names has these
 
 
@@ -668,6 +674,9 @@ def _printed(m: Match, raw: str, kind: str | None = None) -> bool:
     if m.form is not None:
         toks = ns.tokens(ns.undot(ns.fold(raw)), frozenset(STOP))
         return ns.form_of(frozenset(toks))[1] == m.form
+    if m.begins:
+        toks = ns.tokens(raw, frozenset(STOP))[: len(m.begins)]
+        return _is_org(raw, kind) and m.begins == frozenset(toks)
     if m.joint:
         return kind not in ("org", "business") and any(
             m.joint <= p and len(p) - len(m.joint) <= 2 for p in _people(raw)
@@ -691,10 +700,8 @@ def _people(raw: str) -> list[set[str]]:
 
 def _joint(con: duckdb.DuckDBPyConnection, key: str, keys: list[str]) -> list[tuple[str, int]]:
     """Candidates that hold every word typed and three or more others, which may be a second
-    person's (fewest first), and how many others."""
+    person's or the rest of a company's name (fewest first), and how many others."""
     words = key.split(" ")
-    if sum(len(w) >= 2 for w in words) < 2:
-        return []
     return [(str(k), int(n)) for k, n in con.execute(f"""
         SELECT name_key, len(string_split(name_key, ' ')) - $n AS extra
         FROM (SELECT DISTINCT unnest($keys::VARCHAR[]) AS name_key)
@@ -716,11 +723,16 @@ def matches(con: duckdb.DuckDBPyConnection, name: str, key: str) -> dict[str, li
         for m in ms:
             m.sim = typed[0].sim if typed else 0.0
         typed += ms
+    words = frozenset(key.split(" "))
     for k, extra in _joint(con, key, keys):
         if k not in out:
-            out[k] = [Match("joint_name", round(JOINT - 0.01 * extra, 2),
-                            change="one of the names in the record",
-                            joint=frozenset(key.split(" ")))]  # fmt: skip
+            longer = "a longer company name that begins so"
+            out[k] = [Match("company_begins", round(COMPANY - 0.01 * extra, 2),
+                            change=longer, begins=words)]  # fmt: skip
+            if sum(len(w) >= 2 for w in words) >= 2:
+                one = "one of the names in the record"
+                out[k].append(Match("joint_name", round(JOINT - 0.01 * extra, 2),
+                                    change=one, joint=words))  # fmt: skip
     return {k: sorted(ms, key=lambda m: -m.score) for k, ms in out.items()}
 
 
@@ -849,6 +861,30 @@ def _by_case_number(con: duckdb.DuckDBPyConnection, typed: str, state: str | Non
     return top
 
 
+ORG_SHARE = 3  # records of one organization listed before the other names that fit get a turn
+
+
+def _is_org(raw: str, kind: str | None) -> bool:
+    if kind in ("org", "business", "person"):
+        return kind != "person"
+    return orgs.classify(raw).party_kind == "org"  # most sources do not say what a party is
+
+
+def _share(rows: list[dict[str, Any]], limit: int) -> list[dict[str, Any]]:
+    """The first `limit` rows, less an organization's records past ORG_SHARE while other names
+    wait: a court prints a bank once per case, and 25 copies of it hid every other company the
+    words fit. People are not held back: two records of one name can be two people. The order
+    of the rows does not change."""
+    seen: Counter[str] = Counter()
+    first: list[int] = []
+    rest: list[int] = []
+    for i, r in enumerate(rows):
+        seen[r["name_key"]] += 1
+        held = seen[r["name_key"]] > ORG_SHARE and _is_org(r["raw_name"], r["party_kind"])
+        (rest if held else first).append(i)
+    return [rows[i] for i in sorted((first + rest)[:limit])]
+
+
 def _by_name(con: duckdb.DuckDBPyConnection, name: str, state: str | None, kind: str | None,
              limit: int) -> list[Hit]:  # fmt: skip
     key = query_key(con, name)
@@ -882,7 +918,9 @@ def _by_name(con: duckdb.DuckDBPyConnection, name: str, state: str | None, kind:
                 found.append({**r, "match": m})
         tier, batch, asked = [], batch * 2, set()
         if len(found) >= limit:
-            break
+            named = Counter(r["name_key"] for r in found if _is_org(r["raw_name"], r["party_kind"]))
+            if len(found) - sum(max(0, n - ORG_SHARE) for n in named.values()) >= limit:
+                break
     rows = sorted(
         found,
         key=lambda r: (
@@ -893,7 +931,9 @@ def _by_name(con: duckdb.DuckDBPyConnection, name: str, state: str | None, kind:
             r["source_id"],
             r["party_id"],
         ),
-    )[:limit]
+    )
+    same = Counter(r["name_key"] for r in rows)
+    rows = _share(rows, limit)
     hits = [
         Hit(
             r["source_id"],
@@ -906,6 +946,7 @@ def _by_name(con: duckdb.DuckDBPyConnection, name: str, state: str | None, kind:
             name_key=r["name_key"],
             name_flag=r["name_flag"],
             change=r["match"].change,
+            same_name=same[r["name_key"]],
         )
         for r in rows
     ]
@@ -2720,7 +2761,8 @@ def _print_hits(hits: list[Hit]) -> None:
                 if h.judgments
                 else "",
                 f"{h.businesses} business roles" if h.businesses else "",
-                f"{h.officers} officers" if h.officers else ""]  # fmt: skip
+                f"{h.officers} officers" if h.officers else "",
+                f"{h.same_name} records of this name" if h.same_name > 1 else ""]  # fmt: skip
         links = "; ".join(b for b in bits if b) or "no links"
         print(f"{h.score:.2f} {h.rule:9} {h.raw_name}  [{h.state}] {h.address or ''}")
         print(f"     {links}  -> --show {h.ref}")
