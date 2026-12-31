@@ -19,6 +19,8 @@ Config keys (see config/states/README.md):
            or {undouble: field} (a street line printing its house number twice, read once);
            or {part_of: field, pattern: regex} (the pattern's one group, for a column that
            holds a whole address: 'URB X, 5 CALLE 2, PR, Puerto Rico, 00956'; no match, no value);
+           parcel_id may be {padded: [fields], widths: [2, 12, 7]}: the parts of the number,
+           each with leading zeros to its width, joined with '-'; all are needed;
            mail_full may be {lines: [fields]}: address lines in print order, the last filled one
            being 'CITY ST ZIP' whichever column it is in (Minnesota tax-roll exports);
            mail_form / situs_form: line_city_state_zip splits a one-string address without
@@ -28,7 +30,9 @@ Config keys (see config/states/README.md):
            as the id '12345' another source uses);
            tax_year may also be {as_retrieved: true}: the layer has no roll-year field and
            publishes current values, so the values are recorded as observed on the retrieval
-           date (tax_year = that date's year, valid_from = that date, never a guessed Jan 1);
+           date (tax_year = that date's year, valid_from = that date, never a guessed Jan 1).
+           A config that maps homestead and tax_year but no value still keeps the flag, on an
+           assessment row without amounts;
            or {present: field} ('Y' when the field holds any code, else unknown: an exemption
            code column that is blank for everyone who has none)
            or {positive: field} ('Y' when the amount is above 0, else unknown: an exemption
@@ -471,6 +475,8 @@ class StateConfig:
                   for x in [*v["first_of"], *(v.get("beside") or [])]}  # fmt: skip
         names |= {str(x) for v in self.fields.values()
                   if isinstance(v, dict) and "lines" in v for x in v["lines"]}  # fmt: skip
+        names |= {str(x) for v in self.fields.values()
+                  if isinstance(v, dict) and "padded" in v for x in v["padded"]}  # fmt: skip
         names |= {str(v["nyc_bbl10"]) for v in self.fields.values()
                   if isinstance(v, dict) and "nyc_bbl10" in v}  # fmt: skip
         names |= {str(v["present"]) for v in self.fields.values()
@@ -1328,6 +1334,10 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             return joined or None
         if isinstance(spec, dict) and "lines" in spec:
             return "\n".join(t for f in spec["lines"] if (t := _text(attrs.get(str(f))))) or None
+        if isinstance(spec, dict) and "padded" in spec:
+            parts = [_text(attrs.get(str(f))) for f in spec["padded"]]
+            sized = zip(parts, spec["widths"], strict=True)
+            return None if None in parts else "-".join(str(t).zfill(w) for t, w in sized)
         if isinstance(spec, str):
             return attrs.get(spec)
         if isinstance(spec, list):
@@ -1402,16 +1412,19 @@ class StateParcelAdapter(ArcGISCountyAdapter):
                 "appraised_total": _money(self._get(a, "total_value")),
                 "assessed_value": _money(self._get(a, "assessed_value")),
             }
-            if year_raw and year_raw.split(".")[0].isdigit() and any(values.values()):
-                year = int(year_raw.split(".")[0])
+            homestead = parse_homestead(self._get(a, "homestead"))
+            # a roll that publishes no value at all still says who lives there
+            flag_only = homestead is not None and not set(VALUE_FIELDS) & set(cfg.fields)
+            has_year = bool(year_raw) and str(year_raw).split(".")[0].isdigit()
+            if has_year and (any(values.values()) or flag_only):
+                year = int(str(year_raw).split(".")[0])
                 if 1800 <= year <= 2200:
                     start = (
                         observed if as_retrieved else _valid_from(year, cfg.assessment_valid_from)
                     )
                     yield ctx.fact("parcel_assessment", parcel_uid=uid, tax_year=year,
                                    valid_from=start,
-                                   homestead=parse_homestead(self._get(a, "homestead")),
-                                   **values)  # fmt: skip
+                                   homestead=homestead, **values)  # fmt: skip
 
     def _lender(
         self, ctx: RecordContext, a: Mapping[str, Any], uid: str, observed: date

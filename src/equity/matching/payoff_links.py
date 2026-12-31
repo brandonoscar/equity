@@ -1,34 +1,30 @@
 """Tie a county's payoff papers that cite nothing to the mortgages they pay (exact rules, no AI).
 
-The pairing itself is equity.matching.release_links, the rule the weekly match already uses:
+The pairing is equity.matching.release_links, the rule the weekly match and the lien stack use:
 same parcel, the mortgage recorded on or before the payoff, a shared borrower, and a releasing
-party that is the mortgage's lender, its assignee, or MERS on both. This module feeds it one
-recorder source listed in config/payoff_links.yaml and adds what such an index needs:
+party that is the mortgage's lender, its assignee, or MERS on both; its 90-day, purchase-deed and
+JR/SR checks included. This module feeds it one recorder source of the search index at a time, for
+the sources in config/payoff_links.yaml, and adds what such an index needs:
 
   payoff papers only  the raw codes that pay a loan off (`payoff`). A code that frees part of the
                       land (`partial`, a Pennsylvania release of mortgage) pays nothing off.
   assignments         one that cites no mortgage counts for a mortgage on its parcel, recorded on
                       or before it, whose lender (or an earlier assignee) is its assignor.
-  recent loans        a payoff recorded less than `min_days` after the mortgage (`mers_min_days`
-                      when only MERS ties them) usually pays the loan that mortgage replaced, so
-                      the pair is only a doubt.
-  one-word lenders    count for a lender ('MERS', 'PSECU'); a borrower needs a key of two words.
-  tangled parcels     a parcel with more than MAX_PAIRS possible pairs (a timeshare resort) is
-                      not solved.
 
-A date never picks between two mortgages. Statuses, one row per mortgage some payoff may pay:
+Statuses, one row per mortgage some payoff may pay:
 
-  paid          every reading needs it paid, counting only the good payoffs and also counting
-                the doubtful ones
-  likely_paid   every reading needs it paid, but the releasing party is not shown to hold it
-                (a servicer, a renamed bank, MERS on one side)
-  recent_loan   the payoff came less than min_days after it, so it more likely pays an older loan
+  paid          release_links' 'released_parties', by a payoff 90 days or more after the loan.
+                release_links lets a sooner one pay when the borrower's purchase is on record; in
+                Butler County's answer key that was right only 121 times in 164
+  likely_paid   every reading would need it paid if the doubtful payoffs were good ones: the
+                releasing party is not shown to hold it (a servicer, a renamed bank, MERS on one
+                side), or only one paper prints the borrower's JR or SR
+  recent_loan   the only payoffs that fit came under 90 days after it: more likely an older loan's
   one_of_n      a payoff pays one of `candidates` mortgages and the records do not say which
-  too_many      its parcel is tangled
 
-`release_uid` is set only when a single payoff fits. A mortgage with no row has no payoff that
-could be its own in the loaded records. Only `paid` closes a mortgage; every other one still
-counts as open, with its status saying why it may not be.
+`release_uid` is set only when a single payoff fits, doubtful ones counted. A mortgage with no
+row has no payoff that could be its own in the loaded records. Only `paid` closes a mortgage;
+every other one still counts as open, with its status saying why it may not be.
 
 `apply_to_index` runs at the end of an index build and in a full compact, on the index only (the
 lake is not touched). It stores the rows in `payoff_links` and, for each `paid` mortgage, a
@@ -50,32 +46,24 @@ import yaml
 from equity.matching import release_links
 
 CONFIG = Path(__file__).resolve().parents[3] / "config" / "payoff_links.yaml"
-MAX_PAIRS = 500  # possible payoff-mortgage pairs on one parcel, above which it is not solved
-RECENT = 6  # this module's own: a payoff too soon after the mortgage
-BASIS = {**release_links.BASIS, RECENT: "recent"}
-STATUSES = ("paid", "likely_paid", "recent_loan", "one_of_n", "too_many")
+STATUSES = ("paid", "likely_paid", "recent_loan", "one_of_n")
 
 
-def load_config(path: Path = CONFIG) -> dict[str, dict[str, Any]]:
-    """{source_id: {payoff: [...], partial: [...], min_days: N}}"""
-    out: dict[str, dict[str, Any]] = {}
+def load_config(path: Path = CONFIG) -> dict[str, dict[str, list[str]]]:
+    """{source_id: {payoff: [...], partial: [...]}}"""
+    out: dict[str, dict[str, list[str]]] = {}
     for sid, spec in ((yaml.safe_load(path.read_text()) or {}).get("sources") or {}).items():
         payoff, partial = spec.get("payoff"), spec.get("partial") or []
-        days = spec.get("min_days", 0)
         if not payoff or not all(isinstance(t, str) for t in [*payoff, *partial]):
             raise ValueError(f"{sid}: payoff and partial list raw document codes")
         if set(payoff) & set(partial):
             raise ValueError(f"{sid}: a code is a payoff or a partial release, not both")
-        mers = spec.get("mers_min_days", days)
-        if any(not isinstance(n, int) or isinstance(n, bool) or n < 0 for n in (days, mers)):
-            raise ValueError(f"{sid}: min_days and mers_min_days are whole numbers of days")
-        out[str(sid)] = {"payoff": payoff, "partial": partial, "min_days": days,
-                         "mers_min_days": mers}  # fmt: skip
+        out[str(sid)] = {"payoff": payoff, "partial": partial}
     return out
 
 
-# From pl_doc(uid, doc_type, doc_type_raw, recorded_on), pl_lot(uid, lot), pl_name(uid, role, k)
-# and pl_cited(mortgage_uid, release_uid), the pairs the source's own citations settle.
+# From pl_doc(uid, doc_type, doc_type_raw, recorded_on), pl_lot(uid, lot), pl_name(uid, role, k,
+# sfx) and pl_cited(mortgage_uid, release_uid), the pairs the source's own citations settle.
 INPUTS_SQL = """
 CREATE OR REPLACE TEMP TABLE rl_docs AS
 SELECT DISTINCT d.uid AS instrument_uid, l.lot AS lot_uid,
@@ -89,6 +77,12 @@ CREATE OR REPLACE TEMP TABLE rl_names AS
 SELECT DISTINCT uid AS instrument_uid, role, k FROM pl_name
 WHERE role IN ('borrower', 'lender') AND uid IN (SELECT instrument_uid FROM rl_docs);
 CREATE OR REPLACE TEMP TABLE rl_cited AS SELECT DISTINCT mortgage_uid, release_uid FROM pl_cited;
+CREATE OR REPLACE TEMP TABLE rl_deeds AS
+SELECT DISTINCT d.uid AS instrument_uid, l.lot AS lot_uid, d.recorded_on, n.role AS side, n.k
+FROM pl_doc d JOIN pl_lot l USING (uid) JOIN pl_name n USING (uid)
+WHERE d.doc_type = 'DEED' AND n.role IN ('grantee', 'grantor') AND d.recorded_on IS NOT NULL;
+CREATE OR REPLACE TEMP TABLE rl_suffix AS
+SELECT DISTINCT uid AS instrument_uid, k, sfx FROM pl_name WHERE role IN ('borrower', 'grantee');
 CREATE OR REPLACE TEMP TABLE rl_assignee AS
 WITH RECURSIVE a AS (
     SELECT DISTINCT l.lot, d.uid, d.recorded_on AS on_, f.k AS giver, t.k AS taker
@@ -105,78 +99,61 @@ WITH RECURSIVE a AS (
     FROM held h JOIN a ON a.lot = h.lot_uid AND a.on_ >= h.since AND a.giver = h.k
 )
 SELECT DISTINCT mortgage_uid, k FROM held EXCEPT
-SELECT instrument_uid, k FROM rl_names WHERE role = 'lender';
+SELECT instrument_uid, k FROM rl_names WHERE role = 'lender'
 """
 
 
-def _needed(pairs: list[tuple[str, str, int]], upto: int) -> dict[str, str | None]:
-    """{mortgage: the payoff, when only one fits} for the mortgages every reading pays, when only
-    the pairs with ties up to `upto` exist and each counts as a good one."""
-    got = release_links.resolve([(r, m, min(t, 3)) for r, m, t in pairs if t <= upto])
-    return {row[0]: row[2] for row in got if row[1] == "released_parties"}
-
-
 def solve(con: duckdb.DuckDBPyConnection, spec: Mapping[str, Any]) -> dict[str, int]:
-    """Build pay_link(mortgage_uid, status, release_uid, basis, candidates, releases) from
-    pl_doc, pl_lot, pl_name and pl_cited. Returns its rows by status."""
+    """Build pay_link(mortgage_uid, status, release_uid, basis, candidates, releases, first_on,
+    last_on) from pl_doc, pl_lot, pl_name and pl_cited. Returns its rows by status."""
     for sql in INPUTS_SQL.split(";\n"):
-        if sql.strip():
-            con.execute(sql, {"payoff": list(spec["payoff"])} if "$payoff" in sql else None)
-    con.execute(release_links.CANDIDATES_SQL)
-    days = int(spec.get("min_days", 0))
-    con.execute(f"""CREATE OR REPLACE TEMP TABLE _tangled AS
-        SELECT m.lot_uid FROM rl_pair p JOIN rl_docs m ON m.instrument_uid = p.mortgage_uid
-        GROUP BY 1 HAVING count(*) > {MAX_PAIRS}""")  # noqa: S608 - a fixed number
-    con.execute("""CREATE OR REPLACE TEMP TABLE _many AS
-        SELECT DISTINCT mortgage_uid FROM rl_pair p JOIN rl_docs m
-          ON m.instrument_uid = p.mortgage_uid WHERE m.lot_uid IN (FROM _tangled)""")
-    # a mortgage on a tangled parcel is out of every group, wherever else it is recorded
-    pairs = con.execute(
-        """SELECT p.release_uid, p.mortgage_uid,
-                  max(CASE WHEN r.recorded_on - m.recorded_on
-                                < CASE WHEN p.tie = 3 THEN ? ELSE ? END THEN ? ELSE p.tie END)
-           FROM rl_pair p
-           JOIN (SELECT DISTINCT instrument_uid, recorded_on FROM rl_docs) r
-             ON r.instrument_uid = p.release_uid
-           JOIN (SELECT DISTINCT instrument_uid, recorded_on FROM rl_docs) m
-             ON m.instrument_uid = p.mortgage_uid
-           WHERE p.mortgage_uid NOT IN (FROM _many)
-             AND p.release_uid NOT IN (SELECT instrument_uid FROM rl_docs
-                                       WHERE lot_uid IN (FROM _tangled))
-           GROUP BY 1, 2 ORDER BY 1, 2""",
-        [max(days, int(spec.get("mers_min_days", 0))), days, RECENT],
-    ).fetchall()  # fmt: skip
-    # Which mortgages must be paid counting only good payoffs, then with doubtful ones, then with
-    # every one: a doubtful payoff may leave a mortgage uncertain, and never helps close one.
-    good, doubtful, every = _needed(pairs, 3), _needed(pairs, 5), _needed(pairs, RECENT)
-    best: dict[str, int] = {}  # each mortgage's strongest tie
-    for _r, m, t in pairs:
-        best[m] = min(t, best.get(m, t))
-    rows = []
-    for uid, _status, _release, _basis, candidates, releases in release_links.resolve(pairs, BASIS):
-        if uid in good and uid in every:
-            name, same = "paid", good
-        elif uid in doubtful and uid in every:
-            name, same = "likely_paid", doubtful
-        elif uid in every and best[uid] == RECENT:
-            name, same = "recent_loan", every
-        else:
-            name, same = "one_of_n", {}
-        # the payoff is named only when both readings use the same one
-        release = every[uid] if uid in same and same[uid] == every[uid] else None
-        rows.append((uid, name, release, BASIS[best[uid]], candidates, releases))
-    con.execute("""CREATE OR REPLACE TEMP TABLE pay_link (mortgage_uid VARCHAR, status VARCHAR,
-                   release_uid VARCHAR, basis VARCHAR, candidates INTEGER, releases INTEGER)""")
-    if rows:
-        cols = list(zip(*rows, strict=True))
-        con.execute("INSERT INTO pay_link SELECT unnest(?), unnest(?), unnest(?), unnest(?), "
-                    "unnest(?), unnest(?)", [list(c) for c in cols])  # fmt: skip
-    con.execute("INSERT INTO pay_link SELECT mortgage_uid, 'too_many', NULL, 'doubt', NULL, NULL "
-                "FROM _many")  # fmt: skip
-    # the first and the last day any payoff that could pay it was recorded
-    con.execute("""CREATE OR REPLACE TEMP TABLE pay_dates AS
-        SELECT p.mortgage_uid, min(r.recorded_on) AS first_on, max(r.recorded_on) AS last_on
-        FROM rl_pair p JOIN rl_docs r ON r.instrument_uid = p.release_uid GROUP BY 1""")
+        con.execute(sql, {"payoff": list(spec["payoff"])} if "$payoff" in sql else None)
+    release_links.link(con)
+    # what every reading would need if each doubtful pair were a good one: all of them, to name a
+    # payoff (pay_named), and all but the too soon ones, for likely_paid (pay_likely)
+    soon = "(release_uid, mortgage_uid) IN (SELECT (release_uid, mortgage_uid) FROM rl_soon)"
+    for table, which in (("pay_named", "true"), ("pay_likely", f"tie <= 3 OR NOT {soon}")):
+        pairs = con.execute(f"""SELECT release_uid, mortgage_uid, 1 FROM rl_pair
+            WHERE {which} ORDER BY ALL""").fetchall()  # noqa: S608
+        need = [(r[0], r[2]) for r in release_links.resolve(pairs) if r[1] == "released_parties"]
+        con.execute(f"CREATE OR REPLACE TEMP TABLE {table} (uid VARCHAR, release_uid VARCHAR)")
+        if need:
+            con.execute(f"INSERT INTO {table} SELECT unnest(?), unnest(?)",
+                        [list(c) for c in zip(*need, strict=True)])  # fmt: skip
+    con.execute(
+        """CREATE OR REPLACE TEMP TABLE pay_link AS
+        WITH pair AS (
+            SELECT p.mortgage_uid, min(r.recorded_on) AS first_on, max(r.recorded_on) AS last_on,
+                   bool_and(s.release_uid IS NOT NULL) AS soon
+            FROM rl_pair p JOIN rl_docs r ON r.instrument_uid = p.release_uid
+            LEFT JOIN rl_soon s
+              ON s.release_uid = p.release_uid AND s.mortgage_uid = p.mortgage_uid
+            GROUP BY 1
+        ), aged AS (  -- the day of the payoff, or the last day it can be
+            SELECT l.mortgage_uid, coalesce(r.recorded_on, pair.last_on) - m.recorded_on < $soon
+                                   AS early
+            FROM rl_link l JOIN pair USING (mortgage_uid) JOIN pl_doc m ON m.uid = l.mortgage_uid
+            LEFT JOIN pl_doc r ON r.uid = l.release_uid
+        ), said AS (
+            SELECT l.mortgage_uid, l.basis, l.candidates, l.releases, pair.first_on, pair.last_on,
+                   CASE WHEN l.status = 'released_parties' AND NOT aged.early THEN 'paid'
+                        WHEN l.status = 'released_parties' OR pair.soon THEN 'recent_loan'
+                        WHEN y.uid IS NOT NULL THEN 'likely_paid'
+                        ELSE 'one_of_n' END AS status,
+                   CASE WHEN l.status = 'released_parties'
+                             THEN CASE WHEN NOT aged.early AND a.release_uid = l.release_uid
+                                  THEN a.release_uid END
+                        WHEN NOT pair.soon THEN y.release_uid END AS release_uid
+            FROM rl_link l JOIN pair USING (mortgage_uid) JOIN aged USING (mortgage_uid)
+            LEFT JOIN pay_likely y ON y.uid = l.mortgage_uid
+            LEFT JOIN pay_named a ON a.uid = l.mortgage_uid
+        )
+        SELECT s.mortgage_uid, s.status, s.release_uid, s.basis, s.candidates, s.releases,
+               coalesce(d.recorded_on, s.first_on) AS first_on,
+               coalesce(d.recorded_on, s.last_on) AS last_on
+        FROM said s LEFT JOIN pl_doc d ON d.uid = s.release_uid ORDER BY s.mortgage_uid""",
+        {"soon": release_links.SOON_DAYS},
+    )
     counts = dict(con.execute("SELECT status, count(*) FROM pay_link GROUP BY 1").fetchall())
     return {s: int(counts.get(s, 0)) for s in STATUSES}
 
@@ -184,22 +161,28 @@ def solve(con: duckdb.DuckDBPyConnection, spec: Mapping[str, Any]) -> dict[str, 
 INDEX_SQL = """
 CREATE OR REPLACE TEMP TABLE pl_doc AS
 SELECT instrument_uid AS uid, doc_type, doc_type_raw, recorded_on FROM instruments
-WHERE source_id = $sid AND doc_type IN ('MORTGAGE', 'DEED_OF_TRUST', 'RELEASE', 'ASSIGNMENT');
+WHERE source_id = $sid
+  AND doc_type IN ('MORTGAGE', 'DEED_OF_TRUST', 'RELEASE', 'ASSIGNMENT', 'DEED');
 CREATE OR REPLACE TEMP TABLE pl_lot AS
 SELECT DISTINCT instrument_uid AS uid, parcel_uid AS lot FROM instrument_parcels
 WHERE source_id = $sid AND parcel_uid IS NOT NULL AND instrument_uid IN (SELECT uid FROM pl_doc);
 CREATE OR REPLACE TEMP TABLE pl_name AS
 WITH side AS (
     SELECT instrument_uid AS uid, party_id, role FROM instrument_parties
-    WHERE source_id = $sid AND role IN ('borrower', 'lender', 'assignor', 'assignee')
+    WHERE source_id = $sid AND role IN ('borrower', 'lender', 'assignor', 'assignee',
+                                         'grantor', 'grantee')
       AND instrument_uid IN (SELECT uid FROM pl_doc))
-SELECT DISTINCT s.uid, s.role, n.name_key AS k
-FROM side s JOIN (SELECT party_id, name_key FROM names WHERE source_id = $sid) n USING (party_id)
-WHERE n.name_key <> '' AND (s.role <> 'borrower' OR n.name_key LIKE '% %');
+SELECT DISTINCT s.uid, s.role, n.name_key AS k, {suffix} AS sfx
+FROM side s JOIN (
+    SELECT party_id, name_key, raw_name FROM names WHERE source_id = $sid) n USING (party_id)
+WHERE CASE WHEN s.role IN ('borrower', 'grantor', 'grantee') THEN n.name_key LIKE '% %'
+           ELSE {usable} END;
 CREATE OR REPLACE TEMP TABLE pl_cited AS
 SELECT to_uid AS mortgage_uid, from_uid AS release_uid FROM instrument_refs
 WHERE source_id = $sid AND ref_type = 'releases' AND to_uid IS NOT NULL AND from_uid IS NOT NULL
-"""
+""".replace("{suffix}", release_links.suffix_sql("n.raw_name")).replace(
+    "{usable}", release_links.usable_name("n.name_key")
+)
 
 
 def apply_to_index(
@@ -211,6 +194,10 @@ def apply_to_index(
     todo: dict[str, Mapping[str, Any] | None] = dict(load_config() if config is None else config)
     for (sid,) in con.execute("SELECT DISTINCT source_id FROM payoff_links").fetchall():
         todo.setdefault(str(sid), None)  # taken out of the config: its rows go
+    con.execute(  # usable_name reads it
+        "CREATE OR REPLACE TEMP MACRO name_words(k) AS "
+        "CASE WHEN k = '' THEN 0 ELSE len(string_split(k, ' ')) END"
+    )
     for sid, spec in todo.items():
         con.execute("BEGIN TRANSACTION")
         try:
@@ -228,14 +215,7 @@ def apply_to_index(
             for sql in INDEX_SQL.split(";\n"):
                 con.execute(sql, {"sid": sid})
             counts = solve(con, spec)
-            con.execute(
-                """INSERT INTO payoff_links SELECT ?, mortgage_uid, status, release_uid,
-                basis, candidates, releases, coalesce(paid.recorded_on, first_on),
-                coalesce(paid.recorded_on, last_on)
-                FROM pay_link LEFT JOIN pay_dates USING (mortgage_uid)
-                LEFT JOIN pl_doc paid ON paid.uid = release_uid ORDER BY mortgage_uid""",
-                [sid],
-            )
+            con.execute("INSERT INTO payoff_links SELECT ?, * FROM pay_link", [sid])
             con.execute("""INSERT INTO instrument_refs (source_id, from_uid, to_uid, ref_type)
                 SELECT ?, release_uid, mortgage_uid, 'releases' FROM pay_link
                 WHERE status = 'paid' ORDER BY mortgage_uid""", [sid])  # fmt: skip

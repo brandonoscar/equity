@@ -1,0 +1,93 @@
+{
+ "rows": [
+  {
+   "acres": "1.00",
+   "deed": "Deed Book-2022 Deed Page-006512",
+   "legal": "TESTOWNER 70E8C4",
+   "owner": "TESTOWNER 66A08B LLC",
+   "parcel_number": "6172030000003614",
+   "ppin": "41523",
+   "str": "Sec-03 Twnship-06S Rng-17W",
+   "tax_district": "5229",
+   "total_due": "266.29"
+  },
+  {
+   "acres": "",
+   "deed": "Deed Book-2023 Deed Page-006685",
+   "legal": "TESTOWNER 3FAC69",
+   "owner": "TESTOWNER A8BE0C",
+   "parcel_number": "6175150020400600",
+   "ppin": "24146",
+   "str": "Sec-15 Twnship-06S Rng-17W",
+   "tax_district": "1224",
+   "total_due": "33.10"
+  },
+  {
+   "acres": "",
+   "deed": "Deed Book-2023 Deed Page-006686",
+   "legal": "TESTOWNER D205DD",
+   "owner": "TESTOWNER A8BE0C",
+   "parcel_number": "6175150020401002",
+   "ppin": "53523",
+   "str": "Sec-15 Twnship-06S Rng-17W",
+   "tax_district": "1224",
+   "total_due": "140.25"
+  },
+  {
+   "acres": "",
+   "deed": "Deed Book-2024 Deed Page-002455",
+   "legal": "TESTOWNER 7BDC69",
+   "owner": "TESTOWNER CB4137 LLC",
+   "parcel_number": "4169320000002608",
+   "ppin": "44767",
+   "str": "Sec-32 Twnship-04S Rng-16W",
+   "tax_district": "5049",
+   "total_due": "358.61"
+  },
+  {
+   "acres": "",
+   "deed": "Deed Book-2024 Deed Page-007106",
+   "legal": "TESTOWNER 2123EA",
+   "owner": "TESTOWNER 72ACB6 LLC",
+   "parcel_number": "2159300040302200",
+   "ppin": "6730",
+   "str": "Sec-30 Twnship-02S Rng-15W",
+   "tax_district": "1111",
+   "total_due": "224.10"
+  },
+  {
+   "acres": "59.00",
+   "deed": "Deed Book-2023 Deed Page-005160",
+   "legal": "TESTOWNER B60BF4",
+   "owner": "TESTOWNER 3A9B54 LLC",
+   "parcel_number": "4173050000000107",
+   "ppin": "12851",
+   "str": "Sec-05 Twnship-04S Rng-17W",
+   "tax_district": "2049",
+   "total_due": "242.54"
+  },
+  {
+   "acres": "24.92",
+   "deed": "Deed Book-2024 Deed Page-001441",
+   "legal": "TESTOWNER F690B8",
+   "owner": "TESTOWNER A4648D",
+   "parcel_number": "1173050000000401",
+   "ppin": "42291",
+   "str": "Sec-05 Twnship-01S Rng-17W",
+   "tax_district": "2016",
+   "total_due": "84.62"
+  },
+  {
+   "acres": "",
+   "deed": "Deed Book-0970 Deed Page-0041",
+   "legal": "TESTOWNER E82D15",
+   "owner": "TESTOWNER F26342",
+   "parcel_number": "1149300001203500",
+   "ppin": "1626",
+   "str": "Sec-30 Twnship-01S Rng-14W",
+   "tax_district": "3032",
+   "total_due": "254.31"
+  }
+ ],
+ "url": "https://pearlrivercounty.net/DocumentCenter/View/2010/2026-Tax-Sale-List--Publication-PDF"
+}

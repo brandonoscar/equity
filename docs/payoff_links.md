@@ -9,28 +9,25 @@ Dauphin's index prints no loan number, book and page, or earlier document on any
 
 ## The rule
 
-The pairing is `release_links` (`docs/release_links.md`): same parcel, loan recorded on or before
-the payoff, a shared borrower, and a releasing party that is the lender, its assignee, or MERS on
-both. One payoff pays one loan. A date never picks between two loans. On top of that:
+The pairing is `release_links` (`docs/release_links.md`), the rule the weekly match uses, with its
+purchase-deed and JR/SR checks: same parcel, loan recorded on or before the payoff, a shared
+borrower, and a releasing party that is the lender, its assignee, or MERS on both. One payoff pays
+one loan, and a loan is closed only when every reading needs it paid. On top of that:
 
 - Only the codes that pay a loan off count: `SATP`, `DIS`, `DISC`. `REL MTG` (4,809 papers) frees
   part of the land: 63% are recorded within 30 days of a deed by the same borrower somewhere in the
-  county, against 23% of satisfactions, and a borrower on one has 42 of them at the median. `REL` and `TERM` are not
-  mortgage payoffs.
+  county, against 23% of satisfactions. `REL` and `TERM` are not mortgage payoffs.
 - An assignment that names no loan counts when its assignor holds a loan on that parcel.
-- A payoff recorded less than 90 days after a loan (180 when only MERS ties them) is not taken as
-  that loan's payoff. After a refinance the old loan's payoff arrives days after the new loan.
-- A loan is `paid` only when it must be on the good payoffs alone, and still must be with the
-  doubtful ones added. A doubtful payoff never helps close a loan.
-- A parcel with more than 500 possible pairs is not solved (one timeshare resort).
+- A payoff under 90 days after a loan never closes it. `release_links` allows one when the
+  borrower's purchase is on record; in Butler that was right 121 times in 164.
+- The payoff is named only when no other, even a doubtful one, could be it.
 
 | Status | Meaning | Counted open? |
 |---|---|---|
 | `paid` | every reading needs it paid | no |
-| `likely_paid` | a payoff fits, but its releasing party is not shown to hold the loan | yes |
-| `recent_loan` | the payoff came too soon after the loan; more likely an older loan's | yes |
+| `likely_paid` | a payoff fits, but its releasing party is not shown to hold the loan, or only one paper prints a JR or SR | yes |
+| `recent_loan` | the payoff came under 90 days after the loan; more likely an older loan's | yes |
 | `one_of_n` | payoffs pay some of these loans, and which ones is unknown | yes |
-| `too_many` | tangled parcel | yes |
 
 A mortgage with no row has no payoff that could be its own in the loaded records.
 
@@ -39,18 +36,17 @@ A mortgage with no row has no payoff that could be its own in the loaded records
 | | Mortgages |
 |---|---:|
 | All | 97,839 |
-| `paid` | 26,108 |
-| **Still counted open** | **71,731** |
-| of those: no payoff found | 50,992 |
-| `one_of_n` | 10,908 |
-| `recent_loan` | 6,442 |
-| `likely_paid` | 2,144 |
-| `too_many` | 1,245 |
+| `paid` | 30,550 |
+| **Still counted open** | **67,289** |
+| of those: no payoff found | 56,049 |
+| `recent_loan` | 5,395 |
+| `likely_paid` | 2,926 |
+| `one_of_n` | 2,919 |
 
 There are 99,506 papers with a payoff code. The records start on 2016-12-12, so a large share pay
 older loans that are not loaded. **An open mortgage here means "no payoff could be tied to it",
-not "unpaid".** `basis` for the paid ones: lender 15,796, MERS 9,529, assignee 783. For 9,126 the
-loan is paid by one of several payoffs and which one is unknown: `first_on` and `last_on` bound the day.
+not "unpaid".** `basis` for the paid ones: lender 16,908, MERS 12,349, assignee 776, purchase 517.
+For 6,970 which payoff paid it is unknown: `first_on` and `last_on` bound the day.
 
 ## How often it is right
 
@@ -60,33 +56,33 @@ satisfaction cites that loan. As in Dauphin, one name per side was kept.
 
 | Status | Loans | Right |
 |---|---:|---:|
-| `paid` | 11,455 | 11,307 (98.7%) |
-| `likely_paid` | 3,743 | 3,544 (94.7%) |
-| `recent_loan` | 2,301 | 612 (26.6%) |
-| `one_of_n` | 7,078 | 4,078 (57.6%) |
+| `paid` | 13,480 | 13,308 (98.7%) |
+| `likely_paid` | 4,140 | 3,922 (94.7%) |
+| `recent_loan` | 2,173 | 635 (29.2%) |
+| `one_of_n` | 2,106 | 1,489 (70.7%) |
 
-Split in two by parcel, both halves give the same `paid` rate (98.8% and 98.6%). The payoff named
-is the one that cites the loan in 8,832 of 8,941 (98.8%). The day limits were chosen on this same
-data; without one, `paid` was right about 92% of the time.
+The payoff named is the one that cites the loan in 98.5% of 11,677. The 90-day rule was checked on
+this same data, not on a county held back.
 
 Butler never prints MERS, and Dauphin does on most loans, so the 98.7% does not carry over as it
-is. Two stand-ins, again on Butler: with half the lenders reprinted as MERS, `paid` is right 98.5%
-(MERS ties alone 98.3%); with every lender reprinted as MERS, 96.3%. Dauphin's own rate should be
-between those and has not been measured directly. At 96% to 98.5%, 400 to 1,000 of the 26,108
-would be closed in error.
+is. Two stand-ins, again on Butler: with half the lenders reprinted as MERS, `paid` is right 98.4%
+(MERS ties alone 98.0%); with every lender reprinted as MERS, 96.4%. Dauphin's own rate has not
+been measured directly. At 96% to 98.5%, 460 to 1,220 of the 30,550 would be closed in error.
 
-### Hand check of 70 in Dauphin
+### Hand check in Dauphin
 
 Drawn in a fixed hash order and read against every paper on the parcel. The names are private.
 This is the same index the rule reads, not the paper images.
 
 | | Right | Wrong | Can't tell |
 |---|---:|---:|---:|
-| `paid` (60) | 58 | 0 | 2 |
-| `likely_paid` (10) | 8 | 1 | 1 |
+| `paid` (59) | 57 | 0 | 2 |
+| `likely_paid` (8) | 6 | 1 | 1 |
 
-The one wrong: MERS released a loan made by a credit union, six weeks after a refinance; an older loan
-fits better. In 10 `recent_loan` cases, 8 read as an older loan's payoff and 2 as this loan's own.
+The one wrong: MERS released a loan made by a credit union, six weeks after a refinance; an older
+loan fits better. In 10 `recent_loan` cases, 8 read as an older loan's payoff and 2 as this loan's
+own. The same reading found a 54-day-old loan closed by a payoff that was probably an older
+loan's, bought with its bank; that led to the 90-day rule above, and such loans now stay open.
 
 ## Where it shows
 

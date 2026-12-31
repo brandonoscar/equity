@@ -108,7 +108,7 @@ CREATE TABLE IF NOT EXISTS addresses (
     street_key VARCHAR);
 CREATE TABLE IF NOT EXISTS instruments (
     source_id VARCHAR, instrument_uid VARCHAR, doc_type VARCHAR, doc_type_raw VARCHAR,
-    recorded_on DATE, amount DOUBLE, consideration DOUBLE);
+    recorded_on DATE, amount DOUBLE, consideration DOUBLE, executed_on DATE);
 CREATE TABLE IF NOT EXISTS instrument_parcels (
     source_id VARCHAR, instrument_uid VARCHAR, parcel_uid VARCHAR, method VARCHAR);
 CREATE TABLE IF NOT EXISTS instrument_refs (
@@ -202,6 +202,11 @@ CREATE TABLE IF NOT EXISTS judgment_terms (source_id VARCHAR, case_uid VARCHAR,
 -- printed, docs/definitions.md). A judgment's amount is on the judgment, counted once.
 CREATE TABLE IF NOT EXISTS judgment_ids (source_id VARCHAR, case_uid VARCHAR,
     judgment_uid VARCHAR, entered_on DATE, principal DECIMAL(14,2), judgment_type VARCHAR);
+-- A judgment's life as events as the source prints them (judgment_event, V0005): satisfied,
+-- vacated, partial_satisfaction and the rest. court_judgments reads these to end a case the
+-- source itself says is over (satisfaction_text 'judgment_event: ...'), not only its docket text.
+CREATE TABLE IF NOT EXISTS judgment_events (source_id VARCHAR, judgment_uid VARCHAR,
+    event VARCHAR, event_date DATE, amount DECIMAL(14,2));
 CREATE TABLE IF NOT EXISTS judgment_obligors (source_id VARCHAR, judgment_uid VARCHAR,
     party_id VARCHAR, role VARCHAR, liability VARCHAR, liable_amount DECIMAL(14,2));
 CREATE TABLE IF NOT EXISTS owner_types (source_id VARCHAR, party_id VARCHAR,
@@ -743,6 +748,7 @@ INDEXED: dict[str, tuple[str, dict[str, str], bool]] = {
             "recorded_on": "recorded_on",
             "amount": "coalesce(principal_amount, max_secured_amount)",
             "consideration": "consideration",
+            "executed_on": "executed_on",
         },
         True,
     ),
@@ -1088,6 +1094,8 @@ def connect(db: Path | str = DEFAULT_DB, read_only: bool = False) -> duckdb.Duck
         _migrate(con)
         con.execute(SCHEMA)
         con.execute("ALTER TABLE names ADD COLUMN IF NOT EXISTS name_flag VARCHAR")
+        # the signing date, read by equity.matching.same_debt; filled as sources are indexed
+        con.execute("ALTER TABLE instruments ADD COLUMN IF NOT EXISTS executed_on DATE")
         sync_restricted(con)
         bankruptcy_facts.sync_courts(con)  # the facts read it: today's config/courts.yaml
         _load_nicknames(con)
@@ -1350,6 +1358,8 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
                           "chapter_to"), ()),
     "judgment_ids": ("judgment", ("source_id", "case_uid", "judgment_uid", "entered_on",
                      "principal", "judgment_type"), ()),
+    "judgment_events": ("judgment_event", ("source_id", "judgment_uid", "event", "event_date",
+                        "amount"), ()),
     "judgment_obligors": ("judgment_obligor", ("source_id", "judgment_uid", "party_id", "role",
                           "liability", "liable_amount"), ()),
     "tax_sale_events": ("tax_sale_event", ("source_id", "parcel_uid", "record_key", "event",
@@ -1808,7 +1818,8 @@ NEEDED: dict[str, set[str]] = {
                           "assessed_value", "homestead", "valid_from", "superseded_at"},
     "address": {"address_id", "line1", "city", "state", "zip5"},
     "instrument": {"source_id", "instrument_uid", "doc_type", "doc_type_raw", "recorded_on",
-                   "principal_amount", "max_secured_amount", "consideration", "superseded_at"},
+                   "principal_amount", "max_secured_amount", "consideration", "executed_on",
+                   "superseded_at"},
     "instrument_party": {"source_id", "instrument_uid", "party_id", "role", "superseded_at"},
     "instrument_parcel": {"source_id", "instrument_uid", "parcel_uid", "method", "superseded_at"},
     "instrument_ref": {"source_id", "from_uid", "to_uid", "ref_type", "superseded_at"},

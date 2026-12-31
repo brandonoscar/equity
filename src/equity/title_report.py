@@ -537,7 +537,6 @@ PAYOFF_NOTES = {
     "likely_paid": "still counted open; a payoff by the same borrower probably pays it",
     "recent_loan": "still counted open; a payoff soon after it more likely pays an older loan",
     "one_of_n": "still counted open; payoffs pay some of these mortgages, which ones is unknown",
-    "too_many": "still counted open; too many payoffs on this parcel to tell",
     "date_unknown": "still counted open; paid by one of several payoffs, some recorded later",
 }
 

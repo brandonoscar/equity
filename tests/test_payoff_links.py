@@ -18,7 +18,7 @@ from equity.matching import payoff_links
 from equity.title_report import _payoff_note, _release
 
 SID = "pa.test.recorder_index"
-SPEC = {SID: {"payoff": ["SATP"], "partial": ["REL MTG"], "min_days": 90, "mers_min_days": 180}}
+SPEC = {SID: {"payoff": ["SATP"], "partial": ["REL MTG"]}}
 LOT = "42999-1"
 OWNER, BANK, MERS = "TESTOWNER ALPHA", "TESTBANK ONE NA", "MERS"
 
@@ -33,7 +33,7 @@ def con(tmp_path: Path) -> Iterator[duckdb.DuckDBPyConnection]:
 def add(con: duckdb.DuckDBPyConnection, uid: str, kind: str, on: str, side: dict[str, str],
         lot: str = LOT, raw: str | None = None) -> None:  # fmt: skip
     raw = raw or {"MORTGAGE": "MTG", "RELEASE": "SATP", "ASSIGNMENT": "ASG MTG"}[kind]
-    con.execute("INSERT INTO instruments VALUES (?, ?, ?, ?, ?, 1000, NULL)",
+    con.execute("INSERT INTO instruments VALUES (?, ?, ?, ?, ?, 1000, NULL, NULL)",
                 [SID, uid, kind, raw, on])  # fmt: skip
     con.execute("INSERT INTO instrument_parcels (source_id, instrument_uid, parcel_uid) "
                 "VALUES (?, ?, ?)", [SID, uid, lot])  # fmt: skip
@@ -128,23 +128,37 @@ def test_uncertain_fits_are_named_and_stay_open(con: duckdb.DuckDBPyConnection) 
     assert got == {
         "m1": ("one_of_n", None, "lender"),
         "m2": ("one_of_n", None, "lender"),
-        "m3": ("recent_loan", "r3", "recent"),
+        "m3": ("recent_loan", None, "doubt"),
         "m4": ("likely_paid", "r4", "doubt"),
     }
     assert closed(con) == set()
 
 
-def test_the_day_limit_is_the_configured_one(con: duckdb.DuckDBPyConnection) -> None:
+def test_a_payoff_under_90_days_is_not_this_loans(con: duckdb.DuckDBPyConnection) -> None:
     loan(con, "m1", "2021-01-01")
     payoff(con, "r1", "2021-03-31")  # 89 days
     loan(con, "m2", "2021-01-01", lot="42999-2")
     payoff(con, "r2", "2021-04-01", lot="42999-2")  # 90 days
-    loan(con, "m3", "2021-01-01", lender=MERS, lot="42999-3")  # a weaker tie, a longer limit
-    payoff(con, "r3", "2021-06-29", lender=MERS, lot="42999-3")  # 179 days
-    loan(con, "m4", "2021-01-01", lender=MERS, lot="42999-4")
-    payoff(con, "r4", "2021-06-30", lender=MERS, lot="42999-4")
-    assert {k: v[0] for k, v in links(con).items()} == {
-        "m1": "recent_loan", "m2": "paid", "m3": "recent_loan", "m4": "paid"}  # fmt: skip
+    assert {k: v[0] for k, v in links(con).items()} == {"m1": "recent_loan", "m2": "paid"}
+
+
+def test_a_purchase_on_record_and_a_suffix_count(con: duckdb.DuckDBPyConnection) -> None:
+    """The shared rule's own checks get this source's deeds and printed suffixes."""
+    # bought by a recorded deed, one loan ever: a payoff by an unshown holder closes it
+    add(con, "d1", "DEED", "2020-01-02", {"grantor": "TESTSELLER GAMMA", "grantee": OWNER},
+        raw="DEED")  # fmt: skip
+    loan(con, "m1", "2020-01-02")
+    payoff(con, "r1", "2022-01-02", lender=MERS)
+    # the purchase does not let a payoff that comes this soon close the loan
+    add(con, "d3", "DEED", "2020-01-02", {"grantor": "TESTSELLER GAMMA", "grantee": OWNER},
+        lot="42999-3", raw="DEED")  # fmt: skip
+    loan(con, "m3", "2020-01-02", lot="42999-3")
+    payoff(con, "r3", "2020-03-20", lot="42999-3")
+    # a father's payoff and a son's loan
+    loan(con, "m2", "2020-01-02", who="TESTOWNER DELTA JR", lot="42999-2")
+    payoff(con, "r2", "2022-01-02", who="TESTOWNER DELTA SR", lot="42999-2")
+    assert links(con) == {
+        "m1": ("paid", "r1", "purchase"), "m3": ("recent_loan", None, "lender")}  # fmt: skip
 
 
 def test_a_doubtful_payoff_never_helps_close_a_loan(con: duckdb.DuckDBPyConnection) -> None:
@@ -218,20 +232,6 @@ def test_two_loans_and_two_payoffs_close_both_without_naming_which(
         assert len(got["mortgages"]) == still_open
 
 
-def test_a_tangled_parcel_is_not_solved(
-    con: duckdb.DuckDBPyConnection, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    monkeypatch.setattr(payoff_links, "MAX_PAIRS", 3)
-    for i in range(2):
-        loan(con, f"m{i}", "2018-01-02")
-        payoff(con, f"r{i}", "2022-01-02")
-    loan(con, "m9", "2018-01-02", lot="42999-9")
-    payoff(con, "r9", "2022-01-02", lot="42999-9")
-    assert {k: v[0] for k, v in links(con).items()} == {
-        "m0": "too_many", "m1": "too_many", "m9": "paid"}  # fmt: skip
-    assert closed(con) == {("m9", "r9")}
-
-
 def test_a_second_run_changes_nothing_and_a_citation_wins(con: duckdb.DuckDBPyConnection) -> None:
     loan(con, "m1", "2020-01-02")
     payoff(con, "r1", "2022-01-02")
@@ -289,9 +289,7 @@ def test_a_partial_release_does_not_close_a_loan_in_the_stack(
 def test_the_shipped_config_and_its_checks(tmp_path: Path) -> None:
     dauphin = payoff_links.load_config()["pa.dauphin.recorder_index"]
     assert "REL MTG" in dauphin["partial"] and "REL MTG" not in dauphin["payoff"]
-    assert dauphin["min_days"] == 90
-    for body in ("payoff: []", "payoff: [A]\n    partial: [A]", "payoff: [A]\n    min_days: -1",
-                 "payoff: [A]\n    min_days: yes", "payoff: [1]"):  # fmt: skip
+    for body in ("payoff: []", "payoff: [A]\n    partial: [A]", "payoff: [1]"):
         f = tmp_path / "c.yaml"
         f.write_text(f"sources:\n  x.y:\n    {body}\n")
         with pytest.raises(ValueError, match=r"x\.y"):

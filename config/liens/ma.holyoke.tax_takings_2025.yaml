@@ -1,0 +1,60 @@
+source_id: ma.holyoke.tax_takings_2025
+state: MA
+county_fips: "25013"   # Hampden County (Holyoke)
+# City of Holyoke Collector of Taxes, notice of tax taking (state form 6053, PDF, 5 pages) for a
+# taking on July 13, 2026: 24 parcels owing fiscal 2025 (some also 2024) taxes. Each entry
+# has the owner, any subsequent owner, the parcel, its location, the deed's book and page and the
+# tax due. No total is printed. The taking records a lien in the city's favor (G.L. c. 60 s. 53-54);
+# a parcel paid before that day was not taken, and still reads as owed here. Debt kind: tax_lien.
+api: pdf
+url: https://storage.googleapis.com/proudcity/holyokema/2026/06/fe591709-2025-website-publish.pdf
+link_from:
+  page: https://www.holyoke.org/tax-title-publications/
+  pattern: 'storage\.googleapis\.com/proudcity/holyokema/[0-9/]+/[^"]+\.pdf'
+min_interval_s: 10.0   # robots.txt's longest crawl delay
+header: LIST OF PARCELS
+pdf_engine: pdfminer
+pdf_blocks:
+  run_sep: ''
+  line_sep: ' // '
+  carry: {section: '(LIST OF PARCELS TO BE TAKEN)'}
+  end: 'Due(?: // | )\$[0-9,]+\.[0-9]{2}'
+  end_spans: true
+  fields:
+    owner: '^[/ ]*(\S.*?)[\s,]*//\s*(?:Subsequent Owner:|Parcel:)'
+    subsequent_owner: 'Subsequent Owner:\s*(.*?)[\s,]*//\s*Parcel:'
+    parcel_number: 'Parcel:\s*([0-9]+(?:-[0-9]+)*[A-Z]?)'
+    location: 'located at\s+(\S.*?)\s+(?://\s+)?in\s+(?://\s+)?HOLYOKE'
+    deed_book: 'Book/Page\s+(?://\s+)?([0-9]+)-'
+    deed_page: 'Book/Page\s+(?://\s+)?[0-9]+-([0-9]+)'
+    tax_years: 'For\s+(?://\s+)?(FY.*?)\s+(?://\s+)?Tax'
+    amount_due: 'Due\s+(?://\s+)?\$([0-9,]+\.[0-9]{2})'
+  require: [owner, parcel_number, amount_due]
+listed_on: listed_on
+list_date: 2026-06-23   # the date in the page's link, 'FY2025 Delinquent Properties 6-23-26'
+date_field: listed_on
+uid: [parcel_number]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: City of Holyoke notice of tax taking (G.L. c. 60 s. 53)
+amount: amount_due
+parties:
+  - {role: debtor, name: owner, split: " // "}   # one owner per line
+  - {role: other, name: subsequent_owner}
+  - {role: creditor, const: City of Holyoke Collector of Taxes, person_names: false}
+# '0028-3-000007' = 137-028-03-007 and '000123000043' = 137-123-00-043, the MassGIS ids in
+# ma.statewide.parcels ('137' is the town). 23 of the 24 are there (2026-12-29).
+parcel:
+  kind: pin
+  field: parcel_number
+  county_fips: "25013"
+  rewrite:
+    - {pattern: '^0([0-9]{3})-([0-9])-?000([0-9]{3}[A-Z]?)$', replace: '137-\1-0\2-\3'}
+    - {pattern: '^000([0-9]{3})000([0-9]{3}[A-Z]?)$', replace: '137-\1-00-\2'}
+    - {pattern: '^000([0-9]{3})000([0-9]{2}[A-Z])$', replace: '137-\1-00-0\2'}   # '00022300015A'
+extra_pii: [subsequent_owner, location]
+terms:
+  url: https://www.holyoke.org/tax-title-publications/
+  summary: "City of Holyoke MA notice of tax taking, a free PDF linked from the city's tax title publications page; no login, CAPTCHA or fee. No terms-of-use, disclaimer or privacy page was found on the site (2026-12-29), and the page states no reuse restriction. robots.txt (crawl delay 1 to 10 seconds, kept here) bars only search and event pages; the file host publishes no robots rules (404)."
+  checked_on: 2026-12-29
+  robots_checked_on: 2026-12-29
+  cost_model: free
