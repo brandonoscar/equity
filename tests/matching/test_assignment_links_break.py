@@ -210,6 +210,7 @@ def test_08_three_hundred_same_day_assignments_on_one_lot_finish():
                    {f"OWNER{i} X"}) for i in range(n)]  # fmt: skip
     asg = [Assignment(f"A{i:04d}", D(2019, 1, 1), {"BANK ZORVAN"}, {"QUELLIN TRUST"}, set())
            for i in range(n)]  # fmt: skip
-    t = time.monotonic()
+    t = time.process_time()
     resolve_lot(ms, asg)
-    assert time.monotonic() - t < 2  # was about n^3 (300 took 22 s); now about n^2
+    # CPU time, not wall time: a full CI run of 9,000 tests took this from 0.2 s to 2.2 s wall.
+    assert time.process_time() - t < 5  # was about n^3 (300 took 22 s); now about n^2
