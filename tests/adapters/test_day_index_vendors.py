@@ -496,6 +496,34 @@ def test_duprocess_skips_the_list_on_an_empty_day_and_refuses_bad_answers() -> N
         a.search(DAY)
 
 
+def test_duprocess_refuses_an_answer_that_is_no_list_of_documents() -> None:
+    def site(total: int, bad: str) -> Handler:
+        def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+            if "isLoginRequired" in url:
+                return 200, _OPEN
+            if "CriteriaSearchCount" in url:
+                return 200, json.dumps({"Count": total, "Max": 2})
+            (c,) = json.loads(form["criteria_array"])
+            whole = "" if c["full_name"] else "whole"
+            return 200, json.dumps({} if whole == bad else [_dup_row(0, "DEED")])
+
+        return handler
+
+    where = {"base_url": "https://x.test/D/", "state": "MS", "county_fips": "28029"}
+    a, _ = _adapter(dup.DuProcess, site(1, "whole"), **where)
+    with pytest.raises(di.SearchRefused, match="is not a list"):
+        a.search(DAY)
+    a, _ = _adapter(dup.DuProcess, site(3, ""), **where)
+    with pytest.raises(di.SearchRefused, match=r"the rest of .* is not a list"):
+        a.search(DAY)
+
+
+def test_duprocess_legal_lines_leave_out_what_a_row_leaves_blank() -> None:
+    assert dup.legal_lines({}) == []
+    row = {"lot_from": "3", "block": "B", "legal_section": "9", "legal_remarks": " PT  LOT 3 "}
+    assert dup.legal_lines(row) == ["LOT 3 BLOCK B", "S9 T R", "PT LOT 3"]
+
+
 def test_duprocess_searches_a_day_over_the_limit_by_party_initial() -> None:
     def row(i: int) -> dict[str, Any]:
         return dict(_dup_row(i, "DEED"), inst_num=str(100 + i), book_reel="20171", page=str(i))
