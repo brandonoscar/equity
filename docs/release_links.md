@@ -6,13 +6,80 @@ recorded on or before it, with a shared borrower, when the release's lender-side
 mortgage's lender, a recorded assignee of it, or MERS named on both. One release closes one
 mortgage. A mortgage is called paid only when every pairing that ties the most releases needs it.
 Otherwise it is `one_of_n`: one of the group's N candidate mortgages is paid, and the records
-don't say which. No tie is broken by date.
+don't say which. Dates break a tie in two cases only, both below.
+
+## The owners' purchase, and releases that come too soon
+
+A release with no citation may pay a loan made before the index starts. Whether that is possible
+decides two cases:
+
+- **The purchase is on the record** (basis `purchase`). Every borrower the release names bought the
+  lot by one recorded deed, and none of them conveyed it on or before that deed. If they have one
+  mortgage on the lot, recorded 90 days or more before the release, the release pays it, even when
+  the lender names tie only loosely. Of 10,011 New York releases by such owners, 224 (2.2%) have no
+  mortgage of theirs on the lot. That is how often the index misses the loan.
+- **The release came within 90 days of the loan** and the purchase is not on the record. It is only
+  a doubt for that loan, whatever its lender. A refinance's new loan is recorded weeks before the
+  release of the old one.
+- **Both loans are on the record.** A loan under 60 days old is no candidate when the borrower has
+  another one recorded 90 days or more before the release.
+
+Why the second rule exists. In a sixth of New York's lots, among releases with one candidate loan
+that were tied by MERS alone:
+
+| | Released within 60 days of the loan |
+|---|---:|
+| purchase on the record | 5 of 399 (1%) |
+| purchase not on the record | 440 of 721 (61%) |
+
+The old rule called all of those loans paid. On those lots the new rules leave 1,287 loans unpaid
+that it had closed. 1,151 of them ($2.3 billion as recorded) are now `one_of_n`. They close 2,942
+others ($2.2 billion), 2,277 of them by `purchase`.
+
+Why the third holds. In four counties that print the loan each release pays, among releases of a
+borrower with one loan under 60 days old and exactly one of 90 days or more, the older one was paid
+in 31,313 of 31,533:
+
+| County | Older loan paid |
+|---|---:|
+| Utah County, UT | 26,919 of 27,060 |
+| Trumbull, OH | 4,024 of 4,102 |
+| Okeechobee, FL | 313 of 314 |
+| Sanpete, UT | 57 of 57 |
+
+The few New York releases that cite a loan are not typical: there it was 63 of 75.
+
+On the hidden-citation test below, run over lots recorded from August 2015 to October 2026 with
+deeds loaded (2026-12-28), the paid calls that could be scored were right 540 of 548 times (98.5%),
+against 480 of 488 (98.4%) for the rules without this section. All 46 scored `purchase` ties were
+right.
+
+## Condominium liens
+
+`equity.matching.lien_releases` ties a release that cites nothing to a statutory or association
+lien when it names both the lien's creditor and its debtor, company suffixes aside. 98% of New
+York's terminations of common-charge liens cite no lien. Of the 66 ties that a citation can check,
+65 are right. It closes 3,931 liens there.
+The lien stack shows it as `released_by_parties`, basis `both_names`.
+
+Payoffs that name no lot at all are tied county-wide by their parties: see
+[county_payoffs](county_payoffs.md).
+
+One debt recorded several times is counted once: see [same_debt](same_debt.md).
 
 Mortgages whose lender is only loosely tied to the release still count as possible answers
 (tie `doubt`), but a release never closes one. Loose ties are: MERS on one side only, the two
 lender names share a word that isn't generic (`BANK CITIZENS NA` and `BANK CITIZENS`), or either
 side names no lender. A release that names a candidate's own lender besides MERS ('LENDER X,
 MERS as nominee') is tied by MERS to no other mortgage.
+
+## Foreclosure judgments
+
+A foreclosure judgment usually ends in a court sale and no satisfaction is recorded. The lien stack
+lists the clerk's or sheriff's deeds recorded after each judgment (`court_sales_after`, with
+`to_creditor`). It is a flag: the judgment stays unreleased, since a personal balance may be left.
+In Okeechobee, FL, 79 of the 183 judgments recorded on a lot are followed there by a clerk's deed to
+their own creditor, half of them within 62 days.
 
 ## The New York test
 
