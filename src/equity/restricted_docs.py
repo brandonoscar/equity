@@ -179,12 +179,12 @@ def withhold(con: duckdb.DuckDBPyConnection, source_id: str | None = None) -> di
 def withhold_matches(con: duckdb.DuckDBPyConnection) -> int:
     """Take out the stored matcher rows about these documents, until the matcher itself leaves
     them out. Returns how many."""
-    tables = con.execute("""SELECT table_name FROM duckdb_columns() WHERE NOT internal
-        AND starts_with(table_name, 'm_') AND column_name = 'instrument_uid'
-        ORDER BY 1""").fetchall()
+    columns = con.execute("""SELECT table_name, column_name FROM duckdb_columns()
+        WHERE NOT internal AND starts_with(table_name, 'm_')
+          AND column_name IN ('instrument_uid', 'debt_uid', 'uid') ORDER BY ALL""").fetchall()
     n = 0
-    for (t,) in tables:
-        row = con.execute(f"""DELETE FROM {t} WHERE instrument_uid IN (
+    for t, col in columns:
+        row = con.execute(f"""DELETE FROM {t} WHERE {col} IN (
             SELECT i.instrument_uid FROM instruments i JOIN restricted_types rt
               ON rt.source_id = i.source_id AND rt.doc_type_raw = i.doc_type_raw)""").fetchone()  # noqa: S608
         n += int(row[0]) if row else 0

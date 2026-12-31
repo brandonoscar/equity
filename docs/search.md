@@ -485,8 +485,9 @@ can have hundreds): the right name comes back, and `--state` or `--kind` narrows
   or category reaches a person through one. Someone also named on another document stays, with
   that one only. `--parcel` lists it with `restricted: true` and its parties withheld, and it
   still counts as a lien ahead there. The lake keeps every row. Applied as a source is indexed,
-  and by a full `compact` or a `pull` to rows an older index stored (`restricted_types` lists
-  the printed types). Only sources with a file in `config/recorders/`: elsewhere a printed type
+  and by a full `compact`, or the `pull` of a new export, to rows an older index stored
+  (`restricted_types` lists the printed types); a pull that finds nothing new to download
+  changes nothing. When a type stops being hidden, the next `build` reads that source again. Only sources with a file in `config/recorders/`: elsewhere a printed type
   can be a business's name.
 - **Suppression lists.** Lead reports leave out debtors whose name is on the private
   suppression lists (`config/private/suppression/`, `equity.suppression`: protected person,

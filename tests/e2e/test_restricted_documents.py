@@ -184,6 +184,58 @@ def test_an_older_export_is_put_right_by_a_pull(
     _nowhere(search_index.connect(db))
 
 
+def test_a_crash_part_way_takes_nothing_out(
+    before: duckdb.DuckDBPyConnection, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Names left without their links would be found by a search and by no later compact."""
+    whole = restricted_docs.withhold
+
+    def cut(con: duckdb.DuckDBPyConnection, source_id: str | None = None) -> dict[str, int]:
+        con.execute("DELETE FROM instrument_parties WHERE instrument_uid = 'cs1'")
+        raise KeyboardInterrupt
+
+    n = before.execute("SELECT count(*) FROM instrument_parties").fetchone()
+    monkeypatch.setattr(restricted_docs, "withhold", cut)
+    with pytest.raises(KeyboardInterrupt):
+        compact(before)
+    assert before.execute("SELECT count(*) FROM instrument_parties").fetchone() == n
+    monkeypatch.setattr(restricted_docs, "withhold", whole)
+    compact(before)
+    _nowhere(before)
+
+
+def test_an_interrupted_pull_stores_the_leads_again(
+    before: duckdb.DuckDBPyConnection, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A pull cut off by the code before the rule, then finished by this one."""
+    before.execute("CREATE TABLE restricted_types (source_id VARCHAR, doc_type_raw VARCHAR)")
+    store, db = MemStore(), tmp_path / "pulled.duckdb"
+    search_index.export(before, store, tmp_path / "work", log=lambda _m: None)
+
+    def stop(*_a: Any, **_k: Any) -> None:
+        raise KeyboardInterrupt
+
+    with monkeypatch.context() as m:
+        m.setattr(restricted_docs, "hidden_types", lambda *_a, **_k: [])
+        m.setattr(search_index, "build_trust_facts", stop)  # after the leads
+        with pytest.raises(KeyboardInterrupt):
+            pull(store, db, tmp_path / "work2", log=lambda _m: None)
+    pull(store, db, tmp_path / "work2", log=lambda _m: None)
+    _nowhere(search_index.connect(db))
+
+
+def test_a_type_no_longer_hidden_comes_back(
+    con: duckdb.DuckDBPyConnection, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Its names are only in the lake: compact marks the source, the next build reads it."""
+    monkeypatch.setattr(restricted_docs, "hidden_types", lambda *_a, **_k: [])
+    compact(con)
+    lake = search_index.FileSource(tmp_path / "lake")
+    assert search_index.build(con, lake, workers=1, log=lambda _m: None) == [REC]
+    compact(con)
+    assert f"{REC}:d1" in _refs(con, ONLY)
+
+
 def test_an_older_index_still_answers(before: duckdb.DuckDBPyConnection) -> None:
     """Read before its next compact: no table, nothing hidden, no error."""
     assert restricted_docs.types(before) == set() and restricted_docs.not_hidden(before, "i") == ""
@@ -193,8 +245,13 @@ def test_an_older_index_still_answers(before: duckdb.DuckDBPyConnection) -> None
 def test_matcher_rows_about_them_go(con: duckdb.DuckDBPyConnection) -> None:
     con.execute("INSERT INTO m_matches (state, debtor_party_id, instrument_uid) VALUES "
                 "('TX', 'd1', 'cs1'), ('TX', 'd2', 'j1')")  # fmt: skip
+    con.execute("ALTER TABLE m_transfer_flags ADD COLUMN IF NOT EXISTS debt_uid VARCHAR")
+    con.execute("INSERT INTO m_transfer_flags (state, debt_uid) VALUES ('TX', 'cs1'), ('TX', 'j1')")
+    con.execute("INSERT INTO m_claim_assignment (state, uid) VALUES ('TX', 'cs1'), ('TX', 'j1')")
     compact(con)
-    assert con.execute("SELECT instrument_uid FROM m_matches").fetchall() == [("j1",)]
+    for table, col in (("m_matches", "instrument_uid"), ("m_transfer_flags", "debt_uid"),
+                       ("m_claim_assignment", "uid")):  # fmt: skip
+        assert con.execute(f"SELECT {col} FROM {table}").fetchall() == [("j1",)], table
 
 
 def test_other_printed_types_stay(con: duckdb.DuckDBPyConnection) -> None:

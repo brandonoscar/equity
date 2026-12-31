@@ -2991,15 +2991,31 @@ def store_leads(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
     con.execute("CHECKPOINT")
 
 
-def _withhold_restricted_docs(con: duckdb.DuckDBPyConnection) -> None:
+def _withhold_restricted_docs(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None) -> bool:
     """equity.restricted_docs over the whole index, before the leads and other tables made from
     it are stored: for sources read before the rule or their recorder config changed, and for
-    the matcher's rows. Drops the locators first when rows move."""
-    if restricted_docs.sync_types(con):
-        restricted_docs.withhold_matches(con)
-        if restricted_docs.named(con):
+    the matcher's rows. All of it or none (a crash part way would leave names no later run
+    looks for). A source with a type no longer hidden is read again by the next build: its
+    names are only in the lake. Whether any search table's rows went; locators go first."""
+    before = restricted_docs.types(con)
+    con.execute("BEGIN TRANSACTION")
+    try:
+        found = restricted_docs.sync_types(con)
+        back = sorted({s for s, _t in before - restricted_docs.types(con)})
+        for sid in back:
+            con.execute("UPDATE sources SET version = '' WHERE source_id = ?", [sid])
+            log(f"{sid}: a type is no longer hidden; the next build reads its names again")
+        named = found > 0 and restricted_docs.named(con)
+        if found:
+            restricted_docs.withhold_matches(con)
+        if named:
             drop_locators(con)
             restricted_docs.withhold(con)
+        con.execute("COMMIT")
+    except BaseException:
+        con.execute("ROLLBACK")
+        raise
+    return named
 
 
 def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -> None:
@@ -3066,7 +3082,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
             build_locators(con, log=print)
         return
     drop_locators(con)
-    _withhold_restricted_docs(con)
+    _withhold_restricted_docs(con, log=print)
     for table, key in SORT_KEYS:
         sort_table(con, table, key, _sort_work(con))
     # word_sounds keeps its primary key (INSERT OR IGNORE relies on it).
@@ -3394,7 +3410,10 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
         con.execute("INSERT OR REPLACE INTO dropped_sources VALUES (?, ?, ?)",
                     [sid, when, (manifest.get("dropped_states") or {}).get(sid)])  # fmt: skip
     chain_of_title.sync_subtypes(con)
-    _withhold_restricted_docs(con)  # an export from before the rule
+    if _withhold_restricted_docs(con, log):  # an export from before the rule
+        # steps an interrupted pull stored from the rows just taken out are stored again
+        con.execute("DELETE FROM _pull_state WHERE starts_with(step, 'step ')")
+        done = {s for s in done if not s.startswith("step ")}
     steps: list[tuple[str, Any]] = [
         ("legal_lots", partial(legal_lots.store, con, log)),  # parcel_equity reads it
         *((t, partial(store_view, con, t, log, resume=True)) for t in STORED_VIEWS),
