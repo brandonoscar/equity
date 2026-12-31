@@ -765,13 +765,12 @@ def tenancy_sql(column: str) -> str:
 def name_variant_table(con: duckdb.DuckDBPyConnection, table: str, names_sql: str) -> None:
     """CREATE TEMP TABLE <table> (raw_name, variant, kind, party_kind, org_name_norm): every
     name inside each string names_sql returns that carries a joint, trust or alias marker
-    (equity.matching.names.debtor_name_variants), split in Python and loaded back through a
-    temporary CSV. A business alias keeps its org name (orgs.classify); other names are
+    (equity.matching.names.variant_rows_all), split in Python on every core and loaded back
+    through a temporary CSV. A business alias keeps its org name (orgs.classify); other names are
     people. Used for owners, debtors, bankruptcy filers, deed parties and company officers."""
     import csv
 
-    from equity.matching.names import debtor_name_variants
-    from equity.matching.orgs import classify
+    from equity.matching.names import variant_rows_all
 
     names = [r[0] for r in con.execute(
         f"SELECT DISTINCT raw FROM ({names_sql}) t(raw) "  # noqa: S608 - internal SQL
@@ -782,12 +781,7 @@ def name_variant_table(con: duckdb.DuckDBPyConnection, table: str, names_sql: st
         with path.open("w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             w.writerow(["raw_name", "variant", "kind", "party_kind", "org_name_norm"])
-            for raw in names:
-                for variant, kind in debtor_name_variants(raw):
-                    c = classify(variant) if kind == "alias" else None
-                    org = c is not None and c.party_kind == "org" and bool(c.org_name_norm)
-                    w.writerow([raw, variant, kind, "org" if org else "person",
-                                c.org_name_norm if org and c else ""])  # fmt: skip
+            w.writerows(variant_rows_all(names))
         cols = ("{'raw_name': 'VARCHAR', 'variant': 'VARCHAR', 'kind': 'VARCHAR', "
                 "'party_kind': 'VARCHAR', 'org_name_norm': 'VARCHAR'}")  # fmt: skip
         sql = (f"CREATE OR REPLACE TEMP TABLE {table} AS SELECT raw_name, variant, kind, "  # noqa: S608
