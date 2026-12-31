@@ -1,0 +1,15 @@
+# Recorder indexes whose satisfactions print no lot and name no loan, where a payoff may be tied
+# to its loan from the parties alone. Read by src/equity/matching/county_payoffs.py.
+#
+# A source is listed only when its payoffs carry neither a citation nor a lot tie, and the rule
+# reached 97% on the hidden-citation test in comparable records (docs/county_payoffs.md).
+# New York City is not listed: its payoffs carry lots, and one held-back window scored 94.5%.
+#
+# Per source:
+#   lot    regex over the printed legal description; group 1 the lot list ("4", "8-11", "4,5"),
+#          group 2 the block (may be empty). Used only to rule a pair out when both papers
+#          print lots and share none.
+sources:
+  # Hernando County Clerk: "L8 Blk99 Un3 Sub... S T R", several lots joined by " | "
+  fl.hernando.or:
+    lot: "(?:^|\\| )L(\\S+) Blk(\\S*)"
