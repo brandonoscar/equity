@@ -487,3 +487,8 @@ def test_two_names_of_one_bank_on_a_judgment_are_not_another_creditor(tmp_path: 
     banks, _ = _run(lake)
     z = _bank(banks, "FDIC 1")
     assert z["with_others"] == 0 and z["open_on_record"] == 1
+
+
+def test_a_name_printed_with_the_at_its_end_is_the_same_bank() -> None:
+    a, b = bp.bank_of("ZORVAN BANK, THE", BIG), bp.bank_of("ZORVAN BANK THE", BIG)
+    assert a and b and a.key == b.key == "FDIC 1"

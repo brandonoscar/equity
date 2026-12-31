@@ -354,6 +354,7 @@ _PASSED_ON = re.compile(r"\b(ASSIGNEE|ASSIGNOR|ASSIGNED|ORIGINAL CREDITOR|SII|SU
 _ASSOCIATION_OF = re.compile(r"\bASSOCIATION OF\b")
 # A securitization or other trust suing through a bank as its trustee.
 _TRUSTEE = re.compile(r"\bTRUSTEE\b|\bTRUST\b.*\b(BY|AS)\b.*\bBANK\b")
+_TRAILING_THE = re.compile(r",?\s+THE\s*$", re.IGNORECASE)
 _LISTED = re.compile(r"(?:^mega bank | or )(.+?) \(FDIC cert (\d+)")
 
 
@@ -372,6 +373,7 @@ class Bank:
 def bank_of(raw: str, big: BigCreditors) -> Bank | None:
     """The bank a creditor's printed name says holds the judgment, or None where it is not a
     bank, or not the bank alone (an insurer, a company form, an assignee printed beside it)."""
+    raw = _TRAILING_THE.sub("", raw)  # 'HUNTINGTON NATIONAL BANK, THE' is The Huntington...
     name = creditor_name(raw)
     text = clean(raw)
     outside = re.sub(r"\([^)]*\)", " ", raw)  # a bank only in brackets is the old creditor
