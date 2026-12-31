@@ -73,6 +73,7 @@ def test_one_debt_listed_twice_is_not_doubled() -> None:
     own = collect.own_judgments(con, "s", "c", "s:d")
     assert own is not None and own["amount"] == 570 and own["repeats"] == 1
     p = {"questions": {"1_owned": {"file": own}}}
+    assert "($500.00, $70.00: added up, but one may replace another)" in str(cp._file_line(p))
     assert "1 of them repeat an amount already counted" in str(cp._file_line(p))
     other = collect.own_judgments(con, "s", "c", "s:e")
     assert other is not None and other["repeats"] == 0
@@ -255,3 +256,68 @@ def test_a_restricted_source_is_not_listed_by_name(
     assert [d["what"] for d in got] == ["state tax lien"]
     monkeypatch.setattr(cp, "not_restricted", lambda col: f" AND {col} <> '{LIENS}'")
     assert cp.same_name_records(con, "TESTOWNER ZULU", {"39001"}, None) == []
+
+
+def test_land_records_numbered_another_way_say_cant_tell(tmp_path: Path) -> None:
+    """The recorder adds an ending to every parcel number: its mortgages reach no parcel of the
+    roll, so finding none on the parcel is not "nothing found ahead"."""
+    w = copy.deepcopy(WORLD)
+    recorder = "oh.testcounty.names_then_numbers"
+    w[recorder] = {
+        "instrument": [{"instrument_uid": f"q{i}", "doc_type": "MORTGAGE",
+                        "recorded_on": "2018-05-01", "principal_amount": 50000}
+                       for i in range(3)],
+        "instrument_parcel": [{"instrument_uid": f"q{i}", "parcel_uid": f"39001-000{i}-0000"}
+                              for i in range(3)]}  # fmt: skip
+    w[LIENS]["instrument"] = [d for d in w[LIENS]["instrument"] if d["doc_type"] != "MORTGAGE"]
+    w[LIENS]["instrument_parcel"] = [x for x in w[LIENS]["instrument_parcel"]
+                                     if x["instrument_uid"] not in ("m1", "m2")]  # fmt: skip
+    write_sources(tmp_path / "lake", w)
+    con = _index(tmp_path / "lake", tmp_path / "i.duckdb")
+    assert not collect.land_joined(con, "39001") and not collect.land_joined(con, "39999")
+    on = {"lake": tmp_path / "lake", "cache": tmp_path / "none.json"}
+    p = cp.package(con, f"{LIENS}:i1", ON, **on)
+    assert p is not None
+    page = cp.brief(p)
+    assert "nothing found ahead" not in page and "behind the debts found ahead" not in page
+    assert "number parcels differently" in page
+    assert any("number parcels differently" in x for x in cp.answers(p)["7_net"]["missing"])
+    assert any(
+        "number parcels differently" in x for x in cp.answers(p)["4_what_defeats"]["missing"]
+    )
+    assert all(m["equity_behind_lien"] is None for m in p["questions"]["7_net"]["money"])
+    # the same three numbered as the roll numbers them do reach a parcel
+    con.execute("UPDATE instrument_parcels SET parcel_uid = '39001-0001' WHERE parcel_uid LIKE "
+                "'39001-000_-0000'")  # fmt: skip
+    assert collect.land_joined(con, "39001")
+
+
+def test_a_roll_with_no_total_shows_its_parts() -> None:
+    rec = {
+        "appraised_total": None,
+        "assessed_value": None,
+        "tax_year": 2026,
+        "value_parts": [{"tax_year": 2026, "appraised_land": 8600, "appraised_bldg": None}],
+    }
+    parts = collect._land_building(rec)
+    assert parts == {"appraised_land": 8600, "appraised_bldg": None}
+    assert collect._land_building({**rec, "assessed_value": 1}) == {}
+    said = cp._parts({"values": [{"tax_year": 2026, **parts}]})
+    assert "gives no total value; land $8,600, building unknown, tax year 2026" in said
+    assert cp._parts({"values": [{"tax_year": 2026}]}) == "can't tell its value"
+
+
+def test_nothing_ahead_says_when_the_land_records_start(
+    liens: tuple[Any, Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    con, tmp = liens
+    assert cp._land_from(con, "39001") is None  # a handful of mortgages: no start to speak of
+    monkeypatch.setattr(cp, "MANY", 1)
+    assert cp._land_from(con, "39001") == date(2018, 5, 1)
+    p = cp.package(con, f"{LIENS}:i1", ON, lake=tmp / "lake", cache=tmp / "none.json")
+    assert p is not None
+    assert any("a mortgage recorded before 2018-05-01" in x
+               for x in cp.answers(p)["7_net"]["missing"])  # fmt: skip
+    m = {"parcel_uid": "39001-0001", "mortgages_recorded": True, "senior_items": []}
+    assert "which start 2018-05-01: an older mortgage would not show" in cp._ahead(
+        m, [], "2018-05-01")[0][0]  # fmt: skip

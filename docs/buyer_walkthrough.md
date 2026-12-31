@@ -72,3 +72,33 @@ It fits one sheet for 24 of the 25. Each line carries a number that points to it
 the date we last read it. A line that starts "can't tell" is a gap in our data. It never means
 "no". Records listed under "the same name" are leads to check: they are not proof it is the same
 person or the same property, and they are never subtracted from anything.
+
+## The same walk in a second county: 25 Dauphin County (PA) company judgments
+
+Same steps on 2026-12-30: all 84,879 stored judgments, the property roll, and the recorder's
+index. We took the first 25 files of $30,000 or more where the debtor company's name owns
+property in the county.
+
+| Question | Answered | Partial | Can't tell |
+|---|---|---|---|
+| 1 What is owned | 16 | 9 | 0 |
+| 6 The first step | 25 | 0 | 0 |
+| 7 What is left | 0 | 0 | 25 |
+| 2, 3, 4, 5, 8 | 0 | 25 | 0 |
+
+What was new here, worst first:
+
+| # | What happened | How often | State |
+|---|---|---|---|
+| 1 | **The packet said "nothing found ahead" when no land record could reach any parcel.** The recorder writes `35-040-061-000-0000`, the roll writes `35-040-061` | 0 of 323,460 land-record links reach the roll | Packet fixed: it says it can't tell, and why. The numbers still need a rule |
+| 2 | One court file lists the same amount against the same debtor more than once, so adding them up would double the debt | 9,311 times | Fixed: counted once in the packet, and marked on the sheet |
+| 3 | The amount search shows is not what that debtor's own judgments add up to | 5 of 25 | Packet fixed, and it lists each amount |
+| 4 | The court prints no debtor address, so no judgment is tied to a property on the sheet. A company name match is grade B: a person must check it | 0 of 68,714 rows linked; 1,563 have a match to review | Open |
+| 5 | The roll gives land and building values but no total, so no equity can be worked out | 25 of 25 | Fixed: both are shown, not added up. Using them needs a decision |
+| 6 | The recorder's index starts in December 2016, and the packet did not say an older mortgage would not show | whole county | Fixed: it gives the start date |
+
+**What a parcel number rule would show.** On a private copy we dropped the recorder's ending
+`-000-0000`. Then 320,856 of the 323,460 links (99.2%) reach the roll. On 48,833 of 50,764 lots
+(96.2%) the buyer on the newest deed and the owner on the roll share the first word of their
+name. Of the 25 leads, 10 then show a debt ahead, with 17 mortgages between them. Without the
+rule no mortgage shows on any of them.
