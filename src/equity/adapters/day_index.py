@@ -32,6 +32,7 @@ import re
 from abc import abstractmethod
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
+from copy import deepcopy
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime, timedelta
 from typing import Any, ClassVar
@@ -48,11 +49,13 @@ from equity.adapters.recorder_platform import (
     code_specs,
     day_partitions,
     digits,
+    drop_support_and_medical,
     money,
     optional_day,
     party_rows,
     platform_configs,
     source_row,
+    support_or_medical_lien,
     us_date,
 )
 from equity.adapters.rows import RecordContext, canonical_json
@@ -194,6 +197,11 @@ def _is_county(state: str, fips: str) -> bool:
 
 def load_config(d: Mapping[str, Any]) -> DayIndexConfig:
     where = f"config/recorders/{d['source_id']}.yaml"
+    # Child-support and hospital / medical lien types go to exclude_codes even when the
+    # config maps them (platform_configs does this already; a config read another way too).
+    own: dict[str, Any] = deepcopy(dict(d))
+    drop_support_and_medical(own)
+    d = own
     raw_codes = {str(k): v for k, v in (d.get("codes") or {}).items()}
     codes = code_specs(raw_codes, "grantors", "grantees", where)
     sides = {c: str(v["creditor_side"]) for c, v in raw_codes.items()
@@ -401,9 +409,12 @@ def adds_to(first: Mapping[str, Any], again: Mapping[str, Any]) -> bool:
 
 def dropped(code: str | None, cfg: DayIndexConfig) -> bool:
     """A document never stored: an excluded key, or a key the config does not know whose own
-    words say it is a vital, family, military, medical or criminal record."""
+    words say it is a vital, family, military, medical or criminal record, or a child-support
+    or hospital / medical lien (never a wage lien)."""
     c = str(code or "")
-    return c in cfg.excluded or (c not in cfg.codes and ALWAYS_EXCLUDED.search(c) is not None)
+    return c in cfg.excluded or (
+        c not in cfg.codes and (ALWAYS_EXCLUDED.search(c) is not None or support_or_medical_lien(c))
+    )
 
 
 def with_last_day(fetched: Fetched, last: date) -> Fetched:

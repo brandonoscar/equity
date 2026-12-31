@@ -1,0 +1,54 @@
+source_id: mo.cass.tax_sale_surplus
+state: MO
+county_fips: "29037"   # Cass County
+# Cass County Collector, 'Tax Sale Successful Bidders' (PDF, 39 pages, every sale from 2009 to
+# August 24, 2026): the sale and certificate numbers, account, owner taxed, winning bid and the
+# surplus over the taxes and costs. Read here: the 2024, 2025 and 2026 sales, whose surplus is
+# still inside the three years it is held for the owner before it goes to the school fund (RSMo
+# 140.230). Loaded surplus equals the printed grand totals: $860,419.37 (2026), $285,299.02 (2025)
+# and $1,016,853.33 (2024). The list does not say which certificates were redeemed since: a
+# redeemed parcel's surplus is not the owner's. A row sold for the opening bid has no surplus and
+# is not loaded. The buyers in the left column are not read. Each sale's list is printed twice (by
+# bidder, then alone); only the first is read. No parcel layer for Cass is held, so rows match by name.
+api: pdf
+url: https://www.casscounty.com/DocumentCenter/View/4488/2026-Tax-Sale-Results
+link_from:
+  page: https://www.casscounty.com/2223/Collector
+  pattern: '/DocumentCenter/View/[0-9]+/20[0-9]{2}-Tax-Sale-Results'
+min_interval_s: 20.0   # robots.txt's longest crawl delay
+header: "BID AMT"
+pdf_engine: pdfminer
+pdf_blocks:
+  pages: '202[4-6] TAX SALE SUCCESSFUL BIDDERS'
+  min_x: 242   # the buyers' names and addresses are to the left
+  start: '[0-9]{6,}\s*[A-Za-z][^$]*\$'   # an account, a name and an amount on one line
+  drop: '(?:[0-9]{5}|[0-9]{3}-[0-9]{4})\s*\$|Grand Total|^\s*\$'   # a buyer's total, alone or beside a ZIP or phone
+  run_sep: ' | '
+  line_sep: ' // '
+  carry: {sale_date: '(August [0-9]{1,2}, 20[0-9]{2})'}
+  fields:
+    tax_sale_no: '^\s*([0-9]+)\s*\|'
+    certificate_no: '^\s*[0-9]+\s*\|\s*([0-9]{2}(?:-[0-9]{2})?)\s*\|'
+    account: '^\s*[0-9]+\s*\|\s*[0-9-]+\s*\|\s*([0-9]{2}-[0-9]{2}-[0-9]{7}|[0-9]{6,7})'
+    owner: '^\s*[0-9]+\s*\|\s*[0-9-]+\s*\|\s*[0-9-]+[\s|]+([^\s|].*?)[\s|]*\$'
+    winning_bid: '^[^$]*\$\s*([0-9,]+\.[0-9]{2})'
+    surplus: '^[^$]*\$[^$/]*\$\s*([0-9,]+\.[0-9]{2})'
+  require: [certificate_no, account, owner, surplus, sale_date]
+text_dates: [sale_date]
+date_field: sale_date
+uid: [sale_date, certificate_no, account]
+doc_type: OTHER
+doc_type_raw: Cass County tax sale surplus
+amount: surplus
+positive_amount: true
+surplus: {sale_type: tax_lien_certificate, holder: county, winning_bid: winning_bid, held_on: sale_date}
+parties:
+  - {role: other, name: owner}
+  - {role: other, const: Cass County Collector, person_names: false}
+extra_pii: [owner]
+terms:
+  url: https://www.casscounty.com/site/privacy
+  summary: "Cass County MO tax sale results, a free PDF linked from the Collector's page; no login, CAPTCHA or fee. The site's privacy page (read 2026-12-29) has no clause on automated access, commercial use or copying. robots.txt asks for 10 to 20 seconds between requests, kept here; its group naming ClaudeBot bars search, calendar, map, bid and similar pages, not /DocumentCenter."
+  checked_on: 2026-12-29
+  robots_checked_on: 2026-12-29
+  cost_model: free

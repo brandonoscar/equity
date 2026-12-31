@@ -1,0 +1,52 @@
+source_id: ga.troup.excess_funds
+state: GA
+county_fips: "13285"   # Troup County (LaGrange)
+# Troup County GA Tax Commissioner 'Tax Sale Excess Funds' (PDF, 4 pages; the list is on the first
+# two, a claim form follows): money left over from tax sales and held for the owner and
+# other recorded interests (O.C.G.A. 48-4-5): date of sale, owner, map number, address and
+# excess. The county calls it a courtesy list that is subject to change. SURPLUS FUNDS: no doc
+# type holds money owed back to an owner, so each row is OTHER with the excess as amount; the
+# owner is named with role 'other' (a possible claimant, not a debtor). Map numbers are printed
+# with spaces or hyphens and stored with hyphens; there is no Troup parcel source here to
+# check them against.
+api: pdf
+pdf_engine: pdfminer
+url: https://images-governmentwindow.s3.dualstack.us-east-1.amazonaws.com/resources/sites/troupcountyga/docs/Excess%20Funds%20%26%20Info%2011.30.26.pdf
+link_from:
+  page: https://troupcountytax.com/excess-funds.html
+  pattern: 'https://images-governmentwindow\.s3\.dualstack\.us-east-1\.amazonaws\.com/[^"]*/troupcountyga/docs/Excess[^"]*\.pdf'
+min_interval_s: 3.0
+header: DATE OF SALE
+pdf_blocks:
+  start: '^\s*[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}'
+  drop: '^(?!\s*[0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+  regions: {sold: [0, 100], who: [100, 365], place: [365, 535], money: [535, 9999]}
+  run_sep: ' '
+  fields:
+    date_of_sale: {region: sold, pattern: '([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'}
+    # a long name runs into the map number: 'TRUSTEE EST OF0214 000 071'
+    owner: {region: who, pattern: '^(.+?)\s*[0-9]{3,4}[A-Z]?[ -]?[0-9]{3,4}[ -]?[0-9]{3}[A-Z]?\s*$'}
+    map_number: {region: who, pattern: '([0-9]{3,4}[A-Z]?[ -]?[0-9]{3,4}[ -]?[0-9]{3}[A-Z]?)\s*$'}
+    property_address: {region: place, pattern: '^(.+)$'}
+    excess_funds: {region: money, pattern: '\$\s*([0-9,]+\.[0-9]{2})'}
+  require: [date_of_sale, owner, map_number, excess_funds]
+us_dates: [date_of_sale]
+date_field: date_of_sale
+uid: [map_number, date_of_sale]
+doc_type: OTHER
+doc_type_raw: Troup County tax sale excess funds
+amount: excess_funds
+positive_amount: true
+# Each row is also a forced_sale (tax sale, excess held by the Tax Commissioner).
+surplus: {sale_type: tax_deed, holder: county}
+parties:
+  - {role: other, name: owner}
+  - {role: other, const: Troup County Tax Commissioner, person_names: false}
+parcel: {kind: pin, field: map_number, county_fips: "13285", rewrite: {pattern: '^([0-9]{3,4}[A-Z]?)[ -]?([0-9]{3,4})[ -]?([0-9]{3}[A-Z]?)$', replace: '\1-\2-\3'}}
+extra_pii: [property_address]
+terms:
+  url: https://troupcountytax.com/excess-funds.html
+  summary: "Troup County GA Tax Commissioner's excess funds list, a free PDF linked from the office's Excess Funds page; no login, CAPTCHA or fee. The page calls it a courtesy list, subject to change. The site's only terms cover online payments and say nothing on reuse or automated access. The site and the file host publish no robots rules (404)."
+  checked_on: 2026-12-29
+  robots_checked_on: 2026-12-29
+  cost_model: free

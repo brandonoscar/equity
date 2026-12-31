@@ -1,0 +1,86 @@
+{
+ "layer": "https://services2.arcgis.com/oF37xW75ElmQLUav/arcgis/rest/services/delinquent_property_tax/FeatureServer/0",
+ "rows": [
+  {
+   "ADDRESS": "3049 TEST ST",
+   "Dlnqn_D": "12-18-2024",
+   "EXMPT_T": " ",
+   "FID": 1,
+   "LANDUSE": "GARAGE/PARKING SPACE",
+   "Name": "TESTOWNER FC3709 LLC",
+   "PIDN": "840-41-12-101.00",
+   "Ttl_G_D": 6.18
+  },
+  {
+   "ADDRESS": "6081 TEST ST",
+   "Dlnqn_D": "12-18-2024",
+   "EXMPT_T": " ",
+   "FID": 2,
+   "LANDUSE": "VACANT LAND",
+   "Name": "TESTOWNER 7A2E45",
+   "PIDN": "055-31-15-005.00",
+   "Ttl_G_D": 9.26
+  },
+  {
+   "ADDRESS": "2477 TEST ST",
+   "Dlnqn_D": "12-18-2024",
+   "EXMPT_T": " ",
+   "FID": 3,
+   "LANDUSE": "GARAGE/PARKING SPACE",
+   "Name": "TESTOWNER FC3709 LLC",
+   "PIDN": "840-41-12-102.00",
+   "Ttl_G_D": 6.18
+  },
+  {
+   "ADDRESS": "4761 TEST ST",
+   "Dlnqn_D": "12-18-2024",
+   "EXMPT_T": " ",
+   "FID": 4,
+   "LANDUSE": "VACANT LAND",
+   "Name": "TESTOWNER 7A2E45",
+   "PIDN": "055-31-15-006.00",
+   "Ttl_G_D": 27.78
+  },
+  {
+   "ADDRESS": "8836 TEST ST",
+   "Dlnqn_D": "12-18-2024",
+   "EXMPT_T": " ",
+   "FID": 5,
+   "LANDUSE": "GARAGE/PARKING SPACE",
+   "Name": "TESTOWNER FC3709 LLC",
+   "PIDN": "840-41-12-103.00",
+   "Ttl_G_D": 6.18
+  },
+  {
+   "ADDRESS": "2144 TEST ST",
+   "Dlnqn_D": "12-18-2024",
+   "EXMPT_T": "HOMESTEAD EXEMPTION",
+   "FID": 6,
+   "LANDUSE": "SINGLE FAMILY",
+   "Name": "TESTOWNER F9A047",
+   "PIDN": "055-31-15-008.00",
+   "Ttl_G_D": 4100.82
+  },
+  {
+   "ADDRESS": "4468 TEST ST",
+   "Dlnqn_D": "12-18-2024",
+   "EXMPT_T": " ",
+   "FID": 7,
+   "LANDUSE": "GARAGE/PARKING SPACE",
+   "Name": "TESTOWNER FC3709 LLC",
+   "PIDN": "840-41-12-104.00",
+   "Ttl_G_D": 6.18
+  },
+  {
+   "ADDRESS": "142 TEST ST",
+   "Dlnqn_D": "12-18-2024",
+   "EXMPT_T": " ",
+   "FID": 8,
+   "LANDUSE": "SINGLE FAMILY",
+   "Name": "TESTOWNER FABA6B",
+   "PIDN": "055-31-15-009.00",
+   "Ttl_G_D": 445.01
+  }
+ ],
+ "where": "(Ttl_G_D > 0)"
+}

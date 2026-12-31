@@ -188,7 +188,7 @@ def _of(out: list[tuple[str, dict[str, Any]]], table: str) -> list[dict[str, Any
 
 def test_config_and_registration() -> None:
     classes = {c.source_id: c for c in browserview_adapters()}
-    assert set(classes) == {SID, OSC, CUMB}
+    assert set(classes) == {SID, OSC, CUMB, "nj.salem.recorder_index"}
     cls = by_source_id(SID)
     assert issubclass(cls, NewVisionBrowserView)
     cfg = cls.config  # type: ignore[attr-defined]
