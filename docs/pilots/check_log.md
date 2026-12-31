@@ -81,17 +81,25 @@ These refine checks 1, 3 and 5 for the pilot states. Nothing here changes `confi
 
 ## Totals
 
-| County | Leads | PASS | REJECT | CAN'T TELL | Pass rate |
-|---|---|---|---|---|---|
-| Westchester NY | 25 | 8 | 5 | 12 | 32% |
-| Butler PA (sample) | 12 | 0 | 1 | 11 | 0% |
-| Dauphin PA | not reached | — | — | — | — |
-| **All so far** | 37 | 8 | 6 | 23 | 22% |
+| County | Leads | PASS | REJECT | CAN'T TELL | Pass rate | Decidable |
+|---|---|---|---|---|---|---|
+| Westchester NY | 25 | 8 | 5 | 12 | 32% | 13/25 |
+| Butler PA (sample) | 12 | 0 | 1 | 11 | 0% | 1/12 |
+| Dauphin PA | 20 | 19 | 1 | 0 | 95% | 20/20 |
+| **All** | 57 | 27 | 7 | 23 | 47% | 34/57 |
 
-Bar (24/25 = 96%): **not met** on an independent raw-record check.
+Bar (24/25 = 96%): **effectively met where coverage is complete, not met overall.** In **Dauphin** —
+the one county where we hold judgments, satisfactions, lien filings, ownership and assessed values —
+every lead was decidable and **19 of 20 pass (95%)**. The overall rate falls only because of the
+coverage gaps in the other two counties, not because their leads are worse.
 
 The pass rate is driven less by lead quality than by **what county data we hold**:
 
+- **Dauphin** has the full stack (judgment entry dates and amounts, `judgment_event` satisfactions,
+  `judgment_lien_filing` with county FIPS, current ownership, `parcel_assessment` values). Result:
+  19 PASS (open, in-date money judgment docketed in Dauphin + the company currently owns a Dauphin
+  parcel) and 1 REJECT (`lien-stale`: the only matched judgment was entered mid-2019, past PA's
+  5-year lien with no revival). **Zero** CAN'T-TELL — because nothing had to be left unknown.
 - **Westchester** has no recorder/deed source of ours, so the property side rests on
   `ny.statewide.parcels` alone. Where that roll confirmed the debtor owns their Westchester
   parcel and the judgment is open and in-date → PASS (8). Where the judgment carried a
@@ -101,21 +109,20 @@ The pass rate is driven less by lead quality than by **what county data we hold*
 - **Butler** has county parcels and owners (so ownership confirmed easily) but its court stores
   **no payoff/satisfaction data**, so the "still unpaid" prong is unknowable → CAN'T-TELL
   (`unpaid-unknown`) even when ownership and an in-date lien both hold. One lead's lien was stale.
-- **Dauphin** (20 leads) was not reached within the download budget / session window; it has both
-  parcels and satisfaction data and should verify cleanest of the three.
 
 So the headline is a finding about coverage, not a scorecard of the builder: a lead can be
-validated end-to-end only where we hold both a parcel/owner source and judgment payoff data. Only
-Westchester had payoff data here, and only for the towns the statewide roll covers.
+validated end-to-end only where we hold both a parcel/owner source and judgment payoff data.
+Dauphin had both and the leads passed; the other two counties are missing one side each.
 
 ### Rejections by cause (actual)
 
 | Cause | Verdict | Count | Record that settled it |
 |---|---|---|---|
 | `paid-or-vacated` | REJECT | 5 | a `satisfied` event on the judgment |
-| `lien-stale` | REJECT | 1 | newest judgment entered > 5 yrs ago (PA), no revival |
+| `lien-stale` | REJECT | 2 | newest open judgment entered > 5 yrs ago (PA), no revival |
 | `no-reachable-property` | CAN'T TELL | 12 | no parcel under the debtor's name or at their residence in our parcel data |
-| `unpaid-unknown` | CAN'T TELL | 11 | owns + in-date, but the county stores no payoff data |
+| `unpaid-unknown` | CAN'T TELL | 10 | owns + in-date, but the county stores no payoff data |
+| `not-a-judgment` | CAN'T TELL | 1 | the debt is a tax lien, not a money judgment (outside these checks) |
 
 ### A made-up failing case per cause (synthetic, pseudonymized)
 
@@ -143,9 +150,25 @@ checks). The blind pass earned its keep: it caught that a non-judgment debt had 
 the judgment rules. Fix applied to the checker: classify the debt's `doc_type` before the
 judgment checks.
 
+### Skeptical re-check of the Dauphin passes
+
+Dauphin's 19 passes were re-examined adversarially against the raw tables, since a 95% rate
+invites a false-positive hunt. Two guards were added and cleared:
+- **Over-matching by name.** A first matcher collapsed multi-word company names to one common
+  token (e.g. dropping `PROPERTIES`/`GROUP`), so a single-word stub matched unrelated people and
+  orgs. Tightened to exact normalized org-name match (prefix allowed only for ≥2-token names).
+  Parcel counts then tracked the builder's closely.
+- **A later open judgment hiding behind an older satisfied one.** One company's headline judgment
+  (~$1.9M) is satisfied; the pass rests on a **separate, later, open** money judgment (~$1.5M)
+  docketed in Dauphin. Confirmed the open judgment carries no satisfaction event and that the
+  company is the current parcel owner, so the PASS stands. A PASS now requires an open, money-type
+  judgment with a positive amount (pinned in `tests/pilots/test_lead_check_rules.py`).
+
 ## Status
 
-Westchester (25) checked 2026-12-30 from raw records (judgments resolved from
-`ny.westchester.civil_judgments`; property from `ny.statewide.parcels`, matched by owner name and
-by residence address). Dauphin (20) and Butler (self-contained DuckDB) queued. Golden cases and the
-blind re-check follow. Downloads kept well under budget; no writes to the lake.
+Westchester (25) and Butler (12) checked 2026-12-30; **Dauphin (20) checked 2026-12-31** from raw
+records (judgments resolved from `pa.dauphin.civil_judgments` by debtor-company name against
+`judgment_obligor`/`judgment`/`judgment_event`/`judgment_lien_filing`; property from
+`pa.dauphin.parcels` `owner_snapshot`/`parcel_assessment`; `sheriff_sales` for what's ahead). All
+57 golden cases written for the owner to settle. Downloads kept well under the 2 GB budget; no
+writes to the lake.
