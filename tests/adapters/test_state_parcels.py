@@ -1629,6 +1629,16 @@ def test_line_city_state_zip_forms_split_an_address_without_commas(tmp_path: Pat
     assert plain._address(a)["zip5"] is None  # opt-in only
 
 
+def test_padded_parcel_id_equals_the_form_the_tax_sale_list_prints(tmp_path: Path) -> None:
+    padded = {"padded": ["DIST", "PIN", "NUM"], "widths": [2, 4, 7]}
+    cfg = load_config(_cfg(tmp_path, fields={"parcel_id": padded, "owner1": "OWN"}))
+    adapter = adapter_for(cfg)()
+    assert {"DIST", "PIN", "NUM"} <= set(cfg.source_fields)
+    row = {"DIST": "2", "PIN": "5497", "NUM": 1}
+    assert adapter._get(row, "parcel_id") == "02-5497-0000001"
+    assert adapter._get({**row, "NUM": None}, "parcel_id") is None
+
+
 def test_undashed_parcel_id_equals_the_plain_form(tmp_path: Path) -> None:
     cfg = load_config(_cfg(tmp_path, fields={"parcel_id": {"undashed": "PIN"}, "owner1": "OWN"}))
     adapter = adapter_for(cfg)()

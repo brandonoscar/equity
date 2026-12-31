@@ -37,6 +37,7 @@ Inputs, as tables on the connection:
   cp_names(instrument_uid, role, k)
       role borrower, lender (either side of a MORTGAGE, RELEASE or LIEN), assignor, assignee,
       grantor or grantee
+  cp_suffix(instrument_uid, k, sfx)      optional: the suffix a borrower prints (JR, SR ...)
   cp_lots(instrument_uid, lot_uid)       lots, where a paper names them
   cp_cited(from_uid, to_uid)             citations from payoffs: both sides are settled
   cp_assigns(assignment_uid, mortgage_uid)  assignments that cite the loan
@@ -60,7 +61,7 @@ import yaml
 
 from equity.config import CONFIG_DIR
 from equity.matching.judgment_releases import JUDGMENT_TYPES, OTHER_LIENS
-from equity.matching.release_links import GENERIC, _mers, resolve
+from equity.matching.release_links import GENERIC, _mers, resolve, suffix_sql
 
 CONFIG = "county_payoffs.yaml"
 
@@ -99,7 +100,12 @@ mtg AS (SELECT * FROM cp_docs WHERE doc_type = 'MORTGAGE'
 b AS (SELECT n.instrument_uid, n.k, d.source_id, d.doc_type, d.recorded_on FROM cp_names n
       JOIN cp_docs d USING (instrument_uid)
       WHERE n.role = 'borrower' AND len(string_split(n.k, ' ')) >= 2),
-bs AS (SELECT instrument_uid, list(DISTINCT k ORDER BY k) AS ks FROM b GROUP BY 1),
+-- each borrower with the suffix it prints: PAT JR and PAT SR share a name key
+bs AS (SELECT b.instrument_uid,
+              list(DISTINCT b.k || '|' || coalesce(s.sfx, '')
+                   ORDER BY b.k || '|' || coalesce(s.sfx, '')) AS ks
+       FROM b LEFT JOIN cp_suffix s ON s.instrument_uid = b.instrument_uid AND s.k = b.k
+       GROUP BY 1),
 lots AS (SELECT instrument_uid, list(DISTINCT lot_uid) AS ls FROM cp_lots GROUP BY 1),
 pair AS (
     SELECT DISTINCT r.instrument_uid AS release_uid, m.instrument_uid AS mortgage_uid,
@@ -220,7 +226,10 @@ def settle(
 
 
 def link(con: duckdb.DuckDBPyConnection) -> None:
-    """Build cp_pair and cp_link from the cp_* input tables."""
+    """Build cp_pair and cp_link from the cp_* input tables (cp_suffix is optional)."""
+    con.execute(
+        "CREATE TEMP TABLE IF NOT EXISTS cp_suffix (instrument_uid VARCHAR, k VARCHAR, sfx VARCHAR)"
+    )
     con.execute(CANDIDATES_SQL)
     rows = settle(
         con.execute("SELECT release_uid, mortgage_uid, tie FROM cp_pair ORDER BY ALL").fetchall()
@@ -311,6 +320,10 @@ SELECT DISTINCT ip.instrument_uid,
 FROM {ip} ip JOIN cp_docs USING (instrument_uid) JOIN {party} p ON p.party_id = ip.party_id
 WHERE name_key(p.raw_name) <> '' AND ip.role IN
       {_in((*BORROWER_ROLES, *LENDER_ROLES, "assignor", "assignee", "grantor", "grantee"))};
+CREATE OR REPLACE TEMP TABLE cp_suffix AS
+SELECT DISTINCT ip.instrument_uid, name_key(p.raw_name) AS k, {suffix_sql("p.raw_name")} AS sfx
+FROM {ip} ip JOIN cp_docs USING (instrument_uid) JOIN {party} p ON p.party_id = ip.party_id
+WHERE ip.role IN {_in(BORROWER_ROLES)} AND {suffix_sql("p.raw_name")} <> '';
 CREATE OR REPLACE TEMP TABLE cp_cited AS
 SELECT DISTINCT r.from_uid, r.to_uid FROM {ref} r
 JOIN cp_docs d ON d.instrument_uid = r.from_uid AND d.doc_type = 'RELEASE'

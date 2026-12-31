@@ -1,0 +1,35 @@
+source_id: pa.allentown.parcels
+state: PA
+# City of Allentown (Lehigh County, PA) 'Tax Parcels Assessed 2026', the city's own layer, updated
+# December 2026: 35,093 parcels with the county PIN, owner, owner mailing address, property
+# address, land use, book and page and the county's assessed and appraised values. The city only:
+# Lehigh County's own parcel layer is limited to use in the county's domains and is not read
+# (docs/sources/blocked-alternatives.md).
+layer_url: https://services1.arcgis.com/WUqVDRuvIiIiH2Pl/arcgis/rest/services/Tax_Parcels_Assessed_2022/FeatureServer/0
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000
+min_interval_s: 1.0
+county: {constant: "077"}
+fields:
+  # '02-549684782238-0000001' (district, PIN, parcel number): how pa.lehigh.tax_sale_results
+  # writes it. The 704 rows without a district are left out.
+  parcel_id: {padded: [DIST, PIN, PARNUM], widths: [2, 12, 7]}
+  owner1: NAMOWN
+  mail_line1: AD1OWN
+  mail_city_state_zip: {join: [AD2OWN, ZIPOWN]}   # 'ALLENTOWN PA' + '18101-1234'
+  situs_line1: PROPERTYADDR
+  situs_city: {const: ALLENTOWN}
+  situs_state: {const: PA}
+  situs_zip: ZIP
+  land_use_code: LNDUSE
+  deed_book: BOOK
+  deed_page: PAGE
+extra_pii: [RDOWN, ADDRES]
+value_basis: "TAXASMT / TOTASMT (assessed) and TAXAPR / TOTAPR (appraised) are present; the item's title says 2026 but no field names the tax year, so no values are mapped."
+terms:
+  url: https://services1.arcgis.com/WUqVDRuvIiIiH2Pl/arcgis/rest/services/Tax_Parcels_Assessed_2022/FeatureServer
+  summary: "City of Allentown PA (ArcGIS Online owner AllentownPA) item 'Tax Parcels Assessed 2026', shared with everyone; no licence text or use restriction on the item or the service (read 2026-12-28). services1.arcgis.com/robots.txt answers 403 (RFC 9309: no rules). Free, no login."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

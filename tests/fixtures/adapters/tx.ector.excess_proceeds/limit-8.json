@@ -1,0 +1,61 @@
+{
+ "rows": [
+  {
+   "balance": "23,001.84",
+   "case_number": "A-21-02-0147-CV",
+   "disburse_date": "2/4/2027",
+   "party": "TESTOWNER 54B223",
+   "printed": "2026-12-21"
+  },
+  {
+   "balance": "13,758.44",
+   "case_number": "B-21-03-0338-CV",
+   "disburse_date": "10/3/2025",
+   "party": "TESTOWNER F7F41D",
+   "printed": "2026-12-21"
+  },
+  {
+   "balance": "13,487.00",
+   "case_number": "B-23-10-1109-CV",
+   "disburse_date": "5/6/2027",
+   "party": "TESTOWNER 9C7FEF",
+   "printed": "2026-12-21"
+  },
+  {
+   "balance": "847.82",
+   "case_number": "A-10,927-T",
+   "disburse_date": "2/2/2023",
+   "party": "TESTOWNER 7B185C",
+   "printed": "2026-12-21"
+  },
+  {
+   "balance": "22,689.80",
+   "case_number": "C-20-212-T",
+   "disburse_date": "2/1/2024",
+   "party": "TESTOWNER 7545AD",
+   "printed": "2026-12-21"
+  },
+  {
+   "balance": "11,288.82",
+   "case_number": "C-20-272-T",
+   "disburse_date": "11/1/2024",
+   "party": "TESTOWNER 305938",
+   "printed": "2026-12-21"
+  },
+  {
+   "balance": "9,065.68",
+   "case_number": "D-19-169-T",
+   "disburse_date": "5/6/2025",
+   "party": "TESTOWNER 23E724",
+   "printed": "2026-12-21"
+  },
+  {
+   "balance": "22,799.17",
+   "case_number": "A-22-497-T",
+   "disburse_date": "5/7/2026",
+   "party": "TESTOWNER 230CDB",
+   "printed": "2026-12-21"
+  }
+ ],
+ "url": "https://www.ectorcountytx.gov/DocumentCenter/View/3814"
+}

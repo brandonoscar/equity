@@ -148,7 +148,10 @@ categories:
     selectors:
       - rule: excess_proceeds_list
         kind: source_records
-        sources: ['*.excess_proceeds', '*.excess_funds']
+        sources: ['*.excess_proceeds', '*.excess_proceeds_20*', '*.excess_sales_proceeds',
+                  '*_excess_funds', '*.excess_funds', '*.surplus_funds',
+                  '*.surplus_checks', '*.tax_deed_surplus', '*.resale_excess',
+                  '*.tax_sale_surplus', '*.tax_sale_surplus_20*', '*.sheriff_sale_surplus']
     note: >-
       Lists published by the holder (county) only; rows often name the parcel, not the former
       owner. Each list row loads as a forced_sale; the derived facts on it

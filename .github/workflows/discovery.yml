@@ -21,7 +21,7 @@ env:
 jobs:
   discover:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60   # about 25 minutes: data.gov asks 10 seconds between requests
     env:
       SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
     steps:
@@ -42,6 +42,7 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if grep -q '^| 20' found.md; then
+          # the first line counts the new candidates: '... (12 of 340):'
+          if grep -Eq '\([1-9][0-9]* of [0-9]+\):$' found.md; then
             gh issue create --title "New sale/debt layer candidates $(date -u +%F)" --body-file found.md
           fi

@@ -52,7 +52,7 @@ def test_robots_disallow_blocks_request() -> None:
                    "https://a.test/": (200, b"ok")})  # fmt: skip
     c = client(net, FakeClock())
     assert c.get("https://a.test/public").content == b"ok"
-    with pytest.raises(AccessDenied):
+    with pytest.raises(AccessDenied, match="disallows"):
         c.get("https://a.test/private/x")
     assert net.calls.count("https://a.test/robots.txt") == 1  # cached per origin
 
@@ -83,7 +83,7 @@ def test_robots_status_conventions(status: int, allowed: bool) -> None:
 
 def test_unreachable_robots_means_disallow() -> None:
     net = FakeNet({"https://c.test/x": (200, b"ok")})  # robots.txt raises OSError
-    with pytest.raises(AccessDenied):
+    with pytest.raises(AccessDenied, match="could not be read"):  # no refusal: nobody answered
         client(net, FakeClock()).get("https://c.test/x")
     # tried three times before giving up; the page itself was never requested
     assert net.calls == ["https://c.test/robots.txt"] * 3
