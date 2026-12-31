@@ -202,6 +202,10 @@ class Store:
                        {"Content-Type": "application/json"})  # fmt: skip
 
 
+# Seconds the last push of a load waits before it asks again for a source another loader holds.
+LOCK_WAITS = (15.0, 45.0, 120.0)
+
+
 class LockedError(RuntimeError):
     """Another loader holds the source."""
 
@@ -232,9 +236,21 @@ class Guard:
         if self.checked and (now - self.checked).total_seconds() < source_lock.RECHECK:
             return
         note = self.src / LOCK
-        mine = source_lock.Lock(**json.loads(note.read_text())) if note.exists() else None
-        lock = source_lock.keep(self.store, self.src.name, self.holder, mine)
-        write_whole(note, lock.dump().decode())
+        before = note.read_text() if note.exists() else None
+        mine = source_lock.Lock(**json.loads(before)) if before else None
+
+        def remember(lock: source_lock.Lock) -> None:
+            write_whole(note, lock.dump().decode())
+
+        try:
+            lock = source_lock.keep(self.store, self.src.name, self.holder, mine, remember)
+        except LockedError:  # not ours: the note says again what it said
+            if before:
+                write_whole(note, before)
+            else:
+                note.unlink(missing_ok=True)
+            raise
+        remember(lock)
         self.checked = now
 
     def release(self) -> None:
@@ -257,6 +273,7 @@ class PushReport:
     # Storage has finished parts this copy lacks: no stored part of the source was replaced.
     behind: dict[str, list[str]] = field(default_factory=dict)
     locked: list[str] = field(default_factory=list)  # another loader holds these: not stored
+    refused: list[str] = field(default_factory=list)  # the names of those sources
 
 
 def _same(path: Path, size: int, stored: tuple[int, str | None] | None) -> bool:
@@ -625,6 +642,7 @@ def push(
                     _SourcePush(store, src, mirror, guard, done, remote, sent).run()
             except LockedError as exc:
                 done.locked.append(str(exc))
+                done.refused.append(src.name)
                 return done
             except BehindError as exc:
                 done.behind[src.name] = exc.names
@@ -649,6 +667,7 @@ def push(
             report.deleted.extend(done.deleted)
             report.behind |= done.behind
             report.locked.extend(done.locked)
+            report.refused.extend(done.refused)
     for src in held:
         _store_failure(store, src)
     if prune_finished:
@@ -1166,8 +1185,14 @@ def main(argv: list[str]) -> int:
     lake = Path(args.lake)
     holder = None
     if os.environ.get("LAKE_LOCKS") == "1":
+        from equity.source_lock import github_holder
+
         run = os.environ.get("GITHUB_RUN_ID")
-        holder = f"GitHub run {run}" if run else f"a load on {socket.gethostname()}"
+        holder = (
+            github_holder(os.environ.get("GITHUB_WORKFLOW", "?"), run,
+                          os.environ.get("GITHUB_RUN_ATTEMPT", "1"))
+            if run else f"a load on {socket.gethostname()}"
+        )  # fmt: skip
     if args.cmd == "pull-parts":
         print(f"pulled {pull_parts(store, lake, args.sources, args.tables)} parquet files")
         return 0
@@ -1187,8 +1212,11 @@ def main(argv: list[str]) -> int:
     if args.cmd == "pull-state":
         print(f"pulled {pull_state(store, lake, only)} state files")
         return 0
+    waits = [] if args.watch else list(LOCK_WAITS)  # a watch looks again by itself
+    behind = False
     while True:
         r = push(store, lake, args.prune_finished, only, args.mirror, holder, bool(args.watch))
+        behind = behind or bool(r.behind)
         print(f"uploaded {r.uploaded}, unchanged {r.unchanged}, too big {len(r.too_big)}, "
               f"pruned {r.pruned}, deleted {len(r.deleted)}", flush=True)  # fmt: skip
         for name in r.too_big:
@@ -1201,10 +1229,18 @@ def main(argv: list[str]) -> int:
             print(f"refresh not accepted, stored build kept: {' '.join(r.held)}", flush=True)
         for why in r.locked:
             print(f"not stored: {why}", flush=True)
+        if r.refused and waits:  # the other loader may only be adding a file: try those again
+            only = frozenset(r.refused)
+            store.sleep(waits.pop(0))
+            continue
         if not args.watch:
-            return 3 if r.behind else 1 if r.locked else 0
+            return 3 if behind else 1 if r.locked else 0
         time.sleep(args.watch)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1:]))
+    # Not this copy's main: source_lock imports equity.lake_sync, and its LockedError must be the
+    # one that push catches.
+    from equity.lake_sync import main as command
+
+    raise SystemExit(command(sys.argv[1:]))
