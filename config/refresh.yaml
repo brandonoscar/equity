@@ -25,7 +25,10 @@
 # the stored one (equity.refresh.refusal). may_shrink lists sources (patterns) where the smaller
 # build is right and the owner accepts it. A sale list needs no entry: it may shrink, and an
 # empty one is believed after three empty reads over two days.
-may_shrink: []
+# ny.nyc.tax_lien_sale: accepted by the owner 2026-12-31. It now holds one debt per lot and sale
+# year, not one per notice (264,142 -> 82,092 rows). Take it out once that build is stored: while
+# it is listed, an empty build of this source would be accepted too.
+may_shrink: [ny.nyc.tax_lien_sale]
 
 # Sources with a cadence below that the schedule leaves alone for now: their stored rows are not
 # rebuilt or polled until the owner turns them back on. Held 2026-12-28, until the second copy of
