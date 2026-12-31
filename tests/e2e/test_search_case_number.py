@@ -74,7 +74,8 @@ def test_a_federal_number_may_leave_out_the_judge(con: Any) -> None:
 
 
 @pytest.mark.parametrize("stored", ["26-34102-dwh7", "26-34102-T", "26-34102-13", "26-34102",
-                                    "26-34102-1-pgr", "26-34102-ABC-DEF"])  # fmt: skip
+                                    "26-34102-1-pgr", "26-34102-ABC-DEF", "26-34102-",
+                                    "1-26-34102-ess", "4:26-bk-34102", "2634102"])  # fmt: skip
 @pytest.mark.parametrize("typed", ["26-34102", "26-34102-xyz", "2634102"])
 def test_what_follows_a_federal_number_does_not_matter(con: Any, stored: str, typed: str) -> None:
     con.execute("UPDATE cases SET case_number = ? WHERE case_uid = 'b1'", [stored])
@@ -144,3 +145,33 @@ def test_with_no_obligors_named_the_whole_case_counts(con: Any) -> None:
     _judgments(con, ("c1", "j1", 900, []), ("c1", "j2", 50, []))
     owes = _owes(con, "50919-18")
     assert owes["c1-1"] == owes["c1-2"] == (2, 950) and owes["c1-0"] == (0, None)
+
+
+@pytest.mark.parametrize(("typed", "found"), [
+    ("1:19-cv-12", True), ("1:19-cv-00012-ABC", True), ("19-cv-12", True),
+    ("19-cv-00012", True), ("1:19cv00012", True), ("2:19-cv-00012", False),
+    ("1:19-cr-00012", False), ("1:20-cv-00012", False),
+])  # fmt: skip
+def test_office_kind_year_and_sequence_decide(con: Any, typed: str, found: bool) -> None:
+    con.execute("UPDATE cases SET case_number = '1:19-cv-12-ABC' WHERE case_uid = 'b1'")
+    assert bool(_found(con, typed)) is found
+
+
+def test_a_company_name_that_starts_like_a_number_is_a_name(con: Any) -> None:
+    con.execute("UPDATE cases SET case_number = '94-12345' WHERE case_uid = 'b1'")
+    con.execute("UPDATE names SET raw_name = '94-12345 TESTSTREET LLC', "
+                "name_key = name_key('94-12345 TESTSTREET LLC') WHERE party_id = 'p1'")  # fmt: skip
+    assert _found(con, "94-12345 TESTSTREET LLC") == [("exact", "p1")]
+
+
+def test_nobody_is_charged_with_a_judgment_that_names_others(con: Any) -> None:
+    """j1 and j2 name only one debtor: the other owes neither. A counterclaim's judgment names
+    the plaintiff, who then owes it. A judgment that names nobody counts for every debtor."""
+    _judgments(con, ("c1", "j1", 900, ["c1-1"]), ("c1", "j2", 50, ["c1-1"]))
+    owes = _owes(con, "50919-18")
+    assert (owes["c1-1"], owes["c1-2"], owes["c1-0"]) == ((2, 950), (0, None), (0, None))
+    _judgments(con, ("c1", "j3", 7, ["c1-0"]), ("c1", "j4", 1, []))
+    owes = _owes(con, "50919-18")
+    assert (owes["c1-1"], owes["c1-2"], owes["c1-0"]) == ((3, 951), (1, 1), (1, 7))
+    con.execute("DROP TABLE judgment_obligors")
+    assert _owes(con, "50919-18")["c1-2"] == (4, 958)
