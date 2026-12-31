@@ -15,15 +15,19 @@ own state's files, and a source is built alone in limited memory:
                             read, also every owner of its TX lots, wherever mailed
   _built/<RUN>.json         for each source the run builds: rows by state, or why there is none.
                             Only files named here are read, so an old one is never picked up,
-                            and only for sources a run reads and this run still builds.
+                            and only for sources a run still configured reads (the builder's
+                            entry first: a new run that sorts first does not lose a built
+                            source before its own build is stored).
 
 Each source is built by the first run that reads it, from the tables the weekly match has just
 downloaded, for the next week's runs. The first time, `build --from-storage` downloads them.
 
 A run adds the records that can meet one of its debtors (same building; same name and ZIP; same
 company in the county of the debt; each name of a joint, trust or alias name counts) to its owners,
-so every rule applies to them as to any owner. A county one of its own lists covers is read there
-already, so no record of it is added (two lists can hold one lot under two parcel ids).
+so every rule applies to them as to any owner. A lot one of its own lists holds (the same parcel
+id, or the same property street line and ZIP: two lists can hold one lot under two parcel ids) is
+read there already, so it is not added again; the rest of its county is (a city roll does not
+cover its county).
 Without the lookup a run stops: it used to go on and find none of this property, silently.
 
     uv run python -m equity.matching.crossstate build --run AZ-PIMA --out DIR [--from-storage]
@@ -104,7 +108,8 @@ ZIP_STATES = (
 )
 
 
-# Spelled-out names some rolls print in place of the code: their ZIP says the state, as for none.
+# Spelled-out names and the old (pre-USPS) abbreviations some rolls print in place of the code:
+# their ZIP says the state, as for none. Compared by letters only ("N.Y." is NY, "W. VA." WVA).
 STATE_NAMES = (
     "ALABAMA, ALASKA, ARIZONA, ARKANSAS, CALIFORNIA, COLORADO, CONNECTICUT, DELAWARE, "
     "DISTRICT OF COLUMBIA, FLORIDA, GEORGIA, HAWAII, IDAHO, ILLINOIS, INDIANA, IOWA, KANSAS, "
@@ -112,7 +117,10 @@ STATE_NAMES = (
     "MISSOURI, MONTANA, NEBRASKA, NEVADA, NEW HAMPSHIRE, NEW JERSEY, NEW MEXICO, NEW YORK, "
     "NORTH CAROLINA, NORTH DAKOTA, OHIO, OKLAHOMA, OREGON, PENNSYLVANIA, RHODE ISLAND, "
     "SOUTH CAROLINA, SOUTH DAKOTA, TENNESSEE, TEXAS, UTAH, VERMONT, VIRGINIA, WASHINGTON, "
-    "WEST VIRGINIA, WISCONSIN, WYOMING"
+    "WEST VIRGINIA, WISCONSIN, WYOMING, "
+    "ALA, ARIZ, ARK, CAL, CALIF, COLO, CONN, DEL, FLA, ILL, IND, KAN, KANS, MASS, MICH, MINN, "
+    "MISS, MONT, NEB, NEBR, NEV, N MEX, N DAK, S DAK, OKLA, ORE, OREG, PENN, PENNA, TENN, TEX, "
+    "WASH, W VA, WIS, WISC, WYO"
 )
 
 
@@ -139,13 +147,13 @@ WITH worth AS (
            sa.line1 AS situs_line1, sa.city AS situs_city, sa.zip5 AS situs_zip5,
            -- No state printed, or a state's name: the ZIP's. Anything else printed (TO for
            -- Tokyo, ON for Ontario) is abroad, whatever its postal code looks like.
-           coalesce(ms.abbr, CASE WHEN trim(coalesce(m.state, '')) = '' OR sn.name IS NOT NULL
+           coalesce(ms.abbr, CASE WHEN letters(m.state) = '' OR sn.name IS NOT NULL
                                   THEN z.state END) AS mail_state
     FROM snap s JOIN x_party p USING (party_id)
     JOIN x_state st ON st.fips = left(s.parcel_uid, 2)
     LEFT JOIN x_addr m ON m.address_id = p.address_id
-    LEFT JOIN x_state ms ON ms.abbr = upper(trim(m.state))
-    LEFT JOIN x_state_name sn ON sn.name = upper(trim(m.state))
+    LEFT JOIN x_state ms ON ms.abbr = letters(m.state)
+    LEFT JOIN x_state_name sn ON sn.name = letters(m.state)
     LEFT JOIN x_zip z ON z.zip3 = left(m.zip5, 3)
     LEFT JOIN x_parcel pc ON pc.parcel_uid = s.parcel_uid
     LEFT JOIN x_addr sa ON sa.address_id = pc.situs_address_id
@@ -179,9 +187,11 @@ def build_source(
         con.executemany("INSERT INTO x_state VALUES (?, ?)", _states())
         con.execute("CREATE TEMP TABLE x_zip (zip3 VARCHAR, state VARCHAR)")
         con.executemany("INSERT INTO x_zip VALUES (?, ?)", sorted(zip_states().items()))
+        con.execute("CREATE TEMP MACRO letters(s) AS"
+                    " regexp_replace(upper(coalesce(s, '')), '[^A-Z]', '', 'g')")  # fmt: skip
         con.execute("CREATE TEMP TABLE x_state_name (name VARCHAR)")
         names = [[n] for n in STATE_NAMES.split(", ")]
-        con.executemany("INSERT INTO x_state_name VALUES (?)", names)
+        con.executemany("INSERT INTO x_state_name VALUES (letters(?))", names)
         total = con.execute("SELECT count(*) FROM x_snap").fetchone()
         slices = 1 + (total[0] if total else 0) // SLICE_ROWS
         in_state = in_state_too(source) if in_state is None else in_state
@@ -208,11 +218,12 @@ def build(
 ) -> dict[str, Any]:  # fmt: skip
     """Build the files of the sources `run` is the builder of, one source at a time, and write its
     manifest last. With a store, each source is downloaded first and deleted after. A source that
-    is not whole keeps the entry (and stored files) it has in `before`, last week's lookup."""
+    is not whole keeps the entry (and stored files) it has in `before`, last week's lookup, and
+    "built": true when that was a whole build with no rows to store (so not one never built)."""
     from equity.matching.run_gate import absent
 
     out.mkdir(parents=True, exist_ok=True)
-    old = _manifest(before, run) if before else {}
+    old = entries(before) if before and any((before / "_built").glob("*.json")) else {}
     done: dict[str, Any] = {}
     for source in built_by(run) if sources is None else sources:
         if store is not None:
@@ -221,7 +232,10 @@ def build(
         if why is None:
             done[source] = {"rows": build_source(lake, source, out)}
         else:
-            done[source] = {**old.get(source, {"rows": {}}), "not_built": why}
+            was = old.get(source, {"rows": {}})
+            done[source] = {**was, "not_built": why}
+            if source in old and "not_built" not in was and not was["rows"]:
+                done[source]["built"] = True
         if store is not None:
             shutil.rmtree(lake / source, ignore_errors=True)
     path = out / "_built" / f"{run}.json"
@@ -230,22 +244,20 @@ def build(
     return done
 
 
-def _manifest(folder: Path, run: str) -> dict[str, Any]:
-    path = folder / "_built" / f"{run}.json"
-    found: dict[str, Any] = json.loads(path.read_text()) if path.exists() else {}
-    return found
-
-
 def entries(folder: Path) -> dict[str, Any]:
     """{source: its manifest entry} of a lookup. Raises when there is no lookup. An entry counts
-    only while some run reads its source and the manifest's run is still the one that builds it:
-    a run renamed, split or taken out leaves its old manifest behind."""
+    only while the manifest's run is still configured and still reads its source (a run renamed,
+    split or taken out leaves its old manifest behind). Of several, the earliest reading run's:
+    the builder's, or, until a new builder's manifest is stored, the one that built it before."""
     found: dict[str, Any] = {}
+    rank: dict[str, int] = {}
     paths = sorted((folder / "_built").glob("*.json"))
     reading = _runs_reading()
     for path in paths:
-        found |= {s: e for s, e in json.loads(path.read_text()).items()
-                  if reading.get(s, [""])[0] == path.stem}  # fmt: skip
+        for s, e in json.loads(path.read_text()).items():
+            runs = reading.get(s, [])
+            if path.stem in runs and runs.index(path.stem) < rank.get(s, len(runs)):
+                found[s], rank[s] = e, runs.index(path.stem)
     if not paths:
         raise FileNotFoundError(
             f"no owner lookup in {folder}: property in other counties and states would be missed. "
@@ -317,10 +329,13 @@ SELECT DISTINCT 'org:' || org_name_norm || '|' || p FROM (
     SELECT org_name_norm, unnest([zip5, county]) AS p FROM named
     WHERE party_kind = 'org' AND org_name_norm <> '')
 WHERE p IS NOT NULL;
--- Counties the run's own lists cover: their lots are read there, maybe under other parcel ids.
-CREATE TEMP TABLE xs_own_county AS
-SELECT DISTINCT left(parcel_uid, 5) AS county FROM o_parcel WHERE parcel_uid IS NOT NULL
-UNION SELECT DISTINCT left(parcel_uid, 5) FROM owners WHERE parcel_uid IS NOT NULL;
+-- Lots the run's own lists hold, read there already, maybe under another parcel id (the same
+-- property street line and ZIP). The rest of their county is not read there (a city roll).
+CREATE TEMP TABLE xs_own_lot AS
+SELECT DISTINCT parcel_uid FROM o_parcel WHERE parcel_uid IS NOT NULL
+UNION SELECT DISTINCT parcel_uid FROM owners WHERE parcel_uid IS NOT NULL;
+CREATE TEMP TABLE xs_own_situs AS
+SELECT DISTINCT situs_key FROM owners WHERE situs_key IS NOT NULL;
 CREATE TEMP TABLE xs_rows AS
 SELECT DISTINCT x.* EXCLUDE (k_name, k_org),
        'xs:' || md5(concat_ws('|', line1, city, zip5)) AS mail_id,
@@ -329,7 +344,8 @@ FROM (SELECT *, name_key AS k_name, org_name_norm AS k_org FROM xs_keys
       UNION ALL  -- and under each name of a joint, trust or alias owner name
       SELECT x.*, name_key(v.variant), v.org_name_norm
       FROM xs_keys x JOIN xs_owner_variant v ON v.raw_name = x.raw_name) x
-WHERE left(parcel_uid, 5) NOT IN (SELECT county FROM xs_own_county)
+WHERE parcel_uid NOT IN (SELECT parcel_uid FROM xs_own_lot)
+  AND (situs_key IS NULL OR situs_key NOT IN (SELECT situs_key FROM xs_own_situs))
   AND (mail_key IN (SELECT k FROM xs_debtor) OR situs_key IN (SELECT k FROM xs_debtor)
    OR mail_base IN (SELECT k FROM xs_debtor) OR situs_base IN (SELECT k FROM xs_debtor)
    OR 'person:' || k_name || '|' || zip5 IN (SELECT k FROM xs_debtor)
@@ -379,17 +395,19 @@ def load(con: duckdb.DuckDBPyConnection, folder: Path, state: str, own: list[str
     for statement in LOAD_SQL.split(";\n"):
         if statement.strip():
             con.execute(statement, {"state": state} if "$state" in statement else None)
-    for table in ("xs_keys", "xs_debtor", "xs_rows", "xs_own_county", "xs_debtor_variant",
-                  "xs_owner_variant"):  # fmt: skip
+    for table in ("xs_keys", "xs_debtor", "xs_rows", "xs_own_lot", "xs_own_situs",
+                  "xs_debtor_variant", "xs_owner_variant"):  # fmt: skip
         con.execute(f"DROP TABLE {table}")
 
 
 def coverage(folder: Path) -> dict[str, Any]:
     """What the lookup holds, for the run's summary: sources built, sources with no whole load,
     and owner sources never in it (the gate holds a run on those): no run has built them yet, or
-    every build so far found them not whole, so no row of theirs was ever stored."""
+    every build so far found them not whole, so no row of theirs was ever stored. One once built
+    whole with no row to store ("built") is in it."""
     found = entries(folder)
-    never = {s for s, e in found.items() if "not_built" in e and not e["rows"]}
+    never = {s for s, e in found.items()
+             if "not_built" in e and not e["rows"] and not e.get("built")}  # fmt: skip
     return {
         "sources": len(found),
         "not_built": sorted(s for s, e in found.items() if "not_built" in e),

@@ -161,6 +161,8 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
   person_of.parquet debtor party -> person (several rows for a party that names several people)
   run_debts.parquet digests of the run's debts, for the next run to compare with
                     (see .explain_changes)
+  run_owners.parquet digests of the matched parcels and the owner lists holding each, for the
+                    next run's gate (see .explain_changes)
   same_name.parquet people kept apart although they share a full name, because a record gives no
                     street address or the suffixes differ: "same name, not confirmed"
                     (see .identity)
@@ -2149,7 +2151,7 @@ def run(
     out.mkdir(parents=True, exist_ok=True)
     spooled = tempfile.TemporaryDirectory(dir=out, prefix=".spool-")
     folder = Path(spooled.name)
-    inputs = explain_changes.record(con, out)
+    inputs = explain_changes.record(con, out, lake, owner_sources)
     with step(con, "spool"):
         spool(con, folder, *MATCH_TABLES)
         compact(con, folder)
