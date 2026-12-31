@@ -583,6 +583,20 @@ def build() -> tuple[World, list[dict[str, Any]]]:
         "unverifiable",
     )
 
+    # lot 40: the same two notices as the source writes them since its version 2, one debt
+    w.parcel(NYC_PARCELS, nyc(40), "TESTOWNER LOT40", "36061", situs=nyc_zip)
+    w.doc(ACRIS, "LOT40-M", "MORTGAGE", "2015-01-01", [("borrower", "TESTOWNER LOT40"),
+          ("lender", "TESTBANK ONE NA")], [nyc(40)], raw="MTGE")  # fmt: skip
+    w.doc(LIEN_SALE, "2024-40", "TAX_LIEN_STATE", "2024-02-01", [], [nyc(40)], raw="30 Day Notice")
+    case(
+        "nyc-lienorder-lien-sale-one-debt",
+        "lien_order",
+        {"bbl": lot(40)},
+        {"order": [{"document_id": "LOT40-M", "kind": "MTGE"}]},
+        "NYC: one unpaid tax listed once, outside the recorded truth",
+        "unverifiable",
+    )
+
     # lot 32: a sold tax lien as the ACRIS reload loads it (TLS a tax lien, DTL a partial
     # release of its own lot), discharged by its DTL; the stack still lists it
     w.parcel(NYC_PARCELS, nyc(32), "TESTOWNER LOT32", "36061", situs=nyc_zip)

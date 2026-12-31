@@ -335,19 +335,26 @@ def _money(amount: Any, sep: str = " ") -> str:
 def tax_sales(con: duckdb.DuckDBPyConnection, parcels: Iterable[str], why: str = ""
               ) -> dict[str, str]:  # fmt: skip
     """The tax-sale stages (tax_sale_events) of these parcels, as sale items. The key leaves
-    the date out, so a list re-read with a new date is not new."""
+    the date out, so a list re-read with a new date is not new. A record's later stages of one
+    event (New York City's lien sale notices, one debt) are each their own item, by status."""
     uids = sorted(set(parcels))
     items: dict[str, str] = {}
+    first: dict[str, str] = {}
     if not uids:
         return items
     for r in _rows(con, f"""
         SELECT source_id, parcel_uid, record_key, event, event_date, tax_year, amount,
                certificate_no, status_raw FROM tax_sale_events
-        WHERE parcel_uid IN {_in(uids)}""", []):  # noqa: S608  # fmt: skip
+        WHERE parcel_uid IN {_in(uids)}
+        ORDER BY event_date NULLS FIRST, status_raw""", []):  # noqa: S608  # fmt: skip
         extra = [x for x in (f"tax year {r['tax_year']}" if r["tax_year"] else "",
                              f"certificate {r['certificate_no']}" if r["certificate_no"] else "",
                              f"'{r['status_raw']}'" if r["status_raw"] else "") if x]  # fmt: skip
-        items[f"sale:tse:{r['source_id']}:{r['parcel_uid']}:{r['record_key']}:{r['event']}"] = (
+        key = f"sale:tse:{r['source_id']}:{r['parcel_uid']}:{r['record_key']}:{r['event']}"
+        status = str(r["status_raw"] or "")
+        if first.setdefault(key, status) != status:
+            key += f":{status}"
+        items[key] = (
             f"{LABELS['sale']} {r['source_id']}: tax sale {r['event']} {r['event_date']} on "
             f"{r['parcel_uid']}{_money(r['amount'])}"
             + (f" ({', '.join(extra)})" if extra else "")

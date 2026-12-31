@@ -1,0 +1,47 @@
+source_id: ar.cosl.excess_proceeds
+state: AR
+# Arkansas Commissioner of State Lands 'Available Excess Proceeds' (one workbook for all 75
+# counties): what a tax-delinquent parcel sold for above the taxes, penalties and costs, held
+# for the record owner at the time of sale. The owner may claim it from one year after the
+# sale, and for two years; then it goes back to the county. County (its first four letters),
+# parcel, tax year, legal description, owner and mailing address, amount, deed date and the
+# lienholders the Commissioner found. The money is owed to former owners, so each row is OTHER
+# with each '%'-separated owner as role 'other' (a possible claimant, not a debtor);
+# lienholders, who may claim first, are kept in the raw row. The parcel number is the county's,
+# as in ar.statewide.parcels. The code before the parcel is the Commissioner's own.
+api: xlsx
+url: https://www.cosl.org/excessproceeds.xlsx
+date_field: deeddate
+uid: [county, parcel, year]
+doc_type: OTHER
+doc_type_raw: Arkansas Commissioner of State Lands tax sale excess proceeds
+amount: amount
+positive_amount: true
+surplus: {sale_type: tax_deed, holder: state, held_on: deeddate}
+parties:
+  - {role: other, name: ownername, split: "%", cut_at: [" C/O ", " ATTN"],
+     address: {line1: [address1, address2, address3], city: city, state: state, zip: zip}}
+  - {role: other, const: Arkansas Commissioner of State Lands, person_names: false}
+parcel: {kind: pin, field: parcel}
+county_name_field: county
+county_aliases: {
+  ARKA: Arkansas, ASHL: Ashley, BAXT: Baxter, BENT: Benton, BOON: Boone, BRAD: Bradley,
+  CALH: Calhoun, CARR: Carroll, CHIC: Chicot, CLAR: Clark, CLAY: Clay, CLEB: Cleburne,
+  CLEV: Cleveland, COLU: Columbia, CONW: Conway, CRAI: Craighead, CRAW: Crawford,
+  CRIT: Crittenden, CROS: Cross, DALL: Dallas, DESH: Desha, DREW: Drew, FAUL: Faulkner,
+  FRAN: Franklin, FULT: Fulton, GARL: Garland, GRAN: Grant, GREE: Greene, HEMP: Hempstead,
+  HOT: Hot Spring, HOWA: Howard, INDE: Independence, IZAR: Izard, JACK: Jackson, JEFF: Jefferson,
+  JOHN: Johnson, LAFA: Lafayette, LAWR: Lawrence, LEE: Lee, LINC: Lincoln, LITT: Little River,
+  LOGA: Logan, LONO: Lonoke, MADI: Madison, MARI: Marion, MILL: Miller, MISS: Mississippi,
+  MONR: Monroe, MONT: Montgomery, NEVA: Nevada, NEWT: Newton, OUAC: Ouachita, PERR: Perry,
+  PHIL: Phillips, PIKE: Pike, POIN: Poinsett, POLK: Polk, POPE: Pope, PRAI: Prairie,
+  PULA: Pulaski, RAND: Randolph, SALI: Saline, SCOT: Scott, SEAR: Searcy, SEBA: Sebastian,
+  SEVI: Sevier, SHAR: Sharp, STFR: St. Francis, STON: Stone, UNIO: Union, VAN: Van Buren,
+  WASH: Washington, WHIT: White, WOOD: Woodruff, YELL: Yell}
+extra_pii: [liens, legal]
+terms:
+  url: https://www.cosl.org/Home/Policies
+  summary: "Arkansas Commissioner of State Lands excess proceeds workbook, a free public download linked from the Available Excess Proceeds page, no login, CAPTCHA or fee. The site's Disclaimer Notice covers accuracy and liability only; nothing on automated access, bulk download, reuse or commercial use (read 2026-12-23). www.cosl.org/robots.txt answers 404, which means no rules (docs/ops/robots_policy.md)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
