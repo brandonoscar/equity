@@ -278,7 +278,7 @@ def start(source_id: str, lake: Path, fresh: list[dict[str, str]], now: datetime
     _note(src, len(old), [p for p in found.new if p not in new])
     began(lake, source_id).unlink(missing_ok=True)
     again = [i for i in tail(old, reread_days) if _is_here(src, i)]
-    again.sort(key=lambda i: -_marker_rows(src, i))  # the build asks for the first one first
+    again = _ordinary_first(src, again)
     if again:
         aside.mkdir(parents=True)
         write_whole(aside / "_of.json", json.dumps(again))
@@ -288,6 +288,16 @@ def start(source_id: str, lake: Path, fresh: list[dict[str, str]], now: datetime
     write_whole(src / PLAN, json.dumps([*old, *new], indent=1))
     more = f", {len(found.new) - len(new)} left for later runs" if len(found.new) > len(new) else ""
     return f"{len(new)} new partitions{more}, {len(again)} read again"
+
+
+def _ordinary_first(src: Path, parts: list[int]) -> list[int]:
+    """These finished parts, first one that has a usual number of documents: the build asks for
+    it before the new days, to see whether the site still answers."""
+    full = sorted((i for i in parts if _marker_rows(src, i)), key=lambda i: _marker_rows(src, i))
+    if not full:
+        return parts
+    middle = full[len(full) // 2]
+    return [middle, *(i for i in parts if i != middle)]
 
 
 def _is_here(src: Path, i: int) -> bool:
@@ -333,16 +343,20 @@ def _tried(src: Path) -> list[dict[str, str]]:
     return out
 
 
-def _tried_now(src: Path, plan: list[dict[str, str]], unread: list[int]) -> list[dict[str, str]]:
-    """Of the unread new days those this build asked for: the ones it noted, and the one it was
-    at when it was stopped."""
+def _tried_now(
+    src: Path, plan: list[dict[str, str]], unread: list[int], read: list[int]
+) -> list[dict[str, str]]:
+    """Of the unread new days those this build asked for in vain: the ones it noted, and the one
+    it was at when it ended without having read any. (After others it may only have run out of
+    time: that day is the first of the next run.)"""
     if not unread or not began(src.parent, src.name).exists():
         return []
     noted: set[int] = set()
     with contextlib.suppress(FileNotFoundError, ValueError):
         noted = {int(x["part"]) for x in json.loads((src / "_quality" / "left.json").read_text())}
     never = [i for i in unread if i not in noted]
-    return [plan[i] for i in unread if i in noted or i in never[:1]]
+    blocked = [] if read else never[:1]
+    return [plan[i] for i in unread if i in noted or i in blocked]
 
 
 def _left_before(src: Path) -> list[dict[str, str]]:
@@ -371,7 +385,7 @@ def settle(src: Path, today: date) -> Settled | None:
     plan = json.loads((src / PLAN).read_text())
     read = [i for i in range(old, len(plan)) if (src / "_parts" / f"{i:05d}.json").exists()]
     left = [plan[i] for i in range(old, len(plan)) if i not in read]
-    tried = _tried_now(src, plan, [i for i in range(old, len(plan)) if i not in read])
+    tried = _tried_now(src, plan, [i for i in range(old, len(plan)) if i not in read], read)
     left += [p for p in _left_before(src) if p not in plan]
     tried += [p for p in _tried(src) if p in left and p not in tried]
     had_a_turn = began(src.parent, src.name).exists()
