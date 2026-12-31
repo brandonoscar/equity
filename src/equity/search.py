@@ -992,6 +992,8 @@ def _addr_text(r: dict[str, Any]) -> str:
 def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
     """Everything the catalog links to one party: parcels (with situs and latest value),
     documents and debts, court cases, business roles, and same-name parties elsewhere."""
+    from equity import owner_dates
+
     if restricted_ref(ref):  # a restricted debt kind: a parcel's lien list only
         return None
     source_id, _, party_id = ref.partition(":")
@@ -1010,6 +1012,7 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
                     if r["source_id"] == source_id), None)  # fmt: skip
         rec = rec or {}
         e.parcels.append({"parcel_uid": o["parcel_uid"], "observed_on": o["observed_on"],
+                          **owner_dates.field(source_id, o["parcel_uid"][:5]),
                           **{k: rec.get(k) for k in (
                               "land_use_desc", "zoning", "tax_year", "appraised_total",
                               "assessed_value", "homestead", "situs_line1", "situs_city",
@@ -1474,10 +1477,12 @@ def show_parcel(
     `chain` is each source's chain of title from its deeds (equity.chain_of_title): the
     periods, the holders with an open period, the sole-owner windows and the chain facts;
     with as_of, `as_of.chain_owners` are the holders by the chain on that date (absent when
-    the chain names nobody then). `context` is the parcel's context (equity.parcel_context):
+    the chain names nobody then). An owner on a list whose own date is older than its
+    observed_on carries that date as `owners_as_of` (equity.owner_dates), here and in show.
+    `context` is the parcel's context (equity.parcel_context):
     rental registry, short-term rental and permit listings by kind, and the `nearest` other
     parcels by point (k from config/parcel_context.yaml, or `nearest`) with their owners."""
-    from equity import parcel_context
+    from equity import owner_dates, parcel_context
 
     found = _parcel_records(con, parcel)
     uids = {r["parcel_uid"] for r in found}
@@ -1519,6 +1524,7 @@ def show_parcel(
                       "ref": f"{o['source_id']}:{o['party_id']}",
                       "raw_name": who.get((o["source_id"], o["party_id"])),
                       "observed_on": o["observed_on"],
+                      **owner_dates.field(o["source_id"], o["parcel_uid"][:5]),
                       "trust_facts": trust_rows(who.get((o["source_id"], o["party_id"])))}
                      for o in owner_rows),
                     key=lambda o: (str(o["raw_name"]), o["ref"]))  # fmt: skip
@@ -1738,6 +1744,8 @@ def owners_as_of(
     that date and not superseded by then (owners + owner_history), and the grantees of the
     last DEED recorded on or before it. A snapshot first observed after `when` says nothing
     about that date; when neither applies the answer is empty, not a guess."""
+    from equity import owner_dates
+
     snaps = _rows(con, f"""
         SELECT o.parcel_uid, o.source_id || ':' || o.party_id AS ref, n.raw_name,
                o.observed_on, NULL::TIMESTAMPTZ AS superseded_at
@@ -1763,6 +1771,7 @@ def owners_as_of(
     """, [when])  # noqa: S608  # fmt: skip
     out: dict[str, dict[str, Any]] = {}
     for r in snaps:
+        r.update(owner_dates.field(r["ref"].split(":", 1)[0], r["parcel_uid"][:5]))
         out.setdefault(r.pop("parcel_uid"), {}).setdefault("snapshot_owners", []).append(r)
     for r in deeds:
         out.setdefault(r.pop("parcel_uid"), {})["last_deed"] = r

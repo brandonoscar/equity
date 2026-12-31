@@ -601,7 +601,7 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `grantee_shares_surname` | deed | yes/no | a person grantee has a grantor's last name |
 | `grantor_holds_grantee_registry_role` | deed | text | the registry role (member, manager, officer, organizer, agent) a grantor holds in a company grantee on the deed date; no row when none |
 | `grantee_company_age_days` | deed | number | days from a company grantee's registry formation date to the deed's recording date |
-| `grantor_still_mailing_address` | deed | yes/no | after the deed, the parcel's tax mailing address is still the grantor's |
+| `grantor_still_mailing_address` | deed | yes/no | after the deed, the parcel's tax mailing address is still the grantor's. A list of `config/owner_list_dates.yaml` counts from its own date, so one made before the deed gives no row |
 
 ### Liens, ownership and sales
 | Fact | Subject | Value | Definition |
@@ -1096,7 +1096,10 @@ each computation in full). Points the one-line definitions above leave open:
   defendant, when the names agree (a person name key of two or more words, or the same
   organization name) and the deed is tied to them one of two ways, which the rule id names:
   `.matched_parcel` (the debtor is auto-matched to the deed's parcel) or `.same_county` (the
-  parcel is in the debt's or case's county).
+  parcel is in the debt's or case's county). The federal civil file prints the plaintiff's
+  county, so its judgments and cases have one here only where the printed plaintiff is the United
+  States: the county is then the defendant's. A suit by an agency in its own name (EEOC, SEC) or
+  under the Miller Act (nature of suit 130) has none.
 - **A judgment** is a debt whose source's kind has `legal_form = court_judgment`.
 - **Residential** and **name order** (for surnames) come from written code tables per
   source, `config/derived_facts.yaml`; a source not listed gives no rows for those facts.

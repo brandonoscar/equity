@@ -19,6 +19,19 @@ What each part is, and where it comes from (exact rules, no AI):
 | Statutes | the enforcement clock (`config/sol.yaml`: approved with a statute and a confirmer), each drafted rule (`config/state_rules_proposed.yaml`: approved only with `approved_by`, none today), the proposed homestead exemption (`verified`). The page lists the rules used or flagged; the JSON lists all | `claim_package.statutes` |
 | Documents to order | the judgment, any abstract, each assignment, an unrecorded assignment where the chain has a gap, the case file or full docket, proof of service when not checked, each release, a title search per parcel | `claim_package.documents_to_order` |
 
+## Owner lists older than the day we read them
+
+`observed_on` is the day we read an owner list. Some published lists describe the owners of a
+year or more before. `config/owner_list_dates.yaml` gives each of those lists its own date and
+what in the source says so. The packet and the title report print both (`read 2026-12-23,
+owners as of 2023-07`) and the reason under "Data dates"; `--show` and `--parcel` print
+`owners_as_of` beside `observed_on`; the judgment sheet and the fact sheet name it among what is
+not known. A sale recorded after the list's own date may be missing from it, so
+`debtor_still_listed` and `grantor_still_mailing_address` count from that date. No owner is left
+out and nothing stored changes. A list that is not in the file has no known date of its own,
+which does not say it is current.
+Code: `owner_dates.py`.
+
 ## One ledger
 
 `equity.deal_ledger` (paid, spent, collected, task, done, void) now writes into

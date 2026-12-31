@@ -104,9 +104,12 @@ that names a parcel but no debtor gets the stand-in debtor "owner-of:<parcel_uid
                             that parcel is in the owner source; no name match needed -> auto
 Any debtor whose lien or judgment names a county (and every run uses this rule):
   org_name_county           same org_name, and the debtor's county is the parcel's county
-                            -> review (no address to confirm it is the same business)
-With court_sources (court judgments, e.g. the federal IDB, whose parties carry a county but
-no address, and whose people are surnames only), a judgment's debtors join the debtors: the
+                            -> review (no address to confirm it is the same business). A
+                            federal civil judgment's county is its plaintiff's, unless the
+                            plaintiff is the United States: only then is it the debtor's
+                            (IDB_COUNTY_SQL)
+With court_sources (court judgments, e.g. the federal IDB, whose parties carry no address,
+and whose people are surnames only), a judgment's debtors join the debtors: the
 parties it names as owing it (judgment_obligor; judgment_debtor 'named'), and only for a
 judgment whose source names none, the debtor parties of its case (judgment_debtor
 'cant_tell': which of them it is against is not said). A docket-name source among them
@@ -850,7 +853,8 @@ def _debtor_name_variants(con: duckdb.DuckDBPyConnection) -> None:
 def _court_debtors(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> None:
     """Debtor parties of court judgments in the owners' counties or states (the judgment's
     jurisdiction is a county FIPS when the court record names one, else a state FIPS, as in
-    EPA ICIS; state-level debtors can match only by address, never by org_name_county).
+    EPA ICIS; state-level debtors can match only by address, never by org_name_county; a
+    federal civil judgment's county is usually its plaintiff's: see IDB_COUNTY_SQL).
     A judgment is owed by the parties it names as owing it (judgment_obligor), judgment_debtor
     'named'; a case with several debtors can hold a judgment against each. Only for a judgment
     whose source names none, its case's debtors owe it, judgment_debtor 'cant_tell': the
@@ -971,6 +975,42 @@ SELECT instrument_uid, any_value(parcel_uid) FROM (
     FROM same_place sp JOIN o_parcel pc ON pc.situs_address_id = sp.address_id)
 GROUP BY instrument_uid HAVING count(*) = 1;
 """
+# The federal civil case file (FJC IDB): CourtListener's copy of it and the FJC's own.
+IDB_COURTS = ("us.fjc.idb.civil_judgments", "us.fjc.idb.direct.civil_judgments")
+# The United States' own printed name in it: its name_keys, as the file prints, shortens and
+# cuts them. "US BANK" and the like have other keys.
+UNITED_STATES_KEYS = (
+    "AMERICA STATES UNITED", "STATES UNITED", "USA", "A S U", "US", "S U", "AMERICA US",
+    "AMERICA S U", "AMERIC STATES UNITED", "AMER STATES UNITED", "AME STATES UNITED",
+    "AM STATES UNITED", "1789 AMERICA STATES UNITED")  # fmt: skip
+# Nature of suit 130, Miller Act: a supplier's suit on a contractor's bond, brought in the United
+# States' name (40 U.S.C. 3133) but not by it.
+MILLER_ACT = "130"
+# The county in the federal civil file is the first-listed PLAINTIFF's; only where the
+# United States is the plaintiff is it the first-listed defendant's (in land condemnation, the
+# tract's). Civil cover sheet JS 44, box I(b) and its instructions:
+# https://www.uscourts.gov/sites/default/files/js_044_-_civil_cover_sheet_1.pdf
+# Field COUNTY of the FJC's civil codebook (its 1970-1987 edition):
+# https://www.fjc.gov/sites/default/files/idb/codebooks/Civil%20Codebook%201970-1987.pdf
+# So a debtor keeps it only where the plaintiff's printed name is the United States' own and
+# nothing more. A longer name (an insurer's, a suit "FOR THE USE OF" a contractor) is someone
+# else's suit, and so is a Miller Act suit, whose printed name may stop at "United States". A
+# federal agency's suit in its own name (EEOC, SEC, FDIC) loses its county too: no stored row
+# says whether it was filed as a U.S. plaintiff case. derived_facts.SUIT_SQL reads a case's
+# county the same way.
+IDB_COUNTY_SQL = f"""
+UPDATE debtors SET county = NULL
+WHERE source_id IN ({", ".join(_q(s) for s in IDB_COURTS)})
+  AND NOT EXISTS (
+      SELECT 1 FROM c_judg j
+      JOIN c_cp cp ON cp.case_uid = j.case_uid AND cp.role = 'creditor'
+      JOIN c_party p ON p.party_id = cp.party_id
+      WHERE j.judgment_uid = debtors.instrument_uid
+        AND name_key(p.raw_name) IN ({", ".join(_q(k) for k in UNITED_STATES_KEYS)})
+        AND NOT EXISTS (
+            SELECT 1 FROM c_case_raw k WHERE k.case_uid = j.case_uid
+              AND k.source_id = j.source_id AND k.nature_of_suit = '{MILLER_ACT}'));
+"""  # noqa: S608 - the lists and the code are constants
 COURT_COUNTY_SQL = """
 INSERT INTO candidates
 SELECT d.party_id, d.instrument_uid, o.party_id, o.parcel_uid, 'org_name_county',
@@ -1851,6 +1891,8 @@ def match(
 
     timed("addr_alias", ADDR_ALIAS_SQL)
     timed("match", MATCH_SQL)
+    if _table_exists(con, "c_judg"):
+        timed("idb_county", IDB_COUNTY_SQL)
     timed("court_county", COURT_COUNTY_SQL)
     timed("names_at_address", NAMES_AT_ADDRESS_SQL)
     timed("initial_rule", INITIAL_RULE_SQL)
@@ -2485,9 +2527,9 @@ def coverage(
 # the FJC IDB judgments.
 DOCKET_NAME_SOURCES = ["us.courtlistener.dockets"]
 # Federal court money judgments (FJC IDB, its CourtListener copy, EPA judicial cases): every
-# run matches the ones in its owners' counties, with the IDB dockets' full names.
-FEDERAL_COURTS = ["us.fjc.idb.civil_judgments", "us.fjc.idb.direct.civil_judgments",
-                  "us.epa.echo.judicial_cases", *DOCKET_NAME_SOURCES]  # fmt: skip
+# run matches the ones in its owners' counties (an IDB county is the plaintiff's unless the
+# United States sued: IDB_COUNTY_SQL), with the IDB dockets' full names.
+FEDERAL_COURTS = [*IDB_COURTS, "us.epa.echo.judicial_cases", *DOCKET_NAME_SOURCES]
 # National debt lists every run reads as debtors (they link only where a debtor matches one
 # of the run's owners): SBA 7(a)/504 and PPP loans charged off, mine safety penalties past due
 # (unpaid by definition, with the mine's county) and EPA penalty and cost recovery orders (the

@@ -10,6 +10,9 @@ The date of a source, best first:
             (the index copies a build, it never reads the site itself)
   not known neither is present
 
+An owner list whose own date is a year or more older than our read (equity.owner_dates) carries
+that date too: "read 2026-12-23, owners as of 2023-07".
+
 A debt source (the source of the judgment, lien or case a packet is about) read more than
 STALE_DAYS days before the packet's date is flagged: a release, satisfaction or assignment
 recorded since would not be in the packet. A debt source whose date is not known is flagged
@@ -33,6 +36,8 @@ from typing import Any
 
 import duckdb
 
+from equity import owner_dates
+
 LAKE = Path("data/lake")
 CACHE = Path("data/derived/freshness.json")
 STALE_DAYS = 30
@@ -48,6 +53,10 @@ class Read:
     basis: str  # fetched | indexed | not known
 
     def label(self) -> str:
+        dated = owner_dates.owners_as_of(self.source_id)
+        return self._read() + (f", {dated.label(self.read_on)}" if dated else "")
+
+    def _read(self) -> str:
         if self.read_on is None:
             return "read date not known"
         if self.basis == "indexed":
@@ -213,7 +222,7 @@ def annotate(line: str, dates: dict[str, dict[str, Any]]) -> str:
 
 def section(dates: dict[str, dict[str, Any]], warns: list[str]) -> list[str]:
     """A "Data dates" Markdown section: stale-source warnings, then each source cited and
-    when it was last read."""
+    when it was last read, then the own date of each owner list that has one (owner_dates)."""
     out = ["## Data dates"]
     out += ["", *[f"- WARNING: {w}" for w in warns]] if warns else []
     seen: dict[str, dict[str, Any]] = {}
@@ -225,7 +234,9 @@ def section(dates: dict[str, dict[str, Any]], warns: list[str]) -> list[str]:
     out += ["", "| Source | Last read | How the date is known |", "|---|---|---|"]
     out += [f"| {sid} | {s['read_on'] or 'not known'} | {s['basis']} |"
             for sid, s in sorted(seen.items())]  # fmt: skip
-    return out
+    own = [f"- {sid}: {o.label(s['read_on'])} ({o.basis})"
+           for sid, s in sorted(seen.items()) if (o := owner_dates.owners_as_of(sid))]  # fmt: skip
+    return [*out, "", *own] if own else out
 
 
 def stale(read: Read, on: date, days: int = STALE_DAYS, kind: str = "debt source") -> str | None:
