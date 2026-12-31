@@ -1,0 +1,187 @@
+# How Meigs County, OH (Pomeroy) prints the land on a recorded document. Format: docs/county_guides.md. The numbers in the examples are made up.
+# The first town, then a piece of a section, a large old lot or a town lot, cut off after a few words. A release prints the volume and page of the loan:
+#   Location RUTLAND SECTION 12 T3 R15 Additional...
+#   Location SUTTON 100 ACRE LOT 123 Additional...
+#   Location MEIGS OR V345 PG 678                    also ORV 345 P 678 and V345 P678: official records, volume 345, page 678
+# No parcel number is printed, but the county map office keeps, for every parcel, the book and page of each deed since 1900. That ties the deeds, and
+# the affidavits that move land (a survivor, a transfer on death). It ends on 6 March 2026; later deeds are tied by the list's last deed.
+# A parcel number on the owner list is town, map and parcel: 02 034 0011. Villages have a town number of their own.
+version: 1
+source_id: oh.meigs.recorder_index
+roll:
+  source_id: oh.meigs.parcels
+  county: "39105"
+  owners_as_of: 2026-10-23
+  owners_as_of_how: >-
+    the day of the last deed that is on the list (--show list-day). In the seven weeks before, it has the buyer on all of those deeds but one. It was
+    read on 23 December
+sides:  # the index stores both sides of a release as 'other'
+  RELEASE: [other]
+  PARTIAL_RELEASE: [other]
+tables:
+  township: {MIDDLEPORT: SALISBURY, POMEROY: SALISBURY, RACINE: SUTTON, SYRACUSE: SUTTON}  # villages
+  town_number: {
+    "01": BEDFORD, "02": CHESTER, "03": COLUMBIA, "04": LEBANON, "05": LETART, "06": OLIVE, "07": ORANGE, "08": RUTLAND, "09": SALEM,
+    "10": SALISBURY, "11": SCIPIO, "12": SUTTON, "13": SALISBURY, "14": SALISBURY, "15": SUTTON, "16": RUTLAND, "17": SUTTON}
+ties:
+  - id: transfers
+    kind: same_paper
+    doc_types: [DEED, AFFIDAVIT]
+    why: the map office's list of transfers ends its numbers with the recorder's book and page, and has the parcels. A deed of several parcels is there once for each
+    paper: {source_id: oh.meigs.transfers, pattern: '-(?P<book>\d+)-(?P<page>\d+)$'}
+  - id: list_deed
+    kind: list_deed
+    doc_types: [DEED, AFFIDAVIT]
+    why: the owner list prints the book and page of the last deed; for deeds since the list of transfers ends
+citations:
+  - id: printed_page
+    why: the volume and page of the loan. LB is a lease book and is not read
+    document: {pattern: '\b(?:OR ?)?(?:VOL|V|ORV|OR)\.? ?(?P<book>\d+),? ?(?:PG|P)\.? ?(?P<page>\d+)'}
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies, SUBORDINATION: subordinates}
+checks:
+  - id: town
+    why: the town the recorder typed first against the town in the parcel number, a village counted with its township. The rules read neither
+    document:
+      pattern: '^(?:LOCATION )?(?:VILLAGE OF )?(?P<town>BEDFORD|CHESTER|COLUMBIA|LEBANON|LETART|OLIVE|ORANGE|RUTLAND|SALEM|SALISBURY|SCIPIO|SUTTON|MIDDLEPORT|POMEROY|RACINE|SYRACUSE)\b'
+      steps: {town: [{table_or_same: township}]}
+    roll:
+      fields:
+        town: {from: parid_raw, pattern: '^(\d\d)', steps: [{table: town_number}]}
+# Counts below: the tuning half (even files) of the whole index, 14,629 documents.
+not_possible:
+  - what: mortgages
+    why: >-
+      2,688 of 2,703 are cut off after a few words (Additional...). Most name a section or an old lot of about 100 acres, which hold many parcels; 358 name
+      a smaller lot, but the text that says whether there is more land is cut off
+  - what: releases and assignments
+    why: they print no land but the loan, and no loan is tied to a parcel
+  - what: loans made before the index begins (12 December 2016, volume 380)
+    why: 1,758 of 2,997 releases print an older volume, and so do 138 of 255 assignments
+  - what: deeds on neither list
+    why: >-
+      267 of 4,375. Most are of 2026, after the list of transfers ends, on parcels that have been sold again or whose last deed the list does not print yet
+  - what: certificates of transfer from the probate court
+    why: 217 of 268 are on the list of transfers, but they are stored as OTHER, a type that is not measured
+  - what: the auditor's own parcel number (12-34567.000)
+    why: a few papers print it (98 of 4,375 deeds, 64 of 2,703 mortgages), and no list we store has it next to the map number
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 118997327
+  half: held
+  files: 260
+  documents: 14445
+  first_day: 2016-12-19
+  last_day: 2026-11-25
+  files_checked: 260
+  owners_as_of: 2026-10-23
+  ties:
+    transfers:
+      DEED:
+        documents: 4238
+        printed: 4238
+        one_parcel: 2230
+        more_parcels: 1440
+        no_single_fit: 43
+        checks:
+          town: {right: 2159, of: 2163, unknown: 67, chance: 0.1053}
+        verdict: links
+      AFFIDAVIT:
+        documents: 1521
+        printed: 1521
+        one_parcel: 352
+        more_parcels: 297
+        no_single_fit: 7
+        checks:
+          town: {right: 329, of: 332, unknown: 20, chance: 0.1033}
+        verdict: links
+    list_deed:
+      DEED:
+        documents: 4238
+        printed: 4238
+        one_parcel: 1751
+        more_parcels: 1117
+        no_single_fit: 0
+        checks:
+          owner: {right: 106, of: 109, unknown: 24, chance: 0.0}
+          town: {right: 1690, of: 1696, unknown: 55, chance: 0.1017}
+        verdict: links
+      AFFIDAVIT:
+        documents: 1521
+        printed: 1521
+        one_parcel: 160
+        more_parcels: 109
+        no_single_fit: 0
+        checks:
+          town: {right: 151, of: 155, unknown: 5, chance: 0.1145}
+        verdict: possible
+  alone:
+    list_deed:
+      town: {right: 168, of: 169}
+  several:
+    transfers: {right: 0, of: 0, verdict: links}
+  first_rule:
+    DEED: {documents: 4238, tied: 3979, list_deed: 309, transfers: 3670}
+    RELEASE: {documents: 2858, tied: 0}
+    MORTGAGE: {documents: 2687, tied: 0}
+    AFFIDAVIT: {documents: 1521, tied: 701, list_deed: 52, transfers: 649}
+    EASEMENT: {documents: 979, tied: 0}
+    ASSIGNMENT: {documents: 344, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 217, tied: 0}
+    STATUTORY_LIEN: {documents: 102, tied: 0}
+    PARTIAL_RELEASE: {documents: 92, tied: 0}
+    DEED_OF_TRUST: {documents: 87, tied: 0}
+    ASSIGNMENT_OF_RENTS: {documents: 82, tied: 0}
+    LAND_CONTRACT: {documents: 78, tied: 0}
+    MODIFICATION: {documents: 71, tied: 0}
+    FIXTURE_FILING: {documents: 46, tied: 0}
+    COURT_ORDER: {documents: 45, tied: 0}
+    TAX_LIEN_FEDERAL: {documents: 45, tied: 0}
+    LEASE: {documents: 36, tied: 0}
+    SUBORDINATION: {documents: 26, tied: 0}
+  citations:
+    printed_page:
+      RELEASE:
+        documents: 2858
+        printed: 2606
+        found: 892
+        several: 0
+        checks:
+          same_name: {right: 850, of: 870, unknown: 15, chance: 0.0019}
+          any_name: {right: 874, of: 884, unknown: 1, chance: 0.0113}
+        verdict: links
+      ASSIGNMENT:
+        documents: 344
+        printed: 266
+        found: 38
+        several: 0
+        checks:
+          any_name: {right: 38, of: 38, chance: 0.018}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 92
+        printed: 41
+        found: 15
+        several: 0
+        checks:
+          same_name: {right: 11, of: 12, unknown: 1, chance: 0.0}
+          any_name: {right: 13, of: 13, chance: 0.0}
+        verdict: possible
+      MODIFICATION:
+        documents: 71
+        printed: 14
+        found: 7
+        several: 0
+        checks:
+          same_name: {right: 6, of: 6, unknown: 1, chance: 0.0}
+          any_name: {right: 7, of: 7, chance: 0.0952}
+        verdict: possible
+      SUBORDINATION:
+        documents: 26
+        printed: 7
+        found: 7
+        several: 0
+        checks:
+          any_name: {right: 7, of: 7, chance: 0.0}
+        verdict: possible
