@@ -275,7 +275,7 @@ def _leaves_the_rest(adapter: Any, error: Exception) -> bool:
     return not (refused(error) or isinstance(error, machine) or disk or polls)
 
 
-def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
+def build(source_id: str, raw_dir: Path = DATA / "raw", lake: Path | None = None) -> dict[str, int]:
     """Ingest one source partition by partition. Each partition gets a small scratch DB,
     is exported to its own Parquet part and marked done, so disk stays bounded and an
     interrupted build resumes where it stopped. (First-load semantics: partitions of one
@@ -289,11 +289,13 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
     with partitions left ends in PartitionsLeft and writes no _counts.json, so it is never
     taken for a finished source, and the next build asks for them again."""
     from equity.adapters.registry import by_source_id
+    from equity.extend import resume
     from equity.ingest import partitions, run
 
     refuse_paused(source_id)
     WORK.mkdir(parents=True, exist_ok=True)
-    out = LAKE / source_id
+    out = (lake or LAKE) / source_id
+    resume(out)  # new days that a stopped `refresh finish` had begun to put in place
     done_dir = out / "_parts"
     done_dir.mkdir(parents=True, exist_ok=True)
     adapter = by_source_id(source_id)()
@@ -386,6 +388,20 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
     note_gaps(out)
     (out / "_counts.json").write_text(json.dumps(dict(total), indent=2, sort_keys=True))
     return dict(total)
+
+
+def build_reread(source_id: str) -> None:
+    """Read the newest finished days a second time, when a refresh asked for it (equity.extend),
+    into the folder beside the lake that its `finish` compares with the stored parts. Read after the
+    new days: where a finished day still shows its documents, the site answered to the end."""
+    from equity.extend import reread_folder
+
+    aside = reread_folder(LAKE, source_id)
+    if (aside / "_plan.json").exists() and not (aside / "_counts.json").exists():
+        try:
+            build(source_id, aside.parent / "_raw", aside.parent)
+        except PartitionsLeft as e:  # `finish` compares the others, and counts these
+            print(f"second reading: {e}", file=sys.stderr)
 
 
 # Rows of one table that note_repeats compares: a hosted runner has 16 GB of memory.
@@ -730,8 +746,23 @@ def note_refusal(source_id: str, error: Exception, lake: Path) -> None:
     print(f"stopped {source_id}: the site refused; not tried again", flush=True)
 
 
+FEED_LIMIT_S = 270  # a feed is one small file: four tries of 60 seconds each and their waits
+DEAD_FEEDS = 6  # so many stopped in one run: the courts' system is down, not one court
+
+
+def is_court_feed(source_id: str) -> bool:
+    """A federal court's RSS feed. It lists about one day of filings: what no run reads in that
+    time is gone, while every other source still has it tomorrow."""
+    return source_id.endswith(".rss")
+
+
 def plan(source_ids: list[str]) -> list[str]:
+    """The order to build in: court feeds, then by PRIORITY. A feed takes seconds and a slow list
+    hours, so four lists started first left 103 of 104 feeds unread (2026-12-30)."""
+
     def rank(sid: str) -> tuple[int, str]:
+        if is_court_feed(sid):
+            return -1, sid
         for i, prefix in enumerate(PRIORITY):
             if sid.startswith(prefix):
                 return i, sid
@@ -827,7 +858,10 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
     again while other builds run, or while the lease of a build killed here may be what keeps it
     out, and left for the next run after that. The end of a failed
     build's log is printed as equity.build_report words it (the hosted loader's log is public),
-    and the source is added to data/logs/failed_builds.txt, which is emptied first."""
+    and the source is added to data/logs/failed_builds.txt, which is emptied first.
+    Court feeds go first (plan). While something else waits they leave it one place, and one
+    that takes more than FEED_LIMIT_S is stopped. After DEAD_FEEDS of those they get one place
+    only, so that courts that are down hold up nothing."""
     queue = plan(only or parcel_sources())
     if barred := [s for s in queue if s in paused()]:
         print(f"paused, not built: {' '.join(barred)}", flush=True)
@@ -836,6 +870,8 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
              and not (LAKE / s / START_FAILED).exists()
              and not (LAKE / s / STOPPED).exists()]  # fmt: skip
     running: dict[str, tuple[subprocess.Popen[bytes], str]] = {}
+    started: dict[str, float] = {}
+    dead_feeds = 0
     hosts = {s: _host(s) for s in queue}
     needs = {s: site_lease.groups(s) for s in queue}
     in_use: Counter[str] = Counter()
@@ -847,12 +883,23 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
         if ago < LAPSE_S:
             sid = note.name[1 : -len(".site_kept")]
             left_at |= {g.name: time.monotonic() - ago for g in site_lease.groups(sid)}
+
+    def startable(s: str) -> bool:
+        return (all(in_use[g.name] < g.at_once for g in needs[s])
+                and time.monotonic() >= again.get(s, 0.0))  # fmt: skip
+
     logs = DATA / "logs"
     logs.mkdir(parents=True, exist_ok=True)
     failed = logs / FAILED_BUILDS
     failed.write_text("")
     while queue or running:
         for sid, (proc, host) in list(running.items()):
+            if (is_court_feed(sid) and proc.poll() is None
+                    and time.monotonic() - started[sid] > FEED_LIMIT_S):  # fmt: skip
+                print(f"stopped {sid}: not read in {FEED_LIMIT_S} seconds", flush=True)
+                proc.kill()
+                proc.wait()
+                dead_feeds += 1
             if proc.poll() is not None:
                 print(f"done {sid} rc={proc.returncode}", flush=True)
                 if proc.returncode == site_lease.BUSY:
@@ -881,9 +928,12 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
         for sid in list(queue):
             if len(running) >= max_parallel or free_gb < min_free_gb:
                 break
-            if any(in_use[g.name] >= g.at_once for g in needs[sid]):
+            if not startable(sid):
                 continue
-            if time.monotonic() < again.get(sid, 0.0):
+            feeds = sum(map(is_court_feed, running))
+            others = any(not is_court_feed(s) and startable(s) for s in queue)
+            places = 1 if dead_feeds >= DEAD_FEEDS else max(1, max_parallel - 1)
+            if is_court_feed(sid) and others and feeds >= places:
                 continue
             log = (logs / f"lake_{sid}.log").open("wb")
             proc = subprocess.Popen(  # noqa: S603
@@ -891,6 +941,7 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
             )
             running[sid] = (proc, hosts[sid])
             in_use.update(g.name for g in needs[sid])
+            started[sid] = time.monotonic()
             queue.remove(sid)
             print(f"start {sid} on {hosts[sid]} (free {free_gb:.1f} GB)", flush=True)
         if free_gb < min_free_gb and not running:
@@ -941,8 +992,17 @@ def build_command(source_id: str, storage_check: bool = True) -> int:
               f"replace the stored ones. Run `equity.lake_sync pull-state --only "
               f"{source_id}` first.", file=sys.stderr)  # fmt: skip
         return 3
+    from equity.extend import began
+
+    LAKE.mkdir(parents=True, exist_ok=True)
+    began(LAKE, source_id).touch()
     try:
-        print(json.dumps(build(source_id), indent=2, sort_keys=True))
+        try:
+            print(json.dumps(build(source_id), indent=2, sort_keys=True))
+        except PartitionsLeft:  # the site answers, only not for some days
+            build_reread(source_id)
+            raise
+        build_reread(source_id)
     except Exception as e:
         note_refusal(source_id, e, LAKE)
         traceback.print_exc()

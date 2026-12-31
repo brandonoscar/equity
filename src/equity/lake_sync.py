@@ -625,10 +625,10 @@ def count_overtaken(store: Store, stored: Iterable[str], skipped: Iterable[str])
 def _is_whole(src: Path) -> bool:
     """Whether this folder is a finished build with every file of it here, so that what is not
     here is not part of it: not one whose Parquet was offloaded, pulled, or partly built
-    elsewhere, nor a polled feed, whose polls only add rows."""
+    elsewhere, nor a polled feed or an extended index, whose refreshes only add rows."""
     if any((src / n).exists() for n in ("_offloaded", PULLED)) or not (src / COUNTS).exists():
         return False
-    if (_json(_read(src / REFRESHED)) or {}).get("mode") == "append":
+    if (_json(_read(src / REFRESHED)) or {}).get("mode") in ("append", "extend"):
         return False
     return not _files_missing(src) and any(src.glob("*/*.parquet"))
 
