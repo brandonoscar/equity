@@ -48,10 +48,13 @@ says that it does not know.
 - **Nothing found is not nothing there.** The page says which counties have no recorded papers in
   the file, how many papers can only be found by name, and how many properties are held without a
   street address.
+- **None held means looked for.** A list that is cut says how many there are. An owner whose name is
+  one word or marked is named as not looked up, and a page of one county says so.
 - **No debt is called open.** A payoff often does not say which paper it pays. "Paid off" is shown
   only where a recorded release cites the paper, or the record itself says satisfied.
 - **No total, equity or score** is worked out. Amounts and values are as printed.
-- Names on the private do-not-show list (`equity.suppression`) are withheld wherever they would show, and
+- Names on the private do-not-show list (`equity.suppression`) are withheld wherever they would show, joint records
+  and care-of lines too, and
   restricted sources withhold their names. Where that list is not on the machine, the page says so.
 
 - **Child-support and hospital / medical liens** in the county recorder indexes find nobody (owner,
@@ -70,30 +73,30 @@ or housing decisions (FCRA).
 - 81% of the owner addresses on that roll repeat the city, state and ZIP on the street line
   (`OwnerAddress2` or `3` repeats `OwnerCity`). The page reads them (`search_page.unsplit_at`);
   the matcher's "same name, same address" rule does not, so a true A can show as a C.
-- Of 2,343,194 recorded papers, 160,853 print a parcel number. The rest are found by name only, and
-  162,522 are held with neither a name nor a parcel number, so no search finds them.
+- Of 2,341,557 recorded papers, 160,853 print a parcel number. The rest are found by name only, and
+  162,130 are held with neither a name nor a parcel number, so no search finds them.
 - 21 of the 55 counties have no recorded papers in the file, and no county has court cases,
   business registrations or bankruptcies there. 15,497 parcel numbers printed on the state's
   tax and land lists are not on its roll.
 
 ## Checked
 
-On the full West Virginia file (31 December 2026: 1,503,369 properties, 2,765,604 papers, 1.5 GB),
+On the full West Virginia file (31 December 2026: 1,503,369 properties, 1.5 GB),
 4 processors, one question at a time, 100 of each:
 
 | Question | Middle | 19 of 20 within |
 |---|---|---|
 | Name | 1.0 s | 1.7 s |
-| Address | 0.4 s | 0.7 s |
-| Parcel number | 0.6 s | 0.7 s |
-| Property page | 0.3 s | 0.8 s |
-| Name page | 0.3 s | 0.9 s |
+| Address | 0.4 s | 0.8 s |
+| Parcel number | 0.6 s | 0.6 s |
+| Property page | 0.3 s | 0.6 s |
+| Name page | 0.3 s | 0.8 s |
 
 Most of a name search is the index's own name scoring (`equity.search.rank`). A post office box in
 wide use takes about 2 seconds.
 
 - **Against the stored source files**, read apart from the index: 200 name pages and 150 property
-  pages, with their properties, owners, values and papers. No difference.
+  pages, with the 1,095 properties, owners, values and papers on them. No difference.
 - **Against the state's own roll, live**: 150 properties. Owner, value and year the same on all.
-- **Typed back in**: 141 names, 88 addresses and 60 parcel numbers taken from the records. Each
+- **Typed back in**: 138 names, 87 addresses and 60 parcel numbers taken from the records. Each
   found its own record.

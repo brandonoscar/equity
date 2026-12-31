@@ -467,8 +467,8 @@ class Page:
                 [e(sp.printed_date(d["recorded_on"])), paper_name(d)
                  + cite(d),
                  amount_of(d), "names withheld" if d["restricted"]
-                 else "<br>".join(f"{names_link(x)} <span class=soft>{e(x['role'])}</span>"
-                                  for x in d["parties"])]
+                 else "<br>".join(few([f"{names_link(x)} <span class=soft>{e(x['role'])}</span>"
+                                       for x in d["parties"]], 40))]
                 for d in p["papers"]], (2,)))  # fmt: skip
         else:
             out.append("<p>No recorded paper held here prints this parcel number.</p>")

@@ -529,12 +529,14 @@ def _drawn(con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]],
     names withheld."""
     uids = list({d["instrument_uid"] for d in docs})
     sides: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    seen = set()
     on = """SELECT DISTINCT source_id, instrument_uid, party_id, role
             FROM instrument_parties WHERE list_contains(?, instrument_uid)"""
     for r in sorted(_with_names(con, _rows(con, on, [uids])), key=lambda r: str(r["role"])):
-        if any(x["role"] == r["role"] and x["raw_name"] == r["raw_name"]
-               for x in sides[(r["source_id"], r["instrument_uid"])]):  # fmt: skip
+        line = (r["source_id"], r["instrument_uid"], r["role"], r["raw_name"])
+        if line in seen:
             continue
+        seen.add(line)
         if hidden(r["raw_name"]):
             r.update(raw_name=WITHHELD, name_key=None)
         sides[(r["source_id"], r["instrument_uid"])].append(r)
