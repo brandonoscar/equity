@@ -1,0 +1,29 @@
+source_id: ga.barrow.parcels
+state: GA
+# Barrow County (GA) Planning ArcGIS Online item 'Barrow Parcels w Owner' (owner
+# BarrowCountyPlanning, snippet 'Energov Parcels'; 38,071 rows on 2026-12-18; lastname empty on
+# 1,008): parcels joined to the Tax Assessors' owner table, with owner name and owner mailing
+# address. NOTE the data were last edited 2024-09-24: owner rows are that roll snapshot,
+# recorded with the retrieval date. (The county's current parcel layer, Barrow_Parcels, 44,460
+# rows edited 2026-09, carries only the parcel number.)
+layer_url: https://services5.arcgis.com/OVFGXfRTCVcPwl55/arcgis/rest/services/Barrow_Parcels_w_Owner/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "013"}
+fields:
+  parcel_id: Parcel_no   # 'XX055A 011' as published (whitespace removed in the key)
+  owner1: lastname       # the full owner string despite the name
+  mail_line1: address2   # the street sits in address2 or address3 (address1 is a care-of or
+  mail_line2: address3   # second-owner line on most rows that fill it, and is not mapped)
+  mail_city: city
+  mail_state: state
+  mail_zip: zip
+value_basis: "The layer has no value fields, so no assessment facts are emitted. address1 (mostly a care-of or second-owner line) is not mapped; Comments and Flag are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=fbbcf124c0924cc8946cd14b7c5fa5fd
+  summary: "Barrow County (GA) Planning ArcGIS Online item 'Barrow Parcels w Owner' (owner BarrowCountyPlanning, snippet 'Energov Parcels'), public hosted feature service, no login, token or fee. The item's description, accessInformation and licenseInfo are empty (read 2026-12-18): no copyright, resale, redistribution or mailing-list clause. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

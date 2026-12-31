@@ -1,0 +1,27 @@
+{
+ "rows": [
+  {
+   "addr_city": "PROVIDENCE",
+   "addr_line1": null,
+   "addr_state": "RI",
+   "addr_zip": "02908",
+   "address": "5446 TEST ST",
+   "amount_owed": "$7,021,974.52",
+   "city_state_and_zip_code": "PROVIDENCE, RI 02908",
+   "interest_through": "2026-09-01",
+   "name": "TESTOWNER 4E940D INC"
+  },
+  {
+   "addr_city": "SANDWICH",
+   "addr_line1": null,
+   "addr_state": "MA",
+   "addr_zip": "02563",
+   "address": "1574 TEST ST",
+   "amount_owed": "$3,898,998.14",
+   "city_state_and_zip_code": "SANDWICH, MA 02563",
+   "interest_through": "2026-09-01",
+   "name": "TESTOWNER DB658A INC"
+  }
+ ],
+ "url": "https://tax.ri.gov/guidance/reports/top-100/top-100-business-tax-delinquents"
+}

@@ -1,0 +1,283 @@
+{
+ "attributes": [
+  {
+   "Name": "2305200006",
+   "OBJECTID": 1,
+   "Owner1": "TESTOWNER A57514"
+  },
+  {
+   "Name": "2305200007",
+   "OBJECTID": 2,
+   "Owner1": null
+  },
+  {
+   "Name": "2305200003",
+   "OBJECTID": 3,
+   "Owner1": "TESTOWNER 5C71DE"
+  },
+  {
+   "Name": "2305200005",
+   "OBJECTID": 4,
+   "Owner1": "TESTOWNER EDF0E3"
+  },
+  {
+   "Name": "2304100001",
+   "OBJECTID": 5,
+   "Owner1": "TESTOWNER EDF0E3"
+  },
+  {
+   "Name": "2304100002",
+   "OBJECTID": 6,
+   "Owner1": "TESTOWNER EDF0E3"
+  },
+  {
+   "Name": "2132400011",
+   "OBJECTID": 7,
+   "Owner1": "TESTOWNER EDF0E3"
+  },
+  {
+   "Name": "2132400005",
+   "OBJECTID": 8,
+   "Owner1": "TESTOWNER EDF0E3"
+  },
+  {
+   "Name": "2133300002",
+   "OBJECTID": 9,
+   "Owner1": "TESTOWNER EDF0E3"
+  },
+  {
+   "Name": "2131400007",
+   "OBJECTID": 10,
+   "Owner1": "TESTOWNER 35076B"
+  },
+  {
+   "Name": "2131400008",
+   "OBJECTID": 11,
+   "Owner1": "TESTOWNER CE1BC8 CORP"
+  },
+  {
+   "Name": "2132400006",
+   "OBJECTID": 12,
+   "Owner1": "TESTOWNER 5C71DE"
+  },
+  {
+   "Name": "2132400010",
+   "OBJECTID": 13,
+   "Owner1": "TESTOWNER CE42CA"
+  },
+  {
+   "Name": "2132400009",
+   "OBJECTID": 14,
+   "Owner1": "TESTOWNER EDF0E3"
+  },
+  {
+   "Name": "2133300005",
+   "OBJECTID": 15,
+   "Owner1": "TESTOWNER EDF0E3"
+  },
+  {
+   "Name": "2134401005",
+   "OBJECTID": 16,
+   "Owner1": "TESTOWNER CFCE5E CO"
+  },
+  {
+   "Name": "2134401004",
+   "OBJECTID": 17,
+   "Owner1": "TESTOWNER 710095 INC"
+  },
+  {
+   "Name": "2134401003",
+   "OBJECTID": 18,
+   "Owner1": "TESTOWNER 710095 INC"
+  },
+  {
+   "Name": "2134401001",
+   "OBJECTID": 19,
+   "Owner1": "TESTOWNER CFCE5E CO"
+  },
+  {
+   "Name": "2134401002",
+   "OBJECTID": 20,
+   "Owner1": "TESTOWNER 710095 INC"
+  },
+  {
+   "Name": "2133300004",
+   "OBJECTID": 21,
+   "Owner1": null
+  },
+  {
+   "Name": "2131300002",
+   "OBJECTID": 22,
+   "Owner1": "TESTOWNER 35076B"
+  },
+  {
+   "Name": "2131400005",
+   "OBJECTID": 23,
+   "Owner1": "TESTOWNER 35076B"
+  },
+  {
+   "Name": "2131400006",
+   "OBJECTID": 24,
+   "Owner1": "TESTOWNER CE1BC8 CORP"
+  },
+  {
+   "Name": "2131400002",
+   "OBJECTID": 25,
+   "Owner1": "TESTOWNER 22099B"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/zeL4k07rMtB4v9Yi/arcgis/rest/services/Auditor_Data_Public_View/FeatureServer/32",
+ "shapes": [
+  {
+   "centroid": [
+    -91.4563555,
+    40.3763411
+   ]
+  },
+  {
+   "centroid": [
+    -91.462601,
+    40.3767872
+   ]
+  },
+  {
+   "centroid": [
+    -91.4626993,
+    40.3778654
+   ]
+  },
+  {
+   "centroid": [
+    -91.4581367,
+    40.3776748
+   ]
+  },
+  {
+   "centroid": [
+    -91.4528552,
+    40.3772171
+   ]
+  },
+  {
+   "centroid": [
+    -91.4490197,
+    40.3777094
+   ]
+  },
+  {
+   "centroid": [
+    -91.4603595,
+    40.3805272
+   ]
+  },
+  {
+   "centroid": [
+    -91.457472,
+    40.3804957
+   ]
+  },
+  {
+   "centroid": [
+    -91.4526787,
+    40.3804348
+   ]
+  },
+  {
+   "centroid": [
+    -91.4820045,
+    40.3826546
+   ]
+  },
+  {
+   "centroid": [
+    -91.4801253,
+    40.3823842
+   ]
+  },
+  {
+   "centroid": [
+    -91.4633092,
+    40.3807634
+   ]
+  },
+  {
+   "centroid": [
+    -91.4614579,
+    40.3814539
+   ]
+  },
+  {
+   "centroid": [
+    -91.4579523,
+    40.3832191
+   ]
+  },
+  {
+   "centroid": [
+    -91.4480939,
+    40.3807359
+   ]
+  },
+  {
+   "centroid": [
+    -91.4216146,
+    40.3828456
+   ]
+  },
+  {
+   "centroid": [
+    -91.4232242,
+    40.3832007
+   ]
+  },
+  {
+   "centroid": [
+    -91.4219852,
+    40.3844418
+   ]
+  },
+  {
+   "centroid": [
+    -91.4250499,
+    40.3840528
+   ]
+  },
+  {
+   "centroid": [
+    -91.4235579,
+    40.3844932
+   ]
+  },
+  {
+   "centroid": [
+    -91.4460281,
+    40.3835647
+   ]
+  },
+  {
+   "centroid": [
+    -91.4848825,
+    40.3855955
+   ]
+  },
+  {
+   "centroid": [
+    -91.4829373,
+    40.3846879
+   ]
+  },
+  {
+   "centroid": [
+    -91.480224,
+    40.3845056
+   ]
+  },
+  {
+   "centroid": [
+    -91.4771619,
+    40.3847524
+   ]
+  }
+ ],
+ "where": "1=1"
+}

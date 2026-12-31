@@ -1,0 +1,583 @@
+{
+ "attributes": [
+  {
+   "AccountName": "TESTOWNER 5AF8A7",
+   "AssessmentYear": 2026,
+   "CrtLand": 5500,
+   "CrtTotal": 127500,
+   "MailingAddress1": "5556 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "SOUTH HILL",
+   "MailingState": "VA",
+   "MailingZip": "23970",
+   "OBJECTID": 1,
+   "PRN": 14383,
+   "SitusAddressNumber": "2528 TEST ST",
+   "SitusAddressStreet": "928 TEST ST",
+   "StateClass": "SINGLE FAMILY RESIDENCE (SUBURBAN)",
+   "ZoningCode": "R2"
+  },
+  {
+   "AccountName": "TESTOWNER CB01FF",
+   "AssessmentYear": 2026,
+   "CrtLand": 5500,
+   "CrtTotal": 156800,
+   "MailingAddress1": "7327 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "KENBRIDGE",
+   "MailingState": "VA",
+   "MailingZip": "23944",
+   "OBJECTID": 2,
+   "PRN": 13527,
+   "SitusAddressNumber": "7653 TEST ST",
+   "SitusAddressStreet": "928 TEST ST",
+   "StateClass": "SINGLE FAMILY RESIDENCE (SUBURBAN)",
+   "ZoningCode": "R2"
+  },
+  {
+   "AccountName": "TESTOWNER 5CE611",
+   "AssessmentYear": 2026,
+   "CrtLand": 76600,
+   "CrtTotal": 232000,
+   "MailingAddress1": "5023 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "SOUTH HILL",
+   "MailingState": "VA",
+   "MailingZip": "23970",
+   "OBJECTID": 3,
+   "PRN": 14539,
+   "SitusAddressNumber": "7240 TEST ST",
+   "SitusAddressStreet": "928 TEST ST",
+   "StateClass": "AGRICULTURAL (20-99 AC)",
+   "ZoningCode": "A-1"
+  },
+  {
+   "AccountName": "TESTOWNER A064F9",
+   "AssessmentYear": 2026,
+   "CrtLand": 5500,
+   "CrtTotal": 97200,
+   "MailingAddress1": "539 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "SOUTH HILL",
+   "MailingState": "VA",
+   "MailingZip": "23970-0000",
+   "OBJECTID": 4,
+   "PRN": 16638,
+   "SitusAddressNumber": "4847 TEST ST",
+   "SitusAddressStreet": "928 TEST ST",
+   "StateClass": "SINGLE FAMILY RESIDENCE (SUBURBAN)",
+   "ZoningCode": "R2"
+  },
+  {
+   "AccountName": "TESTOWNER 0A0853",
+   "AssessmentYear": 2026,
+   "CrtLand": 5500,
+   "CrtTotal": 85800,
+   "MailingAddress1": "6419 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "SOUTH HILL",
+   "MailingState": "VA",
+   "MailingZip": "23970",
+   "OBJECTID": 5,
+   "PRN": 12656,
+   "SitusAddressNumber": "5058 TEST ST",
+   "SitusAddressStreet": "928 TEST ST",
+   "StateClass": "SINGLE FAMILY RESIDENCE (SUBURBAN)",
+   "ZoningCode": "R2"
+  },
+  {
+   "AccountName": "TESTOWNER 3FB3ED",
+   "AssessmentYear": 2026,
+   "CrtLand": 5500,
+   "CrtTotal": 95700,
+   "MailingAddress1": "5532 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "SOUTH HILL",
+   "MailingState": "  ",
+   "MailingZip": "23970",
+   "OBJECTID": 6,
+   "PRN": 12768,
+   "SitusAddressNumber": "1682 TEST ST",
+   "SitusAddressStreet": "928 TEST ST",
+   "StateClass": "SINGLE FAMILY RESIDENCE (SUBURBAN)",
+   "ZoningCode": "R2"
+  },
+  {
+   "AccountName": "TESTOWNER 3FB3ED",
+   "AssessmentYear": 2026,
+   "CrtLand": 5500,
+   "CrtTotal": 81800,
+   "MailingAddress1": "5532 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "SOUTH HILL",
+   "MailingState": "VA",
+   "MailingZip": "23970",
+   "OBJECTID": 7,
+   "PRN": 16147,
+   "SitusAddressNumber": "382 TEST ST",
+   "SitusAddressStreet": "928 TEST ST",
+   "StateClass": "SINGLE FAMILY RESIDENCE (SUBURBAN)",
+   "ZoningCode": "R2"
+  },
+  {
+   "AccountName": "TESTOWNER B6B1B1",
+   "AssessmentYear": 2026,
+   "CrtLand": 4000,
+   "CrtTotal": 4000,
+   "MailingAddress1": "6244 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "LA CROSSE",
+   "MailingState": "VA",
+   "MailingZip": "23950",
+   "OBJECTID": 8,
+   "PRN": 14833,
+   "SitusAddressNumber": null,
+   "SitusAddressStreet": null,
+   "StateClass": "SINGLE FAMILY RESIDENCE (SUBURBAN)",
+   "ZoningCode": "R1"
+  },
+  {
+   "AccountName": "TESTOWNER 249F0E",
+   "AssessmentYear": 2026,
+   "CrtLand": 5500,
+   "CrtTotal": 5500,
+   "MailingAddress1": "6897 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "RICHMOND",
+   "MailingState": "VA",
+   "MailingZip": "23223",
+   "OBJECTID": 9,
+   "PRN": 14534,
+   "SitusAddressNumber": null,
+   "SitusAddressStreet": null,
+   "StateClass": "SINGLE FAMILY RESIDENCE (SUBURBAN)",
+   "ZoningCode": "R2"
+  },
+  {
+   "AccountName": "TESTOWNER 4E1C75",
+   "AssessmentYear": 2026,
+   "CrtLand": 5500,
+   "CrtTotal": 5500,
+   "MailingAddress1": "1939 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "RICHMOND",
+   "MailingState": "VA",
+   "MailingZip": "23222",
+   "OBJECTID": 10,
+   "PRN": 14533,
+   "SitusAddressNumber": null,
+   "SitusAddressStreet": null,
+   "StateClass": "SINGLE FAMILY RESIDENCE (SUBURBAN)",
+   "ZoningCode": "R2"
+  },
+  {
+   "AccountName": "TESTOWNER DCFEDF",
+   "AssessmentYear": 2026,
+   "CrtLand": 18500,
+   "CrtTotal": 141000,
+   "MailingAddress1": "1539 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "LACROSSE",
+   "MailingState": "VA",
+   "MailingZip": "23950",
+   "OBJECTID": 11,
+   "PRN": 33687,
+   "SitusAddressNumber": "1668 TEST ST",
+   "SitusAddressStreet": "7081 TEST ST",
+   "StateClass": "SINGLE FAMILY RESIDENCE (SUBURBAN)",
+   "ZoningCode": "R2"
+  },
+  {
+   "AccountName": "TESTOWNER 9699AC",
+   "AssessmentYear": 2026,
+   "CrtLand": 5500,
+   "CrtTotal": 10000,
+   "MailingAddress1": "8148 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "BIRMINGHAM",
+   "MailingState": "AL",
+   "MailingZip": "35217",
+   "OBJECTID": 12,
+   "PRN": 14532,
+   "SitusAddressNumber": "3927 TEST ST",
+   "SitusAddressStreet": "928 TEST ST",
+   "StateClass": "SINGLE FAMILY RESIDENCE (SUBURBAN)",
+   "ZoningCode": "R2"
+  },
+  {
+   "AccountName": "TESTOWNER ACEE25",
+   "AssessmentYear": 2026,
+   "CrtLand": 2000,
+   "CrtTotal": 2000,
+   "MailingAddress1": "7678 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "BRACEY",
+   "MailingState": "VA",
+   "MailingZip": "23919",
+   "OBJECTID": 13,
+   "PRN": 14531,
+   "SitusAddressNumber": null,
+   "SitusAddressStreet": null,
+   "StateClass": "SINGLE FAMILY RESIDENCE (SUBURBAN)",
+   "ZoningCode": "R2"
+  },
+  {
+   "AccountName": "TESTOWNER 4E1C75",
+   "AssessmentYear": 2026,
+   "CrtLand": 2000,
+   "CrtTotal": 2000,
+   "MailingAddress1": "1939 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "RICHMOND",
+   "MailingState": "VA",
+   "MailingZip": "23222",
+   "OBJECTID": 14,
+   "PRN": 19987,
+   "SitusAddressNumber": null,
+   "SitusAddressStreet": null,
+   "StateClass": "SINGLE FAMILY RESIDENCE (SUBURBAN)",
+   "ZoningCode": "R2"
+  },
+  {
+   "AccountName": "TESTOWNER 70D195",
+   "AssessmentYear": 2026,
+   "CrtLand": 5500,
+   "CrtTotal": 45700,
+   "MailingAddress1": "1014 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "LACROSSE",
+   "MailingState": "VA",
+   "MailingZip": "23950",
+   "OBJECTID": 15,
+   "PRN": 16150,
+   "SitusAddressNumber": "5260 TEST ST",
+   "SitusAddressStreet": "928 TEST ST",
+   "StateClass": "SINGLE FAMILY RESIDENCE (SUBURBAN)",
+   "ZoningCode": "R2"
+  },
+  {
+   "AccountName": "TESTOWNER 1C12C3",
+   "AssessmentYear": 2026,
+   "CrtLand": 5500,
+   "CrtTotal": 5500,
+   "MailingAddress1": "7782 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "NEWFIELD",
+   "MailingState": "NJ",
+   "MailingZip": "08344-0000",
+   "OBJECTID": 16,
+   "PRN": 13812,
+   "SitusAddressNumber": null,
+   "SitusAddressStreet": null,
+   "StateClass": "SINGLE FAMILY RESIDENCE (SUBURBAN)",
+   "ZoningCode": "R2"
+  },
+  {
+   "AccountName": "TESTOWNER 965E82",
+   "AssessmentYear": 2026,
+   "CrtLand": 5500,
+   "CrtTotal": 20500,
+   "MailingAddress1": "5580 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "SOUTH HILL",
+   "MailingState": "VA",
+   "MailingZip": "23970-0000",
+   "OBJECTID": 17,
+   "PRN": 14699,
+   "SitusAddressNumber": "5203 TEST ST",
+   "SitusAddressStreet": "928 TEST ST",
+   "StateClass": "SINGLE FAMILY RESIDENCE (SUBURBAN)",
+   "ZoningCode": "R2"
+  },
+  {
+   "AccountName": "TESTOWNER 1B52BA",
+   "AssessmentYear": 2026,
+   "CrtLand": 5500,
+   "CrtTotal": 5500,
+   "MailingAddress1": "4870 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "LACROSSE",
+   "MailingState": "VA",
+   "MailingZip": "23950",
+   "OBJECTID": 18,
+   "PRN": 14530,
+   "SitusAddressNumber": "8837 TEST ST",
+   "SitusAddressStreet": "928 TEST ST",
+   "StateClass": "SINGLE FAMILY RESIDENCE (SUBURBAN)",
+   "ZoningCode": "R2"
+  },
+  {
+   "AccountName": "TESTOWNER F23A1C",
+   "AssessmentYear": 2026,
+   "CrtLand": 26700,
+   "CrtTotal": 26700,
+   "MailingAddress1": "8603 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "SHELBY",
+   "MailingState": "NC",
+   "MailingZip": "28150",
+   "OBJECTID": 19,
+   "PRN": 14529,
+   "SitusAddressNumber": null,
+   "SitusAddressStreet": null,
+   "StateClass": "SINGLE FAMILY RESIDENCE (SUBURBAN)",
+   "ZoningCode": "R2"
+  },
+  {
+   "AccountName": "TESTOWNER 71206C",
+   "AssessmentYear": 2026,
+   "CrtLand": 5500,
+   "CrtTotal": 87300,
+   "MailingAddress1": "6773 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "SOUTH HILL",
+   "MailingState": "VA",
+   "MailingZip": "23970",
+   "OBJECTID": 20,
+   "PRN": 14308,
+   "SitusAddressNumber": "3650 TEST ST",
+   "SitusAddressStreet": "928 TEST ST",
+   "StateClass": "SINGLE FAMILY RESIDENCE (SUBURBAN)",
+   "ZoningCode": "R2"
+  },
+  {
+   "AccountName": "TESTOWNER FFCABE",
+   "AssessmentYear": 2026,
+   "CrtLand": 5500,
+   "CrtTotal": 96900,
+   "MailingAddress1": "3479 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "SOUTH HILL",
+   "MailingState": "VA",
+   "MailingZip": "23970",
+   "OBJECTID": 21,
+   "PRN": 14374,
+   "SitusAddressNumber": "7881 TEST ST",
+   "SitusAddressStreet": "928 TEST ST",
+   "StateClass": "SINGLE FAMILY RESIDENCE (SUBURBAN)",
+   "ZoningCode": "R2"
+  },
+  {
+   "AccountName": "TESTOWNER A25FDA",
+   "AssessmentYear": 2026,
+   "CrtLand": 5500,
+   "CrtTotal": 59000,
+   "MailingAddress1": "4298 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "SOUTH HILL",
+   "MailingState": "VA",
+   "MailingZip": "23970",
+   "OBJECTID": 22,
+   "PRN": 13261,
+   "SitusAddressNumber": "8947 TEST ST",
+   "SitusAddressStreet": "928 TEST ST",
+   "StateClass": "SINGLE FAMILY RESIDENCE (SUBURBAN)",
+   "ZoningCode": "R2"
+  },
+  {
+   "AccountName": "TESTOWNER 0FF2A2",
+   "AssessmentYear": 2026,
+   "CrtLand": 5500,
+   "CrtTotal": 285500,
+   "MailingAddress1": "4772 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "SOUTH HILL",
+   "MailingState": "VA",
+   "MailingZip": "23970",
+   "OBJECTID": 23,
+   "PRN": 13709,
+   "SitusAddressNumber": "8381 TEST ST",
+   "SitusAddressStreet": "928 TEST ST",
+   "StateClass": "SINGLE FAMILY RESIDENCE (SUBURBAN)",
+   "ZoningCode": "R2"
+  },
+  {
+   "AccountName": "TESTOWNER 987F39",
+   "AssessmentYear": 2026,
+   "CrtLand": 5500,
+   "CrtTotal": 11900,
+   "MailingAddress1": "6060 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "NORTH BETHESDA",
+   "MailingState": "MD",
+   "MailingZip": "20852",
+   "OBJECTID": 24,
+   "PRN": 14490,
+   "SitusAddressNumber": null,
+   "SitusAddressStreet": null,
+   "StateClass": "SINGLE FAMILY RESIDENCE (SUBURBAN)",
+   "ZoningCode": "R2"
+  },
+  {
+   "AccountName": "TESTOWNER 20CD4D",
+   "AssessmentYear": 2026,
+   "CrtLand": 5500,
+   "CrtTotal": 148800,
+   "MailingAddress1": "7057 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "SOUTH HILL",
+   "MailingState": "VA",
+   "MailingZip": "23970",
+   "OBJECTID": 25,
+   "PRN": 29562,
+   "SitusAddressNumber": "7968 TEST ST",
+   "SitusAddressStreet": "928 TEST ST",
+   "StateClass": "SINGLE FAMILY RESIDENCE (SUBURBAN)",
+   "ZoningCode": "R2"
+  }
+ ],
+ "layer": "https://services.arcgis.com/O8ZpeBC0xLM5nL34/arcgis/rest/services/MeckParcels_TammyTest20221101/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -78.1184008,
+    36.6919298
+   ]
+  },
+  {
+   "centroid": [
+    -78.118581,
+    36.6917042
+   ]
+  },
+  {
+   "centroid": [
+    -78.1168704,
+    36.6911115
+   ]
+  },
+  {
+   "centroid": [
+    -78.1187004,
+    36.6911591
+   ]
+  },
+  {
+   "centroid": [
+    -78.1187572,
+    36.6908711
+   ]
+  },
+  {
+   "centroid": [
+    -78.1188187,
+    36.6905869
+   ]
+  },
+  {
+   "centroid": [
+    -78.1188794,
+    36.6902998
+   ]
+  },
+  {
+   "centroid": [
+    -78.10339,
+    36.6570802
+   ]
+  },
+  {
+   "centroid": [
+    -78.1197522,
+    36.690217
+   ]
+  },
+  {
+   "centroid": [
+    -78.1197007,
+    36.6905151
+   ]
+  },
+  {
+   "centroid": [
+    -78.0864714,
+    36.69284
+   ]
+  },
+  {
+   "centroid": [
+    -78.1196298,
+    36.690798
+   ]
+  },
+  {
+   "centroid": [
+    -78.1195643,
+    36.6910966
+   ]
+  },
+  {
+   "centroid": [
+    -78.1195972,
+    36.690992
+   ]
+  },
+  {
+   "centroid": [
+    -78.1195232,
+    36.6912884
+   ]
+  },
+  {
+   "centroid": [
+    -78.1194776,
+    36.6915301
+   ]
+  },
+  {
+   "centroid": [
+    -78.1194252,
+    36.6917918
+   ]
+  },
+  {
+   "centroid": [
+    -78.1192746,
+    36.692065
+   ]
+  },
+  {
+   "centroid": [
+    -78.1196866,
+    36.6924058
+   ]
+  },
+  {
+   "centroid": [
+    -78.1189582,
+    36.6926045
+   ]
+  },
+  {
+   "centroid": [
+    -78.1188274,
+    36.6928542
+   ]
+  },
+  {
+   "centroid": [
+    -78.1187106,
+    36.6930991
+   ]
+  },
+  {
+   "centroid": [
+    -78.1186419,
+    36.6932975
+   ]
+  },
+  {
+   "centroid": [
+    -78.1185593,
+    36.6935431
+   ]
+  },
+  {
+   "centroid": [
+    -78.1185615,
+    36.6938815
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,608 @@
+{
+ "attributes": [
+  {
+   "HO_XMPT": "                         ",
+   "IMPR_SQ_FT": null,
+   "LAND_VAL": 0,
+   "MAIL_ADDR1": "TESTOWNER D42C07",
+   "MAIL_ADDR2": "SACRAMENTO CA 95814-3245",
+   "OBJECTID": 1,
+   "OWNER_NAME": "TESTOWNER 15E953",
+   "PO_NAME": "Pilot Hill",
+   "PRCL_ADDR": null,
+   "PRCL_ID": "126010001",
+   "STRUCT_VAL": 0,
+   "TOTAL_VAL": 0,
+   "USE_CD_LITPRI": "ASSESSOR OFFICE UNASSIGNED",
+   "USE_CD_PRI": "99",
+   "ZIP_CODE": "95664",
+   "ZONEDES": "RF-L"
+  },
+  {
+   "HO_XMPT": "                         ",
+   "IMPR_SQ_FT": null,
+   "LAND_VAL": 0,
+   "MAIL_ADDR1": "TESTOWNER 57BBAD",
+   "MAIL_ADDR2": "PLACERVILLE CA 95667-5310",
+   "OBJECTID": 2,
+   "OWNER_NAME": "TESTOWNER 04CDFF",
+   "PO_NAME": "Pilot Hill",
+   "PRCL_ADDR": null,
+   "PRCL_ID": "104050021",
+   "STRUCT_VAL": 0,
+   "TOTAL_VAL": 0,
+   "USE_CD_LITPRI": "ASSESSOR OFFICE UNASSIGNED",
+   "USE_CD_PRI": "99",
+   "ZIP_CODE": "95664",
+   "ZONEDES": "RF-L"
+  },
+  {
+   "HO_XMPT": "                         ",
+   "IMPR_SQ_FT": null,
+   "LAND_VAL": 0,
+   "MAIL_ADDR1": "TESTOWNER 849D07",
+   "MAIL_ADDR2": "FOLSOM CA 95630-6610",
+   "OBJECTID": 3,
+   "OWNER_NAME": "TESTOWNER A04818",
+   "PO_NAME": "El Dorado Hills",
+   "PRCL_ADDR": "TESTOWNER 68C2DB",
+   "PRCL_ID": "110440010",
+   "STRUCT_VAL": 0,
+   "TOTAL_VAL": 0,
+   "USE_CD_LITPRI": "ASSESSOR OFFICE UNASSIGNED",
+   "USE_CD_PRI": "99",
+   "ZIP_CODE": "95762",
+   "ZONEDES": "RF-L"
+  },
+  {
+   "HO_XMPT": "                         ",
+   "IMPR_SQ_FT": null,
+   "LAND_VAL": 0,
+   "MAIL_ADDR1": "",
+   "MAIL_ADDR2": "",
+   "OBJECTID": 4,
+   "OWNER_NAME": "TESTOWNER 981EC9",
+   "PO_NAME": "Pilot Hill",
+   "PRCL_ADDR": null,
+   "PRCL_ID": "104180009",
+   "STRUCT_VAL": 0,
+   "TOTAL_VAL": 0,
+   "USE_CD_LITPRI": "ASSESSOR OFFICE UNASSIGNED",
+   "USE_CD_PRI": "99",
+   "ZIP_CODE": "95664",
+   "ZONEDES": "RF-L"
+  },
+  {
+   "HO_XMPT": "                         ",
+   "IMPR_SQ_FT": null,
+   "LAND_VAL": 0,
+   "MAIL_ADDR1": "",
+   "MAIL_ADDR2": "",
+   "OBJECTID": 5,
+   "OWNER_NAME": "TESTOWNER 981EC9",
+   "PO_NAME": "Pilot Hill",
+   "PRCL_ADDR": null,
+   "PRCL_ID": "104180019",
+   "STRUCT_VAL": 0,
+   "TOTAL_VAL": 0,
+   "USE_CD_LITPRI": "ASSESSOR OFFICE UNASSIGNED",
+   "USE_CD_PRI": "99",
+   "ZIP_CODE": "95664",
+   "ZONEDES": "RF-L"
+  },
+  {
+   "HO_XMPT": "                         ",
+   "IMPR_SQ_FT": null,
+   "LAND_VAL": 0,
+   "MAIL_ADDR1": "",
+   "MAIL_ADDR2": "",
+   "OBJECTID": 6,
+   "OWNER_NAME": "TESTOWNER BDFAAE",
+   "PO_NAME": "El Dorado Hills",
+   "PRCL_ADDR": null,
+   "PRCL_ID": "124301001",
+   "STRUCT_VAL": 0,
+   "TOTAL_VAL": 0,
+   "USE_CD_LITPRI": "ASSESSOR OFFICE UNASSIGNED",
+   "USE_CD_PRI": "99",
+   "ZIP_CODE": "95762",
+   "ZONEDES": "R2A"
+  },
+  {
+   "HO_XMPT": "                         ",
+   "IMPR_SQ_FT": null,
+   "LAND_VAL": 0,
+   "MAIL_ADDR1": "",
+   "MAIL_ADDR2": "",
+   "OBJECTID": 7,
+   "OWNER_NAME": "TESTOWNER 981EC9",
+   "PO_NAME": "Pilot Hill",
+   "PRCL_ADDR": null,
+   "PRCL_ID": "104180010",
+   "STRUCT_VAL": 0,
+   "TOTAL_VAL": 0,
+   "USE_CD_LITPRI": "ASSESSOR OFFICE UNASSIGNED",
+   "USE_CD_PRI": "99",
+   "ZIP_CODE": "95664",
+   "ZONEDES": "RF-L"
+  },
+  {
+   "HO_XMPT": "                         ",
+   "IMPR_SQ_FT": null,
+   "LAND_VAL": 84896,
+   "MAIL_ADDR1": "TESTOWNER 56E943",
+   "MAIL_ADDR2": "EL DORADO HILLS CA 95762",
+   "OBJECTID": 8,
+   "OWNER_NAME": "TESTOWNER DC6DF5",
+   "PO_NAME": "El Dorado Hills",
+   "PRCL_ADDR": "TESTOWNER D9DB45",
+   "PRCL_ID": "124301011",
+   "STRUCT_VAL": 31836,
+   "TOTAL_VAL": 116732,
+   "USE_CD_LITPRI": "NON-RES. IMPROVEMENTS <=2.5 AC.         ",
+   "USE_CD_PRI": "02",
+   "ZIP_CODE": "95762",
+   "ZONEDES": "R2A"
+  },
+  {
+   "HO_XMPT": "                         ",
+   "IMPR_SQ_FT": null,
+   "LAND_VAL": 0,
+   "MAIL_ADDR1": "TESTOWNER 9F2D6B",
+   "MAIL_ADDR2": "PLACERVILLE CA 95667-4103",
+   "OBJECTID": 9,
+   "OWNER_NAME": "TESTOWNER 463F85",
+   "PO_NAME": "El Dorado Hills",
+   "PRCL_ADDR": null,
+   "PRCL_ID": "124301002",
+   "STRUCT_VAL": 0,
+   "TOTAL_VAL": 0,
+   "USE_CD_LITPRI": "ASSESSOR OFFICE UNASSIGNED",
+   "USE_CD_PRI": "99",
+   "ZIP_CODE": "95762",
+   "ZONEDES": "R2A"
+  },
+  {
+   "HO_XMPT": "                         ",
+   "IMPR_SQ_FT": null,
+   "LAND_VAL": 0,
+   "MAIL_ADDR1": "TESTOWNER 26745B",
+   "MAIL_ADDR2": "PLACERVILLE CA 95667-4103",
+   "OBJECTID": 10,
+   "OWNER_NAME": "TESTOWNER 381233 CO",
+   "PO_NAME": "El Dorado Hills",
+   "PRCL_ADDR": null,
+   "PRCL_ID": "124301010",
+   "STRUCT_VAL": 0,
+   "TOTAL_VAL": 0,
+   "USE_CD_LITPRI": "CEMETERIES                              ",
+   "USE_CD_PRI": "96",
+   "ZIP_CODE": "95762",
+   "ZONEDES": "R2A"
+  },
+  {
+   "HO_XMPT": "                         ",
+   "IMPR_SQ_FT": 90388,
+   "LAND_VAL": 2044144,
+   "MAIL_ADDR1": "TESTOWNER 6B9842",
+   "MAIL_ADDR2": "4120 DOUGLAS BLVD #306 473",
+   "OBJECTID": 11,
+   "OWNER_NAME": "TESTOWNER 208D0B LLC",
+   "PO_NAME": "El Dorado Hills",
+   "PRCL_ADDR": "TESTOWNER 87D1E8",
+   "PRCL_ID": "124301054",
+   "STRUCT_VAL": 9746546,
+   "TOTAL_VAL": 11790690,
+   "USE_CD_LITPRI": "MINI-WAREHOUSES (MINI-STORAGE)          ",
+   "USE_CD_PRI": "42",
+   "ZIP_CODE": "95762",
+   "ZONEDES": "CC"
+  },
+  {
+   "HO_XMPT": "                         ",
+   "IMPR_SQ_FT": null,
+   "LAND_VAL": 84896,
+   "MAIL_ADDR1": "TESTOWNER 56E943",
+   "MAIL_ADDR2": "EL DORADO HILLS CA 95762",
+   "OBJECTID": 12,
+   "OWNER_NAME": "TESTOWNER DC6DF5",
+   "PO_NAME": "Somerset",
+   "PRCL_ADDR": "TESTOWNER D9DB45",
+   "PRCL_ID": "124301011",
+   "STRUCT_VAL": 31836,
+   "TOTAL_VAL": 116732,
+   "USE_CD_LITPRI": "NON-RES. IMPROVEMENTS <=2.5 AC.         ",
+   "USE_CD_PRI": "02",
+   "ZIP_CODE": "95684",
+   "ZONEDES": "R2A"
+  },
+  {
+   "HO_XMPT": null,
+   "IMPR_SQ_FT": null,
+   "LAND_VAL": null,
+   "MAIL_ADDR1": null,
+   "MAIL_ADDR2": null,
+   "OBJECTID": 13,
+   "OWNER_NAME": null,
+   "PO_NAME": "El Dorado Hills",
+   "PRCL_ADDR": null,
+   "PRCL_ID": "NP1545081",
+   "STRUCT_VAL": null,
+   "TOTAL_VAL": 0,
+   "USE_CD_LITPRI": null,
+   "USE_CD_PRI": null,
+   "ZIP_CODE": "95762",
+   "ZONEDES": "CC"
+  },
+  {
+   "HO_XMPT": "                         ",
+   "IMPR_SQ_FT": 3150,
+   "LAND_VAL": 217524,
+   "MAIL_ADDR1": "TESTOWNER 00EBB8",
+   "MAIL_ADDR2": "EL DORADO HILLS CA 95762",
+   "OBJECTID": 14,
+   "OWNER_NAME": "TESTOWNER 8D49AD",
+   "PO_NAME": "El Dorado Hills",
+   "PRCL_ADDR": "TESTOWNER D72A62",
+   "PRCL_ID": "124101017",
+   "STRUCT_VAL": 808749,
+   "TOTAL_VAL": 1026273,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11",
+   "ZIP_CODE": "95762",
+   "ZONEDES": "PR-SP"
+  },
+  {
+   "HO_XMPT": "                         ",
+   "IMPR_SQ_FT": 2515,
+   "LAND_VAL": 461000,
+   "MAIL_ADDR1": "TESTOWNER 383D49",
+   "MAIL_ADDR2": "EL DORADO HILLS CA 95762-3941",
+   "OBJECTID": 15,
+   "OWNER_NAME": "TESTOWNER 189FCC",
+   "PO_NAME": "El Dorado Hills",
+   "PRCL_ADDR": "TESTOWNER EAC281",
+   "PRCL_ID": "124301016",
+   "STRUCT_VAL": 369000,
+   "TOTAL_VAL": 830000,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11",
+   "ZIP_CODE": "95762",
+   "ZONEDES": "R2A"
+  },
+  {
+   "HO_XMPT": "HomeOwners Exemption     ",
+   "IMPR_SQ_FT": 3588,
+   "LAND_VAL": 216409,
+   "MAIL_ADDR1": "TESTOWNER B9B3A2",
+   "MAIL_ADDR2": "EL DORADO HILLS CA 95762",
+   "OBJECTID": 16,
+   "OWNER_NAME": "TESTOWNER 64EA5F",
+   "PO_NAME": "El Dorado Hills",
+   "PRCL_ADDR": "TESTOWNER AAE1CA",
+   "PRCL_ID": "124101018",
+   "STRUCT_VAL": 865641,
+   "TOTAL_VAL": 1082050,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11",
+   "ZIP_CODE": "95762",
+   "ZONEDES": "PR-SP"
+  },
+  {
+   "HO_XMPT": "                         ",
+   "IMPR_SQ_FT": 2382,
+   "LAND_VAL": 284454,
+   "MAIL_ADDR1": "TESTOWNER A71B71",
+   "MAIL_ADDR2": "EL DORADO HILLS CA 95762-3902",
+   "OBJECTID": 17,
+   "OWNER_NAME": "TESTOWNER 0B1CC3",
+   "PO_NAME": "El Dorado Hills",
+   "PRCL_ADDR": "TESTOWNER 10479A",
+   "PRCL_ID": "124301009",
+   "STRUCT_VAL": 563223,
+   "TOTAL_VAL": 847677,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11",
+   "ZIP_CODE": "95762",
+   "ZONEDES": "R2A"
+  },
+  {
+   "HO_XMPT": "HomeOwners Exemption     ",
+   "IMPR_SQ_FT": 3818,
+   "LAND_VAL": 58707,
+   "MAIL_ADDR1": "TESTOWNER B9B368",
+   "MAIL_ADDR2": "EL DORADO HILLS CA 95762",
+   "OBJECTID": 18,
+   "OWNER_NAME": "TESTOWNER 1F6A31",
+   "PO_NAME": "El Dorado Hills",
+   "PRCL_ADDR": "TESTOWNER 316E3D",
+   "PRCL_ID": "124101016",
+   "STRUCT_VAL": 143746,
+   "TOTAL_VAL": 202453,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11",
+   "ZIP_CODE": "95762",
+   "ZONEDES": "PR-SP"
+  },
+  {
+   "HO_XMPT": "                         ",
+   "IMPR_SQ_FT": null,
+   "LAND_VAL": 0,
+   "MAIL_ADDR1": "",
+   "MAIL_ADDR2": "",
+   "OBJECTID": 19,
+   "OWNER_NAME": "TESTOWNER 981EC9",
+   "PO_NAME": "Pilot Hill",
+   "PRCL_ADDR": null,
+   "PRCL_ID": "104180017",
+   "STRUCT_VAL": 0,
+   "TOTAL_VAL": 0,
+   "USE_CD_LITPRI": "ASSESSOR OFFICE UNASSIGNED",
+   "USE_CD_PRI": "99",
+   "ZIP_CODE": "95664",
+   "ZONEDES": "RF-L"
+  },
+  {
+   "HO_XMPT": "HomeOwners Exemption     ",
+   "IMPR_SQ_FT": 3135,
+   "LAND_VAL": 258152,
+   "MAIL_ADDR1": "TESTOWNER FCDBEA",
+   "MAIL_ADDR2": "EL DORADO HILLS CA 95762",
+   "OBJECTID": 20,
+   "OWNER_NAME": "TESTOWNER 823D95",
+   "PO_NAME": "El Dorado Hills",
+   "PRCL_ADDR": "TESTOWNER B3FF2A",
+   "PRCL_ID": "124301012",
+   "STRUCT_VAL": 568393,
+   "TOTAL_VAL": 826545,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11",
+   "ZIP_CODE": "95762",
+   "ZONEDES": "R2A"
+  },
+  {
+   "HO_XMPT": "HomeOwners Exemption     ",
+   "IMPR_SQ_FT": 3837,
+   "LAND_VAL": 197022,
+   "MAIL_ADDR1": "TESTOWNER C75FCB",
+   "MAIL_ADDR2": "EL DORADO HILLS CA 95762",
+   "OBJECTID": 21,
+   "OWNER_NAME": "TESTOWNER 032704",
+   "PO_NAME": "El Dorado Hills",
+   "PRCL_ADDR": "TESTOWNER 76B466",
+   "PRCL_ID": "124101020",
+   "STRUCT_VAL": 634179,
+   "TOTAL_VAL": 831201,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11",
+   "ZIP_CODE": "95762",
+   "ZONEDES": "PR-SP"
+  },
+  {
+   "HO_XMPT": "HomeOwners Exemption     ",
+   "IMPR_SQ_FT": 3166,
+   "LAND_VAL": 223101,
+   "MAIL_ADDR1": "TESTOWNER DB314B",
+   "MAIL_ADDR2": "EL DORADO HILLS CA 95762",
+   "OBJECTID": 22,
+   "OWNER_NAME": "TESTOWNER 058652",
+   "PO_NAME": "El Dorado Hills",
+   "PRCL_ADDR": "TESTOWNER 64E34B",
+   "PRCL_ID": "124101015",
+   "STRUCT_VAL": 781976,
+   "TOTAL_VAL": 1005077,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11",
+   "ZIP_CODE": "95762",
+   "ZONEDES": "PR-SP"
+  },
+  {
+   "HO_XMPT": "                         ",
+   "IMPR_SQ_FT": null,
+   "LAND_VAL": 180000,
+   "MAIL_ADDR1": "TESTOWNER 8A6D61",
+   "MAIL_ADDR2": "1432 TIBURON WAY",
+   "OBJECTID": 23,
+   "OWNER_NAME": "TESTOWNER 14C694 LLC",
+   "PO_NAME": "El Dorado Hills",
+   "PRCL_ADDR": "TESTOWNER AC97B0",
+   "PRCL_ID": "124101021",
+   "STRUCT_VAL": 0,
+   "TOTAL_VAL": 180000,
+   "USE_CD_LITPRI": "VACANT RES. LAND <=2.5 AC. 1-3 UNITS    ",
+   "USE_CD_PRI": "00",
+   "ZIP_CODE": "95762",
+   "ZONEDES": "PR-SP"
+  },
+  {
+   "HO_XMPT": "                         ",
+   "IMPR_SQ_FT": 3166,
+   "LAND_VAL": 383000,
+   "MAIL_ADDR1": "TESTOWNER 5151B3",
+   "MAIL_ADDR2": "FOLSOM CA 95630",
+   "OBJECTID": 24,
+   "OWNER_NAME": "TESTOWNER D5E42D",
+   "PO_NAME": "El Dorado Hills",
+   "PRCL_ADDR": "TESTOWNER EFDCCA",
+   "PRCL_ID": "124101019",
+   "STRUCT_VAL": 892000,
+   "TOTAL_VAL": 1275000,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11",
+   "ZIP_CODE": "95762",
+   "ZONEDES": "PR-SP"
+  },
+  {
+   "HO_XMPT": "                         ",
+   "IMPR_SQ_FT": null,
+   "LAND_VAL": 1745429,
+   "MAIL_ADDR1": "TESTOWNER 951EC8",
+   "MAIL_ADDR2": "GRANITE BAY CA 95746",
+   "OBJECTID": 25,
+   "OWNER_NAME": "TESTOWNER CCAF16 LLC",
+   "PO_NAME": "El Dorado Hills",
+   "PRCL_ADDR": "TESTOWNER 7473EA",
+   "PRCL_ID": "124301056",
+   "STRUCT_VAL": 0,
+   "TOTAL_VAL": 1745429,
+   "USE_CD_LITPRI": "RURAL NON-RES. IMPROVEMENT 2.51-20.0 AC.",
+   "USE_CD_PRI": "29",
+   "ZIP_CODE": "95762",
+   "ZONEDES": "CC"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/5b2oZtu5Eo64aE20/arcgis/rest/services/wlemp_master_parcels_info/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -121.1166424,
+    38.7501813
+   ]
+  },
+  {
+   "centroid": [
+    -121.1141628,
+    38.7661059
+   ]
+  },
+  {
+   "centroid": [
+    -121.1113897,
+    38.7309844
+   ]
+  },
+  {
+   "centroid": [
+    -121.110335,
+    38.7666976
+   ]
+  },
+  {
+   "centroid": [
+    -121.1103275,
+    38.7680193
+   ]
+  },
+  {
+   "centroid": [
+    -121.1100292,
+    38.6998437
+   ]
+  },
+  {
+   "centroid": [
+    -121.1097001,
+    38.7662693
+   ]
+  },
+  {
+   "centroid": [
+    -121.1096974,
+    38.6985149
+   ]
+  },
+  {
+   "centroid": [
+    -121.1096771,
+    38.6996082
+   ]
+  },
+  {
+   "centroid": [
+    -121.108933,
+    38.6977921
+   ]
+  },
+  {
+   "centroid": [
+    -121.1087083,
+    38.6995314
+   ]
+  },
+  {
+   "centroid": [
+    -121.1086301,
+    38.6965211
+   ]
+  },
+  {
+   "centroid": [
+    -121.1084728,
+    38.7007695
+   ]
+  },
+  {
+   "centroid": [
+    -121.108312,
+    38.6960015
+   ]
+  },
+  {
+   "centroid": [
+    -121.1080831,
+    38.6967576
+   ]
+  },
+  {
+   "centroid": [
+    -121.1079954,
+    38.6954098
+   ]
+  },
+  {
+   "centroid": [
+    -121.1079079,
+    38.6981624
+   ]
+  },
+  {
+   "centroid": [
+    -121.1078999,
+    38.6960125
+   ]
+  },
+  {
+   "centroid": [
+    -121.1078334,
+    38.767531
+   ]
+  },
+  {
+   "centroid": [
+    -121.1077446,
+    38.6975597
+   ]
+  },
+  {
+   "centroid": [
+    -121.1075891,
+    38.6949976
+   ]
+  },
+  {
+   "centroid": [
+    -121.1075626,
+    38.6959657
+   ]
+  },
+  {
+   "centroid": [
+    -121.1074879,
+    38.6945656
+   ]
+  },
+  {
+   "centroid": [
+    -121.107438,
+    38.6953857
+   ]
+  },
+  {
+   "centroid": [
+    -121.1074375,
+    38.7005124
+   ]
+  }
+ ],
+ "where": "(PRCL_ID IS NOT NULL) AND (1=1)"
+}

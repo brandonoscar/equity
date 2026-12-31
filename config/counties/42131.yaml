@@ -1,0 +1,47 @@
+source_id: pa.wyoming.parcels
+state: PA
+# Wyoming County (PA) Tax Assessment Office parcels (ArcGIS Online item WyomingCountyParcels,
+# 16,796 rows on 2026-12-18, data last edited 2026-11-04; owner on 16,619): owner, mailing
+# address, property address, total assessed value (mapped).
+layer_url: https://services.arcgis.com/0POQ0PQT9pHLMnL2/arcgis/rest/services/WyomingCountyParcels/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "131"}
+fields:
+  parcel_id: Pin           # '03-036.0-030-01-00-00'
+  owner1: Owner
+  owner2: Owner_2
+  mail_line1: Mailing__1   # street line; Mailing_Ad (care-of line, blank on most rows) is not mapped
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip_Code
+  situs_line1: Situs_Addr
+  situs_state: {const: PA}
+  situs_zip: Situs_Zip
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  assessed_value: TOTAL_FAV
+  land_use_code: Std_Land_U
+  # The last deed from Deed_Book_, which holds one of two forms: the recorder instrument
+  # number in its year-number form ('2019-3408'; first part 1900 or more, equal to the sale
+  # year on 99.6% of dated rows; read by the match spec) or book-page ('531-1254', '531/1254';
+  # every book seen is below 600; split by deed_ref_pattern). Dated by the sale date Sale_Date
+  # (a date field), not documented as the recording date. Written as an instrument (DEED, no
+  # parties, no price) linked to the parcel. 1999-01-01 is a stand-in date (1,325 rows) and is
+  # left out; 1776-07-03 is another (11 book-page rows, books of the 1970s-80s; deed_date_min);
+  # 2999-01-01 is after the day read and is left out too.
+  deed_ref: Deed_Book_
+  deed_number: {match: Deed_Book_, pattern: '((?:19|20)\d{2}-\d+)'}
+  deed_date: {date_of: Sale_Date}
+deed_ref_pattern: '^(?P<book>\d{1,3})[-/](?P<page>\d{1,4})$'
+deed_date_exclude: ["1999-01-01"]
+deed_date_min: "1800-01-01"
+deed_label: "last deed of record (Deed_Book_ year-number or book-page; dated by the sale date Sale_Date)"
+value_basis: "Land_FAV / Building_F / TOTAL_FAV = the Tax Assessment Office's land, building and total values (FAV, the county's assessed values on its base-year system; not market value). No roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date. Deed_Book_ ('2019-3408', '531-1254') mixes year-instrument and book-page forms; books run below 600, so a first part of 1900 or more is the year form and one to three digits the book; either is written as the last deed dated by Sale_Date, the sale date (not documented as the recording date). Sale_Price is not mapped. Only the total is mapped, as assessed_value: the adapter's land_value / bldg_value / total_value columns are appraised (market) values, so the assessed land and building parts are left out (as the Berks, Bucks and Chester configs do)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=45aa357b25604a598ff1646fd88d6805
+  summary: "Wyoming County PA ArcGIS Online org (urlKey Wycopa, item owner WyomingCounty), item 'WyomingCountyParcels', public hosted feature service, no login, token or fee; data last edited 2026-11-04. licenseInfo (read 2026-12-18): 'Tax Parcel data is for display purposes only, NO ACCURACIES IMPLIED.' accessInformation: 'Parcel files are created by Wyoming County PA - Tax Assessment Office.' No resale, redistribution, commercial-use or mailing-list clause. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

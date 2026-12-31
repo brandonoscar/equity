@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "Assmnt1D": 1735689600000,
+   "DwlgVal1": "153500",
+   "LandVal1": "36600",
+   "MapID": "10-10-A",
+   "OBJECTID": 3,
+   "Owner1": "TESTOWNER D6B686",
+   "OwnerAddress1": "6427 TEST ST",
+   "OwnerAddress2": "HALLIEFORD, VA 23068",
+   "ParcelAddress1": "748 TEST ST",
+   "TotVal1": "190100"
+  },
+  {
+   "Assmnt1D": 1672531200000,
+   "DwlgVal1": "0",
+   "LandVal1": "300",
+   "MapID": "10-10-B",
+   "OBJECTID": 4,
+   "Owner1": "TESTOWNER A1B56E",
+   "OwnerAddress1": "1546 TEST ST",
+   "OwnerAddress2": "CHESTERFIELD, VA 23838",
+   "ParcelAddress1": null,
+   "TotVal1": "300"
+  },
+  {
+   "Assmnt1D": 1727654400000,
+   "DwlgVal1": "447000",
+   "LandVal1": "179700",
+   "MapID": "10-10-C",
+   "OBJECTID": 5,
+   "Owner1": "TESTOWNER A1B56E",
+   "OwnerAddress1": "1546 TEST ST",
+   "OwnerAddress2": "CHESTERFIELD, VA 23838",
+   "ParcelAddress1": "7211 TEST ST",
+   "TotVal1": "626700"
+  },
+  {
+   "Assmnt1D": 1672531200000,
+   "DwlgVal1": "371700",
+   "LandVal1": "125000",
+   "MapID": "10-11-4",
+   "OBJECTID": 6,
+   "Owner1": "TESTOWNER 239D2A",
+   "OwnerAddress1": "2896 TEST ST",
+   "OwnerAddress2": "HOBOKEN, NJ 07030",
+   "ParcelAddress1": "2666 TEST ST",
+   "TotVal1": "496700"
+  },
+  {
+   "Assmnt1D": 1672531200000,
+   "DwlgVal1": "215900",
+   "LandVal1": "124400",
+   "MapID": "10-11-7",
+   "OBJECTID": 7,
+   "Owner1": "TESTOWNER 239D2A",
+   "OwnerAddress1": "2896 TEST ST",
+   "OwnerAddress2": "HOBOKEN, NJ 07030",
+   "ParcelAddress1": "1105 TEST ST",
+   "TotVal1": "340300"
+  },
+  {
+   "Assmnt1D": 1672531200000,
+   "DwlgVal1": "218300",
+   "LandVal1": "181600",
+   "MapID": "10-12-B",
+   "OBJECTID": 8,
+   "Owner1": "TESTOWNER A8B204",
+   "OwnerAddress1": "3624 TEST ST",
+   "OwnerAddress2": "HALLIEFORD, VA 23068-0114",
+   "ParcelAddress1": "3835 TEST ST",
+   "TotVal1": "399900"
+  },
+  {
+   "Assmnt1D": 1672531200000,
+   "DwlgVal1": "151200",
+   "LandVal1": "35300",
+   "MapID": "10-13-A",
+   "OBJECTID": 9,
+   "Owner1": "TESTOWNER 4C582C",
+   "OwnerAddress1": "1323 TEST ST",
+   "OwnerAddress2": "COBBS CREEK, VA 23035",
+   "ParcelAddress1": "3790 TEST ST",
+   "TotVal1": "186500"
+  },
+  {
+   "Assmnt1D": 1672531200000,
+   "DwlgVal1": "295500",
+   "LandVal1": "25300",
+   "MapID": "10-13-C",
+   "OBJECTID": 10,
+   "Owner1": "TESTOWNER E85F99",
+   "OwnerAddress1": "2070 TEST ST",
+   "OwnerAddress2": "COBBS CREEK, VA 23035",
+   "ParcelAddress1": "363 TEST ST",
+   "TotVal1": "320800"
+  },
+  {
+   "Assmnt1D": 1672531200000,
+   "DwlgVal1": "153300",
+   "LandVal1": "35300",
+   "MapID": "10-13-D",
+   "OBJECTID": 11,
+   "Owner1": "TESTOWNER 52D799",
+   "OwnerAddress1": "2870 TEST ST",
+   "OwnerAddress2": "COBBS CREEK, VA 23035",
+   "ParcelAddress1": "982 TEST ST",
+   "TotVal1": "188600"
+  },
+  {
+   "Assmnt1D": 1672531200000,
+   "DwlgVal1": "2500",
+   "LandVal1": "84400",
+   "MapID": "10-14-A",
+   "OBJECTID": 12,
+   "Owner1": "TESTOWNER 563CAF",
+   "OwnerAddress1": "2482 TEST ST",
+   "OwnerAddress2": "LOCUST HILL, VA 23092",
+   "ParcelAddress1": null,
+   "TotVal1": "86900"
+  },
+  {
+   "Assmnt1D": 1672531200000,
+   "DwlgVal1": "2500",
+   "LandVal1": "84400",
+   "MapID": "10-14-A",
+   "OBJECTID": 13,
+   "Owner1": "TESTOWNER 563CAF",
+   "OwnerAddress1": "2482 TEST ST",
+   "OwnerAddress2": "LOCUST HILL, VA 23092",
+   "ParcelAddress1": null,
+   "TotVal1": "86900"
+  },
+  {
+   "Assmnt1D": 1672531200000,
+   "DwlgVal1": "146000",
+   "LandVal1": "32800",
+   "MapID": "10-14-B",
+   "OBJECTID": 14,
+   "Owner1": "TESTOWNER 343276",
+   "OwnerAddress1": "2785 TEST ST",
+   "OwnerAddress2": "COBBS CREEK, VA 23035-0564",
+   "ParcelAddress1": "4894 TEST ST",
+   "TotVal1": "178800"
+  },
+  {
+   "Assmnt1D": 1672531200000,
+   "DwlgVal1": "164600",
+   "LandVal1": "35000",
+   "MapID": "10-15-1",
+   "OBJECTID": 15,
+   "Owner1": "TESTOWNER 0F316A",
+   "OwnerAddress1": "5765 TEST ST",
+   "OwnerAddress2": "SOMERSET, VA 22972",
+   "ParcelAddress1": "6114 TEST ST",
+   "TotVal1": "199600"
+  },
+  {
+   "Assmnt1D": 1672531200000,
+   "DwlgVal1": "62900",
+   "LandVal1": "35000",
+   "MapID": "10-15-2",
+   "OBJECTID": 16,
+   "Owner1": "TESTOWNER BC7425",
+   "OwnerAddress1": "7618 TEST ST",
+   "OwnerAddress2": "ROSEDALE, MD 21237",
+   "ParcelAddress1": "8188 TEST ST",
+   "TotVal1": "97900"
+  },
+  {
+   "Assmnt1D": 1672531200000,
+   "DwlgVal1": "185300",
+   "LandVal1": "39000",
+   "MapID": "10-15-A",
+   "OBJECTID": 17,
+   "Owner1": "TESTOWNER AF8EEA",
+   "OwnerAddress1": "3358 TEST ST",
+   "OwnerAddress2": "HALLIEFORD, VA 23068",
+   "ParcelAddress1": "2397 TEST ST",
+   "TotVal1": "224300"
+  },
+  {
+   "Assmnt1D": 1672531200000,
+   "DwlgVal1": "221400",
+   "LandVal1": "35100",
+   "MapID": "10-15-A1",
+   "OBJECTID": 18,
+   "Owner1": "TESTOWNER BA6D4B",
+   "OwnerAddress1": "3610 TEST ST",
+   "OwnerAddress2": "HALLIEFORD, VA 23068",
+   "ParcelAddress1": "6251 TEST ST",
+   "TotVal1": "256500"
+  },
+  {
+   "Assmnt1D": 1672531200000,
+   "DwlgVal1": "52800",
+   "LandVal1": "34400",
+   "MapID": "10-16-1",
+   "OBJECTID": 19,
+   "Owner1": "TESTOWNER 03ADDC",
+   "OwnerAddress1": "2093 TEST ST",
+   "OwnerAddress2": "HUDGINS, VA 23076-0067",
+   "ParcelAddress1": "6995 TEST ST",
+   "TotVal1": "87200"
+  },
+  {
+   "Assmnt1D": 1672531200000,
+   "DwlgVal1": "206600",
+   "LandVal1": "34400",
+   "MapID": "10-16-2",
+   "OBJECTID": 20,
+   "Owner1": "TESTOWNER 03ADDC",
+   "OwnerAddress1": "2093 TEST ST",
+   "OwnerAddress2": "HUDGINS, VA 23076-0067",
+   "ParcelAddress1": "4021 TEST ST",
+   "TotVal1": "241000"
+  },
+  {
+   "Assmnt1D": 1672531200000,
+   "DwlgVal1": "28600",
+   "LandVal1": "34400",
+   "MapID": "10-16-3",
+   "OBJECTID": 21,
+   "Owner1": "TESTOWNER 4132E3",
+   "OwnerAddress1": "1803 TEST ST",
+   "OwnerAddress2": "COBBS CREEK, VA 23035-0713",
+   "ParcelAddress1": "4526 TEST ST",
+   "TotVal1": "63000"
+  },
+  {
+   "Assmnt1D": 1672531200000,
+   "DwlgVal1": "242800",
+   "LandVal1": "69200",
+   "MapID": "10-16-4",
+   "OBJECTID": 22,
+   "Owner1": "TESTOWNER 43B38D",
+   "OwnerAddress1": "5189 TEST ST",
+   "OwnerAddress2": "COBBS CREEK, VA 23035-0761",
+   "ParcelAddress1": "8886 TEST ST",
+   "TotVal1": "312000"
+  },
+  {
+   "Assmnt1D": 1672531200000,
+   "DwlgVal1": "0",
+   "LandVal1": "69100",
+   "MapID": "10-16-5",
+   "OBJECTID": 23,
+   "Owner1": "TESTOWNER A0CA7E",
+   "OwnerAddress1": "881 TEST ST",
+   "OwnerAddress2": "NEWPORT NEWS, VA 23606",
+   "ParcelAddress1": null,
+   "TotVal1": "69100"
+  },
+  {
+   "Assmnt1D": 1672531200000,
+   "DwlgVal1": "0",
+   "LandVal1": "22900",
+   "MapID": "10-17-1",
+   "OBJECTID": 24,
+   "Owner1": "TESTOWNER E6606D",
+   "OwnerAddress1": "4470 TEST ST",
+   "OwnerAddress2": "BOWLING GREEN, VA 22427",
+   "ParcelAddress1": null,
+   "TotVal1": "22900"
+  },
+  {
+   "Assmnt1D": 1672531200000,
+   "DwlgVal1": "0",
+   "LandVal1": "22900",
+   "MapID": "10-17-2",
+   "OBJECTID": 25,
+   "Owner1": "TESTOWNER E6606D",
+   "OwnerAddress1": "4470 TEST ST",
+   "OwnerAddress2": "BOWLING GREEN, VA 22427",
+   "ParcelAddress1": null,
+   "TotVal1": "22900"
+  },
+  {
+   "Assmnt1D": 1719705600000,
+   "DwlgVal1": "2000",
+   "LandVal1": "32100",
+   "MapID": "10-17-3",
+   "OBJECTID": 26,
+   "Owner1": "TESTOWNER 70B852",
+   "OwnerAddress1": "6084 TEST ST",
+   "OwnerAddress2": "DUTTON, VA 23050",
+   "ParcelAddress1": "5098 TEST ST",
+   "TotVal1": "34100"
+  },
+  {
+   "Assmnt1D": 1672531200000,
+   "DwlgVal1": "7500",
+   "LandVal1": "62400",
+   "MapID": "10-18-A",
+   "OBJECTID": 27,
+   "Owner1": "TESTOWNER 089689",
+   "OwnerAddress1": "2740 TEST ST",
+   "OwnerAddress2": "COBBS CREEK, VA 23035",
+   "ParcelAddress1": "5381 TEST ST",
+   "TotVal1": "69900"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/DvUHhhcJDK6FHDIv/arcgis/rest/services/Mathews_WL_P/FeatureServer/6",
+ "shapes": [
+  {
+   "centroid": [
+    -76.3349492,
+    37.4898216
+   ]
+  },
+  {
+   "centroid": [
+    -76.3351805,
+    37.4893796
+   ]
+  },
+  {
+   "centroid": [
+    -76.3346154,
+    37.4892253
+   ]
+  },
+  {
+   "centroid": [
+    -76.3362499,
+    37.4843661
+   ]
+  },
+  {
+   "centroid": [
+    -76.3361831,
+    37.4830451
+   ]
+  },
+  {
+   "centroid": [
+    -76.3420458,
+    37.4881637
+   ]
+  },
+  {
+   "centroid": [
+    -76.3438748,
+    37.4954359
+   ]
+  },
+  {
+   "centroid": [
+    -76.3443187,
+    37.4949253
+   ]
+  },
+  {
+   "centroid": [
+    -76.343759,
+    37.4946202
+   ]
+  },
+  {
+   "centroid": [
+    -76.3631083,
+    37.4910128
+   ]
+  },
+  {
+   "centroid": [
+    -76.3624366,
+    37.4919026
+   ]
+  },
+  {
+   "centroid": [
+    -76.3638441,
+    37.4906086
+   ]
+  },
+  {
+   "centroid": [
+    -76.3394804,
+    37.4933959
+   ]
+  },
+  {
+   "centroid": [
+    -76.3399831,
+    37.4932631
+   ]
+  },
+  {
+   "centroid": [
+    -76.3393877,
+    37.4927599
+   ]
+  },
+  {
+   "centroid": [
+    -76.3391813,
+    37.4922739
+   ]
+  },
+  {
+   "centroid": [
+    -76.3635929,
+    37.4899051
+   ]
+  },
+  {
+   "centroid": [
+    -76.3632914,
+    37.4897598
+   ]
+  },
+  {
+   "centroid": [
+    -76.3628258,
+    37.490522
+   ]
+  },
+  {
+   "centroid": [
+    -76.3624351,
+    37.4911974
+   ]
+  },
+  {
+   "centroid": [
+    -76.3621613,
+    37.491036
+   ]
+  },
+  {
+   "centroid": [
+    -76.3394482,
+    37.4909535
+   ]
+  },
+  {
+   "centroid": [
+    -76.3393362,
+    37.4905967
+   ]
+  },
+  {
+   "centroid": [
+    -76.3391735,
+    37.4903022
+   ]
+  },
+  {
+   "centroid": [
+    -76.3519066,
+    37.4973226
+   ]
+  }
+ ],
+ "where": "(LRSN IS NOT NULL) AND (1=1)"
+}

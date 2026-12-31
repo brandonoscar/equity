@@ -15,13 +15,17 @@ in seconds and every query sees all loaded sources.
 from __future__ import annotations
 
 import argparse
+import errno
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
 import time
+import traceback
 import urllib.parse
+import uuid
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import datetime
@@ -31,8 +35,11 @@ from typing import Any
 import duckdb
 import yaml
 
+from equity.build_report import describe, failure_in, failure_line, left_summary
 from equity.config import CONFIG_DIR
-from equity.lake_sync import START_FAILED, STOPPED
+from equity.lake_sync import START_FAILED, STOPPED, write_whole
+from equity.paused import paused, refuse_paused
+from equity.quality.gaps import note_gaps
 from equity.schema.catalog import FACT_TABLES, all_tables
 from equity.schema.clock import system_clock
 from equity.schema.migrate import connect, migrate
@@ -200,13 +207,68 @@ def export_source(work_db: Path, out_dir: Path) -> dict[str, int]:
     return counts
 
 
-# A build stops after this many partitions in a row fail with an adapter's skip_errors.
+# After this many neighbouring partitions fail, the build tries the last unfinished one of the
+# plan: if that one loads, the site answers and only these partitions are bad; if not, it stops.
 MAX_SKIPS_IN_A_ROW = 3
+# A build with this many bad partitions stops: something is wrong with more than a few of them.
+# Failures an adapter expects (its skip_errors) do not count, or a site with many days it never
+# answers for would hide the days after them.
+MAX_LEFT = 50
+LEFT = "left.json"  # in _quality/: the partitions the last build left, and why (no messages)
+FAILED_BUILDS = "failed_builds.txt"  # in data/logs/: read by lake.yml, which fails the job
 
 
 class PartitionsLeft(RuntimeError):
     """The build read every partition it could; the ones named here failed and are asked again
     by the next build."""
+
+
+def mark_part(
+    out: Path, part: str, params: dict[str, str], counts: dict[str, int], build: str | None = ""
+) -> None:
+    """Write the marker that calls a part finished, once its files are all in place. `build` is
+    the id of this fetch of the part (a new one by default), so that two machines' fetches of one
+    day are never taken for each other (lake_sync.another_fetch)."""
+    marker: dict[str, Any] = {"params": params, "counts": counts}
+    if build is not None:
+        marker["build"] = build or uuid.uuid4().hex
+    (out / "_parts").mkdir(exist_ok=True)
+    write_whole(out / "_parts" / f"{part}.json", json.dumps(marker, sort_keys=True))
+
+
+def _drop_db(work_db: Path) -> None:
+    work_db.unlink(missing_ok=True)
+    Path(str(work_db) + ".wal").unlink(missing_ok=True)
+
+
+def _note_left(out: Path, left: list[dict[str, Any]]) -> None:
+    path = out / "_quality" / LEFT
+    if left:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(left, indent=1))
+    else:
+        path.unlink(missing_ok=True)
+
+
+def refused(error: BaseException) -> bool:
+    """The site said no (a CAPTCHA, a challenge, a login, HTTP 401 or 403, or its robots.txt):
+    nothing more is asked of it."""
+    from equity.adapters.http import AccessDenied
+    from equity.adapters.recorder_platform import ChallengeError
+
+    return isinstance(error, ChallengeError | AccessDenied) or bool(_REFUSED.search(str(error)))
+
+
+def _leaves_the_rest(adapter: Any, error: Exception) -> bool:
+    """Whether a partition's failure is its own, so the build goes on with the others. Not when
+    the site refused, when this machine is out of disk or memory, or for a polled feed, whose
+    polls are only right in order (an adapter's skip_errors are its own word that they are)."""
+    if isinstance(error, getattr(adapter, "skip_errors", ())):
+        return True
+    machine = (MemoryError, duckdb.IOException, duckdb.OutOfMemoryException)
+    disk = isinstance(error, OSError) and error.errno in (errno.ENOSPC, errno.EDQUOT, errno.EROFS)
+    polls = getattr(adapter, "append_polls", False)
+    return not (refused(error) or isinstance(error, machine) or disk or polls)
 
 
 def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
@@ -215,15 +277,17 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
     interrupted build resumes where it stopped. (First-load semantics: partitions of one
     source never share domain keys, so per-partition loading equals a whole-source load.)
 
-    A partition that fails with one of the adapter's skip_errors (none by default) is left
-    unfinished and the build goes on; MAX_SKIPS_IN_A_ROW such failures of neighbouring
-    partitions stop it (days left by earlier builds, with finished days between them, do not
-    add up, or the days after them would never be reached). A build with partitions left ends
-    in PartitionsLeft and writes no _counts.json, so it is never taken for a finished
-    source."""
+    A partition that fails (_leaves_the_rest) is left unfinished, noted in _quality/left.json,
+    and the build goes on, so one bad file or day does not keep the rest out. After
+    MAX_SKIPS_IN_A_ROW neighbouring failures the last unfinished partition is tried: if it
+    fails too, the site is down and the build stops (days left by earlier builds, with finished
+    days between them, do not add up, or the days after them would never be reached). A build
+    with partitions left ends in PartitionsLeft and writes no _counts.json, so it is never
+    taken for a finished source, and the next build asks for them again."""
     from equity.adapters.registry import by_source_id
     from equity.ingest import partitions, run
 
+    refuse_paused(source_id)
     WORK.mkdir(parents=True, exist_ok=True)
     out = LAKE / source_id
     done_dir = out / "_parts"
@@ -253,9 +317,37 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
     empty = connect(str(template))
     migrate(empty, system_clock)
     empty.close()
-    skip_errors: tuple[type[Exception], ...] = getattr(adapter, "skip_errors", ())
-    left: list[str] = []
-    in_a_row = 0
+    left: list[dict[str, Any]] = []
+    in_a_row = unexpected = 0
+
+    def load(i: int) -> Exception | None:
+        """Build one partition; the error of one that is left for the next build."""
+        nonlocal unexpected
+        part, params = f"{i:05d}", requests[i]
+        work_db = WORK / f"{source_id}-{part}.duckdb"
+        _drop_db(work_db)  # left by a build killed mid-part
+        shutil.copyfile(template, work_db)
+        try:
+            run(adapter, str(work_db), raw_dir, [params])
+            if getattr(adapter, "append_polls", False):
+                drop_known(work_db, out)
+            counts = export_part(work_db, out, part)
+        except Exception as e:
+            if not _leaves_the_rest(adapter, e):
+                raise
+            left.append({"part": part, "error": describe(e)})
+            traceback.clear_frames(e.__traceback__)  # they hold the part's open database
+            _drop_db(work_db)
+            print(f"left {source_id} {part} {params}: {e}", flush=True)
+            _note_left(out, left)
+            unexpected += not isinstance(e, getattr(adapter, "skip_errors", ()))
+            if unexpected >= MAX_LEFT:
+                raise PartitionsLeft(f"{source_id}: {left_summary(left)}") from e
+            return e
+        mark_part(out, part, params, counts)
+        _drop_db(work_db)
+        return None
+
     for i, params in enumerate(requests):
         part = f"{i:05d}"
         marker = done_dir / f"{part}.json"
@@ -269,37 +361,25 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
                 )
             in_a_row = 0  # a finished partition between two failures: not in a row
             continue
-        work_db = WORK / f"{source_id}-{part}.duckdb"
-        work_db.unlink(missing_ok=True)
-        Path(str(work_db) + ".wal").unlink(missing_ok=True)  # left by a build killed mid-part
-        shutil.copyfile(template, work_db)
-        try:
-            run(adapter, str(work_db), raw_dir, [params])
-        except skip_errors as e:
-            in_a_row += 1
-            if in_a_row >= MAX_SKIPS_IN_A_ROW:
-                raise
-            left.append(part)
-            work_db.unlink(missing_ok=True)
-            Path(str(work_db) + ".wal").unlink(missing_ok=True)
-            print(f"left {source_id} {part} {params}: {e}", flush=True)
-            continue
-        in_a_row = 0
-        if getattr(adapter, "append_polls", False):
-            drop_known(work_db, out)
-        counts = export_part(work_db, out, part)
-        marker.write_text(json.dumps({"params": params, "counts": counts}, sort_keys=True))
-        work_db.unlink(missing_ok=True)
-        Path(str(work_db) + ".wal").unlink(missing_ok=True)
+        error = load(i)
+        in_a_row = 0 if error is None else in_a_row + 1
+        if error is not None and in_a_row >= MAX_SKIPS_IN_A_ROW:
+            later = [n for n in range(i + 1, len(requests))
+                     if not (done_dir / f"{n:05d}.json").exists()]  # fmt: skip
+            if later and load(later[-1]) is not None:
+                raise error
+            in_a_row = 0
     template.unlink(missing_ok=True)
     if left:
-        raise PartitionsLeft(f"{source_id}: {len(left)} partitions left: {', '.join(left[:20])}")
+        raise PartitionsLeft(f"{source_id}: {left_summary(left)}")
+    _note_left(out, [])
     total: dict[str, int] = defaultdict(int)
     for m in done_dir.glob("*.json"):
         for t, n in json.loads(m.read_text())["counts"].items():
             total[t] += n
     if not getattr(adapter, "append_polls", False):
         note_repeats(out)
+    note_gaps(out)
     (out / "_counts.json").write_text(json.dumps(dict(total), indent=2, sort_keys=True))
     return dict(total)
 
@@ -403,8 +483,8 @@ def replay(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
         con.close()
         counts = export_part(work_db, out, part)
         marker = out / "_parts" / f"{part}.json"
-        params = json.loads(marker.read_text()).get("params", {})
-        marker.write_text(json.dumps({"params": params, "counts": counts}, sort_keys=True))
+        was = json.loads(marker.read_text())
+        mark_part(out, part, was.get("params", {}), counts, was.get("build"))  # the same fetch
         work_db.unlink(missing_ok=True)
         Path(str(work_db) + ".wal").unlink(missing_ok=True)
         print(f"replayed {source_id} {part}", flush=True)
@@ -462,6 +542,7 @@ def write_plan(source_id: str, extra: dict[str, str], lake: Path | None = None) 
     from equity.adapters.registry import by_source_id
     from equity.ingest import partitions
 
+    refuse_paused(source_id)
     out = (lake or LAKE) / source_id
     if any((out / "_parts").glob("*.json")):
         raise RuntimeError(f"{source_id}: parts already built; remove {out} to re-plan")
@@ -562,13 +643,24 @@ def _host(source_id: str) -> str:
     return urllib.parse.urlsplit(str(url)).netloc or source_id
 
 
+def manual_sources() -> set[str]:
+    """Lists no script may download: their file is saved by hand on one machine, never on a
+    hosted one, which used to try them every six hours."""
+    from equity.adapters.registry import REGISTRY
+
+    return {c.source_id for c in REGISTRY if c.access_method == "manual"}
+
+
 def host_groups(lake: Path = LAKE) -> list[dict[str, str]]:
     """Unfinished sources grouped by the host they load from, in priority order: one group
     per parallel loader, so each host still sees one build at a time. The hosted recorders
     (hosted_recorders) are slow sites that need little of a machine, so they share a few jobs."""
     recorders = hosted_recorders()
+    by_hand = manual_sources() | paused().keys()
     groups: dict[str, list[str]] = defaultdict(list)
     for sid in plan([*parcel_sources(), *sorted(recorders.sources)]):
+        if sid in by_hand:
+            continue
         if (lake / sid / "_counts.json").exists() or (lake / sid / STOPPED).exists():
             continue
         if sid not in groups[_host(sid)]:
@@ -607,15 +699,15 @@ _REFUSED = re.compile(r"\bHTTP 40[13]\b|captcha", re.I)
 
 
 def note_refusal(source_id: str, error: Exception, lake: Path) -> None:
-    """Mark a hosted recorder stopped when its site refused us (a CAPTCHA, a challenge, a login,
-    HTTP 401 or 403), so no later run tries it again until the owner says so. A site that is down
-    or a robots.txt that forbids the page leaves no mark: the first is worth retrying, and the
-    second is checked before any page is read."""
-    from equity.adapters.recorder_platform import ChallengeError
+    """Mark a hosted recorder, or any county recorder index, stopped when its site refused us
+    (a CAPTCHA, a challenge, a login, HTTP 401 or 403), so no later run tries it again until the
+    owner says so. A site that is down or a robots.txt that forbids the page leaves no mark: the
+    first is worth retrying, and the second is checked before any page is read."""
+    from equity.adapters.http import AccessDenied
 
-    if source_id not in hosted_recorders().sources:
+    if source_id not in hosted_recorders().sources and not source_id.endswith(".recorder_index"):
         return
-    if not (isinstance(error, ChallengeError) or _REFUSED.search(str(error))):
+    if isinstance(error, AccessDenied) or not refused(error):
         return
     note = {"at": system_clock().isoformat(), "error": type(error).__name__,
             "message": str(error)[:300]}  # fmt: skip
@@ -648,19 +740,24 @@ EXTRA_SOURCES = ("wv.statewide.delinquent", "ny.nyc.acris.real", "ny.nyc.dof.con
                  "ny.orpts.residential_assessment_ratios", "ny.orpts.equalization_rates",
                  "ct.opm.equalized_grand_list",
                  "us.sba.chargeoffs", "ny.sos.name_history", "co.sos.name_changes",
-                 "ct.sos.name_changes")  # fmt: skip
+                 "co.sos.charity_people", "ct.sos.name_changes")  # fmt: skip
 
 
 def match_run_sources() -> set[str]:
     """Every source a match run reads (equity.matching.resolve STATES, courts and writs
     included), so a source wired into a run is built by the hosted loader without being listed
-    by hand. Court RSS feeds are left out: config/refresh polls them in append mode."""
+    by hand. Left out: court RSS feeds, which config/refresh polls in append mode, a source
+    whose config says `enabled: false`, which waits for an owner ruling and plans nothing, and
+    a source a run names before it is registered, which nothing here can build yet."""
+    from equity.adapters.registry import REGISTRY
     from equity.matching.resolve import STATES, state_sources
 
     found = {s for state, spec in STATES.items()
              for s in [*state_sources(state), *(spec.get("courts") or []),
                        *(spec.get("writs") or [])]}  # fmt: skip
-    return {s for s in found if not s.endswith(".rss")}
+    return {c.source_id for c in REGISTRY
+            if c.source_id in found and not c.source_id.endswith(".rss")
+            and getattr(getattr(c(), "config", None), "enabled", True)}  # fmt: skip
 
 
 # Config-driven families the hosted loader also builds: recorded sales and transfers
@@ -681,6 +778,8 @@ HOSTED_FEDERAL = ("us.eia.form860", "us.treasury.qoz_2027", "us.sba.7a_504_loans
                   "us.ncua.credit_unions", "us.treasury.ofac_sdn", "us.treasury.ofac_consolidated",
                   "us.sec.form_d", "us.sec.insiders", "us.sec.submissions", "us.sec.iapd_advisers",
                   "us.irs.eo_bmf", "us.irs.990_officers", "us.usaspending.recipients",
+                  "us.irs.ptin_holders", "us.dol.form5500", "us.epa.frs.owners_operators",
+                  "tx.rrc.p5_organizations",
                   "us.fmcsa.carrier_census", "us.fmcsa.licensing_insurance",
                   "us.fda.drug_establishments",
                   "us.senate.lda_registrants", "us.senate.lda_clients", "us.senate.lda_lobbyists",
@@ -708,9 +807,14 @@ def parcel_sources() -> list[str]:
 
 def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None) -> None:
     """Build sources in priority order, at most one per host at a time, stopping new builds
-    when free disk drops below min_free_gb."""
+    when free disk drops below min_free_gb. The end of a failed build's log is printed as
+    equity.build_report words it (the hosted loader's log is public), and the source is added
+    to data/logs/failed_builds.txt, which is emptied first."""
     queue = plan(only or parcel_sources())
-    queue = [s for s in queue if not (LAKE / s / "_counts.json").exists()
+    if barred := [s for s in queue if s in paused()]:
+        print(f"paused, not built: {' '.join(barred)}", flush=True)
+    queue = [s for s in queue if s not in paused()
+             and not (LAKE / s / "_counts.json").exists()
              and not (LAKE / s / START_FAILED).exists()
              and not (LAKE / s / STOPPED).exists()]  # fmt: skip
     running: dict[str, tuple[subprocess.Popen[bytes], str]] = {}
@@ -718,10 +822,17 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
     hosts = {s: _host(s) for s in queue}
     logs = DATA / "logs"
     logs.mkdir(parents=True, exist_ok=True)
+    failed = logs / FAILED_BUILDS
+    failed.write_text("")
     while queue or running:
         for sid, (proc, host) in list(running.items()):
             if proc.poll() is not None:
                 print(f"done {sid} rc={proc.returncode}", flush=True)
+                if proc.returncode:
+                    why = f"{sid}: {failure_in(logs / f'lake_{sid}.log')}"
+                    print(f"failed {why}", flush=True)
+                    with failed.open("a") as fh:
+                        fh.write(why + "\n")
                 busy_hosts.discard(host)
                 del running[sid]
         free_gb = shutil.disk_usage(DATA).free / 1e9
@@ -752,11 +863,34 @@ def status(lake: Path = LAKE) -> dict[str, dict[str, int]]:
     return out
 
 
+def storage_ahead(source_id: str, lake: Path | None = None) -> list[str]:
+    """lake_sync.stored_ahead for one source, from the storage the loaders push to. Storage
+    that can't be reached counts as holding nothing: a build here uploads nothing, and push
+    makes the same check before it does. A source a refresh is rebuilding whole (it has
+    cleared its parts and marked them unaccepted) is not asked: storage is meant to be ahead."""
+    from equity.lake_sync import DEFAULT_URL, UNACCEPTED, Store, stored_ahead
+
+    src = (lake or LAKE) / source_id
+    if (src / UNACCEPTED).exists():
+        return []
+
+    store = Store(base_url=os.environ.get("SUPABASE_STORAGE_URL", DEFAULT_URL),
+                  key=os.environ.get("SUPABASE_SECRET_KEY") or None)  # fmt: skip
+    try:
+        return stored_ahead(store, src)
+    except Exception as e:  # offline or no access: push checks again
+        print(f"{source_id}: could not ask storage what it holds ({e}); building",
+              file=sys.stderr)  # fmt: skip
+        return []
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="equity.lake")
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build")
     b.add_argument("source_id")
+    b.add_argument("--no-storage-check", action="store_true",
+                   help="build even if storage cannot be asked what it holds")  # fmt: skip
     r = sub.add_parser("run")
     r.add_argument("--max-parallel", type=int, default=6)
     r.add_argument("--min-free-gb", type=float, default=5.0)
@@ -773,11 +907,20 @@ def main(argv: list[str]) -> int:
     sub.add_parser("hosts", help="unfinished sources grouped by host, as JSON")
     args = ap.parse_args(argv)
     if args.cmd == "build":
+        if not args.no_storage_check and (ahead := storage_ahead(args.source_id)):
+            print(f"{args.source_id}: storage holds {len(ahead)} finished parts this copy lacks "
+                  f"(first {ahead[0]}); building would fetch them again and the push would "
+                  f"replace the stored ones. Run `equity.lake_sync pull-state --only "
+                  f"{args.source_id}` first.", file=sys.stderr)  # fmt: skip
+            return 3
         try:
             print(json.dumps(build(args.source_id), indent=2, sort_keys=True))
         except Exception as e:
             note_refusal(args.source_id, e, LAKE)
-            raise
+            traceback.print_exc()
+            mine = isinstance(e, PartitionsLeft)  # its message is build_report's own
+            print(failure_line(str(e).partition(": ")[2] if mine else describe(e)), flush=True)
+            return 1
     elif args.cmd == "run":
         run_all(args.max_parallel, args.min_free_gb, args.only)
     elif args.cmd == "plan":

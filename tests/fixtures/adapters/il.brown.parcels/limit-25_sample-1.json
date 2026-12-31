@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "class": "0021",
+   "mailto_address1": "5679 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "VERSAILLES IL 62378",
+   "owner1_name": "TESTOWNER DEE117",
+   "owner2_name": "TESTOWNER BB3E00",
+   "parcel_number": "1020300001",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 2,
+   "class": "0040",
+   "mailto_address1": "3067 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "MT STERLING IL 62353",
+   "owner1_name": "TESTOWNER F81B07",
+   "owner2_name": "",
+   "parcel_number": "0907200004",
+   "site_address": "4533 TEST ST"
+  },
+  {
+   "OBJECTID": 3,
+   "class": "0011",
+   "mailto_address1": "8770 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "MT STERLING IL 62353",
+   "owner1_name": "TESTOWNER 5F4807",
+   "owner2_name": "",
+   "parcel_number": "0525300004",
+   "site_address": "2020 TEST ST"
+  },
+  {
+   "OBJECTID": 4,
+   "class": "0011",
+   "mailto_address1": "3592 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "VERSAILLES IL 62378",
+   "owner1_name": "TESTOWNER 4DE260",
+   "owner2_name": "",
+   "parcel_number": "1020300002",
+   "site_address": "556 TEST ST"
+  },
+  {
+   "OBJECTID": 5,
+   "class": "0040",
+   "mailto_address1": "5916 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "MT STERLING IL 62353",
+   "owner1_name": "TESTOWNER 8A8ACE",
+   "owner2_name": "",
+   "parcel_number": "0812100002",
+   "site_address": "2133 TEST ST"
+  },
+  {
+   "OBJECTID": 6,
+   "class": "0040",
+   "mailto_address1": "5368 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "MT STERLING IL 62353",
+   "owner1_name": "TESTOWNER CEAA31",
+   "owner2_name": "",
+   "parcel_number": "0525300008",
+   "site_address": "5478 TEST ST"
+  },
+  {
+   "OBJECTID": 7,
+   "class": "0021",
+   "mailto_address1": "7325 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "FLEMINGTON NJ 08822",
+   "owner1_name": "TESTOWNER 625CE4",
+   "owner2_name": "",
+   "parcel_number": "0924400001",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 8,
+   "class": "0021",
+   "mailto_address1": "8639 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "VERSAILLES IL 623780033",
+   "owner1_name": "TESTOWNER 8AF01F",
+   "owner2_name": "",
+   "parcel_number": "1009100004",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 9,
+   "class": "0030",
+   "mailto_address1": "1759 TEST ST",
+   "mailto_address2": "8555 TEST ST",
+   "mailto_csz": "FORT LAUDERDALE FL 333127166",
+   "owner1_name": "TESTOWNER BC82CD",
+   "owner2_name": "",
+   "parcel_number": "1024100008",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 10,
+   "class": "0021",
+   "mailto_address1": "7315 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "MT STERLING IL 62353",
+   "owner1_name": "TESTOWNER 641DFA",
+   "owner2_name": "TESTOWNER 8BA4AA",
+   "parcel_number": "0527351001",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 11,
+   "class": "0040",
+   "mailto_address1": "8970 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "MT STERLING IL 62353",
+   "owner1_name": "TESTOWNER F57603",
+   "owner2_name": "",
+   "parcel_number": "0822300004",
+   "site_address": "544 TEST ST"
+  },
+  {
+   "OBJECTID": 12,
+   "class": "0021",
+   "mailto_address1": "5492 TEST ST",
+   "mailto_address2": "2452 TEST ST",
+   "mailto_csz": "CHICAGO IL 60611",
+   "owner1_name": "TESTOWNER 7A6E4D",
+   "owner2_name": "",
+   "parcel_number": "1012200002",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 13,
+   "class": "0040",
+   "mailto_address1": "8320 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "TIMEWELL IL 62375",
+   "owner1_name": "TESTOWNER F51D7B",
+   "owner2_name": "",
+   "parcel_number": "0429400002",
+   "site_address": "2253 TEST ST"
+  },
+  {
+   "OBJECTID": 14,
+   "class": "0021",
+   "mailto_address1": "7866 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "TITUSVILLE FL 32780",
+   "owner1_name": "TESTOWNER CC0A2C LLC",
+   "owner2_name": "",
+   "parcel_number": "0923400003",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 15,
+   "class": "0011",
+   "mailto_address1": "2801 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "MT STERLING IL 62353",
+   "owner1_name": "TESTOWNER 65E355",
+   "owner2_name": "",
+   "parcel_number": "0528300004",
+   "site_address": "2398 TEST ST"
+  },
+  {
+   "OBJECTID": 16,
+   "class": "0011",
+   "mailto_address1": "7070 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "VERSAILLES IL 62378",
+   "owner1_name": "TESTOWNER 749CE9",
+   "owner2_name": "",
+   "parcel_number": "1012200001",
+   "site_address": "3555 TEST ST"
+  },
+  {
+   "OBJECTID": 17,
+   "class": "0011",
+   "mailto_address1": "5044 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "VERSAILLES IL 62378",
+   "owner1_name": "TESTOWNER D2A0DA",
+   "owner2_name": "",
+   "parcel_number": "0923300001",
+   "site_address": "1004 TEST ST"
+  },
+  {
+   "OBJECTID": 18,
+   "class": "0011",
+   "mailto_address1": "6560 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "TITUSVILLE FL 32780",
+   "owner1_name": "TESTOWNER 600372",
+   "owner2_name": "",
+   "parcel_number": "0922400003",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 19,
+   "class": "0021",
+   "mailto_address1": "4918 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "MT STERLING IL 62353",
+   "owner1_name": "TESTOWNER DB256E",
+   "owner2_name": "",
+   "parcel_number": "0922300005",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 20,
+   "class": "0021",
+   "mailto_address1": "4897 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "BRENTWOOD CA 94513",
+   "owner1_name": "TESTOWNER FE81C8",
+   "owner2_name": "",
+   "parcel_number": "0922300002",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 21,
+   "class": "0011",
+   "mailto_address1": "6605 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "MT STERLING IL 62353",
+   "owner1_name": "TESTOWNER 4E652C",
+   "owner2_name": "",
+   "parcel_number": "0921400008",
+   "site_address": "2192 TEST ST"
+  },
+  {
+   "OBJECTID": 22,
+   "class": "0040",
+   "mailto_address1": "5925 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "VERSAILLES IL 62378",
+   "owner1_name": "TESTOWNER 7A1229",
+   "owner2_name": "",
+   "parcel_number": "0921400003",
+   "site_address": "4784 TEST ST"
+  },
+  {
+   "OBJECTID": 23,
+   "class": "0021",
+   "mailto_address1": "894 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "FOWLER IL 62338",
+   "owner1_name": "TESTOWNER 81F2CF",
+   "owner2_name": "",
+   "parcel_number": "0922300001",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 24,
+   "class": "0011",
+   "mailto_address1": "5957 TEST ST",
+   "mailto_address2": "4454 TEST ST",
+   "mailto_csz": "MINNETRISTA MN 55364",
+   "owner1_name": "TESTOWNER 30E335 LLC",
+   "owner2_name": "",
+   "parcel_number": "0921300005",
+   "site_address": "8901 TEST ST"
+  },
+  {
+   "OBJECTID": 25,
+   "class": "0040",
+   "mailto_address1": "6043 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "MT STERLING IL 62353",
+   "owner1_name": "TESTOWNER 366C7B",
+   "owner2_name": "TESTOWNER BD8F5B",
+   "parcel_number": "0921300002",
+   "site_address": "2053 TEST ST"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/aHxsJXn8GAlRIIIg/arcgis/rest/services/Parcels/FeatureServer/2",
+ "shapes": [
+  {
+   "centroid": [
+    -90.6616376,
+    39.8744338
+   ]
+  },
+  {
+   "centroid": [
+    -90.7795258,
+    39.9070078
+   ]
+  },
+  {
+   "centroid": [
+    -90.6957633,
+    39.944896
+   ]
+  },
+  {
+   "centroid": [
+    -90.6572911,
+    39.8743462
+   ]
+  },
+  {
+   "centroid": [
+    -90.8085303,
+    39.910625
+   ]
+  },
+  {
+   "centroid": [
+    -90.6973723,
+    39.9451486
+   ]
+  },
+  {
+   "centroid": [
+    -90.6853495,
+    39.8746661
+   ]
+  },
+  {
+   "centroid": [
+    -90.6379688,
+    39.9083512
+   ]
+  },
+  {
+   "centroid": [
+    -90.5864203,
+    39.8761365
+   ]
+  },
+  {
+   "centroid": [
+    -90.7388506,
+    39.9442013
+   ]
+  },
+  {
+   "centroid": [
+    -90.8472704,
+    39.8754368
+   ]
+  },
+  {
+   "centroid": [
+    -90.5706851,
+    39.9071654
+   ]
+  },
+  {
+   "centroid": [
+    -90.8813233,
+    39.94509
+   ]
+  },
+  {
+   "centroid": [
+    -90.703187,
+    39.8700314
+   ]
+  },
+  {
+   "centroid": [
+    -90.7594444,
+    39.9458462
+   ]
+  },
+  {
+   "centroid": [
+    -90.5748055,
+    39.9087917
+   ]
+  },
+  {
+   "centroid": [
+    -90.7185624,
+    39.8748641
+   ]
+  },
+  {
+   "centroid": [
+    -90.7238977,
+    39.8732086
+   ]
+  },
+  {
+   "centroid": [
+    -90.7332844,
+    39.8753299
+   ]
+  },
+  {
+   "centroid": [
+    -90.7365388,
+    39.8761571
+   ]
+  },
+  {
+   "centroid": [
+    -90.7456439,
+    39.870413
+   ]
+  },
+  {
+   "centroid": [
+    -90.7405998,
+    39.8734698
+   ]
+  },
+  {
+   "centroid": [
+    -90.7389214,
+    39.8762322
+   ]
+  },
+  {
+   "centroid": [
+    -90.7561596,
+    39.8753732
+   ]
+  },
+  {
+   "centroid": [
+    -90.7589381,
+    39.8755827
+   ]
+  }
+ ],
+ "where": "1=1"
+}

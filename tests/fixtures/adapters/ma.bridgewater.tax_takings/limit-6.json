@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "amount": "4,872.63",
+   "deed_book": "45069",
+   "deed_page": "129",
+   "location": "TESTOWNER 48C2FF",
+   "owner": "TESTOWNER 4BE738",
+   "parcel_number": "36-15"
+  },
+  {
+   "amount": "3,788.29",
+   "deed_book": "35112",
+   "deed_page": "214",
+   "location": "TESTOWNER 5B1BF8",
+   "owner": "TESTOWNER AF4257",
+   "parcel_number": "21-112"
+  },
+  {
+   "amount": "11,316.07",
+   "deed_book": "2647",
+   "deed_page": "049",
+   "location": "TESTOWNER 4AED3A",
+   "owner": "TESTOWNER 978986",
+   "parcel_number": "20-39"
+  },
+  {
+   "amount": "15.78",
+   "deed_book": "7655",
+   "deed_page": "031",
+   "location": "TESTOWNER CB2ACB",
+   "owner": "TESTOWNER 3011AB",
+   "parcel_number": "11-67"
+  },
+  {
+   "amount": "10.66",
+   "deed_book": "1861",
+   "deed_page": "509",
+   "location": "TESTOWNER AFBD86",
+   "owner": "TESTOWNER 04E495",
+   "parcel_number": "22-16"
+  },
+  {
+   "amount": "15.78",
+   "deed_book": "8816",
+   "deed_page": "020",
+   "location": "TESTOWNER 055EFE",
+   "owner": "TESTOWNER 5C6EB3",
+   "parcel_number": "40-5"
+  }
+ ],
+ "url": "https://www.bridgewaterma.gov/Documents/Government/Finance/Treasurer%20Collector/Tax%20Title%20Notices/FY24%20Advertising%20Public%20Notices.pdf"
+}

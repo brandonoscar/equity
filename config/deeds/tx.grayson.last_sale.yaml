@@ -1,0 +1,27 @@
+source_id: tx.grayson.last_sale
+state: TX
+county_fips: "48181"
+# Grayson County TX parcel layer (the layer tx.grayson.parcels reads; 93,899 rows, 92,411 with
+# DeedDate on 2026-12-23): each parcel's latest sale as the layer carries it. DeedDate is
+# M/D/YYYY text. DeedNumber or DeedVolume / DeedPage is the clerk's reference. Texas sale prices
+# are not public. No seller or buyer is published. One DEED instrument per parcel and sale date,
+# no parties, linked to 48181-<PropertyId>: the tx.grayson.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services1.arcgis.com/EVxyUkKpll765a5X/arcgis/rest/services/GraysonWebService/FeatureServer/0
+where: "DeedDate > ' '"
+order_by: [ObjectID_1]
+select: [ObjectID_1, PropertyId, DeedDate, DeedVolume, DeedPage, DeedNumber]
+date_field: DeedDate
+date_format: {DeedDate: mdy}
+single_partition: true
+uid: [PropertyId, DeedDate]
+doc_type: DEED
+doc_type_raw: Grayson County TX assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PropertyId, county_fips: "48181"}   # = tx.grayson.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=651a0a80c38249208f1880e4435dda24
+  summary: "Grayson Central Appraisal District ArcGIS Online item 'GraysonWebService' (651a0a80c38249208f1880e4435dda24, owner graysoncad), public hosted feature layer, no login, token or fee; item licenseInfo empty, no use constraint, copyright or disclaimer on the item, service or layer (read 2026-12-19). The district's website (graysonappraisal.org, home page and its GIS / map / data pages read 2026-12-19) states no licence, resale, redistribution or commercial-use restriction for its data and has no /terms-and-conditions/ page. The layer schema is the district's vendor BIS Consultants', but it is published in the district's own org, not BIS's. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free

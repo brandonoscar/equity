@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "municipality": "TOWN OF DENNING",
+   "owner": "TESTOWNER 614B1C",
+   "petition_date": "2025-10-23",
+   "sbl": "04300300020380000000",
+   "swis": "512000",
+   "tax_map": "043.003-0002-038.000-0000"
+  },
+  {
+   "municipality": "TOWN OF DENNING",
+   "owner": "TESTOWNER E6576D",
+   "petition_date": "2025-10-23",
+   "sbl": "04300300040030000000",
+   "swis": "512000",
+   "tax_map": "043.003-0004-003.000-0000"
+  },
+  {
+   "municipality": "TOWN OF DENNING",
+   "owner": "TESTOWNER 9CD207",
+   "petition_date": "2025-10-23",
+   "sbl": "05100000020333000000",
+   "swis": "512000",
+   "tax_map": "051.000-0002-033.300-0000"
+  },
+  {
+   "municipality": "TOWN OF DENNING",
+   "owner": "TESTOWNER 9CD207",
+   "petition_date": "2025-10-23",
+   "sbl": "05100000020353100000",
+   "swis": "512000",
+   "tax_map": "051.000-0002-035.310-0000"
+  },
+  {
+   "municipality": "TOWN OF ESOPUS",
+   "owner": "TESTOWNER AC0788",
+   "petition_date": "2025-10-23",
+   "sbl": "05601500010040000000",
+   "swis": "512200",
+   "tax_map": "056.015-0001-004.000-0000"
+  },
+  {
+   "municipality": "TOWN OF ESOPUS",
+   "owner": "TESTOWNER 98D439",
+   "petition_date": "2025-10-23",
+   "sbl": "05605000030390000000",
+   "swis": "512200",
+   "tax_map": "056.050-0003-039.000-0000"
+  },
+  {
+   "municipality": "TOWN OF ESOPUS",
+   "owner": "TESTOWNER 65341B",
+   "petition_date": "2025-10-23",
+   "sbl": "05605000040110000000",
+   "swis": "512200",
+   "tax_map": "056.050-0004-011.000-0000"
+  },
+  {
+   "municipality": "TOWN OF ESOPUS",
+   "owner": "TESTOWNER AB4575",
+   "petition_date": "2025-10-23",
+   "sbl": "05605900060330000000",
+   "swis": "512200",
+   "tax_map": "056.059-0006-033.000-0000"
+  },
+  {
+   "municipality": "TOWN OF ESOPUS",
+   "owner": "TESTOWNER 71432F",
+   "petition_date": "2025-10-23",
+   "sbl": "05606700020250000000",
+   "swis": "512200",
+   "tax_map": "056.067-0002-025.000-0000"
+  },
+  {
+   "municipality": "TOWN OF ESOPUS",
+   "owner": "TESTOWNER C1BD47",
+   "petition_date": "2025-10-23",
+   "sbl": "05606700040070000000",
+   "swis": "512200",
+   "tax_map": "056.067-0004-007.000-0000"
+  },
+  {
+   "municipality": "TOWN OF ESOPUS",
+   "owner": "TESTOWNER 384F44",
+   "petition_date": "2025-10-23",
+   "sbl": "05606700070160000000",
+   "swis": "512200",
+   "tax_map": "056.067-0007-016.000-0000"
+  },
+  {
+   "municipality": "TOWN OF ESOPUS",
+   "owner": "TESTOWNER 531F2A",
+   "petition_date": "2025-10-23",
+   "sbl": "06300100010100000000",
+   "swis": "512200",
+   "tax_map": "063.001-0001-010.000-0000"
+  },
+  {
+   "municipality": "TOWN OF ESOPUS",
+   "owner": "TESTOWNER 182F21",
+   "petition_date": "2025-10-23",
+   "sbl": "06300100020352000000",
+   "swis": "512200",
+   "tax_map": "063.001-0002-035.200-0000"
+  },
+  {
+   "municipality": "TOWN OF ESOPUS",
+   "owner": "TESTOWNER DBE451 LLC",
+   "petition_date": "2025-10-23",
+   "sbl": "06300400010130000000",
+   "swis": "512200",
+   "tax_map": "063.004-0001-013.000-0000"
+  },
+  {
+   "municipality": "TOWN OF ESOPUS",
+   "owner": "TESTOWNER FB019A",
+   "petition_date": "2025-10-23",
+   "sbl": "06300400010250000000",
+   "swis": "512200",
+   "tax_map": "063.004-0001-025.000-0000"
+  }
+ ],
+ "url": "https://www.ulstercountyny.gov/files/assets/countysite/v/1/finance/documents/legal-notices/2025/petition-newspaper-23-2755-with-scheudle-a.pdf"
+}

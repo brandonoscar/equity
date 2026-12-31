@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 81640,
+   "OWNERADDRESS": "1644 TEST ST",
+   "OWNERCITY": "LAS VEGAS",
+   "OWNERNAME": "TESTOWNER 32E956 LLC",
+   "OWNERSTATE": "NV",
+   "OWNERZIP": "89193",
+   "PARCELID": "02-503-003-00",
+   "PREPERCENTAGE": 1,
+   "PROPADDRESS": null,
+   "PROPCLASS": "102",
+   "STATEEQVALUE": 47400
+  },
+  {
+   "OBJECTID": 81641,
+   "OWNERADDRESS": "3367 TEST ST",
+   "OWNERCITY": "LUTHER",
+   "OWNERNAME": "TESTOWNER F9BF0D",
+   "OWNERSTATE": "MI",
+   "OWNERZIP": "49656",
+   "PARCELID": "02-503-004-00",
+   "PREPERCENTAGE": 0,
+   "PROPADDRESS": null,
+   "PROPCLASS": "402",
+   "STATEEQVALUE": 37500
+  },
+  {
+   "OBJECTID": 81642,
+   "OWNERADDRESS": "5242 TEST ST",
+   "OWNERCITY": "LUTHER",
+   "OWNERNAME": "TESTOWNER D5BE8D",
+   "OWNERSTATE": "MI",
+   "OWNERZIP": "49656",
+   "PARCELID": "02-503-005-50",
+   "PREPERCENTAGE": 1,
+   "PROPADDRESS": "1430 TEST ST",
+   "PROPCLASS": "401",
+   "STATEEQVALUE": 73600
+  },
+  {
+   "OBJECTID": 81643,
+   "OWNERADDRESS": "2654 TEST ST",
+   "OWNERCITY": "CEDAR SPRINGS",
+   "OWNERNAME": "TESTOWNER F7EC11",
+   "OWNERSTATE": "MI",
+   "OWNERZIP": "49319",
+   "PARCELID": "02-503-008-00",
+   "PREPERCENTAGE": 0,
+   "PROPADDRESS": "396 TEST ST",
+   "PROPCLASS": "401",
+   "STATEEQVALUE": 2900
+  },
+  {
+   "OBJECTID": 81644,
+   "OWNERADDRESS": "1958 TEST ST",
+   "OWNERCITY": "LUTHER",
+   "OWNERNAME": "TESTOWNER 0EA146",
+   "OWNERSTATE": "MI",
+   "OWNERZIP": "49656",
+   "PARCELID": "02-503-006-00",
+   "PREPERCENTAGE": 0,
+   "PROPADDRESS": null,
+   "PROPCLASS": "402",
+   "STATEEQVALUE": 31200
+  },
+  {
+   "OBJECTID": 81645,
+   "OWNERADDRESS": "4676 TEST ST",
+   "OWNERCITY": "KENTWOOD",
+   "OWNERNAME": "TESTOWNER 7B34F0",
+   "OWNERSTATE": "MI",
+   "OWNERZIP": "49508",
+   "PARCELID": "02-503-007-00",
+   "PREPERCENTAGE": 0,
+   "PROPADDRESS": "7671 TEST ST",
+   "PROPCLASS": "401",
+   "STATEEQVALUE": 315700
+  },
+  {
+   "OBJECTID": 81646,
+   "OWNERADDRESS": "2654 TEST ST",
+   "OWNERCITY": "CEDAR SPRINGS",
+   "OWNERNAME": "TESTOWNER 565C90",
+   "OWNERSTATE": "MI",
+   "OWNERZIP": "49319",
+   "PARCELID": "02-503-009-00",
+   "PREPERCENTAGE": 0,
+   "PROPADDRESS": "4980 TEST ST",
+   "PROPCLASS": "401",
+   "STATEEQVALUE": 30800
+  },
+  {
+   "OBJECTID": 81647,
+   "OWNERADDRESS": "6395 TEST ST",
+   "OWNERCITY": "IRONS",
+   "OWNERNAME": "TESTOWNER 393982",
+   "OWNERSTATE": "MI",
+   "OWNERZIP": "49644",
+   "PARCELID": "02-503-010-00",
+   "PREPERCENTAGE": 0,
+   "PROPADDRESS": "4265 TEST ST",
+   "PROPCLASS": "401",
+   "STATEEQVALUE": 4400
+  },
+  {
+   "OBJECTID": 81648,
+   "OWNERADDRESS": "7385 TEST ST",
+   "OWNERCITY": "LUTHER",
+   "OWNERNAME": "TESTOWNER FC45A9",
+   "OWNERSTATE": "MI",
+   "OWNERZIP": "49656",
+   "PARCELID": "02-503-011-00",
+   "PREPERCENTAGE": 1,
+   "PROPADDRESS": "7991 TEST ST",
+   "PROPCLASS": "401",
+   "STATEEQVALUE": 202100
+  },
+  {
+   "OBJECTID": 81649,
+   "OWNERADDRESS": "2811 TEST ST",
+   "OWNERCITY": "JACKSON",
+   "OWNERNAME": "TESTOWNER 99CD3C CO",
+   "OWNERSTATE": "MI",
+   "OWNERZIP": "49201-9938",
+   "PARCELID": "02-503-012-00",
+   "PREPERCENTAGE": 0,
+   "PROPADDRESS": null,
+   "PROPCLASS": "402",
+   "STATEEQVALUE": 8300
+  },
+  {
+   "OBJECTID": 81650,
+   "OWNERADDRESS": "4676 TEST ST",
+   "OWNERCITY": "KENTWOOD",
+   "OWNERNAME": "TESTOWNER 7B34F0",
+   "OWNERSTATE": "MI",
+   "OWNERZIP": "49508",
+   "PARCELID": "02-503-005-02",
+   "PREPERCENTAGE": 0,
+   "PROPADDRESS": null,
+   "PROPCLASS": "402",
+   "STATEEQVALUE": 142000
+  },
+  {
+   "OBJECTID": 81651,
+   "OWNERADDRESS": "2811 TEST ST",
+   "OWNERCITY": "JACKSON",
+   "OWNERNAME": "TESTOWNER 99CD3C CO",
+   "OWNERSTATE": "MI",
+   "OWNERZIP": "49201-9938",
+   "PARCELID": "02-504-003-00",
+   "PREPERCENTAGE": 0,
+   "PROPADDRESS": null,
+   "PROPCLASS": "402",
+   "STATEEQVALUE": 31100
+  },
+  {
+   "OBJECTID": 81652,
+   "OWNERADDRESS": null,
+   "OWNERCITY": null,
+   "OWNERNAME": "TESTOWNER A357EA",
+   "OWNERSTATE": null,
+   "OWNERZIP": null,
+   "PARCELID": "02-504-001-00",
+   "PREPERCENTAGE": 0,
+   "PROPADDRESS": null,
+   "PROPCLASS": "102",
+   "STATEEQVALUE": 0
+  },
+  {
+   "OBJECTID": 81653,
+   "OWNERADDRESS": "1924 TEST ST",
+   "OWNERCITY": "KIRTLAND",
+   "OWNERNAME": "TESTOWNER 7CBAD9",
+   "OWNERSTATE": "OH",
+   "OWNERZIP": "46540",
+   "PARCELID": "02-504-002-50",
+   "PREPERCENTAGE": 0,
+   "PROPADDRESS": "6019 TEST ST",
+   "PROPCLASS": "401",
+   "STATEEQVALUE": 116700
+  },
+  {
+   "OBJECTID": 81654,
+   "OWNERADDRESS": "4615 TEST ST",
+   "OWNERCITY": "LANSING",
+   "OWNERNAME": "TESTOWNER 3B9215",
+   "OWNERSTATE": "MI",
+   "OWNERZIP": "48909",
+   "PARCELID": "02-504-004-00",
+   "PREPERCENTAGE": 1,
+   "PROPADDRESS": null,
+   "PROPCLASS": "102",
+   "STATEEQVALUE": 46000
+  },
+  {
+   "OBJECTID": 81655,
+   "OWNERADDRESS": null,
+   "OWNERCITY": null,
+   "OWNERNAME": "TESTOWNER 616CE1",
+   "OWNERSTATE": null,
+   "OWNERZIP": null,
+   "PARCELID": "02-504-005-00",
+   "PREPERCENTAGE": 0,
+   "PROPADDRESS": null,
+   "PROPCLASS": "102",
+   "STATEEQVALUE": 0
+  },
+  {
+   "OBJECTID": 81656,
+   "OWNERADDRESS": "1699 TEST ST",
+   "OWNERCITY": "LUTHER",
+   "OWNERNAME": "TESTOWNER C69447",
+   "OWNERSTATE": "MI",
+   "OWNERZIP": "49656",
+   "PARCELID": "02-504-006-00",
+   "PREPERCENTAGE": 1,
+   "PROPADDRESS": "7630 TEST ST",
+   "PROPCLASS": "401",
+   "STATEEQVALUE": 217500
+  },
+  {
+   "OBJECTID": 81657,
+   "OWNERADDRESS": null,
+   "OWNERCITY": null,
+   "OWNERNAME": "TESTOWNER A357EA",
+   "OWNERSTATE": null,
+   "OWNERZIP": null,
+   "PARCELID": "02-505-001-00",
+   "PREPERCENTAGE": 0,
+   "PROPADDRESS": null,
+   "PROPCLASS": "102",
+   "STATEEQVALUE": 0
+  },
+  {
+   "OBJECTID": 81658,
+   "OWNERADDRESS": "7265 TEST ST",
+   "OWNERCITY": "HUDSONVILLE",
+   "OWNERNAME": "TESTOWNER A09D2E",
+   "OWNERSTATE": "MI",
+   "OWNERZIP": "49426",
+   "PARCELID": "02-505-002-50",
+   "PREPERCENTAGE": 0,
+   "PROPADDRESS": "1125 TEST ST",
+   "PROPCLASS": "401",
+   "STATEEQVALUE": 79300
+  },
+  {
+   "OBJECTID": 81659,
+   "OWNERADDRESS": "6301 TEST ST",
+   "OWNERCITY": "LUTHER",
+   "OWNERNAME": "TESTOWNER 62CCE8",
+   "OWNERSTATE": "MI",
+   "OWNERZIP": "49656",
+   "PARCELID": "02-505-003-00",
+   "PREPERCENTAGE": 1,
+   "PROPADDRESS": "1234 TEST ST",
+   "PROPCLASS": "401",
+   "STATEEQVALUE": 200100
+  },
+  {
+   "OBJECTID": 81660,
+   "OWNERADDRESS": "5600 TEST ST",
+   "OWNERCITY": "KENT CITY",
+   "OWNERNAME": "TESTOWNER 88F139",
+   "OWNERSTATE": "MI",
+   "OWNERZIP": "49330",
+   "PARCELID": "02-505-006-00",
+   "PREPERCENTAGE": 0,
+   "PROPADDRESS": "2123 TEST ST",
+   "PROPCLASS": "401",
+   "STATEEQVALUE": 43600
+  },
+  {
+   "OBJECTID": 81661,
+   "OWNERADDRESS": "5844 TEST ST",
+   "OWNERCITY": "WARREN",
+   "OWNERNAME": "TESTOWNER FD6A55",
+   "OWNERSTATE": "MI",
+   "OWNERZIP": "48091",
+   "PARCELID": "02-505-007-00",
+   "PREPERCENTAGE": 0,
+   "PROPADDRESS": "7699 TEST ST",
+   "PROPCLASS": "401",
+   "STATEEQVALUE": 71000
+  },
+  {
+   "OBJECTID": 81662,
+   "OWNERADDRESS": "2349 TEST ST",
+   "OWNERCITY": "BYRON CENTER",
+   "OWNERNAME": "TESTOWNER BACD21",
+   "OWNERSTATE": "MI",
+   "OWNERZIP": "49315",
+   "PARCELID": "02-505-008-00",
+   "PREPERCENTAGE": 0,
+   "PROPADDRESS": "2848 TEST ST",
+   "PROPCLASS": "401",
+   "STATEEQVALUE": 41300
+  },
+  {
+   "OBJECTID": 81663,
+   "OWNERADDRESS": "8099 TEST ST",
+   "OWNERCITY": "LUTHER",
+   "OWNERNAME": "TESTOWNER FD6F51",
+   "OWNERSTATE": "MI",
+   "OWNERZIP": "49656",
+   "PARCELID": "02-505-009-00",
+   "PREPERCENTAGE": 1,
+   "PROPADDRESS": "902 TEST ST",
+   "PROPCLASS": "401",
+   "STATEEQVALUE": 170900
+  },
+  {
+   "OBJECTID": 81664,
+   "OWNERADDRESS": null,
+   "OWNERCITY": null,
+   "OWNERNAME": "TESTOWNER A357EA",
+   "OWNERSTATE": null,
+   "OWNERZIP": null,
+   "PARCELID": "02-506-001-00",
+   "PREPERCENTAGE": 0,
+   "PROPADDRESS": null,
+   "PROPCLASS": "102",
+   "STATEEQVALUE": 0
+  }
+ ],
+ "layer": "https://services6.arcgis.com/077PZZsPIOhJKfvk/arcgis/rest/services/Parcels2026_View/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -85.7355633,
+    44.0727286
+   ]
+  },
+  {
+   "centroid": [
+    -85.7405689,
+    44.0726839
+   ]
+  },
+  {
+   "centroid": [
+    -85.7399078,
+    44.0600931
+   ]
+  },
+  {
+   "centroid": [
+    -85.73797,
+    44.0600212
+   ]
+  },
+  {
+   "centroid": [
+    -85.7354543,
+    44.0688021
+   ]
+  },
+  {
+   "centroid": [
+    -85.7352716,
+    44.0634356
+   ]
+  },
+  {
+   "centroid": [
+    -85.7374673,
+    44.0600234
+   ]
+  },
+  {
+   "centroid": [
+    -85.7369639,
+    44.0600247
+   ]
+  },
+  {
+   "centroid": [
+    -85.7251665,
+    44.063426
+   ]
+  },
+  {
+   "centroid": [
+    -85.7415976,
+    44.0608284
+   ]
+  },
+  {
+   "centroid": [
+    -85.7403056,
+    44.0657036
+   ]
+  },
+  {
+   "centroid": [
+    -85.7494063,
+    44.068199
+   ]
+  },
+  {
+   "centroid": [
+    -85.7529477,
+    44.0675528
+   ]
+  },
+  {
+   "centroid": [
+    -85.7464162,
+    44.0689094
+   ]
+  },
+  {
+   "centroid": [
+    -85.7557174,
+    44.0725067
+   ]
+  },
+  {
+   "centroid": [
+    -85.7603779,
+    44.0632278
+   ]
+  },
+  {
+   "centroid": [
+    -85.7452751,
+    44.0615046
+   ]
+  },
+  {
+   "centroid": [
+    -85.7697919,
+    44.0682313
+   ]
+  },
+  {
+   "centroid": [
+    -85.7781329,
+    44.0711621
+   ]
+  },
+  {
+   "centroid": [
+    -85.7756855,
+    44.063233
+   ]
+  },
+  {
+   "centroid": [
+    -85.7825807,
+    44.0597728
+   ]
+  },
+  {
+   "centroid": [
+    -85.7819511,
+    44.0597817
+   ]
+  },
+  {
+   "centroid": [
+    -85.7815519,
+    44.0597991
+   ]
+  },
+  {
+   "centroid": [
+    -85.7705086,
+    44.0630913
+   ]
+  },
+  {
+   "centroid": [
+    -85.7917873,
+    44.0685863
+   ]
+  }
+ ],
+ "where": "1=1"
+}

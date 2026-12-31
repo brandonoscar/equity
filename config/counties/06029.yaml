@@ -1,0 +1,22 @@
+source_id: ca.kern.parcels
+state: CA
+# Kern County GIS 'Assessor Parcels Land 2026' (ArcGIS Online, item owner KernGIS): 424,125
+# surface-rights parcels, one row per APN, on 2026-12-23. IDS AND SHAPES ONLY: no owner, address
+# or value is published. Added so recorded documents and tax lists that name an APN can be tied to
+# a real Kern parcel and its place on the map.
+layer_url: https://services5.arcgis.com/Y8jwjGUWbRjuqpG5/arcgis/rest/services/Assessor_Parcels_Land_2026_gdb/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "029"}
+fields:
+  parcel_id: APN             # eight digits, '00805205' (APN_LABEL '008-052-05')
+  situs_state: {const: CA}
+value_basis: "No values are emitted: the layer has no value, owner or address fields. APN9 (the APN with its check digit), SHAPE_SQFT and SHAPE_ACRE are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=d56d136772674db8a328a8deeb79f7cf
+  summary: "County of Kern public hosted feature service, free, no login, token or fee. Item licence (read 2026-12-23): data as is, no warranty, indemnity; any copy given to someone else must name the Data Providers and carry the disclaimer paragraph. Nothing bars automated access or commercial use. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -251,7 +251,7 @@ def test_config_against_fixture(path: Path) -> None:
     parcels = [r for t, r in out if t == "parcel"]
     assert len(parcels) >= 5, "fixture should yield at least 5 parcels"
     assert all(r["parcel_uid"].startswith(state_fips(cls.config.state)) for r in parcels)
-    assert any(t == "owner_snapshot" for t, _ in out)
+    assert any(t == "owner_snapshot" for t, _ in out) or "owner1" not in cls.config.fields
     if {"lat", "point"} & set(cls.config.fields):  # a point column: most parcels located
         located = [r for t, r in out if t == "parcel_geometry"]
         assert len(located) >= len(parcels) // 2

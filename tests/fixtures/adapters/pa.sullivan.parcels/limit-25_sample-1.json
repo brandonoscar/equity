@@ -1,0 +1,283 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "PARCEL_ID": "01-097-0046",
+   "PROPERTY_L": "TESTOWNER F9B792"
+  },
+  {
+   "FID": 2,
+   "PARCEL_ID": "03-024-0129",
+   "PROPERTY_L": "TESTOWNER 1A6354"
+  },
+  {
+   "FID": 3,
+   "PARCEL_ID": "02-019-0042",
+   "PROPERTY_L": "TESTOWNER 3D8851"
+  },
+  {
+   "FID": 4,
+   "PARCEL_ID": "01-071-0046",
+   "PROPERTY_L": "TESTOWNER 7C903D"
+  },
+  {
+   "FID": 5,
+   "PARCEL_ID": "12-034-0103",
+   "PROPERTY_L": "TESTOWNER F0543E"
+  },
+  {
+   "FID": 6,
+   "PARCEL_ID": "04-004-0110",
+   "PROPERTY_L": "TESTOWNER 7AB50B"
+  },
+  {
+   "FID": 7,
+   "PARCEL_ID": "01-086-0017",
+   "PROPERTY_L": "TESTOWNER 926052"
+  },
+  {
+   "FID": 8,
+   "PARCEL_ID": "09-105-0052",
+   "PROPERTY_L": "TESTOWNER 87FC2E"
+  },
+  {
+   "FID": 9,
+   "PARCEL_ID": "02-018-0006",
+   "PROPERTY_L": "TESTOWNER 36577A"
+  },
+  {
+   "FID": 10,
+   "PARCEL_ID": "03-016-0040",
+   "PROPERTY_L": "TESTOWNER D21314"
+  },
+  {
+   "FID": 11,
+   "PARCEL_ID": "12-059-0029",
+   "PROPERTY_L": "TESTOWNER FB48DE"
+  },
+  {
+   "FID": 12,
+   "PARCEL_ID": "05-036-0002",
+   "PROPERTY_L": "TESTOWNER E934F5"
+  },
+  {
+   "FID": 13,
+   "PARCEL_ID": "05-004-0047",
+   "PROPERTY_L": "TESTOWNER FB9213"
+  },
+  {
+   "FID": 14,
+   "PARCEL_ID": "09-107-0056-001",
+   "PROPERTY_L": "TESTOWNER 940255"
+  },
+  {
+   "FID": 15,
+   "PARCEL_ID": "11-001-0032",
+   "PROPERTY_L": "TESTOWNER 7F5597"
+  },
+  {
+   "FID": 16,
+   "PARCEL_ID": "09-106-0116-001",
+   "PROPERTY_L": "TESTOWNER 87FC2E"
+  },
+  {
+   "FID": 17,
+   "PARCEL_ID": "11-006-0001",
+   "PROPERTY_L": "TESTOWNER F6F581"
+  },
+  {
+   "FID": 18,
+   "PARCEL_ID": "11-002-0078",
+   "PROPERTY_L": "TESTOWNER 167CD8"
+  },
+  {
+   "FID": 19,
+   "PARCEL_ID": "03-024-0061",
+   "PROPERTY_L": "TESTOWNER EBCE02"
+  },
+  {
+   "FID": 20,
+   "PARCEL_ID": "07-101-0023",
+   "PROPERTY_L": "TESTOWNER C75B7A"
+  },
+  {
+   "FID": 21,
+   "PARCEL_ID": "01-099-0022",
+   "PROPERTY_L": "TESTOWNER A8E362"
+  },
+  {
+   "FID": 22,
+   "PARCEL_ID": "13-036-0091",
+   "PROPERTY_L": "TESTOWNER E69D35"
+  },
+  {
+   "FID": 23,
+   "PARCEL_ID": "12-059-0013",
+   "PROPERTY_L": "TESTOWNER DA37E1"
+  },
+  {
+   "FID": 24,
+   "PARCEL_ID": "07-087-0044",
+   "PROPERTY_L": "TESTOWNER 79FABD"
+  },
+  {
+   "FID": 25,
+   "PARCEL_ID": "02-018-0004",
+   "PROPERTY_L": "TESTOWNER 023D8C"
+  }
+ ],
+ "layer": "https://services.arcgis.com/v23hD9oBVGlp45Zy/ArcGIS/rest/services/Sullivan_County_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -76.382876,
+    41.5421413
+   ]
+  },
+  {
+   "centroid": [
+    -76.5466584,
+    41.348756
+   ]
+  },
+  {
+   "centroid": [
+    -76.3209289,
+    41.3560078
+   ]
+  },
+  {
+   "centroid": [
+    -76.4698373,
+    41.4953915
+   ]
+  },
+  {
+   "centroid": [
+    -76.4906865,
+    41.4008701
+   ]
+  },
+  {
+   "centroid": [
+    -76.4002254,
+    41.5171315
+   ]
+  },
+  {
+   "centroid": [
+    -76.4885239,
+    41.5158726
+   ]
+  },
+  {
+   "centroid": [
+    -76.7313473,
+    41.5460626
+   ]
+  },
+  {
+   "centroid": [
+    -76.2893693,
+    41.3713652
+   ]
+  },
+  {
+   "centroid": [
+    -76.5815764,
+    41.3449989
+   ]
+  },
+  {
+   "centroid": [
+    -76.4913622,
+    41.4446145
+   ]
+  },
+  {
+   "centroid": [
+    -76.5922525,
+    41.39958
+   ]
+  },
+  {
+   "centroid": [
+    -76.5824956,
+    41.410624
+   ]
+  },
+  {
+   "centroid": [
+    -76.780855,
+    41.5599881
+   ]
+  },
+  {
+   "centroid": [
+    -76.5025364,
+    41.4231875
+   ]
+  },
+  {
+   "centroid": [
+    -76.7365947,
+    41.5472413
+   ]
+  },
+  {
+   "centroid": [
+    -76.4828713,
+    41.4187847
+   ]
+  },
+  {
+   "centroid": [
+    -76.4903048,
+    41.4198266
+   ]
+  },
+  {
+   "centroid": [
+    -76.5581866,
+    41.3575458
+   ]
+  },
+  {
+   "centroid": [
+    -76.538651,
+    41.5532104
+   ]
+  },
+  {
+   "centroid": [
+    -76.4562981,
+    41.547402
+   ]
+  },
+  {
+   "centroid": [
+    -76.6022186,
+    41.3931005
+   ]
+  },
+  {
+   "centroid": [
+    -76.5082413,
+    41.4583044
+   ]
+  },
+  {
+   "centroid": [
+    -76.5258539,
+    41.5376267
+   ]
+  },
+  {
+   "centroid": [
+    -76.2877549,
+    41.3755829
+   ]
+  }
+ ],
+ "where": "1=1"
+}

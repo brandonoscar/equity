@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "CamaFullNumber": "101-001",
+   "CoOwnerName": "TESTOWNER 216859",
+   "OBJECTID": 1,
+   "OwnerAddress": "465 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "METHUEN",
+   "OwnerName": "TESTOWNER 60A96D",
+   "OwnerState": "MA",
+   "OwnerZip": "01844",
+   "PropertyAddress": "8293 TEST ST"
+  },
+  {
+   "CamaFullNumber": "101-002",
+   "CoOwnerName": "TESTOWNER E8AA81",
+   "OBJECTID": 2,
+   "OwnerAddress": "2416 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "ST JOHNSBURY",
+   "OwnerName": "TESTOWNER C718DF INC",
+   "OwnerState": "VT",
+   "OwnerZip": "05819",
+   "PropertyAddress": "5308 TEST ST"
+  },
+  {
+   "CamaFullNumber": "101-002-001",
+   "CoOwnerName": "TESTOWNER 400093",
+   "OBJECTID": 3,
+   "OwnerAddress": "8920 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "READING",
+   "OwnerName": "TESTOWNER E87A52",
+   "OwnerState": "MA",
+   "OwnerZip": "01867",
+   "PropertyAddress": "5604 TEST ST"
+  },
+  {
+   "CamaFullNumber": "101-002-002",
+   "CoOwnerName": "TESTOWNER A8325C",
+   "OBJECTID": 4,
+   "OwnerAddress": "3256 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BRISTOL",
+   "OwnerName": "TESTOWNER 37C2E6",
+   "OwnerState": "NH",
+   "OwnerZip": "03222",
+   "PropertyAddress": "1969 TEST ST"
+  },
+  {
+   "CamaFullNumber": "101-002-003",
+   "CoOwnerName": "TESTOWNER B790D9",
+   "OBJECTID": 5,
+   "OwnerAddress": "4327 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BRISTOL",
+   "OwnerName": "TESTOWNER D3B8E6",
+   "OwnerState": "NH",
+   "OwnerZip": "03222",
+   "PropertyAddress": "5308 TEST ST"
+  },
+  {
+   "CamaFullNumber": "101-003",
+   "CoOwnerName": "",
+   "OBJECTID": 6,
+   "OwnerAddress": "",
+   "OwnerAddress2": "",
+   "OwnerCity": "BRISTOL",
+   "OwnerName": "TESTOWNER 96DAC6",
+   "OwnerState": "NH",
+   "OwnerZip": "03222",
+   "PropertyAddress": "8052 TEST ST"
+  },
+  {
+   "CamaFullNumber": "101-004",
+   "CoOwnerName": "TESTOWNER 9004EC",
+   "OBJECTID": 7,
+   "OwnerAddress": "183 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "NEEDHAM HEIGHTS",
+   "OwnerName": "TESTOWNER E13102",
+   "OwnerState": "MA",
+   "OwnerZip": "02494",
+   "PropertyAddress": "455 TEST ST"
+  },
+  {
+   "CamaFullNumber": "101-005",
+   "CoOwnerName": "",
+   "OBJECTID": 8,
+   "OwnerAddress": "3095 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST HARTFORD",
+   "OwnerName": "TESTOWNER B9B4B3",
+   "OwnerState": "CT",
+   "OwnerZip": "06107",
+   "PropertyAddress": "5218 TEST ST"
+  },
+  {
+   "CamaFullNumber": "101-006",
+   "CoOwnerName": "",
+   "OBJECTID": 9,
+   "OwnerAddress": "695 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "MEDFORD",
+   "OwnerName": "TESTOWNER AA2D72",
+   "OwnerState": "MA",
+   "OwnerZip": "02155",
+   "PropertyAddress": "2431 TEST ST"
+  },
+  {
+   "CamaFullNumber": "101-007",
+   "CoOwnerName": "TESTOWNER 1F8306",
+   "OBJECTID": 10,
+   "OwnerAddress": "4319 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BRISTOL",
+   "OwnerName": "TESTOWNER C473CD",
+   "OwnerState": "NH",
+   "OwnerZip": "03222",
+   "PropertyAddress": "6454 TEST ST"
+  },
+  {
+   "CamaFullNumber": "101-008",
+   "CoOwnerName": "",
+   "OBJECTID": 11,
+   "OwnerAddress": "2878 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BROOKLINE",
+   "OwnerName": "TESTOWNER BC1A6B",
+   "OwnerState": "MA",
+   "OwnerZip": "02446",
+   "PropertyAddress": "3006 TEST ST"
+  },
+  {
+   "CamaFullNumber": "101-009",
+   "CoOwnerName": "TESTOWNER E8AA81",
+   "OBJECTID": 12,
+   "OwnerAddress": "2416 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "ST JOHNSBURY",
+   "OwnerName": "TESTOWNER C718DF INC",
+   "OwnerState": "VT",
+   "OwnerZip": "05819",
+   "PropertyAddress": "2562 TEST ST"
+  },
+  {
+   "CamaFullNumber": "101-010",
+   "CoOwnerName": "TESTOWNER E8AA81",
+   "OBJECTID": 13,
+   "OwnerAddress": "2416 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "ST JOHNSBURY",
+   "OwnerName": "TESTOWNER C718DF INC",
+   "OwnerState": "VT",
+   "OwnerZip": "05819",
+   "PropertyAddress": "3393 TEST ST"
+  },
+  {
+   "CamaFullNumber": "101-011",
+   "CoOwnerName": "",
+   "OBJECTID": 14,
+   "OwnerAddress": "1716 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "LACONIA",
+   "OwnerName": "TESTOWNER 241D6A",
+   "OwnerState": "NH",
+   "OwnerZip": "03246",
+   "PropertyAddress": "3389 TEST ST"
+  },
+  {
+   "CamaFullNumber": "101-012",
+   "CoOwnerName": "TESTOWNER E8AA81",
+   "OBJECTID": 15,
+   "OwnerAddress": "2416 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "ST JOHNSBURY",
+   "OwnerName": "TESTOWNER C718DF INC",
+   "OwnerState": "VT",
+   "OwnerZip": "05819",
+   "PropertyAddress": "5065 TEST ST"
+  },
+  {
+   "CamaFullNumber": "101-013",
+   "CoOwnerName": "TESTOWNER C9CD18",
+   "OBJECTID": 16,
+   "OwnerAddress": "5221 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "NEEDAM",
+   "OwnerName": "TESTOWNER AC4F1F",
+   "OwnerState": "MA",
+   "OwnerZip": "02492",
+   "PropertyAddress": "3972 TEST ST"
+  },
+  {
+   "CamaFullNumber": "101-014",
+   "CoOwnerName": "TESTOWNER 2A32DD",
+   "OBJECTID": 17,
+   "OwnerAddress": "837 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "FRAMINGHAM",
+   "OwnerName": "TESTOWNER 9C4D9E",
+   "OwnerState": "MA",
+   "OwnerZip": "01702",
+   "PropertyAddress": "6784 TEST ST"
+  },
+  {
+   "CamaFullNumber": "101-015",
+   "CoOwnerName": "TESTOWNER C6FE3D",
+   "OBJECTID": 18,
+   "OwnerAddress": "3657 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "EAST SETAUKET",
+   "OwnerName": "TESTOWNER 5C5548",
+   "OwnerState": "NY",
+   "OwnerZip": "11733",
+   "PropertyAddress": "8825 TEST ST"
+  },
+  {
+   "CamaFullNumber": "101-016",
+   "CoOwnerName": "",
+   "OBJECTID": 19,
+   "OwnerAddress": "2878 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BROOKLINE",
+   "OwnerName": "TESTOWNER BC1A6B",
+   "OwnerState": "MA",
+   "OwnerZip": "02446",
+   "PropertyAddress": "4560 TEST ST"
+  },
+  {
+   "CamaFullNumber": "101-017",
+   "CoOwnerName": "TESTOWNER 1F8306",
+   "OBJECTID": 20,
+   "OwnerAddress": "4319 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BRISTOL",
+   "OwnerName": "TESTOWNER C473CD",
+   "OwnerState": "NH",
+   "OwnerZip": "03222",
+   "PropertyAddress": "8052 TEST ST"
+  },
+  {
+   "CamaFullNumber": "101-018",
+   "CoOwnerName": "",
+   "OBJECTID": 21,
+   "OwnerAddress": "",
+   "OwnerAddress2": "",
+   "OwnerCity": "BRISTOL",
+   "OwnerName": "TESTOWNER 96DAC6",
+   "OwnerState": "NH",
+   "OwnerZip": "03222",
+   "PropertyAddress": "8052 TEST ST"
+  },
+  {
+   "CamaFullNumber": "101-019",
+   "CoOwnerName": "",
+   "OBJECTID": 22,
+   "OwnerAddress": "",
+   "OwnerAddress2": "",
+   "OwnerCity": "",
+   "OwnerName": "TESTOWNER 96DAC6",
+   "OwnerState": "",
+   "OwnerZip": "",
+   "PropertyAddress": "8052 TEST ST"
+  },
+  {
+   "CamaFullNumber": "101-020",
+   "CoOwnerName": "TESTOWNER C17F7B",
+   "OBJECTID": 23,
+   "OwnerAddress": "465 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "METHUEN",
+   "OwnerName": "TESTOWNER EA8CDB",
+   "OwnerState": "MA",
+   "OwnerZip": "01844",
+   "PropertyAddress": "3200 TEST ST"
+  },
+  {
+   "CamaFullNumber": "102-001",
+   "CoOwnerName": "",
+   "OBJECTID": 24,
+   "OwnerAddress": "7137 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "LONDONDERRY",
+   "OwnerName": "TESTOWNER 6CA590",
+   "OwnerState": "NH",
+   "OwnerZip": "03053",
+   "PropertyAddress": "946 TEST ST"
+  },
+  {
+   "CamaFullNumber": "102-001-001",
+   "CoOwnerName": "TESTOWNER 575FD3",
+   "OBJECTID": 25,
+   "OwnerAddress": "369 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "FITCHBURG",
+   "OwnerName": "TESTOWNER 46698E",
+   "OwnerState": "MA",
+   "OwnerZip": "01420",
+   "PropertyAddress": "2349 TEST ST"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/2acJNyF3661WaEz8/arcgis/rest/services/AxisGISDataSync/FeatureServer/20",
+ "shapes": [
+  {
+   "centroid": [
+    -71.7922078,
+    43.6610016
+   ]
+  },
+  {
+   "centroid": [
+    -71.7921971,
+    43.6613003
+   ]
+  },
+  {
+   "centroid": [
+    -71.7923478,
+    43.6614317
+   ]
+  },
+  {
+   "centroid": [
+    -71.7919391,
+    43.6612657
+   ]
+  },
+  {
+   "centroid": [
+    -71.7920072,
+    43.6611877
+   ]
+  },
+  {
+   "centroid": [
+    -71.7919409,
+    43.6615446
+   ]
+  },
+  {
+   "centroid": [
+    -71.7917865,
+    43.6613351
+   ]
+  },
+  {
+   "centroid": [
+    -71.7920004,
+    43.6614364
+   ]
+  },
+  {
+   "centroid": [
+    -71.7919157,
+    43.6615092
+   ]
+  },
+  {
+   "centroid": [
+    -71.7915842,
+    43.661519
+   ]
+  },
+  {
+   "centroid": [
+    -71.7913409,
+    43.6617304
+   ]
+  },
+  {
+   "centroid": [
+    -71.7915303,
+    43.6617862
+   ]
+  },
+  {
+   "centroid": [
+    -71.7911257,
+    43.6619873
+   ]
+  },
+  {
+   "centroid": [
+    -71.7904828,
+    43.6622013
+   ]
+  },
+  {
+   "centroid": [
+    -71.7905645,
+    43.6619522
+   ]
+  },
+  {
+   "centroid": [
+    -71.7907529,
+    43.6617914
+   ]
+  },
+  {
+   "centroid": [
+    -71.7908609,
+    43.6617027
+   ]
+  },
+  {
+   "centroid": [
+    -71.7909592,
+    43.6616439
+   ]
+  },
+  {
+   "centroid": [
+    -71.7910503,
+    43.6615741
+   ]
+  },
+  {
+   "centroid": [
+    -71.7911616,
+    43.6614844
+   ]
+  },
+  {
+   "centroid": [
+    -71.7915744,
+    43.6611593
+   ]
+  },
+  {
+   "centroid": [
+    -71.7917777,
+    43.6609192
+   ]
+  },
+  {
+   "centroid": [
+    -71.7919754,
+    43.6606664
+   ]
+  },
+  {
+   "centroid": [
+    -71.7698323,
+    43.6359886
+   ]
+  },
+  {
+   "centroid": [
+    -71.7695607,
+    43.6333688
+   ]
+  }
+ ],
+ "where": "(CamaFullNumber IS NOT NULL AND OwnerName > ' ') AND (1=1)"
+}

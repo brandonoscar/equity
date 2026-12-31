@@ -1,0 +1,333 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 61908,
+   "OwnerName": "TESTOWNER 6F5E10 INC",
+   "PIN": "004-355-16-0-00-00-001.00-0",
+   "PROPCLASS": "F",
+   "SitusAddr": "TESTOWNER A69C7B"
+  },
+  {
+   "OBJECTID": 61909,
+   "OwnerName": "TESTOWNER CD1C9A",
+   "PIN": "004-325-15-0-00-00-001.01-0",
+   "PROPCLASS": "A",
+   "SitusAddr": "TESTOWNER 04C29E"
+  },
+  {
+   "OBJECTID": 61910,
+   "OwnerName": "TESTOWNER A40E35",
+   "PIN": "004-346-14-0-00-00-008.00-0",
+   "PROPCLASS": "C",
+   "SitusAddr": "TESTOWNER 43E6CC"
+  },
+  {
+   "OBJECTID": 61911,
+   "OwnerName": "TESTOWNER 43FCD9",
+   "PIN": "004-346-13-0-00-00-004.01-0",
+   "PROPCLASS": "R",
+   "SitusAddr": "TESTOWNER 5B024E"
+  },
+  {
+   "OBJECTID": 61912,
+   "OwnerName": "TESTOWNER 6DF19B INC",
+   "PIN": "004-346-14-0-00-00-005.01-0",
+   "PROPCLASS": "R",
+   "SitusAddr": "TESTOWNER 9B04AA"
+  },
+  {
+   "OBJECTID": 61913,
+   "OwnerName": "TESTOWNER CE4828",
+   "PIN": "004-334-17-0-00-00-002.00-0",
+   "PROPCLASS": "A",
+   "SitusAddr": "TESTOWNER 04C29E"
+  },
+  {
+   "OBJECTID": 61914,
+   "OwnerName": "TESTOWNER 46704B",
+   "PIN": "004-346-13-0-00-00-005.00-0",
+   "PROPCLASS": "A",
+   "SitusAddr": "TESTOWNER 53D68E"
+  },
+  {
+   "OBJECTID": 61915,
+   "OwnerName": "TESTOWNER 4C6C43 LLC",
+   "PIN": "004-306-13-0-00-00-001.00-0",
+   "PROPCLASS": "A",
+   "SitusAddr": "TESTOWNER 04C29E"
+  },
+  {
+   "OBJECTID": 61916,
+   "OwnerName": "TESTOWNER 6B6337",
+   "PIN": "004-314-17-0-00-00-002.00-0",
+   "PROPCLASS": "A",
+   "SitusAddr": "TESTOWNER 04C29E"
+  },
+  {
+   "OBJECTID": 61917,
+   "OwnerName": "TESTOWNER 6B6337",
+   "PIN": "004-314-18-0-00-00-003.00-0",
+   "PROPCLASS": "A",
+   "SitusAddr": "TESTOWNER 04C29E"
+  },
+  {
+   "OBJECTID": 61918,
+   "OwnerName": "TESTOWNER C96471",
+   "PIN": "004-346-13-0-00-00-003.00-0",
+   "PROPCLASS": "A",
+   "SitusAddr": "TESTOWNER 53D68E"
+  },
+  {
+   "OBJECTID": 61919,
+   "OwnerName": "TESTOWNER 616747 LLC",
+   "PIN": "004-324-18-0-00-00-001.00-0",
+   "PROPCLASS": "A",
+   "SitusAddr": "TESTOWNER 04C29E"
+  },
+  {
+   "OBJECTID": 61920,
+   "OwnerName": "TESTOWNER 709BEA LP",
+   "PIN": "004-345-15-0-00-00-001.01-0",
+   "PROPCLASS": "A",
+   "SitusAddr": "TESTOWNER 53D68E"
+  },
+  {
+   "OBJECTID": 61921,
+   "OwnerName": "TESTOWNER 8C7783",
+   "PIN": "004-346-14-0-00-00-005.00-0",
+   "PROPCLASS": "A",
+   "SitusAddr": "TESTOWNER 23DEA4"
+  },
+  {
+   "OBJECTID": 61922,
+   "OwnerName": "TESTOWNER 709BEA LP",
+   "PIN": "004-346-14-0-00-00-007.00-0",
+   "PROPCLASS": "A",
+   "SitusAddr": "TESTOWNER 53D68E"
+  },
+  {
+   "OBJECTID": 61923,
+   "OwnerName": "TESTOWNER CFE3F8",
+   "PIN": "004-346-14-0-00-00-007.01-0",
+   "PROPCLASS": "A",
+   "SitusAddr": "TESTOWNER 53D68E"
+  },
+  {
+   "OBJECTID": 61924,
+   "OwnerName": "TESTOWNER 6B74A1 LLC",
+   "PIN": "004-315-15-0-00-00-001.01-0",
+   "PROPCLASS": "A",
+   "SitusAddr": "TESTOWNER 04C29E"
+  },
+  {
+   "OBJECTID": 61925,
+   "OwnerName": "TESTOWNER 55D47D",
+   "PIN": "004-346-14-0-00-00-004.01-0",
+   "PROPCLASS": "F",
+   "SitusAddr": "TESTOWNER 16D9FC"
+  },
+  {
+   "OBJECTID": 61926,
+   "OwnerName": "TESTOWNER 9018BB",
+   "PIN": "004-346-14-0-00-00-004.00-0",
+   "PROPCLASS": "A",
+   "SitusAddr": "TESTOWNER 53D68E"
+  },
+  {
+   "OBJECTID": 61927,
+   "OwnerName": "TESTOWNER 631AC2",
+   "PIN": "004-346-13-0-00-00-001.00-0",
+   "PROPCLASS": "A",
+   "SitusAddr": "TESTOWNER 53D68E"
+  },
+  {
+   "OBJECTID": 61928,
+   "OwnerName": "TESTOWNER 6B6337",
+   "PIN": "004-315-15-0-00-00-002.00-0",
+   "PROPCLASS": "A",
+   "SitusAddr": "TESTOWNER 04C29E"
+  },
+  {
+   "OBJECTID": 61929,
+   "OwnerName": "TESTOWNER 4C6C43 LLC",
+   "PIN": "004-305-16-0-00-00-001.00-0",
+   "PROPCLASS": "A",
+   "SitusAddr": "TESTOWNER 04C29E"
+  },
+  {
+   "OBJECTID": 61930,
+   "OwnerName": "TESTOWNER D6C617 INC",
+   "PIN": "004-346-13-0-00-00-002.00-0",
+   "PROPCLASS": "A",
+   "SitusAddr": "TESTOWNER 53D68E"
+  },
+  {
+   "OBJECTID": 61931,
+   "OwnerName": "TESTOWNER C2D394 LP",
+   "PIN": "004-346-14-0-00-00-001.00-0",
+   "PROPCLASS": "A",
+   "SitusAddr": "TESTOWNER 53D68E"
+  },
+  {
+   "OBJECTID": 61932,
+   "OwnerName": "TESTOWNER 5D5B21",
+   "PIN": "004-354-18-0-00-00-002.00-0",
+   "PROPCLASS": "A",
+   "SitusAddr": "TESTOWNER 57FEE7"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/zDY8zW24CdJKhVIw/arcgis/rest/services/BarberCountyGIS/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -98.4112486,
+    37.0027197
+   ]
+  },
+  {
+   "centroid": [
+    -98.7147099,
+    37.0029364
+   ]
+  },
+  {
+   "centroid": [
+    -98.4916332,
+    36.9995135
+   ]
+  },
+  {
+   "centroid": [
+    -98.4756897,
+    36.9990184
+   ]
+  },
+  {
+   "centroid": [
+    -98.4846583,
+    36.9996275
+   ]
+  },
+  {
+   "centroid": [
+    -98.6540412,
+    37.0028686
+   ]
+  },
+  {
+   "centroid": [
+    -98.4647468,
+    37.0003385
+   ]
+  },
+  {
+   "centroid": [
+    -98.9017755,
+    37.0028432
+   ]
+  },
+  {
+   "centroid": [
+    -98.8659563,
+    37.0008493
+   ]
+  },
+  {
+   "centroid": [
+    -98.8774429,
+    37.00096
+   ]
+  },
+  {
+   "centroid": [
+    -98.4737406,
+    37.000904
+   ]
+  },
+  {
+   "centroid": [
+    -98.7754017,
+    37.0010279
+   ]
+  },
+  {
+   "centroid": [
+    -98.4992676,
+    37.0022194
+   ]
+  },
+  {
+   "centroid": [
+    -98.4879335,
+    37.0016829
+   ]
+  },
+  {
+   "centroid": [
+    -98.4933186,
+    37.0043976
+   ]
+  },
+  {
+   "centroid": [
+    -98.4940035,
+    37.0058648
+   ]
+  },
+  {
+   "centroid": [
+    -98.8286123,
+    37.0019252
+   ]
+  },
+  {
+   "centroid": [
+    -98.4883805,
+    37.006222
+   ]
+  },
+  {
+   "centroid": [
+    -98.4864478,
+    37.0051374
+   ]
+  },
+  {
+   "centroid": [
+    -98.463088,
+    37.0041906
+   ]
+  },
+  {
+   "centroid": [
+    -98.8363991,
+    37.0027645
+   ]
+  },
+  {
+   "centroid": [
+    -98.9556691,
+    37.0025485
+   ]
+  },
+  {
+   "centroid": [
+    -98.4716602,
+    37.0047706
+   ]
+  },
+  {
+   "centroid": [
+    -98.4776216,
+    37.002567
+   ]
+  },
+  {
+   "centroid": [
+    -98.4528,
+    37.0025363
+   ]
+  }
+ ],
+ "where": "1=1"
+}

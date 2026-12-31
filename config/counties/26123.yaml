@@ -1,0 +1,37 @@
+source_id: mi.newaygo.parcels
+state: MI
+# Newaygo County (MI) parcels of the 'Newaygo County Public Map Viewer' on the County's own
+# ArcGIS Server (arcgisweb.countyofnewaygo.com, WebMaps/PublicCountyViewerProV3 MapServer layer 2
+# 'Parcel'; 40,100 rows on 2026-12-18; OWNER_NAME on 38,954, P_ADDRESS on 28,236, ASSESSED above
+# 0 on 36,047): owner(s), owner mailing address, property address, class, assessed and taxable
+# value, principal residence exemption percent.
+# A MapServer: no returnCentroid, so the rings are fetched and the centroid computed here.
+layer_url: https://arcgisweb.countyofnewaygo.com/hosting/rest/services/WebMaps/PublicCountyViewerProV3/MapServer/2
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "123"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PIN         # '62-04-06-200-001'
+  owner1: OWNER_NAME
+  owner2: OWNER_2
+  mail_line1: OWNER_ADDR
+  mail_city: OWNER_CITY
+  mail_state: O_STATE
+  mail_zip: OWNER_ZIP
+  situs_line1: P_ADDRESS
+  situs_city: P_CITY
+  situs_state: {const: MI}
+  situs_zip: P_ZIP
+  land_use_code: CLASS
+  assessed_value: ASSESSED
+  homestead: HOME_PERC
+value_basis: "ASSESSED = assessed value (Michigan: 50% of true cash value); TAXABLE (taxable value, capped under Proposal A) is not mapped. HOME_PERC = principal residence exemption percent, mapped as homestead (> 0). The layer has no roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. OWNER_CARE (in-care-of) and the desc_01-22 legal description lines are not mapped."
+terms:
+  url: https://arcgisweb.countyofnewaygo.com/hosting/rest/services/WebMaps/PublicCountyViewerProV3/MapServer
+  summary: "Newaygo County's own ArcGIS Server (arcgisweb.countyofnewaygo.com), map service 'PublicCountyViewerProV3', item summary 'Newaygo County Public Map Viewer', public, no login, token or fee. No description, licenseInfo, accessInformation or copyright text (read 2026-12-18); no use restriction found. arcgisweb.countyofnewaygo.com/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

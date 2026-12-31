@@ -1,0 +1,114 @@
+{
+ "hidden": 6,
+ "rows": [
+  {
+   "book": "1471",
+   "buyer_name": "TESTOWNER E68B94 LLC",
+   "instrument_code": "QC",
+   "instrument_description": "Quit Claim Deed",
+   "instrument_number": "",
+   "page": "0203",
+   "property_id": "24-4S-02W-171-02078-H01",
+   "reason_description": "Corrective, Quit Claim, Tax Deed",
+   "sale_date": "2026-06-30",
+   "sale_price": "100",
+   "seller_name": "TESTOWNER B91521"
+  },
+  {
+   "book": "1470",
+   "buyer_name": "TESTOWNER 8E2DAC",
+   "instrument_code": "WD",
+   "instrument_description": "Warranty Deed",
+   "instrument_number": "",
+   "page": "0012",
+   "property_id": "04-5S-02W-359-02554-C06",
+   "reason_description": "Qualified by Deed",
+   "sale_date": "2026-06-30",
+   "sale_price": "220000",
+   "seller_name": "TESTOWNER 2D257E"
+  },
+  {
+   "book": "1471",
+   "buyer_name": "TESTOWNER 3D9B1E",
+   "instrument_code": "DF",
+   "instrument_description": "DEED OF FORECLOSURE",
+   "instrument_number": "",
+   "page": "0209",
+   "property_id": "11-5S-02W-000-02773-016",
+   "reason_description": "Deed from Banks, Loan or Mortgage Co.",
+   "sale_date": "2026-06-30",
+   "sale_price": "114100",
+   "seller_name": "TESTOWNER E92FBF"
+  },
+  {
+   "book": "1470",
+   "buyer_name": "TESTOWNER 5EF7EA",
+   "instrument_code": "WD",
+   "instrument_description": "Warranty Deed",
+   "instrument_number": "",
+   "page": "0111",
+   "property_id": "23-5S-02W-095-02962-000",
+   "reason_description": "Corrective, Quit Claim, Tax Deed",
+   "sale_date": "2026-06-30",
+   "sale_price": "100",
+   "seller_name": "TESTOWNER 6ED064"
+  },
+  {
+   "book": "1470",
+   "buyer_name": "TESTOWNER 0AC468",
+   "instrument_code": "WD",
+   "instrument_description": "Warranty Deed",
+   "instrument_number": "",
+   "page": "0803",
+   "property_id": "23-5S-02W-095-02963-000",
+   "reason_description": "Qualified by Deed",
+   "sale_date": "2026-06-30",
+   "sale_price": "134600",
+   "seller_name": "TESTOWNER 6BCE5B"
+  },
+  {
+   "book": "1470",
+   "buyer_name": "TESTOWNER 32844F",
+   "instrument_code": "WD",
+   "instrument_description": "Warranty Deed",
+   "instrument_number": "",
+   "page": "0294",
+   "property_id": "06-3S-01W-459-04312-025",
+   "reason_description": "Qualified by Deed",
+   "sale_date": "2026-06-30",
+   "sale_price": "500000",
+   "seller_name": "TESTOWNER 9D7037 INC"
+  },
+  {
+   "book": "1470",
+   "buyer_name": "TESTOWNER E78E0F",
+   "instrument_code": "WD",
+   "instrument_description": "Warranty Deed",
+   "instrument_number": "",
+   "page": "0181",
+   "property_id": "06-3S-01W-459-04312-037",
+   "reason_description": "Qualified by Deed",
+   "sale_date": "2026-06-30",
+   "sale_price": "490000",
+   "seller_name": "TESTOWNER 9D7037 INC"
+  },
+  {
+   "book": "1470",
+   "buyer_name": "TESTOWNER 5932B8",
+   "instrument_code": "WD",
+   "instrument_description": "Warranty Deed",
+   "instrument_number": "",
+   "page": "0331",
+   "property_id": "06-3S-01W-459-04312-044",
+   "reason_description": "Qualified by Deed",
+   "sale_date": "2026-06-30",
+   "sale_price": "473000",
+   "seller_name": "TESTOWNER 9D7037 INC"
+  }
+ ],
+ "search": {
+  "query[sale][dos_max]": "2026-06-30",
+  "query[sale][dos_min]": "2026-06-01"
+ },
+ "url": "https://wakullafl-search.gsacorp.io"
+}

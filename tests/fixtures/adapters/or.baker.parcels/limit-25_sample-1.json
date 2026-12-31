@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "ADDLINE_2": "TESTOWNER 7D19EB",
+   "FID": 1,
+   "MKTIMP": 0,
+   "MKTLAND": 2434390,
+   "OWNER": "TESTOWNER 4891D2 CO",
+   "PROPCL": 680,
+   "REFNO": 10300,
+   "YEAR_1": 2025,
+   "ZIP": 98683,
+   "ZONE_1": "TG"
+  },
+  {
+   "ADDLINE_2": "TESTOWNER CD4F45",
+   "FID": 2,
+   "MKTIMP": 0,
+   "MKTLAND": 800,
+   "OWNER": "TESTOWNER D14F00 LLC",
+   "PROPCL": 550,
+   "REFNO": 13913,
+   "YEAR_1": 2025,
+   "ZIP": 97867,
+   "ZONE_1": "EFU"
+  },
+  {
+   "ADDLINE_2": "TESTOWNER 9B9CD8",
+   "FID": 3,
+   "MKTIMP": 0,
+   "MKTLAND": 333720,
+   "OWNER": "TESTOWNER 03BCD8",
+   "PROPCL": 550,
+   "REFNO": 16261,
+   "YEAR_1": 2025,
+   "ZIP": 97867,
+   "ZONE_1": "EFU"
+  },
+  {
+   "ADDLINE_2": "TESTOWNER C04E13",
+   "FID": 4,
+   "MKTIMP": 0,
+   "MKTLAND": 596470,
+   "OWNER": "TESTOWNER 2390DD",
+   "PROPCL": 550,
+   "REFNO": 10437,
+   "YEAR_1": 2025,
+   "ZIP": 97833,
+   "ZONE_1": "EFU"
+  },
+  {
+   "ADDLINE_2": "TESTOWNER 551808",
+   "FID": 5,
+   "MKTIMP": 561340,
+   "MKTLAND": 1134930,
+   "OWNER": "TESTOWNER 4C0A77",
+   "PROPCL": 551,
+   "REFNO": 10435,
+   "YEAR_1": 2025,
+   "ZIP": 97867,
+   "ZONE_1": "EFU"
+  },
+  {
+   "ADDLINE_2": "TESTOWNER 1484A4",
+   "FID": 6,
+   "MKTIMP": 0,
+   "MKTLAND": 1460,
+   "OWNER": "TESTOWNER DCE3D3",
+   "PROPCL": 550,
+   "REFNO": 14037,
+   "YEAR_1": 2025,
+   "ZIP": 97867,
+   "ZONE_1": "EFU"
+  },
+  {
+   "ADDLINE_2": "TESTOWNER CD4F45",
+   "FID": 7,
+   "MKTIMP": 906540,
+   "MKTLAND": 495220,
+   "OWNER": "TESTOWNER D14F00 LLC",
+   "PROPCL": 551,
+   "REFNO": 10343,
+   "YEAR_1": 2025,
+   "ZIP": 97867,
+   "ZONE_1": "EFU"
+  },
+  {
+   "ADDLINE_2": "TESTOWNER CD4F45",
+   "FID": 8,
+   "MKTIMP": 0,
+   "MKTLAND": 4710,
+   "OWNER": "TESTOWNER D14F00 LLC",
+   "PROPCL": 550,
+   "REFNO": 10341,
+   "YEAR_1": 2025,
+   "ZIP": 97867,
+   "ZONE_1": "EFU"
+  },
+  {
+   "ADDLINE_2": "TESTOWNER 409F79",
+   "FID": 9,
+   "MKTIMP": 0,
+   "MKTLAND": 214200,
+   "OWNER": "TESTOWNER B12C06",
+   "PROPCL": 550,
+   "REFNO": 10307,
+   "YEAR_1": 2025,
+   "ZIP": 97867,
+   "ZONE_1": "EFU"
+  },
+  {
+   "ADDLINE_2": "TESTOWNER D44E04",
+   "FID": 10,
+   "MKTIMP": 0,
+   "MKTLAND": 10260,
+   "OWNER": "TESTOWNER FD19C0",
+   "PROPCL": 550,
+   "REFNO": 14163,
+   "YEAR_1": 2025,
+   "ZIP": 97867,
+   "ZONE_1": "EFU"
+  },
+  {
+   "ADDLINE_2": "TESTOWNER 9B7C62",
+   "FID": 11,
+   "MKTIMP": 0,
+   "MKTLAND": 726890,
+   "OWNER": "TESTOWNER 8748E0",
+   "PROPCL": 550,
+   "REFNO": 18055,
+   "YEAR_1": 2025,
+   "ZIP": 97867,
+   "ZONE_1": "EFU"
+  },
+  {
+   "ADDLINE_2": "TESTOWNER 9B7C62",
+   "FID": 12,
+   "MKTIMP": 722960,
+   "MKTLAND": 2160060,
+   "OWNER": "TESTOWNER C50CFE LLC",
+   "PROPCL": 551,
+   "REFNO": 10344,
+   "YEAR_1": 2025,
+   "ZIP": 97867,
+   "ZONE_1": "EFU"
+  },
+  {
+   "ADDLINE_2": "TESTOWNER EAD3B5",
+   "FID": 13,
+   "MKTIMP": 1000,
+   "MKTLAND": 636530,
+   "OWNER": "TESTOWNER D8EFFC",
+   "PROPCL": 551,
+   "REFNO": 10441,
+   "YEAR_1": 2025,
+   "ZIP": 97833,
+   "ZONE_1": "EFU"
+  },
+  {
+   "ADDLINE_2": "TESTOWNER FCEA81",
+   "FID": 14,
+   "MKTIMP": 207510,
+   "MKTLAND": 130140,
+   "OWNER": "TESTOWNER 2A4F39",
+   "PROPCL": 451,
+   "REFNO": 10442,
+   "YEAR_1": 2025,
+   "ZIP": 97867,
+   "ZONE_1": "EFU"
+  },
+  {
+   "ADDLINE_2": "TESTOWNER 409F79",
+   "FID": 15,
+   "MKTIMP": 0,
+   "MKTLAND": 10220,
+   "OWNER": "TESTOWNER B12C06",
+   "PROPCL": 550,
+   "REFNO": 14532,
+   "YEAR_1": 2025,
+   "ZIP": 97867,
+   "ZONE_1": "EFU"
+  },
+  {
+   "ADDLINE_2": "TESTOWNER 409F79",
+   "FID": 16,
+   "MKTIMP": 289510,
+   "MKTLAND": 156970,
+   "OWNER": "TESTOWNER B12C06",
+   "PROPCL": 551,
+   "REFNO": 17429,
+   "YEAR_1": 2025,
+   "ZIP": 97867,
+   "ZONE_1": "EFU"
+  },
+  {
+   "ADDLINE_2": "TESTOWNER 1F1D49",
+   "FID": 17,
+   "MKTIMP": 0,
+   "MKTLAND": 4950,
+   "OWNER": "TESTOWNER F1D96F",
+   "PROPCL": 960,
+   "REFNO": 10351,
+   "YEAR_1": 2025,
+   "ZIP": 97310,
+   "ZONE_1": "EFU"
+  },
+  {
+   "ADDLINE_2": "TESTOWNER 6C8ECB",
+   "FID": 18,
+   "MKTIMP": 173930,
+   "MKTLAND": 168240,
+   "OWNER": "TESTOWNER 48743A",
+   "PROPCL": 551,
+   "REFNO": 10306,
+   "YEAR_1": 2025,
+   "ZIP": 97867,
+   "ZONE_1": "EFU"
+  },
+  {
+   "ADDLINE_2": "TESTOWNER 06E2C3",
+   "FID": 19,
+   "MKTIMP": 0,
+   "MKTLAND": 106000,
+   "OWNER": "TESTOWNER B7CBA4 LLC",
+   "PROPCL": 550,
+   "REFNO": 7663,
+   "YEAR_1": 2025,
+   "ZIP": 97867,
+   "ZONE_1": "EFU"
+  },
+  {
+   "ADDLINE_2": "TESTOWNER 2BA5A8",
+   "FID": 20,
+   "MKTIMP": 0,
+   "MKTLAND": 60,
+   "OWNER": "TESTOWNER FF4332",
+   "PROPCL": 950,
+   "REFNO": 14218,
+   "YEAR_1": 2025,
+   "ZIP": 97814,
+   "ZONE_1": "EFU"
+  },
+  {
+   "ADDLINE_2": "TESTOWNER 3AA7BF",
+   "FID": 21,
+   "MKTIMP": 0,
+   "MKTLAND": 148110,
+   "OWNER": "TESTOWNER 8ADD64",
+   "PROPCL": 550,
+   "REFNO": 10352,
+   "YEAR_1": 2025,
+   "ZIP": 97867,
+   "ZONE_1": "EFU"
+  },
+  {
+   "ADDLINE_2": "TESTOWNER 3AA7BF",
+   "FID": 22,
+   "MKTIMP": 0,
+   "MKTLAND": 1010,
+   "OWNER": "TESTOWNER 8ADD64",
+   "PROPCL": 550,
+   "REFNO": 10353,
+   "YEAR_1": 2025,
+   "ZIP": 97867,
+   "ZONE_1": "EFU"
+  },
+  {
+   "ADDLINE_2": "TESTOWNER C1BCA5",
+   "FID": 23,
+   "MKTIMP": 0,
+   "MKTLAND": 67190,
+   "OWNER": "TESTOWNER 193489",
+   "PROPCL": 550,
+   "REFNO": 10354,
+   "YEAR_1": 2025,
+   "ZIP": 97867,
+   "ZONE_1": "EFU"
+  },
+  {
+   "ADDLINE_2": "TESTOWNER 3AA7BF",
+   "FID": 24,
+   "MKTIMP": 0,
+   "MKTLAND": 106370,
+   "OWNER": "TESTOWNER 8ADD64",
+   "PROPCL": 550,
+   "REFNO": 10356,
+   "YEAR_1": 2025,
+   "ZIP": 97867,
+   "ZONE_1": "EFU"
+  },
+  {
+   "ADDLINE_2": "TESTOWNER B7AAE7",
+   "FID": 25,
+   "MKTIMP": 0,
+   "MKTLAND": 112110,
+   "OWNER": "TESTOWNER 8F9B63",
+   "PROPCL": 550,
+   "REFNO": 10355,
+   "YEAR_1": 2025,
+   "ZIP": 92677,
+   "ZONE_1": "EFU"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/QNL6ESLaMOiSE2DQ/arcgis/rest/services/OWNERSHIP_BAKER_COUNTY_OREGON_Source_view/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -118.1081748,
+    45.0403671
+   ]
+  },
+  {
+   "centroid": [
+    -118.0466777,
+    45.0054331
+   ]
+  },
+  {
+   "centroid": [
+    -118.0604705,
+    45.0094952
+   ]
+  },
+  {
+   "centroid": [
+    -118.0698352,
+    45.0047488
+   ]
+  },
+  {
+   "centroid": [
+    -118.0595473,
+    45.0036407
+   ]
+  },
+  {
+   "centroid": [
+    -118.0428223,
+    45.0067374
+   ]
+  },
+  {
+   "centroid": [
+    -118.0517292,
+    45.0030014
+   ]
+  },
+  {
+   "centroid": [
+    -118.0390633,
+    45.0023568
+   ]
+  },
+  {
+   "centroid": [
+    -118.0774927,
+    44.9985945
+   ]
+  },
+  {
+   "centroid": [
+    -118.0290715,
+    44.9957612
+   ]
+  },
+  {
+   "centroid": [
+    -118.0243134,
+    44.9952493
+   ]
+  },
+  {
+   "centroid": [
+    -118.0416127,
+    44.9957242
+   ]
+  },
+  {
+   "centroid": [
+    -118.0594505,
+    44.9956224
+   ]
+  },
+  {
+   "centroid": [
+    -118.0642981,
+    44.998908
+   ]
+  },
+  {
+   "centroid": [
+    -118.0697929,
+    44.9955285
+   ]
+  },
+  {
+   "centroid": [
+    -118.0740107,
+    44.9964686
+   ]
+  },
+  {
+   "centroid": [
+    -117.9972977,
+    44.9941152
+   ]
+  },
+  {
+   "centroid": [
+    -118.0784221,
+    44.9934625
+   ]
+  },
+  {
+   "centroid": [
+    -117.9991823,
+    44.9930241
+   ]
+  },
+  {
+   "centroid": [
+    -118.0815714,
+    44.9939586
+   ]
+  },
+  {
+   "centroid": [
+    -117.8814648,
+    45.0494043
+   ]
+  },
+  {
+   "centroid": [
+    -117.8861589,
+    45.0532721
+   ]
+  },
+  {
+   "centroid": [
+    -117.8757312,
+    45.0463414
+   ]
+  },
+  {
+   "centroid": [
+    -117.8940061,
+    45.0393781
+   ]
+  },
+  {
+   "centroid": [
+    -117.875731,
+    45.0391167
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,37 @@
+source_id: ks.montgomery.parcels
+state: KS
+# Montgomery County (KS) ArcGIS Online organization (org 'Montgomery County Kansas', item owner
+# MGCOKS_Admin), hosted feature service 'MontgomeryCountyKS_BeaconUpdated' layer 2 'Parcels'
+# (23,124 rows on 2026-12-18, item modified 2026-12-18; OwnerName on 23,048, PRIMARYOWNER = 1 on
+# every row with an owner): parcel polygons joined to the Appraiser's roll as published for the
+# county's Beacon site: owner name, owner mailing address, situs, class and appraised value.
+# ParcelID (the 19-digit Kansas PIN) is unique on all but one row.
+# Situs has no ZIP field. Book / Page / SaleDate are the last valid sale (5,248 rows) and say
+# nothing about other deeds, so they are not mapped as the last deed of record. Building fields
+# (YearBuilt, BuildingSqFt, condition/quality/CDU) and the permit columns are not mapped.
+layer_url: https://services8.arcgis.com/NlV1tPHJ1eShmjwO/arcgis/rest/services/MontgomeryCountyKS_BeaconUpdated/FeatureServer/2
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "125"}
+use_restrictions: [no_mailing_list, no_resale]
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: ParcelID    # '0630872501015013000'; KSPID is the dashed form, BeaconPID the 16-digit
+  owner1: OwnerName
+  mail_line1: OwnerAddr1
+  mail_line2: OwnerAddr2
+  mail_city_state_zip: OwnerCSZ
+  situs_line1: Situs
+  situs_city: SitusCity
+  situs_state: SitusState
+  total_value: Value
+  land_use_desc: Class   # 'R - Residential', 'A - Agricultural Use' ...
+value_basis: "Value = the Appraiser's total appraised (market) value as published for Beacon; the layer does not label it, but it reads as appraised, not assessed: residential rows above 0 average 104,650 on 2026-12-18 (Kansas assesses residential at 11.5% of appraised, which would average about 12,000). No land / building split. 22,954 of 23,124 rows carry a value above 0. No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2a10226efdb64c6484270318d29f7512
+  summary: "Montgomery County, Kansas ArcGIS Online organization (urlKey mgcoks2), public hosted feature service, no login, token or fee. Item description, licenseInfo and accessInformation empty (read 2026-12-18); none of the org's 6 public items states a licence or use restriction. Kansas K.S.A. 45-230 bars using names and addresses from public records to sell or offer property or services: recorded as no_mailing_list and no_resale. services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

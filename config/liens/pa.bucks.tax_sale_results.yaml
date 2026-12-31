@@ -1,0 +1,46 @@
+source_id: pa.bucks.tax_sale_results
+state: PA
+county_fips: "42017"
+# Bucks County PA Tax Claim Bureau final results of the upset, adjourned upset and judicial tax
+# sales from September 2023 to September 2026 (72 P.S. 5860.601-612): each property still offered
+# on the sale day, by parcel number, with Sold and its price, Exposed/Not Sold, or Cancelled or Set
+# Aside (a sale undone later: loaded as offered, never as sold). No owner and no tax due is printed,
+# so a row has no debtor and no amount; the price of a sale goes with the tax_sale_event.
+# The pattern names the ten result files one by one: add each new one. The 2023 lists on the same
+# page are the offers behind those results and are not read. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.buckscounty.gov/1955/Upset-and-Judicial-Sales
+link_from:
+  page: https://www.buckscounty.gov/1955/Upset-and-Judicial-Sales
+  pattern: '/DocumentCenter/View/(28145|28143|28142|24567|22514|22513|22512|16474|16472|15509)\b'
+  all: true
+header: "Parcel Number"
+pdf_blocks:
+  start: '^[0-9]{2}-[0-9]{3}-[0-9]{3}'
+  run_sep: ' '
+  fields:
+    parcel_number: '^([0-9]{2}-[0-9]{3}-[0-9]{3}(?:-[0-9A-Z]{3,4})*)'
+    result: '\b(Exposed ?/ ?Not Sold|Set Aside|Cancelled|Sold)\b'
+    price: '\$ *([0-9,]+\.[0-9]{2})'
+  doc_fields:
+    sale_date: '((?:January|February|March|April|May|June|July|August|September|October|November|December) [0-9]{1,2}, 20[0-9]{2})'
+    sale_title: '20[0-9]{2},? (?:Final )?(?:20[0-9]{2} )?((?:Adjourned )?(?:Judici?al|Upset)(?: Upset)? Sales? Results)'
+  require: [parcel_number, result, sale_date]
+min_interval_s: 10.0
+text_dates: [sale_date]
+date_field: sale_date
+uid: [parcel_number, sale_date]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: {field: sale_title}
+parties:
+  - {role: creditor, const: Bucks County Tax Claim Bureau, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "42017"}   # = pa.bucks.parcels parcel_id
+tax_sale_events:
+  - {stage: deed_sale, date: sale_date, amount: price, when: {result: 'Sold'}}
+  - {stage: offered, date: sale_date, status: result, when: {result: '(?!Sold).+'}}
+terms:
+  url: https://www.buckscounty.gov/copyright
+  summary: "Bucks County PA Tax Claim Bureau sale lists and results on the county website, public, no login, CAPTCHA or fee. The site's Copyright Notices page holds only 'All rights reserved' notices for the county and CivicPlus, and its privacy page has no automated-access, copying or reuse clause (read 2026-12-23). robots.txt allows /DocumentCenter and content pages and asks for a 10 second delay; its Claude groups bar only search, calendar, news and similar pages."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

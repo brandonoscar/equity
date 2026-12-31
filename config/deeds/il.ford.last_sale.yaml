@@ -1,0 +1,27 @@
+source_id: il.ford.last_sale
+state: IL
+county_fips: "17053"
+# Ford County IL parcel layer (the layer il.ford.parcels reads;
+# 10,691 rows, 5,714 with a real date on 2026-12-23): each parcel's latest sale or deed
+# as the assessor carries it, with its price.
+# No seller or buyer is published. One DEED instrument per parcel and date, linked to
+# 17053-<ParcelNumber>: the il.ford.parcels key. Placeholders (1900-01-01) and dates after today are left out.
+api: arcgis
+layer_url: https://services6.arcgis.com/rdrF6CgpwvNG5KF2/arcgis/rest/services/Parcels/FeatureServer/2
+where: "(FirstOwnerName IS NOT NULL AND FirstOwnerName <> '') AND LastSaleDate > DATE '1900-01-02' AND LastSaleDate <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelNumber, LastSaleDate, LastSaleGrossPrice, LastSaleNetPrice]
+date_field: LastSaleDate
+single_partition: true
+uid: [ParcelNumber, LastSaleDate]
+doc_type: DEED
+doc_type_raw: Ford County IL assessor last sale
+consideration: LastSaleGrossPrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ParcelNumber, county_fips: "17053"}   # = il.ford.parcels parcel_id
+terms:
+  url: https://services6.arcgis.com/rdrF6CgpwvNG5KF2/arcgis/rest/services/Parcels/FeatureServer
+  summary: 'The il.ford.parcels layer: public ArcGIS REST, no login, token or fee; the item or service carries no licence or use-restriction text (read 2026-12-23). services*.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules). No names are read here.'
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

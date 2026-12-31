@@ -16,6 +16,7 @@ import duckdb
 import pytest
 import yaml
 
+from equity.adapters import recorderworks
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.recorder_platform import ChallengeError
 from equity.adapters.recorderworks import (
@@ -39,8 +40,8 @@ SM = "ca.san_mateo.recorder_index"
 OC = "ca.orange.recorder_index"
 CC = "ca.contra_costa.recorder_index"
 MO = "ca.modoc.recorder_index"
-SK = "ca.siskiyou.recorder_index"
 ST = "ca.stanislaus.recorder_index"
+SK = "ca.siskiyou.recorder_index"
 AT = datetime(2026, 12, 11, 12, tzinfo=UTC)
 FIX = Path(__file__).parents[1] / "fixtures" / "adapters"
 LANDING = "<html><body><div id='searchByDocType'>Document Type</div></body></html>"
@@ -117,15 +118,18 @@ ROWS = {
 }
 
 
+CAPPED = "Your search results have exceeded 1 records. Only the top 1 records will be displayed."
+
+
 class FakeSite:
     """A RecorderWorks site: landing page, options post, searches with paging."""
 
     def __init__(self, landing: str = LANDING, per_page: int = 100, too_large: int = 99,
-                 refusal: str | None = None) -> None:  # fmt: skip
+                 cap: int = 999) -> None:  # fmt: skip
+        self.cap = cap  # a search shows no more documents than this
         self.landing = landing
         self.per_page = per_page
         self.too_large = too_large  # a search of more codes than this is refused
-        self.refusal = TOO_LARGE if refusal is None else refusal
         self.posts: list[dict[str, str]] = []
         self.headers: list[Mapping[str, str]] = []
 
@@ -144,13 +148,15 @@ class FakeSite:
             return 200, b"", "text/html"
         codes = [c for c in f["DocumentTypes"].split(",") if c]
         if len(codes) > self.too_large:
-            return 200, self.refusal.encode(), "text/html"
+            return 200, TOO_LARGE.encode(), "text/html"
         rows = [r for c in codes for r in ROWS.get(c, [])]
         if not rows:
             return 200, EMPTY.encode(), "text/html"
+        full, rows = rows, rows[: self.cap]
+        note = f"CustomeMessage:{CAPPED}" if len(full) > self.cap else ""
         page = int(f.get("PageNum", "1"))
         chunk = rows[(page - 1) * self.per_page : page * self.per_page]
-        return 200, _answer(len(rows), chunk).encode(), "text/html"
+        return 200, (note + _answer(len(rows), chunk)).encode(), "text/html"
 
 
 def _adapter(
@@ -250,10 +256,11 @@ def test_county_mappings_and_exclusions() -> None:
 
 def test_config_is_checked() -> None:
     raw = yaml.safe_load((CONFIG_DIR / "recorders" / f"{SM}.yaml").read_text())
-    dup = {
-        **raw,
-        "codes": {**raw["codes"], "AW": {**raw["codes"]["AW"], "name": raw["codes"]["AJ"]["name"]}},
-    }
+    # Codes may share a type name only when they map alike (AJ and AW both map as abstracts).
+    same = {**raw["codes"]["AW"], "name": raw["codes"]["AJ"]["name"]}
+    shared = load_config({**raw, "codes": {**raw["codes"], "AW": same}})
+    assert shared.codes["AW"].name == shared.codes["AJ"].name
+    dup = {**raw, "codes": {**raw["codes"], "AW": {**same, "doc_type": "DEED"}}}
     with pytest.raises(ValueError, match="own type name"):
         load_config(dup)
     unsearched = {**raw, "search_groups": raw["search_groups"][1:]}
@@ -438,19 +445,65 @@ def test_too_large_search_is_split_code_by_code() -> None:
     assert [i["issue_code"] for i in _of(_norm(body), "data_issue")] == ["search_too_large"]
 
 
-def test_a_display_cap_message_splits_the_search_and_never_drops_rows_silently() -> None:
-    # Stanislaus CA: the server shows only the first 653 rows of a larger answer
-    cap = (
-        "CustomeMessage:Your search results have exceeded 653 records. Only the top 653 "
-        "records will be displayed in your search list." + _answer(0, [])
-    )
-    a, _ = _adapter(FakeSite(too_large=1, refusal=cap), search_groups=(("AJ", "SX"),))
+def test_a_capped_search_is_split_and_a_capped_code_is_kept_and_flagged() -> None:
+    a, _ = _adapter(FakeSite(cap=1), search_groups=(("AJ", "SX"), ("MLL",)))
     body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
-    assert [s["status"] for s in body["searches"]] == ["split", "ok", "ok"]
-    a, _ = _adapter(FakeSite(too_large=0, refusal=cap), search_groups=(("AJ",),))
+    assert [s["status"] for s in body["searches"]] == ["split", "ok", "ok", "ok"]
+    assert [r["number"] for r in body["rows"]] == ["2026-000101", "2026-000102"]
+    a, _ = _adapter(FakeSite(cap=0), search_groups=(("AJ",),))
     body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
-    assert body["searches"] == [{"codes": ["AJ"], "status": "too_large"}]
-    assert [i["issue_code"] for i in _of(_norm(body), "data_issue")] == ["search_too_large"]
+    assert body["searches"][0]["status"] == "capped"
+    assert [i["issue_code"] for i in _of(_norm(body), "data_issue")] == ["search_capped"]
+
+
+class NumberSite(FakeSite):
+    """Deeds of trust 1001..1250 on the day, others before and after; 1003 is also a lien."""
+
+    def post(
+        self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+    ) -> tuple[int, bytes, str]:
+        f = {k: v[0] for k, v in parse_qs(body.decode(), keep_blank_values=True).items()}
+        if f.get("setOptions") == "true":
+            return 200, b"", "text/html"
+        self.posts.append(f)
+        lien = _row(1003, "1003", "NOTICE OF STATE TAX LIEN", ["ROE RICHARD"], ["TEST TAX AGENCY"])
+        if "DocumentTypes" in f:
+            return 200, (_answer(1, [lien]) if "SX" in f["DocumentTypes"] else EMPTY).encode(), ""
+        rows = []
+        for n in range(int(f["FromDocNum"]), int(f["ToDocNum"]) + 1):
+            if n == 1003:
+                rows.append(lien)
+            elif 900 <= n <= 1400:
+                day = "11/30/2026" if n < 1001 else "12/01/2026" if n <= 1250 else "12/02/2026"
+                kind = "DEED OF TRUST" if n % 2 else "BIRTH CERTIFICATE"
+                rows.append(_row(n, str(n), kind, ["DOE JANE"], ["TEST BANK NA"], day))
+        return 200, _answer(len(rows), rows).encode(), "text/html"
+
+
+def test_the_commonest_codes_are_read_by_walking_the_days_numbers() -> None:
+    cfg = {"search_groups": (("SX",), ("DT",)), "number_codes": frozenset({"DT"})}
+    a, site = _adapter(NumberSite(), **cfg)
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert [p["DocumentTypes"] for p in site.posts if "DocumentTypes" in p] == ["SX,"]
+    walk = body["searches"][-1]
+    assert (walk["by"], walk["total"], walk["kept"]) == ("number", 250, 124)
+    out = _of(_norm(body), "instrument")
+    assert len(out) == 125 and {i["doc_type"] for i in out} == {"TAX_LIEN_STATE", "DEED_OF_TRUST"}
+    assert "BIRTH" not in json.dumps(body)  # other documents are never stored
+    assert not _of(_norm(body), "data_issue")
+    # A closed day has no document to start from.
+    a, _ = _adapter(FakeSite(), search_groups=(("MLL",),), number_codes=frozenset({"ST"}))
+    assert json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)["rows"] == []
+
+
+def test_a_day_of_bulk_recording_is_walked_to_its_end(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Orange recorded 22,837 documents on 2019-11-19 (231 blocks); the limit then was 200."""
+    assert recorderworks.MAX_BLOCKS >= 2 * 231
+    monkeypatch.setattr(recorderworks, "MAX_BLOCKS", 2)  # a day that never ends still stops
+    cfg = {"search_groups": (("SX",), ("DT",)), "number_codes": frozenset({"DT"})}
+    a, _ = _adapter(NumberSite(), **cfg)
+    with pytest.raises(RuntimeError, match="does not end in 3 blocks"):
+        a.fetch(FetchRequest({"day": "2026-12-01"}))
 
 
 def test_normalize_roles_and_types() -> None:

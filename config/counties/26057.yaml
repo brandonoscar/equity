@@ -1,0 +1,24 @@
+source_id: mi.gratiot.parcels
+state: MI
+# Gratiot County (MI) 2024 parcels, read-only view (ArcGIS Online item 'Gratiot Parcels 2024 view
+# read only', owner jcassady@gratiotmi.com, the county's own domain; 22,401 rows on 2026-12-18,
+# data last edited 2024-10-16; PID on 22,400, PropAddressCombined on 21,576): parcel number and
+# property street line only.
+# NO OWNER NAMES and no values: the public view carries only PID and PropAddressCombined.
+layer_url: https://services.arcgis.com/RukRjumVrIALMGTk/arcgis/rest/services/Gratiot_Parcels_2024_view_read_only/FeatureServer/1
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "057"}
+fields:
+  parcel_id: PID         # '52-010-147-00'
+  situs_line1: PropAddressCombined
+  situs_state: {const: MI}
+value_basis: "The layer has no owner, value or tax-year fields; no assessment facts are emitted. Parcels here tie recorded documents to a parcel id and situs only."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4d2e67654fe0442984ed8cbc35e061cf
+  summary: "Gratiot County ArcGIS Online org (owner jcassady@gratiotmi.com; its public items are Gratiot_Aerials_2020, Civil Divisions, GratiotCounty_2024 and this view) item 'Gratiot Parcels 2024 view read only', public hosted feature view, no login, token or fee. No description, licenseInfo or accessInformation (read 2026-12-18); no use restriction found. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

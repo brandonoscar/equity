@@ -21,9 +21,10 @@ from typing import Any
 
 import duckdb
 
-from equity import judgment_filings
+from equity import judgment_filings, privacy
 from equity.adapters.base import Adapter, Fetched, FetchRequest
 from equity.adapters.rows import fetch_id, fetch_log_row
+from equity.paused import refuse_paused
 from equity.schema.bulk import load_bulk
 from equity.schema.clock import Clock, system_clock
 from equity.schema.load import LoadStats, load_rows
@@ -55,6 +56,7 @@ def load_fetched(
     by_table: dict[str, list[dict[str, Any]]] = {}
     for item in adapter.normalize(fetched):
         by_table.setdefault(item.table, []).append(dict(item.row))
+    by_table = privacy.scrub(by_table)  # before anything is derived from the names or stored
     vesting = list(title_vesting(by_table))
     if vesting:
         by_table.setdefault("title_vesting", []).extend(vesting)
@@ -142,6 +144,7 @@ def main(argv: list[str]) -> int:
                     help="key=value request params (repeatable), e.g. county_fips=013")  # fmt: skip
     ap.add_argument("--all", action="store_true", help="every partition the adapter plans")
     args = ap.parse_args(argv)
+    refuse_paused(args.source_id)
     adapter = by_source_id(args.source_id)()
     if args.all:
         requests = list(partitions(adapter))

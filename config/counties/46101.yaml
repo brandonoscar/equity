@@ -1,0 +1,35 @@
+source_id: sd.moody.parcels
+state: SD
+# Moody County (Flandreau) parcels on the First District Association of Local Governments GIS
+# server (moodymapnetpro2 MapServer layer 4 'Moody Parcels'; 6,269 rows for 5,512 PINs on
+# 2026-12-28, Name filled on 6,108): owner, additional owner, mailing street and ZIP, property
+# address and total assessed value. The service replaced 'moodymapnetpro' (layer 7), which had
+# other field names and no address or value. A PIN drawn as several polygons repeats; the lowest
+# OBJECTID row is used (every repeated PIN carries one owner and value on 2026-12-28). 45 rows
+# have a blank PIN and are skipped.
+# Addr3 is city and state in one padded string ('FLANDREAU  SD') and ZIP5 is a number (57028.0),
+# so the two cannot go through mail_city_state_zip; the mailing city and state are not mapped
+# (street and ZIP are), as for Grant.
+layer_url: https://www.1stdistrict.org/arcgis/rest/services/Moody/moodymapnetpro2/MapServer/4
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 2000
+min_interval_s: 1.0
+county: {constant: "101"}
+fields:
+  parcel_id: PIN         # '105.47.07.325'
+  owner1: Name           # alias 'Owner Name'
+  owner2: Addr1          # alias 'Additional Owner Name'
+  mail_line1: Addr2      # alias 'Owner Address'
+  mail_zip: ZIP5
+  situs_line1: INQ_STREET_NAME   # alias 'Property Address'
+  situs_state: {const: SD}
+  assessed_value: TOTAL_AV
+  tax_year: {as_retrieved: true}   # no assessment-year field: values as observed on retrieval
+value_basis: "TOTAL_AV = 'Total Assessed Value (Money)', the county total assessed value; the class values Prop_Val*_1..5 (Prop_Val6_* is the equalized value) and Ag_Ex_* columns are not mapped. The layer has no assessment-year field, so values are recorded as observed on retrieval (tax_year: as_retrieved). Name_Type (D = deed, C = contract) is not mapped; no deed book, page or date in the layer."
+terms:
+  url: https://www.1stdistrict.org/arcgis/rest/services/Moody/moodymapnetpro2/MapServer
+  summary: "First District Association of Local Governments (Watertown, SD) public ArcGIS Server MapServer behind the Moody County MapNet viewer; no login, token or fee. No copyrightText, licenseInfo or use-constraint text on the service (read 2026-12-18, again 2026-12-28 on the renamed service). The MapNet viewer's disclaimer (the www.1stdistrict.org county viewer's app bundle, read 2026-12-18): the data is 'provided \"as is\" without warranty', 'not a legal document and should not be substituted for a title search, appraisal, survey, or for zoning verification'; no resale, redistribution, commercial-use or automated-access clause. www.1stdistrict.org/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

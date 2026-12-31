@@ -1,0 +1,101 @@
+{
+ "rows": [
+  {
+   "claim_pending": "Yes",
+   "excess": "$1,077.03",
+   "owner": "TESTOWNER 9C8069",
+   "parcel_id": "17-0297-0-086-0",
+   "purchaser": "TESTOWNER D45C8C LLC",
+   "sale_date": "2020-09-01"
+  },
+  {
+   "claim_pending": "No",
+   "excess": "$2,442.91",
+   "owner": "TESTOWNER A0FA59",
+   "parcel_id": "18-0024-0-009-0",
+   "purchaser": "TESTOWNER 68CA18",
+   "sale_date": "2020-09-01"
+  },
+  {
+   "claim_pending": "Yes",
+   "excess": "$56,282.99",
+   "owner": "TESTOWNER 92C34C",
+   "parcel_id": "18-0308-0-009-0",
+   "purchaser": "TESTOWNER 201E27",
+   "sale_date": "2020-09-01"
+  },
+  {
+   "claim_pending": "No",
+   "excess": "$59,898.18",
+   "owner": "TESTOWNER 6FC5CB",
+   "parcel_id": "18-0415-0-006-0",
+   "purchaser": "TESTOWNER EC0595",
+   "sale_date": "2020-09-01"
+  },
+  {
+   "claim_pending": "No",
+   "excess": "$26,547.77",
+   "owner": "TESTOWNER B618FE",
+   "parcel_id": "18-0583-0-005-0",
+   "purchaser": "TESTOWNER E6FB06",
+   "sale_date": "2020-09-01"
+  },
+  {
+   "claim_pending": "Yes",
+   "excess": "$11,676.19",
+   "owner": "TESTOWNER B73688 INC",
+   "parcel_id": "20-0077-0-038-0",
+   "purchaser": "TESTOWNER 276422 LLC",
+   "sale_date": "2020-09-01"
+  },
+  {
+   "claim_pending": "No",
+   "excess": "$5,530.81",
+   "owner": "TESTOWNER 5D0520 INC",
+   "parcel_id": "20-0147-0-098-0",
+   "purchaser": "TESTOWNER BD38EF",
+   "sale_date": "2020-09-01"
+  },
+  {
+   "claim_pending": "No",
+   "excess": "$3,330.81",
+   "owner": "TESTOWNER 5D0520 INC",
+   "parcel_id": "20-0147-0-118-0",
+   "purchaser": "TESTOWNER 9E9C56 LLC",
+   "sale_date": "2020-09-01"
+  },
+  {
+   "claim_pending": "No",
+   "excess": "$1,452.45",
+   "owner": "TESTOWNER 122649 INC",
+   "parcel_id": "20-0166-0-326-0",
+   "purchaser": "TESTOWNER 52A743",
+   "sale_date": "2020-09-01"
+  },
+  {
+   "claim_pending": "Yes",
+   "excess": "$2,008.89",
+   "owner": "TESTOWNER C2C0CE",
+   "parcel_id": "20-0306-0-089-0",
+   "purchaser": "TESTOWNER 2641F9",
+   "sale_date": "2020-09-01"
+  },
+  {
+   "claim_pending": "Yes",
+   "excess": "$7,829.34",
+   "owner": "TESTOWNER 3F59BB",
+   "parcel_id": "16-0864-0-001-0",
+   "purchaser": "TESTOWNER BD6887 LLC",
+   "sale_date": "2021-05-04"
+  },
+  {
+   "claim_pending": "Yes",
+   "excess": "$4,381.09",
+   "owner": "TESTOWNER 063286",
+   "parcel_id": "18-0075-0-037-0",
+   "purchaser": "TESTOWNER A24AF7 LLC",
+   "sale_date": "2021-05-04"
+  }
+ ],
+ "url": "https://www.cobbtax.gov/Excess%20Funds%20for%20web%20site%20Excel%20Template%20Seal_December%202026.pdf"
+}

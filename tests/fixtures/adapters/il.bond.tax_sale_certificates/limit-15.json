@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "buyer": "TESTOWNER 1AF38C LLC",
+   "certificate": "",
+   "file": "2025-11-21",
+   "owner": "",
+   "parcel_number": "01-14-03-102-005",
+   "sale_amount": "834.85"
+  },
+  {
+   "buyer": "TESTOWNER 5BB877 INC",
+   "certificate": "",
+   "file": "2025-11-21",
+   "owner": "",
+   "parcel_number": "01-14-04-302-001",
+   "sale_amount": "2,392.61"
+  },
+  {
+   "buyer": "TESTOWNER B545E7",
+   "certificate": "",
+   "file": "2025-11-21",
+   "owner": "",
+   "parcel_number": "01-14-35-413-001",
+   "sale_amount": "149.97"
+  },
+  {
+   "buyer": "TESTOWNER B545E7",
+   "certificate": "",
+   "file": "2025-11-21",
+   "owner": "",
+   "parcel_number": "01-14-35-439-001",
+   "sale_amount": "223.65"
+  },
+  {
+   "buyer": "TESTOWNER B545E7",
+   "certificate": "",
+   "file": "2025-11-21",
+   "owner": "",
+   "parcel_number": "01-34-06-303-006",
+   "sale_amount": "364.99"
+  },
+  {
+   "buyer": "TESTOWNER B1019C CORP",
+   "certificate": "",
+   "file": "2025-11-21",
+   "owner": "",
+   "parcel_number": "01-34-35-407-013",
+   "sale_amount": "420.60"
+  },
+  {
+   "buyer": "TESTOWNER 1AF38C LLC",
+   "certificate": "",
+   "file": "2025-11-21",
+   "owner": "",
+   "parcel_number": "01-34-35-425-023",
+   "sale_amount": "541.84"
+  },
+  {
+   "buyer": "TESTOWNER 5BB877 INC",
+   "certificate": "",
+   "file": "2025-11-21",
+   "owner": "",
+   "parcel_number": "01-34-35-425-039",
+   "sale_amount": "1,073.28"
+  },
+  {
+   "buyer": "TESTOWNER B545E7",
+   "certificate": "",
+   "file": "2025-11-21",
+   "owner": "",
+   "parcel_number": "01-74-31-303-001",
+   "sale_amount": "133.07"
+  },
+  {
+   "buyer": "TESTOWNER 5BB877 INC",
+   "certificate": "",
+   "file": "2025-11-21",
+   "owner": "",
+   "parcel_number": "02-11-01-122-001",
+   "sale_amount": "2,427.00"
+  },
+  {
+   "buyer": "TESTOWNER 5BB877 INC",
+   "certificate": "",
+   "file": "2025-11-21",
+   "owner": "",
+   "parcel_number": "02-11-07-102-001",
+   "sale_amount": "4,390.17"
+  },
+  {
+   "buyer": "TESTOWNER 5BB877 INC",
+   "certificate": "",
+   "file": "2025-11-21",
+   "owner": "",
+   "parcel_number": "02-11-07-118-001",
+   "sale_amount": "904.71"
+  },
+  {
+   "buyer": "TESTOWNER 5BB877 INC",
+   "certificate": "",
+   "file": "2025-11-21",
+   "owner": "",
+   "parcel_number": "02-11-15-205-001",
+   "sale_amount": "2,499.60"
+  },
+  {
+   "buyer": "TESTOWNER 1AF38C LLC",
+   "certificate": "",
+   "file": "2025-11-21",
+   "owner": "",
+   "parcel_number": "02-11-31-104-001",
+   "sale_amount": "2,026.87"
+  },
+  {
+   "buyer": "TESTOWNER B545E7",
+   "certificate": "",
+   "file": "2025-11-21",
+   "owner": "",
+   "parcel_number": "02-31-02-104-002",
+   "sale_amount": "130.80"
+  }
+ ],
+ "url": "https://bondcountyil.gov/wp-content/uploads/Real-Estate-and-Mobile-Home-Tax-Sale-by-Township-11-21-25.pdf"
+}

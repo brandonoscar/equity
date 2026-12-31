@@ -1,0 +1,23 @@
+{
+ "rows": [
+  {
+   "as_of": "2026-10-20",
+   "bill_number": "2011-01-0000455",
+   "district_total": "6.52",
+   "list_year": "2011",
+   "tax_type": "01",
+   "taxpayer": "TESTOWNER 3BD478",
+   "town_total": "86.79"
+  },
+  {
+   "as_of": "2026-10-20",
+   "bill_number": "2011-01-0000874",
+   "district_total": "133.61",
+   "list_year": "2011",
+   "tax_type": "01",
+   "taxpayer": "TESTOWNER 7D0E45",
+   "town_total": "1,228.59"
+  }
+ ],
+ "url": "https://www.enfield-ct.gov/DocumentCenter/View/27006/REAL-ESTATE"
+}

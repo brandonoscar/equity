@@ -1,0 +1,308 @@
+{
+ "attributes": [
+  {
+   "Class": "R",
+   "OBJECTID": 1,
+   "Owner": "TESTOWNER 4C8038",
+   "PIN": "S00200 066"
+  },
+  {
+   "Class": "A",
+   "OBJECTID": 2,
+   "Owner": "TESTOWNER FC9C0E LLC",
+   "PIN": "026 00 001"
+  },
+  {
+   "Class": "C",
+   "OBJECTID": 3,
+   "Owner": "TESTOWNER 374470",
+   "PIN": "S00200 085B"
+  },
+  {
+   "Class": "R",
+   "OBJECTID": 4,
+   "Owner": "TESTOWNER 82571C",
+   "PIN": "S00200 094"
+  },
+  {
+   "Class": "R",
+   "OBJECTID": 5,
+   "Owner": "TESTOWNER CBFB40",
+   "PIN": "097 00 014"
+  },
+  {
+   "Class": "R",
+   "OBJECTID": 6,
+   "Owner": "TESTOWNER 4C4BA2",
+   "PIN": "S00200 023"
+  },
+  {
+   "Class": "R",
+   "OBJECTID": 7,
+   "Owner": "TESTOWNER A4B915",
+   "PIN": "S00200 027"
+  },
+  {
+   "Class": "R",
+   "OBJECTID": 8,
+   "Owner": "TESTOWNER F40992",
+   "PIN": "S00200 092"
+  },
+  {
+   "Class": "E",
+   "OBJECTID": 9,
+   "Owner": "TESTOWNER 152C52",
+   "PIN": "S00200 002"
+  },
+  {
+   "Class": "A",
+   "OBJECTID": 10,
+   "Owner": "TESTOWNER 8B3E7B",
+   "PIN": "097 00 026"
+  },
+  {
+   "Class": "R",
+   "OBJECTID": 11,
+   "Owner": "TESTOWNER 4B173F",
+   "PIN": "087 00 003"
+  },
+  {
+   "Class": "R",
+   "OBJECTID": 12,
+   "Owner": "TESTOWNER F289BC",
+   "PIN": "S00200 040"
+  },
+  {
+   "Class": "V",
+   "OBJECTID": 13,
+   "Owner": "TESTOWNER 99EA68 LLC",
+   "PIN": "084 00 003 01"
+  },
+  {
+   "Class": "R",
+   "OBJECTID": 14,
+   "Owner": "TESTOWNER BE1628",
+   "PIN": "S00100 007"
+  },
+  {
+   "Class": "R",
+   "OBJECTID": 15,
+   "Owner": "TESTOWNER 646B3E",
+   "PIN": "S00200 099"
+  },
+  {
+   "Class": "R",
+   "OBJECTID": 16,
+   "Owner": "TESTOWNER E592B2",
+   "PIN": "S00200 069A"
+  },
+  {
+   "Class": "R",
+   "OBJECTID": 17,
+   "Owner": "TESTOWNER B92B5A",
+   "PIN": "S00200 008"
+  },
+  {
+   "Class": "R",
+   "OBJECTID": 18,
+   "Owner": "TESTOWNER 50F496",
+   "PIN": "S00200 102"
+  },
+  {
+   "Class": "R",
+   "OBJECTID": 19,
+   "Owner": "TESTOWNER 335371",
+   "PIN": "S00200 065"
+  },
+  {
+   "Class": "R",
+   "OBJECTID": 20,
+   "Owner": "TESTOWNER 53FEBF",
+   "PIN": "S00200 074"
+  },
+  {
+   "Class": "R",
+   "OBJECTID": 21,
+   "Owner": "TESTOWNER 115AD6",
+   "PIN": "S00200 061"
+  },
+  {
+   "Class": "R",
+   "OBJECTID": 22,
+   "Owner": "TESTOWNER 95D8EA",
+   "PIN": "S00200 036"
+  },
+  {
+   "Class": "R",
+   "OBJECTID": 23,
+   "Owner": "TESTOWNER 39DF54",
+   "PIN": "S00100 014"
+  },
+  {
+   "Class": "R",
+   "OBJECTID": 24,
+   "Owner": "TESTOWNER 8F2342",
+   "PIN": "S00100 034"
+  },
+  {
+   "Class": "R",
+   "OBJECTID": 25,
+   "Owner": "TESTOWNER 8A26CB",
+   "PIN": "S00100 021"
+  }
+ ],
+ "layer": "https://services.arcgis.com/ISpzx3B5ZsVA6e1Z/arcgis/rest/services/Telfair_2025_WFL1/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -82.8154331,
+    32.0466198
+   ]
+  },
+  {
+   "centroid": [
+    -83.1632902,
+    31.8392884
+   ]
+  },
+  {
+   "centroid": [
+    -82.8166147,
+    32.0494735
+   ]
+  },
+  {
+   "centroid": [
+    -82.8152188,
+    32.0489583
+   ]
+  },
+  {
+   "centroid": [
+    -82.7858875,
+    31.8739071
+   ]
+  },
+  {
+   "centroid": [
+    -82.8181851,
+    32.0485078
+   ]
+  },
+  {
+   "centroid": [
+    -82.8186078,
+    32.047342
+   ]
+  },
+  {
+   "centroid": [
+    -82.8156934,
+    32.049448
+   ]
+  },
+  {
+   "centroid": [
+    -82.8205457,
+    32.0464353
+   ]
+  },
+  {
+   "centroid": [
+    -82.7820291,
+    31.8678877
+   ]
+  },
+  {
+   "centroid": [
+    -82.7975038,
+    31.9024853
+   ]
+  },
+  {
+   "centroid": [
+    -82.8166883,
+    32.0429772
+   ]
+  },
+  {
+   "centroid": [
+    -82.7284408,
+    31.9723095
+   ]
+  },
+  {
+   "centroid": [
+    -82.8250177,
+    32.0515672
+   ]
+  },
+  {
+   "centroid": [
+    -82.8152672,
+    32.050873
+   ]
+  },
+  {
+   "centroid": [
+    -82.8144585,
+    32.0460211
+   ]
+  },
+  {
+   "centroid": [
+    -82.8176071,
+    32.0504926
+   ]
+  },
+  {
+   "centroid": [
+    -82.8167956,
+    32.0492898
+   ]
+  },
+  {
+   "centroid": [
+    -82.815391,
+    32.0468982
+   ]
+  },
+  {
+   "centroid": [
+    -82.8148465,
+    32.0477766
+   ]
+  },
+  {
+   "centroid": [
+    -82.8167068,
+    32.0472271
+   ]
+  },
+  {
+   "centroid": [
+    -82.8187045,
+    32.0448357
+   ]
+  },
+  {
+   "centroid": [
+    -82.8221169,
+    32.0504587
+   ]
+  },
+  {
+   "centroid": [
+    -82.8222824,
+    32.0484183
+   ]
+  },
+  {
+   "centroid": [
+    -82.8217019,
+    32.0498217
+   ]
+  }
+ ],
+ "where": "1=1"
+}

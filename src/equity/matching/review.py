@@ -83,6 +83,22 @@ WORDS = {
 WORDS = {**pub28_words(), **WORDS}
 
 
+# An address line that says there is no address ("UNKNOWN", "NO ADDRESS", "RETURNED MAIL", a bare
+# "PO BOX", "GENERAL DELIVERY"), as street_words spells it. Two people whose records both say so
+# share nothing, so such a line is no street. Only a line without a number counts: "12 UNKNOWN RD"
+# stays, and so does a street printed without its number ("MAIN ST").
+NO_STREET = (
+    r"^(0| )*("
+    r"NONE|N A|NA|TBD|TO BE DETERMINED|SKIP|TRANSIENT|DECEASED|REDACTED"
+    r"|WITHHELD|CONFIDENTIAL( [A-Z ]*)?"
+    r"|PO BOX|GENERAL DELIVERY|NOT ON FILE|NOT (AVAILABLE|GIVEN|LISTED|PROVIDED|STATED)"
+    r"|HOMELESS|UNK|UNOBTAINABLE|MAIL RETURNED"
+    r"|([A-Z ]* )?(UNKNOWN|UNKOWN|UKNOWN|UNKNOW|UNDELIVERABLE|UNTRACEABLE|NOT DELIVERABLE"
+    r"|RETURNED MAIL|(NO|BAD|INVALID|INCOMPLETE) (KNOWN |ST |FORWARDING |MAILING |VALID )?ADDRESS)"
+    r"( [A-Z ]*)?)?$"
+)
+
+
 def street_macro(con: duckdb.DuckDBPyConnection) -> None:
     pairs = ", ".join(f"'{k}': '{v}'" for k, v in sorted(WORDS.items()))
     con.execute(f"""
@@ -90,12 +106,14 @@ def street_macro(con: duckdb.DuckDBPyConnection) -> None:
         -- POB 12 and BOX 12 are all PO BOX 12.
         CREATE OR REPLACE MACRO po_box(s) AS regexp_replace(s,
             '^\\s*(P\\s*O\\s*B(OX)?|POST\\s+OFFICE\\s+BOX|BOX)\\b\\s*', 'PO BOX ');
-        CREATE OR REPLACE MACRO street_norm(s) AS array_to_string(list_transform(
+        CREATE OR REPLACE MACRO street_words(s) AS array_to_string(list_transform(
             list_filter(string_split(trim(po_box(regexp_replace(upper(coalesce(s, '')),
                 '[^A-Z0-9 ]+', ' ', 'g'))), ' '), lambda w: w <> ''),
             -- words one way (FIFTH -> 5TH), then a numbered street's ordinal dropped (5TH -> 5)
             lambda w: regexp_replace(coalesce(MAP {{{pairs}}}[w], w),
                                      '^([0-9]+)(ST|ND|RD|TH)$', '\\1')), ' ');
+        CREATE OR REPLACE MACRO street_norm(s) AS
+            regexp_replace(street_words(s), '{NO_STREET}', '');
         CREATE OR REPLACE MACRO house_no(s) AS regexp_extract(upper(coalesce(s, '')),
             '^\\s*([0-9]+[A-Z]?)\\b', 1);
     """)
@@ -111,15 +129,16 @@ WITH q AS (
 ), d AS (
     SELECT DISTINCT party_id, raw_name, split_part(addr_key, '|', 1) AS line1, zip5,
            instrument_uid, source_id, doc_type, recorded_on, principal_amount, released
-    FROM debtors
+    FROM debtors WHERE party_id IN (SELECT debtor_party_id FROM q)
 ), o AS (
     SELECT DISTINCT party_id, parcel_uid, raw_name, split_part(mail_key, '|', 1) AS mail_line1,
            mail_zip, split_part(situs_key, '|', 1) AS situs_line1, situs_zip
-    FROM owners
+    FROM owners WHERE party_id IN (SELECT owner_party_id FROM q)
 ), same_name AS (
     SELECT name_key, zip, count(DISTINCT party_id) AS n FROM (
         SELECT name_key, mail_zip AS zip, party_id FROM owners WHERE mail_zip IS NOT NULL
         UNION SELECT name_key, situs_zip, party_id FROM owners WHERE situs_zip IS NOT NULL)
+    WHERE name_key IN (SELECT key FROM q)
     GROUP BY ALL
 )
 SELECT q.debtor_party_id, d.raw_name AS debtor_name, d.line1 AS debtor_line1,

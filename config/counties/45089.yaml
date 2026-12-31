@@ -1,0 +1,30 @@
+source_id: sc.williamsburg.parcels
+state: SC
+# Williamsburg County (SC) parcels joined to the assessor's records, published by the state's
+# Revenue and Fiscal Affairs Office for its county boundary program: owner, mailing address,
+# market and assessed value, last sale (28,824 rows on 2026-12-23, data last edited 2025-10).
+layer_url: https://services9.arcgis.com/RvqSyw3diI7dTKo5/arcgis/rest/services/Georgetown_Williamsburg_Web_Map_WFL1/FeatureServer/4
+filter: "MapNumber IS NOT NULL AND MapNumber <> '' AND taxName > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "089"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: MapNumber    # '45-200-055'
+  owner1: taxName
+  mail_line1: taxAddre1
+  mail_city_state_zip: {join: [taxAddre2, taxZipCode]}   # 'KINGSTREE SC' + '29556'
+  total_value: taxTotMktA
+  assessed_value: taxTotTaxA
+  year_built: taxYearBui
+  deed_book: taxDeedBoo
+  deed_page: taxDeedPag
+value_basis: "taxTotMktA is the assessor's total market value and taxTotTaxA the assessed value (South Carolina: 4% owner-occupied, 6% other). The layer states no roll year, so they are dated by retrieval."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=814624e3fafb491bb9641d4b668c4129
+  summary: "South Carolina Revenue and Fiscal Affairs Office ArcGIS Online organization (urlKey RFA), item 'Georgetown Williamsburg Web Map_WFL1' (its Williamsburg Parcels layer is the whole county), public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

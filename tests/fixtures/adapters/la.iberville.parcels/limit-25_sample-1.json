@@ -1,0 +1,383 @@
+{
+ "attributes": [
+  {
+   "DBO_Parc_4": "TESTOWNER DD095B CO",
+   "DBO_Parc_5": "TESTOWNER BCDBCC",
+   "DBO_Parc_6": "\rNEW ORLEANS LA 70130-0000",
+   "DBO_Parc_8": " ",
+   "DBO_Parc_9": " ",
+   "DBO_Parcel": "0100100200",
+   "FID": 1
+  },
+  {
+   "DBO_Parc_4": "TESTOWNER 64D569",
+   "DBO_Parc_5": "TESTOWNER AF94C6",
+   "DBO_Parc_6": "\rWHITE CASTLE LA 70788-",
+   "DBO_Parc_8": "TESTOWNER 2E340C",
+   "DBO_Parc_9": "TESTOWNER E5A2CC",
+   "DBO_Parcel": "0100100600",
+   "FID": 2
+  },
+  {
+   "DBO_Parc_4": "TESTOWNER BCC34C",
+   "DBO_Parc_5": "TESTOWNER 66E8BF",
+   "DBO_Parc_6": "\rPLAQUEMINE LA 70764-0000",
+   "DBO_Parc_8": " ",
+   "DBO_Parc_9": " ",
+   "DBO_Parcel": "0100100700",
+   "FID": 3
+  },
+  {
+   "DBO_Parc_4": "TESTOWNER 6A36B7",
+   "DBO_Parc_5": "TESTOWNER BDC949",
+   "DBO_Parc_6": "\rWHITE CASTLE LA 70788-",
+   "DBO_Parc_8": " ",
+   "DBO_Parc_9": " ",
+   "DBO_Parcel": "0100101400",
+   "FID": 4
+  },
+  {
+   "DBO_Parc_4": "TESTOWNER AECBEA",
+   "DBO_Parc_5": "TESTOWNER 61BA48",
+   "DBO_Parc_6": "\rWHITE CASTLE LA 70788-",
+   "DBO_Parc_8": "TESTOWNER 005F4B",
+   "DBO_Parc_9": "TESTOWNER C70C42",
+   "DBO_Parcel": "0100101500",
+   "FID": 5
+  },
+  {
+   "DBO_Parc_4": "TESTOWNER C8773D",
+   "DBO_Parc_5": "TESTOWNER 659D45",
+   "DBO_Parc_6": "\rWHITE CASTLE LA 70788-",
+   "DBO_Parc_8": "TESTOWNER 44E512",
+   "DBO_Parc_9": "TESTOWNER E56F03",
+   "DBO_Parcel": "0100101600",
+   "FID": 6
+  },
+  {
+   "DBO_Parc_4": "TESTOWNER 3301F6",
+   "DBO_Parc_5": "TESTOWNER 2AD5D5",
+   "DBO_Parc_6": "\rPLAQUEMINE LA 70764-0000",
+   "DBO_Parc_8": "TESTOWNER 4E2989",
+   "DBO_Parc_9": "TESTOWNER 210843",
+   "DBO_Parcel": "0100101900",
+   "FID": 7
+  },
+  {
+   "DBO_Parc_4": "TESTOWNER 3301F6",
+   "DBO_Parc_5": "TESTOWNER 2AD5D5",
+   "DBO_Parc_6": "\rPLAQUEMINE LA 70764-0000",
+   "DBO_Parc_8": "TESTOWNER 4E2989",
+   "DBO_Parc_9": "TESTOWNER 210843",
+   "DBO_Parcel": "0100101900",
+   "FID": 8
+  },
+  {
+   "DBO_Parc_4": "TESTOWNER 3301F6",
+   "DBO_Parc_5": "TESTOWNER 2AD5D5",
+   "DBO_Parc_6": "\rPLAQUEMINE LA 70764-0000",
+   "DBO_Parc_8": "TESTOWNER 4E2989",
+   "DBO_Parc_9": "TESTOWNER 210843",
+   "DBO_Parcel": "0100101900",
+   "FID": 9
+  },
+  {
+   "DBO_Parc_4": "TESTOWNER 3301F6",
+   "DBO_Parc_5": "TESTOWNER 2AD5D5",
+   "DBO_Parc_6": "\rPLAQUEMINE LA 70764-0000",
+   "DBO_Parc_8": "TESTOWNER 4E2989",
+   "DBO_Parc_9": "TESTOWNER 210843",
+   "DBO_Parcel": "0100101900",
+   "FID": 10
+  },
+  {
+   "DBO_Parc_4": "TESTOWNER 3301F6",
+   "DBO_Parc_5": "TESTOWNER 2AD5D5",
+   "DBO_Parc_6": "\rPLAQUEMINE LA 70764-0000",
+   "DBO_Parc_8": "TESTOWNER 4E2989",
+   "DBO_Parc_9": "TESTOWNER 210843",
+   "DBO_Parcel": "0100101900",
+   "FID": 11
+  },
+  {
+   "DBO_Parc_4": "TESTOWNER 3301F6",
+   "DBO_Parc_5": "TESTOWNER 2AD5D5",
+   "DBO_Parc_6": "\rPLAQUEMINE LA 70764-0000",
+   "DBO_Parc_8": "TESTOWNER 4E2989",
+   "DBO_Parc_9": "TESTOWNER 210843",
+   "DBO_Parcel": "0100101900",
+   "FID": 12
+  },
+  {
+   "DBO_Parc_4": "TESTOWNER 3301F6",
+   "DBO_Parc_5": "TESTOWNER 2AD5D5",
+   "DBO_Parc_6": "\rPLAQUEMINE LA 70764-0000",
+   "DBO_Parc_8": "TESTOWNER 4E2989",
+   "DBO_Parc_9": "TESTOWNER 210843",
+   "DBO_Parcel": "0100101900",
+   "FID": 13
+  },
+  {
+   "DBO_Parc_4": "TESTOWNER 3301F6",
+   "DBO_Parc_5": "TESTOWNER 2AD5D5",
+   "DBO_Parc_6": "\rPLAQUEMINE LA 70764-0000",
+   "DBO_Parc_8": "TESTOWNER 4E2989",
+   "DBO_Parc_9": "TESTOWNER 210843",
+   "DBO_Parcel": "0100101900",
+   "FID": 14
+  },
+  {
+   "DBO_Parc_4": "TESTOWNER 3301F6",
+   "DBO_Parc_5": "TESTOWNER 2AD5D5",
+   "DBO_Parc_6": "\rPLAQUEMINE LA 70764-0000",
+   "DBO_Parc_8": "TESTOWNER 4E2989",
+   "DBO_Parc_9": "TESTOWNER 210843",
+   "DBO_Parcel": "0100101900",
+   "FID": 15
+  },
+  {
+   "DBO_Parc_4": "TESTOWNER 3301F6",
+   "DBO_Parc_5": "TESTOWNER 2AD5D5",
+   "DBO_Parc_6": "\rPLAQUEMINE LA 70764-0000",
+   "DBO_Parc_8": "TESTOWNER 4E2989",
+   "DBO_Parc_9": "TESTOWNER 210843",
+   "DBO_Parcel": "0100101900",
+   "FID": 16
+  },
+  {
+   "DBO_Parc_4": "TESTOWNER 3301F6",
+   "DBO_Parc_5": "TESTOWNER 2AD5D5",
+   "DBO_Parc_6": "\rPLAQUEMINE LA 70764-0000",
+   "DBO_Parc_8": "TESTOWNER 4E2989",
+   "DBO_Parc_9": "TESTOWNER 210843",
+   "DBO_Parcel": "0100101900",
+   "FID": 17
+  },
+  {
+   "DBO_Parc_4": "TESTOWNER 3301F6",
+   "DBO_Parc_5": "TESTOWNER 2AD5D5",
+   "DBO_Parc_6": "\rPLAQUEMINE LA 70764-0000",
+   "DBO_Parc_8": "TESTOWNER 4E2989",
+   "DBO_Parc_9": "TESTOWNER 210843",
+   "DBO_Parcel": "0100101900",
+   "FID": 18
+  },
+  {
+   "DBO_Parc_4": "TESTOWNER 3301F6",
+   "DBO_Parc_5": "TESTOWNER 2AD5D5",
+   "DBO_Parc_6": "\rPLAQUEMINE LA 70764-0000",
+   "DBO_Parc_8": "TESTOWNER 4E2989",
+   "DBO_Parc_9": "TESTOWNER 210843",
+   "DBO_Parcel": "0100101900",
+   "FID": 19
+  },
+  {
+   "DBO_Parc_4": "TESTOWNER 3301F6",
+   "DBO_Parc_5": "TESTOWNER 2AD5D5",
+   "DBO_Parc_6": "\rPLAQUEMINE LA 70764-0000",
+   "DBO_Parc_8": "TESTOWNER 4E2989",
+   "DBO_Parc_9": "TESTOWNER 210843",
+   "DBO_Parcel": "0100101900",
+   "FID": 20
+  },
+  {
+   "DBO_Parc_4": "TESTOWNER 3301F6",
+   "DBO_Parc_5": "TESTOWNER 2AD5D5",
+   "DBO_Parc_6": "\rPLAQUEMINE LA 70764-0000",
+   "DBO_Parc_8": "TESTOWNER 4E2989",
+   "DBO_Parc_9": "TESTOWNER 210843",
+   "DBO_Parcel": "0100101900",
+   "FID": 21
+  },
+  {
+   "DBO_Parc_4": "TESTOWNER 3301F6",
+   "DBO_Parc_5": "TESTOWNER 2AD5D5",
+   "DBO_Parc_6": "\rPLAQUEMINE LA 70764-0000",
+   "DBO_Parc_8": "TESTOWNER 4E2989",
+   "DBO_Parc_9": "TESTOWNER 210843",
+   "DBO_Parcel": "0100101900",
+   "FID": 22
+  },
+  {
+   "DBO_Parc_4": "TESTOWNER C7157B",
+   "DBO_Parc_5": "TESTOWNER 5BB772",
+   "DBO_Parc_6": "\rWHITE CASTLE LA 70788-0000",
+   "DBO_Parc_8": "TESTOWNER FBF5B4",
+   "DBO_Parc_9": "TESTOWNER 210843",
+   "DBO_Parcel": "0100102050",
+   "FID": 23
+  },
+  {
+   "DBO_Parc_4": "TESTOWNER CA5209",
+   "DBO_Parc_5": "TESTOWNER 30C737",
+   "DBO_Parc_6": "\rPLAQUEMINE LA 70764-0000",
+   "DBO_Parc_8": " ",
+   "DBO_Parc_9": " ",
+   "DBO_Parcel": "0100104290B",
+   "FID": 24
+  },
+  {
+   "DBO_Parc_4": "TESTOWNER CA5209",
+   "DBO_Parc_5": "TESTOWNER 30C737",
+   "DBO_Parc_6": "\rPLAQUEMINE LA 70764-0000",
+   "DBO_Parc_8": " ",
+   "DBO_Parc_9": " ",
+   "DBO_Parcel": "0100104290B",
+   "FID": 25
+  }
+ ],
+ "layer": "https://services7.arcgis.com/6SHSRgj15reB1LOT/arcgis/rest/services/Property_Parcels_view/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -91.182808,
+    30.0396797
+   ]
+  },
+  {
+   "centroid": [
+    -91.1631677,
+    30.1112497
+   ]
+  },
+  {
+   "centroid": [
+    -91.2156276,
+    30.1858395
+   ]
+  },
+  {
+   "centroid": [
+    -91.1778325,
+    30.2104982
+   ]
+  },
+  {
+   "centroid": [
+    -91.1605932,
+    30.1778417
+   ]
+  },
+  {
+   "centroid": [
+    -91.1738064,
+    30.2092985
+   ]
+  },
+  {
+   "centroid": [
+    -91.17101,
+    30.2117425
+   ]
+  },
+  {
+   "centroid": [
+    -91.17101,
+    30.2117425
+   ]
+  },
+  {
+   "centroid": [
+    -91.17101,
+    30.2117425
+   ]
+  },
+  {
+   "centroid": [
+    -91.17101,
+    30.2117425
+   ]
+  },
+  {
+   "centroid": [
+    -91.17101,
+    30.2117425
+   ]
+  },
+  {
+   "centroid": [
+    -91.17101,
+    30.2117425
+   ]
+  },
+  {
+   "centroid": [
+    -91.17101,
+    30.2117425
+   ]
+  },
+  {
+   "centroid": [
+    -91.17101,
+    30.2117425
+   ]
+  },
+  {
+   "centroid": [
+    -91.17101,
+    30.2117425
+   ]
+  },
+  {
+   "centroid": [
+    -91.17101,
+    30.2117425
+   ]
+  },
+  {
+   "centroid": [
+    -91.17101,
+    30.2117425
+   ]
+  },
+  {
+   "centroid": [
+    -91.17101,
+    30.2117425
+   ]
+  },
+  {
+   "centroid": [
+    -91.17101,
+    30.2117425
+   ]
+  },
+  {
+   "centroid": [
+    -91.17101,
+    30.2117425
+   ]
+  },
+  {
+   "centroid": [
+    -91.17101,
+    30.2117425
+   ]
+  },
+  {
+   "centroid": [
+    -91.17101,
+    30.2117425
+   ]
+  },
+  {
+   "centroid": [
+    -91.1757111,
+    30.2132392
+   ]
+  },
+  {
+   "centroid": [
+    -91.1527841,
+    30.1121746
+   ]
+  },
+  {
+   "centroid": [
+    -91.1527841,
+    30.1121746
+   ]
+  }
+ ],
+ "where": "(DBO_Parcel IS NOT NULL AND DBO_Parcel <> ' ') AND (1=1)"
+}

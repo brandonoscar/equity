@@ -1,0 +1,474 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "amount": null,
+   "book": "4733",
+   "book_type": "D",
+   "code": "CANC-D",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 59B33C LLC"
+   ],
+   "grantors": [
+    "TESTOWNER E1E94A",
+    "TESTOWNER DF03A0"
+   ],
+   "key": "D-4733-201",
+   "legal": [],
+   "number": "D2025005903000",
+   "page": "201",
+   "refs": [
+    "D-3934-63",
+    "D-3934-112"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "4733",
+   "book_type": "D",
+   "code": "WD-D",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 3213E8"
+   ],
+   "grantors": [
+    "TESTOWNER 29AA27"
+   ],
+   "key": "D-4733-207",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "D2025005905000",
+   "page": "207",
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": "4733",
+   "book_type": "D",
+   "code": "SD-D",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 298A6B LLC",
+    "TESTOWNER C7CF59",
+    "TESTOWNER 794F87 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 3213E8"
+   ],
+   "key": "D-4733-210",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "D2025005906000",
+   "page": "210",
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": "4733",
+   "book_type": "D",
+   "code": "POA-D",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 47224D LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 894911",
+    "TESTOWNER 897C3D"
+   ],
+   "key": "D-4733-231",
+   "legal": [],
+   "number": "D2025005907000",
+   "page": "231",
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": "4733",
+   "book_type": "D",
+   "code": "ASGN-D",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER DA4018",
+    "TESTOWNER 291845"
+   ],
+   "grantors": [
+    "TESTOWNER 894911",
+    "TESTOWNER F1A170",
+    "TESTOWNER E2EFC3",
+    "TESTOWNER 897C3D"
+   ],
+   "key": "D-4733-235",
+   "legal": [],
+   "number": "D2025005908000",
+   "page": "235",
+   "refs": [
+    "D-1986-150"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "4733",
+   "book_type": "D",
+   "code": "AFF-D",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER E919C8",
+    "TESTOWNER 6D6F9F"
+   ],
+   "grantors": [
+    "TESTOWNER E919C8",
+    "TESTOWNER 6D6F9F"
+   ],
+   "key": "D-4733-338",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "D2025005920000",
+   "page": "338",
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": "4733",
+   "book_type": "D",
+   "code": "QCD-D",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 9841EE LLC",
+    "TESTOWNER 980DB9 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 652855 LLC"
+   ],
+   "key": "D-4733-381",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "D2025005925000",
+   "page": "381",
+   "refs": [
+    "D-4036-398"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "4733",
+   "book_type": "D",
+   "code": "NOT-D",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2DBBEC LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 7D4CE1",
+    "TESTOWNER 960D9B"
+   ],
+   "key": "D-4733-476",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "D2025005943000",
+   "page": "476",
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": "4733",
+   "book_type": "D",
+   "code": "AGRE-D",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER FD5515",
+    "TESTOWNER B06005",
+    "TESTOWNER 73BF33"
+   ],
+   "grantors": [
+    "TESTOWNER FD5515",
+    "TESTOWNER B06005",
+    "TESTOWNER 73BF33"
+   ],
+   "key": "D-4733-724",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "D2025005986000",
+   "page": "724",
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": "4733",
+   "book_type": "D",
+   "code": "ESTD-D",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER 7E4E34 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER C5F713"
+   ],
+   "key": "D-4733-878",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "D2025006010000",
+   "page": "878",
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": "4734",
+   "book_type": "D",
+   "code": "ORD-D",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER 07B612"
+   ],
+   "grantors": [
+    "TESTOWNER B731FE LLC"
+   ],
+   "key": "D-4734-94",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "D2025006028000",
+   "page": "94",
+   "refs": [
+    "D-2740-554",
+    "D-4645-448"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "4734",
+   "book_type": "D",
+   "code": "REL-D",
+   "filed": "06/04/2025",
+   "grantees": [
+    "TESTOWNER EB8111",
+    "TESTOWNER F113E2",
+    "TESTOWNER BA0341 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER EB8111",
+    "TESTOWNER F113E2",
+    "TESTOWNER BA0341 LLC"
+   ],
+   "key": "D-4734-665",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "D2025006103000",
+   "page": "665",
+   "refs": [
+    "D-4103-617"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "4734",
+   "book_type": "D",
+   "code": "EASE-D",
+   "filed": "06/04/2025",
+   "grantees": [
+    "TESTOWNER 4FA9C7 INC"
+   ],
+   "grantors": [
+    "TESTOWNER B8EF9C LLC"
+   ],
+   "key": "D-4734-679",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "D2025006107000",
+   "page": "679",
+   "refs": [
+    "D-4485-222",
+    "D-4584-576",
+    "D-4731-737"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "4734",
+   "book_type": "D",
+   "code": "FCD-D",
+   "filed": "06/05/2025",
+   "grantees": [
+    "TESTOWNER 79D1ED LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 13DE97"
+   ],
+   "key": "D-4734-794",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "D2025006121000",
+   "page": "794",
+   "refs": [
+    "D-4073-638",
+    "D-4692-517"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "302",
+   "book_type": "L",
+   "code": "REL-L",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D25060"
+   ],
+   "grantors": [
+    "TESTOWNER CBCA41"
+   ],
+   "key": "L-302-304",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "L2025003670000",
+   "page": "304",
+   "refs": [
+    "L-224-284"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "302",
+   "book_type": "L",
+   "code": "FIFA-L",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D25060"
+   ],
+   "grantors": [
+    "TESTOWNER 40DAA5"
+   ],
+   "key": "L-302-307",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "L2025003673000",
+   "page": "307",
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": "302",
+   "book_type": "L",
+   "code": "CANC-L",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 35DB11 CO",
+    "TESTOWNER ECADFC"
+   ],
+   "grantors": [
+    "TESTOWNER 31BB42"
+   ],
+   "key": "L-302-320",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "L2025003684000",
+   "page": "320",
+   "refs": [
+    "L-274-903",
+    "L-195-471"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "302",
+   "book_type": "L",
+   "code": "ML-L",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2D872D INC"
+   ],
+   "grantors": [
+    "TESTOWNER 250700 LLC"
+   ],
+   "key": "L-302-323",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "L2025003687000",
+   "page": "323",
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": "302",
+   "book_type": "L",
+   "code": "LIEN-L",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER 63BC58 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 5AF6EB"
+   ],
+   "key": "L-302-396",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "L2025003739000",
+   "page": "396",
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": "302",
+   "book_type": "L",
+   "code": "FTL-L",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER 84CDC7",
+    "TESTOWNER CA9DBC"
+   ],
+   "grantors": [
+    "TESTOWNER 5249BC"
+   ],
+   "key": "L-302-397",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "L2025003740000",
+   "page": "397",
+   "refs": [
+    "L-311-621"
+   ]
+  }
+ ],
+ "last": "2025-06-06",
+ "pages": 51,
+ "partial": true,
+ "read": 494,
+ "total": 494,
+ "unit": "documents"
+}

@@ -1,0 +1,633 @@
+{
+ "attributes": [
+  {
+   "BLDG_VAL": 197900,
+   "FY": 2026,
+   "LAND_VAL": 41000,
+   "OBJECTID": 1,
+   "OWNER1": "TESTOWNER 711FC9",
+   "OWNER2": "TESTOWNER 680296",
+   "OWN_ADDR1": "TESTOWNER D745F3",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "WYTHEVILLE",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "24382",
+   "SITE_ADDR": "TESTOWNER 91C6CA",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "1-1",
+   "TOTAL_VAL": 253700,
+   "USE_CODE": "200C",
+   "YEAR_BUILT": 2003
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2026,
+   "LAND_VAL": 199500,
+   "OBJECTID": 2,
+   "OWNER1": "TESTOWNER FD1DAD",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER A232EA",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "BLUFF CITY",
+   "OWN_STATE": "TN",
+   "OWN_ZIP": "37618",
+   "SITE_ADDR": "TESTOWNER 46E587",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "10-1",
+   "TOTAL_VAL": 199500,
+   "USE_CODE": "500V",
+   "YEAR_BUILT": null
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2026,
+   "LAND_VAL": 10000,
+   "OBJECTID": 3,
+   "OWNER1": "TESTOWNER 3C3C18",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER A2A98A",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "WYTHEVILLE",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": null,
+   "SITE_ADDR": "TESTOWNER 46E587",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "10-1-1",
+   "TOTAL_VAL": 10000,
+   "USE_CODE": "200V",
+   "YEAR_BUILT": null
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2026,
+   "LAND_VAL": 21500,
+   "OBJECTID": 4,
+   "OWNER1": "TESTOWNER 5B99EB",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER C3B0D9",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "HENRYETTA",
+   "OWN_STATE": "OK",
+   "OWN_ZIP": null,
+   "SITE_ADDR": "TESTOWNER 46E587",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "10-1-10",
+   "TOTAL_VAL": 21500,
+   "USE_CODE": "200V",
+   "YEAR_BUILT": null
+  },
+  {
+   "BLDG_VAL": 120800,
+   "FY": 2026,
+   "LAND_VAL": 21500,
+   "OBJECTID": 5,
+   "OWNER1": "TESTOWNER 5B99EB",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER C3B0D9",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "HENRYETTA",
+   "OWN_STATE": "OK",
+   "OWN_ZIP": null,
+   "SITE_ADDR": "TESTOWNER 1F084B",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "10-1-11",
+   "TOTAL_VAL": 153300,
+   "USE_CODE": "200R",
+   "YEAR_BUILT": 1966
+  },
+  {
+   "BLDG_VAL": 120800,
+   "FY": 2026,
+   "LAND_VAL": 21500,
+   "OBJECTID": 6,
+   "OWNER1": "TESTOWNER 5B99EB",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER C3B0D9",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "HENRYETTA",
+   "OWN_STATE": "OK",
+   "OWN_ZIP": null,
+   "SITE_ADDR": "TESTOWNER 1F084B",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "10-1-12",
+   "TOTAL_VAL": 153300,
+   "USE_CODE": "200R",
+   "YEAR_BUILT": 1966
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2026,
+   "LAND_VAL": 6000,
+   "OBJECTID": 7,
+   "OWNER1": "TESTOWNER ADA106",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 789CCD",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "WYTHEVILLE",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "24382",
+   "SITE_ADDR": "TESTOWNER 82C6C1",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "10-1-12A",
+   "TOTAL_VAL": 6000,
+   "USE_CODE": "200V",
+   "YEAR_BUILT": null
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2026,
+   "LAND_VAL": 16500,
+   "OBJECTID": 8,
+   "OWNER1": "TESTOWNER ADA106",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 789CCD",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "WYTHEVILLE",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "24382",
+   "SITE_ADDR": "TESTOWNER 82C6C1",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "10-1-13",
+   "TOTAL_VAL": 18000,
+   "USE_CODE": "200V",
+   "YEAR_BUILT": null
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2026,
+   "LAND_VAL": 16500,
+   "OBJECTID": 9,
+   "OWNER1": "TESTOWNER ADA106",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 789CCD",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "WYTHEVILLE",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "24382",
+   "SITE_ADDR": "TESTOWNER 82C6C1",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "10-1-14",
+   "TOTAL_VAL": 17200,
+   "USE_CODE": "200V",
+   "YEAR_BUILT": null
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2026,
+   "LAND_VAL": 67200,
+   "OBJECTID": 10,
+   "OWNER1": "TESTOWNER E0AF68",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 86456B",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "WYTHEVILLE",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "24382",
+   "SITE_ADDR": "TESTOWNER 2BB624",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "10-1-15",
+   "TOTAL_VAL": 77400,
+   "USE_CODE": "200V",
+   "YEAR_BUILT": null
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2026,
+   "LAND_VAL": 67200,
+   "OBJECTID": 11,
+   "OWNER1": "TESTOWNER E0AF68",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 86456B",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "WYTHEVILLE",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "24382",
+   "SITE_ADDR": "TESTOWNER 2BB624",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "10-1-16",
+   "TOTAL_VAL": 77400,
+   "USE_CODE": "200V",
+   "YEAR_BUILT": null
+  },
+  {
+   "BLDG_VAL": 161000,
+   "FY": 2026,
+   "LAND_VAL": 57700,
+   "OBJECTID": 12,
+   "OWNER1": "TESTOWNER 4A8D6C",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 8CABE8",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "WYTHEVILLE",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "24382",
+   "SITE_ADDR": "TESTOWNER 5EF08C",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "10-1-17",
+   "TOTAL_VAL": 225400,
+   "USE_CODE": "200R",
+   "YEAR_BUILT": 1998
+  },
+  {
+   "BLDG_VAL": 161000,
+   "FY": 2026,
+   "LAND_VAL": 57700,
+   "OBJECTID": 13,
+   "OWNER1": "TESTOWNER 4A8D6C",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 8CABE8",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "WYTHEVILLE",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "24382",
+   "SITE_ADDR": "TESTOWNER 5EF08C",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "10-1-18",
+   "TOTAL_VAL": 225400,
+   "USE_CODE": "200R",
+   "YEAR_BUILT": 1998
+  },
+  {
+   "BLDG_VAL": 161000,
+   "FY": 2026,
+   "LAND_VAL": 57700,
+   "OBJECTID": 14,
+   "OWNER1": "TESTOWNER 4A8D6C",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 8CABE8",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "WYTHEVILLE",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "24382",
+   "SITE_ADDR": "TESTOWNER 5EF08C",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "10-1-19",
+   "TOTAL_VAL": 225400,
+   "USE_CODE": "200R",
+   "YEAR_BUILT": 1998
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2026,
+   "LAND_VAL": 10000,
+   "OBJECTID": 15,
+   "OWNER1": "TESTOWNER 3C3C18",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER A2A98A",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "WYTHEVILLE",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": null,
+   "SITE_ADDR": "TESTOWNER 46E587",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "10-1-2",
+   "TOTAL_VAL": 10000,
+   "USE_CODE": "200V",
+   "YEAR_BUILT": null
+  },
+  {
+   "BLDG_VAL": 161000,
+   "FY": 2026,
+   "LAND_VAL": 57700,
+   "OBJECTID": 16,
+   "OWNER1": "TESTOWNER 4A8D6C",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 8CABE8",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "WYTHEVILLE",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "24382",
+   "SITE_ADDR": "TESTOWNER 5EF08C",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "10-1-20",
+   "TOTAL_VAL": 225400,
+   "USE_CODE": "200R",
+   "YEAR_BUILT": 1998
+  },
+  {
+   "BLDG_VAL": 161000,
+   "FY": 2026,
+   "LAND_VAL": 57700,
+   "OBJECTID": 17,
+   "OWNER1": "TESTOWNER 4A8D6C",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 8CABE8",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "WYTHEVILLE",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "24382",
+   "SITE_ADDR": "TESTOWNER 5EF08C",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "10-1-21",
+   "TOTAL_VAL": 225400,
+   "USE_CODE": "200R",
+   "YEAR_BUILT": 1998
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2026,
+   "LAND_VAL": 21500,
+   "OBJECTID": 18,
+   "OWNER1": "TESTOWNER 4F2E0F",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 3300A2",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "WYTHEVILLE",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "24382",
+   "SITE_ADDR": "TESTOWNER 5EF08C",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "10-1-22",
+   "TOTAL_VAL": 21600,
+   "USE_CODE": "200V",
+   "YEAR_BUILT": null
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2026,
+   "LAND_VAL": 4000,
+   "OBJECTID": 19,
+   "OWNER1": "TESTOWNER 4F2E0F",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 3300A2",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "WYTHEVILLE",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "24382",
+   "SITE_ADDR": "TESTOWNER 5EF08C",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "10-1-23",
+   "TOTAL_VAL": 4000,
+   "USE_CODE": "200V",
+   "YEAR_BUILT": null
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2026,
+   "LAND_VAL": 4000,
+   "OBJECTID": 20,
+   "OWNER1": "TESTOWNER BBE61E",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 3300A2",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "WYTHEVILLE",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "24382",
+   "SITE_ADDR": "TESTOWNER 5EF08C",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "10-1-23A",
+   "TOTAL_VAL": 4000,
+   "USE_CODE": "200V",
+   "YEAR_BUILT": null
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2026,
+   "LAND_VAL": 14500,
+   "OBJECTID": 21,
+   "OWNER1": "TESTOWNER BBE61E",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 3300A2",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "WYTHEVILLE",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "24382",
+   "SITE_ADDR": "TESTOWNER 5EF08C",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "10-1-24",
+   "TOTAL_VAL": 29500,
+   "USE_CODE": "200V",
+   "YEAR_BUILT": null
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2026,
+   "LAND_VAL": 21500,
+   "OBJECTID": 22,
+   "OWNER1": "TESTOWNER 81C193",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 8C9859",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "WYTHEVILLE",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "24382",
+   "SITE_ADDR": "TESTOWNER DE5DA6",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "10-1-25",
+   "TOTAL_VAL": 21500,
+   "USE_CODE": "200V",
+   "YEAR_BUILT": null
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2026,
+   "LAND_VAL": 21500,
+   "OBJECTID": 23,
+   "OWNER1": "TESTOWNER 81C193",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 8C9859",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "WYTHEVILLE",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "24382",
+   "SITE_ADDR": "TESTOWNER DE5DA6",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "10-1-26",
+   "TOTAL_VAL": 21500,
+   "USE_CODE": "200V",
+   "YEAR_BUILT": null
+  },
+  {
+   "BLDG_VAL": 233900,
+   "FY": 2026,
+   "LAND_VAL": 27500,
+   "OBJECTID": 24,
+   "OWNER1": "TESTOWNER 78B2D2",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 526887",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "WYTHEVILLE",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "24382",
+   "SITE_ADDR": "TESTOWNER 94E87C",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "10-1-27",
+   "TOTAL_VAL": 280400,
+   "USE_CODE": "200R",
+   "YEAR_BUILT": 1991
+  },
+  {
+   "BLDG_VAL": 233900,
+   "FY": 2026,
+   "LAND_VAL": 27500,
+   "OBJECTID": 25,
+   "OWNER1": "TESTOWNER 78B2D2",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 526887",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "WYTHEVILLE",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "24382",
+   "SITE_ADDR": "TESTOWNER 94E87C",
+   "SITE_ZIP": "24382",
+   "SMAPNUM": "10-1-28",
+   "TOTAL_VAL": 280400,
+   "USE_CODE": "200R",
+   "YEAR_BUILT": 1991
+  }
+ ],
+ "layer": "https://services3.arcgis.com/QoaW7St2YeQIjL6d/arcgis/rest/services/Wythe_County_VA_WFL1/FeatureServer/6",
+ "shapes": [
+  {
+   "centroid": [
+    -81.2274741,
+    37.0451462
+   ]
+  },
+  {
+   "centroid": [
+    -81.2058867,
+    37.0349653
+   ]
+  },
+  {
+   "centroid": [
+    -81.1935299,
+    37.001091
+   ]
+  },
+  {
+   "centroid": [
+    -81.1919797,
+    37.004271
+   ]
+  },
+  {
+   "centroid": [
+    -81.1918747,
+    37.0045722
+   ]
+  },
+  {
+   "centroid": [
+    -81.1917951,
+    37.0047568
+   ]
+  },
+  {
+   "centroid": [
+    -81.1917561,
+    37.0048273
+   ]
+  },
+  {
+   "centroid": [
+    -81.1916751,
+    37.0050039
+   ]
+  },
+  {
+   "centroid": [
+    -81.1916015,
+    37.0053094
+   ]
+  },
+  {
+   "centroid": [
+    -81.191575,
+    37.0056104
+   ]
+  },
+  {
+   "centroid": [
+    -81.1898758,
+    37.0055121
+   ]
+  },
+  {
+   "centroid": [
+    -81.191084,
+    37.0064349
+   ]
+  },
+  {
+   "centroid": [
+    -81.1908326,
+    37.0066268
+   ]
+  },
+  {
+   "centroid": [
+    -81.1906811,
+    37.0068635
+   ]
+  },
+  {
+   "centroid": [
+    -81.1934438,
+    37.0014333
+   ]
+  },
+  {
+   "centroid": [
+    -81.1905987,
+    37.0071655
+   ]
+  },
+  {
+   "centroid": [
+    -81.1903715,
+    37.0079141
+   ]
+  },
+  {
+   "centroid": [
+    -81.1913973,
+    37.0078395
+   ]
+  },
+  {
+   "centroid": [
+    -81.1915268,
+    37.0075874
+   ]
+  },
+  {
+   "centroid": [
+    -81.1916029,
+    37.0074685
+   ]
+  },
+  {
+   "centroid": [
+    -81.1916901,
+    37.0073243
+   ]
+  },
+  {
+   "centroid": [
+    -81.1918401,
+    37.0070825
+   ]
+  },
+  {
+   "centroid": [
+    -81.1919605,
+    37.0068185
+   ]
+  },
+  {
+   "centroid": [
+    -81.1922512,
+    37.0064894
+   ]
+  },
+  {
+   "centroid": [
+    -81.1923823,
+    37.0062184
+   ]
+  }
+ ],
+ "where": "(OWNER1 IS NOT NULL AND SMAPNUM IS NOT NULL) AND (1=1)"
+}

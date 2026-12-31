@@ -12,7 +12,7 @@ min_interval_s: 1.0
 county: {constant: "035"}
 fields:
   parcel_id: parcel_id   # '00101004' (parcelpin is the same number)
-  owner1: parcel_owner   # 'MONAGO, FREDERICK C'
+  owner1: parcel_owner   # 'TESTOWNER, BOB C'
   owner2: second_owner   # filled on 50,452 rows: a co-owner or the owning trust
   mail_line1: mail_addr_street
   mail_line2: mail_unit_no

@@ -1,0 +1,51 @@
+{
+ "rows": [
+  {
+   "amount_due": "601.22",
+   "bill": "2022-000566223",
+   "cost": "90.00",
+   "description": "TESTOWNER 5D8F3B",
+   "issue_date": "2022-10-25",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "140-00-03-025-01",
+   "market_value": "17020",
+   "notice": "000566223",
+   "owner": "TESTOWNER 6530F2",
+   "penalty": "66.68",
+   "property_address": "",
+   "status": "Unpaid",
+   "tax_id": "",
+   "tax_year": "2022"
+  },
+  {
+   "amount_due": "232.62",
+   "bill": "2022-000575223",
+   "cost": "90.00",
+   "description": "TESTOWNER 6C85CC",
+   "issue_date": "2022-10-25",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "103-14-02-002-01",
+   "market_value": "2875",
+   "notice": "000575223",
+   "owner": "TESTOWNER A7F95C",
+   "penalty": "18.60",
+   "property_address": "5086 TEST ST",
+   "status": "Unpaid",
+   "tax_id": "",
+   "tax_year": "2022"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "year": "2022"
+ },
+ "url": "https://clarendoncountysctax.qpaybill.com"
+}

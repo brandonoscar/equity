@@ -1,0 +1,30 @@
+source_id: nm.otero.parcels
+state: NM
+# Otero County (NM) Assessor parcels, the county GIS account's public layer (item 'Parcel_OteroNM',
+# owner oterogis1; 49,696 rows on 2026-12-23, all with an owner and tax year 2025, data last edited
+# 2026-03): owner, owner address, site address and actual values.
+layer_url: https://services6.arcgis.com/Qzsv71UymdXsOPnR/arcgis/rest/services/Parcel_OteroNM/FeatureServer/0
+order_by: ObjectId2
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "035"}
+fields:
+  tax_year: GIS_Tax_Year     # 2025 on every row
+  parcel_id: GIS_Account_Number   # 'R028058'
+  owner1: GIS_Owner1
+  mail_full: GIS_Owner1_Address   # lines: street, then 'ALAMOGORDO, NM 88310'
+  situs_line1: Site
+  situs_city: SiteCity
+  situs_state: {const: NM}
+  situs_zip: SiteZip
+  land_value: GIS_Land_Actual_Value
+  bldg_value: GIS_Improvements_Actual_Value
+  total_value: GIS_Final_Actual_Value
+value_basis: "The 'actual' values are the assessor's full values for GIS_Tax_Year (New Mexico taxes one third of them; residential increases are capped at 3% a year, so they can trail the market)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=1e66787f769e4fbfb085cd6a4c911e34
+  summary: "Otero County (NM) GIS ArcGIS Online organization, public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

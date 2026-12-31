@@ -1,0 +1,53 @@
+source_id: oh.lorain.auditor_transfers
+state: OH
+county_fips: "39093"
+# Lorain County, OH Auditor full real estate extract, table 'Parcel Transfer' (387,987 rows on
+# 2026-12-23): one row per parcel per conveyance the Auditor processed: date, price, instrument
+# name, instrument number, seller, and buyer with the buyer's mailing address. These are the
+# Auditor's transfer records, not the County Recorder's documents: no mortgages.
+api: xml
+url: https://loraincountyauditor.gov/api/Document/PublicRecordsXML.zip
+zip_member: Parcel Transfer.xml
+xml_row: Parcel_Transfer
+select: [property_id, parcel_number_u, conveyance_id, date_conveyed, number_of_parcels, consideration,
+         instrument, deed_volume, deed_page, deeded_name, owner_contact_address,
+         owner_contact_city, owner_contact_state, owner_contact_zipcode, seller_deeded_name]
+skip_rows: {date_conveyed: '/0[0-9]{3} '}
+us_dates: [date_conveyed]
+date_field: date_conveyed
+uid: [conveyance_id, property_id]
+# An instrument whose name says it is not a deed maps to that type; every other name stays
+# DEED, with the published name in doc_type_raw.
+doc_type:
+  field: instrument
+  default: DEED
+  map:
+    "AFFIDAVIT": AFFIDAVIT
+    "AFFIDAVIT OF CONFIRMATION": AFFIDAVIT
+    "EASEMENT": EASEMENT
+    "JUDGEMENT ENTRY": COURT_ORDER
+    "JUDGMENT ENTRY - NO FEE": COURT_ORDER
+    "NO DEED": OTHER
+    "TITLE FOR MOBILE HOME": OTHER
+    "TRANSFER NOT NECESARY": OTHER
+    "TRANSFER ON DEATH DESIGNATION AFFIDAVIT": AFFIDAVIT
+doc_type_raw: {field: instrument}
+consideration: consideration      # 0 = an exempt or unpriced transfer
+facts: {parcels_in_sale: number_of_parcels}
+# The volume column holds the Recorder's instrument number ('20110378807'),
+# never a volume with a page; other text there ('NOT RECORDED', '99999') is not kept.
+instrument_number: deed_volume
+instrument_number_match: '[0-9]{4}-[0-9]{7}|[0-9]{9,12}|[A-Z][0-9]{9}'
+parties:
+  - {role: grantor, name: seller_deeded_name}
+  - role: grantee
+    name: deeded_name
+    address: {line1: owner_contact_address, city: owner_contact_city,
+              state: owner_contact_state, zip: owner_contact_zipcode}
+parcel: {kind: pin, field: parcel_number_u, county_fips: "39093"}   # = oh.lorain.parcels
+terms:
+  url: https://loraincountyauditor.gov/taxdollars
+  summary: "Lorain County, OH Auditor (ISSG platform), full real estate data download (CAMA and tax), free, no login, fee or captcha. The site's /Disclaimer and Terms of Service (read 2026-12-23): information 'as is' and for reference only, no warranties; no licence, resale, redistribution, commercial-use or automated-access clause. robots.txt (read 2026-12-23) disallows /RealEstate, /ManufacturedHome, /Distribution, /Media and /ISSG_Maintenance, not the download path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

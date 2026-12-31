@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 387387,
+   "HOE_yn": "YES",
+   "LandVal1": 260129,
+   "MailingAddress": "5589 TEST ST",
+   "MailingCityStZip": "MCCALL ID 83638",
+   "OBJECTID": 1,
+   "OwnerName1": "TESTOWNER B1F909",
+   "OwnerName2": "TESTOWNER 1CCF40",
+   "PARCELNO": "RP18N03E346315",
+   "SitusAddress": "4873 TEST ST",
+   "TotVal1": 647516
+  },
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 179449,
+   "HOE_yn": "YES",
+   "LandVal1": 251384,
+   "MailingAddress": "5934 TEST ST",
+   "MailingCityStZip": "MCCALL ID 83638",
+   "OBJECTID": 2,
+   "OwnerName1": "TESTOWNER 281FB5",
+   "OwnerName2": null,
+   "PARCELNO": "RP18N03E339175",
+   "SitusAddress": "6597 TEST ST",
+   "TotVal1": 430833
+  },
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 710575,
+   "HOE_yn": "YES",
+   "LandVal1": 213457,
+   "MailingAddress": "6803 TEST ST",
+   "MailingCityStZip": "MCCALL ID 83638",
+   "OBJECTID": 3,
+   "OwnerName1": "TESTOWNER EAEDBB",
+   "OwnerName2": "TESTOWNER 1A7907",
+   "PARCELNO": "RP18N03E346005",
+   "SitusAddress": "3636 TEST ST",
+   "TotVal1": 924032
+  },
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 551191,
+   "HOE_yn": "YES",
+   "LandVal1": 207825,
+   "MailingAddress": "447 TEST ST",
+   "MailingCityStZip": "MCCALL ID 83638",
+   "OBJECTID": 4,
+   "OwnerName1": "TESTOWNER F9E5EC",
+   "OwnerName2": "TESTOWNER 5F7102",
+   "PARCELNO": "RP18N03E347085",
+   "SitusAddress": "361 TEST ST",
+   "TotVal1": 759016
+  },
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 1800849,
+   "HOE_yn": "YES",
+   "LandVal1": 386047,
+   "MailingAddress": "5218 TEST ST",
+   "MailingCityStZip": "MCCALL ID 83638",
+   "OBJECTID": 5,
+   "OwnerName1": "TESTOWNER ABF898",
+   "OwnerName2": "TESTOWNER 19110C",
+   "PARCELNO": "RP18N03E315840",
+   "SitusAddress": "1965 TEST ST",
+   "TotVal1": 2186896
+  },
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 517128,
+   "HOE_yn": "YES",
+   "LandVal1": 247123,
+   "MailingAddress": "6315 TEST ST",
+   "MailingCityStZip": "MCCALL ID 83638",
+   "OBJECTID": 6,
+   "OwnerName1": "TESTOWNER 3F5B37",
+   "OwnerName2": null,
+   "PARCELNO": "RP18N03E326227",
+   "SitusAddress": "7676 TEST ST",
+   "TotVal1": 764251
+  },
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 474091,
+   "HOE_yn": "YES",
+   "LandVal1": 307913,
+   "MailingAddress": "8987 TEST ST",
+   "MailingCityStZip": "MCCALL ID 83638",
+   "OBJECTID": 7,
+   "OwnerName1": "TESTOWNER FA4A31",
+   "OwnerName2": "TESTOWNER 20B3F8",
+   "PARCELNO": "RP00021001004A",
+   "SitusAddress": "5862 TEST ST",
+   "TotVal1": 782004
+  },
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 454887,
+   "HOE_yn": "YES",
+   "LandVal1": 212296,
+   "MailingAddress": "5283 TEST ST",
+   "MailingCityStZip": "MCCALL ID 83638",
+   "OBJECTID": 8,
+   "OwnerName1": "TESTOWNER 47DA43",
+   "OwnerName2": "TESTOWNER 914C21",
+   "PARCELNO": "RP18N03E333040",
+   "SitusAddress": "504 TEST ST",
+   "TotVal1": 667183
+  },
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 569414,
+   "HOE_yn": "YES",
+   "LandVal1": 286316,
+   "MailingAddress": "4266 TEST ST",
+   "MailingCityStZip": "MCCALL ID 83638",
+   "OBJECTID": 9,
+   "OwnerName1": "TESTOWNER B97D38",
+   "OwnerName2": null,
+   "PARCELNO": "RP18N03E189195",
+   "SitusAddress": "957 TEST ST",
+   "TotVal1": 855730
+  },
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 488474,
+   "HOE_yn": "YES",
+   "LandVal1": 244442,
+   "MailingAddress": "3907 TEST ST",
+   "MailingCityStZip": "MCCALL ID 83638",
+   "OBJECTID": 10,
+   "OwnerName1": "TESTOWNER 64A0EC",
+   "OwnerName2": "TESTOWNER 402E54",
+   "PARCELNO": "RP004820000010",
+   "SitusAddress": "1588 TEST ST",
+   "TotVal1": 732916
+  },
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 365956,
+   "HOE_yn": "YES",
+   "LandVal1": 271300,
+   "MailingAddress": "3396 TEST ST",
+   "MailingCityStZip": "MCCALL ID 83638",
+   "OBJECTID": 11,
+   "OwnerName1": "TESTOWNER DA059B",
+   "OwnerName2": null,
+   "PARCELNO": "RP00021001017B",
+   "SitusAddress": "1506 TEST ST",
+   "TotVal1": 637256
+  },
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 384695,
+   "HOE_yn": "YES",
+   "LandVal1": 205800,
+   "MailingAddress": "5942 TEST ST",
+   "MailingCityStZip": "MCCALL ID 83638",
+   "OBJECTID": 12,
+   "OwnerName1": "TESTOWNER E65501",
+   "OwnerName2": "TESTOWNER 76FCBE",
+   "PARCELNO": "RP003610000830",
+   "SitusAddress": "6308 TEST ST",
+   "TotVal1": 590495
+  },
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 448582,
+   "HOE_yn": "YES",
+   "LandVal1": 272581,
+   "MailingAddress": "5746 TEST ST",
+   "MailingCityStZip": "MCCALL ID 83638",
+   "OBJECTID": 13,
+   "OwnerName1": "TESTOWNER 42367F",
+   "OwnerName2": null,
+   "PARCELNO": "RP18N03E210735",
+   "SitusAddress": "3890 TEST ST",
+   "TotVal1": 721163
+  },
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 882151,
+   "HOE_yn": "YES",
+   "LandVal1": 491170,
+   "MailingAddress": "4941 TEST ST",
+   "MailingCityStZip": "MCCALL ID 83638",
+   "OBJECTID": 14,
+   "OwnerName1": "TESTOWNER 5DEF9B",
+   "OwnerName2": "TESTOWNER 56DA96",
+   "PARCELNO": "RP18N03E301807",
+   "SitusAddress": "4241 TEST ST",
+   "TotVal1": 1373321
+  },
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 510639,
+   "HOE_yn": "YES",
+   "LandVal1": 231397,
+   "MailingAddress": "2542 TEST ST",
+   "MailingCityStZip": "MCCALL ID 83638",
+   "OBJECTID": 15,
+   "OwnerName1": "TESTOWNER 732F4B INC",
+   "OwnerName2": null,
+   "PARCELNO": "RP002140000140",
+   "SitusAddress": "1091 TEST ST",
+   "TotVal1": 742036
+  },
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 329107,
+   "HOE_yn": "YES",
+   "LandVal1": 216310,
+   "MailingAddress": "3364 TEST ST",
+   "MailingCityStZip": "DONNELLY ID 83615",
+   "OBJECTID": 16,
+   "OwnerName1": "TESTOWNER DEE8CB",
+   "OwnerName2": null,
+   "PARCELNO": "RP16N03E220006",
+   "SitusAddress": "6200 TEST ST",
+   "TotVal1": 545417
+  },
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 188126,
+   "HOE_yn": "YES",
+   "LandVal1": 78597,
+   "MailingAddress": "5373 TEST ST",
+   "MailingCityStZip": "CASCADE ID 83611",
+   "OBJECTID": 17,
+   "OwnerName1": "TESTOWNER F830E2",
+   "OwnerName2": null,
+   "PARCELNO": "RPC0194004007A",
+   "SitusAddress": "2226 TEST ST",
+   "TotVal1": 266723
+  },
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 289004,
+   "HOE_yn": "YES",
+   "LandVal1": 264268,
+   "MailingAddress": "1016 TEST ST",
+   "MailingCityStZip": "MCCALL ID 83638",
+   "OBJECTID": 18,
+   "OwnerName1": "TESTOWNER A24442",
+   "OwnerName2": null,
+   "PARCELNO": "RP00295000003A",
+   "SitusAddress": "5180 TEST ST",
+   "TotVal1": 553272
+  },
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 783231,
+   "HOE_yn": "YES",
+   "LandVal1": 229711,
+   "MailingAddress": "1043 TEST ST",
+   "MailingCityStZip": "MCCALL ID 83638",
+   "OBJECTID": 19,
+   "OwnerName1": "TESTOWNER 53F55E",
+   "OwnerName2": null,
+   "PARCELNO": "RP17N03E109045",
+   "SitusAddress": "1470 TEST ST",
+   "TotVal1": 1012942
+  },
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 826150,
+   "HOE_yn": "YES",
+   "LandVal1": 180557,
+   "MailingAddress": "7371 TEST ST",
+   "MailingCityStZip": "CASCADE ID 83611",
+   "OBJECTID": 20,
+   "OwnerName1": "TESTOWNER C54175",
+   "OwnerName2": "TESTOWNER 08FF1C",
+   "PARCELNO": "RP004910020010",
+   "SitusAddress": "3693 TEST ST",
+   "TotVal1": 1006707
+  },
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 85282,
+   "HOE_yn": "YES",
+   "LandVal1": 74708,
+   "MailingAddress": "5731 TEST ST",
+   "MailingCityStZip": "CASCADE ID 83611",
+   "OBJECTID": 21,
+   "OwnerName1": "TESTOWNER FA208B",
+   "OwnerName2": null,
+   "PARCELNO": "RPC01930030070",
+   "SitusAddress": "5577 TEST ST",
+   "TotVal1": 159990
+  },
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 274145,
+   "HOE_yn": "YES",
+   "LandVal1": 83823,
+   "MailingAddress": "2243 TEST ST",
+   "MailingCityStZip": "CASCADE ID 83611",
+   "OBJECTID": 22,
+   "OwnerName1": "TESTOWNER 8E5D53",
+   "OwnerName2": null,
+   "PARCELNO": "RPC0028012002A",
+   "SitusAddress": "216 TEST ST",
+   "TotVal1": 357968
+  },
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 220486,
+   "HOE_yn": "YES",
+   "LandVal1": 83823,
+   "MailingAddress": "4582 TEST ST",
+   "MailingCityStZip": "CASCADE ID 83611",
+   "OBJECTID": 23,
+   "OwnerName1": "TESTOWNER 5C7A46",
+   "OwnerName2": null,
+   "PARCELNO": "RPC0028012010A",
+   "SitusAddress": "716 TEST ST",
+   "TotVal1": 304309
+  },
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 293590,
+   "HOE_yn": "YES",
+   "LandVal1": 78139,
+   "MailingAddress": "1662 TEST ST",
+   "MailingCityStZip": "CASCADE ID 83611",
+   "OBJECTID": 24,
+   "OwnerName1": "TESTOWNER B19BE6",
+   "OwnerName2": "TESTOWNER 10E8E7",
+   "PARCELNO": "RPC0033037000C",
+   "SitusAddress": "6798 TEST ST",
+   "TotVal1": 371729
+  },
+  {
+   "Assmnt1D": "01/01/2026",
+   "DwlgVal1": 139098,
+   "HOE_yn": "YES",
+   "LandVal1": 79786,
+   "MailingAddress": "3916 TEST ST",
+   "MailingCityStZip": "CASCADE ID 83611",
+   "OBJECTID": 25,
+   "OwnerName1": "TESTOWNER A26133",
+   "OwnerName2": null,
+   "PARCELNO": "RPC0032024007C",
+   "SitusAddress": "3674 TEST ST",
+   "TotVal1": 218884
+  }
+ ],
+ "layer": "https://services6.arcgis.com/ikurHvtarxfN6u3u/arcgis/rest/services/ParcelsForReporting/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -116.0846353,
+    44.8480896
+   ]
+  },
+  {
+   "centroid": [
+    -116.0883879,
+    44.8483167
+   ]
+  },
+  {
+   "centroid": [
+    -116.082161,
+    44.8489508
+   ]
+  },
+  {
+   "centroid": [
+    -116.0758132,
+    44.8479878
+   ]
+  },
+  {
+   "centroid": [
+    -116.1453785,
+    44.8486639
+   ]
+  },
+  {
+   "centroid": [
+    -116.1257317,
+    44.8488751
+   ]
+  },
+  {
+   "centroid": [
+    -116.1292778,
+    44.8597057
+   ]
+  },
+  {
+   "centroid": [
+    -116.1026232,
+    44.8605702
+   ]
+  },
+  {
+   "centroid": [
+    -116.1304837,
+    44.891753
+   ]
+  },
+  {
+   "centroid": [
+    -116.1094408,
+    44.85922
+   ]
+  },
+  {
+   "centroid": [
+    -116.1394733,
+    44.8607305
+   ]
+  },
+  {
+   "centroid": [
+    -116.1330732,
+    44.8620026
+   ]
+  },
+  {
+   "centroid": [
+    -116.0933777,
+    44.8874009
+   ]
+  },
+  {
+   "centroid": [
+    -116.1286132,
+    44.8715668
+   ]
+  },
+  {
+   "centroid": [
+    -116.1269755,
+    44.8909804
+   ]
+  },
+  {
+   "centroid": [
+    -116.0685966,
+    44.7162662
+   ]
+  },
+  {
+   "centroid": [
+    -116.047642,
+    44.5188323
+   ]
+  },
+  {
+   "centroid": [
+    -116.1115151,
+    44.8338995
+   ]
+  },
+  {
+   "centroid": [
+    -116.0690945,
+    44.8207591
+   ]
+  },
+  {
+   "centroid": [
+    -115.9994695,
+    44.5341453
+   ]
+  },
+  {
+   "centroid": [
+    -116.046663,
+    44.5177851
+   ]
+  },
+  {
+   "centroid": [
+    -116.0474088,
+    44.5167678
+   ]
+  },
+  {
+   "centroid": [
+    -116.0466857,
+    44.5167814
+   ]
+  },
+  {
+   "centroid": [
+    -116.0457247,
+    44.5138801
+   ]
+  },
+  {
+   "centroid": [
+    -116.0415828,
+    44.5126477
+   ]
+  }
+ ],
+ "where": "1=1"
+}

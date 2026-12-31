@@ -1,0 +1,333 @@
+{
+ "attributes": [
+  {
+   "CURR_VAL": 2068893,
+   "Class": "J",
+   "OBJECTID": 1,
+   "Owner": "TESTOWNER FB63F9",
+   "Parcel_No": "005 00301"
+  },
+  {
+   "CURR_VAL": 6000,
+   "Class": "R",
+   "OBJECTID": 2,
+   "Owner": "TESTOWNER 95EC4A",
+   "Parcel_No": "005 00305"
+  },
+  {
+   "CURR_VAL": 559297,
+   "Class": "V",
+   "OBJECTID": 3,
+   "Owner": "TESTOWNER 2C7582 LLC",
+   "Parcel_No": "005 00306"
+  },
+  {
+   "CURR_VAL": 104341,
+   "Class": "V",
+   "OBJECTID": 4,
+   "Owner": "TESTOWNER 5B0EA1",
+   "Parcel_No": "005 00309"
+  },
+  {
+   "CURR_VAL": 401996,
+   "Class": "V",
+   "OBJECTID": 5,
+   "Owner": "TESTOWNER 997C79",
+   "Parcel_No": "005 00309  A"
+  },
+  {
+   "CURR_VAL": 9940,
+   "Class": "A",
+   "OBJECTID": 6,
+   "Owner": "TESTOWNER 997C79",
+   "Parcel_No": "005 00309  B"
+  },
+  {
+   "CURR_VAL": 6120,
+   "Class": "R",
+   "OBJECTID": 7,
+   "Owner": "TESTOWNER 0FEFFF",
+   "Parcel_No": "005 00310"
+  },
+  {
+   "CURR_VAL": 131626,
+   "Class": "V",
+   "OBJECTID": 8,
+   "Owner": "TESTOWNER 2A28B6",
+   "Parcel_No": "005 00311"
+  },
+  {
+   "CURR_VAL": 530986,
+   "Class": "A",
+   "OBJECTID": 9,
+   "Owner": "TESTOWNER 76CA1F",
+   "Parcel_No": "005 00312"
+  },
+  {
+   "CURR_VAL": 37933,
+   "Class": "R",
+   "OBJECTID": 10,
+   "Owner": "TESTOWNER 4ACFA9",
+   "Parcel_No": "005 00312  A"
+  },
+  {
+   "CURR_VAL": 18618,
+   "Class": "R",
+   "OBJECTID": 11,
+   "Owner": "TESTOWNER 76CA1F",
+   "Parcel_No": "005 00312  B"
+  },
+  {
+   "CURR_VAL": 63595,
+   "Class": "R",
+   "OBJECTID": 12,
+   "Owner": "TESTOWNER E7F15C",
+   "Parcel_No": "005 00314"
+  },
+  {
+   "CURR_VAL": 13860,
+   "Class": "R",
+   "OBJECTID": 13,
+   "Owner": "TESTOWNER 06C189",
+   "Parcel_No": "005 00315"
+  },
+  {
+   "CURR_VAL": 10080,
+   "Class": "R",
+   "OBJECTID": 14,
+   "Owner": "TESTOWNER 81A267",
+   "Parcel_No": "005 00315  B"
+  },
+  {
+   "CURR_VAL": 129762,
+   "Class": "R",
+   "OBJECTID": 15,
+   "Owner": "TESTOWNER A38BEC",
+   "Parcel_No": "005 00316"
+  },
+  {
+   "CURR_VAL": 42085,
+   "Class": "R",
+   "OBJECTID": 16,
+   "Owner": "TESTOWNER 37000D",
+   "Parcel_No": "005 00318"
+  },
+  {
+   "CURR_VAL": 2826,
+   "Class": "A",
+   "OBJECTID": 17,
+   "Owner": "TESTOWNER A38BEC",
+   "Parcel_No": "005 00318  A"
+  },
+  {
+   "CURR_VAL": 36441,
+   "Class": "R",
+   "OBJECTID": 18,
+   "Owner": "TESTOWNER A126E4",
+   "Parcel_No": "005 00319"
+  },
+  {
+   "CURR_VAL": 26370,
+   "Class": "R",
+   "OBJECTID": 19,
+   "Owner": "TESTOWNER F6DDA2",
+   "Parcel_No": "005 00319  A"
+  },
+  {
+   "CURR_VAL": 215914,
+   "Class": "A",
+   "OBJECTID": 20,
+   "Owner": "TESTOWNER 3AF6F5",
+   "Parcel_No": "005 00320"
+  },
+  {
+   "CURR_VAL": 69913,
+   "Class": "A",
+   "OBJECTID": 21,
+   "Owner": "TESTOWNER BB1E73",
+   "Parcel_No": "005 00320  A"
+  },
+  {
+   "CURR_VAL": 74931,
+   "Class": "R",
+   "OBJECTID": 22,
+   "Owner": "TESTOWNER 515DC7",
+   "Parcel_No": "005 00321"
+  },
+  {
+   "CURR_VAL": 39000,
+   "Class": "R",
+   "OBJECTID": 23,
+   "Owner": "TESTOWNER CA3C19",
+   "Parcel_No": "005 00322"
+  },
+  {
+   "CURR_VAL": 15000,
+   "Class": "R",
+   "OBJECTID": 24,
+   "Owner": "TESTOWNER AB0FF7",
+   "Parcel_No": "005 00323"
+  },
+  {
+   "CURR_VAL": 22831,
+   "Class": "R",
+   "OBJECTID": 25,
+   "Owner": "TESTOWNER 7C401F",
+   "Parcel_No": "005 00323  A"
+  }
+ ],
+ "layer": "https://services.arcgis.com/ISpzx3B5ZsVA6e1Z/arcgis/rest/services/Talbot_Web_Map_2026_WFL1/FeatureServer/7",
+ "shapes": [
+  {
+   "centroid": [
+    -84.6760118,
+    32.5306813
+   ]
+  },
+  {
+   "centroid": [
+    -84.6611692,
+    32.5490394
+   ]
+  },
+  {
+   "centroid": [
+    -84.671476,
+    32.547215
+   ]
+  },
+  {
+   "centroid": [
+    -84.657901,
+    32.5359017
+   ]
+  },
+  {
+   "centroid": [
+    -84.6547445,
+    32.532761
+   ]
+  },
+  {
+   "centroid": [
+    -84.6570033,
+    32.5340228
+   ]
+  },
+  {
+   "centroid": [
+    -84.6738959,
+    32.551648
+   ]
+  },
+  {
+   "centroid": [
+    -84.6588772,
+    32.5453057
+   ]
+  },
+  {
+   "centroid": [
+    -84.6582743,
+    32.5425424
+   ]
+  },
+  {
+   "centroid": [
+    -84.661018,
+    32.5420613
+   ]
+  },
+  {
+   "centroid": [
+    -84.66177,
+    32.5441453
+   ]
+  },
+  {
+   "centroid": [
+    -84.6618543,
+    32.5404033
+   ]
+  },
+  {
+   "centroid": [
+    -84.6617559,
+    32.540005
+   ]
+  },
+  {
+   "centroid": [
+    -84.6620551,
+    32.5410878
+   ]
+  },
+  {
+   "centroid": [
+    -84.6622733,
+    32.5419844
+   ]
+  },
+  {
+   "centroid": [
+    -84.6609114,
+    32.5430771
+   ]
+  },
+  {
+   "centroid": [
+    -84.6624146,
+    32.5427381
+   ]
+  },
+  {
+   "centroid": [
+    -84.6654453,
+    32.5543831
+   ]
+  },
+  {
+   "centroid": [
+    -84.6643711,
+    32.555008
+   ]
+  },
+  {
+   "centroid": [
+    -84.6646072,
+    32.5442878
+   ]
+  },
+  {
+   "centroid": [
+    -84.6642394,
+    32.5455777
+   ]
+  },
+  {
+   "centroid": [
+    -84.6616451,
+    32.545075
+   ]
+  },
+  {
+   "centroid": [
+    -84.6653395,
+    32.546703
+   ]
+  },
+  {
+   "centroid": [
+    -84.6638379,
+    32.5472955
+   ]
+  },
+  {
+   "centroid": [
+    -84.661956,
+    32.5466025
+   ]
+  }
+ ],
+ "where": "1=1"
+}

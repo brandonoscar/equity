@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "location_addr": "",
+   "owner_address1": "8592 TEST ST",
+   "owner_address2": "8270 TEST ST",
+   "owner_city": "CEDAR FALLS",
+   "owner_name": "TESTOWNER 039EC6 LLC",
+   "owner_state_code": "IA",
+   "owner_zip_code": 50613,
+   "parcel_number": "2120400002",
+   "parcel_year": 2026,
+   "tot_assess": 125908,
+   "use_code": 21
+  },
+  {
+   "OBJECTID": 2,
+   "location_addr": "TESTOWNER 5ED773",
+   "owner_address1": "3063 TEST ST",
+   "owner_address2": "",
+   "owner_city": "GALVA",
+   "owner_name": "TESTOWNER 9C72FE",
+   "owner_state_code": "IL",
+   "owner_zip_code": 61434,
+   "parcel_number": "2427403020",
+   "parcel_year": 2026,
+   "tot_assess": 42075,
+   "use_code": 40
+  },
+  {
+   "OBJECTID": 3,
+   "location_addr": "TESTOWNER CEFF16",
+   "owner_address1": "6352 TEST ST",
+   "owner_address2": "",
+   "owner_city": "ALPHA",
+   "owner_name": "TESTOWNER B28B27",
+   "owner_state_code": "IL",
+   "owner_zip_code": 61413,
+   "parcel_number": "2121429015",
+   "parcel_year": 2026,
+   "tot_assess": 2243,
+   "use_code": 30
+  },
+  {
+   "OBJECTID": 4,
+   "location_addr": "TESTOWNER BEB795",
+   "owner_address1": "7093 TEST ST",
+   "owner_address2": "",
+   "owner_city": "ALPHA",
+   "owner_name": "TESTOWNER E32BA4",
+   "owner_state_code": "IL",
+   "owner_zip_code": 61413,
+   "parcel_number": "2133400011",
+   "parcel_year": 2026,
+   "tot_assess": 43536,
+   "use_code": 40
+  },
+  {
+   "OBJECTID": 5,
+   "location_addr": "TESTOWNER E4D5AF",
+   "owner_address1": "7448 TEST ST",
+   "owner_address2": "",
+   "owner_city": "GALVA",
+   "owner_name": "TESTOWNER 22B9C6",
+   "owner_state_code": "IL",
+   "owner_zip_code": 61434,
+   "parcel_number": "2428440002",
+   "parcel_year": 2026,
+   "tot_assess": 27692,
+   "use_code": 40
+  },
+  {
+   "OBJECTID": 6,
+   "location_addr": "TESTOWNER 6D6F77",
+   "owner_address1": "7093 TEST ST",
+   "owner_address2": "",
+   "owner_city": "ALPHA",
+   "owner_name": "TESTOWNER FCF3EF",
+   "owner_state_code": "IL",
+   "owner_zip_code": 61413,
+   "parcel_number": "2133400010",
+   "parcel_year": 2026,
+   "tot_assess": 1862,
+   "use_code": 30
+  },
+  {
+   "OBJECTID": 7,
+   "location_addr": "TESTOWNER 14B0C1",
+   "owner_address1": "686 TEST ST",
+   "owner_address2": "597 TEST ST",
+   "owner_city": "GALVA",
+   "owner_name": "TESTOWNER 55AFDF",
+   "owner_state_code": "IL",
+   "owner_zip_code": 61434,
+   "parcel_number": "2421400002",
+   "parcel_year": 2026,
+   "tot_assess": 10500,
+   "use_code": 60
+  },
+  {
+   "OBJECTID": 8,
+   "location_addr": "TESTOWNER CF18FA",
+   "owner_address1": "6062 TEST ST",
+   "owner_address2": "",
+   "owner_city": "GALESBURG",
+   "owner_name": "TESTOWNER 7A6419",
+   "owner_state_code": "IL",
+   "owner_zip_code": 61401,
+   "parcel_number": "2428408002",
+   "parcel_year": 2026,
+   "tot_assess": 38935,
+   "use_code": 40
+  },
+  {
+   "OBJECTID": 9,
+   "location_addr": "TESTOWNER 7B4D27",
+   "owner_address1": "6218 TEST ST",
+   "owner_address2": "",
+   "owner_city": "ALPHA",
+   "owner_name": "TESTOWNER 2C52A0",
+   "owner_state_code": "IL",
+   "owner_zip_code": 61413,
+   "parcel_number": "2133400008",
+   "parcel_year": 2026,
+   "tot_assess": 75430,
+   "use_code": 40
+  },
+  {
+   "OBJECTID": 10,
+   "location_addr": "",
+   "owner_address1": "6350 TEST ST",
+   "owner_address2": "",
+   "owner_city": "GALVA",
+   "owner_name": "TESTOWNER C1500B",
+   "owner_state_code": "IL",
+   "owner_zip_code": 61434,
+   "parcel_number": "2426100004",
+   "parcel_year": 2026,
+   "tot_assess": 86096,
+   "use_code": 21
+  },
+  {
+   "OBJECTID": 11,
+   "location_addr": "",
+   "owner_address1": "5871 TEST ST",
+   "owner_address2": "5864 TEST ST",
+   "owner_city": "SURPRISE",
+   "owner_name": "TESTOWNER CD7273",
+   "owner_state_code": "AZ",
+   "owner_zip_code": 85379,
+   "parcel_number": "2428326010",
+   "parcel_year": 2026,
+   "tot_assess": 6713,
+   "use_code": 11
+  },
+  {
+   "OBJECTID": 12,
+   "location_addr": "TESTOWNER 0D8732",
+   "owner_address1": "5835 TEST ST",
+   "owner_address2": "",
+   "owner_city": "ALPHA",
+   "owner_name": "TESTOWNER 6E0994",
+   "owner_state_code": "IL",
+   "owner_zip_code": 61413,
+   "parcel_number": "2131400018",
+   "parcel_year": 2026,
+   "tot_assess": 87312,
+   "use_code": 11
+  },
+  {
+   "OBJECTID": 13,
+   "location_addr": "TESTOWNER 490157",
+   "owner_address1": "8746 TEST ST",
+   "owner_address2": "",
+   "owner_city": "ALPHA",
+   "owner_name": "TESTOWNER 782D1F",
+   "owner_state_code": "IL",
+   "owner_zip_code": 61413,
+   "parcel_number": "2121401012",
+   "parcel_year": 2026,
+   "tot_assess": 111749,
+   "use_code": 40
+  },
+  {
+   "OBJECTID": 14,
+   "location_addr": "TESTOWNER 690F80",
+   "owner_address1": "8284 TEST ST",
+   "owner_address2": "",
+   "owner_city": "SURPRISE",
+   "owner_name": "TESTOWNER 92C7EE",
+   "owner_state_code": "AZ",
+   "owner_zip_code": 85379,
+   "parcel_number": "2428328004",
+   "parcel_year": 2026,
+   "tot_assess": 51036,
+   "use_code": 40
+  },
+  {
+   "OBJECTID": 15,
+   "location_addr": "TESTOWNER 7E2D88",
+   "owner_address1": "2742 TEST ST",
+   "owner_address2": "",
+   "owner_city": "WOODHULL",
+   "owner_name": "TESTOWNER 5E5635",
+   "owner_state_code": "IL",
+   "owner_zip_code": 61490,
+   "parcel_number": "2329307003",
+   "parcel_year": 2026,
+   "tot_assess": 15340,
+   "use_code": 40
+  },
+  {
+   "OBJECTID": 16,
+   "location_addr": "TESTOWNER BACB9E",
+   "owner_address1": "3035 TEST ST",
+   "owner_address2": "",
+   "owner_city": "WOODHULL",
+   "owner_name": "TESTOWNER 8FF5B8",
+   "owner_state_code": "IL",
+   "owner_zip_code": 61490,
+   "parcel_number": "2329308004",
+   "parcel_year": 2026,
+   "tot_assess": 27340,
+   "use_code": 40
+  },
+  {
+   "OBJECTID": 17,
+   "location_addr": "TESTOWNER 5E9717",
+   "owner_address1": "6113 TEST ST",
+   "owner_address2": "",
+   "owner_city": "WEST BURLINGTON",
+   "owner_name": "TESTOWNER FEF157 LLC",
+   "owner_state_code": "IA",
+   "owner_zip_code": 52655,
+   "parcel_number": "2427401009",
+   "parcel_year": 2026,
+   "tot_assess": 780,
+   "use_code": 21
+  },
+  {
+   "OBJECTID": 18,
+   "location_addr": "TESTOWNER 60AEF2",
+   "owner_address1": "4297 TEST ST",
+   "owner_address2": "",
+   "owner_city": "GALVA",
+   "owner_name": "TESTOWNER D62B0D",
+   "owner_state_code": "IL",
+   "owner_zip_code": 61434,
+   "parcel_number": "2428437001",
+   "parcel_year": 2026,
+   "tot_assess": 17684,
+   "use_code": 40
+  },
+  {
+   "OBJECTID": 19,
+   "location_addr": "TESTOWNER E3FE9B",
+   "owner_address1": "2938 TEST ST",
+   "owner_address2": "",
+   "owner_city": "GALVA",
+   "owner_name": "TESTOWNER 5562EE",
+   "owner_state_code": "IL",
+   "owner_zip_code": 61434,
+   "parcel_number": "2428407001",
+   "parcel_year": 2026,
+   "tot_assess": 39475,
+   "use_code": 40
+  },
+  {
+   "OBJECTID": 20,
+   "location_addr": "TESTOWNER 33FCC2",
+   "owner_address1": "8930 TEST ST",
+   "owner_address2": "",
+   "owner_city": "GALVA",
+   "owner_name": "TESTOWNER 87ED73",
+   "owner_state_code": "IL",
+   "owner_zip_code": 61434,
+   "parcel_number": "2428407002",
+   "parcel_year": 2026,
+   "tot_assess": 31776,
+   "use_code": 40
+  },
+  {
+   "OBJECTID": 21,
+   "location_addr": "TESTOWNER 3E33CE",
+   "owner_address1": "6271 TEST ST",
+   "owner_address2": "",
+   "owner_city": "GALVA",
+   "owner_name": "TESTOWNER 44E1A7",
+   "owner_state_code": "IL",
+   "owner_zip_code": 61434,
+   "parcel_number": "2428438001",
+   "parcel_year": 2026,
+   "tot_assess": 29486,
+   "use_code": 40
+  },
+  {
+   "OBJECTID": 22,
+   "location_addr": "",
+   "owner_address1": "1381 TEST ST",
+   "owner_address2": "",
+   "owner_city": "WOODHULL",
+   "owner_name": "TESTOWNER D91046",
+   "owner_state_code": "IL",
+   "owner_zip_code": 61490,
+   "parcel_number": "2230255005",
+   "parcel_year": 2026,
+   "tot_assess": 3742,
+   "use_code": 30
+  },
+  {
+   "OBJECTID": 23,
+   "location_addr": "TESTOWNER 443542",
+   "owner_address1": "6923 TEST ST",
+   "owner_address2": "",
+   "owner_city": "GALVA",
+   "owner_name": "TESTOWNER CB9034",
+   "owner_state_code": "IL",
+   "owner_zip_code": 61434,
+   "parcel_number": "2428438007",
+   "parcel_year": 2026,
+   "tot_assess": 0,
+   "use_code": 9000
+  },
+  {
+   "OBJECTID": 24,
+   "location_addr": "TESTOWNER D16204",
+   "owner_address1": "920 TEST ST",
+   "owner_address2": "",
+   "owner_city": "GALVA",
+   "owner_name": "TESTOWNER 1B4E31",
+   "owner_state_code": "IL",
+   "owner_zip_code": 61434,
+   "parcel_number": "2428439001",
+   "parcel_year": 2026,
+   "tot_assess": 33027,
+   "use_code": 40
+  },
+  {
+   "OBJECTID": 25,
+   "location_addr": "TESTOWNER 160AFE",
+   "owner_address1": "5030 TEST ST",
+   "owner_address2": "",
+   "owner_city": "GALVA",
+   "owner_name": "TESTOWNER 714298",
+   "owner_state_code": "IL",
+   "owner_zip_code": 61434,
+   "parcel_number": "2428439004",
+   "parcel_year": 2026,
+   "tot_assess": 14229,
+   "use_code": 40
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_Henry/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -90.4044267,
+    41.1842889
+   ]
+  },
+  {
+   "centroid": [
+    -90.030355,
+    41.1681944
+   ]
+  },
+  {
+   "centroid": [
+    -90.3811062,
+    41.1873357
+   ]
+  },
+  {
+   "centroid": [
+    -90.3819036,
+    41.1513386
+   ]
+  },
+  {
+   "centroid": [
+    -90.0429498,
+    41.1685905
+   ]
+  },
+  {
+   "centroid": [
+    -90.3819343,
+    41.1515721
+   ]
+  },
+  {
+   "centroid": [
+    -90.0506715,
+    41.1791451
+   ]
+  },
+  {
+   "centroid": [
+    -90.0499588,
+    41.1687653
+   ]
+  },
+  {
+   "centroid": [
+    -90.3819442,
+    41.1519352
+   ]
+  },
+  {
+   "centroid": [
+    -90.0208478,
+    41.1777035
+   ]
+  },
+  {
+   "centroid": [
+    -90.0542289,
+    41.1684602
+   ]
+  },
+  {
+   "centroid": [
+    -90.4262894,
+    41.1523587
+   ]
+  },
+  {
+   "centroid": [
+    -90.3868247,
+    41.1877232
+   ]
+  },
+  {
+   "centroid": [
+    -90.0520002,
+    41.1686411
+   ]
+  },
+  {
+   "centroid": [
+    -90.1923887,
+    41.1720496
+   ]
+  },
+  {
+   "centroid": [
+    -90.191545,
+    41.1718354
+   ]
+  },
+  {
+   "centroid": [
+    -90.0292092,
+    41.1681352
+   ]
+  },
+  {
+   "centroid": [
+    -90.046663,
+    41.1687442
+   ]
+  },
+  {
+   "centroid": [
+    -90.0513872,
+    41.1688365
+   ]
+  },
+  {
+   "centroid": [
+    -90.05111,
+    41.1688381
+   ]
+  },
+  {
+   "centroid": [
+    -90.04553,
+    41.168676
+   ]
+  },
+  {
+   "centroid": [
+    -90.312861,
+    41.1748328
+   ]
+  },
+  {
+   "centroid": [
+    -90.0450056,
+    41.168532
+   ]
+  },
+  {
+   "centroid": [
+    -90.0442779,
+    41.1687032
+   ]
+  },
+  {
+   "centroid": [
+    -90.0439582,
+    41.1686656
+   ]
+  }
+ ],
+ "where": "1=1"
+}

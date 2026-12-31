@@ -49,7 +49,7 @@ _SEARCH_ID = re.compile(r"docSearchResults\.jsp\?searchId=(\d+)")
 # A row opens with a cell <td><strong>TYPE<br/>NUMBER</strong>; the type and number are a link to
 # the document on some counties, plain text on others (the link is then in the next cell).
 _ROW = re.compile(r"<td>\s*<strong>(.*?)</strong>", re.S)
-_NODE = re.compile(r"viewDoc\.jsp\?node=([A-Za-z0-9]+)")
+_NODE = re.compile(r"viewDoc\.jsp\?node=([A-Za-z0-9_-]+)")
 _BR = re.compile(r"<br\s*/?>", re.I)
 _DOC_TYPE_TOTAL = re.compile(
     r'name="docTypeTotal"[^>]*value="(\d+)"|value="(\d+)"[^>]*name="docTypeTotal"'
@@ -199,6 +199,35 @@ def _by_place(done: list[tuple[str, list[list[tuple[str, str]]]]]) -> dict[tuple
     }
 
 
+# Fields and columns some counties add (Sanpete UT): the price or the sum secured, the date the
+# document was signed, and the parcels it is indexed on.
+_AMOUNT = {"consideration", "consideration amount"}
+_EXECUTED = {"document date", "instrument date"}
+_PARCEL = {"parcel number", "parcel id", "apn"}
+
+
+def parse_extras(page: str) -> dict[str, Any]:
+    """A detail page's amount and document date (as printed, or None) and its parcel numbers."""
+    out: dict[str, Any] = {"amount": None, "executed": None, "parcels": []}
+    for label, value in _FIELD.findall(page):
+        name, v = " ".join(_text(label).lower().replace(":", " ").split()), _text(value)
+        key = "amount" if name in _AMOUNT else "executed" if name in _EXECUTED else None
+        if key is not None and v and out[key] is None:
+            out[key] = v
+    tables = _Tables()
+    tables.feed(page)
+    for _, rows in tables.done:
+        head = next((i for i, r in enumerate(rows) if r and all(t == "th" for t, _ in r)), None)
+        if head is None:
+            continue
+        cols = [i for i, (_, v) in enumerate(rows[head]) if v.strip().lower() in _PARCEL]
+        for row in rows[head + 1 :]:
+            for i in cols:
+                if i < len(row) and row[i][1] and row[i][1] not in out["parcels"]:
+                    out["parcels"].append(row[i][1])
+    return out
+
+
 def _role_columns(
     done: list[tuple[str, list[list[tuple[str, str]]]]],
 ) -> dict[tuple[int, int], str]:
@@ -341,12 +370,13 @@ class EagleWeb(DayIndexAdapter):
                              "grantees": [], "refs": [],
                              "detail_error": f"HTTP {resp.status}"})  # fmt: skip
                 continue
-            d = parse_detail(self.page(url, resp))
+            detail = self.page(url, resp)
+            d = parse_detail(detail)
             docs.append({"number": r["number"], "filed": filed, "code": r["type"],
                          "book": None, "page": None,
                          "legal": [" ".join(d["legal"])] if d["legal"] else [],
                          "grantors": d["grantors"], "grantees": d["grantees"],
-                         "refs": d["refs"]})  # fmt: skip
+                         "refs": d["refs"], **parse_extras(detail)})  # fmt: skip
         if failed > max(2, len(docs) // 10):
             raise SearchRefused(f"{self.source_id}: {day}: {failed} of {len(docs)} document "
                                 "pages failed")  # fmt: skip

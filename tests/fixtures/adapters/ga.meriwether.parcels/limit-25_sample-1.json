@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "Parcel_No": "021    037",
+   "address1": "2752 TEST ST",
+   "address2": " ",
+   "city": "PINE MOUNTAIN",
+   "curr_val": 29900,
+   "digclass": "R",
+   "lastname": "TESTOWNER 420B8A",
+   "state": "GA",
+   "zip_code": "31822"
+  },
+  {
+   "FID": 2,
+   "Parcel_No": "021    037 001",
+   "address1": "5006 TEST ST",
+   "address2": " ",
+   "city": "PINE MOUNTAIN",
+   "curr_val": 82000,
+   "digclass": "R",
+   "lastname": "TESTOWNER F4EB0B",
+   "state": "GA",
+   "zip_code": "31822"
+  },
+  {
+   "FID": 3,
+   "Parcel_No": "021    038",
+   "address1": "4972 TEST ST",
+   "address2": " ",
+   "city": "LAGRANGE",
+   "curr_val": 12500,
+   "digclass": "R",
+   "lastname": "TESTOWNER 911ECF",
+   "state": "GA",
+   "zip_code": "30240"
+  },
+  {
+   "FID": 4,
+   "Parcel_No": "021    039",
+   "address1": "3469 TEST ST",
+   "address2": " ",
+   "city": "PINE MOUNTAIN",
+   "curr_val": 56190,
+   "digclass": "R",
+   "lastname": "TESTOWNER C1AC25",
+   "state": "GA",
+   "zip_code": "31822"
+  },
+  {
+   "FID": 5,
+   "Parcel_No": "021    040 001",
+   "address1": "1312 TEST ST",
+   "address2": " ",
+   "city": "SHARPSBURG",
+   "curr_val": 66900,
+   "digclass": "R",
+   "lastname": "TESTOWNER 1AF051",
+   "state": "GA",
+   "zip_code": "30277"
+  },
+  {
+   "FID": 6,
+   "Parcel_No": "021    040 002",
+   "address1": "8554 TEST ST",
+   "address2": " ",
+   "city": "PINE MOUNTAIN",
+   "curr_val": 126000,
+   "digclass": "R",
+   "lastname": "TESTOWNER 0737F6",
+   "state": "GA",
+   "zip_code": "31822"
+  },
+  {
+   "FID": 7,
+   "Parcel_No": "024A   060",
+   "address1": "231 TEST ST",
+   "address2": " ",
+   "city": "GRANTVILLE",
+   "curr_val": 246200,
+   "digclass": "R",
+   "lastname": "TESTOWNER 3E018E",
+   "state": "GA",
+   "zip_code": "30220"
+  },
+  {
+   "FID": 8,
+   "Parcel_No": "021    040 003",
+   "address1": "3029 TEST ST",
+   "address2": " ",
+   "city": "Stockbridge",
+   "curr_val": 12700,
+   "digclass": "R",
+   "lastname": "TESTOWNER 2D3821",
+   "state": "GA",
+   "zip_code": "30281"
+  },
+  {
+   "FID": 9,
+   "Parcel_No": "021    040 004",
+   "address1": "8201 TEST ST",
+   "address2": " ",
+   "city": "PINE MOUNTAIN",
+   "curr_val": 22900,
+   "digclass": "A",
+   "lastname": "TESTOWNER B3FCD5",
+   "state": "GA",
+   "zip_code": "31822"
+  },
+  {
+   "FID": 10,
+   "Parcel_No": "021    040 005",
+   "address1": "3400 TEST ST",
+   "address2": " ",
+   "city": "PINE MOUNTAIN",
+   "curr_val": 14400,
+   "digclass": "A",
+   "lastname": "TESTOWNER 88916D",
+   "state": "GA",
+   "zip_code": "31822"
+  },
+  {
+   "FID": 11,
+   "Parcel_No": "021    040 006",
+   "address1": "7950 TEST ST",
+   "address2": " ",
+   "city": "LAGRANGE",
+   "curr_val": 35400,
+   "digclass": "A",
+   "lastname": "TESTOWNER 652D2D",
+   "state": "GA",
+   "zip_code": "30241"
+  },
+  {
+   "FID": 12,
+   "Parcel_No": "021    041",
+   "address1": "4108 TEST ST",
+   "address2": " ",
+   "city": "LAGRANGE",
+   "curr_val": 49000,
+   "digclass": "R",
+   "lastname": "TESTOWNER 810242",
+   "state": "GA",
+   "zip_code": "30240"
+  },
+  {
+   "FID": 13,
+   "Parcel_No": "021    042",
+   "address1": "1246 TEST ST",
+   "address2": " ",
+   "city": "WEST POINT",
+   "curr_val": 3000,
+   "digclass": "R",
+   "lastname": "TESTOWNER 90A5F7",
+   "state": "GA",
+   "zip_code": "31833"
+  },
+  {
+   "FID": 14,
+   "Parcel_No": "021    043",
+   "address1": " ",
+   "address2": "2804 TEST ST",
+   "city": "JONESBORO",
+   "curr_val": 3800,
+   "digclass": "R",
+   "lastname": "TESTOWNER 7B942C",
+   "state": "GA",
+   "zip_code": "30236"
+  },
+  {
+   "FID": 15,
+   "Parcel_No": "021    044",
+   "address1": "3342 TEST ST",
+   "address2": " ",
+   "city": "UPATOI",
+   "curr_val": 26000,
+   "digclass": "R",
+   "lastname": "TESTOWNER 285AAE INC",
+   "state": "GA",
+   "zip_code": "31829"
+  },
+  {
+   "FID": 16,
+   "Parcel_No": "021    045",
+   "address1": "3544 TEST ST",
+   "address2": " ",
+   "city": "PINE MOUNTAIN",
+   "curr_val": 34000,
+   "digclass": "R",
+   "lastname": "TESTOWNER 280F31",
+   "state": "GA",
+   "zip_code": "31822"
+  },
+  {
+   "FID": 17,
+   "Parcel_No": "021    046",
+   "address1": "3105 TEST ST",
+   "address2": " ",
+   "city": "LAGRANGE",
+   "curr_val": 41100,
+   "digclass": "R",
+   "lastname": "TESTOWNER D8E090",
+   "state": "GA",
+   "zip_code": "30240"
+  },
+  {
+   "FID": 18,
+   "Parcel_No": "021    047",
+   "address1": "8218 TEST ST",
+   "address2": " ",
+   "city": "PINE MOUNTAIN",
+   "curr_val": 58800,
+   "digclass": "R",
+   "lastname": "TESTOWNER ABE434",
+   "state": "GA",
+   "zip_code": "31822"
+  },
+  {
+   "FID": 19,
+   "Parcel_No": "021    048",
+   "address1": "1954 TEST ST",
+   "address2": " ",
+   "city": "PINE MOUNTAIN",
+   "curr_val": 56450,
+   "digclass": "R",
+   "lastname": "TESTOWNER 3D992F",
+   "state": "GA",
+   "zip_code": "31822"
+  },
+  {
+   "FID": 20,
+   "Parcel_No": "021    049",
+   "address1": "1485 TEST ST",
+   "address2": " ",
+   "city": "LAGRANGE",
+   "curr_val": 3800,
+   "digclass": "R",
+   "lastname": "TESTOWNER 10E980 INC",
+   "state": "GA",
+   "zip_code": "30241"
+  },
+  {
+   "FID": 21,
+   "Parcel_No": "021    050",
+   "address1": "4550 TEST ST",
+   "address2": " ",
+   "city": "PINE MOUNTAIN",
+   "curr_val": 53000,
+   "digclass": "A",
+   "lastname": "TESTOWNER CF56F2",
+   "state": "GA",
+   "zip_code": "31822"
+  },
+  {
+   "FID": 22,
+   "Parcel_No": "021    051",
+   "address1": "6702 TEST ST",
+   "address2": "2457 TEST ST",
+   "city": "CAPITOL HEIGHTS",
+   "curr_val": 29300,
+   "digclass": "R",
+   "lastname": "TESTOWNER 10BABE",
+   "state": "MD",
+   "zip_code": "20743"
+  },
+  {
+   "FID": 23,
+   "Parcel_No": "021    052",
+   "address1": "3703 TEST ST",
+   "address2": " ",
+   "city": "WEST POINT",
+   "curr_val": 5000,
+   "digclass": "R",
+   "lastname": "TESTOWNER 85F0D5",
+   "state": "GA",
+   "zip_code": "31833"
+  },
+  {
+   "FID": 24,
+   "Parcel_No": "021    053",
+   "address1": "4550 TEST ST",
+   "address2": " ",
+   "city": "PINE MOUNTAIN",
+   "curr_val": 74900,
+   "digclass": "R",
+   "lastname": "TESTOWNER CF56F2",
+   "state": "GA",
+   "zip_code": "31822"
+  },
+  {
+   "FID": 25,
+   "Parcel_No": "021    054",
+   "address1": "2327 TEST ST",
+   "address2": " ",
+   "city": "PINE MOUNTAIN",
+   "curr_val": 51600,
+   "digclass": "R",
+   "lastname": "TESTOWNER 129972",
+   "state": "GA",
+   "zip_code": "31822"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/Xv8vRekQ4FVHSSIe/arcgis/rest/services/MeriwetherParcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -84.8607929,
+    32.8890298
+   ]
+  },
+  {
+   "centroid": [
+    -84.8590791,
+    32.8887425
+   ]
+  },
+  {
+   "centroid": [
+    -84.8610241,
+    32.8882168
+   ]
+  },
+  {
+   "centroid": [
+    -84.8570375,
+    32.8875717
+   ]
+  },
+  {
+   "centroid": [
+    -84.8574891,
+    32.8882193
+   ]
+  },
+  {
+   "centroid": [
+    -84.8560899,
+    32.8879497
+   ]
+  },
+  {
+   "centroid": [
+    -84.7909537,
+    33.1975002
+   ]
+  },
+  {
+   "centroid": [
+    -84.8560984,
+    32.8873661
+   ]
+  },
+  {
+   "centroid": [
+    -84.8594914,
+    32.8881382
+   ]
+  },
+  {
+   "centroid": [
+    -84.858985,
+    32.8874101
+   ]
+  },
+  {
+   "centroid": [
+    -84.8577025,
+    32.8875576
+   ]
+  },
+  {
+   "centroid": [
+    -84.8560901,
+    32.8883641
+   ]
+  },
+  {
+   "centroid": [
+    -84.8551922,
+    32.8882343
+   ]
+  },
+  {
+   "centroid": [
+    -84.853923,
+    32.8881841
+   ]
+  },
+  {
+   "centroid": [
+    -84.8539414,
+    32.887647
+   ]
+  },
+  {
+   "centroid": [
+    -84.8533215,
+    32.8881899
+   ]
+  },
+  {
+   "centroid": [
+    -84.853288,
+    32.8876221
+   ]
+  },
+  {
+   "centroid": [
+    -84.8525252,
+    32.8874805
+   ]
+  },
+  {
+   "centroid": [
+    -84.8523658,
+    32.8868378
+   ]
+  },
+  {
+   "centroid": [
+    -84.8527887,
+    32.8868343
+   ]
+  },
+  {
+   "centroid": [
+    -84.8567421,
+    32.8867826
+   ]
+  },
+  {
+   "centroid": [
+    -84.8607716,
+    32.8868186
+   ]
+  },
+  {
+   "centroid": [
+    -84.8606354,
+    32.886303
+   ]
+  },
+  {
+   "centroid": [
+    -84.8604555,
+    32.8859434
+   ]
+  },
+  {
+   "centroid": [
+    -84.8600926,
+    32.8855999
+   ]
+  }
+ ],
+ "where": "1=1"
+}

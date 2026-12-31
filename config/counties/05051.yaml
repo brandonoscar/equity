@@ -1,0 +1,40 @@
+source_id: ar.garland.parcels
+state: AR
+# City of Hot Springs (AR) ArcGIS Online hosted layer 'COUNTY PARCELS' (layer 92, description
+# 'Garland County Parcels New'; 77,033 rows on 2026-12-22, ParcelId filled on 76,943, OwnerName
+# on 76,931, MailingAdd on 76,551; CAMADate 2026-12-16): countywide Garland County parcels in the
+# Arkansas CAMP schema (same columns as ar.statewide.parcels) with the county CAMA owner name,
+# owner mailing address, site address and values. Adds the owner mailing address that the state
+# CAMP layer lacks.
+# MailingAdd is one string without commas ('120 MAIN ST  HOT SPRINGS AR 71913'), so the adapter
+# keeps it whole as the mailing street line and does not split city, state or ZIP (it never
+# guesses where a street ends). AdrCity reads 'Rural' outside towns and is mapped as published.
+layer_url: https://services1.arcgis.com/lCwVhIwyitVebu0v/arcgis/rest/services/COUNTY_PARCELS/FeatureServer/92
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "051"}
+fields:
+  parcel_id: ParcelId    # '100-00008-000', the same key as parcelid in ar.statewide.parcels
+  owner1: OwnerName
+  mail_full: MailingAdd
+  situs_line1: AdrLabel
+  situs_city: AdrCity
+  situs_state: {const: AR}
+  situs_zip: AdrZip5
+  land_use_code: ParcelType   # 'RI', 'AV', 'ER' ...
+  land_value: LandValue
+  bldg_value: ImpValue
+  total_value: TotalValue
+  assessed_value: AssesValue
+  tax_year: {year_of: CAMADate}
+  deed_ref: SourceRef    # '2312/925' (book/page); '0000/0436' (zero book) is no reference
+deed_ref_pattern: '^\s*(?P<book>\d+)\s*/\s*(?P<page>\d+)\s*$'
+value_basis: "Same columns as the state CAMP layer: LandValue / ImpValue / TotalValue = county CAMA appraised values; AssesValue = assessed (Arkansas assesses at 20% of market, e.g. 14,750 -> 2,950); tax year = year of CAMADate (CAMA extract date, 2026-12-16 on sampled rows), as in ar.statewide.parcels and ar.pulaski.parcels. SourceRef is the CAMP source-document book/page; SourceDate is not mapped (the layer does not say it is the recording date of that document), so no instrument is written. The legal description, subdivision, NBHD and section/township/range are not mapped."
+terms:
+  url: https://services1.arcgis.com/lCwVhIwyitVebu0v/arcgis/rest/services/COUNTY_PARCELS/FeatureServer
+  summary: "Public hosted feature layer of the City of Hot Springs, AR ArcGIS Online organization (CHSMAPS; item d988f86da75d4642a085eb211d694b80, owner a city GIS account), no login, token or fee. Service description, copyrightText, item licenseInfo and accessInformation are empty and the organization has no use-constraint text (read 2026-12-22); no licence, redistribution or commercial-use clause found. The data is the Arkansas CAMP schema whose state publisher (Arkansas GIS Office) also states no licence. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

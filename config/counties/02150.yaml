@@ -1,0 +1,45 @@
+source_id: ak.kodiak.parcels
+state: AK
+# Kodiak Island Borough 'KIB_Parcels' (ArcGIS Online item owner KIB_USER, 'Kodiak Island Borough
+# tax parcels by ownership', accessInformation 'Kodiak Island Borough'; layer 0, 8,739 rows on
+# 2026-12-18, data edited 2026-06-18): parcels joined with the Borough's PACS assessment records
+# and the 2025 certified roll: owner, mailing address, street address, zoning, use, certified
+# land/building/total value.
+# 471 polygons of two catch-all exempt public-land accounts (geo_id 'R5000000008' and
+# 'R5000000007', value 0) and 209 polygons with no geo_id are left out by the filter; other
+# repeated ids are one parcel drawn as several polygons and are read as one parcel.
+# file_as_name (the owner name as filed, filled on 8,530 rows) is the owner; first_name/last_name
+# repeat it in parts and are not mapped. Mail_Line_1/2 with Mail_City/State/Zip is the mailing
+# address (8,529 rows). The street address is Street_Num + Street_Direction + Street_Name
+# (number on 5,378 rows). Exemption codes (EX, SC senior citizen, DV disabled veteran, ANCSA ...)
+# are not documented as homestead and are not mapped.
+layer_url: https://services1.arcgis.com/R5BNizttyFKxRSMm/arcgis/rest/services/KIB_Parcels/FeatureServer/0
+filter: "PACS_Data_geo_id IS NOT NULL AND PACS_Data_geo_id <> '' AND PACS_Data_geo_id NOT IN ('R5000000008', 'R5000000007')"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "150"}
+fields:
+  parcel_id: PACS_Data_geo_id   # 'R5434250800'
+  owner1: PACS_Data_file_as_name
+  mail_line1: PACS_Data_Mail_Line_1
+  mail_line2: PACS_Data_Mail_Line_2
+  mail_city: PACS_Data_Mail_City
+  mail_state: PACS_Data_Mail_State
+  mail_zip: PACS_Data_Mail_Zip
+  situs_line1: [PACS_Data_Street_Num, PACS_Data_Street_Direction, PACS_Data_Street_Name]
+  situs_state: {const: AK}
+  land_value: CertifiedRoll2025_Land_Value
+  bldg_value: CertifiedRoll2025_Build_Value
+  total_value: CertifiedRoll2025_Total_Value
+  tax_year: CertifiedRoll2025_Value_Year
+  zoning: PACS_Data_Zone_Type
+  land_use_code: PACS_Data_Usage
+value_basis: "CertifiedRoll2025_Land_Value / Build_Value / Total_Value = Kodiak Island Borough certified assessment roll land, building and total value for Value_Year 2025 (the roll joined to the layer; land + building = total on sampled rows); Alaska assesses at full and true value as of Jan 1 (AS 29.45.110). Total_Value is above 0 on 7,756 rows; 0 on exempt public land, recorded as the source gives it. No exemption amount is published."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c032e29955d845659772b8d06765cca6
+  summary: "Kodiak Island Borough public hosted feature service on ArcGIS Online (accessInformation 'Kodiak Island Borough'), no login, token or fee. The item has no licenseInfo or use-constraint text (read 2026-12-18), so no use restriction was found. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx, no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

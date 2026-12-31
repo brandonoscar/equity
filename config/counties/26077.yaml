@@ -18,7 +18,7 @@ fields:
   mail_city: ownercity
   mail_state: onerstate
   mail_zip: orzipcode
-  situs_line1: pcombined # '5981 W BASELINE RD'
+  situs_line1: pcombined # '100 W TEST RD'
   situs_city: presscity
   situs_state: pessstate
   situs_zip: pdresszip

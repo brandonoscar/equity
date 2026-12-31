@@ -1,0 +1,363 @@
+{
+ "issues": [
+  {
+   "actions": [
+    {
+     "day": "2026-12-10",
+     "name": "TESTOWNER FD9A86",
+     "nature": "CIVIL APPEALS \u2014 AGENCIES: OTHER",
+     "number": "2026-00803",
+     "role": "PLAINTIFF"
+    },
+    {
+     "day": "2026-12-10",
+     "name": "TESTOWNER 070C3C",
+     "nature": "CIVIL APPEALS \u2014 AGENCIES: OTHER",
+     "number": "2026-00803",
+     "role": "PLAINTIFF"
+    },
+    {
+     "day": "2026-12-10",
+     "name": "TESTOWNER 81D662",
+     "nature": "CIVIL APPEALS \u2014 AGENCIES: OTHER",
+     "number": "2026-00803",
+     "role": "DEFENDANT"
+    },
+    {
+     "day": "2026-12-11",
+     "name": "TESTOWNER 5523A5",
+     "nature": "CONTRACT \u2014 BUYER PLAINTIFF",
+     "number": "2026-00806",
+     "role": "PLAINTIFF"
+    },
+    {
+     "day": "2026-12-11",
+     "name": "TESTOWNER 741A50",
+     "nature": "CONTRACT \u2014 BUYER PLAINTIFF",
+     "number": "2026-00806",
+     "role": "PLAINTIFF"
+    },
+    {
+     "day": "2026-12-11",
+     "name": "TESTOWNER A84643 LLC",
+     "nature": "CONTRACT \u2014 BUYER PLAINTIFF",
+     "number": "2026-00806",
+     "role": "PLAINTIFF"
+    },
+    {
+     "day": "2026-12-11",
+     "name": "TESTOWNER D24649 LLC",
+     "nature": "CONTRACT \u2014 BUYER PLAINTIFF",
+     "number": "2026-00806",
+     "role": "PLAINTIFF"
+    },
+    {
+     "day": "2026-12-11",
+     "name": "TESTOWNER 0BB780 LLC",
+     "nature": "CONTRACT \u2014 BUYER PLAINTIFF",
+     "number": "2026-00806",
+     "role": "PLAINTIFF"
+    },
+    {
+     "day": "2026-12-11",
+     "name": "TESTOWNER A84643 LLC",
+     "nature": "CONTRACT \u2014 BUYER PLAINTIFF",
+     "number": "2026-00806",
+     "role": "PLAINTIFF"
+    },
+    {
+     "day": "2026-12-11",
+     "name": "TESTOWNER 528E99 LLC",
+     "nature": "CONTRACT \u2014 BUYER PLAINTIFF",
+     "number": "2026-00806",
+     "role": "PLAINTIFF"
+    },
+    {
+     "day": "2026-12-11",
+     "name": "TESTOWNER 56753E",
+     "nature": "CONTRACT \u2014 BUYER PLAINTIFF",
+     "number": "2026-00806",
+     "role": "DEFENDANT"
+    },
+    {
+     "day": "2026-12-11",
+     "name": "TESTOWNER 1AD32B LLC",
+     "nature": "CONTRACT \u2014 BUYER PLAINTIFF",
+     "number": "2026-00806",
+     "role": "DEFENDANT"
+    },
+    {
+     "day": "2026-12-11",
+     "name": "TESTOWNER 73CE35 LLC",
+     "nature": "CONTRACT \u2014 BUYER PLAINTIFF",
+     "number": "2026-00806",
+     "role": "DEFENDANT"
+    },
+    {
+     "day": "2026-12-07",
+     "name": "TESTOWNER F88FF3 LLC",
+     "nature": "CONTRACT \u2014 DEBT COLLECTION: CREDIT CARD",
+     "number": "2026-00786",
+     "role": "PLAINTIFF"
+    },
+    {
+     "day": "2026-12-07",
+     "name": "TESTOWNER E247CB",
+     "nature": "CONTRACT \u2014 DEBT COLLECTION: CREDIT CARD",
+     "number": "2026-00786",
+     "role": "DEFENDANT"
+    },
+    {
+     "day": "2026-12-07",
+     "name": "TESTOWNER FF28CF",
+     "nature": "CONTRACT \u2014 DEBT COLLECTION: CREDIT CARD",
+     "number": "2026-00787",
+     "role": "PLAINTIFF"
+    },
+    {
+     "day": "2026-12-07",
+     "name": "TESTOWNER 902397",
+     "nature": "CONTRACT \u2014 DEBT COLLECTION: CREDIT CARD",
+     "number": "2026-00787",
+     "role": "DEFENDANT"
+    },
+    {
+     "day": "2026-12-07",
+     "name": "TESTOWNER C0487B LLC",
+     "nature": "CONTRACT \u2014 DEBT COLLECTION: CREDIT CARD",
+     "number": "2026-00788",
+     "role": "PLAINTIFF"
+    },
+    {
+     "day": "2026-12-07",
+     "name": "TESTOWNER D9896A",
+     "nature": "CONTRACT \u2014 DEBT COLLECTION: CREDIT CARD",
+     "number": "2026-00788",
+     "role": "DEFENDANT"
+    },
+    {
+     "day": "2026-12-07",
+     "name": "TESTOWNER C0487B LLC",
+     "nature": "CONTRACT \u2014 DEBT COLLECTION: CREDIT CARD",
+     "number": "2026-00789",
+     "role": "PLAINTIFF"
+    },
+    {
+     "day": "2026-12-07",
+     "name": "TESTOWNER 950386",
+     "nature": "CONTRACT \u2014 DEBT COLLECTION: CREDIT CARD",
+     "number": "2026-00789",
+     "role": "DEFENDANT"
+    },
+    {
+     "day": "2026-12-08",
+     "name": "TESTOWNER 6B7F3C",
+     "nature": "CONTRACT \u2014 DEBT COLLECTION: CREDIT CARD",
+     "number": "2026-00790",
+     "role": "PLAINTIFF"
+    },
+    {
+     "day": "2026-12-08",
+     "name": "TESTOWNER D0B163",
+     "nature": "CONTRACT \u2014 DEBT COLLECTION: CREDIT CARD",
+     "number": "2026-00790",
+     "role": "DEFENDANT"
+    },
+    {
+     "day": "2026-12-08",
+     "name": "TESTOWNER 9986FE",
+     "nature": "CONTRACT \u2014 DEBT COLLECTION: CREDIT CARD",
+     "number": "2026-00791",
+     "role": "PLAINTIFF"
+    },
+    {
+     "day": "2026-12-08",
+     "name": "TESTOWNER 6B610E",
+     "nature": "CONTRACT \u2014 DEBT COLLECTION: CREDIT CARD",
+     "number": "2026-00791",
+     "role": "PLAINTIFF"
+    }
+   ],
+   "issue": "Wayne-County-Legal-Journal-Vol.-16-No.-50",
+   "judgments": [
+    {
+     "amount": null,
+     "day": "2026-12-07",
+     "kind": "SATISFACTION",
+     "name": "TESTOWNER B9BC7A",
+     "number": "2012-21093"
+    },
+    {
+     "amount": null,
+     "day": "2026-12-07",
+     "kind": "SATISFACTION",
+     "name": "TESTOWNER BB5BA9",
+     "number": "2018-20414"
+    },
+    {
+     "amount": null,
+     "day": "2026-12-07",
+     "kind": "SATISFACTION",
+     "name": "TESTOWNER DA6DAD",
+     "number": "2018-20983"
+    },
+    {
+     "amount": null,
+     "day": "2026-12-07",
+     "kind": "SATISFACTION",
+     "name": "TESTOWNER 054E57",
+     "number": "2019-20755"
+    },
+    {
+     "amount": null,
+     "day": "2026-12-07",
+     "kind": "SATISFACTION",
+     "name": "TESTOWNER DA6DAD",
+     "number": "2019-20755"
+    },
+    {
+     "amount": null,
+     "day": "2026-12-07",
+     "kind": "SATISFACTION",
+     "name": "TESTOWNER 016666 CORP",
+     "number": "2020-20498"
+    },
+    {
+     "amount": null,
+     "day": "2026-12-07",
+     "kind": "SATISFACTION",
+     "name": "TESTOWNER 477645",
+     "number": "2020-20737"
+    },
+    {
+     "amount": null,
+     "day": "2026-12-11",
+     "kind": "SATISFACTION",
+     "name": "TESTOWNER E1C39A",
+     "number": "2021-00147"
+    },
+    {
+     "amount": null,
+     "day": "2026-12-07",
+     "kind": "SATISFACTION",
+     "name": "TESTOWNER EA3081",
+     "number": "2022-20082"
+    },
+    {
+     "amount": null,
+     "day": "2026-12-07",
+     "kind": "SATISFACTION",
+     "name": "TESTOWNER 616CC0",
+     "number": "2022-20193"
+    },
+    {
+     "amount": null,
+     "day": "2026-12-07",
+     "kind": "SATISFACTION",
+     "name": "TESTOWNER EA3081",
+     "number": "2022-20248"
+    },
+    {
+     "amount": null,
+     "day": "2026-12-07",
+     "kind": "SATISFACTION",
+     "name": "TESTOWNER E65C69",
+     "number": "2022-20514"
+    },
+    {
+     "amount": null,
+     "day": "2026-12-07",
+     "kind": "SATISFACTION",
+     "name": "TESTOWNER 44E9EE",
+     "number": "2023-20095"
+    },
+    {
+     "amount": null,
+     "day": "2026-12-07",
+     "kind": "SATISFACTION",
+     "name": "TESTOWNER 86FD59",
+     "number": "2024-20783"
+    },
+    {
+     "amount": null,
+     "day": "2026-12-07",
+     "kind": "SATISFACTION",
+     "name": "TESTOWNER 8B1AAE",
+     "number": "2025-20515"
+    },
+    {
+     "amount": null,
+     "day": "2026-12-08",
+     "kind": "SATISFACTION",
+     "name": "TESTOWNER 7C8CCF",
+     "number": "2026-00014"
+    },
+    {
+     "amount": "50000.00",
+     "day": "2026-12-08",
+     "kind": "DEFAULT JUDGMENT",
+     "name": "TESTOWNER 631A5E",
+     "number": "2026-00358"
+    },
+    {
+     "amount": "50000.00",
+     "day": "2026-12-08",
+     "kind": "DEFAULT JUDGMENT",
+     "name": "TESTOWNER 202FE7 LLC",
+     "number": "2026-00358"
+    },
+    {
+     "amount": "3035.49",
+     "day": "2026-12-08",
+     "kind": "DEFAULT JUDGMENT",
+     "name": "TESTOWNER 99C95B",
+     "number": "2026-00473"
+    },
+    {
+     "amount": "3135.74",
+     "day": "2026-12-09",
+     "kind": "DEFAULT JUDGMENT",
+     "name": "TESTOWNER CB8440",
+     "number": "2026-00547"
+    },
+    {
+     "amount": null,
+     "day": "2026-12-09",
+     "kind": "DEF JDGMT/POSSESSION",
+     "name": "TESTOWNER CEBEA8",
+     "number": "2026-00652"
+    },
+    {
+     "amount": null,
+     "day": "2026-12-09",
+     "kind": "DEF JDGMT/POSSESSION",
+     "name": "TESTOWNER 944840",
+     "number": "2026-00652"
+    },
+    {
+     "amount": null,
+     "day": "2026-12-09",
+     "kind": "WRIT OF POSSESSION",
+     "name": "TESTOWNER CEBEA8",
+     "number": "2026-00652"
+    },
+    {
+     "amount": null,
+     "day": "2026-12-09",
+     "kind": "WRIT OF POSSESSION",
+     "name": "TESTOWNER 944840",
+     "number": "2026-00652"
+    },
+    {
+     "amount": null,
+     "day": "2026-12-07",
+     "kind": "SATISFACTION",
+     "name": "TESTOWNER 29938D",
+     "number": "2026-20468"
+    }
+   ],
+   "pdf": "https://www.palegalads.org/journals/pdf/412_Legal_Journal_WC_26_12_18sm.pdf",
+   "unread": 0
+  }
+ ]
+}

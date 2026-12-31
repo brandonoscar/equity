@@ -1,0 +1,24 @@
+source_id: oh.harrison.parcels
+state: OH
+# Harrison County (OH) parcels (17,632 rows on 2026-12-23, data last edited 2026-12): owner, site address, class. No
+# owner mailing address.
+# Ohio's statewide layer (oh.statewide.parcels) has no owner names.
+layer_url: https://services6.arcgis.com/uX3rjbsTMMqcLR6X/arcgis/rest/services/Harrison_Parcels/FeatureServer/0
+filter: "OwnerName IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "067"}
+fields:
+  parcel_id: PIN             # '270000098000'
+  owner1: OwnerName
+  situs_line1: PropertyAd
+  land_use_code: CLASS
+value_basis: "The layer has no value fields; no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=0cbf09d8d31e4064b0cee3219fefa9bc
+  summary: "Harrison County (Ohio) ArcGIS Online organization, item 'Harrison_Parcels', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

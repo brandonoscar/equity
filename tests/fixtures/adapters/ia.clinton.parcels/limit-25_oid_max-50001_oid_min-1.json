@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "Deed_Addr": "TESTOWNER 26CC76",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "CLINTON IA",
+   "Deed_Holde": "TESTOWNER AA2DC6",
+   "Deed_Zip": 52732,
+   "FID": 1,
+   "Parcel_ID": "8609240000",
+   "Property_C": "R",
+   "Situs_Addr": "TESTOWNER BA698E"
+  },
+  {
+   "Deed_Addr": "TESTOWNER 93208F",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "CLINTON IA",
+   "Deed_Holde": "TESTOWNER 64586B",
+   "Deed_Zip": 52732,
+   "FID": 2,
+   "Parcel_ID": "8028400000",
+   "Property_C": "R",
+   "Situs_Addr": "TESTOWNER 6C6185"
+  },
+  {
+   "Deed_Addr": "TESTOWNER F84A9C",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "DUBUQUE IA",
+   "Deed_Holde": "TESTOWNER C697F5",
+   "Deed_Zip": 52001,
+   "FID": 3,
+   "Parcel_ID": "8047650000",
+   "Property_C": "C",
+   "Situs_Addr": "TESTOWNER F778CE"
+  },
+  {
+   "Deed_Addr": "TESTOWNER 3769EE",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "CLINTON  IOWA",
+   "Deed_Holde": "TESTOWNER 362C5D",
+   "Deed_Zip": 52732,
+   "FID": 4,
+   "Parcel_ID": "8603730000",
+   "Property_C": "R",
+   "Situs_Addr": "TESTOWNER 891506"
+  },
+  {
+   "Deed_Addr": "TESTOWNER 5A9AB2",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "CLINTON IA",
+   "Deed_Holde": "TESTOWNER CB5F23",
+   "Deed_Zip": 52732,
+   "FID": 5,
+   "Parcel_ID": "8204680000",
+   "Property_C": "R",
+   "Situs_Addr": "TESTOWNER A26FD4"
+  },
+  {
+   "Deed_Addr": "TESTOWNER 28A3BB",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "CLINTON  IOWA",
+   "Deed_Holde": "TESTOWNER 5B4FF5",
+   "Deed_Zip": 52732,
+   "FID": 6,
+   "Parcel_ID": "8061980000",
+   "Property_C": "R",
+   "Situs_Addr": "TESTOWNER AE41B3"
+  },
+  {
+   "Deed_Addr": "TESTOWNER 01C765",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "CLINTON  IOWA",
+   "Deed_Holde": "TESTOWNER 46EC81",
+   "Deed_Zip": 52732,
+   "FID": 7,
+   "Parcel_ID": "8043400000",
+   "Property_C": "R",
+   "Situs_Addr": "TESTOWNER DA2EAF"
+  },
+  {
+   "Deed_Addr": "TESTOWNER D01F08",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "CLINTON IA",
+   "Deed_Holde": "TESTOWNER CEDEA6",
+   "Deed_Zip": 52733,
+   "FID": 8,
+   "Parcel_ID": "8033860000",
+   "Property_C": "R",
+   "Situs_Addr": "TESTOWNER 582103"
+  },
+  {
+   "Deed_Addr": "TESTOWNER 54C719",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "CLINTON  IOWA",
+   "Deed_Holde": "TESTOWNER B05B03",
+   "Deed_Zip": 52732,
+   "FID": 9,
+   "Parcel_ID": "8029280000",
+   "Property_C": "R",
+   "Situs_Addr": "TESTOWNER DEDEF7"
+  },
+  {
+   "Deed_Addr": "TESTOWNER 7ED4BA",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "CLINTON IA",
+   "Deed_Holde": "TESTOWNER A607A3",
+   "Deed_Zip": 52732,
+   "FID": 10,
+   "Parcel_ID": "8053290000",
+   "Property_C": "R",
+   "Situs_Addr": "TESTOWNER 6CEF09"
+  },
+  {
+   "Deed_Addr": "TESTOWNER 8EA9A9",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "CLINTON IA",
+   "Deed_Holde": "TESTOWNER 219588",
+   "Deed_Zip": 52732,
+   "FID": 11,
+   "Parcel_ID": "8030230000",
+   "Property_C": "R",
+   "Situs_Addr": "TESTOWNER B8878B"
+  },
+  {
+   "Deed_Addr": "TESTOWNER 2ACBDB",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "CLINTON IA",
+   "Deed_Holde": "TESTOWNER EEE962",
+   "Deed_Zip": 52732,
+   "FID": 12,
+   "Parcel_ID": "8027590000",
+   "Property_C": "R",
+   "Situs_Addr": "TESTOWNER B0CE4D"
+  },
+  {
+   "Deed_Addr": "TESTOWNER 60E73B",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "CLINTON IA",
+   "Deed_Holde": "TESTOWNER 13A458",
+   "Deed_Zip": 52732,
+   "FID": 13,
+   "Parcel_ID": "8046720000",
+   "Property_C": "R",
+   "Situs_Addr": "TESTOWNER EF5A99"
+  },
+  {
+   "Deed_Addr": "TESTOWNER D01F08",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "CLINTON IA",
+   "Deed_Holde": "TESTOWNER CEDEA6",
+   "Deed_Zip": 52733,
+   "FID": 14,
+   "Parcel_ID": "8203550000",
+   "Property_C": "R",
+   "Situs_Addr": "TESTOWNER 0D98D9"
+  },
+  {
+   "Deed_Addr": "TESTOWNER 65F725",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "CLINTON IA",
+   "Deed_Holde": "TESTOWNER E641C5",
+   "Deed_Zip": 52732,
+   "FID": 15,
+   "Parcel_ID": "8601830000",
+   "Property_C": "R",
+   "Situs_Addr": "TESTOWNER A5F248"
+  },
+  {
+   "Deed_Addr": "TESTOWNER 311C57",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "CLINTON IA",
+   "Deed_Holde": "TESTOWNER 3E409C",
+   "Deed_Zip": 52732,
+   "FID": 16,
+   "Parcel_ID": "8038700000",
+   "Property_C": "R",
+   "Situs_Addr": "TESTOWNER 365053"
+  },
+  {
+   "Deed_Addr": "TESTOWNER 0C1BAC",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "CLINTON IA",
+   "Deed_Holde": "TESTOWNER 9CB2CA",
+   "Deed_Zip": 52732,
+   "FID": 17,
+   "Parcel_ID": "8052090000",
+   "Property_C": "R",
+   "Situs_Addr": "TESTOWNER B1B176"
+  },
+  {
+   "Deed_Addr": "TESTOWNER 2D2560",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "CLINTON  IOWA",
+   "Deed_Holde": "TESTOWNER E32737",
+   "Deed_Zip": 52732,
+   "FID": 18,
+   "Parcel_ID": "8609040000",
+   "Property_C": "R",
+   "Situs_Addr": "TESTOWNER 7B5BEE"
+  },
+  {
+   "Deed_Addr": "TESTOWNER F1D440",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "CLINTON IA",
+   "Deed_Holde": "TESTOWNER ABDB6A LLC",
+   "Deed_Zip": 52732,
+   "FID": 19,
+   "Parcel_ID": "8042410000",
+   "Property_C": "R",
+   "Situs_Addr": "TESTOWNER A95CD8"
+  },
+  {
+   "Deed_Addr": "TESTOWNER 576A78",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "CLINTON IA",
+   "Deed_Holde": "TESTOWNER EDE8D4",
+   "Deed_Zip": 52732,
+   "FID": 20,
+   "Parcel_ID": "8061620000",
+   "Property_C": "R",
+   "Situs_Addr": "TESTOWNER 17F4A3"
+  },
+  {
+   "Deed_Addr": "TESTOWNER F5CCFA",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "THOMSON IL",
+   "Deed_Holde": "TESTOWNER 202320",
+   "Deed_Zip": 61285,
+   "FID": 21,
+   "Parcel_ID": "8047100080",
+   "Property_C": "C",
+   "Situs_Addr": "TESTOWNER B6072B"
+  },
+  {
+   "Deed_Addr": "TESTOWNER F6E702",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "LOS ANGELES CA",
+   "Deed_Holde": "TESTOWNER CD6205",
+   "Deed_Zip": 90004,
+   "FID": 22,
+   "Parcel_ID": "8062940000",
+   "Property_C": "R",
+   "Situs_Addr": "TESTOWNER A9FF1E"
+  },
+  {
+   "Deed_Addr": "TESTOWNER 2C312B",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "CLINTON IA",
+   "Deed_Holde": "TESTOWNER CB5F23",
+   "Deed_Zip": 52732,
+   "FID": 23,
+   "Parcel_ID": "8038290000",
+   "Property_C": "R",
+   "Situs_Addr": "TESTOWNER BCAF6F"
+  },
+  {
+   "Deed_Addr": "TESTOWNER C0F844",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "CLINTON IA",
+   "Deed_Holde": "TESTOWNER E7AB04",
+   "Deed_Zip": 52732,
+   "FID": 24,
+   "Parcel_ID": "8050570000",
+   "Property_C": "R",
+   "Situs_Addr": "TESTOWNER 17EB33"
+  },
+  {
+   "Deed_Addr": "TESTOWNER AD1708",
+   "Deed_Addr_": " ",
+   "Deed_CityS": "CLINTON IA",
+   "Deed_Holde": "TESTOWNER 44D910",
+   "Deed_Zip": 52732,
+   "FID": 25,
+   "Parcel_ID": "8067280000",
+   "Property_C": "R",
+   "Situs_Addr": "TESTOWNER 70FD91"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/z18ulWf4F9mAUjih/arcgis/rest/services/Parcels_11202024_Clinton/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -90.1886466,
+    41.8653639
+   ]
+  },
+  {
+   "centroid": [
+    -90.216379,
+    41.8496663
+   ]
+  },
+  {
+   "centroid": [
+    -90.1868351,
+    41.8507064
+   ]
+  },
+  {
+   "centroid": [
+    -90.1761405,
+    41.8818636
+   ]
+  },
+  {
+   "centroid": [
+    -90.2134605,
+    41.8211875
+   ]
+  },
+  {
+   "centroid": [
+    -90.2160857,
+    41.8410235
+   ]
+  },
+  {
+   "centroid": [
+    -90.2147339,
+    41.8303064
+   ]
+  },
+  {
+   "centroid": [
+    -90.2048759,
+    41.8446308
+   ]
+  },
+  {
+   "centroid": [
+    -90.2140188,
+    41.854741
+   ]
+  },
+  {
+   "centroid": [
+    -90.2101952,
+    41.8540106
+   ]
+  },
+  {
+   "centroid": [
+    -90.2146913,
+    41.8567542
+   ]
+  },
+  {
+   "centroid": [
+    -90.215682,
+    41.8488563
+   ]
+  },
+  {
+   "centroid": [
+    -90.2320422,
+    41.8341031
+   ]
+  },
+  {
+   "centroid": [
+    -90.2154986,
+    41.8210631
+   ]
+  },
+  {
+   "centroid": [
+    -90.1831912,
+    41.8753814
+   ]
+  },
+  {
+   "centroid": [
+    -90.1987092,
+    41.8339971
+   ]
+  },
+  {
+   "centroid": [
+    -90.195279,
+    41.8509269
+   ]
+  },
+  {
+   "centroid": [
+    -90.1871805,
+    41.8647072
+   ]
+  },
+  {
+   "centroid": [
+    -90.2088271,
+    41.8386623
+   ]
+  },
+  {
+   "centroid": [
+    -90.2160539,
+    41.8443647
+   ]
+  },
+  {
+   "centroid": [
+    -90.2281032,
+    41.8152245
+   ]
+  },
+  {
+   "centroid": [
+    -90.2178389,
+    41.8409729
+   ]
+  },
+  {
+   "centroid": [
+    -90.1969462,
+    41.8331177
+   ]
+  },
+  {
+   "centroid": [
+    -90.1936266,
+    41.8490438
+   ]
+  },
+  {
+   "centroid": [
+    -90.2242203,
+    41.8210614
+   ]
+  }
+ ],
+ "where": "(Deed_Holde IS NOT NULL AND Deed_Holde <> '') AND (FID>=1 AND FID<50001)"
+}

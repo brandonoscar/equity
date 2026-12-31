@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "CLASS": "401",
+   "FID": 1,
+   "OWNER_NAM2": " ",
+   "OWNER_NAME": "TESTOWNER 4F90C1",
+   "O_ADDRESS": "8258 TEST ST",
+   "O_CITY": "NAPLES",
+   "O_STATE": "FL",
+   "O_ZIP": "34110",
+   "PARCEL_NO": "05-01-200-003-00",
+   "PERCENT_": 0,
+   "P_CITY": "ELLSWORTH",
+   "P_STATE": "MI",
+   "P_ZIP": "49729",
+   "SEV": 513900
+  },
+  {
+   "CLASS": "401",
+   "FID": 2,
+   "OWNER_NAM2": " ",
+   "OWNER_NAME": "TESTOWNER 267572",
+   "O_ADDRESS": "5835 TEST ST",
+   "O_CITY": "ELLSWORTH",
+   "O_STATE": "MI",
+   "O_ZIP": "49729",
+   "PARCEL_NO": "05-01-023-015-00",
+   "PERCENT_": 100,
+   "P_CITY": "ELLSWORTH",
+   "P_STATE": "MI",
+   "P_ZIP": "49729",
+   "SEV": 38200
+  },
+  {
+   "CLASS": "402",
+   "FID": 3,
+   "OWNER_NAM2": " ",
+   "OWNER_NAME": "TESTOWNER 94783A",
+   "O_ADDRESS": "7289 TEST ST",
+   "O_CITY": "HUNTERSVILLE",
+   "O_STATE": "NC",
+   "O_ZIP": "28078",
+   "PARCEL_NO": "05-01-103-019-00",
+   "PERCENT_": 0,
+   "P_CITY": " ",
+   "P_STATE": " ",
+   "P_ZIP": " ",
+   "SEV": 20000
+  },
+  {
+   "CLASS": "402",
+   "FID": 4,
+   "OWNER_NAM2": " ",
+   "OWNER_NAME": "TESTOWNER 8A4946",
+   "O_ADDRESS": "5646 TEST ST",
+   "O_CITY": "CHARLEVOIX",
+   "O_STATE": "MI",
+   "O_ZIP": "49720",
+   "PARCEL_NO": "05-01-102-008-20",
+   "PERCENT_": 100,
+   "P_CITY": " ",
+   "P_STATE": " ",
+   "P_ZIP": " ",
+   "SEV": 1500
+  },
+  {
+   "CLASS": "402",
+   "FID": 5,
+   "OWNER_NAM2": " ",
+   "OWNER_NAME": "TESTOWNER 131314",
+   "O_ADDRESS": "5652 TEST ST",
+   "O_CITY": "CHARLEVOIX",
+   "O_STATE": "MI",
+   "O_ZIP": "49720",
+   "PARCEL_NO": "05-01-275-009-00",
+   "PERCENT_": 0,
+   "P_CITY": "ELLSWORTH",
+   "P_STATE": "MI",
+   "P_ZIP": "49729",
+   "SEV": 12300
+  },
+  {
+   "CLASS": "402",
+   "FID": 6,
+   "OWNER_NAM2": " ",
+   "OWNER_NAME": "TESTOWNER 151E95",
+   "O_ADDRESS": "4194 TEST ST",
+   "O_CITY": "RAPID CITY",
+   "O_STATE": "MI",
+   "O_ZIP": "49676",
+   "PARCEL_NO": "05-01-110-011-00",
+   "PERCENT_": 0,
+   "P_CITY": " ",
+   "P_STATE": " ",
+   "P_ZIP": " ",
+   "SEV": 37200
+  },
+  {
+   "CLASS": "402",
+   "FID": 7,
+   "OWNER_NAM2": " ",
+   "OWNER_NAME": "TESTOWNER 40F3AA",
+   "O_ADDRESS": "6265 TEST ST",
+   "O_CITY": "CLARKSTON",
+   "O_STATE": "MI",
+   "O_ZIP": "48348",
+   "PARCEL_NO": "05-01-103-020-15",
+   "PERCENT_": 0,
+   "P_CITY": "CHARLEVOIX",
+   "P_STATE": "MI",
+   "P_ZIP": "49720",
+   "SEV": 150000
+  },
+  {
+   "CLASS": "401",
+   "FID": 8,
+   "OWNER_NAM2": " ",
+   "OWNER_NAME": "TESTOWNER D96333",
+   "O_ADDRESS": "537 TEST ST",
+   "O_CITY": "UTICA",
+   "O_STATE": "MI",
+   "O_ZIP": "48315",
+   "PARCEL_NO": "05-01-275-006-00",
+   "PERCENT_": 0,
+   "P_CITY": "ELLSWORTH",
+   "P_STATE": "MI",
+   "P_ZIP": "49729",
+   "SEV": 98900
+  },
+  {
+   "CLASS": "402",
+   "FID": 9,
+   "OWNER_NAM2": " ",
+   "OWNER_NAME": "TESTOWNER B42726",
+   "O_ADDRESS": "1257 TEST ST",
+   "O_CITY": "ELLSWORTH",
+   "O_STATE": "MI",
+   "O_ZIP": "49729",
+   "PARCEL_NO": "05-01-275-024-00",
+   "PERCENT_": 100,
+   "P_CITY": " ",
+   "P_STATE": " ",
+   "P_ZIP": " ",
+   "SEV": 5300
+  },
+  {
+   "CLASS": "402",
+   "FID": 10,
+   "OWNER_NAM2": " ",
+   "OWNER_NAME": "TESTOWNER 36BD8F",
+   "O_ADDRESS": "7798 TEST ST",
+   "O_CITY": "LIVONIA",
+   "O_STATE": "MI",
+   "O_ZIP": "48152",
+   "PARCEL_NO": "05-01-200-006-00",
+   "PERCENT_": 0,
+   "P_CITY": "ELLSWORTH",
+   "P_STATE": "MI",
+   "P_ZIP": "49729",
+   "SEV": 173500
+  },
+  {
+   "CLASS": "402",
+   "FID": 11,
+   "OWNER_NAM2": "TESTOWNER DC370F",
+   "OWNER_NAME": "TESTOWNER 44AC5F",
+   "O_ADDRESS": "8461 TEST ST",
+   "O_CITY": "DEARBORN",
+   "O_STATE": "MI",
+   "O_ZIP": "48128",
+   "PARCEL_NO": "05-01-035-041-00",
+   "PERCENT_": 0,
+   "P_CITY": " ",
+   "P_STATE": " ",
+   "P_ZIP": " ",
+   "SEV": 10000
+  },
+  {
+   "CLASS": "401",
+   "FID": 12,
+   "OWNER_NAM2": " ",
+   "OWNER_NAME": "TESTOWNER 559B8D",
+   "O_ADDRESS": "230 TEST ST",
+   "O_CITY": "ELLSWORTH",
+   "O_STATE": "MI",
+   "O_ZIP": "49729",
+   "PARCEL_NO": "05-01-325-003-00",
+   "PERCENT_": 100,
+   "P_CITY": "ELLSWORTH",
+   "P_STATE": "MI",
+   "P_ZIP": "49729",
+   "SEV": 630700
+  },
+  {
+   "CLASS": "402",
+   "FID": 13,
+   "OWNER_NAM2": " ",
+   "OWNER_NAME": "TESTOWNER 3BEE51",
+   "O_ADDRESS": "8056 TEST ST",
+   "O_CITY": "BEVERLY HILLS",
+   "O_STATE": "MI",
+   "O_ZIP": "48025",
+   "PARCEL_NO": "05-01-102-007-15",
+   "PERCENT_": 0,
+   "P_CITY": " ",
+   "P_STATE": " ",
+   "P_ZIP": " ",
+   "SEV": 3000
+  },
+  {
+   "CLASS": "402",
+   "FID": 14,
+   "OWNER_NAM2": " ",
+   "OWNER_NAME": "TESTOWNER 4AC038",
+   "O_ADDRESS": "1845 TEST ST",
+   "O_CITY": "ELLSWORTH",
+   "O_STATE": "MI",
+   "O_ZIP": "49729",
+   "PARCEL_NO": "05-01-325-079-00",
+   "PERCENT_": 0,
+   "P_CITY": " ",
+   "P_STATE": " ",
+   "P_ZIP": " ",
+   "SEV": 2500
+  },
+  {
+   "CLASS": "201",
+   "FID": 15,
+   "OWNER_NAM2": " ",
+   "OWNER_NAME": "TESTOWNER 73C44D CO",
+   "O_ADDRESS": "178 TEST ST",
+   "O_CITY": "ELLSWORTH",
+   "O_STATE": "MI",
+   "O_ZIP": "49729",
+   "PARCEL_NO": "05-44-010-103-00",
+   "PERCENT_": 0,
+   "P_CITY": " ",
+   "P_STATE": " ",
+   "P_ZIP": " ",
+   "SEV": 186300
+  },
+  {
+   "CLASS": "401",
+   "FID": 16,
+   "OWNER_NAM2": " ",
+   "OWNER_NAME": "TESTOWNER 7FED75",
+   "O_ADDRESS": "3914 TEST ST",
+   "O_CITY": "CHARLEVOIX",
+   "O_STATE": "MI",
+   "O_ZIP": "49720",
+   "PARCEL_NO": "05-01-103-021-00",
+   "PERCENT_": 100,
+   "P_CITY": "CHARLEVOIX",
+   "P_STATE": "MI",
+   "P_ZIP": "49720",
+   "SEV": 621100
+  },
+  {
+   "CLASS": "401",
+   "FID": 17,
+   "OWNER_NAM2": " ",
+   "OWNER_NAME": "TESTOWNER 031550",
+   "O_ADDRESS": "1766 TEST ST",
+   "O_CITY": "ELLSWORTH",
+   "O_STATE": "MI",
+   "O_ZIP": "49729",
+   "PARCEL_NO": "05-01-375-029-00",
+   "PERCENT_": 0,
+   "P_CITY": "ELLSWORTH",
+   "P_STATE": "MI",
+   "P_ZIP": "49729",
+   "SEV": 139100
+  },
+  {
+   "CLASS": "402",
+   "FID": 18,
+   "OWNER_NAM2": "TESTOWNER E98E4E",
+   "OWNER_NAME": "TESTOWNER D34655",
+   "O_ADDRESS": "2907 TEST ST",
+   "O_CITY": "HOLLAND",
+   "O_STATE": "MI",
+   "O_ZIP": "49424",
+   "PARCEL_NO": "05-01-325-069-00",
+   "PERCENT_": 0,
+   "P_CITY": "ELLSWORTH",
+   "P_STATE": "MI",
+   "P_ZIP": "49729",
+   "SEV": 12500
+  },
+  {
+   "CLASS": "401",
+   "FID": 19,
+   "OWNER_NAM2": " ",
+   "OWNER_NAME": "TESTOWNER C0BDC7",
+   "O_ADDRESS": "1356 TEST ST",
+   "O_CITY": "ELLSWORTH",
+   "O_STATE": "MI",
+   "O_ZIP": "49729",
+   "PARCEL_NO": "05-01-123-008-30",
+   "PERCENT_": 0,
+   "P_CITY": "ELLSWORTH",
+   "P_STATE": "MI",
+   "P_ZIP": "49729",
+   "SEV": 152400
+  },
+  {
+   "CLASS": "201",
+   "FID": 20,
+   "OWNER_NAM2": " ",
+   "OWNER_NAME": "TESTOWNER 88065D",
+   "O_ADDRESS": "8638 TEST ST",
+   "O_CITY": "ELLSWORTH",
+   "O_STATE": "MI",
+   "O_ZIP": "49729",
+   "PARCEL_NO": "05-44-010-070-00",
+   "PERCENT_": 0,
+   "P_CITY": "ELLSWORTH",
+   "P_STATE": "MI",
+   "P_ZIP": "49729",
+   "SEV": 22100
+  },
+  {
+   "CLASS": "402",
+   "FID": 21,
+   "OWNER_NAM2": " ",
+   "OWNER_NAME": "TESTOWNER CB31C6",
+   "O_ADDRESS": "8198 TEST ST",
+   "O_CITY": "CHICAGO",
+   "O_STATE": "IL",
+   "O_ZIP": "60630",
+   "PARCEL_NO": "05-01-325-076-00",
+   "PERCENT_": 0,
+   "P_CITY": " ",
+   "P_STATE": " ",
+   "P_ZIP": " ",
+   "SEV": 2500
+  },
+  {
+   "CLASS": "401",
+   "FID": 22,
+   "OWNER_NAM2": " ",
+   "OWNER_NAME": "TESTOWNER 8A4946",
+   "O_ADDRESS": "5646 TEST ST",
+   "O_CITY": "CHARLEVOIX",
+   "O_STATE": "MI",
+   "O_ZIP": "49720",
+   "PARCEL_NO": "05-01-103-020-10",
+   "PERCENT_": 100,
+   "P_CITY": "CHARLEVOIX",
+   "P_STATE": "MI",
+   "P_ZIP": "49720",
+   "SEV": 740300
+  },
+  {
+   "CLASS": "402",
+   "FID": 23,
+   "OWNER_NAM2": " ",
+   "OWNER_NAME": "TESTOWNER AEC90F",
+   "O_ADDRESS": "8834 TEST ST",
+   "O_CITY": "ROCHESTER",
+   "O_STATE": "MI",
+   "O_ZIP": "48306",
+   "PARCEL_NO": "05-01-275-018-00",
+   "PERCENT_": 0,
+   "P_CITY": " ",
+   "P_STATE": " ",
+   "P_ZIP": " ",
+   "SEV": 3100
+  },
+  {
+   "CLASS": "402",
+   "FID": 24,
+   "OWNER_NAM2": " ",
+   "OWNER_NAME": "TESTOWNER 2904DB",
+   "O_ADDRESS": "718 TEST ST",
+   "O_CITY": "FERNDALE",
+   "O_STATE": "MI",
+   "O_ZIP": "48220",
+   "PARCEL_NO": "05-01-275-020-00",
+   "PERCENT_": 0,
+   "P_CITY": " ",
+   "P_STATE": " ",
+   "P_ZIP": " ",
+   "SEV": 12300
+  },
+  {
+   "CLASS": "402",
+   "FID": 25,
+   "OWNER_NAM2": " ",
+   "OWNER_NAME": "TESTOWNER 2E15E6",
+   "O_ADDRESS": "4407 TEST ST",
+   "O_CITY": "ELLSWORTH",
+   "O_STATE": "MI",
+   "O_ZIP": "49729",
+   "PARCEL_NO": "05-01-275-033-00",
+   "PERCENT_": 100,
+   "P_CITY": " ",
+   "P_STATE": " ",
+   "P_ZIP": " ",
+   "SEV": 5300
+  }
+ ],
+ "layer": "https://services6.arcgis.com/ZcCP0G3kEnUDVego/arcgis/rest/services/AllParcels_shp/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -85.383232,
+    45.1854719
+   ]
+  },
+  {
+   "centroid": [
+    -85.2486117,
+    45.1525478
+   ]
+  },
+  {
+   "centroid": [
+    -85.385851,
+    45.1968662
+   ]
+  },
+  {
+   "centroid": [
+    -85.385298,
+    45.1964127
+   ]
+  },
+  {
+   "centroid": [
+    -85.3183266,
+    45.1878958
+   ]
+  },
+  {
+   "centroid": [
+    -85.386255,
+    45.1901295
+   ]
+  },
+  {
+   "centroid": [
+    -85.3857883,
+    45.1961354
+   ]
+  },
+  {
+   "centroid": [
+    -85.3178373,
+    45.1874576
+   ]
+  },
+  {
+   "centroid": [
+    -85.3184614,
+    45.186759
+   ]
+  },
+  {
+   "centroid": [
+    -85.3832528,
+    45.1865107
+   ]
+  },
+  {
+   "centroid": [
+    -85.2492996,
+    45.1217062
+   ]
+  },
+  {
+   "centroid": [
+    -85.3786062,
+    45.150496
+   ]
+  },
+  {
+   "centroid": [
+    -85.3852429,
+    45.1979896
+   ]
+  },
+  {
+   "centroid": [
+    -85.3778482,
+    45.1495848
+   ]
+  },
+  {
+   "centroid": [
+    -85.2450048,
+    45.1647651
+   ]
+  },
+  {
+   "centroid": [
+    -85.3858793,
+    45.1955312
+   ]
+  },
+  {
+   "centroid": [
+    -85.2440546,
+    45.1541776
+   ]
+  },
+  {
+   "centroid": [
+    -85.3784337,
+    45.1470472
+   ]
+  },
+  {
+   "centroid": [
+    -85.3780192,
+    45.1574065
+   ]
+  },
+  {
+   "centroid": [
+    -85.2469092,
+    45.1657125
+   ]
+  },
+  {
+   "centroid": [
+    -85.3779363,
+    45.148959
+   ]
+  },
+  {
+   "centroid": [
+    -85.3857829,
+    45.19641
+   ]
+  },
+  {
+   "centroid": [
+    -85.3194037,
+    45.1894522
+   ]
+  },
+  {
+   "centroid": [
+    -85.3197575,
+    45.1897414
+   ]
+  },
+  {
+   "centroid": [
+    -85.3195858,
+    45.1882745
+   ]
+  }
+ ],
+ "where": "1=1"
+}

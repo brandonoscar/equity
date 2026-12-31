@@ -1,0 +1,33 @@
+source_id: oh.trumbull.delinquent_taxes
+state: OH
+county_fips: "39155"   # Trumbull County (Warren, Niles)
+# Trumbull County GIS 'Tax Delinquent Parcels' (the county's ArcGIS server, layer
+# Parcels_20261119): 21,322 rows on 21,269 parcels with an unpaid prior-year balance on
+# 2026-12-23, each with the owner, prior-year tax and interest and the total due (7,149 owe
+# $1,000 or more). Ohio property tax is a lien on the parcel (ORC 323.11); a senior lien, not a
+# judgment. The list has no per-row date, so the date the layer is named for stands in.
+# parcel_id is the parcel id of oh.trumbull.parcels. Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://arcgisweb.co.trumbull.oh.us/server/rest/services/Hosted/Tax_Delinquent_Parcels/FeatureServer/2
+where: "total_due > 0"
+single_partition: true
+order_by: [objectid]
+select: [objectid, parcel_id, owner_name, charge_types, prior_yrs_tax, prior_yrs_interest,
+         total_tax, total_penalty___interest, total_due, district_name]
+listed_on: listed_on
+list_date: 2026-11-19
+date_field: listed_on
+uid: [parcel_id, objectid]     # 53 parcels are drawn as two shapes
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Trumbull County delinquent real estate tax
+amount: total_due
+parties:
+  - {role: debtor, name: owner_name}
+  - {role: creditor, const: Trumbull County Treasurer}
+parcel: {kind: pin, field: parcel_id, county_fips: "39155"}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=eae9689119f144cf9b814052ed594651
+  summary: "Trumbull County OH GIS department, public hosted feature service 'Tax Delinquent Parcels', free, no login, token or fee. No licenseInfo on the item; the county GIS hub's disclaimer (read 2026-12-23): 'as is', reference only, no redistribution, commercial-use or automated-access clause. arcgisweb.co.trumbull.oh.us/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

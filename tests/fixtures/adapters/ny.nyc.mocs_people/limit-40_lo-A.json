@@ -1,0 +1,343 @@
+{
+ "portal": "https://data.cityofnewyork.us",
+ "rows": [
+  {
+   "doing_business_start_date": "2024-08-19T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 14D68F",
+   "organization_name": "TESTOWNER FF436C LLC",
+   "person_name_first": "TESTOWNER 84E044",
+   "person_name_last": "TESTOWNER 02720E",
+   "relationship_type_code": "MCT"
+  },
+  {
+   "doing_business_start_date": "2024-08-19T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 4A479C",
+   "organization_name": "TESTOWNER FF436C LLC",
+   "person_name_first": "TESTOWNER 1F1B2B",
+   "person_name_last": "TESTOWNER EF3EB5",
+   "relationship_type_code": "MCT"
+  },
+  {
+   "doing_business_start_date": "2024-08-19T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 095BFB",
+   "organization_name": "TESTOWNER FF436C LLC",
+   "person_name_first": "TESTOWNER A801D9",
+   "person_name_last": "TESTOWNER A19046",
+   "person_name_middle": "TESTOWNER 58559F",
+   "relationship_type_code": "CEO"
+  },
+  {
+   "doing_business_start_date": "2024-08-19T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 095BFB",
+   "organization_name": "TESTOWNER FF436C LLC",
+   "person_name_first": "TESTOWNER A801D9",
+   "person_name_last": "TESTOWNER A19046",
+   "person_name_middle": "TESTOWNER 58559F",
+   "relationship_type_code": "OWN"
+  },
+  {
+   "doing_business_start_date": "2024-08-19T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 095BFB",
+   "organization_name": "TESTOWNER FF436C LLC",
+   "person_name_first": "TESTOWNER A801D9",
+   "person_name_last": "TESTOWNER A19046",
+   "person_name_middle": "TESTOWNER 58559F",
+   "relationship_type_code": "MCT"
+  },
+  {
+   "doing_business_start_date": "2024-08-19T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 22685E",
+   "organization_name": "TESTOWNER FF436C LLC",
+   "person_name_first": "TESTOWNER 3B4F5F",
+   "person_name_last": "TESTOWNER 75CD52",
+   "relationship_type_code": "MCT"
+  },
+  {
+   "doing_business_start_date": "2024-08-19T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 7E3865",
+   "organization_name": "TESTOWNER FF436C LLC",
+   "person_name_first": "TESTOWNER F6590C",
+   "person_name_last": "TESTOWNER 5B8164",
+   "relationship_type_code": "MCT"
+  },
+  {
+   "doing_business_start_date": "2022-12-01T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 416291",
+   "organization_name": "TESTOWNER 0F2297 LLC",
+   "person_name_first": "TESTOWNER 46AEA2",
+   "person_name_last": "TESTOWNER 1FDF4E",
+   "relationship_type_code": "COO"
+  },
+  {
+   "doing_business_start_date": "2022-12-01T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 416291",
+   "organization_name": "TESTOWNER 0F2297 LLC",
+   "person_name_first": "TESTOWNER 46AEA2",
+   "person_name_last": "TESTOWNER 1FDF4E",
+   "relationship_type_code": "OWN"
+  },
+  {
+   "doing_business_start_date": "2019-07-27T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER B38B65",
+   "organization_name": "TESTOWNER 3EEC25 LLC",
+   "person_name_first": "TESTOWNER 33DB85",
+   "person_name_last": "TESTOWNER 74C641",
+   "relationship_type_code": "OWN"
+  },
+  {
+   "doing_business_start_date": "2019-07-27T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER B38B65",
+   "organization_name": "TESTOWNER 3EEC25 LLC",
+   "person_name_first": "TESTOWNER 33DB85",
+   "person_name_last": "TESTOWNER 74C641",
+   "relationship_type_code": "MCT"
+  },
+  {
+   "doing_business_start_date": "2019-07-27T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER B38B65",
+   "organization_name": "TESTOWNER 3EEC25 LLC",
+   "person_name_first": "TESTOWNER 33DB85",
+   "person_name_last": "TESTOWNER 74C641",
+   "relationship_type_code": "CEO"
+  },
+  {
+   "doing_business_start_date": "2015-08-31T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER B38B65",
+   "organization_name": "TESTOWNER ED2893 LLC",
+   "person_name_first": "TESTOWNER 33DB85",
+   "person_name_last": "TESTOWNER 74C641",
+   "relationship_type_code": "MCT"
+  },
+  {
+   "doing_business_start_date": "2015-08-31T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER B38B65",
+   "organization_name": "TESTOWNER ED2893 LLC",
+   "person_name_first": "TESTOWNER 33DB85",
+   "person_name_last": "TESTOWNER 74C641",
+   "relationship_type_code": "CEO"
+  },
+  {
+   "doing_business_start_date": "2015-08-31T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER B38B65",
+   "organization_name": "TESTOWNER ED2893 LLC",
+   "person_name_first": "TESTOWNER 33DB85",
+   "person_name_last": "TESTOWNER 74C641",
+   "relationship_type_code": "OWN"
+  },
+  {
+   "doing_business_start_date": "2025-08-01T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 15DEA2",
+   "organization_name": "TESTOWNER B71255 INC",
+   "person_name_first": "TESTOWNER D7B907",
+   "person_name_last": "TESTOWNER 31A0D8",
+   "relationship_type_code": "OWN"
+  },
+  {
+   "doing_business_start_date": "2025-08-01T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 15DEA2",
+   "organization_name": "TESTOWNER B71255 INC",
+   "person_name_first": "TESTOWNER D7B907",
+   "person_name_last": "TESTOWNER 31A0D8",
+   "relationship_type_code": "CFO"
+  },
+  {
+   "doing_business_start_date": "2025-08-01T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 15DEA2",
+   "organization_name": "TESTOWNER B71255 INC",
+   "person_name_first": "TESTOWNER D7B907",
+   "person_name_last": "TESTOWNER 31A0D8",
+   "relationship_type_code": "MCT"
+  },
+  {
+   "doing_business_start_date": "2025-08-01T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 03A094",
+   "organization_name": "TESTOWNER B71255 INC",
+   "person_name_first": "TESTOWNER 221476",
+   "person_name_last": "TESTOWNER 31A0D8",
+   "person_name_middle": "TESTOWNER AF918A",
+   "person_name_suffix": "JR",
+   "relationship_type_code": "OWN"
+  },
+  {
+   "doing_business_start_date": "2025-08-01T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 03A094",
+   "organization_name": "TESTOWNER B71255 INC",
+   "person_name_first": "TESTOWNER 221476",
+   "person_name_last": "TESTOWNER 31A0D8",
+   "person_name_middle": "TESTOWNER AF918A",
+   "person_name_suffix": "JR",
+   "relationship_type_code": "CEO"
+  },
+  {
+   "doing_business_start_date": "2025-08-01T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 03A094",
+   "organization_name": "TESTOWNER B71255 INC",
+   "person_name_first": "TESTOWNER 221476",
+   "person_name_last": "TESTOWNER 31A0D8",
+   "person_name_middle": "TESTOWNER AF918A",
+   "person_name_suffix": "JR",
+   "relationship_type_code": "MCT"
+  },
+  {
+   "doing_business_start_date": "2018-11-29T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 660B14",
+   "organization_name": "TESTOWNER 5F419A INC",
+   "person_name_first": "TESTOWNER 58F412",
+   "person_name_last": "TESTOWNER B8E134",
+   "person_name_middle": "TESTOWNER D4D94D",
+   "relationship_type_code": "COO"
+  },
+  {
+   "doing_business_start_date": "2019-04-26T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 660B14",
+   "organization_name": "TESTOWNER 5F419A INC",
+   "person_name_first": "TESTOWNER 58F412",
+   "person_name_last": "TESTOWNER B8E134",
+   "person_name_middle": "TESTOWNER D4D94D",
+   "relationship_type_code": "CFO"
+  },
+  {
+   "doing_business_start_date": "2018-03-01T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 660B14",
+   "organization_name": "TESTOWNER 5F419A INC",
+   "person_name_first": "TESTOWNER 58F412",
+   "person_name_last": "TESTOWNER B8E134",
+   "person_name_middle": "TESTOWNER D4D94D",
+   "relationship_type_code": "OWN"
+  },
+  {
+   "doing_business_start_date": "2019-04-26T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 1A3CD3",
+   "organization_name": "TESTOWNER 5F419A INC",
+   "person_name_first": "TESTOWNER 1C8828",
+   "person_name_last": "TESTOWNER 507A7D",
+   "relationship_type_code": "MCT"
+  },
+  {
+   "doing_business_start_date": "2019-04-26T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER FE61F7",
+   "organization_name": "TESTOWNER 5F419A INC",
+   "person_name_first": "TESTOWNER 0EA4B1",
+   "person_name_last": "TESTOWNER B8E134",
+   "person_name_middle": "TESTOWNER D4D94D",
+   "relationship_type_code": "CEO"
+  },
+  {
+   "doing_business_start_date": "2019-04-26T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER FE61F7",
+   "organization_name": "TESTOWNER 5F419A INC",
+   "person_name_first": "TESTOWNER 0EA4B1",
+   "person_name_last": "TESTOWNER B8E134",
+   "person_name_middle": "TESTOWNER D4D94D",
+   "relationship_type_code": "OWN"
+  },
+  {
+   "doing_business_start_date": "2019-09-13T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 384BF1",
+   "organization_name": "TESTOWNER 5F419A INC",
+   "person_name_first": "TESTOWNER 9CBBAF",
+   "person_name_last": "TESTOWNER B8E134",
+   "person_name_middle": "TESTOWNER ABEF39",
+   "relationship_type_code": "COO"
+  },
+  {
+   "doing_business_start_date": "2019-04-26T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 384BF1",
+   "organization_name": "TESTOWNER 5F419A INC",
+   "person_name_first": "TESTOWNER 9CBBAF",
+   "person_name_last": "TESTOWNER B8E134",
+   "person_name_middle": "TESTOWNER ABEF39",
+   "relationship_type_code": "MCT"
+  },
+  {
+   "doing_business_start_date": "2021-04-01T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 384BF1",
+   "organization_name": "TESTOWNER 5F419A INC",
+   "person_name_first": "TESTOWNER 9CBBAF",
+   "person_name_last": "TESTOWNER B8E134",
+   "person_name_middle": "TESTOWNER ABEF39",
+   "relationship_type_code": "OWN"
+  },
+  {
+   "doing_business_start_date": "2022-10-24T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 515351",
+   "organization_name": "TESTOWNER 4A3170 LLC",
+   "person_name_first": "TESTOWNER F4181A",
+   "person_name_last": "TESTOWNER 150F40",
+   "person_name_middle": "TESTOWNER 621148",
+   "relationship_type_code": "CEO"
+  },
+  {
+   "doing_business_start_date": "2022-10-24T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 5A914B",
+   "organization_name": "TESTOWNER 4A3170 LLC",
+   "person_name_first": "TESTOWNER 35456A",
+   "person_name_last": "TESTOWNER 65F446",
+   "relationship_type_code": "MLU"
+  },
+  {
+   "doing_business_start_date": "2022-10-24T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER B77314",
+   "organization_name": "TESTOWNER 4A3170 LLC",
+   "person_name_last": "TESTOWNER CC53CA LLC",
+   "relationship_type_code": "EWN"
+  },
+  {
+   "doing_business_start_date": "2022-10-24T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 0A2EA6",
+   "organization_name": "TESTOWNER 4A3170 LLC",
+   "person_name_last": "TESTOWNER CD5884 LLC",
+   "relationship_type_code": "EWN"
+  },
+  {
+   "doing_business_start_date": "2025-05-01T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 0AEB5E",
+   "organization_name": "TESTOWNER E8E69A CORP",
+   "person_name_first": "TESTOWNER BF0B50",
+   "person_name_last": "TESTOWNER AA037E",
+   "relationship_type_code": "CEO"
+  },
+  {
+   "doing_business_start_date": "2025-05-01T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER AC4CAA",
+   "organization_name": "TESTOWNER E8E69A CORP",
+   "person_name_first": "TESTOWNER B92B67",
+   "person_name_last": "TESTOWNER 4F7B53",
+   "relationship_type_code": "CFO"
+  },
+  {
+   "doing_business_start_date": "2025-05-01T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER AC4CAA",
+   "organization_name": "TESTOWNER E8E69A CORP",
+   "person_name_first": "TESTOWNER B92B67",
+   "person_name_last": "TESTOWNER 4F7B53",
+   "relationship_type_code": "COO"
+  },
+  {
+   "doing_business_start_date": "2025-05-01T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER AC4CAA",
+   "organization_name": "TESTOWNER E8E69A CORP",
+   "person_name_first": "TESTOWNER B92B67",
+   "person_name_last": "TESTOWNER 4F7B53",
+   "relationship_type_code": "MCT"
+  },
+  {
+   "doing_business_start_date": "2025-05-01T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER C16F2C",
+   "organization_name": "TESTOWNER E8E69A CORP",
+   "person_name_first": "TESTOWNER 780969",
+   "person_name_last": "TESTOWNER 620D9D",
+   "relationship_type_code": "MCT"
+  },
+  {
+   "doing_business_start_date": "2025-05-31T00:00:00.000",
+   "mocs_peopleid": "TESTOWNER 521A83",
+   "organization_name": "TESTOWNER 1C4EE6 LLC",
+   "person_name_first": "TESTOWNER A16567",
+   "person_name_last": "TESTOWNER 53C34D",
+   "person_name_middle": "TESTOWNER 621148",
+   "relationship_type_code": "MCT"
+  }
+ ],
+ "where": "organization_name >= 'A'"
+}

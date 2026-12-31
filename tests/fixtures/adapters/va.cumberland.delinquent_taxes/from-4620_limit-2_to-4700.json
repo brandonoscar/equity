@@ -1,0 +1,40 @@
+{
+ "rows": [
+  {
+   "account": "4626",
+   "balance": "41.74",
+   "current_owner": "TESTOWNER 980033 LLC",
+   "department": "RE",
+   "description": "TESTOWNER 463B4A",
+   "due_date": "2025-06-16",
+   "map_number": "110AW2 5",
+   "owner": "TESTOWNER 4B852A LLC",
+   "parcel": "110AW2-5",
+   "sequence": "1",
+   "tax_year": "2025",
+   "ticket": "RE2025-1080-1",
+   "ticket_number": "1080"
+  },
+  {
+   "account": "4626",
+   "balance": "40.23",
+   "current_owner": "TESTOWNER 980033 LLC",
+   "department": "RE",
+   "description": "TESTOWNER 463B4A",
+   "due_date": "2025-11-17",
+   "map_number": "110AW2 5",
+   "owner": "TESTOWNER 4B852A LLC",
+   "parcel": "110AW2-5",
+   "sequence": "2",
+   "tax_year": "2025",
+   "ticket": "RE2025-1080-2",
+   "ticket_number": "1080"
+  }
+ ],
+ "search": {
+  "from": "4620",
+  "limit": "2",
+  "to": "4700"
+ },
+ "url": "https://eservices.cumberlandcounty.virginia.gov/applications"
+}

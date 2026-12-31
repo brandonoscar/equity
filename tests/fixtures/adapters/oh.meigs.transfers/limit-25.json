@@ -1,0 +1,231 @@
+{
+ "layer": "https://services.arcgis.com/izF1Oz3upCFoiHfD/arcgis/rest/services/HistoricalDeedReferences_Time_as_String/FeatureServer/0",
+ "rows": [
+  {
+   "ObjectId": 1,
+   "Page": "129",
+   "Parcel": "01-001-0001",
+   "Primary_": "TESTOWNER 1C975E",
+   "Secondary": "   ",
+   "TransferDate": "11/19/2012",
+   "VolumeNo": "337"
+  },
+  {
+   "ObjectId": 2,
+   "Page": "132",
+   "Parcel": "01-001-0001",
+   "Primary_": "TESTOWNER 0A9901",
+   "Secondary": "   ",
+   "TransferDate": "11/19/2012",
+   "VolumeNo": "337"
+  },
+  {
+   "ObjectId": 3,
+   "Page": "349",
+   "Parcel": "01-001-0001",
+   "Primary_": "TESTOWNER EAFFBB",
+   "Secondary": "   ",
+   "TransferDate": "3/28/2002",
+   "VolumeNo": "144"
+  },
+  {
+   "ObjectId": 4,
+   "Page": "1",
+   "Parcel": "01-001-0001",
+   "Primary_": "TESTOWNER EAFFBB",
+   "Secondary": "   ",
+   "TransferDate": "7/14/1997",
+   "VolumeNo": "54"
+  },
+  {
+   "ObjectId": 5,
+   "Page": "269",
+   "Parcel": "01-001-0001",
+   "Primary_": "TESTOWNER 158297",
+   "Secondary": "TESTOWNER B2DC36",
+   "TransferDate": "5/2/1997",
+   "VolumeNo": "51"
+  },
+  {
+   "ObjectId": 6,
+   "Page": "561",
+   "Parcel": "01-001-0001",
+   "Primary_": "TESTOWNER 158297",
+   "Secondary": "TESTOWNER B2DC36",
+   "TransferDate": "6/7/1995",
+   "VolumeNo": "21"
+  },
+  {
+   "ObjectId": 7,
+   "Page": "709",
+   "Parcel": "01-001-0001",
+   "Primary_": "TESTOWNER 4EDB5C",
+   "Secondary": "   ",
+   "TransferDate": "5/30/1990",
+   "VolumeNo": "318"
+  },
+  {
+   "ObjectId": 8,
+   "Page": "457",
+   "Parcel": "01-001-0001",
+   "Primary_": "TESTOWNER 4EDB5C",
+   "Secondary": "   ",
+   "TransferDate": "11/8/1982",
+   "VolumeNo": "287"
+  },
+  {
+   "ObjectId": 9,
+   "Page": "86",
+   "Parcel": "01-001-0001",
+   "Primary_": "TESTOWNER 5728D6",
+   "Secondary": "   ",
+   "TransferDate": "6/15/1936",
+   "VolumeNo": "142"
+  },
+  {
+   "ObjectId": 10,
+   "Page": "685",
+   "Parcel": "01-001-0002",
+   "Primary_": "TESTOWNER D60FAD",
+   "Secondary": "TESTOWNER 98D3E9",
+   "TransferDate": "10/20/1997",
+   "VolumeNo": "57"
+  },
+  {
+   "ObjectId": 11,
+   "Page": "319",
+   "Parcel": "01-001-0002",
+   "Primary_": "TESTOWNER F627B2",
+   "Secondary": "   ",
+   "TransferDate": "11/9/1995",
+   "VolumeNo": "28"
+  },
+  {
+   "ObjectId": 12,
+   "Page": "319",
+   "Parcel": "01-001-0002",
+   "Primary_": "TESTOWNER F627B2",
+   "Secondary": "TESTOWNER 8A7E66",
+   "TransferDate": "5/9/1980",
+   "VolumeNo": "28"
+  },
+  {
+   "ObjectId": 13,
+   "Page": "647",
+   "Parcel": "01-001-0002",
+   "Primary_": "TESTOWNER F627B2",
+   "Secondary": "   ",
+   "TransferDate": "2/27/1945",
+   "VolumeNo": "152"
+  },
+  {
+   "ObjectId": 14,
+   "Page": "604",
+   "Parcel": "01-001-0003",
+   "Primary_": "TESTOWNER 50C840",
+   "Secondary": "TESTOWNER 8EC805",
+   "TransferDate": "11/23/2010",
+   "VolumeNo": "305"
+  },
+  {
+   "ObjectId": 15,
+   "Page": "843",
+   "Parcel": "01-001-0003",
+   "Primary_": "TESTOWNER F483D7",
+   "Secondary": "   ",
+   "TransferDate": "11/15/1994",
+   "VolumeNo": "14"
+  },
+  {
+   "ObjectId": 16,
+   "Page": "327",
+   "Parcel": "01-001-0003",
+   "Primary_": "TESTOWNER F483D7",
+   "Secondary": "TESTOWNER 8FBFEC",
+   "TransferDate": "12/28/1989",
+   "VolumeNo": "317"
+  },
+  {
+   "ObjectId": 17,
+   "Page": "789",
+   "Parcel": "01-001-0003",
+   "Primary_": "TESTOWNER 9FEA8D",
+   "Secondary": "   ",
+   "TransferDate": "8/23/1988",
+   "VolumeNo": "310"
+  },
+  {
+   "ObjectId": 18,
+   "Page": "373",
+   "Parcel": "01-001-0003",
+   "Primary_": "TESTOWNER ABF2D2",
+   "Secondary": "   ",
+   "TransferDate": "1/9/1975",
+   "VolumeNo": "259"
+  },
+  {
+   "ObjectId": 19,
+   "Page": "671",
+   "Parcel": "01-001-0004",
+   "Primary_": "TESTOWNER 7DB68F",
+   "Secondary": "   ",
+   "TransferDate": "8/13/2004",
+   "VolumeNo": "197"
+  },
+  {
+   "ObjectId": 20,
+   "Page": "881",
+   "Parcel": "01-001-0004",
+   "Primary_": "TESTOWNER 9AE2FB",
+   "Secondary": "   ",
+   "TransferDate": "7/1/2004",
+   "VolumeNo": "194"
+  },
+  {
+   "ObjectId": 21,
+   "Page": "415",
+   "Parcel": "01-001-0004",
+   "Primary_": "TESTOWNER 9AE2FB",
+   "Secondary": "   ",
+   "TransferDate": "4/1/2004",
+   "VolumeNo": "189"
+  },
+  {
+   "ObjectId": 22,
+   "Page": "911",
+   "Parcel": "01-001-0004",
+   "Primary_": "TESTOWNER 0711B7",
+   "Secondary": "   ",
+   "TransferDate": "12/30/2001",
+   "VolumeNo": "138"
+  },
+  {
+   "ObjectId": 23,
+   "Page": "161",
+   "Parcel": "01-001-0004",
+   "Primary_": "TESTOWNER 0711B7",
+   "Secondary": "   ",
+   "TransferDate": "3/29/1976",
+   "VolumeNo": "263"
+  },
+  {
+   "ObjectId": 24,
+   "Page": "403",
+   "Parcel": "01-001-0004",
+   "Primary_": "TESTOWNER 0711B7",
+   "Secondary": "   ",
+   "TransferDate": "7/17/1972",
+   "VolumeNo": "250"
+  },
+  {
+   "ObjectId": 25,
+   "Page": "385",
+   "Parcel": "01-001-0004",
+   "Primary_": "TESTOWNER 0711B7",
+   "Secondary": "   ",
+   "TransferDate": "5/8/1972",
+   "VolumeNo": "260"
+  }
+ ],
+ "where": "1=1"
+}

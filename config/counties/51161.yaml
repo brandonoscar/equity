@@ -16,7 +16,7 @@ fields:
   owner2: Owner2_LastAndFirst
   mail_line1: MailingAddressLine1
   mail_zip: MailingAddressZipCode
-  situs_line1: Address_String    # '8249 Williamson Rd'
+  situs_line1: Address_String    # '100 Test Rd'
   situs_city: Zip_City
   situs_state: State
   situs_zip: Zip_Code

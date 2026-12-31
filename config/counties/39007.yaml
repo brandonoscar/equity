@@ -1,0 +1,30 @@
+source_id: oh.ashtabula.parcels
+state: OH
+# Ashtabula County (OH) Auditor's parcels with the tax mailing address, the layer behind the county's
+# mail label app (74,012 rows with an owner on 2026-12-23; mailing data of 2026-01-30): owner, mailing
+# address, site address, land use code (no values). Owners who bought after January 2026 are not in
+# it. Ohio's statewide layer (oh.statewide.parcels) has no owner names.
+layer_url: https://services3.arcgis.com/LbREO35fKGJZptlq/arcgis/rest/services/Tax_Mailing_Parcels/FeatureServer/0
+filter: "PIN_NO_DAS > ' ' AND Owner_Name > ' '"
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "007"}
+fields:
+  parcel_id: PIN_NO_DAS      # '010030000600'
+  owner1: Owner_Name
+  mail_line1: MADDR1         # MAIL2 is a second owner name, not an address line
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip_Code
+  situs_line1: Location_A
+  land_use_code: Landuse_Co
+extra_pii: [Name_1, MAIL2, MADDR2, Grantor, Granted_To, Tax_Name, Tax_Addres]
+value_basis: "No value fields in this layer. Mortgage_C (a code on 19,644 rows for the company that is sent the tax bill) has no published code list and is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a7affca26f0f4b2b9b5b6a90ba2d1c21
+  summary: "Ashtabula County (OH) Auditor GIS ArcGIS Online organization, item 'Tax Mailing Parcels', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

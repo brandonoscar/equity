@@ -1,0 +1,31 @@
+source_id: nc.craven.property_sales
+state: NC
+county_fips: "37049"
+# Craven County NC sales history ('Current Year Sales' of the county's download service, which in
+# fact holds every recorded transfer; 195,585 rows on 2026-12-23): sale date, deed book and page,
+# up to two sellers and two buyers, and the price (0 = none recorded). One DEED instrument per
+# parcel, date and deed, linked to 37049-<STPRIO>: the nc.craven.parcels key (PID). STSTYP (the
+# assessor's sale type) is kept as doc_type_raw.
+api: arcgis
+layer_url: https://gis.cravencountync.gov/arcgis/rest/services/DownloadLayers/MapServer/27
+where: "SALE_DATE >= DATE '1901-01-01' AND SALE_DATE <= CURRENT_TIMESTAMP"
+single_partition: true   # a deed listed twice far apart in the table must merge
+order_by: [STREFN]
+select: [STREFN, STPRIO, SALE_DATE, STBOOK, STPAGE, STSNM1, STSNM2, STBNM1, STBNM2, STPRIC, STSTYP]
+date_field: SALE_DATE
+uid: [STPRIO, SALE_DATE, STBOOK, STPAGE]
+doc_type: DEED
+doc_type_raw: {field: STSTYP}
+consideration: STPRIC
+parties:
+  - {role: grantor, name: [STSNM1]}
+  - {role: grantor, name: [STSNM2]}
+  - {role: grantee, name: [STBNM1]}
+  - {role: grantee, name: [STBNM2]}
+parcel: {kind: pin, field: STPRIO, county_fips: "37049"}   # = nc.craven.parcels parcel_id (PID)
+terms:
+  url: https://gis.cravencountync.gov/downloads
+  summary: "Craven County GIS's own ArcGIS server (gis.cravencountync.gov), the service behind its public downloads page, which offers the same layers as free county-wide shapefiles and says 'For ArcGIS Pro users, it is recommended to add this data directly to your project via the REST Service URL.' No login, token or fee. Downloads-page disclaimer (read 2026-12-22): no warranty of accuracy, timeliness, completeness or fitness; no liability for errors or for decisions made in reliance; services may be modified or removed at will. No resale, redistribution, commercial-use or mailing-list clause. gis.cravencountync.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

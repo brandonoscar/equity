@@ -1,0 +1,26 @@
+source_id: il.massac.parcels
+state: IL
+# Massac County (IL) ownership parcels with the assessment roll joined, as published by Sidwell
+# for the county on Sidwell's Portico ArcGIS Enterprise (portico.sidwellco.com, hosted service
+# 'MassacIL_Parcel', layer 'OwnershipParcels'; 10,826 rows on 2026-12-18, synced 2026-12-17;
+# ownername on 10,598): owner name only.
+# owneraddress is a multi-line block (care-of or name lines, street, 'CITY, ST  ZIP') and
+# sitelocation is 'STREET CITY, ST ZIP' with no comma after the street; the adapter splits
+# neither reliably, so neither is mapped rather than stored as a garbled street line.
+layer_url: https://portico.sidwellco.com/server/rest/services/Hosted/MassacIL_Parcel/FeatureServer/0
+order_by: objectid
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "127"}
+fields:
+  parcel_id: name   # 10-digit PIN (parcelnumber is the dashed form)
+  owner1: ownername
+  land_use_code: propertyuse
+value_basis: "No value field with a roll year: landlot, farmland, farmbuilding and building (text) are present, with no total column and no roll-year field, so no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://portico.sidwellco.com/portal/home/item.html?id=39c1bd3fbdad42f3886c6228018e7d7c
+  summary: "Public hosted feature service on Sidwell's Portico ArcGIS Enterprise (item 'MassacIL_Parcel', owner sidwelleditor_portico, 'Sidwell Leviathan Sync' from the county roll), no login, token or fee. Item licenseInfo, accessInformation empty (read 2026-12-18). The Sidwell-built Illinois county parcel sites' disclaimer: 'The data on this website is provided as is without warranty of accuracy, timeliness or completeness ... The Sidwell Company and ... County, IL make no warranties of merchantability or fitness ... No liability is assumed for this data.' No licence, redistribution, commercial-use or consent clause. portico.sidwellco.com/robots.txt answers HTTP 404 (RFC 9309: no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,37 @@
+source_id: tn.rutherford.cama
+state: TN
+# Rutherford County TN Assessor table published by Rutherford County GIS (142,738 rows, 138,588
+# PropertyIDs on 2026-12-24, updated 2026-12-23): owners, mailing address, values. Same
+# PropertyID as tn.rutherford.parcels, the City of Murfreesboro's copy, with 15,861 accounts
+# that copy lacks: 11,000 townhouses and condominiums, which have no lot of their own on the
+# map. Repeated rows of one PropertyID are identical. No geometry or zoning (the copy has both).
+layer_url: https://services.arcgis.com/36I6IHIdr660pAyH/arcgis/rest/services/GISCamaCurrentYear/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 1.0
+county: {constant: "149"}
+fields:
+  parcel_id: PropertyID
+  owner1: Owner1
+  owner2: Owner2
+  mail_line1: MailingAddress
+  mail_line2: MailingAddress2
+  mail_city: MailingCity
+  mail_state: MailingState
+  mail_zip: MailingZipCode
+  situs_line1: FormattedLocation
+  situs_city: LocationCity
+  situs_zip: LocationZip
+  land_use_desc: AccountType   # '00 - Residential'
+  land_value: TotalLandValue
+  bldg_value: TotalBuildingValue
+  total_value: TotalValue
+  assessed_value: TotalAssessedValue
+  tax_year: YearID
+value_basis: "TotalLandValue/TotalBuildingValue/TotalValue = appraised values, TotalAssessedValue = assessed value (25% residential in TN), for YearID (2027 on 2026-12-24, the county's working roll). Owner3 is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=1c62dd112dcc477d9057ae9095742409
+  summary: "Rutherford County GIS ArcGIS Online item 'GISCamaCurrentYear' ('Gis Cama data updated 12/23/2026.'), public, no login, token or fee. licenseInfo, accessInformation and description are empty (read 2026-12-24): no use, resale or redistribution clause. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

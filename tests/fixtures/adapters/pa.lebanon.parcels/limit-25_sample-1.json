@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "CITY": "FREDERICKSBURG",
+   "MAILING_AD": "TESTOWNER 131E29",
+   "MAP_NUMBER": "33-2315794-437480-0000",
+   "OBJECTID": 1,
+   "OWNER": "TESTOWNER 8E65B2",
+   "SITUS_ADDR": "TESTOWNER 286E37",
+   "STATE": "PA",
+   "TOTAL_ASSE": 161900,
+   "ZIP_CODE": "17026-9437"
+  },
+  {
+   "CITY": "JONESTOWN",
+   "MAILING_AD": "TESTOWNER 5A38C4",
+   "MAP_NUMBER": "20-2310939-434055-0000",
+   "OBJECTID": 2,
+   "OWNER": "TESTOWNER 2E5722",
+   "SITUS_ADDR": "TESTOWNER E29201",
+   "STATE": "PA",
+   "TOTAL_ASSE": 613700,
+   "ZIP_CODE": "17038-8130"
+  },
+  {
+   "CITY": "YORK",
+   "MAILING_AD": "TESTOWNER 5815DF",
+   "MAP_NUMBER": "33-2318512-436743-0000",
+   "OBJECTID": 3,
+   "OWNER": "TESTOWNER 838F17",
+   "SITUS_ADDR": "TESTOWNER C53B05",
+   "STATE": "PA",
+   "TOTAL_ASSE": 86100,
+   "ZIP_CODE": "17404-1352"
+  },
+  {
+   "CITY": "PINE GROVE",
+   "MAILING_AD": "TESTOWNER 2DAA2E",
+   "MAP_NUMBER": "33-2318061-436739-0000",
+   "OBJECTID": 4,
+   "OWNER": "TESTOWNER 6BF4AD",
+   "SITUS_ADDR": "TESTOWNER 11420A",
+   "STATE": "PA",
+   "TOTAL_ASSE": 196400,
+   "ZIP_CODE": "17963-9604"
+  },
+  {
+   "CITY": "PINE GROVE",
+   "MAILING_AD": "TESTOWNER 6E6480",
+   "MAP_NUMBER": "33-2318295-436415-0000",
+   "OBJECTID": 5,
+   "OWNER": "TESTOWNER 14BCE7",
+   "SITUS_ADDR": "TESTOWNER FCFF7F",
+   "STATE": "PA",
+   "TOTAL_ASSE": 251900,
+   "ZIP_CODE": "17963-9604"
+  },
+  {
+   "CITY": "PINE GROVE",
+   "MAILING_AD": "TESTOWNER C709F0",
+   "MAP_NUMBER": "33-2318534-436420-0000",
+   "OBJECTID": 6,
+   "OWNER": "TESTOWNER B560FD",
+   "SITUS_ADDR": "TESTOWNER 77F208",
+   "STATE": "PA",
+   "TOTAL_ASSE": 198600,
+   "ZIP_CODE": "17963-9603"
+  },
+  {
+   "CITY": "JONESTOWN",
+   "MAILING_AD": "TESTOWNER 84ED35",
+   "MAP_NUMBER": "33-2317425-435834-0000",
+   "OBJECTID": 7,
+   "OWNER": "TESTOWNER FB6403",
+   "SITUS_ADDR": "TESTOWNER 1D9306",
+   "STATE": "PA",
+   "TOTAL_ASSE": 131200,
+   "ZIP_CODE": "17038-8217"
+  },
+  {
+   "CITY": "PINE GROVE",
+   "MAILING_AD": "TESTOWNER 9F8C61",
+   "MAP_NUMBER": "33-2318419-436228-0000",
+   "OBJECTID": 8,
+   "OWNER": "TESTOWNER 8C1C72",
+   "SITUS_ADDR": "TESTOWNER 7B073D",
+   "STATE": "PA",
+   "TOTAL_ASSE": 208400,
+   "ZIP_CODE": "17963-9603"
+  },
+  {
+   "CITY": "PINE GROVE",
+   "MAILING_AD": "TESTOWNER F3096A",
+   "MAP_NUMBER": "33-2318245-436080-0000",
+   "OBJECTID": 9,
+   "OWNER": "TESTOWNER 4876A4",
+   "SITUS_ADDR": "TESTOWNER D5610E",
+   "STATE": "PA",
+   "TOTAL_ASSE": 156200,
+   "ZIP_CODE": "17963-9603"
+  },
+  {
+   "CITY": "PINE GROVE",
+   "MAILING_AD": "TESTOWNER 88A5B0",
+   "MAP_NUMBER": "33-2317828-435875-0000",
+   "OBJECTID": 10,
+   "OWNER": "TESTOWNER 2305AB",
+   "SITUS_ADDR": "TESTOWNER 5569E1",
+   "STATE": "PA",
+   "TOTAL_ASSE": 241000,
+   "ZIP_CODE": "17963-9604"
+  },
+  {
+   "CITY": "PINE GROVE",
+   "MAILING_AD": "TESTOWNER 832B7C",
+   "MAP_NUMBER": "33-2317143-435517-0000",
+   "OBJECTID": 11,
+   "OWNER": "TESTOWNER A6CF33",
+   "SITUS_ADDR": "TESTOWNER 828BFC",
+   "STATE": "PA",
+   "TOTAL_ASSE": 335900,
+   "ZIP_CODE": "17963-9604"
+  },
+  {
+   "CITY": "JONESTOWN",
+   "MAILING_AD": "TESTOWNER 5A38C4",
+   "MAP_NUMBER": "20-2309766-435442-0000",
+   "OBJECTID": 12,
+   "OWNER": "TESTOWNER 2E5722",
+   "SITUS_ADDR": "TESTOWNER 4C4A13",
+   "STATE": "PA",
+   "TOTAL_ASSE": 58600,
+   "ZIP_CODE": "17038-8130"
+  },
+  {
+   "CITY": "PINE GROVE",
+   "MAILING_AD": "TESTOWNER C797F6",
+   "MAP_NUMBER": "33-2317660-435657-0000",
+   "OBJECTID": 13,
+   "OWNER": "TESTOWNER 7C48E1",
+   "SITUS_ADDR": "TESTOWNER 53479B",
+   "STATE": "PA",
+   "TOTAL_ASSE": 246400,
+   "ZIP_CODE": "17963-9604"
+  },
+  {
+   "CITY": "PINE GROVE",
+   "MAILING_AD": "TESTOWNER 28D85A",
+   "MAP_NUMBER": "33-2318229-435556-0000",
+   "OBJECTID": 14,
+   "OWNER": "TESTOWNER A7C214",
+   "SITUS_ADDR": "TESTOWNER D90E25",
+   "STATE": "PA",
+   "TOTAL_ASSE": 138300,
+   "ZIP_CODE": "17963-9603"
+  },
+  {
+   "CITY": "PINE GROVE",
+   "MAILING_AD": "TESTOWNER C30902",
+   "MAP_NUMBER": "33-2317123-435364-0000",
+   "OBJECTID": 15,
+   "OWNER": "TESTOWNER C2D862",
+   "SITUS_ADDR": "TESTOWNER 401A16",
+   "STATE": "PA",
+   "TOTAL_ASSE": 130900,
+   "ZIP_CODE": "17963-9604"
+  },
+  {
+   "CITY": "CARMEL",
+   "MAILING_AD": "TESTOWNER FDF2AC",
+   "MAP_NUMBER": "33-2313216-433275-0000",
+   "OBJECTID": 16,
+   "OWNER": "TESTOWNER 30786D LLC",
+   "SITUS_ADDR": "TESTOWNER 9273A3",
+   "STATE": "CA",
+   "TOTAL_ASSE": 479700,
+   "ZIP_CODE": "93923-8438"
+  },
+  {
+   "CITY": "PINE GROVE",
+   "MAILING_AD": "TESTOWNER 2167B9",
+   "MAP_NUMBER": "33-2314279-434127-0000",
+   "OBJECTID": 17,
+   "OWNER": "TESTOWNER 50B2E3",
+   "SITUS_ADDR": "TESTOWNER E0AB08",
+   "STATE": "PA",
+   "TOTAL_ASSE": 253900,
+   "ZIP_CODE": "17963-9607"
+  },
+  {
+   "CITY": "MIDDLETOWN",
+   "MAILING_AD": "TESTOWNER F95AF2",
+   "MAP_NUMBER": "20-2309812-434762-0000",
+   "OBJECTID": 18,
+   "OWNER": "TESTOWNER D58ACA",
+   "SITUS_ADDR": "TESTOWNER 4C4A13",
+   "STATE": "PA",
+   "TOTAL_ASSE": 23700,
+   "ZIP_CODE": "17057-0000"
+  },
+  {
+   "CITY": "JONESTOWN",
+   "MAILING_AD": "TESTOWNER DD5099",
+   "MAP_NUMBER": "20-2310338-433953-0000",
+   "OBJECTID": 19,
+   "OWNER": "TESTOWNER 6C2A7C",
+   "SITUS_ADDR": "TESTOWNER 1C696B",
+   "STATE": "PA",
+   "TOTAL_ASSE": 180300,
+   "ZIP_CODE": "17038-8130"
+  },
+  {
+   "CITY": "CARMEL",
+   "MAILING_AD": "TESTOWNER FDF2AC",
+   "MAP_NUMBER": "33-2312099-432649-0000",
+   "OBJECTID": 20,
+   "OWNER": "TESTOWNER 30786D LLC",
+   "SITUS_ADDR": "TESTOWNER 34FA0C",
+   "STATE": "CA",
+   "TOTAL_ASSE": 2909400,
+   "ZIP_CODE": "93923-8438"
+  },
+  {
+   "CITY": "PHILADELPHIA",
+   "MAILING_AD": "TESTOWNER EF7CAD",
+   "MAP_NUMBER": "19-2323809-433203-0000",
+   "OBJECTID": 21,
+   "OWNER": "TESTOWNER 005322",
+   "SITUS_ADDR": "TESTOWNER 6F5545",
+   "STATE": "PA",
+   "TOTAL_ASSE": 80000,
+   "ZIP_CODE": "19148-1245"
+  },
+  {
+   "CITY": "PINE GROVE",
+   "MAILING_AD": "TESTOWNER F6D49B",
+   "MAP_NUMBER": "19-2323017-433412-0000",
+   "OBJECTID": 22,
+   "OWNER": "TESTOWNER 5C7A6D",
+   "SITUS_ADDR": "TESTOWNER D06E2D",
+   "STATE": "PA",
+   "TOTAL_ASSE": 165300,
+   "ZIP_CODE": "17963-8405"
+  },
+  {
+   "CITY": "FREDERICKSBURG",
+   "MAILING_AD": "TESTOWNER 5E1CBA",
+   "MAP_NUMBER": "19-2321240-432602-0000",
+   "OBJECTID": 23,
+   "OWNER": "TESTOWNER 8D2A9B",
+   "SITUS_ADDR": "TESTOWNER 1E40D0",
+   "STATE": "PA",
+   "TOTAL_ASSE": 111700,
+   "ZIP_CODE": "17026-9547"
+  },
+  {
+   "CITY": "JONESTOWN",
+   "MAILING_AD": "TESTOWNER 7B653F",
+   "MAP_NUMBER": "20-2310509-432896-0000",
+   "OBJECTID": 24,
+   "OWNER": "TESTOWNER 9F8620",
+   "SITUS_ADDR": "TESTOWNER 17BD36",
+   "STATE": "PA",
+   "TOTAL_ASSE": 99900,
+   "ZIP_CODE": "17038-8130"
+  },
+  {
+   "CITY": "JONESTOWN",
+   "MAILING_AD": "TESTOWNER A91E96",
+   "MAP_NUMBER": "20-2310395-432881-0000",
+   "OBJECTID": 25,
+   "OWNER": "TESTOWNER 60674F",
+   "SITUS_ADDR": "TESTOWNER 7129A7",
+   "STATE": "PA",
+   "TOTAL_ASSE": 182200,
+   "ZIP_CODE": "17038-8130"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/9TQ9L457YNtHSPdi/arcgis/rest/services/LebCoTaxParcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -76.5007555,
+    40.5270724
+   ]
+  },
+  {
+   "centroid": [
+    -76.5171545,
+    40.5220674
+   ]
+  },
+  {
+   "centroid": [
+    -76.4914874,
+    40.5256264
+   ]
+  },
+  {
+   "centroid": [
+    -76.4922107,
+    40.525314
+   ]
+  },
+  {
+   "centroid": [
+    -76.4917292,
+    40.5247207
+   ]
+  },
+  {
+   "centroid": [
+    -76.490453,
+    40.5246281
+   ]
+  },
+  {
+   "centroid": [
+    -76.4949711,
+    40.5236455
+   ]
+  },
+  {
+   "centroid": [
+    -76.4911868,
+    40.5239782
+   ]
+  },
+  {
+   "centroid": [
+    -76.4910429,
+    40.5232524
+   ]
+  },
+  {
+   "centroid": [
+    -76.4934941,
+    40.5229959
+   ]
+  },
+  {
+   "centroid": [
+    -76.496344,
+    40.5220643
+   ]
+  },
+  {
+   "centroid": [
+    -76.5225245,
+    40.5222633
+   ]
+  },
+  {
+   "centroid": [
+    -76.4942569,
+    40.5224248
+   ]
+  },
+  {
+   "centroid": [
+    -76.4920844,
+    40.522213
+   ]
+  },
+  {
+   "centroid": [
+    -76.4955358,
+    40.5216274
+   ]
+  },
+  {
+   "centroid": [
+    -76.5105132,
+    40.5181312
+   ]
+  },
+  {
+   "centroid": [
+    -76.5068557,
+    40.5191707
+   ]
+  },
+  {
+   "centroid": [
+    -76.5223222,
+    40.52028
+   ]
+  },
+  {
+   "centroid": [
+    -76.5205008,
+    40.5181103
+   ]
+  },
+  {
+   "centroid": [
+    -76.5150118,
+    40.5153109
+   ]
+  },
+  {
+   "centroid": [
+    -76.4721431,
+    40.5155016
+   ]
+  },
+  {
+   "centroid": [
+    -76.474526,
+    40.5159709
+   ]
+  },
+  {
+   "centroid": [
+    -76.4814494,
+    40.5137892
+   ]
+  },
+  {
+   "centroid": [
+    -76.5200709,
+    40.5153079
+   ]
+  },
+  {
+   "centroid": [
+    -76.5203638,
+    40.5151072
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,33 @@
+{
+ "rows": [
+  {
+   "actual_value": "10800",
+   "amount_due": "1,173.95",
+   "city": "AURORA",
+   "owner": "TESTOWNER 004C00",
+   "pin": "032683058",
+   "prior_years": "",
+   "published": "2026-09-24",
+   "st": "CO",
+   "street": "TESTOWNER CBF548",
+   "tax_area": "",
+   "tax_year": "2025",
+   "zip": "80014"
+  },
+  {
+   "actual_value": "26479",
+   "amount_due": "2,603.27",
+   "city": "ENGLEWOOD",
+   "owner": "TESTOWNER 82B301",
+   "pin": "032707879",
+   "prior_years": "",
+   "published": "2026-09-24",
+   "st": "CO",
+   "street": "TESTOWNER 344174",
+   "tax_area": "",
+   "tax_year": "2025",
+   "zip": "80110"
+  }
+ ],
+ "url": "https://www.arapahoeco.gov/files/sharedassets/city/v/1/treasurer/documents/delinquent-tax-publications/2026/pp-publication-92426-final.pdf"
+}

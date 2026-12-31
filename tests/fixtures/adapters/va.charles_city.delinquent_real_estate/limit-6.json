@@ -1,0 +1,59 @@
+{
+ "rows": [
+  {
+   "description": "TESTOWNER 6CDA17",
+   "list_as_of": "2026-11-16",
+   "map": "25 5 C",
+   "name": "TESTOWNER CC589F",
+   "newest_year": "2026",
+   "oldest_year": "2026",
+   "total_due": "148.15"
+  },
+  {
+   "description": "TESTOWNER AA7AA6",
+   "list_as_of": "2026-11-16",
+   "map": "26 102",
+   "name": "TESTOWNER 649CDA",
+   "newest_year": "2026",
+   "oldest_year": "2014",
+   "total_due": "2,982.39"
+  },
+  {
+   "description": "TESTOWNER 689CAF",
+   "list_as_of": "2026-11-16",
+   "map": "13 23",
+   "name": "TESTOWNER EE42BE",
+   "newest_year": "2026",
+   "oldest_year": "2026",
+   "total_due": "155.75"
+  },
+  {
+   "description": "TESTOWNER 0A08D2",
+   "list_as_of": "2026-11-16",
+   "map": "13 65",
+   "name": "TESTOWNER 6EF149",
+   "newest_year": "2026",
+   "oldest_year": "2022",
+   "total_due": "3,547.39"
+  },
+  {
+   "description": "TESTOWNER 82D5E2",
+   "list_as_of": "2026-11-16",
+   "map": "9 17B",
+   "name": "TESTOWNER C74294",
+   "newest_year": "2026",
+   "oldest_year": "2024",
+   "total_due": "557.04"
+  },
+  {
+   "description": "TESTOWNER 82D5E2",
+   "list_as_of": "2026-11-16",
+   "map": "9 17A",
+   "name": "TESTOWNER 90228D",
+   "newest_year": "2026",
+   "oldest_year": "2022",
+   "total_due": "105.14"
+  }
+ ],
+ "url": "https://www.charlescityva.us/DocumentCenter/View/7015"
+}

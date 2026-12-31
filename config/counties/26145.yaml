@@ -1,0 +1,33 @@
+source_id: mi.saginaw.parcels
+state: MI
+# Saginaw County (MI) county parcels (ArcGIS Online item 'County Parcels', owner dhoff49, in the
+# org that publishes the Saginaw County aerials, commission districts, county drains and DDA
+# layers; layer County_Parcels_5_3_23, 97,157 rows on 2026-12-18, data last edited 2025-08-28;
+# ownername on 97,088, propstreetcombined on 97,027): owner, owner mailing address, property
+# address, class, assessed / SEV / capped / taxable value, principal residence exemption, last
+# sale and liber/page.
+layer_url: https://services3.arcgis.com/CmHnqlf5e6ltOCrY/arcgis/rest/services/County_Parcels/FeatureServer/1
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "145"}
+fields:
+  parcel_id: PIN         # '04-10-4-11-1111-700'
+  owner1: ownername
+  mail_line1: ownerstreetaddr
+  mail_city: ownercity
+  mail_state: ownerstate
+  mail_zip: ownerzip
+  situs_line1: propstreetcombined
+  situs_city: propcity
+  situs_state: propstate
+  situs_zip: propzip
+  land_use_code: propclass
+value_basis: "ass / mborsev (assessed and state equalized value), cap, tax and prevmborass / prevmbortax are present but the layer has no roll-year field and is a dated snapshot (layer name 'County_Parcels_5_3_23', last edited 2025-08-28; mborsev is filled on only 67,962 rows), so no values or tax_year are mapped and no assessment facts are emitted. homestead / MayPRE, the last sale, liberpage and Instrument (no recording date) and taxpaystreetaddr are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4b7a0a90ae5e4c62836ed0053177abfc
+  summary: "Saginaw County GIS ArcGIS Online org (item owner dhoff49; its public items include 2020_Saginaw_County_Aerials, Saginaw County Commission Districts, County Drains, County Sections and Saginaw County DDA Parcels) item 'County Parcels', snippet 'County Parcels', public hosted feature service, no login, token or fee. No description, licenseInfo or accessInformation (read 2026-12-18); no use restriction found. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

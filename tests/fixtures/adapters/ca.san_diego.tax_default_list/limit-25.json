@@ -1,0 +1,130 @@
+{
+ "rows": [
+  {
+   "amount": "229.41",
+   "apn": "101-110-2800",
+   "assessee": "TESTOWNER A20392"
+  },
+  {
+   "amount": "14,138.13",
+   "apn": "101-290-2900",
+   "assessee": "TESTOWNER 586C16"
+  },
+  {
+   "amount": "9,596.16",
+   "apn": "101-290-5800",
+   "assessee": "TESTOWNER 367C75"
+  },
+  {
+   "amount": "66,092.34",
+   "apn": "101-361-4800",
+   "assessee": "TESTOWNER 4EF094"
+  },
+  {
+   "amount": "14,795.30",
+   "apn": "101-430-1700",
+   "assessee": "TESTOWNER 63E5E2"
+  },
+  {
+   "amount": "13,155.30",
+   "apn": "101-430-2300",
+   "assessee": "TESTOWNER 0D6051"
+  },
+  {
+   "amount": "26,619.45",
+   "apn": "102-084-0300",
+   "assessee": "TESTOWNER 49BFFF"
+  },
+  {
+   "amount": "61,428.63",
+   "apn": "102-104-3100",
+   "assessee": ""
+  },
+  {
+   "amount": "7,379.45",
+   "apn": "102-430-4000",
+   "assessee": "TESTOWNER 2432EF"
+  },
+  {
+   "amount": "34,147.78",
+   "apn": "102-570-5000",
+   "assessee": "TESTOWNER 98B421"
+  },
+  {
+   "amount": "5,251.65",
+   "apn": "102-620-1900",
+   "assessee": ""
+  },
+  {
+   "amount": "1,041.79",
+   "apn": "102-620-2200",
+   "assessee": "TESTOWNER 30927C"
+  },
+  {
+   "amount": "3,618.01",
+   "apn": "103-113-1500",
+   "assessee": "TESTOWNER E1FEFB"
+  },
+  {
+   "amount": "16,808.87",
+   "apn": "103-161-2100",
+   "assessee": "TESTOWNER F8EA96"
+  },
+  {
+   "amount": "16,276.39",
+   "apn": "104-110-3100",
+   "assessee": "TESTOWNER 2C1321"
+  },
+  {
+   "amount": "32,141.88",
+   "apn": "104-330-2400",
+   "assessee": "TESTOWNER CE7EF8"
+  },
+  {
+   "amount": "5,078.00",
+   "apn": "104-331-0500",
+   "assessee": "TESTOWNER 32DCDF"
+  },
+  {
+   "amount": "6,338.17",
+   "apn": "104-380-1000",
+   "assessee": "TESTOWNER 57BC2A"
+  },
+  {
+   "amount": "3,041.22",
+   "apn": "105-075-6100",
+   "assessee": "TESTOWNER 04A590"
+  },
+  {
+   "amount": "3,479.84",
+   "apn": "105-263-0200",
+   "assessee": "TESTOWNER 31F891"
+  },
+  {
+   "amount": "4,008.75",
+   "apn": "105-263-1900",
+   "assessee": "TESTOWNER 8A6349"
+  },
+  {
+   "amount": "4,108.89",
+   "apn": "105-270-1200",
+   "assessee": "TESTOWNER D2E262"
+  },
+  {
+   "amount": "13,912.47",
+   "apn": "105-270-2600",
+   "assessee": "TESTOWNER 6E8258"
+  },
+  {
+   "amount": "4,373.48",
+   "apn": "105-370-0700",
+   "assessee": "TESTOWNER 25E727"
+  },
+  {
+   "amount": "1,393.84",
+   "apn": "105-421-0400",
+   "assessee": "TESTOWNER EC895D"
+  }
+ ],
+ "url": "https://www.sdttc.com/content/dam/ttc/docs/taxcollection/Notice-of-Property-Tax-Default-Delinquent-List-August-21-28-September-4-2026.pdf"
+}

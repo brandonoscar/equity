@@ -10,8 +10,8 @@ county_fips: "37147"   # Pitt County
 # and mailing address come from the county parcel table (PittParcelsPOD) by parcel number,
 # which keeps the leading zeros the bill table drops ('18359' -> '018359'). Unpaid NC property
 # tax is a lien on the parcel (G.S. 105-355); a senior lien, not a judgment. The bill's parcel
-# number is Pitt's own account key, not the NC OneMap PIN, so no parcel link is made; owners
-# are matched by name and address, as for Guilford.
+# number is Pitt's own account key; the parcel table's PinNum is the NC OneMap PIN, the parno of
+# nc.statewide.parcels.
 api: arcgis
 layer_url: https://gis.pittcountync.gov/gis/rest/services/PittOpenData/Tables/MapServer/9
 where: "(TRANSACTION_TYPE IS NULL OR TRANSACTION_TYPE = '') AND BILL_DUE_AMT NOT IN ('0', '0.00', '')"
@@ -28,13 +28,14 @@ enrich:
   key: ParcelNumber
   field: PARCEL_ID
   zfill: 6
-  columns: [OwnerName, OwnerAddress, CityStateZip]
+  columns: [OwnerName, OwnerAddress, CityStateZip, PinNum]
 parties:
   - role: debtor
     name: OwnerName
     address: {line1: OwnerAddress, csz: CityStateZip}
   - role: creditor
     const: Pitt County Tax Administration
+parcel: {kind: pin, field: PinNum, county_fips: "37147"}
 terms:
   url: https://apps.pittcountync.gov/apps/publicdataportal
   summary: "Pitt County, NC open data tables on the county's own ArcGIS server (gis.pittcountync.gov, robots.txt absent), free, no login; the public data portal offers the same delinquent tax download. Terms: accuracy disclaimers only (no license, commercial-use or redistribution restriction found)."

@@ -1,0 +1,358 @@
+{
+ "attributes": [
+  {
+   "ADD2": "TESTOWNER E28B5C",
+   "ADD3": "LYNCHBURG            SC29080",
+   "ADDR_SITE": null,
+   "OBJECTID": 419969,
+   "OWNERNAME": "TESTOWNER 6751EB",
+   "TMS": "00001-04-001"
+  },
+  {
+   "ADD2": "TESTOWNER 6A26AD",
+   "ADD3": "LAMAR                SC29069",
+   "ADDR_SITE": null,
+   "OBJECTID": 419970,
+   "OWNERNAME": "TESTOWNER 913353",
+   "TMS": "00001-04-002"
+  },
+  {
+   "ADD2": "TESTOWNER 90095F",
+   "ADD3": "LAMAR                SC29069",
+   "ADDR_SITE": null,
+   "OBJECTID": 419971,
+   "OWNERNAME": "TESTOWNER FD8A54",
+   "TMS": "00001-04-004"
+  },
+  {
+   "ADD2": "TESTOWNER 562DF6",
+   "ADD3": "LAMAR                SC29069",
+   "ADDR_SITE": null,
+   "OBJECTID": 419972,
+   "OWNERNAME": "TESTOWNER DA5DB4",
+   "TMS": "00001-04-005"
+  },
+  {
+   "ADD2": "TESTOWNER 6A26AD",
+   "ADD3": "LAMAR                SC29069",
+   "ADDR_SITE": null,
+   "OBJECTID": 419973,
+   "OWNERNAME": "TESTOWNER 913353",
+   "TMS": "00001-04-006"
+  },
+  {
+   "ADD2": "TESTOWNER 6A26AD",
+   "ADD3": "LAMAR                SC29069",
+   "ADDR_SITE": null,
+   "OBJECTID": 419974,
+   "OWNERNAME": "TESTOWNER 913353",
+   "TMS": "00001-04-007"
+  },
+  {
+   "ADD2": "TESTOWNER D1A1D9",
+   "ADD3": "FLORENCE             SC29501",
+   "ADDR_SITE": "TESTOWNER 2F907F",
+   "OBJECTID": 419975,
+   "OWNERNAME": "TESTOWNER 84A88B",
+   "TMS": "00002-04-001"
+  },
+  {
+   "ADD2": "TESTOWNER 9EA7EB",
+   "ADD3": "TIMMONSVILLE         SC29161",
+   "ADDR_SITE": "TESTOWNER B2D8E7",
+   "OBJECTID": 419976,
+   "OWNERNAME": "TESTOWNER 7DD1E4",
+   "TMS": "00002-04-002"
+  },
+  {
+   "ADD2": "TESTOWNER 40D27A",
+   "ADD3": "TIMMONSVILLE         SC29161",
+   "ADDR_SITE": "TESTOWNER 6DB4E7",
+   "OBJECTID": 419977,
+   "OWNERNAME": "TESTOWNER 3E78F5",
+   "TMS": "00002-04-004"
+  },
+  {
+   "ADD2": "TESTOWNER 7F79D5",
+   "ADD3": "TIMMONSVILLE         SC29161",
+   "ADDR_SITE": "TESTOWNER 072E70",
+   "OBJECTID": 419978,
+   "OWNERNAME": "TESTOWNER 076F2D",
+   "TMS": "00002-04-013"
+  },
+  {
+   "ADD2": "TESTOWNER 808E7E",
+   "ADD3": "LAMAR                SC29061",
+   "ADDR_SITE": null,
+   "OBJECTID": 419979,
+   "OWNERNAME": "TESTOWNER 4CADFB",
+   "TMS": "00002-04-016"
+  },
+  {
+   "ADD2": "TESTOWNER 6D39AD",
+   "ADD3": "TIMMONSVILLE         SC29161",
+   "ADDR_SITE": "TESTOWNER C9ED61",
+   "OBJECTID": 419980,
+   "OWNERNAME": "TESTOWNER 0F46E0",
+   "TMS": "00002-04-017"
+  },
+  {
+   "ADD2": "TESTOWNER 80EF89",
+   "ADD3": "TIMMONSVILLE         SC29161",
+   "ADDR_SITE": "TESTOWNER 0A1808",
+   "OBJECTID": 419981,
+   "OWNERNAME": "TESTOWNER 407085",
+   "TMS": "00002-04-020"
+  },
+  {
+   "ADD2": "TESTOWNER 6B92E8",
+   "ADD3": "TIMMONSVILLE         SC29161",
+   "ADDR_SITE": "TESTOWNER 76E999",
+   "OBJECTID": 419982,
+   "OWNERNAME": "TESTOWNER C422AC",
+   "TMS": "00002-04-024"
+  },
+  {
+   "ADD2": "TESTOWNER 78BDCA",
+   "ADD3": "FLORENCE             SC29501",
+   "ADDR_SITE": null,
+   "OBJECTID": 419983,
+   "OWNERNAME": "TESTOWNER 6D11CD",
+   "TMS": "00002-04-025"
+  },
+  {
+   "ADD2": "TESTOWNER 588DB7",
+   "ADD3": "TIMMONSVILLE         SC29161",
+   "ADDR_SITE": "TESTOWNER D192B0",
+   "OBJECTID": 419984,
+   "OWNERNAME": "TESTOWNER D0E279",
+   "TMS": "00002-04-026"
+  },
+  {
+   "ADD2": "TESTOWNER 237BE4",
+   "ADD3": "TIMMONSVILLE         SC29161",
+   "ADDR_SITE": "TESTOWNER EBD2B5",
+   "OBJECTID": 419985,
+   "OWNERNAME": "TESTOWNER 19EFF9",
+   "TMS": "00002-04-028"
+  },
+  {
+   "ADD2": "TESTOWNER 3272F4",
+   "ADD3": "TIMMONSVILLE         SC29161",
+   "ADDR_SITE": "TESTOWNER 43CE56",
+   "OBJECTID": 419986,
+   "OWNERNAME": "TESTOWNER 15D980",
+   "TMS": "00002-04-029"
+  },
+  {
+   "ADD2": "TESTOWNER FA1830",
+   "ADD3": "JACKSONVILLE         FL32202",
+   "ADDR_SITE": null,
+   "OBJECTID": 419987,
+   "OWNERNAME": "TESTOWNER 13B93A INC",
+   "TMS": "00002-04-030"
+  },
+  {
+   "ADD2": "TESTOWNER 20AA47",
+   "ADD3": "                       29161",
+   "ADDR_SITE": null,
+   "OBJECTID": 419988,
+   "OWNERNAME": "TESTOWNER C19A06",
+   "TMS": "00002-04-031"
+  },
+  {
+   "ADD2": "TESTOWNER 0E30EA",
+   "ADD3": "TIMMONSVILLE         SC29161",
+   "ADDR_SITE": "TESTOWNER 624540",
+   "OBJECTID": 419989,
+   "OWNERNAME": "TESTOWNER C07E2E",
+   "TMS": "00002-04-032"
+  },
+  {
+   "ADD2": "TESTOWNER 36FD90",
+   "ADD3": "TIMMONSVILLE         SC29161",
+   "ADDR_SITE": "TESTOWNER 1EF775",
+   "OBJECTID": 419990,
+   "OWNERNAME": "TESTOWNER A51BE3",
+   "TMS": "00002-04-033"
+  },
+  {
+   "ADD2": "TESTOWNER DC0B01",
+   "ADD3": "TIMMONSVILLE         SC29161",
+   "ADDR_SITE": "TESTOWNER FFCA30",
+   "OBJECTID": 419991,
+   "OWNERNAME": "TESTOWNER 6DECB8",
+   "TMS": "00002-04-035"
+  },
+  {
+   "ADD2": "TESTOWNER 78BDCA",
+   "ADD3": "FLORENCE             SC29501",
+   "ADDR_SITE": null,
+   "OBJECTID": 419992,
+   "OWNERNAME": "TESTOWNER 84A88B",
+   "TMS": "00002-04-036"
+  },
+  {
+   "ADD2": "TESTOWNER 3E8DF8",
+   "ADD3": "TIMMONSVILLE         SC29161",
+   "ADDR_SITE": "TESTOWNER 04B6AA",
+   "OBJECTID": 419993,
+   "OWNERNAME": "TESTOWNER FEAF85",
+   "TMS": "00002-04-037"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/40L6yX6OtdCifNez/arcgis/rest/services/County_Tax_Parcel/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -80.0408429,
+    34.0922859
+   ]
+  },
+  {
+   "centroid": [
+    -80.0423015,
+    34.0987967
+   ]
+  },
+  {
+   "centroid": [
+    -80.0436951,
+    34.0994528
+   ]
+  },
+  {
+   "centroid": [
+    -80.0430189,
+    34.0991327
+   ]
+  },
+  {
+   "centroid": [
+    -80.0411797,
+    34.0982731
+   ]
+  },
+  {
+   "centroid": [
+    -80.0393477,
+    34.0974066
+   ]
+  },
+  {
+   "centroid": [
+    -80.0438923,
+    34.092463
+   ]
+  },
+  {
+   "centroid": [
+    -80.0430243,
+    34.0946154
+   ]
+  },
+  {
+   "centroid": [
+    -80.0451804,
+    34.0954172
+   ]
+  },
+  {
+   "centroid": [
+    -80.0594088,
+    34.0879959
+   ]
+  },
+  {
+   "centroid": [
+    -80.0616509,
+    34.090232
+   ]
+  },
+  {
+   "centroid": [
+    -80.0432941,
+    34.0921251
+   ]
+  },
+  {
+   "centroid": [
+    -80.043265,
+    34.0937118
+   ]
+  },
+  {
+   "centroid": [
+    -80.0510792,
+    34.095432
+   ]
+  },
+  {
+   "centroid": [
+    -80.0554491,
+    34.0873059
+   ]
+  },
+  {
+   "centroid": [
+    -80.0469058,
+    34.0958915
+   ]
+  },
+  {
+   "centroid": [
+    -80.0500301,
+    34.0937083
+   ]
+  },
+  {
+   "centroid": [
+    -80.0514985,
+    34.094063
+   ]
+  },
+  {
+   "centroid": [
+    -80.0435076,
+    34.0781318
+   ]
+  },
+  {
+   "centroid": [
+    -80.0511498,
+    34.0924103
+   ]
+  },
+  {
+   "centroid": [
+    -80.0504866,
+    34.0932026
+   ]
+  },
+  {
+   "centroid": [
+    -80.0404385,
+    34.0957872
+   ]
+  },
+  {
+   "centroid": [
+    -80.0500149,
+    34.092524
+   ]
+  },
+  {
+   "centroid": [
+    -80.0419616,
+    34.0940627
+   ]
+  },
+  {
+   "centroid": [
+    -80.0477555,
+    34.0961759
+   ]
+  }
+ ],
+ "where": "1=1"
+}

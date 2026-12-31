@@ -1,0 +1,23 @@
+source_id: pa.sullivan.parcels
+state: PA
+# Sullivan County (PA) parcels (ArcGIS Online item 'Sullivan County Parcels' of the county's
+# account lmueller_sullcopa; 8,995 rows; data last edited 2026-11-23). NO owner names: parcel id
+# and property location only. It replaced 'March21_Parcels' (last edited 2021-03-23), which the
+# county had taken down by 2026-12-28.
+layer_url: https://services.arcgis.com/v23hD9oBVGlp45Zy/ArcGIS/rest/services/Sullivan_County_Parcels/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "113"}
+fields:
+  parcel_id: PARCEL_ID     # '03-023-0042-019'
+  situs_line1: PROPERTY_L  # street only, left-padded in the source
+  situs_state: {const: PA}
+value_basis: "No value fields in this layer. DB / DP ('I2015' / '01281': instrument year and number, or book and page) and the sale dates and prices SD_1..3 / SP_1..3 are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4b99cf7c9f1d4d2f80f8b925c8053e46
+  summary: "ArcGIS Online item 'Sullivan County Parcels' ('Tax parcels of Sullivan County, PA', owner lmueller_sullcopa), shared with everyone, public hosted feature service (query only), no login, token or fee; 8,995 rows, item created 2026-04-01, data last edited 2026-11-23. No description, licenseInfo, copyright text or use restriction on the item (read 2026-12-28). services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed; read 2026-12-18)."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-18
+  cost_model: free

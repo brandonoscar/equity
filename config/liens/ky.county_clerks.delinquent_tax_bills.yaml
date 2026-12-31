@@ -1,0 +1,61 @@
+source_id: ky.county_clerks.delinquent_tax_bills
+state: KY
+county_fips: "21"   # many counties; each row's county comes from its list
+# Unpaid property tax bills of about 80 Kentucky counties, the lists their clerks post for buyers
+# on kydtax.smllc.us (Software Management, LLC), one PDF per county: bill number, tax year, owner,
+# property, map number and amount due. The site is for "third party purchasers" of bills (HB 262
+# of 2008). A county posts its list before the summer sale and may replace it after (Boone, Green,
+# Harlan, Letcher, Lyon, Trimble): then it names who bought each bill. listed is the date printed on
+# the list; a bill may have been paid since, and some counties leave an old list up. Bills marked
+# paid or exonerated are left out; status keeps Partial, Pending, Assigned, Bankruptcy, See Clerk.
+# An assigned bill shows no amount due: its amount is what was owed at the sale. bill_type R is real
+# estate, P personal (tangible) property, which names no parcel; A and B are bills issued later.
+# An unpaid bill becomes a certificate of delinquency, a lien on the real estate (KRS 134.420);
+# the lien runs from the January 1 assessment date, as in ky.jefferson.delinquent_tax_bills.
+# The oil and gas lists (Daviess, Lawrence, Martin, Union, Warren) are not read.
+api: listing
+parser: ky_dtax
+missing_page: empty   # a county with no list posted answers 404, and its link is greyed out
+url: http://kydtax.smllc.us/DTaxList.htm
+site_urls: ["http://kydtax.smllc.us/DTaxPDFs/{site}DTax.pdf"]
+sites: {
+  Allen: Allen, Anderson: Anderson, Barren: Barren, Bell: Bell, Boone: Boone, Bourbon: Bourbon,
+  Boyd: Boyd, Boyle: Boyle, Bracken: Bracken, Breathitt: Breathitt, Breckinridge: Breckinridge,
+  Bullitt: Bullitt, Caldwell: Caldwell, Campbell: Campbell, Carlisle: Carlisle, Carroll: Carroll,
+  Carter: Carter, Casey: Casey, Clark: Clark, Daviess: Daviess, Edmonson: Edmonson, Elliott:
+  Elliott, Estill: Estill, Fleming: Fleming, Franklin: Franklin, Gallatin: Gallatin, Garrard:
+  Garrard, Grant: Grant, Graves: Graves, Grayson: Grayson, Green: Green, Greenup: Greenup,
+  Hancock: Hancock, Harlan: Harlan, Harrison: Harrison, Hart: Hart, Henry: Henry, Hickman:
+  Hickman, Jackson: Jackson, Jessamine: Jessamine, Johnson: Johnson, Knott: Knott, Knox: Knox,
+  Larue: Larue, Laurel: Laurel, Lawrence: Lawrence, Lee: Lee, Letcher: Letcher, Lewis: Lewis,
+  Livingston: Livingston, Logan: Logan, Lyon: Lyon, Madison: Madison, Martin: Martin, Mason:
+  Mason, McCracken: McCracken, McCreary: McCreary, McLean: McLean, Meade: Meade, Menifee: Menifee,
+  Mercer: Mercer, Monroe: Monroe, Montgomery: Montgomery, Muhlenberg: Muhlenberg, Nicholas:
+  Nicholas, Ohio: Ohio, Oldham: Oldham, Owen: Owen, Owsley: Owsley, Perry: Perry, Powell: Powell,
+  Pulaski: Pulaski, Robertson: Robertson, Rowan: Rowan, Russell: Russell, Scott: Scott, Shelby:
+  Shelby, Simpson: Simpson, Spencer: Spencer, Todd: Todd, Trigg: Trigg, Trimble: Trimble, Union:
+  Union, Warren: Warren, Washington: Washington, Wayne: Wayne, Whitley: Whitley, Woodford:
+  Woodford
+  }
+row_key: [county, bill_key]
+county_name_field: county
+year_dates: [tax_year]
+date_field: tax_year
+uid: row_key
+number: bill
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Kentucky delinquent property tax bill (county clerk's list for buyers)
+amount: amount_due
+property_address: {line1: property_address, state_const: KY}
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, name: [county, office], person_names: false}
+  - {role: creditor, name: purchaser}   # who bought the bill at the sale, when not the county
+parcel: {kind: pin, field: parcel}   # the PVA map number; county from the row
+extra_pii: [property_address]
+terms:
+  url: http://kydtax.smllc.us/
+  summary: "Kentucky county clerks' delinquent tax bill lists (Software Management, LLC), free PDFs, no login or CAPTCHA; robots.txt answers 404 (no rules). The home page asks readers to accept that it is an information site and that the clerk decides the amounts. The linked terms cover Hickman County's paid document accounts and do not limit reading these lists."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

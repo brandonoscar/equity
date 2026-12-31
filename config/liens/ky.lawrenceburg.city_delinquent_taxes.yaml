@@ -1,0 +1,47 @@
+source_id: ky.lawrenceburg.city_delinquent_taxes
+state: KY
+county_fips: "21005"   # Anderson County (City of Lawrenceburg)
+# City of Lawrenceburg KY, '2025 Delinquent Taxes': the city's own 2025 property tax bills not
+# paid: parcel, owner, bill number, tax, penalty and amount due, without the $5 publication fee.
+# 146 bills, $31,061.49 as added from the file (2026-12-28), which prints no total.
+# These are the city's bills. The county's bills for the same lots are other debts, in
+# ky.dor.delinquent_tax_bills. The names are the owners of January 1, 2025, and a bill may have
+# been paid since. A parcel number that starts with P and is all digits is a business (tangible)
+# property bill and names no lot. The tax is a lien from the assessment date, January 1 of the
+# tax year (KRS 134.420), so that is the date. Debt kind: tax_delinquency.
+api: pdf
+url: https://lawrenceburgky.org/wp-content/uploads/2025-Delinquent-Tax-Listing.pdf
+header: Owner Name
+pdf_engine: pdfminer
+pdf_blocks:
+  start: '\$[^$]*\$[^$]*\$[0-9,.]+\s*$'
+  run_sep: "|"
+  line_sep: " // "
+  fields:
+    parcel: '^((?!P20)[^| ]+)[| ]'   # blank on a business bill
+    account: '^([^| ]+)[| ]'
+    owner: '^[^| ]+[| ]+(.+?)[| ]+[0-9]+[| ]+\$'
+    bill: '[| ]([0-9]+)[| ]+\$'
+    tax: '\$([0-9,.]+)[| ]+\$[0-9,.]+[| ]+\$'
+    penalty: '\$([0-9,.]+)[| ]+\$[0-9,.]+\s*(?://|$)'
+    amount_due: '\$([0-9,.]+)\s*(?://|$)'
+  require: [account, owner, bill, amount_due]
+listed_on: tax_date
+list_date: "2025-01-01"
+date_field: tax_date
+uid: bill
+number: bill
+doc_type: TAX_LIEN_STATE
+doc_type_raw: City of Lawrenceburg KY 2025 delinquent property tax bill
+amount: amount_due
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: City of Lawrenceburg (delinquent property tax), person_names: false}
+parcel: {kind: pin, field: parcel, county_fips: "21005"}   # the PVA map number
+extra_pii: [owner]
+terms:
+  url: https://lawrenceburgky.org/wp-content/uploads/2025-Delinquent-Tax-Listing.pdf
+  summary: "City of Lawrenceburg KY's published list of uncollected 2025 city taxes, a free PDF on the city's site; no login, CAPTCHA or fee; no reuse limit stated in the file. robots.txt does not bar the file."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

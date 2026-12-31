@@ -48,6 +48,12 @@ The first check of an entry records a baseline and reports nothing; so does the 
 of a kind an older snapshot did not hold. Alerts are written to
 data/derived/watch/alerts-<date>.md. Deterministic: set differences, no scoring.
 
+Each change says what it does to the records already held: "adds" a new record, "changes" one we
+have, or "both" (a release is a new document that ends an older one). The report ends with one
+line per source behind it, "checked through DATE" or "not checked since DATE", counted from the
+last check (equity.source_dates): an entry with no news in a county nobody has read since then
+is listed as not known, never as unchanged.
+
 `recheck` (equity.lead_recheck) lists what changed on one lead since it was exported or first
 logged.
 """
@@ -58,10 +64,11 @@ import argparse
 import csv
 import json
 import os
+import re
 import sys
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from fnmatch import fnmatchcase
 from pathlib import Path
 from typing import Any
@@ -69,6 +76,7 @@ from typing import Any
 import duckdb
 import yaml
 
+from equity import source_dates
 from equity.config import CONFIG_DIR
 from equity.search import _in, _rows, grade_pair, pair_names
 from equity.search_index import DEFAULT_DB, connect, not_restricted, restricted_ref
@@ -81,8 +89,11 @@ CONTACT_LOG = DERIVED / "contact_log.jsonl"  # equity.lead_export.CONTACT_LOG
 MAX_NAME_RECORDS = 200  # a name held by more records than this is too common to watch
 CLOSED = "closed"  # a contact-log channel that closes a claim for the auto watch
 STATE_KINDS = "__kinds__"  # the item kinds a snapshot holds (state.json)
+STATE_CHECKED = "__checked_at__"  # when a snapshot was taken (state.json)
 OLD_KINDS = ("doc", "case", "owner", "owns", "taxdelinq")  # before the P20 kinds
 KINDS = (*OLD_KINDS, "sale", "surplus", "payee", "ucc")
+EFFECT_TEXT = {"adds": "adds a record", "changes": "changes a record we hold",
+               "both": "adds a record and changes one we hold"}  # fmt: skip
 LABELS = {"sale": "forced-sale list", "surplus": "surplus funds list",
           "payee": "government payee list"}  # fmt: skip
 
@@ -324,19 +335,26 @@ def _money(amount: Any, sep: str = " ") -> str:
 def tax_sales(con: duckdb.DuckDBPyConnection, parcels: Iterable[str], why: str = ""
               ) -> dict[str, str]:  # fmt: skip
     """The tax-sale stages (tax_sale_events) of these parcels, as sale items. The key leaves
-    the date out, so a list re-read with a new date is not new."""
+    the date out, so a list re-read with a new date is not new. A record's later stages of one
+    event (New York City's lien sale notices, one debt) are each their own item, by status."""
     uids = sorted(set(parcels))
     items: dict[str, str] = {}
+    first: dict[str, str] = {}
     if not uids:
         return items
     for r in _rows(con, f"""
         SELECT source_id, parcel_uid, record_key, event, event_date, tax_year, amount,
                certificate_no, status_raw FROM tax_sale_events
-        WHERE parcel_uid IN {_in(uids)}""", []):  # noqa: S608  # fmt: skip
+        WHERE parcel_uid IN {_in(uids)}
+        ORDER BY event_date NULLS FIRST, status_raw""", []):  # noqa: S608  # fmt: skip
         extra = [x for x in (f"tax year {r['tax_year']}" if r["tax_year"] else "",
                              f"certificate {r['certificate_no']}" if r["certificate_no"] else "",
                              f"'{r['status_raw']}'" if r["status_raw"] else "") if x]  # fmt: skip
-        items[f"sale:tse:{r['source_id']}:{r['parcel_uid']}:{r['record_key']}:{r['event']}"] = (
+        key = f"sale:tse:{r['source_id']}:{r['parcel_uid']}:{r['record_key']}:{r['event']}"
+        status = str(r["status_raw"] or "")
+        if first.setdefault(key, status) != status:
+            key += f":{status}"
+        items[key] = (
             f"{LABELS['sale']} {r['source_id']}: tax sale {r['event']} {r['event_date']} on "
             f"{r['parcel_uid']}{_money(r['amount'])}"
             + (f" ({', '.join(extra)})" if extra else "")
@@ -604,6 +622,53 @@ def _kind(item: str) -> str:
     return item.split(":", 1)[0]
 
 
+def effect_of(item: str, text: str, held: Iterable[str]) -> str:
+    """What a new item does to the records held before: "adds" one, "changes" one, or "both"."""
+    base, _, last = item.rpartition(":")
+    if item.startswith("case:") and last in ("judgment", "bk", "discharge", "dismissed"):
+        return "changes" if base in held else "adds"
+    if item.startswith("doc:") and re.search(r"\b(\w*RELEASE|SATISFACTION|ASSIGNMENT)", text):
+        return "both"  # a new document that ends or moves an older one
+    return "adds"
+
+
+def sources_behind(
+    con: duckdb.DuckDBPyConnection, e: dict[str, Any]
+) -> tuple[list[str], list[str]]:
+    """The sources one entry's answer rests on (equity.source_dates.behind)."""
+    if e.get("parcel"):
+        return source_dates.behind(con, [], [str(e["parcel"])])
+    if not (e.get("ref") or e.get("name")):
+        return [], []
+    parties, _note = _parties(con, e)
+    parcels = debtor_parcels(con, parties) if parties else {}
+    return source_dates.behind(con, [f"{s}:{p}" for s, p in parties], parcels)
+
+
+def last_checked(state_file: Path) -> date | None:
+    if not state_file.exists():
+        return None
+    at = json.loads(state_file.read_text()).get(STATE_CHECKED)
+    if at:
+        return datetime.fromisoformat(at).date()
+    return datetime.fromtimestamp(state_file.stat().st_mtime, UTC).date()
+
+
+def add_dates(
+    con: duckdb.DuckDBPyConnection, entries: list[dict[str, Any]], results: list[dict[str, Any]],
+    since: date | None, read: source_dates.StateReader,
+) -> None:  # fmt: skip
+    """Give each result with an earlier snapshot the read dates of the sources behind it."""
+    for e, r in zip(entries, results, strict=True):
+        if r["baseline"] or since is None:
+            continue
+        sources, missing = sources_behind(con, e)
+        if sources or missing:
+            rows = source_dates.checked(con, sources, since, read)
+            r["checked"] = any(c.covers for c in rows)
+            r["sources"] = source_dates.summary(rows, missing, since)
+
+
 def check(
     con: duckdb.DuckDBPyConnection, entries: list[dict[str, Any]], state_file: Path,
     kinds: Kinds | None = None,
@@ -614,7 +679,8 @@ def check(
     previous = json.loads(state_file.read_text()) if state_file.exists() else {}
     known = set(previous.get(STATE_KINDS, OLD_KINDS))
     k = kinds or load_kinds()
-    current: dict[str, Any] = {STATE_KINDS: list(KINDS)}
+    current: dict[str, Any] = {STATE_KINDS: list(KINDS),
+                               STATE_CHECKED: datetime.now(UTC).isoformat()}  # fmt: skip
     results = []
     for e in entries:
         key = entry_key(e)
@@ -627,9 +693,11 @@ def check(
                             "new": [], "gone": [], "note": seen["note"],
                             "items": len(now)})  # fmt: skip
             continue
+        fresh = [x for x in sorted(set(now) - set(before)) if _kind(x) in known]
         results.append({
             "key": key, "label": e.get("label", ""), "baseline": False,
-            "new": [now[x] for x in sorted(set(now) - set(before)) if _kind(x) in known],
+            "new": [now[x] for x in fresh],
+            "effects": [effect_of(x, now[x], before) for x in fresh],
             "gone": [before[x] for x in sorted(set(before) - set(now))],
             "note": seen["note"], "items": len(now),
         })  # fmt: skip
@@ -640,20 +708,30 @@ def check(
 
 def report(results: list[dict[str, Any]], when: datetime) -> str:
     changed = [r for r in results if r["new"] or r["gone"]]
+    unknown = [r for r in results if r.get("checked") is False and r not in changed]
     lines = [f"# Watchlist check {when:%Y-%m-%d %H:%M} UTC", "",
              f"{len(results)} entries, {len(changed)} with changes, "
-             f"{sum(r['baseline'] for r in results)} new baselines.", ""]  # fmt: skip
+             f"{sum(r['baseline'] for r in results)} new baselines"
+             + (f", {len(unknown)} not known: none of their sources has been read since the last "
+                "check" if unknown else "") + ".", ""]  # fmt: skip
     for r in results:
-        if not (r["new"] or r["gone"] or r["note"]):
+        if not (r["new"] or r["gone"] or r["note"] or r in unknown):
             continue
         lines.append(f"## {r['label'] or r['key']}")
         if r["label"]:
             lines.append(f"- entry: {r['key']}")
-        lines += [f"- NEW: {x}" for x in r["new"]]
-        lines += [f"- gone from the index: {x}" for x in r["gone"]]
+        effects = r.get("effects") or ["adds"] * len(r["new"])
+        lines += [f"- NEW: {x} ({EFFECT_TEXT[e]})" for x, e in zip(r["new"], effects, strict=True)]
+        lines += [f"- gone from the index: {x} ({EFFECT_TEXT['changes']})" for x in r["gone"]]
+        if r in unknown:
+            lines.append("- not known: none of its sources has been read since the last check")
         if r["note"]:
             lines.append(f"- note: {r['note']}")
         lines.append("")
+    dated = sorted({s for r in results for s in r.get("sources") or []
+                    if not s.startswith("no source behind")})  # fmt: skip
+    if dated:
+        lines += ["## Sources behind this check", *(f"- {s}" for s in dated), ""]
     return "\n".join(lines)
 
 
@@ -666,6 +744,7 @@ def run(
     env: Mapping[str, str] | None = None,
     derived: Path = DERIVED,
     contact_log: Path = CONTACT_LOG,
+    read: source_dates.StateReader | None = None,
 ) -> list[dict[str, Any]] | None:
     """Check a watchlist file if there is one (None if not) and write the alerts file. Pass
     `con` to reuse an open connection (build does: one process may not open the file twice).
@@ -681,7 +760,10 @@ def run(
         auto = load_auto(watchlist)
         if auto:
             entries += auto_entries(con, auto, derived, contact_log)
-        results = check(con, merge(entries), out / "state.json")
+        merged = merge(entries)
+        since = last_checked(out / "state.json")
+        results = check(con, merged, out / "state.json")
+        add_dates(con, merged, results, since, read or source_dates.reader())
     finally:
         if own:
             con.close()
@@ -714,7 +796,8 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     ap.add_argument("--derived", type=Path, default=DERIVED)
     args = ap.parse_args(args_in)
     if run(args.db, args.list, args.out, derived=args.derived,
-           contact_log=args.derived / "contact_log.jsonl") is None:  # fmt: skip
+           contact_log=args.derived / "contact_log.jsonl",
+           read=source_dates.stored_reader()) is None:  # fmt: skip
         print(f"no watchlist at {args.list} (template: docs/watchlist-template.yaml)")
         return 1
     return 0

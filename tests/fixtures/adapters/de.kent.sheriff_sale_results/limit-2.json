@@ -1,0 +1,29 @@
+{
+ "rows": [
+  {
+   "action": "Foreclosure",
+   "address": "6336 TEST ST",
+   "defendants": "TESTOWNER A7D0C4",
+   "docket_no": "K20L-01-026",
+   "parcel_no": "9-00-07404-01-6600-00001",
+   "plaintiff": "TESTOWNER 762F5B",
+   "price": "273,600.00",
+   "sale_result": "Buy Back",
+   "sheriff_no": "20000263",
+   "sold_on": "2023-12-07"
+  },
+  {
+   "action": "Foreclosure",
+   "address": "831 TEST ST",
+   "defendants": "TESTOWNER 091B93",
+   "docket_no": "K22L-06-007",
+   "parcel_no": "8-00-12900-03-4108-00001",
+   "plaintiff": "TESTOWNER C39D0C CORP",
+   "price": "248,400.00",
+   "sale_result": "Buy Back",
+   "sheriff_no": "22001590",
+   "sold_on": "2023-12-07"
+  }
+ ],
+ "url": "https://www.kentcountyde.gov/files/sharedassets/public/v/2/content-publishers/sheriff/sheriff-pdf/december-2023-foreclosure-property-sale-results.pdf"
+}

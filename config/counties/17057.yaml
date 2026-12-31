@@ -1,0 +1,31 @@
+source_id: il.fulton.parcels
+state: IL
+# Fulton County (IL) parcel polygons with the county tax-system (DEVNET TSC) roll joined, published
+# in the county's ArcGIS Online org (item 'Parcels', owner JRussell_FultonCo, layer
+# 'fulton_parcels'; 27,610 rows on 2026-12-18; data last edited 2024-05-13, so owners are as of
+# spring 2024; owner1_nam on 27,489): owner name, tax-bill (mail-to) address, property street
+# address (13,523 rows).
+# The mail-to address (mailto_*) is mapped as the owner's mailing address; owner1_add* is not.
+layer_url: https://services7.arcgis.com/O9Z7JkIFFJ6nOIIq/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: OBJECTID_12
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "057"}
+fields:
+  parcel_id: parcel_num   # '12-34-56-789-012' style
+  owner1: owner1_nam
+  owner2: owner2_nam
+  mail_line1: mailto_add
+  mail_line2: mailto_a_1
+  mail_city_state_zip: mailto_csz   # 'CANTON IL 61520'
+  situs_line1: site_addre   # street only; site_csz is not split into the site address
+  situs_state: {const: IL}
+  land_use_code: class
+value_basis: "No value field with a roll year: farm_land, farm_build(ing), non_farm_l(and) and non_farm_b(uilding) (assessed values) are present, with no total column and no roll-year field, so no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=0c765f1b358a4f6a85d591cc187da1a9
+  summary: "Public hosted feature service in Fulton County's ArcGIS Online org (item owner JRussell_FultonCo, snippet 'Fulton County, Illinois parcel polygons'), no login, token or fee. Item licenseInfo, accessInformation and description empty (read 2026-12-18); no item in the org carries a licence or use restriction. No licence, redistribution, commercial-use or consent clause found. services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -20,6 +20,19 @@ open. Each adapter config repeats the ruling it relies on in its `terms:` block
 | 2026-12-17 | Bot management that serves no challenge is not a bar. **USLandRecords / Neumo i2:** allowed although every host sets Cloudflare Bot Management cookies, so long as no challenge is served; keep cookies the way any client would. If a challenge appears (Turnstile, a "Just a moment" page, a JavaScript check), stop and raise it; never solve one. **Compiled Technologies IDX:** allowed although each page fingerprints the browser and posts a hash to `Default.aspx/setsession`; send one fixed synthetic value derived from the declared user agent (its SHA-256), never a real browser's fingerprint, never rotated or randomized, and keep the project's user agent on every request. The ruling lifts no other gate: each office's terms, robots.txt, logins and CAPTCHAs still apply. | `oh.*` and `wv.*` `recorder_index` on platform `compiled_idx`; i2 not built (below) |
 | 2026-12-22 | Owner ruling ("Allow all 10"): Texas Land Records' clause "You agree not to access the Service by any means other than through the interface that is provided" is not a bar to posting the site's own search forms over plain HTTP; Volusia FL's disclaimer against "reproducing, publishing on-line, selling, reselling or otherwise disseminating data ... except as permitted by law" is not a bar to loading its index into the private lake; Atascosa TX (Harris Recording Solutions / Aumentum) may get its own adapter. Every other gate still applies (robots.txt, CAPTCHA, challenge, login). | Texas Land Records (Angelina, Live Oak, Marion, Robertson, Rusk, San Augustine, San Jacinto, Val Verde TX), `fl.volusia`, `tx.atascosa` |
 | 2026-12-22 | Owner ruling: free **guest sessions** are allowed (a "guest" / "public" sign-in with no password, no account to create, no payment and no CAPTCHA) where no terms ban automated access, scraping or data mining. Keep the session cookies as any client would. Accounts, passwords, shared credentials and paid logins stay out. | Kofile CountyFusion, SearchIQS, Tyler EagleWeb guest search and other guest-only searches checked on or after this date |
+| 2026-12-28 | "any data we hold that is againist terms and services pause the adapter": a loaded source whose site's terms bar the use is **paused**, not deleted. It goes in `config/refresh.yaml` `held` with the term beside it, and stays there when other holds end. | See the table below |
+
+### Paused: stored, not read again
+
+| Source | Site | The term |
+|---|---|---|
+| `in.county_sites.tax_sales`: Carroll, Cass, Crawford, Grant, Harrison, Noble, Randolph | `www.in.gov`, `secure.in.gov` | https://www.in.gov/core/terms_of_use.html: personal use only; no reproduction or storage in a retrieval system without written permission |
+| `in.county_sites.tax_sales`: Kosciusko, Whitley | `www.kosciusko.in.gov`, `www.whitleycounty.in.gov` | "for noncommercial, personal use only" |
+| `in.grant.sheriff_sales`, `in.morgan.sheriff_sales` | `www.in.gov` | the same Indiana terms of use |
+| `ca.san_luis_obispo.defaulted_tax` | `www.slocounty.ca.gov` | Conditions of Use: "noncommercial use of the general public". It has no refresh rule, so nothing reads it |
+
+The other seven counties of `in.county_sites.tax_sales` are on sites without such a term, but share its
+stored parts, so the whole source is held.
 
 Adapters still refuse to plan while `first_day` is null, so a source without an owner date never
 fetches history by default.
@@ -38,6 +51,11 @@ These stay out under every ruling above. An adapter that meets one raises (`Acce
 - robots.txt that disallows the paths used, including a group naming Claude crawlers that
   disallows them (2026-12-17 ruling above).
 - Disclaimers or terms that ban automated access, scraping, data mining or mass downloading.
+- `gis.districtiii.org` (Planning & Development District III, the South Dakota counties' map
+  server): its Terms of Use (`/DOCS/Disclaimer.pdf`, "Last updated Dec 2026", linked from the
+  Hughes County viewer, read 2026-12-24) bar scripts and bulk queries of its map services, any
+  for-profit use and any copying without written permission. Its parcel layers carry 8 to 12
+  past sales each; not to be read, and no adapter for it should be merged or refreshed.
 - OCR of scanned images (an ML model under the no-AI rule).
 
 ## Open questions for the owner
@@ -60,14 +78,17 @@ Each is a `TODO(Brandon)` in the config or a source held out of the build.
   another gate applies: robots.txt disallows the search (Barbour, Calhoun, McDowell, Morgan,
   Upshur, Wyoming WV); login (Hampshire, Kanawha, Mercer, Raleigh WV); paid subscription
   (Berkeley WV); no recording-date search offered (Monroe, Wetzel WV, and Harrison and
-  Monongalia WV behind a reCAPTCHA slider); Cloudflare (Gallia OH).
+  Monongalia WV behind a reCAPTCHA slider). Gallia OH was held here for Cloudflare; rechecked
+  2026-12-24 it serves no challenge (robots.txt 404), so it is built under the "serves no
+  challenge" ruling above and stops if one appears.
 - **Judgment liens in Ohio and West Virginia.** The IDX indexes carry judgment types
   (WV: JUDGMENT, JUDGEMENT, JUDGMENT NO FEE, STATE JUDGEMENTS, JUDG/LN, ABSTRACT OF EXECUTION,
   EXECUTION, EXECUTION LIEN, IRS JUDGMNT, JUDGEMENT ORDER; Meigs OH: JUDGMENT, JUDGE ENTRY,
   JUDGE RELEASE). They load as court orders, abstracts and executions with neutral party roles;
-  no `config/judgment_filings.yaml` entry was added for OH or WV until the owner says which of
-  them is a judgment lien on real property (WV: an abstract docketed in the clerk's judgment
-  lien docket, W. Va. Code 38-3-6 and 38-3-7).
+  no `config/judgment_filings.yaml` entry was added for OH until the owner says which of them is
+  a judgment lien on real property. West Virginia: owner decision 2026-12-23, count every
+  recorded judgment, each labelled by its exact type and "unclear" where the record does not say
+  (`config/judgment_classes.yaml`).
 - **Statutory list certifications.** Douglas County KS asks the user to certify under K.S.A.
   45-220(c)(2) that name and address lists will not be used to sell or offer anything to the
   people listed. Indiana's 2026 HEA 1360 and the Indiana Rules on Access to Court Records apply to

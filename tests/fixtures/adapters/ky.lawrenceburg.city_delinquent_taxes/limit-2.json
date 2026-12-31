@@ -1,0 +1,23 @@
+{
+ "rows": [
+  {
+   "account": "50-3-175",
+   "amount_due": "53.07",
+   "bill": "1545",
+   "owner": "TESTOWNER 083757",
+   "parcel": "50-3-175",
+   "penalty": "5.69",
+   "tax": "47.38"
+  },
+  {
+   "account": "49-0047",
+   "amount_due": "12.36",
+   "bill": "268",
+   "owner": "TESTOWNER 3ED7F5",
+   "parcel": "49-0047",
+   "penalty": "1.32",
+   "tax": "11.04"
+  }
+ ],
+ "url": "https://lawrenceburgky.org/wp-content/uploads/2025-Delinquent-Tax-Listing.pdf"
+}

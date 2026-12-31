@@ -1,0 +1,22 @@
+source_id: oh.seneca.parcels
+state: OH
+# Seneca County (OH) parcels, tax map office via the Auditor (46,082 rows on 2026-12-23, transfers up to 2026-12-17):
+# the grantees of the last transfer, which is the current owner of record. No addresses or values.
+# Ohio's statewide layer (oh.statewide.parcels) has no owner names.
+layer_url: https://services.arcgis.com/b8eHPJ5KRnX3dHNa/arcgis/rest/services/Seneca_County_Parcels/FeatureServer/0
+filter: "GRANTEES IS NOT NULL"
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "147"}
+fields:
+  parcel_id: PIN             # 'Q53045972720000'
+  owner1: GRANTEES
+value_basis: "The layer has no value fields; no assessment facts are emitted. VOLX_PGX / DATE_TRANS (last deed) are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=82a9b902100c43698a92914a57cc1775
+  summary: "Seneca County OH - GIS ArcGIS Online organization, item 'Seneca_County_Parcels', public hosted feature service, no login, token or fee. licenseInfo (read 2026-12-23): informational only, not a substitute for official records, no liability; no resale, redistribution, bulk or automation clause. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,25 @@
+source_id: mn.grant.parcels
+state: MN
+# Grant County (MN) Assessor tax parcels on the county's own server (7,741 rows on 2026-12-23): taxpayer name
+# and address, property address. The statewide layer (mn.statewide.parcels) carries this county's parcels under the same ids, without owner names.
+layer_url: https://gis.co.grant.mn.us/arcgis/rest/services/Assessor/TaxParcels/FeatureServer/0
+filter: "PARCELID IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "051"}
+fields:
+  parcel_id: PARCELID        # '19-0272-000'
+  owner1: TAXPAYER_NAME      # 'LAST/FIRST & SPOUSE'
+  mail_full: {lines: [TAXPAYER_ADDRESS, TAXPAYER_ADDRESS_2, TAXPAYER_ADDRESS_3, TAXPAYER_ADDRESS_4]}
+  situs_line1: PROPERTY_ADDRESS
+  situs_state: {const: MN}
+  situs_zip: PROPERTY_ZIP
+value_basis: "No values are mapped: the layer has none. owner1 is the taxpayer of record; the county leaves the separate OWNER_* (fee owner, mostly contracts for deed) block blank on most rows, and it is not mapped."
+terms:
+  url: https://gis.co.grant.mn.us/arcgis/rest/services/Assessor/TaxParcels/FeatureServer
+  summary: "Grant County (MN) public ArcGIS Server, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). gis.co.grant.mn.us/robots.txt answers HTTP 404: no rules."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

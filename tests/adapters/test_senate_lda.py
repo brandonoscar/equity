@@ -33,7 +33,7 @@ REG = {
 }  # fmt: skip
 CLIENT = {"id": 44400, "name": "BLUECROSS BLUESHIELD OF TENNESSEE, INC.", "state": "TN",
           "country": "US", "effective_date": "2022-02-09", "registrant": REG}  # fmt: skip
-LOBBYIST = {"id": 2, "first_name": "TOBIN", "middle_name": "L", "last_name": "SMITH",
+LOBBYIST = {"id": 2, "first_name": "BOB", "middle_name": "L", "last_name": "SMITH",
             "suffix": "JR", "registrant": REG}  # fmt: skip
 
 
@@ -77,9 +77,9 @@ def test_clients_name_their_registrant() -> None:
 def test_lobbyists_are_people_at_the_registrant() -> None:
     out = _out(LDALobbyists, [LOBBYIST, {"id": 3, "first_name": "ONLY"}])
     parties = {r["raw_name"]: r for t, r in out if t == "party"}
-    smith = parties["TOBIN L SMITH JR"]
+    smith = parties["BOB L SMITH JR"]
     assert (smith["party_kind"], smith["first_name"], smith["middle"], smith["last_name"],
-            smith["suffix"]) == ("person", "TOBIN", "L", "SMITH", "JR")  # fmt: skip
+            smith["suffix"]) == ("person", "BOB", "L", "SMITH", "JR")  # fmt: skip
     assert parties[REG["name"]]["address_id"] == smith["address_id"] is not None
     assert len([t for t, _ in out if t == "source_record"]) == 1
 

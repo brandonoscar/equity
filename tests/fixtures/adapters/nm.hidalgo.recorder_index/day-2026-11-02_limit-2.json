@@ -1,0 +1,116 @@
+{
+ "cap": null,
+ "day": "2026-11-02",
+ "docs": [
+  {
+   "amount": null,
+   "book": null,
+   "code": "NM TAX LIEN",
+   "filed": "11/2/2026",
+   "grantees": [
+    "TESTOWNER F02F3C"
+   ],
+   "grantors": [
+    "TESTOWNER 0B0FFD"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "203766",
+   "page": null,
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "DEEDS",
+   "filed": "11/2/2026",
+   "grantees": [
+    "TESTOWNER FE8009 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER EA949D CORP"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "203767",
+   "page": null,
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "MISCELLANEOUS",
+   "filed": "11/2/2026",
+   "grantees": [
+    "TESTOWNER D713A2 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 53A3A4",
+    "TESTOWNER 4219BB"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "203768",
+   "page": null,
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "DEEDS",
+   "filed": "11/2/2026",
+   "grantees": [
+    "TESTOWNER 7725AF"
+   ],
+   "grantors": [
+    "TESTOWNER C70254"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "203769",
+   "page": null,
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "POWER OF ATTORNEY",
+   "filed": "11/2/2026",
+   "grantees": [
+    "TESTOWNER E2E55B"
+   ],
+   "grantors": [
+    "TESTOWNER 8AFB3F"
+   ],
+   "legal": [],
+   "number": "203770",
+   "page": null,
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "POWER OF ATTORNEY",
+   "filed": "11/2/2026",
+   "grantees": [
+    "TESTOWNER E2E55B"
+   ],
+   "grantors": [
+    "TESTOWNER E9A68F"
+   ],
+   "legal": [],
+   "number": "203771",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 6,
+ "total": 6,
+ "unit": "documents"
+}

@@ -1,0 +1,27 @@
+source_id: ky.pendleton.last_sale
+state: KY
+county_fips: "21191"
+# Pendleton County KY parcel layer (the layer ky.pendleton.parcels reads;
+# 9,047 rows, 8,888 with a real date on 2026-12-23): each parcel's latest deed as the
+# assessor carries it, with the deed book-page. No seller is published. One DEED
+# instrument per parcel and date, linked to 21191-<PARCEL_ID>: the ky.pendleton.parcels key.
+# Placeholders (1900-01-01) and dates after today are left out.
+api: arcgis
+layer_url: https://maps.linkgis.org/server/rest/services/Parcel_QueryOnly/MapServer/2
+where: "DeedDate > DATE '1900-01-02' AND DeedDate <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL_ID, DeedDate, Deed]
+date_field: DeedDate
+partition: year
+first_year: 1901
+uid: [PARCEL_ID, DeedDate]
+doc_type: DEED
+doc_type_raw: Pendleton County KY assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCEL_ID, county_fips: "21191"}   # = ky.pendleton.parcels parcel_id
+terms:
+  url: https://linkgis.org/disclaimer/
+  summary: LINK-GIS public MapServer on maps.linkgis.org, no login, token or fee. Service iteminfo licenseInfo empty; linkgis.org/disclaimer (read 2026-12-23) is a no-warranty / no-liability notice. robots.txt answers 404 (no rules). No names are read here.
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

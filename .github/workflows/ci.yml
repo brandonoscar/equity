@@ -77,9 +77,23 @@ jobs:
         with: { version: "${{ env.UV_VERSION }}" }
       - run: make sync audit
 
+  migration-numbers:
+    # A new database step whose number main or another open pull request already uses.
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - run: python3 ci/check_migration_numbers.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+
   tests:
     # Unit, property, determinism, migration, provenance, temporal, invariant, contract and
-    # golden tests, all with network blocked; then coverage floors. On every supported Python.
+    # golden tests, all with network blocked, on every core of the runner (pytest-xdist); then coverage
+    # floors over all of them together. On every supported Python.
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -115,7 +129,7 @@ jobs:
   all-green:
     # The single required status for branch protection on main.
     if: always()
-    needs: [lint, types, no-ai-guard, secrets, hygiene, workflows, audit, tests, windows]
+    needs: [lint, types, no-ai-guard, secrets, hygiene, workflows, audit, migration-numbers, tests, windows]
     runs-on: ubuntu-24.04
     steps:
       - name: every required job passed

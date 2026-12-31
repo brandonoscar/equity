@@ -1,0 +1,683 @@
+{
+ "attributes": [
+  {
+   "BLDG_VAL": 0,
+   "FY": 2025,
+   "LAND_VAL": 52500,
+   "LS_BOOK": 309,
+   "LS_PAGE": 684,
+   "OBJECTID": 1,
+   "OWNER1": "TESTOWNER 089D6C",
+   "OWNER2": "TESTOWNER 4D1FEB",
+   "OWN_ADDR1": "TESTOWNER 14CFA3",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "HENRICO",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "23231",
+   "SITE_ADDR": "TESTOWNER 6E55E1",
+   "SITE_CITY": null,
+   "SITE_ZIP": null,
+   "TOTAL_VAL": 52500,
+   "YEAR_BUILT": 0,
+   "map_pin": "107-A-10"
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2025,
+   "LAND_VAL": 120000,
+   "LS_BOOK": 0,
+   "LS_PAGE": 0,
+   "OBJECTID": 2,
+   "OWNER1": "TESTOWNER 344F65",
+   "OWNER2": "TESTOWNER 2551A1",
+   "OWN_ADDR1": "TESTOWNER 14CFA3",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "RICHMOND",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "23231",
+   "SITE_ADDR": "TESTOWNER 6E55E1",
+   "SITE_CITY": null,
+   "SITE_ZIP": null,
+   "TOTAL_VAL": 120000,
+   "YEAR_BUILT": 0,
+   "map_pin": "107-A-11"
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2025,
+   "LAND_VAL": 48200,
+   "LS_BOOK": 1038,
+   "LS_PAGE": 597,
+   "OBJECTID": 3,
+   "OWNER1": "TESTOWNER 0A54D2",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 7B37D2",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "HARTFIELD",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "23071",
+   "SITE_ADDR": "TESTOWNER 6E55E1",
+   "SITE_CITY": null,
+   "SITE_ZIP": null,
+   "TOTAL_VAL": 48200,
+   "YEAR_BUILT": 0,
+   "map_pin": "107-A-12"
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2025,
+   "LAND_VAL": 61100,
+   "LS_BOOK": 1510,
+   "LS_PAGE": 186,
+   "OBJECTID": 4,
+   "OWNER1": "TESTOWNER 9029DB",
+   "OWNER2": "TESTOWNER 2BA2D8",
+   "OWN_ADDR1": "TESTOWNER D22504",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "DOSWELL",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "23047",
+   "SITE_ADDR": "TESTOWNER 6E55E1",
+   "SITE_CITY": null,
+   "SITE_ZIP": null,
+   "TOTAL_VAL": 61100,
+   "YEAR_BUILT": 0,
+   "map_pin": "107-A-13"
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2025,
+   "LAND_VAL": 165000,
+   "LS_BOOK": 499,
+   "LS_PAGE": 181,
+   "OBJECTID": 5,
+   "OWNER1": "TESTOWNER 9061EC",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 27ED18",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "MECHANICSVILLE",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "23111",
+   "SITE_ADDR": "TESTOWNER EC9A97",
+   "SITE_CITY": "HANOVER",
+   "SITE_ZIP": 23069,
+   "TOTAL_VAL": 175900,
+   "YEAR_BUILT": 0,
+   "map_pin": "107-A-14"
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2025,
+   "LAND_VAL": 3283700,
+   "LS_BOOK": 1430,
+   "LS_PAGE": 652,
+   "OBJECTID": 6,
+   "OWNER1": "TESTOWNER DB7286",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 9D3641",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "TAPPAHANNOCK",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "22560",
+   "SITE_ADDR": "TESTOWNER 6E55E1",
+   "SITE_CITY": null,
+   "SITE_ZIP": null,
+   "TOTAL_VAL": 3283700,
+   "YEAR_BUILT": 0,
+   "map_pin": "107-A-3"
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2025,
+   "LAND_VAL": 303200,
+   "LS_BOOK": 483,
+   "LS_PAGE": 372,
+   "OBJECTID": 7,
+   "OWNER1": "TESTOWNER E1C4E7 LLC",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 915C11",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "MIDLOTHIAN",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "23113",
+   "SITE_ADDR": "TESTOWNER 6E55E1",
+   "SITE_CITY": null,
+   "SITE_ZIP": null,
+   "TOTAL_VAL": 303200,
+   "YEAR_BUILT": 0,
+   "map_pin": "107-A-4"
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2025,
+   "LAND_VAL": 65015,
+   "LS_BOOK": 240004498,
+   "LS_PAGE": null,
+   "OBJECTID": 8,
+   "OWNER1": "TESTOWNER 5132BA",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 3B9ECD",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "HANOVER",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "23069",
+   "SITE_ADDR": "TESTOWNER 6E55E1",
+   "SITE_CITY": null,
+   "SITE_ZIP": null,
+   "TOTAL_VAL": 65015,
+   "YEAR_BUILT": 0,
+   "map_pin": "107-A-6"
+  },
+  {
+   "BLDG_VAL": 219100,
+   "FY": 2025,
+   "LAND_VAL": 44800,
+   "LS_BOOK": 289,
+   "LS_PAGE": 120,
+   "OBJECTID": 9,
+   "OWNER1": "TESTOWNER D61BDD",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 285264",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "HANOVER",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "23069",
+   "SITE_ADDR": "TESTOWNER 3278A9",
+   "SITE_CITY": "HANOVER",
+   "SITE_ZIP": 23069,
+   "TOTAL_VAL": 265160,
+   "YEAR_BUILT": 1985,
+   "map_pin": "107-A-6A"
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2025,
+   "LAND_VAL": 1000,
+   "LS_BOOK": 0,
+   "LS_PAGE": 0,
+   "OBJECTID": 10,
+   "OWNER1": "TESTOWNER D61BDD",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 285264",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "HANOVER",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "23069",
+   "SITE_ADDR": "TESTOWNER 6E55E1",
+   "SITE_CITY": "",
+   "SITE_ZIP": null,
+   "TOTAL_VAL": 1000,
+   "YEAR_BUILT": 0,
+   "map_pin": "107-A-6B"
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2025,
+   "LAND_VAL": 68000,
+   "LS_BOOK": 0,
+   "LS_PAGE": 0,
+   "OBJECTID": 11,
+   "OWNER1": "TESTOWNER C6E765",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 14CFA3",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "HENRICO",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "23231",
+   "SITE_ADDR": "TESTOWNER 6E55E1",
+   "SITE_CITY": null,
+   "SITE_ZIP": null,
+   "TOTAL_VAL": 68000,
+   "YEAR_BUILT": 0,
+   "map_pin": "107-A-7"
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2025,
+   "LAND_VAL": 43000,
+   "LS_BOOK": 0,
+   "LS_PAGE": 0,
+   "OBJECTID": 12,
+   "OWNER1": "TESTOWNER 5508DE",
+   "OWNER2": "TESTOWNER BDC015",
+   "OWN_ADDR1": "TESTOWNER 730967",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "RICHMOND",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "23235",
+   "SITE_ADDR": "TESTOWNER 6E55E1",
+   "SITE_CITY": null,
+   "SITE_ZIP": null,
+   "TOTAL_VAL": 43000,
+   "YEAR_BUILT": 0,
+   "map_pin": "107-A-8"
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2025,
+   "LAND_VAL": 64300,
+   "LS_BOOK": 60,
+   "LS_PAGE": 0,
+   "OBJECTID": 13,
+   "OWNER1": "TESTOWNER D61BDD",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 285264",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "HANOVER",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "23069",
+   "SITE_ADDR": "TESTOWNER 6E55E1",
+   "SITE_CITY": null,
+   "SITE_ZIP": null,
+   "TOTAL_VAL": 64300,
+   "YEAR_BUILT": 0,
+   "map_pin": "108-10-1"
+  },
+  {
+   "BLDG_VAL": 368100,
+   "FY": 2025,
+   "LAND_VAL": 65300,
+   "LS_BOOK": 277,
+   "LS_PAGE": 588,
+   "OBJECTID": 14,
+   "OWNER1": "TESTOWNER F87470",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 6CE10D",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "HANOVER",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "23069",
+   "SITE_ADDR": "TESTOWNER 6C84CC",
+   "SITE_CITY": "HANOVER",
+   "SITE_ZIP": 23069,
+   "TOTAL_VAL": 441600,
+   "YEAR_BUILT": 1975,
+   "map_pin": "108-10-2"
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2025,
+   "LAND_VAL": 65700,
+   "LS_BOOK": 305,
+   "LS_PAGE": 387,
+   "OBJECTID": 15,
+   "OWNER1": "TESTOWNER F87470",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 6CE10D",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "HANOVER",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "23069",
+   "SITE_ADDR": "TESTOWNER 6E55E1",
+   "SITE_CITY": null,
+   "SITE_ZIP": null,
+   "TOTAL_VAL": 65700,
+   "YEAR_BUILT": 0,
+   "map_pin": "108-10-3"
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2025,
+   "LAND_VAL": 70000,
+   "LS_BOOK": 220,
+   "LS_PAGE": 130,
+   "OBJECTID": 16,
+   "OWNER1": "TESTOWNER CDAD7F",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 1F16B7",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "HANOVER",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "23069",
+   "SITE_ADDR": "TESTOWNER 6E55E1",
+   "SITE_CITY": null,
+   "SITE_ZIP": null,
+   "TOTAL_VAL": 70000,
+   "YEAR_BUILT": 0,
+   "map_pin": "108-10-4"
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2025,
+   "LAND_VAL": 59700,
+   "LS_BOOK": 238,
+   "LS_PAGE": 230,
+   "OBJECTID": 17,
+   "OWNER1": "TESTOWNER CDAD7F",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 1F16B7",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "HANOVER",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "23069",
+   "SITE_ADDR": "TESTOWNER 6E55E1",
+   "SITE_CITY": null,
+   "SITE_ZIP": null,
+   "TOTAL_VAL": 59700,
+   "YEAR_BUILT": 0,
+   "map_pin": "108-10-5"
+  },
+  {
+   "BLDG_VAL": 269600,
+   "FY": 2025,
+   "LAND_VAL": 55000,
+   "LS_BOOK": 177,
+   "LS_PAGE": 318,
+   "OBJECTID": 18,
+   "OWNER1": "TESTOWNER CDAD7F",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 1F16B7",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "HANOVER",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "23069",
+   "SITE_ADDR": "TESTOWNER E217E6",
+   "SITE_CITY": "HANOVER",
+   "SITE_ZIP": 23069,
+   "TOTAL_VAL": 333713,
+   "YEAR_BUILT": 1970,
+   "map_pin": "108-10-5A"
+  },
+  {
+   "BLDG_VAL": 344500,
+   "FY": 2025,
+   "LAND_VAL": 56700,
+   "LS_BOOK": 734,
+   "LS_PAGE": 612,
+   "OBJECTID": 19,
+   "OWNER1": "TESTOWNER 1CAF37",
+   "OWNER2": "TESTOWNER 32FC1E",
+   "OWN_ADDR1": "TESTOWNER 7F1DF4",
+   "OWN_ADDR2": " ",
+   "OWN_CITY": "HANOVER",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "23069",
+   "SITE_ADDR": "TESTOWNER 8D9FDF",
+   "SITE_CITY": "HANOVER",
+   "SITE_ZIP": 23069,
+   "TOTAL_VAL": 405700,
+   "YEAR_BUILT": 1983,
+   "map_pin": "108-10-6"
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2025,
+   "LAND_VAL": 54000,
+   "LS_BOOK": 734,
+   "LS_PAGE": 612,
+   "OBJECTID": 20,
+   "OWNER1": "TESTOWNER 1CAF37",
+   "OWNER2": "TESTOWNER 32FC1E",
+   "OWN_ADDR1": "TESTOWNER 7F1DF4",
+   "OWN_ADDR2": " ",
+   "OWN_CITY": "HANOVER",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "23069",
+   "SITE_ADDR": "TESTOWNER 6E55E1",
+   "SITE_CITY": null,
+   "SITE_ZIP": null,
+   "TOTAL_VAL": 54000,
+   "YEAR_BUILT": 0,
+   "map_pin": "108-10-7"
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2025,
+   "LAND_VAL": 67500,
+   "LS_BOOK": 446,
+   "LS_PAGE": 478,
+   "OBJECTID": 21,
+   "OWNER1": "TESTOWNER 2D0690",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 3AFF36",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "NORTH CHESTERFIELD",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "23236",
+   "SITE_ADDR": "TESTOWNER 6E55E1",
+   "SITE_CITY": null,
+   "SITE_ZIP": null,
+   "TOTAL_VAL": 73500,
+   "YEAR_BUILT": 0,
+   "map_pin": "108-10-8"
+  },
+  {
+   "BLDG_VAL": 636000,
+   "FY": 2025,
+   "LAND_VAL": 67500,
+   "LS_BOOK": 0,
+   "LS_PAGE": 0,
+   "OBJECTID": 22,
+   "OWNER1": "TESTOWNER 2D0690",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 3AFF36",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "NORTH CHESTERFIELD",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "23236",
+   "SITE_ADDR": "TESTOWNER B1B30D",
+   "SITE_CITY": "HANOVER",
+   "SITE_ZIP": 23069,
+   "TOTAL_VAL": 710980,
+   "YEAR_BUILT": 1977,
+   "map_pin": "108-10-9"
+  },
+  {
+   "BLDG_VAL": 636000,
+   "FY": 2025,
+   "LAND_VAL": 67500,
+   "LS_BOOK": 0,
+   "LS_PAGE": 0,
+   "OBJECTID": 23,
+   "OWNER1": "TESTOWNER 2D0690",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 3AFF36",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "NORTH CHESTERFIELD",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "23236",
+   "SITE_ADDR": "TESTOWNER B1B30D",
+   "SITE_CITY": "HANOVER",
+   "SITE_ZIP": 23069,
+   "TOTAL_VAL": 710980,
+   "YEAR_BUILT": 1977,
+   "map_pin": "108-10-9"
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2025,
+   "LAND_VAL": 300800,
+   "LS_BOOK": 1369,
+   "LS_PAGE": 893,
+   "OBJECTID": 24,
+   "OWNER1": "TESTOWNER 7DE2FB",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER DF05CD",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "HANOVER",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "23069",
+   "SITE_ADDR": "TESTOWNER 6E55E1",
+   "SITE_CITY": null,
+   "SITE_ZIP": null,
+   "TOTAL_VAL": 300800,
+   "YEAR_BUILT": 0,
+   "map_pin": "108-11-1"
+  },
+  {
+   "BLDG_VAL": 0,
+   "FY": 2025,
+   "LAND_VAL": 97500,
+   "LS_BOOK": 955,
+   "LS_PAGE": 104,
+   "OBJECTID": 25,
+   "OWNER1": "TESTOWNER B76476",
+   "OWNER2": null,
+   "OWN_ADDR1": "TESTOWNER 009440",
+   "OWN_ADDR2": null,
+   "OWN_CITY": "FREDERICKSBURG",
+   "OWN_STATE": "VA",
+   "OWN_ZIP": "22407",
+   "SITE_ADDR": "TESTOWNER 6E55E1",
+   "SITE_CITY": null,
+   "SITE_ZIP": null,
+   "TOTAL_VAL": 97500,
+   "YEAR_BUILT": 0,
+   "map_pin": "108-11-1A"
+  }
+ ],
+ "layer": "https://services8.arcgis.com/javH2x6lNvVqxMm3/arcgis/rest/services/Environmental_AGOL_WFL1/FeatureServer/2",
+ "shapes": [
+  {
+   "centroid": [
+    -77.3821721,
+    37.8158905
+   ]
+  },
+  {
+   "centroid": [
+    -77.3774703,
+    37.8171996
+   ]
+  },
+  {
+   "centroid": [
+    -77.3802963,
+    37.8164519
+   ]
+  },
+  {
+   "centroid": [
+    -77.3817668,
+    37.8174696
+   ]
+  },
+  {
+   "centroid": [
+    -77.3815853,
+    37.8186655
+   ]
+  },
+  {
+   "centroid": [
+    -77.3992707,
+    37.8130492
+   ]
+  },
+  {
+   "centroid": [
+    -77.3856324,
+    37.7904261
+   ]
+  },
+  {
+   "centroid": [
+    -77.3783027,
+    37.8094304
+   ]
+  },
+  {
+   "centroid": [
+    -77.3778811,
+    37.8114747
+   ]
+  },
+  {
+   "centroid": [
+    -77.3778802,
+    37.8125261
+   ]
+  },
+  {
+   "centroid": [
+    -77.378663,
+    37.8150329
+   ]
+  },
+  {
+   "centroid": [
+    -77.3822935,
+    37.8166071
+   ]
+  },
+  {
+   "centroid": [
+    -77.3690236,
+    37.8074876
+   ]
+  },
+  {
+   "centroid": [
+    -77.3688758,
+    37.8070109
+   ]
+  },
+  {
+   "centroid": [
+    -77.3685135,
+    37.806606
+   ]
+  },
+  {
+   "centroid": [
+    -77.3685053,
+    37.8060784
+   ]
+  },
+  {
+   "centroid": [
+    -77.3680138,
+    37.8055338
+   ]
+  },
+  {
+   "centroid": [
+    -77.3690315,
+    37.805344
+   ]
+  },
+  {
+   "centroid": [
+    -77.3700077,
+    37.8052909
+   ]
+  },
+  {
+   "centroid": [
+    -77.3706164,
+    37.8046741
+   ]
+  },
+  {
+   "centroid": [
+    -77.3716637,
+    37.8051052
+   ]
+  },
+  {
+   "centroid": [
+    -77.3715477,
+    37.8058713
+   ]
+  },
+  {
+   "centroid": [
+    -77.3715477,
+    37.8058713
+   ]
+  },
+  {
+   "centroid": [
+    -77.358966,
+    37.8082961
+   ]
+  },
+  {
+   "centroid": [
+    -77.3628948,
+    37.808403
+   ]
+  }
+ ],
+ "where": "(OWNER1 IS NOT NULL) AND (1=1)"
+}

@@ -1,0 +1,36 @@
+source_id: mo.saline.parcels
+state: MO
+# Saline County (MO) Assessor parcels as published on the county's public IntegrityGIS web map
+# (Geocortex Essentials site Saline_County_MO, hosted by Surveying And Mapping, LLC /
+# IntegrityGIS), layer 'Parcel' (16,101 rows on 2026-12-18). The layer is read through
+# Geocortex's public REST pass-through of the site's ArcGIS map service (the URL below), which
+# the public viewer itself uses; no login for this site. Mapped: parcel id, owner name, owner
+# mailing address, site address, values.
+layer_url: https://batesgis.integritygis.com/Geocortex/Essentials/REST/sites/Saline_County_MO/map/mapservices/0/rest/services/x/MapServer/12
+order_by: OBJECTID
+location: rings             # MapServer layer (no returnCentroid): docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 5000; supportsPagination true
+min_interval_s: 2.0   # 53 MO counties share the IntegrityGIS servers
+county: {constant: "195"}
+fields:
+  parcel_id: PARCEL_ID
+  owner1: NAME1
+  mail_line1: MAILTO_ADDRESS1
+  mail_line2: MAILTO_ADDRESS2
+  mail_city: MAILTO_CITY
+  mail_state: MAILTO_STATE
+  mail_zip: MAILTO_ZIP
+  situs_line1: SITUSADDRESS
+  situs_city: SITUS_CITY
+  situs_state: SITUS_STATE
+  situs_zip: SITE_ZIP
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  total_value: TOTAL_APP_VALUE
+  assessed_value: TOTAL_VALUE
+value_basis: "TOTAL_APP_VALUE = the Assessor's total appraised value (market value; agricultural land at its productive value); TOTAL_VALUE = total assessed value (about 19% of appraised on residential rows; Missouri: 19% residential, 12% agricultural, 32% commercial). No roll-year field, so values are recorded as observed on retrieval (tax_year: as_retrieved). Class splits, tax billed, DOCUMENT_NO1 / DEEDDATE1 / DEEDBOOK1 / PAGENO1 (last deed) are not mapped."
+terms:
+  url: https://batesgis.integritygis.com/Geocortex/Essentials/REST/sites/Saline_County_MO
+  summary: "Saline County (MO) Assessor's public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Saline_County_MO; public, no login, token or fee (guest access; sibling county sites on the same servers that require login answer 403 to guests and are not used). Map service copyrightText and description are empty; the site's public viewer configuration (read 2026-12-18) carries no licence, copyright, redistribution or commercial-use text, and a scan of every public viewer configuration on the IntegrityGIS servers (2026-12-18) found no no-reproduction, no-redistribution or consent-required clause. batesgis.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

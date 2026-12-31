@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "N004902",
+   "interest_due": "0.00",
+   "legal": "MINE: RED ROSE - MS 6489 17% 1.72 ACRES 231-44-8 MINE: SILVER WAVE - MS 6489 17% 1.58 ACRES 232-44-8 S: 23 T: 44 R: 8 UNCOMPAHGRE MINING DISTRICT",
+   "lien_due": "612.97",
+   "lien_interest_due": "315.66",
+   "mail_city": "MONTROSE",
+   "mail_state": "CO",
+   "mail_street": "TESTOWNER 24D893",
+   "mail_zip": "81401",
+   "misc_due": "10.00",
+   "not_yet_late": "",
+   "oldest_tax_year": "2015",
+   "owner": "TESTOWNER 5C979D",
+   "parcel_number": "451723100001",
+   "past_due": "938.63",
+   "penalty_due": "0.00",
+   "site_address": "",
+   "tax_due": "0.00",
+   "tax_years": "2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025"
+  },
+  {
+   "account": "N004308",
+   "interest_due": "0.00",
+   "legal": "S: 9 T: 44 R: 8 3/4 INT. IN MR S1/2NW1/4 & NW1/4NW1/4 & 1/2 INT. IN MR NE1/4 S: 10 T: 44 R: 8 3/4 INT IN MR SE1/4NW1/4 & NE1/4SW1/4 & NW1/4SE1/4 1/2 INT. IN MR SE1/4NE1/4 & NE1/4NW1/4 & E1/2SE1/4",
+   "lien_due": "351.55",
+   "lien_interest_due": "136.03",
+   "mail_city": "BOZEMAN",
+   "mail_state": "MT",
+   "mail_street": "TESTOWNER DD44A0",
+   "mail_zip": "59715",
+   "misc_due": "20.00",
+   "not_yet_late": "",
+   "oldest_tax_year": "2019",
+   "owner": "TESTOWNER 6DEFD7",
+   "parcel_number": "MINERALN4308",
+   "past_due": "507.58",
+   "penalty_due": "0.00",
+   "site_address": "",
+   "tax_due": "0.00",
+   "tax_years": "2019 2020 2021 2022 2023 2024 2025"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "1",
+  "slices": "4"
+ },
+ "url": "https://ouraycountyco-treasurer.tylerhost.net/treasurer"
+}

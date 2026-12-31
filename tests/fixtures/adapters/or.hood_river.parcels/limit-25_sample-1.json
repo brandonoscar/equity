@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "ACCOUNT": "10254",
+   "ASSESS_VALUE": 0,
+   "CITY": "HOOD RIVER",
+   "IMPROVE_VALUE": 0,
+   "LAND_VALUE": 65140,
+   "MAILING_AD": "TESTOWNER 2131A8",
+   "OBJECTID": 1,
+   "OWNER": "TESTOWNER 11FB31",
+   "PROP_CLASS": "PORT PROPERTIES OR OTHER MUNICIPAL PROPERTIES - VACANT LAND",
+   "STATE": "OR",
+   "TOTAL_RMV": 65140,
+   "ZIP": "97031"
+  },
+  {
+   "ACCOUNT": "13324",
+   "ASSESS_VALUE": 338760,
+   "CITY": "BELLEVUE",
+   "IMPROVE_VALUE": 337430,
+   "LAND_VALUE": 276290,
+   "MAILING_AD": "TESTOWNER 262191",
+   "OBJECTID": 2,
+   "OWNER": "TESTOWNER 6D4D30",
+   "PROP_CLASS": "RESIDENTIAL ZONED - IMPROVED",
+   "STATE": "WA",
+   "TOTAL_RMV": 613720,
+   "ZIP": "98004"
+  },
+  {
+   "ACCOUNT": "12812",
+   "ASSESS_VALUE": 330480,
+   "CITY": "LOS ALAMOS",
+   "IMPROVE_VALUE": 327240,
+   "LAND_VALUE": 276290,
+   "MAILING_AD": "TESTOWNER E900B1",
+   "OBJECTID": 3,
+   "OWNER": "TESTOWNER E89371",
+   "PROP_CLASS": "RESIDENTIAL ZONED - IMPROVED",
+   "STATE": "NM",
+   "TOTAL_RMV": 603530,
+   "ZIP": "87544"
+  },
+  {
+   "ACCOUNT": "19474",
+   "ASSESS_VALUE": 142260,
+   "CITY": "HOOD RIVER",
+   "IMPROVE_VALUE": 1284800,
+   "LAND_VALUE": 255220,
+   "MAILING_AD": "TESTOWNER 512C4D",
+   "OBJECTID": 4,
+   "OWNER": "TESTOWNER E4FE44 LLC",
+   "PROP_CLASS": "H&B USE RESIDENTIAL - COMMERCIAL ZONED  - IMPROVED",
+   "STATE": "OR",
+   "TOTAL_RMV": 1540020,
+   "ZIP": "97031"
+  },
+  {
+   "ACCOUNT": "11329",
+   "ASSESS_VALUE": 295040,
+   "CITY": "HILLSBORO",
+   "IMPROVE_VALUE": 106020,
+   "LAND_VALUE": 202860,
+   "MAILING_AD": "TESTOWNER A33592",
+   "OBJECTID": 5,
+   "OWNER": "TESTOWNER 0FA29C CO",
+   "PROP_CLASS": "COMMERCIAL-INDUSTRIAL ZONED IMPROVED",
+   "STATE": "OR",
+   "TOTAL_RMV": 308880,
+   "ZIP": "97124"
+  },
+  {
+   "ACCOUNT": "4277",
+   "ASSESS_VALUE": 725700,
+   "CITY": "HOOD RIVER",
+   "IMPROVE_VALUE": 1116400,
+   "LAND_VALUE": 236870,
+   "MAILING_AD": "TESTOWNER D2B86A",
+   "OBJECTID": 6,
+   "OWNER": "TESTOWNER 4FA355 LLC",
+   "PROP_CLASS": "COMMERCIAL-INDUSTRIAL ZONED IMPROVED",
+   "STATE": "OR",
+   "TOTAL_RMV": 1353270,
+   "ZIP": "97031"
+  },
+  {
+   "ACCOUNT": "8946",
+   "ASSESS_VALUE": 402700,
+   "CITY": "VANCOUVER",
+   "IMPROVE_VALUE": 0,
+   "LAND_VALUE": 994870,
+   "MAILING_AD": "TESTOWNER 363B5F",
+   "OBJECTID": 7,
+   "OWNER": "TESTOWNER 2E63C7 LLC",
+   "PROP_CLASS": "COMMERCIAL ZONED - IMPROVED",
+   "STATE": "WA",
+   "TOTAL_RMV": 994870,
+   "ZIP": "98665"
+  },
+  {
+   "ACCOUNT": "8948",
+   "ASSESS_VALUE": 591760,
+   "CITY": "THE DALLES",
+   "IMPROVE_VALUE": 543480,
+   "LAND_VALUE": 320120,
+   "MAILING_AD": "TESTOWNER 4DC140",
+   "OBJECTID": 8,
+   "OWNER": "TESTOWNER 390AA1",
+   "PROP_CLASS": "H&B USE RESIDENTIAL - COMMERCIAL ZONED  - IMPROVED",
+   "STATE": "OR",
+   "TOTAL_RMV": 863600,
+   "ZIP": "97058"
+  },
+  {
+   "ACCOUNT": "13537",
+   "ASSESS_VALUE": 391470,
+   "CITY": "PORTLAND",
+   "IMPROVE_VALUE": 475580,
+   "LAND_VALUE": 355550,
+   "MAILING_AD": "TESTOWNER F3D6DB",
+   "OBJECTID": 9,
+   "OWNER": "TESTOWNER A4E1D4",
+   "PROP_CLASS": "TRACT - IMPROVED",
+   "STATE": "OR",
+   "TOTAL_RMV": 831130,
+   "ZIP": "97225"
+  },
+  {
+   "ACCOUNT": "8949",
+   "ASSESS_VALUE": 167850,
+   "CITY": "HOOD RIVER",
+   "IMPROVE_VALUE": 61380,
+   "LAND_VALUE": 290490,
+   "MAILING_AD": "TESTOWNER E3A28F",
+   "OBJECTID": 10,
+   "OWNER": "TESTOWNER 858C2E",
+   "PROP_CLASS": "H&B USE RESIDENTIAL - COMMERCIAL ZONED  - IMPROVED",
+   "STATE": "OR",
+   "TOTAL_RMV": 351870,
+   "ZIP": "97031"
+  },
+  {
+   "ACCOUNT": "10259",
+   "ASSESS_VALUE": 0,
+   "CITY": "HOOD RIVER",
+   "IMPROVE_VALUE": 0,
+   "LAND_VALUE": 137220,
+   "MAILING_AD": "TESTOWNER 2131A8",
+   "OBJECTID": 11,
+   "OWNER": "TESTOWNER 11FB31",
+   "PROP_CLASS": "PORT PROPERTIES OR OTHER MUNICIPAL PROPERTIES - VACANT LAND",
+   "STATE": "OR",
+   "TOTAL_RMV": 137220,
+   "ZIP": "97031"
+  },
+  {
+   "ACCOUNT": "9542",
+   "ASSESS_VALUE": 302610,
+   "CITY": "HOOD RIVER",
+   "IMPROVE_VALUE": 672580,
+   "LAND_VALUE": 295100,
+   "MAILING_AD": "TESTOWNER DCD174",
+   "OBJECTID": 12,
+   "OWNER": "TESTOWNER 81B779 LLC",
+   "PROP_CLASS": "H&B USE RESIDENTIAL - COMMERCIAL ZONED  - IMPROVED",
+   "STATE": "OR",
+   "TOTAL_RMV": 967680,
+   "ZIP": "97031"
+  },
+  {
+   "ACCOUNT": "1072",
+   "ASSESS_VALUE": 402750,
+   "CITY": "HOOD RIVER",
+   "IMPROVE_VALUE": 1037110,
+   "LAND_VALUE": 331140,
+   "MAILING_AD": "TESTOWNER 7292FA",
+   "OBJECTID": 13,
+   "OWNER": "TESTOWNER B01AF9",
+   "PROP_CLASS": "RESIDENTIAL ZONED - IMPROVED",
+   "STATE": "OR",
+   "TOTAL_RMV": 1368250,
+   "ZIP": "97031"
+  },
+  {
+   "ACCOUNT": "2141",
+   "ASSESS_VALUE": 447050,
+   "CITY": "HOOD RIVER",
+   "IMPROVE_VALUE": 755690,
+   "LAND_VALUE": 183980,
+   "MAILING_AD": "TESTOWNER 098B92",
+   "OBJECTID": 14,
+   "OWNER": "TESTOWNER F44014 LLC",
+   "PROP_CLASS": "COMMERCIAL ZONED - IMPROVED",
+   "STATE": "OR",
+   "TOTAL_RMV": 939670,
+   "ZIP": "97031"
+  },
+  {
+   "ACCOUNT": "7708",
+   "ASSESS_VALUE": 538040,
+   "CITY": "HOOD RIVER",
+   "IMPROVE_VALUE": 642320,
+   "LAND_VALUE": 235900,
+   "MAILING_AD": "TESTOWNER 297352",
+   "OBJECTID": 15,
+   "OWNER": "TESTOWNER C8A5D8",
+   "PROP_CLASS": "COMMERCIAL ZONED - IMPROVED",
+   "STATE": "OR",
+   "TOTAL_RMV": 878220,
+   "ZIP": "97031"
+  },
+  {
+   "ACCOUNT": "6306",
+   "ASSESS_VALUE": 239520,
+   "CITY": "HOOD RIVER",
+   "IMPROVE_VALUE": 433060,
+   "LAND_VALUE": 331140,
+   "MAILING_AD": "TESTOWNER AEFC66",
+   "OBJECTID": 16,
+   "OWNER": "TESTOWNER C344EF",
+   "PROP_CLASS": "RESIDENTIAL ZONED - IMPROVED",
+   "STATE": "OR",
+   "TOTAL_RMV": 764200,
+   "ZIP": "97031"
+  },
+  {
+   "ACCOUNT": "10705",
+   "ASSESS_VALUE": 203150,
+   "CITY": "DAPHNE",
+   "IMPROVE_VALUE": 579910,
+   "LAND_VALUE": 0,
+   "MAILING_AD": "TESTOWNER 825C76",
+   "OBJECTID": 17,
+   "OWNER": "TESTOWNER 2CA0C2 LLC",
+   "PROP_CLASS": "CONDOMINIUM",
+   "STATE": "AL",
+   "TOTAL_RMV": 579910,
+   "ZIP": "36526"
+  },
+  {
+   "ACCOUNT": "12860",
+   "ASSESS_VALUE": 300240,
+   "CITY": "FAIRFIELD",
+   "IMPROVE_VALUE": 974590,
+   "LAND_VALUE": 276290,
+   "MAILING_AD": "TESTOWNER FB44EF",
+   "OBJECTID": 18,
+   "OWNER": "TESTOWNER 291489",
+   "PROP_CLASS": "RESIDENTIAL ZONED - IMPROVED",
+   "STATE": "IA",
+   "TOTAL_RMV": 1250880,
+   "ZIP": "52556"
+  },
+  {
+   "ACCOUNT": "771",
+   "ASSESS_VALUE": 279990,
+   "CITY": "HOOD RIVER",
+   "IMPROVE_VALUE": 965800,
+   "LAND_VALUE": 276290,
+   "MAILING_AD": "TESTOWNER E80751",
+   "OBJECTID": 19,
+   "OWNER": "TESTOWNER EF5D9F",
+   "PROP_CLASS": "RESIDENTIAL ZONED - IMPROVED",
+   "STATE": "OR",
+   "TOTAL_RMV": 1242090,
+   "ZIP": "97031"
+  },
+  {
+   "ACCOUNT": "13169",
+   "ASSESS_VALUE": 292760,
+   "CITY": "SPRINGFILED",
+   "IMPROVE_VALUE": 541500,
+   "LAND_VALUE": 300690,
+   "MAILING_AD": "TESTOWNER 24D43F",
+   "OBJECTID": 20,
+   "OWNER": "TESTOWNER 8EBC5C LLC",
+   "PROP_CLASS": "RESIDENTIAL ZONED - IMPROVED",
+   "STATE": "OR",
+   "TOTAL_RMV": 842190,
+   "ZIP": "97477"
+  },
+  {
+   "ACCOUNT": "9670",
+   "ASSESS_VALUE": 266180,
+   "CITY": "CRYSTAL LAKE",
+   "IMPROVE_VALUE": 453560,
+   "LAND_VALUE": 322040,
+   "MAILING_AD": "TESTOWNER 5248D4",
+   "OBJECTID": 21,
+   "OWNER": "TESTOWNER AB3B98",
+   "PROP_CLASS": "RESIDENTIAL ZONED - IMPROVED",
+   "STATE": "IL",
+   "TOTAL_RMV": 775600,
+   "ZIP": "60014"
+  },
+  {
+   "ACCOUNT": "12491",
+   "ASSESS_VALUE": 240550,
+   "CITY": "HOOD RIVER",
+   "IMPROVE_VALUE": 541500,
+   "LAND_VALUE": 300690,
+   "MAILING_AD": "TESTOWNER DC3D07",
+   "OBJECTID": 22,
+   "OWNER": "TESTOWNER 32A3A3",
+   "PROP_CLASS": "RESIDENTIAL ZONED - IMPROVED",
+   "STATE": "OR",
+   "TOTAL_RMV": 842190,
+   "ZIP": "97031"
+  },
+  {
+   "ACCOUNT": "13003",
+   "ASSESS_VALUE": 312450,
+   "CITY": "HOOD RIVER",
+   "IMPROVE_VALUE": 904520,
+   "LAND_VALUE": 276290,
+   "MAILING_AD": "TESTOWNER 10A925",
+   "OBJECTID": 23,
+   "OWNER": "TESTOWNER 4C2ACF",
+   "PROP_CLASS": "RESIDENTIAL ZONED - IMPROVED",
+   "STATE": "OR",
+   "TOTAL_RMV": 1180810,
+   "ZIP": "97031"
+  },
+  {
+   "ACCOUNT": "12492",
+   "ASSESS_VALUE": 312450,
+   "CITY": "PORTLAND",
+   "IMPROVE_VALUE": 985610,
+   "LAND_VALUE": 276290,
+   "MAILING_AD": "TESTOWNER E381ED",
+   "OBJECTID": 24,
+   "OWNER": "TESTOWNER E0BF21",
+   "PROP_CLASS": "RESIDENTIAL ZONED - IMPROVED",
+   "STATE": "OR",
+   "TOTAL_RMV": 1261900,
+   "ZIP": "97229"
+  },
+  {
+   "ACCOUNT": "7850",
+   "ASSESS_VALUE": 240180,
+   "CITY": "HOOD RIVER",
+   "IMPROVE_VALUE": 337880,
+   "LAND_VALUE": 282390,
+   "MAILING_AD": "TESTOWNER 13740F",
+   "OBJECTID": 25,
+   "OWNER": "TESTOWNER 9FF986",
+   "PROP_CLASS": "RESIDENTIAL ZONED - IMPROVED",
+   "STATE": "OR",
+   "TOTAL_RMV": 620270,
+   "ZIP": "97031"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/xtfQPw7zwSRPkcfN/arcgis/rest/services/Tax_Lot_Parcels_Public/FeatureServer/54",
+ "shapes": [
+  {
+   "centroid": [
+    -121.5318569,
+    45.7180615
+   ]
+  },
+  {
+   "centroid": [
+    -121.5289269,
+    45.7116851
+   ]
+  },
+  {
+   "centroid": [
+    -121.5290169,
+    45.7116855
+   ]
+  },
+  {
+   "centroid": [
+    -121.5132897,
+    45.7103097
+   ]
+  },
+  {
+   "centroid": [
+    -121.5376377,
+    45.7106002
+   ]
+  },
+  {
+   "centroid": [
+    -121.5374678,
+    45.7108046
+   ]
+  },
+  {
+   "centroid": [
+    -121.5367542,
+    45.7107799
+   ]
+  },
+  {
+   "centroid": [
+    -121.5362255,
+    45.7107626
+   ]
+  },
+  {
+   "centroid": [
+    -121.5553624,
+    45.7043369
+   ]
+  },
+  {
+   "centroid": [
+    -121.535927,
+    45.710759
+   ]
+  },
+  {
+   "centroid": [
+    -121.5086055,
+    45.7109681
+   ]
+  },
+  {
+   "centroid": [
+    -121.5313723,
+    45.70979
+   ]
+  },
+  {
+   "centroid": [
+    -121.5220179,
+    45.7099089
+   ]
+  },
+  {
+   "centroid": [
+    -121.5311767,
+    45.7097798
+   ]
+  },
+  {
+   "centroid": [
+    -121.5308809,
+    45.7097644
+   ]
+  },
+  {
+   "centroid": [
+    -121.5223112,
+    45.7099003
+   ]
+  },
+  {
+   "centroid": [
+    -121.5179269,
+    45.7099287
+   ]
+  },
+  {
+   "centroid": [
+    -121.530639,
+    45.7098256
+   ]
+  },
+  {
+   "centroid": [
+    -121.5305411,
+    45.7098253
+   ]
+  },
+  {
+   "centroid": [
+    -121.5304433,
+    45.709825
+   ]
+  },
+  {
+   "centroid": [
+    -121.5225587,
+    45.7098016
+   ]
+  },
+  {
+   "centroid": [
+    -121.5303454,
+    45.7098247
+   ]
+  },
+  {
+   "centroid": [
+    -121.5302474,
+    45.7098243
+   ]
+  },
+  {
+   "centroid": [
+    -121.5301495,
+    45.7098243
+   ]
+  },
+  {
+   "centroid": [
+    -121.5227434,
+    45.7098876
+   ]
+  }
+ ],
+ "where": "1=1"
+}

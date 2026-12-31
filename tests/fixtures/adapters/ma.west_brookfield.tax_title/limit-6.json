@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "account": "2131966",
+   "list_as_of": "2026-11-09",
+   "location": "TESTOWNER 884BDE",
+   "owner": "TESTOWNER 0782F6 LLC",
+   "parcel_number": "055.0-0081-0000.0",
+   "total_due": "566.74"
+  },
+  {
+   "account": "55-54",
+   "list_as_of": "2026-11-09",
+   "location": "TESTOWNER FA1CD0",
+   "owner": "TESTOWNER B13C22",
+   "parcel_number": "055.0-0054-0000.0",
+   "total_due": "5,166.23"
+  },
+  {
+   "account": "092242",
+   "list_as_of": "2026-11-09",
+   "location": "TESTOWNER BDB6E8",
+   "owner": "TESTOWNER BC2DB8",
+   "parcel_number": "053.0-0162-0000.0",
+   "total_due": "5,206.39"
+  },
+  {
+   "account": "53-129",
+   "list_as_of": "2026-11-09",
+   "location": "TESTOWNER C99857",
+   "owner": "TESTOWNER F48BBD",
+   "parcel_number": "053.0-0129-0000.0",
+   "total_due": "9,160.65"
+  },
+  {
+   "account": "53-50",
+   "list_as_of": "2026-11-09",
+   "location": "TESTOWNER 678C51",
+   "owner": "TESTOWNER 316859",
+   "parcel_number": "053.0-0050-0000.0",
+   "total_due": "10,752.02"
+  },
+  {
+   "account": "2131592",
+   "list_as_of": "2026-11-09",
+   "location": "TESTOWNER DAFFB2",
+   "owner": "TESTOWNER 19912C",
+   "parcel_number": "052.0-0042-0000.0",
+   "total_due": "1,342.05"
+  }
+ ],
+ "url": "https://storage.googleapis.com/juniper-media-library/43/2026/11/Tax%20Title%20Balances%20New.pdf"
+}

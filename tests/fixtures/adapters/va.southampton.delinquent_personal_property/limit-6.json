@@ -1,0 +1,47 @@
+{
+ "rows": [
+  {
+   "amount_due": "22.98",
+   "list_as_of": "2026-10-01",
+   "name": "TESTOWNER BBBC38",
+   "other_name": "",
+   "years": "2025-2025"
+  },
+  {
+   "amount_due": "1,739.11",
+   "list_as_of": "2026-10-01",
+   "name": "TESTOWNER 9043DF INC",
+   "other_name": "",
+   "years": "2022-2025"
+  },
+  {
+   "amount_due": "824.25",
+   "list_as_of": "2026-10-01",
+   "name": "TESTOWNER 71EBC0",
+   "other_name": "",
+   "years": "2025-2025"
+  },
+  {
+   "amount_due": "1,083.09",
+   "list_as_of": "2026-10-01",
+   "name": "TESTOWNER 328CE6",
+   "other_name": "",
+   "years": "2024-2025"
+  },
+  {
+   "amount_due": "8,064.02",
+   "list_as_of": "2026-10-01",
+   "name": "TESTOWNER 5AE900 LLC",
+   "other_name": "",
+   "years": "2025-2025"
+  },
+  {
+   "amount_due": "18.96",
+   "list_as_of": "2026-10-01",
+   "name": "TESTOWNER FF436A",
+   "other_name": "",
+   "years": "2022-2022"
+  }
+ ],
+ "url": "https://www.southamptoncounty.org/Delinquent%202026/PP10022026.pdf?t=202610021115340"
+}

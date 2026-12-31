@@ -1,0 +1,39 @@
+source_id: nv.douglas.assessor_roll
+state: NV
+# Douglas County (NV) Assessor's roll: every parcel of the county's GSA records search, exported as
+# CSV (30,907 parcels on 2026-12-23): owner, mailing address, site address, 2026/27 values.
+# Every parcel of the county's delinquent tax list (184 of 184) and 97% of the parcels of its
+# sales since 2016 are in it. Site City is a tax district name ('GEN CO/CWS/MOSQ'), not mapped.
+layer_url: https://douglasnv-search.gsacorp.io
+order_by: _row
+min_interval_s: 2.0
+county: {constant: "005"}      # FIPS 32005
+csv:
+  gsa_search:                # a search needs a filter: parcel numbers from '000' up are all of them
+    all: {"query[parcel][strap_min]": "000"}
+    sample: {"query[parcel][strap_min]": "1220-16-810-000", "query[parcel][strap_max]": "1220-16-810-030"}
+  blank_if: {Site Address: "0( .*)?"}   # house number 0: no street address
+fields:
+  parcel_id: Property ID
+  owner1: Owner Name
+  mail_line1: Mail Address 1
+  mail_line2: Mail Address 2
+  mail_city: Mail City
+  mail_state: Mail State
+  mail_zip: Mail Zip
+  situs_line1: Site Address
+  situs_state: {const: NV}
+  land_value: Total Land Value (h)
+  bldg_value: Building Value (h)
+  total_value: Taxable Value (h)
+  assessed_value: Net Assessed Value (h)
+  tax_year: Tax Year (h)
+  land_use_code: Use Code
+  land_use_desc: Use Code Description
+value_basis: "Nevada taxable values (land at market, improvements at replacement cost less depreciation): Taxable Value (h) = Total Land + Building + Extra Features Value (h); extra features (yard improvements, outbuildings) are in the total only. Net Assessed Value (h) = 35% of taxable (NRS 361.225) less Assessed Exemption Value. Tax Year (h) is the roll year by its end: 2027 = 2026-27; valid_from follows the project default (Jan 1 of that year), as for Washoe and Lyon. The current-year columns without (h) are blank. Mail C/O, exemption codes, and last sale are not fetched. Nevada's homestead is a recorded declaration, not on the roll."
+terms:
+  url: https://douglasnv-search.gsacorp.io/
+  summary: "Douglas County NV property records search, hosted by GSA Corp.; free, no login or CAPTCHA. robots.txt answers 404 (no rules). No terms of use or data licence on the search pages."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

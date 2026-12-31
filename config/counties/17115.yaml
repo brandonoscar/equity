@@ -1,0 +1,24 @@
+source_id: il.macon.parcels
+state: IL
+# Macon County (IL) parcel fabric with the assessment roll joined (county ArcGIS Online org 'Macon
+# County GIS', service Parcels2021 layer 1 'Parcels', owner jwatson_maconcounty; 57,096 rows on
+# 2026-12-18, data last edited 2026-12-08; PrimaryNam on 56,720): owner name only.
+# PrimaryAdd / SiteAddres hold the whole address in one string with '~' between the street and
+# 'CITY, ST ZIP'; the adapter only splits 'LINE, CITY, ST ZIP', so neither is mapped.
+layer_url: https://services1.arcgis.com/a3k0qIja5SolIRYR/ArcGIS/rest/services/Parcels2021/FeatureServer/1
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "115"}
+fields:
+  parcel_id: Name       # '01-02-100-004' (ParcelNumb adds the township prefix)
+  owner1: PrimaryNam
+  land_use_code: UseCode
+value_basis: "No value field with a roll year: the layer has no value columns, so no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a5d11ff7ca584b649a7b0944abc8e4ea
+  summary: "Macon County GIS ArcGIS Online organization (urlKey maconcounty), item 'Parcels' (service Parcels2021, owner jwatson_maconcounty), public hosted feature service, no login, token or fee. Item licenseInfo, accessInformation and description empty (read 2026-12-18); no licence or use restriction found. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

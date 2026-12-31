@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "CITY": "DOVER",
+   "DEED_BOOK": "2484",
+   "DEED_PAGE": "797",
+   "ESRI_OID": 1,
+   "MAILING_ADDRESS_1": "696 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER 006593 LP",
+   "OWNER_NAME_2": "",
+   "PID": "01001-000000",
+   "PROPERTY_LOCATION": "TESTOWNER 02A4FF",
+   "STATE_OR_COUNTRY": "NH",
+   "ZIP_CODE": "03820"
+  },
+  {
+   "CITY": "MANCHESTER",
+   "DEED_BOOK": "3630",
+   "DEED_PAGE": "334",
+   "ESRI_OID": 2,
+   "MAILING_ADDRESS_1": "7356 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER 02504E",
+   "OWNER_NAME_2": "TESTOWNER 8BCCFE",
+   "PID": "01002-000000",
+   "PROPERTY_LOCATION": "TESTOWNER 20F400",
+   "STATE_OR_COUNTRY": "NH",
+   "ZIP_CODE": "03101"
+  },
+  {
+   "CITY": "MANCHESTER",
+   "DEED_BOOK": "3630",
+   "DEED_PAGE": "334",
+   "ESRI_OID": 3,
+   "MAILING_ADDRESS_1": "7356 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER 02504E",
+   "OWNER_NAME_2": "TESTOWNER 8BCCFE",
+   "PID": "01003-000000",
+   "PROPERTY_LOCATION": "TESTOWNER A16F85",
+   "STATE_OR_COUNTRY": "NH",
+   "ZIP_CODE": "03101"
+  },
+  {
+   "CITY": "CHARLOTTE",
+   "DEED_BOOK": "2310",
+   "DEED_PAGE": "222",
+   "ESRI_OID": 4,
+   "MAILING_ADDRESS_1": "3800 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER 8C279C",
+   "OWNER_NAME_2": "TESTOWNER 338C54",
+   "PID": "01008-009000",
+   "PROPERTY_LOCATION": "TESTOWNER AC587C",
+   "STATE_OR_COUNTRY": "NC",
+   "ZIP_CODE": "28232"
+  },
+  {
+   "CITY": "WILLIAMSBURG",
+   "DEED_BOOK": "4455",
+   "DEED_PAGE": "624",
+   "ESRI_OID": 5,
+   "MAILING_ADDRESS_1": "9085 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER F1267E",
+   "OWNER_NAME_2": "TESTOWNER 0D33B6",
+   "PID": "01010-000000",
+   "PROPERTY_LOCATION": "TESTOWNER 8433C0",
+   "STATE_OR_COUNTRY": "VA",
+   "ZIP_CODE": "23185-8256"
+  },
+  {
+   "CITY": "ANDOVER",
+   "DEED_BOOK": "5270",
+   "DEED_PAGE": "965",
+   "ESRI_OID": 6,
+   "MAILING_ADDRESS_1": "3216 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER A6FC7E LLC",
+   "OWNER_NAME_2": "",
+   "PID": "01011-000000",
+   "PROPERTY_LOCATION": "TESTOWNER F1A906",
+   "STATE_OR_COUNTRY": "MA",
+   "ZIP_CODE": "01810"
+  },
+  {
+   "CITY": "REVERE",
+   "DEED_BOOK": "5115",
+   "DEED_PAGE": "531",
+   "ESRI_OID": 7,
+   "MAILING_ADDRESS_1": "7552 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER 3B21D1 LLC",
+   "OWNER_NAME_2": "",
+   "PID": "01012-000000",
+   "PROPERTY_LOCATION": "TESTOWNER B05777",
+   "STATE_OR_COUNTRY": "MA",
+   "ZIP_CODE": "02151"
+  },
+  {
+   "CITY": "RYE",
+   "DEED_BOOK": "4438",
+   "DEED_PAGE": "575",
+   "ESRI_OID": 8,
+   "MAILING_ADDRESS_1": "7887 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER F43355",
+   "OWNER_NAME_2": "TESTOWNER D18D4E",
+   "PID": "01013-000000",
+   "PROPERTY_LOCATION": "TESTOWNER B30669",
+   "STATE_OR_COUNTRY": "NH",
+   "ZIP_CODE": "03870"
+  },
+  {
+   "CITY": "CONCORD",
+   "DEED_BOOK": "2487",
+   "DEED_PAGE": "001",
+   "ESRI_OID": 9,
+   "MAILING_ADDRESS_1": "7414 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER 1AD521",
+   "OWNER_NAME_2": "",
+   "PID": "01014-000000",
+   "PROPERTY_LOCATION": "TESTOWNER 947FB8",
+   "STATE_OR_COUNTRY": "NH",
+   "ZIP_CODE": "03301"
+  },
+  {
+   "CITY": "DOVER",
+   "DEED_BOOK": "5043",
+   "DEED_PAGE": "558",
+   "ESRI_OID": 10,
+   "MAILING_ADDRESS_1": "696 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER 2B0AD1 LLC",
+   "OWNER_NAME_2": "",
+   "PID": "01020-000000",
+   "PROPERTY_LOCATION": "TESTOWNER 30F780",
+   "STATE_OR_COUNTRY": "NH",
+   "ZIP_CODE": "03820"
+  },
+  {
+   "CITY": "GREENLAND",
+   "DEED_BOOK": "4771",
+   "DEED_PAGE": "125",
+   "ESRI_OID": 11,
+   "MAILING_ADDRESS_1": "5585 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER 667700 LLC",
+   "OWNER_NAME_2": "",
+   "PID": "01022-000000",
+   "PROPERTY_LOCATION": "TESTOWNER F39746",
+   "STATE_OR_COUNTRY": "NH",
+   "ZIP_CODE": "03840"
+  },
+  {
+   "CITY": "YORK",
+   "DEED_BOOK": "5163",
+   "DEED_PAGE": "695",
+   "ESRI_OID": 12,
+   "MAILING_ADDRESS_1": "5292 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER 34CA90 LLC",
+   "OWNER_NAME_2": "",
+   "PID": "01023-000000",
+   "PROPERTY_LOCATION": "TESTOWNER AEDFE3",
+   "STATE_OR_COUNTRY": "ME",
+   "ZIP_CODE": "03909"
+  },
+  {
+   "CITY": "DOVER",
+   "DEED_BOOK": "",
+   "DEED_PAGE": "",
+   "ESRI_OID": 13,
+   "MAILING_ADDRESS_1": "244 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER 2EAB57",
+   "OWNER_NAME_2": "",
+   "PID": "01025-000000",
+   "PROPERTY_LOCATION": "TESTOWNER 2E7595",
+   "STATE_OR_COUNTRY": "NH",
+   "ZIP_CODE": "03820"
+  },
+  {
+   "CITY": "DOVER",
+   "DEED_BOOK": "1070",
+   "DEED_PAGE": "792",
+   "ESRI_OID": 14,
+   "MAILING_ADDRESS_1": "5435 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER 2165A2",
+   "OWNER_NAME_2": "",
+   "PID": "01037-000000",
+   "PROPERTY_LOCATION": "TESTOWNER 044F7F",
+   "STATE_OR_COUNTRY": "NH",
+   "ZIP_CODE": "03820"
+  },
+  {
+   "CITY": "DOVER",
+   "DEED_BOOK": "",
+   "DEED_PAGE": "",
+   "ESRI_OID": 15,
+   "MAILING_ADDRESS_1": "5460 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER 2165A2",
+   "OWNER_NAME_2": "",
+   "PID": "01038-000000",
+   "PROPERTY_LOCATION": "TESTOWNER AE35FA",
+   "STATE_OR_COUNTRY": "NH",
+   "ZIP_CODE": "03820"
+  },
+  {
+   "CITY": "DOVER",
+   "DEED_BOOK": "",
+   "DEED_PAGE": "",
+   "ESRI_OID": 16,
+   "MAILING_ADDRESS_1": "244 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER 1882C4",
+   "OWNER_NAME_2": "",
+   "PID": "01040-000000",
+   "PROPERTY_LOCATION": "TESTOWNER 2E7595",
+   "STATE_OR_COUNTRY": "NH",
+   "ZIP_CODE": "03820"
+  },
+  {
+   "CITY": "BOSTON",
+   "DEED_BOOK": "3653",
+   "DEED_PAGE": "960",
+   "ESRI_OID": 17,
+   "MAILING_ADDRESS_1": "2060 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER 15B652",
+   "OWNER_NAME_2": "",
+   "PID": "01041-000000",
+   "PROPERTY_LOCATION": "TESTOWNER 857209",
+   "STATE_OR_COUNTRY": "MA",
+   "ZIP_CODE": "02108"
+  },
+  {
+   "CITY": "DOVER",
+   "DEED_BOOK": "",
+   "DEED_PAGE": "",
+   "ESRI_OID": 18,
+   "MAILING_ADDRESS_1": "6621 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER 2DC322",
+   "OWNER_NAME_2": "",
+   "PID": "01042-000000",
+   "PROPERTY_LOCATION": "TESTOWNER 46862B",
+   "STATE_OR_COUNTRY": "NH",
+   "ZIP_CODE": "03820"
+  },
+  {
+   "CITY": "HAMPSTEAD",
+   "DEED_BOOK": "4343",
+   "DEED_PAGE": "381",
+   "ESRI_OID": 19,
+   "MAILING_ADDRESS_1": "2282 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER 1A7F6D LLC",
+   "OWNER_NAME_2": "",
+   "PID": "01043-000000",
+   "PROPERTY_LOCATION": "TESTOWNER B4C8F4",
+   "STATE_OR_COUNTRY": "NH",
+   "ZIP_CODE": "03841"
+  },
+  {
+   "CITY": "DOVER",
+   "DEED_BOOK": "",
+   "DEED_PAGE": "",
+   "ESRI_OID": 20,
+   "MAILING_ADDRESS_1": "5460 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER 2165A2",
+   "OWNER_NAME_2": "",
+   "PID": "01044-000000",
+   "PROPERTY_LOCATION": "TESTOWNER B421D5",
+   "STATE_OR_COUNTRY": "NH",
+   "ZIP_CODE": "03820"
+  },
+  {
+   "CITY": "DOVER",
+   "DEED_BOOK": "",
+   "DEED_PAGE": "",
+   "ESRI_OID": 21,
+   "MAILING_ADDRESS_1": "7303 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER E85283",
+   "OWNER_NAME_2": "",
+   "PID": "02001-000000",
+   "PROPERTY_LOCATION": "TESTOWNER 48A5B6",
+   "STATE_OR_COUNTRY": "NH",
+   "ZIP_CODE": "03820"
+  },
+  {
+   "CITY": "LOWELL",
+   "DEED_BOOK": "4451",
+   "DEED_PAGE": "291",
+   "ESRI_OID": 22,
+   "MAILING_ADDRESS_1": "2997 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER 6918F0 LLC",
+   "OWNER_NAME_2": "",
+   "PID": "02004-000000",
+   "PROPERTY_LOCATION": "TESTOWNER 114BAB",
+   "STATE_OR_COUNTRY": "MA",
+   "ZIP_CODE": "01852"
+  },
+  {
+   "CITY": "NAPLES",
+   "DEED_BOOK": "1545",
+   "DEED_PAGE": "748",
+   "ESRI_OID": 23,
+   "MAILING_ADDRESS_1": "2180 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER 5005A5 INC",
+   "OWNER_NAME_2": "",
+   "PID": "02011-000000",
+   "PROPERTY_LOCATION": "TESTOWNER 8049BE",
+   "STATE_OR_COUNTRY": "FL",
+   "ZIP_CODE": "34109"
+  },
+  {
+   "CITY": "NAPLES",
+   "DEED_BOOK": "1759",
+   "DEED_PAGE": "60",
+   "ESRI_OID": 24,
+   "MAILING_ADDRESS_1": "2180 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER 5005A5 INC",
+   "OWNER_NAME_2": "",
+   "PID": "02012-000000",
+   "PROPERTY_LOCATION": "TESTOWNER F70853",
+   "STATE_OR_COUNTRY": "FL",
+   "ZIP_CODE": "34109"
+  },
+  {
+   "CITY": "DOVER",
+   "DEED_BOOK": "",
+   "DEED_PAGE": "",
+   "ESRI_OID": 25,
+   "MAILING_ADDRESS_1": "7303 TEST ST",
+   "OWNER_NAME_1": "TESTOWNER E85283",
+   "OWNER_NAME_2": "",
+   "PID": "02013-000000",
+   "PROPERTY_LOCATION": "TESTOWNER 7AADD8",
+   "STATE_OR_COUNTRY": "NH",
+   "ZIP_CODE": "03820"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/TU3PYSEKN2lZWCyH/arcgis/rest/services/EnerGov_CSS/FeatureServer/6",
+ "shapes": [
+  {
+   "centroid": [
+    -70.8786648,
+    43.1939008
+   ]
+  },
+  {
+   "centroid": [
+    -70.878318,
+    43.1939226
+   ]
+  },
+  {
+   "centroid": [
+    -70.8778863,
+    43.1941001
+   ]
+  },
+  {
+   "centroid": [
+    -70.8782508,
+    43.1942466
+   ]
+  },
+  {
+   "centroid": [
+    -70.8786593,
+    43.1941642
+   ]
+  },
+  {
+   "centroid": [
+    -70.8774248,
+    43.1938471
+   ]
+  },
+  {
+   "centroid": [
+    -70.8771808,
+    43.1938331
+   ]
+  },
+  {
+   "centroid": [
+    -70.8769507,
+    43.1938135
+   ]
+  },
+  {
+   "centroid": [
+    -70.876595,
+    43.1938469
+   ]
+  },
+  {
+   "centroid": [
+    -70.8768785,
+    43.1943264
+   ]
+  },
+  {
+   "centroid": [
+    -70.8773205,
+    43.1941886
+   ]
+  },
+  {
+   "centroid": [
+    -70.8772814,
+    43.1940269
+   ]
+  },
+  {
+   "centroid": [
+    -70.8769948,
+    43.1950291
+   ]
+  },
+  {
+   "centroid": [
+    -70.8781614,
+    43.194823
+   ]
+  },
+  {
+   "centroid": [
+    -70.8777678,
+    43.1948865
+   ]
+  },
+  {
+   "centroid": [
+    -70.877104,
+    43.1953917
+   ]
+  },
+  {
+   "centroid": [
+    -70.8774015,
+    43.1958408
+   ]
+  },
+  {
+   "centroid": [
+    -70.8784445,
+    43.1955566
+   ]
+  },
+  {
+   "centroid": [
+    -70.8786546,
+    43.1947394
+   ]
+  },
+  {
+   "centroid": [
+    -70.8779659,
+    43.1952243
+   ]
+  },
+  {
+   "centroid": [
+    -70.8750087,
+    43.1936734
+   ]
+  },
+  {
+   "centroid": [
+    -70.8758848,
+    43.1944126
+   ]
+  },
+  {
+   "centroid": [
+    -70.875085,
+    43.194129
+   ]
+  },
+  {
+   "centroid": [
+    -70.8749839,
+    43.1943317
+   ]
+  },
+  {
+   "centroid": [
+    -70.8750515,
+    43.1944998
+   ]
+  }
+ ],
+ "where": "(PID IS NOT NULL AND OWNER_NAME_1 > ' ') AND (1=1)"
+}

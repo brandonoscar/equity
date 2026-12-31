@@ -1,0 +1,45 @@
+source_id: va.halifax.parcels
+state: VA
+# Halifax County (VA) tax parcels joined to the Commissioner of the Revenue's real estate
+# record, published by the Southside Planning District Commission (SPDC, a regional planning
+# district commission of local governments) in its ArcGIS Online organization (urlKey spdc;
+# item 2cec89e3452d43f6ab5bb324f83545a5 'GIS_TaxParcel_HAL_ALL', snippet 'Latest tax parcels
+# for Halifax County. Updated monthly.'; service TaxParcel_HAL_ALL layer 0; 38,209 rows on
+# 2026-12-22, data last edited 2026-11-24; PARCEL_LAST_MODIFIED is a 2026 date on 11,808 rows).
+# The same layer is offered as a free shapefile in SPDC's 'Halifax County GIS Data Downloads'
+# gallery. Owner, owner mailing address, situs, total appraised and assessed value.
+# 533 polygons without an account (road and rail right of way, 'RR-ROW') carry no owner or
+# value and are not read. A parcel drawn as several polygons has several rows with the same
+# PRNText (account number, '23262'). The '*_Current' owner and mailing columns equal the
+# OWNER_OF_RECORD set on all but 1 row; the _Current set is mapped. Co_Owner_Current mixes
+# co-owners with care-of lines ('%NAME') and is not mapped. PARCEL_LOCATION_STREET is blank on
+# 673 rows. The sale history (BOOK_PAGE_n 'BOOK/PAGE', SALE_DATE_n MMDDYYYY) gives sale dates,
+# not recording dates, so no instrument is written.
+layer_url: https://services.arcgis.com/O8ZpeBC0xLM5nL34/arcgis/rest/services/TaxParcel_HAL_ALL/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "083"}
+filter: "ACCOUNT_NUMBER IS NOT NULL"   # rows joined to an assessment account (37,676)
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PRNText     # '23262' (= ACCOUNT_NUMBER; MAP_PRN '4305-23262' adds the map sheet)
+  owner1: OWNER_CURRENT
+  mail_line1: Address_Line_1_Current
+  mail_line2: Address_Line_2_Current
+  mail_city: City_Current
+  mail_state: State_Current
+  mail_zip: Zip_Current
+  situs_line1: {join: [PARCEL_LOCATION_NUMBER, PARCEL_LOCATION_STREET]}
+  situs_state: {const: VA}
+  total_value: TOTAL_APPRAISED
+  assessed_value: TOTAL_ASSESSED
+extra_pii: [PARCEL_LOCATION_NUMBER, PARCEL_LOCATION_STREET, OWNER_OF_RECORD, CO_OWNER_OF_RECORD, Co_Owner_Current, ADDRESS_LINE_1, ADDRESS_LINE_2, CITY_STATE_ZIP, City_State_Zip_Current, LEGAL_DESCRIP, OWNER_NAME_1, OWNER_NAME_2, OWNER_NAME_3, OWNER_NAME_4, OWNER_NAME_5, OWNER_NAME_6]
+value_basis: "TOTAL_APPRAISED = the Commissioner of the Revenue's appraised (fair market) value of the parcel and TOTAL_ASSESSED = its assessed value (equal on almost every row; Virginia assesses real estate at 100% of fair market value, Va. Code 58.1-3201; lower where land-use or other programs apply); TOTAL_APPRAISED is above 0 on 37,656 rows. The per-line land and building values (AS_LAND_VAL_n / AS_BLDG_VAL_n) are not mapped: only the first line is a column. No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. No homestead flag in the layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2cec89e3452d43f6ab5bb324f83545a5
+  summary: "Southside Planning District Commission ArcGIS Online organization (spdc), public hosted feature service, no login, token or fee; item licenseInfo, description and accessInformation empty (read 2026-12-22); none of the organization's parcel items states a licence, use restriction or disclaimer. SPDC also publishes the same parcels as a free public shapefile (item 5b0810540f5e4111b38a43de7d7b3376) in its 'Halifax County GIS Data Downloads' gallery; no fee or resale clause found. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

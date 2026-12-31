@@ -1,0 +1,30 @@
+source_id: oh.butler.parcels
+state: OH
+# Butler County (OH) parcels on the County Engineer's server (167,909 rows on 2026-12-23, sales in 2025):
+# owner, tax-bill address, site address, appraised value.
+# Ohio's statewide layer (oh.statewide.parcels) has no owner names.
+layer_url: https://gismaps.bceo.org/server/rest/services/ReadOnly/AccelaMobile/MapServer/3
+filter: "OWNER IS NOT NULL"
+order_by: OBJECTID
+location: rings   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "017"}
+fields:
+  parcel_id: PIN             # 'P6431029000049'
+  owner1: OWNER              # 'LAST FIRST M'; MAILNAM1 is the same name first name first
+  mail_line1: MAILADR1
+  mail_city_state_zip: MAILADR3   # 'HAMILTON OH 45015-1219'
+  situs_line1: LOCATION
+  land_use_code: LUC
+  land_value: LANDVAL
+  total_value: VCurYr        # 'V current year', the Auditor's value; VPrevYr1-4 are the years before
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  homestead: {lookup: [HMSD], codes: {Y: 'Y'}}   # Ohio homestead exemption (seniors, disabled): blank = unknown
+value_basis: "VCurYr = the Auditor's appraised value for the current year, LANDVAL its land part. The layer has no tax-year field and publishes current values, so they are recorded as observed on the retrieval date. HMSD marks the homestead exemption, which only some owner-occupants can get, so a blank says nothing."
+terms:
+  url: https://gismaps.bceo.org/server/rest/services/ReadOnly/AccelaMobile/MapServer
+  summary: "Butler County (OH) Engineer public ArcGIS Server, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). gismaps.bceo.org/robots.txt answers HTTP 404: no rules."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

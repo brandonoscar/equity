@@ -1,0 +1,708 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "deeddt": 1721952000000,
+   "fileasname": "TESTOWNER 139CAF",
+   "instrument": "2424955",
+   "owneraddr": "TESTOWNER 078B38",
+   "ownercity": "Ovilla",
+   "ownerimpro": 503030,
+   "ownerland": 110000,
+   "ownermarke": 613030,
+   "ownerstate": "TX",
+   "ownersuite": " ",
+   "ownerzip": "75154-3328",
+   "pid": 139519,
+   "streetcity": "OVILLA",
+   "streetnam": "TESTOWNER EBFFF0",
+   "streetnum": "TESTOWNER 5EE30C",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER 650C10",
+   "streetzip": "75154",
+   "valueyear": 2026
+  },
+  {
+   "FID": 2,
+   "deeddt": 1703721600000,
+   "fileasname": " ",
+   "instrument": "2403027",
+   "owneraddr": " ",
+   "ownercity": " ",
+   "ownerimpro": 505882,
+   "ownerland": 110000,
+   "ownermarke": 615882,
+   "ownerstate": " ",
+   "ownersuite": " ",
+   "ownerzip": " ",
+   "pid": 139527,
+   "streetcity": "OVILLA",
+   "streetnam": "TESTOWNER EBFFF0",
+   "streetnum": "TESTOWNER 9B85F6",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER 650C10",
+   "streetzip": "75154",
+   "valueyear": 2026
+  },
+  {
+   "FID": 3,
+   "deeddt": 1415059200000,
+   "fileasname": "TESTOWNER 33B01E",
+   "instrument": "SR",
+   "owneraddr": "TESTOWNER 8E39B3",
+   "ownercity": "OVILLA",
+   "ownerimpro": 426372,
+   "ownerland": 110000,
+   "ownermarke": 536372,
+   "ownerstate": "TX",
+   "ownersuite": " ",
+   "ownerzip": "75154",
+   "pid": 139528,
+   "streetcity": "OVILLA",
+   "streetnam": "TESTOWNER EBFFF0",
+   "streetnum": "TESTOWNER AB09DE",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER 650C10",
+   "streetzip": "75154",
+   "valueyear": 2026
+  },
+  {
+   "FID": 4,
+   "deeddt": 1435536000000,
+   "fileasname": " ",
+   "instrument": "1515752",
+   "owneraddr": " ",
+   "ownercity": " ",
+   "ownerimpro": 500739,
+   "ownerland": 121000,
+   "ownermarke": 621739,
+   "ownerstate": " ",
+   "ownersuite": " ",
+   "ownerzip": " ",
+   "pid": 139532,
+   "streetcity": "OVILLA",
+   "streetnam": "TESTOWNER EBFFF0",
+   "streetnum": "TESTOWNER 24543D",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER 650C10",
+   "streetzip": "75154",
+   "valueyear": 2026
+  },
+  {
+   "FID": 5,
+   "deeddt": 1405900800000,
+   "fileasname": "TESTOWNER 198CD3",
+   "instrument": "CH",
+   "owneraddr": "TESTOWNER BC5ED2",
+   "ownercity": "OVILLA",
+   "ownerimpro": 408493,
+   "ownerland": 110000,
+   "ownermarke": 518493,
+   "ownerstate": "TX",
+   "ownersuite": " ",
+   "ownerzip": "75154-3328",
+   "pid": 139536,
+   "streetcity": "OVILLA",
+   "streetnam": "TESTOWNER EBFFF0",
+   "streetnum": "TESTOWNER AD6378",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER 650C10",
+   "streetzip": "75154",
+   "valueyear": 2026
+  },
+  {
+   "FID": 6,
+   "deeddt": 1752192000000,
+   "fileasname": "TESTOWNER AD2CC1",
+   "instrument": "2522876",
+   "owneraddr": "TESTOWNER 8A5978",
+   "ownercity": "OVILLA",
+   "ownerimpro": 574489,
+   "ownerland": 130000,
+   "ownermarke": 704489,
+   "ownerstate": "TX",
+   "ownersuite": " ",
+   "ownerzip": "75154-3331",
+   "pid": 139592,
+   "streetcity": "OVILLA",
+   "streetnam": "TESTOWNER EE105B",
+   "streetnum": "TESTOWNER D6121F",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER C7D0EA",
+   "streetzip": "75154",
+   "valueyear": 2026
+  },
+  {
+   "FID": 7,
+   "deeddt": 1271808000000,
+   "fileasname": "TESTOWNER 0FD6B0",
+   "instrument": "DM",
+   "owneraddr": "TESTOWNER 73FE51",
+   "ownercity": "WAXAHACHIE",
+   "ownerimpro": 50193,
+   "ownerland": 130500,
+   "ownermarke": 180693,
+   "ownerstate": "TX",
+   "ownersuite": " ",
+   "ownerzip": "75167-8125",
+   "pid": 138920,
+   "streetcity": "WAXAHACHIE",
+   "streetnam": "TESTOWNER 7C0461",
+   "streetnum": " ",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER 302227",
+   "streetzip": "75167",
+   "valueyear": 2026
+  },
+  {
+   "FID": 8,
+   "deeddt": 1655942400000,
+   "fileasname": "TESTOWNER 98F13F",
+   "instrument": "2225676",
+   "owneraddr": "TESTOWNER BDCB61",
+   "ownercity": "MIDLOTHIAN",
+   "ownerimpro": 119794,
+   "ownerland": 90000,
+   "ownermarke": 209794,
+   "ownerstate": "TX",
+   "ownersuite": " ",
+   "ownerzip": "76065",
+   "pid": 166938,
+   "streetcity": "MIDLOTHIAN",
+   "streetnam": "TESTOWNER 4DFDAD",
+   "streetnum": "TESTOWNER C15A03",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER C7D0EA",
+   "streetzip": "76065",
+   "valueyear": 2026
+  },
+  {
+   "FID": 9,
+   "deeddt": 1123027200000,
+   "fileasname": "TESTOWNER 3D35E9",
+   "instrument": "0",
+   "owneraddr": "TESTOWNER 696508",
+   "ownercity": "WAXAHACHIE",
+   "ownerimpro": 373933,
+   "ownerland": 120000,
+   "ownermarke": 493933,
+   "ownerstate": "TX",
+   "ownersuite": " ",
+   "ownerzip": "75167-7296",
+   "pid": 140454,
+   "streetcity": "WAXAHACHIE",
+   "streetnam": "TESTOWNER 182E5B",
+   "streetnum": "TESTOWNER 565E39",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER C7D0EA",
+   "streetzip": "75167",
+   "valueyear": 2026
+  },
+  {
+   "FID": 10,
+   "deeddt": null,
+   "fileasname": "TESTOWNER EEE986 INC",
+   "instrument": " ",
+   "owneraddr": "TESTOWNER FFC0E6",
+   "ownercity": "FERRIS",
+   "ownerimpro": 0,
+   "ownerland": 741827,
+   "ownermarke": 741827,
+   "ownerstate": "TX",
+   "ownersuite": " ",
+   "ownerzip": "75125-0292",
+   "pid": 138936,
+   "streetcity": "FERRIS",
+   "streetnam": "TESTOWNER E2F14E",
+   "streetnum": " ",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER 302227",
+   "streetzip": "75125",
+   "valueyear": 2026
+  },
+  {
+   "FID": 11,
+   "deeddt": 1626912000000,
+   "fileasname": "TESTOWNER 750D88",
+   "instrument": "2132205",
+   "owneraddr": "TESTOWNER A1D04E",
+   "ownercity": "WAXAHACHIE",
+   "ownerimpro": 0,
+   "ownerland": 65000,
+   "ownermarke": 65000,
+   "ownerstate": "TX",
+   "ownersuite": " ",
+   "ownerzip": "75165-2588",
+   "pid": 169163,
+   "streetcity": "RED OAK",
+   "streetnam": "TESTOWNER FC2F24",
+   "streetnum": "TESTOWNER 231606",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER 209E3C",
+   "streetzip": "75154",
+   "valueyear": 2026
+  },
+  {
+   "FID": 12,
+   "deeddt": 1654041600000,
+   "fileasname": "TESTOWNER 895A7B",
+   "instrument": "2223094",
+   "owneraddr": "TESTOWNER 78505B",
+   "ownercity": "Midlothian",
+   "ownerimpro": 434394,
+   "ownerland": 90000,
+   "ownermarke": 524394,
+   "ownerstate": "TX",
+   "ownersuite": " ",
+   "ownerzip": "76065-6472",
+   "pid": 139679,
+   "streetcity": "MIDLOTHIAN",
+   "streetnam": "TESTOWNER 9E9BBA",
+   "streetnum": "TESTOWNER D1ED7C",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER 302227",
+   "streetzip": "76065",
+   "valueyear": 2026
+  },
+  {
+   "FID": 13,
+   "deeddt": 1138233600000,
+   "fileasname": "TESTOWNER A83DEC",
+   "instrument": " ",
+   "owneraddr": "TESTOWNER 280001",
+   "ownercity": "ALVARADO",
+   "ownerimpro": 0,
+   "ownerland": 295000,
+   "ownermarke": 295000,
+   "ownerstate": "TX",
+   "ownersuite": " ",
+   "ownerzip": "76009",
+   "pid": 138973,
+   "streetcity": "WAXAHACHIE",
+   "streetnam": "TESTOWNER BC02DB",
+   "streetnum": " ",
+   "streetpre": " ",
+   "streetsuf": " ",
+   "streetzip": "75165",
+   "valueyear": 2026
+  },
+  {
+   "FID": 14,
+   "deeddt": 1460678400000,
+   "fileasname": "TESTOWNER 01487C",
+   "instrument": "1610721",
+   "owneraddr": "TESTOWNER 246B6C",
+   "ownercity": "MIDLOTHIAN",
+   "ownerimpro": 276269,
+   "ownerland": 90000,
+   "ownermarke": 366269,
+   "ownerstate": "TX",
+   "ownersuite": " ",
+   "ownerzip": "76065",
+   "pid": 139735,
+   "streetcity": "MIDLOTHIAN",
+   "streetnam": "TESTOWNER 62DF12",
+   "streetnum": "TESTOWNER 056EE5",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER C7D0EA",
+   "streetzip": "76065",
+   "valueyear": 2026
+  },
+  {
+   "FID": 15,
+   "deeddt": 593136000000,
+   "fileasname": "TESTOWNER 5A4096",
+   "instrument": "0",
+   "owneraddr": "TESTOWNER FA4D4E",
+   "ownercity": "WAXAHACHIE",
+   "ownerimpro": 3391,
+   "ownerland": 55000,
+   "ownermarke": 58391,
+   "ownerstate": "TX",
+   "ownersuite": " ",
+   "ownerzip": "75165-3003",
+   "pid": 157677,
+   "streetcity": "ENNIS",
+   "streetnam": "TESTOWNER 8BDE26",
+   "streetnum": " ",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER 209E3C",
+   "streetzip": "75119",
+   "valueyear": 2026
+  },
+  {
+   "FID": 16,
+   "deeddt": 1535587200000,
+   "fileasname": "TESTOWNER BDB0DB",
+   "instrument": "1825545",
+   "owneraddr": "TESTOWNER 2968C0",
+   "ownercity": "MIDLOTHIAN",
+   "ownerimpro": 215201,
+   "ownerland": 80000,
+   "ownermarke": 295201,
+   "ownerstate": "TX",
+   "ownersuite": " ",
+   "ownerzip": "76065",
+   "pid": 167017,
+   "streetcity": "MIDLOTHIAN",
+   "streetnam": "TESTOWNER 583D9B",
+   "streetnum": "TESTOWNER EB197E",
+   "streetpre": "TESTOWNER AB6C54",
+   "streetsuf": "TESTOWNER 209E3C",
+   "streetzip": "76065",
+   "valueyear": 2026
+  },
+  {
+   "FID": 17,
+   "deeddt": 1453939200000,
+   "fileasname": "TESTOWNER 9BC34D LP",
+   "instrument": "1602801",
+   "owneraddr": "TESTOWNER 05F031",
+   "ownercity": "MANSFIELD",
+   "ownerimpro": 279185,
+   "ownerland": 99000,
+   "ownermarke": 378185,
+   "ownerstate": "TX",
+   "ownersuite": " ",
+   "ownerzip": "76063",
+   "pid": 139742,
+   "streetcity": "MIDLOTHIAN",
+   "streetnam": "TESTOWNER 62DF12",
+   "streetnum": "TESTOWNER A33DA5",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER C7D0EA",
+   "streetzip": "76065",
+   "valueyear": 2026
+  },
+  {
+   "FID": 18,
+   "deeddt": 1415750400000,
+   "fileasname": "TESTOWNER C808A2",
+   "instrument": "SR",
+   "owneraddr": "TESTOWNER 0B188A",
+   "ownercity": "MIDLOTHIAN",
+   "ownerimpro": 295937,
+   "ownerland": 90000,
+   "ownermarke": 385937,
+   "ownerstate": "TX",
+   "ownersuite": " ",
+   "ownerzip": "76065-8848",
+   "pid": 139748,
+   "streetcity": "MIDLOTHIAN",
+   "streetnam": "TESTOWNER 62DF12",
+   "streetnum": "TESTOWNER DBDF8F",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER C7D0EA",
+   "streetzip": "76065",
+   "valueyear": 2026
+  },
+  {
+   "FID": 19,
+   "deeddt": 1377561600000,
+   "fileasname": "TESTOWNER 0B317C",
+   "instrument": "BCL",
+   "owneraddr": "TESTOWNER 94D414",
+   "ownercity": "MIDLOTHIAN",
+   "ownerimpro": 360000,
+   "ownerland": 145000,
+   "ownermarke": 505000,
+   "ownerstate": "TX",
+   "ownersuite": " ",
+   "ownerzip": "76065-3862",
+   "pid": 139791,
+   "streetcity": "MIDLOTHIAN",
+   "streetnam": "TESTOWNER F12BAB",
+   "streetnum": "TESTOWNER 4FA317",
+   "streetpre": " ",
+   "streetsuf": " ",
+   "streetzip": "76065",
+   "valueyear": 2026
+  },
+  {
+   "FID": 20,
+   "deeddt": 1758585600000,
+   "fileasname": "TESTOWNER CDA8D2",
+   "instrument": "2532187",
+   "owneraddr": "TESTOWNER 7069DA",
+   "ownercity": "MIDLOTHIAN",
+   "ownerimpro": 573008,
+   "ownerland": 145000,
+   "ownermarke": 718008,
+   "ownerstate": "TX",
+   "ownersuite": " ",
+   "ownerzip": "76065-3729",
+   "pid": 139772,
+   "streetcity": "MIDLOTHIAN",
+   "streetnam": "TESTOWNER 27CE25",
+   "streetnum": "TESTOWNER BB14A6",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER 2064BD",
+   "streetzip": "76065",
+   "valueyear": 2026
+  },
+  {
+   "FID": 21,
+   "deeddt": 1729468800000,
+   "fileasname": "TESTOWNER 56DC8F",
+   "instrument": "2433775",
+   "owneraddr": "TESTOWNER D7A716",
+   "ownercity": "MIDLOTHIAN",
+   "ownerimpro": 469839,
+   "ownerland": 180000,
+   "ownermarke": 649839,
+   "ownerstate": "TX",
+   "ownersuite": " ",
+   "ownerzip": "76065-3737",
+   "pid": 139778,
+   "streetcity": "MIDLOTHIAN",
+   "streetnam": "TESTOWNER C947CF",
+   "streetnum": "TESTOWNER 35E12E",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER 650C10",
+   "streetzip": "76065",
+   "valueyear": 2026
+  },
+  {
+   "FID": 22,
+   "deeddt": 1320883200000,
+   "fileasname": "TESTOWNER B554C2",
+   "instrument": "MS",
+   "owneraddr": "TESTOWNER 4CFE4B",
+   "ownercity": "MIDLOTHIAN",
+   "ownerimpro": 501076,
+   "ownerland": 119000,
+   "ownermarke": 620076,
+   "ownerstate": "TX",
+   "ownersuite": " ",
+   "ownerzip": "76065-3765",
+   "pid": 139779,
+   "streetcity": "MIDLOTHIAN",
+   "streetnam": "TESTOWNER C947CF",
+   "streetnum": "TESTOWNER 538002",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER 650C10",
+   "streetzip": "76065",
+   "valueyear": 2026
+  },
+  {
+   "FID": 23,
+   "deeddt": 1605484800000,
+   "fileasname": "TESTOWNER 952C91",
+   "instrument": "2042674",
+   "owneraddr": "TESTOWNER 898621",
+   "ownercity": "MIDLOTHIAN",
+   "ownerimpro": 603613,
+   "ownerland": 188100,
+   "ownermarke": 791713,
+   "ownerstate": "TX",
+   "ownersuite": " ",
+   "ownerzip": "76065",
+   "pid": 139785,
+   "streetcity": "MIDLOTHIAN",
+   "streetnam": "TESTOWNER A70F35",
+   "streetnum": "TESTOWNER FB1897",
+   "streetpre": "TESTOWNER E95B23",
+   "streetsuf": "TESTOWNER 2064BD",
+   "streetzip": "76065",
+   "valueyear": 2026
+  },
+  {
+   "FID": 24,
+   "deeddt": 1517443200000,
+   "fileasname": "TESTOWNER CA7611",
+   "instrument": "1803089",
+   "owneraddr": "TESTOWNER 92261F",
+   "ownercity": "MIDLOTHIAN",
+   "ownerimpro": 100246,
+   "ownerland": 180000,
+   "ownermarke": 280246,
+   "ownerstate": "TX",
+   "ownersuite": " ",
+   "ownerzip": "76065",
+   "pid": 156653,
+   "streetcity": "MIDLOTHIAN",
+   "streetnam": "TESTOWNER D16B41",
+   "streetnum": "TESTOWNER 8215C1",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER 2064BD",
+   "streetzip": "76065",
+   "valueyear": 2026
+  },
+  {
+   "FID": 25,
+   "deeddt": 1200355200000,
+   "fileasname": "TESTOWNER 640FB9",
+   "instrument": "SW",
+   "owneraddr": "TESTOWNER F7402B",
+   "ownercity": "FERRIS",
+   "ownerimpro": 222236,
+   "ownerland": 75000,
+   "ownermarke": 297236,
+   "ownerstate": "TX",
+   "ownersuite": " ",
+   "ownerzip": "75125-9673",
+   "pid": 156660,
+   "streetcity": "FERRIS",
+   "streetnam": "TESTOWNER 64A873",
+   "streetnum": "TESTOWNER E234D1",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER 302227",
+   "streetzip": "75125",
+   "valueyear": 2026
+  }
+ ],
+ "layer": "https://services7.arcgis.com/URKkSE6MsjA926qB/arcgis/rest/services/Ellis_County_Parcel_Ownership/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -96.8970902,
+    32.5200807
+   ]
+  },
+  {
+   "centroid": [
+    -96.8985258,
+    32.5197154
+   ]
+  },
+  {
+   "centroid": [
+    -96.8981571,
+    32.5197118
+   ]
+  },
+  {
+   "centroid": [
+    -96.8996028,
+    32.5202886
+   ]
+  },
+  {
+   "centroid": [
+    -96.8996204,
+    32.5197558
+   ]
+  },
+  {
+   "centroid": [
+    -96.8970704,
+    32.5227396
+   ]
+  },
+  {
+   "centroid": [
+    -96.9258098,
+    32.3925498
+   ]
+  },
+  {
+   "centroid": [
+    -97.0029317,
+    32.4858705
+   ]
+  },
+  {
+   "centroid": [
+    -96.8893511,
+    32.4981713
+   ]
+  },
+  {
+   "centroid": [
+    -96.6748318,
+    32.5417609
+   ]
+  },
+  {
+   "centroid": [
+    -96.824251,
+    32.5295285
+   ]
+  },
+  {
+   "centroid": [
+    -97.0058821,
+    32.4273265
+   ]
+  },
+  {
+   "centroid": [
+    -96.8313621,
+    32.3585001
+   ]
+  },
+  {
+   "centroid": [
+    -97.0009466,
+    32.4242585
+   ]
+  },
+  {
+   "centroid": [
+    -96.6944991,
+    32.2691412
+   ]
+  },
+  {
+   "centroid": [
+    -97.0023455,
+    32.4836666
+   ]
+  },
+  {
+   "centroid": [
+    -97.0009447,
+    32.42532
+   ]
+  },
+  {
+   "centroid": [
+    -97.0003856,
+    32.424283
+   ]
+  },
+  {
+   "centroid": [
+    -96.9542521,
+    32.4334444
+   ]
+  },
+  {
+   "centroid": [
+    -96.9551806,
+    32.4290512
+   ]
+  },
+  {
+   "centroid": [
+    -96.9558241,
+    32.4312068
+   ]
+  },
+  {
+   "centroid": [
+    -96.9557859,
+    32.430554
+   ]
+  },
+  {
+   "centroid": [
+    -96.9534758,
+    32.4317022
+   ]
+  },
+  {
+   "centroid": [
+    -96.9744564,
+    32.4538646
+   ]
+  },
+  {
+   "centroid": [
+    -96.6969303,
+    32.5295682
+   ]
+  }
+ ],
+ "where": "1=1"
+}

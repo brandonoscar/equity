@@ -1,0 +1,36 @@
+source_id: mo.callaway.parcels
+state: MO
+# Callaway County (MO) GIS hosted 'Assessor_Data' feature service (AGOL org of Callaway County
+# GIS, item 605d814c2d644877b265be5d034a67cf), layer 11 'Parcel' (26,671 rows on 2026-12-18,
+# data last edited 2026-12-17): owner name, owner mailing address, property address, and the
+# Assessor's appraised and assessed totals with their roll year (PRIOR_YEAR). This is the layer
+# the county's public Vanguard/camavision map (maps.camavision.com/callawaymo) draws.
+# MAILTO_CITY sometimes ends with a stray comma ('CITY,'); kept as published. ATTENTION
+# (care-of, about 3% of rows) and MAILTO_ADD2 (blank) are not mapped.
+layer_url: https://services3.arcgis.com/k5ZxPyOENfo6kVaE/arcgis/rest/services/Assessor_Data/FeatureServer/11
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "027"}
+fields:
+  parcel_id: parcelid    # '27-02.0-04.0-00-000-008.000'
+  owner1: OWNERNAME
+  mail_line1: MAILTO_ADD
+  mail_city: MAILTO_CITY
+  mail_state: MAILTO_STATE
+  mail_zip: MAILTO_ZIP
+  situs_line1: ADDRESS
+  situs_city: CITY
+  situs_state: {const: MO}
+  situs_zip: ZIP_CODE
+  tax_year: PRIOR_YEAR
+  total_value: TOTALAPPRAISEDVALUE
+  assessed_value: TOTALASSESSEDVALUE
+value_basis: "TOTALAPPRAISEDVALUE = the Assessor's total appraised value (market value; agricultural land at its productive value) and TOTALASSESSEDVALUE = total assessed value (Missouri: 19% residential, 12% agricultural, 32% commercial of appraised) for roll year PRIOR_YEAR (2026 on sampled rows). The class splits (PY_TOTALRESVAL...), sale date/amount/buyer/seller, RECORDING (book/page) and RESOCC are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=605d814c2d644877b265be5d034a67cf
+  summary: "Callaway County (MO) GIS (item owner tkling_CallawayMOGIS), public hosted FeatureServer, no login, token or fee. Item licenseInfo is empty and accessInformation is a placeholder ('My Credits'); none of the 10 services in the org (or their items) carries a no-reproduction, no-redistribution, commercial-use or consent clause (read 2026-12-18). The county's public map (maps.camavision.com/callawaymo) disclaimer: 'The information contained in this website is provided to the recipient pursuant to Section 610.011, RSMo. Callaway County makes no warranties ...' (no-warranty / hold-harmless only). services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

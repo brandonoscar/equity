@@ -1,0 +1,30 @@
+source_id: pa.jefferson.parcels
+state: PA
+# Jefferson County (PA) tax parcels and parcel data 'Provided by Jefferson County GIS in zipped
+# file on 12/2/2025' to the North Central PA Regional Planning & Development Commission (ArcGIS
+# Online item Jefferson County Parcels View, 33,556 rows; owner on 32,794): owner, mailing
+# address, situs street. The value fields are 0 on every row.
+layer_url: https://services1.arcgis.com/qXvbYftT9ld1YWzi/arcgis/rest/services/Jefferson_County_Parcels_View/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "065"}
+fields:
+  parcel_id: ParcelId      # '19-205-0128 .16C'
+  owner1: OwnerName
+  mail_line1: MailingAd1
+  mail_line2: MailingAd2   # blank on most rows; MailingAdd is the whole address in one string
+  mail_city: MailingCty
+  mail_state: MailingSt
+  # MailingZip is not mapped: 176 rows hold a ZIP+4 whose leading zero was lost ('67901234'),
+  # whose first five digits would be a wrong ZIP.
+  situs_line1: AdrLabel    # street only (AdrCity empty on sampled rows)
+  situs_state: {const: PA}
+value_basis: "AssesValue / ImpValue / LandValue / TotalValue are 0 on every row (2026-12-18), so no values are mapped. SourceRef ('1234-5678') mixes deed book-page and year-instrument forms that cannot be told apart, so no deed reference is mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ef704f03c35d49e6939de2fb12827807
+  summary: "ArcGIS Online org 'North Central Pa Regional Planning & Development' (urlKey NorthCentral, a regional council of governments), item 'Jefferson County Parcels View' (created 2025-12-02): 'Jefferson County tax parcel boundaries and accompanying tax parcel data information. Provided by Jefferson County GIS in zipped file on 12/2/2025 for use in North Central Regional Brownfields Assessment - Inventory Tool.' Public hosted feature service, no login, token or fee; 33,556 rows. No licenseInfo or use restriction on the item (read 2026-12-18). services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

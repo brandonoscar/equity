@@ -11,7 +11,7 @@ min_interval_s: 1.0
 county: {constant: "101"}
 fields:
   parcel_id: PID         # '1002103001007000'; ParcelNo is the spaced form '10 02 10 3 001 007.000'
-  owner1: OwnerName      # 'HALL JOAN & HALL SHANNON' (text fields are blank-padded; the adapter trims)
+  owner1: OwnerName      # 'TESTOWNER ANN & TESTOWNER BOB' (text fields are blank-padded; the adapter trims)
   mail_line1: MailAddress1
   mail_line2: MailAddress2
   mail_city: MailCity

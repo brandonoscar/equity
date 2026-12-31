@@ -1,0 +1,45 @@
+{
+ "rows": [
+  {
+   "amount": "6,875.41",
+   "apn": "002-181-009-000",
+   "assessee": "TESTOWNER 974D90"
+  },
+  {
+   "amount": "2,421.56",
+   "apn": "005-035-003-000",
+   "assessee": "TESTOWNER 2BDC62"
+  },
+  {
+   "amount": "3,687.43",
+   "apn": "005-035-004-000",
+   "assessee": "TESTOWNER 2BDC62"
+  },
+  {
+   "amount": "2,929.75",
+   "apn": "005-043-016-000",
+   "assessee": "TESTOWNER 8A9532 INC"
+  },
+  {
+   "amount": "6,429.80",
+   "apn": "010-260-004-000",
+   "assessee": "TESTOWNER 90F0AF"
+  },
+  {
+   "amount": "3,508.99",
+   "apn": "010-260-005-000",
+   "assessee": "TESTOWNER 90F0AF"
+  },
+  {
+   "amount": "3,397.17",
+   "apn": "010-280-033-000",
+   "assessee": "TESTOWNER 6BB0A6"
+  },
+  {
+   "amount": "1,715.20",
+   "apn": "010-280-060-000",
+   "assessee": "TESTOWNER D280C3"
+  }
+ ],
+ "url": "https://countyofcolusaca.gov/DocumentCenter/View/19281/25-Impending-Power-to-Sell"
+}

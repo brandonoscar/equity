@@ -60,7 +60,7 @@ codes:
   "204": {desc: "ASSUMPTION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "205": {desc: "EXTENSION AGREEMENT", doc_type: EXTENSION, grantors: borrower, grantees: lender, ref: extends}
   "206": {desc: "NOTICE OF DEFAULT, TRUSTEE SALE & THEIR AMENDMENTS", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
-  "207": {desc: "RECISSION OF NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "207": {desc: "RECISSION OF NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
   "208": {desc: "AFFIDAVIT OF POST, PUBLICATION, SERVICE BY MAIL", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "209": {desc: "RESIGNATION OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
   "210": {desc: "SUBSTITUTIONS & APPOINTMENTS OF SUCCESSOR TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}

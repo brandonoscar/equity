@@ -15,12 +15,14 @@ sold or renewed, so the action gate (equity.matching.gate) and the derived facts
                        list's '(satisfied)' mark)
     event_on the date of the statement (NULL when the record gives none)
     origin   the table it came from (judgment_event, judgment_lien_filing, clock_event,
-             instrument_ref, citation, doc_type_raw)
+             instrument_ref, citation, doc_type_raw, docket_entry)
     from_uid the recorded document that says so (instrument_ref and citations), else NULL
 
 From each table:
     judgment_event        satisfied, vacated -> released; assigned -> assigned;
                           renewed, revived -> renewed (partial_satisfaction is not a release)
+    docket_entry          a court that posts each paper alone (PAPER_EVENTS): its satisfaction
+                          -> released, its renewal -> renewed, joined by case number
     judgment_lien_filing  satisfaction, release, vacated -> released; assignment -> assigned;
                           renewal, revival -> renewed (basis by venue: court -> docket)
     clock_event           renewal_granted, revived -> renewed
@@ -30,11 +32,34 @@ From each table:
                           (config/claim_citations.yaml: which sources, which patterns, and
                           which doc types release or assign what they cite); the cited record
                           must be in the loaded data and recorded on or before the citing one
-    doc_type_raw          a lien list's row marked '(satisfied)' (equity.adapters.liens) ->
-                          released, no date
+    doc_type_raw          a lien list's row marked with a status (equity.debt_status: '(satisfied)'
+                          for paid, '(vacated)', '(released)', '(dismissed)', '(written off)')
+                          -> released, no date, when the status closes a debt; dismissed and
+                          written off are kept only as statements unless the owner's setting
+                          closes them
 
 Nothing here says a claim is still owed: a claim with no statement may simply have one that
 is not loaded.
+
+How a judgment ended, exactly: build also keeps `out`_statement, one row per statement with
+what the record says (reason), not only its kind:
+
+    reason   satisfied             paid in full (judgment_event satisfied, a satisfaction
+                                   filing, a paper, or a lien list's '(satisfied)' mark)
+             vacated               set aside by the court (judgment_event or filing vacated)
+             released              a recorded release (filing release, instrument_ref,
+                                   citation)
+             partial_satisfaction  paid in part, with its amount where the record prints one:
+                                   the judgment stands (kind NULL: not in `out`)
+             dismissed, written_off  a lien list's printed status (equity.debt_status): not
+                                   paid; ends the claim only under the owner's setting
+             assigned, renewed, revived
+    amount   the amount the statement prints (a partial satisfaction's), else NULL
+    source_id, cite   the source and the stored row ('table:row_id') it was read from
+
+and endings(con, out) folds them to one row per claim (`out`_ending): whether it ended, by
+what and on what date, what was paid in part, the last assignment and renewal, and every
+statement in date order.
 """
 
 from __future__ import annotations
@@ -45,16 +70,18 @@ from typing import Any
 
 import duckdb
 
+from equity import debt_status
 from equity.config import _load
 
 CONFIG = "claim_citations.yaml"
 V = "VARCHAR"
-EVENT_COLS = {"judgment_uid": V, "event": V, "event_date": "DATE"}
-FILING_COLS = {"judgment_uid": V, "venue": V, "filing_kind": V, "filed_on": "DATE",
-               "instrument_uid": V}  # fmt: skip
-CLOCK_COLS = {"judgment_uid": V, "event": V, "event_date": "DATE"}
-REF_COLS = {"from_uid": V, "to_uid": V, "ref_type": V}
-INST_COLS = {"instrument_uid": V, "source_id": V, "doc_type": V, "doc_type_raw": V,
+EVENT_COLS = {"row_id": V, "source_id": V, "judgment_uid": V, "event": V, "event_date": "DATE",
+              "amount": "DECIMAL(14,2)"}  # fmt: skip
+FILING_COLS = {"row_id": V, "source_id": V, "judgment_uid": V, "venue": V, "filing_kind": V,
+               "filed_on": "DATE", "instrument_uid": V}  # fmt: skip
+CLOCK_COLS = {"row_id": V, "source_id": V, "judgment_uid": V, "event": V, "event_date": "DATE"}
+REF_COLS = {"row_id": V, "source_id": V, "from_uid": V, "to_uid": V, "ref_type": V}
+INST_COLS = {"row_id": V, "instrument_uid": V, "source_id": V, "doc_type": V, "doc_type_raw": V,
              "recorded_on": "DATE", "instrument_number": V, "book": V, "page": V,
              "legal_desc_raw": V}  # fmt: skip
 
@@ -65,6 +92,26 @@ FILING_KINDS = {"satisfaction": "released", "release": "released", "vacated": "r
                 "assignment": "assigned", "renewal": "renewed", "revival": "renewed"}  # fmt: skip
 CLOCK_EVENTS = {"renewal_granted": "renewed", "revived": "renewed"}
 REF_TYPES = {"releases": "released", "assigns": "assigned"}
+# ... -> reason: what the statement says, exactly (module docstring). Every value of the
+# schema's event and filing_kind lists has one; the ones with no kind above (partial
+# satisfaction) are statements but not releases.
+EVENT_REASONS = {"satisfied": "satisfied", "vacated": "vacated", "assigned": "assigned",
+                 "renewed": "renewed", "revived": "revived",
+                 "partial_satisfaction": "partial_satisfaction"}  # fmt: skip
+FILING_REASONS = {"satisfaction": "satisfied", "release": "released", "vacated": "vacated",
+                  "assignment": "assigned", "renewal": "renewed", "revival": "revived",
+                  "partial_satisfaction": "partial_satisfaction"}  # fmt: skip
+CLOCK_REASONS = {"renewal_granted": "renewed", "revived": "revived"}
+REF_REASONS = {"releases": "released", "assigns": "assigned"}
+# reasons that end a claim, the first winning when two fall on one date
+ENDING_REASONS = ("satisfied", "vacated", "released")
+# Courts that post each paper of a case on its own, on its day: the paper that satisfies or renews
+# a judgment is a docket line of the case, stored apart from the judgment. {source: {text: event}}
+PAPER_EVENTS = {
+    "ut.courts.judgment_documents": {
+        "Satisfaction of judgment": "satisfied", "Renewal of judgment": "renewed",
+    },
+}  # fmt: skip
 CITE_REF_TYPES = frozenset({"releases", "partial_release", "assigns"})
 CITE_FIELDS = frozenset({"legal_desc_raw"})
 
@@ -77,6 +124,48 @@ class Citation:
     book_page: str | None
     instrument: str | None
     ref_types: dict[str, str]
+
+
+def paper_events(con: duckdb.DuckDBPyConnection, name: str, lake: Path,
+                 sources: list[str]) -> None:  # fmt: skip
+    """Create temp table `name` (judgment_uid, event, event_date): the papers of PAPER_EVENTS
+    joined to the judgment of the same source, court and case number, entered no later than the
+    paper. A case with two judgments in the source is left alone: the paper does not say which."""
+    from equity.matching.resolve import _view
+
+    srcs = sorted(set(sources) & set(PAPER_EVENTS))
+    con.execute(
+        f"CREATE OR REPLACE TEMP TABLE {name}"
+        " (judgment_uid VARCHAR, event VARCHAR, event_date DATE)"
+    )
+    if not srcs:
+        return
+    v = "VARCHAR"
+    _view(con, name + "_line", lake, srcs, "docket_entry",
+          {"case_uid": v, "source_id": v, "entry_date": "DATE", "text": v})  # fmt: skip
+    _view(con, name + "_case", lake, srcs, "court_case",
+          {"case_uid": v, "source_id": v, "court_id": v, "case_number_norm": v})  # fmt: skip
+    _view(con, name + "_judg", lake, srcs, "judgment",
+          {"judgment_uid": v, "case_uid": v, "source_id": v, "entered_on": "DATE"})  # fmt: skip
+    con.execute(f"CREATE OR REPLACE TEMP TABLE {name}_text (source_id {v}, text {v}, event {v})")
+    con.executemany(f"INSERT INTO {name}_text VALUES (?, ?, ?)",  # noqa: S608
+                    [(s, t, e) for s in srcs for t, e in PAPER_EVENTS[s].items()])  # fmt: skip
+    con.execute(f"""
+        INSERT INTO {name}
+        WITH j AS (
+            SELECT c.source_id, c.court_id, c.case_number_norm,
+                   min(j.judgment_uid) AS judgment_uid, min(j.entered_on) AS entered_on
+            FROM {name}_judg j JOIN {name}_case c USING (case_uid, source_id)
+            WHERE c.case_number_norm IS NOT NULL
+            GROUP BY 1, 2, 3 HAVING count(DISTINCT j.judgment_uid) = 1
+        )
+        SELECT DISTINCT j.judgment_uid, k.event, l.entry_date
+        FROM {name}_line l
+        JOIN {name}_text k ON k.source_id = l.source_id AND k.text = l.text
+        JOIN {name}_case c ON c.case_uid = l.case_uid AND c.source_id = l.source_id
+        JOIN j ON j.source_id = c.source_id AND j.court_id IS NOT DISTINCT FROM c.court_id
+             AND j.case_number_norm = c.case_number_norm AND l.entry_date >= j.entered_on
+    """)  # noqa: S608 - names are this module's own
 
 
 def citations(config_dir: Path | None = None) -> dict[str, Citation]:
@@ -108,6 +197,14 @@ def _lit(v: str) -> str:
 
 def _values(pairs: dict[str, str]) -> str:
     return ", ".join(f"({_lit(k)}, {_lit(v)})" for k, v in sorted(pairs.items()))
+
+
+def _pairs(kinds: dict[str, str], reasons: dict[str, str]) -> str:
+    """VALUES rows (value, kind or NULL, reason) for every value with a reason."""
+    if set(kinds) - set(reasons):
+        raise ValueError(f"no reason for {sorted(set(kinds) - set(reasons))}")
+    kind = {k: (_lit(kinds[k]) if k in kinds else "NULL::VARCHAR") for k in reasons}
+    return ", ".join(f"({_lit(k)}, {kind[k]}, {_lit(r)})" for k, r in sorted(reasons.items()))
 
 
 def cite_sql(rules: dict[str, Citation], inst: str, out: str) -> str:
@@ -164,42 +261,62 @@ def build(
 
     srcs = sorted(set(sources))
     p = out + "_"
+    debt_status.install(con)
     _view(con, p + "event", lake, srcs, "judgment_event", EVENT_COLS)
+    paper_events(con, p + "paper", lake, srcs)
     _view(con, p + "filing", lake, srcs, "judgment_lien_filing", FILING_COLS)
     _view(con, p + "clock", lake, srcs, "clock_event", CLOCK_COLS)
     _view(con, p + "ref", lake, srcs, "instrument_ref", REF_COLS)
     _view(con, p + "inst", lake, srcs, "instrument", INST_COLS)
     rules = {s: c for s, c in citations(config_dir).items() if s in srcs}
     con.execute(cite_sql(rules, p + "inst", p + "cite"))
+    ev = _pairs(JUDGMENT_EVENTS, EVENT_REASONS)
+    fk = _pairs(FILING_KINDS, FILING_REASONS)
+    ck = _pairs(CLOCK_EVENTS, CLOCK_REASONS)
+    rf = _pairs(REF_TYPES, REF_REASONS)
     con.execute(f"""
-        CREATE OR REPLACE TEMP TABLE {out} AS
+        CREATE OR REPLACE TEMP TABLE {p}statement AS
         SELECT DISTINCT * FROM (
-            SELECT e.judgment_uid AS uid, k.kind, 'docket' AS basis, e.event_date AS event_on,
-                   'judgment_event' AS origin, NULL::VARCHAR AS from_uid
-            FROM {p}event e JOIN (VALUES {_values(JUDGMENT_EVENTS)}) k(v, kind)
-              ON k.v = e.event
+            SELECT e.judgment_uid AS uid, k.kind, k.reason, 'docket' AS basis,
+                   e.event_date AS event_on, 'judgment_event' AS origin, NULL::VARCHAR AS from_uid,
+                   e.amount, e.source_id, 'judgment_event:' || e.row_id AS cite
+            FROM {p}event e JOIN (VALUES {ev}) k(v, kind, reason) ON k.v = e.event
             UNION ALL
-            SELECT f.judgment_uid, k.kind,
+            SELECT e.judgment_uid, k.kind, k.reason, 'docket', e.event_date, 'docket_entry',
+                   NULL, NULL, NULL, NULL
+            FROM {p}paper e JOIN (VALUES {ev}) k(v, kind, reason) ON k.v = e.event
+            UNION ALL
+            SELECT f.judgment_uid, k.kind, k.reason,
                    CASE WHEN f.venue = 'court' THEN 'docket' ELSE 'recorded' END,
-                   f.filed_on, 'judgment_lien_filing', f.instrument_uid
-            FROM {p}filing f JOIN (VALUES {_values(FILING_KINDS)}) k(v, kind)
-              ON k.v = f.filing_kind
+                   f.filed_on, 'judgment_lien_filing', f.instrument_uid, NULL, f.source_id,
+                   'judgment_lien_filing:' || f.row_id
+            FROM {p}filing f JOIN (VALUES {fk}) k(v, kind, reason) ON k.v = f.filing_kind
             UNION ALL
-            SELECT c.judgment_uid, k.kind, 'docket', c.event_date, 'clock_event', NULL
-            FROM {p}clock c JOIN (VALUES {_values(CLOCK_EVENTS)}) k(v, kind) ON k.v = c.event
+            SELECT c.judgment_uid, k.kind, k.reason, 'docket', c.event_date, 'clock_event', NULL,
+                   NULL, c.source_id, 'clock_event:' || c.row_id
+            FROM {p}clock c JOIN (VALUES {ck}) k(v, kind, reason) ON k.v = c.event
             UNION ALL
-            SELECT r.to_uid, k.kind, 'recorded', i.recorded_on, 'instrument_ref', r.from_uid
-            FROM {p}ref r JOIN (VALUES {_values(REF_TYPES)}) k(v, kind) ON k.v = r.ref_type
+            SELECT r.to_uid, k.kind, k.reason, 'recorded', i.recorded_on, 'instrument_ref',
+                   r.from_uid, NULL, r.source_id, 'instrument_ref:' || r.row_id
+            FROM {p}ref r JOIN (VALUES {rf}) k(v, kind, reason) ON k.v = r.ref_type
             LEFT JOIN (SELECT instrument_uid, min(recorded_on) AS recorded_on FROM {p}inst
                        GROUP BY 1) i ON i.instrument_uid = r.from_uid
             UNION ALL
-            SELECT c.to_uid, k.kind, 'recorded', c.from_on, 'citation', c.from_uid
-            FROM {p}cite c JOIN (VALUES {_values(REF_TYPES)}) k(v, kind) ON k.v = c.ref_type
+            SELECT c.to_uid, k.kind, k.reason, 'recorded', c.from_on, 'citation', c.from_uid,
+                   NULL, NULL, NULL
+            FROM {p}cite c JOIN (VALUES {rf}) k(v, kind, reason) ON k.v = c.ref_type
             UNION ALL
-            SELECT DISTINCT instrument_uid, 'released', 'recorded', NULL::DATE, 'doc_type_raw',
-                   NULL
-            FROM {p}inst WHERE coalesce(doc_type_raw, '') LIKE '%(satisfied)'
+            SELECT DISTINCT instrument_uid,  -- the record's status mark (equity.debt_status)
+                   CASE WHEN status_closed(debt_status(doc_type_raw)) THEN 'released' END,
+                   replace(debt_status(doc_type_raw), 'paid', 'satisfied'), 'recorded',
+                   NULL::DATE, 'doc_type_raw', NULL, NULL, source_id, 'instrument:' || row_id
+            FROM {p}inst WHERE debt_status(doc_type_raw) <> 'open'
         ) WHERE uid IS NOT NULL
+    """)  # noqa: S608
+    con.execute(f"""
+        CREATE OR REPLACE TEMP TABLE {out} AS
+        SELECT DISTINCT uid, kind, basis, event_on, origin, from_uid FROM {p}statement
+        WHERE kind IS NOT NULL
     """)  # noqa: S608
 
 
@@ -209,3 +326,47 @@ def summary(con: duckdb.DuckDBPyConnection, out: str = "claim_event") -> dict[st
         f"SELECT kind, origin, count(DISTINCT uid) FROM {out} GROUP BY ALL ORDER BY ALL"  # noqa: S608
     ).fetchall()
     return {f"{k}.{o}": n for k, o, n in rows}
+
+
+ENDING_SQL = """
+CREATE OR REPLACE TEMP TABLE {out}_ending AS
+SELECT uid,
+       bool_or(reason IN ({ends})) AS ended,
+       arg_min(reason, {{'on': coalesce(event_on, DATE '9999-12-31'), 'rank': {rank}}})
+         FILTER (WHERE reason IN ({ends})) AS ended_by,
+       min(event_on) FILTER (WHERE reason IN ({ends})) AS ended_on,
+       count(*) FILTER (WHERE reason = 'partial_satisfaction') AS partial_payments,
+       sum(amount) FILTER (WHERE reason = 'partial_satisfaction') AS partly_paid,
+       max(event_on) FILTER (WHERE reason = 'partial_satisfaction') AS last_partial_on,
+       max(event_on) FILTER (WHERE reason = 'assigned') AS last_assigned_on,
+       max(event_on) FILTER (WHERE reason IN ('renewed', 'revived')) AS last_renewed_on,
+       list(DISTINCT source_id ORDER BY source_id) FILTER (WHERE source_id IS NOT NULL)
+         AS sources,
+       list({{'reason': reason, 'on': event_on, 'amount': amount, 'basis': basis,
+              'origin': origin, 'cite': cite}} ORDER BY event_on NULLS LAST, reason, cite)
+         AS statements
+FROM {out}_statement GROUP BY uid
+"""
+
+
+def ending_reasons() -> tuple[str, ...]:
+    """ENDING_REASONS, then dismissed and written_off where the owner's setting in
+    config/debt_status.yaml says they close a debt (both false: today's behaviour)."""
+    closed = debt_status.closed_statuses()
+    return ENDING_REASONS + tuple(r for r in ("dismissed", "written_off") if r in closed)
+
+
+def endings(con: duckdb.DuckDBPyConnection, out: str = "claim_event") -> None:
+    """Create temp table `out`_ending from `out`_statement (build makes it): one row per claim
+    with a statement. ended: a satisfied, vacated or released statement; ended_by the earliest
+    such (on one date, satisfied before vacated before released; an undated '(satisfied)' mark
+    last); partial payments counted and summed where they print an amount (the judgment
+    stands). A claim with no row has no statement loaded, which is not proof it is owed."""
+    reasons = ending_reasons()
+    ends = ", ".join(_lit(r) for r in reasons)
+    rank = (
+        "CASE reason "
+        + " ".join(f"WHEN {_lit(r)} THEN {i}" for i, r in enumerate(reasons))
+        + " END"
+    )
+    con.execute(ENDING_SQL.format(out=out, ends=ends, rank=rank))

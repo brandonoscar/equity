@@ -17,7 +17,14 @@ derived_fact. For a claim and each parcel an auto match links it to:
                   purchase-money mortgage is not moved.
   same debt       a claim with the same stated amount, one of the same people and a creditor of
                   the same name is the same debt in a second record (a judgment and its
-                  abstract): not counted ahead.
+                  abstract): not counted ahead. Two claims ahead that are one debt by the same
+                  test count once. Two records of one kind and one day are two debts though
+                  every field agrees (a judgment and its abstract are of two kinds, and a
+                  paper is not recorded again on its own day). Mortgages that record one debt
+                  (mortgage_status debt_uid, equity.matching.same_debt) count once: an
+                  agreement's amount when it was recorded by the claim's date, else the
+                  latest paper's by then. Every paper stays listed: `debt_uid` names its debt
+                  and `counted` is the amount it adds, 0 when another paper carries it.
   amounts         each lien at its stated amount: a mortgage at the principal secured when it
                   was recorded, a claim at the amount its record states. No interest, payments
                   or payoff. A lien with no stated amount is listed, not subtracted. A claim
@@ -44,13 +51,14 @@ their values less every lien ahead on them that states an amount, each lien once
 of the parcels it reaches; equity_unperfected_removed leaves out the liens that look
 unperfected on every one of those parcels. Both are NULL when no parcel has a value, or when
 mortgages were not checked for a debtor the claim's matches name (debtor_summary
-mortgages_checked: the run's recorder sources do not cover a parcel's county, or the run had
-none): equity without mortgages is not equity. equity_est (equity.py: the debtor's parcels
-less open mortgages) is not changed.
+mortgages_checked: in a parcel's county the run's recorder sources tie no mortgages to parcels,
+or only some of them, or the run had none): equity without mortgages is not equity. equity_est
+(equity.py: the debtor's parcels less open mortgages) is not changed.
 """
 
 from __future__ import annotations
 
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -69,10 +77,29 @@ EMPTY = {
                        "NULL::DOUBLE AS value WHERE false",
 }  # fmt: skip
 
-SQL = """
+# mortgage_status as a run before equity.matching.same_debt saved it: each paper its own debt.
+OLD_MORTGAGES = """SELECT *, instrument_uid AS record_uid, instrument_uid AS debt_uid,
+    true AS debt_open, NULL::DATE AS agreement_on, NULL::DOUBLE AS agreement_amount
+    FROM mortgage_status"""
+
+# Two claims on one parcel with one stated figure, a shared person and a shared creditor.
+PAIR_SQL = """
 CREATE OR REPLACE TEMP TABLE la_lots AS
 SELECT DISTINCT instrument_uid AS claim_uid, parcel_uid FROM matches
 WHERE decision = 'auto' AND parcel_uid IS NOT NULL;
+CREATE OR REPLACE TEMP TABLE la_figure AS
+SELECT DISTINCT c.claim_uid, CAST(c.amount AS DOUBLE) AS figure, c.claim_on,
+       {source} AS source_id, c.debt_kind, coalesce(c.person_ids, []) AS people,
+       coalesce(c.creditor_names, []) AS holders, l.parcel_uid
+FROM claims c JOIN la_lots l USING (claim_uid) WHERE c.amount IS NOT NULL;
+CREATE OR REPLACE TEMP TABLE la_pair AS
+SELECT DISTINCT a.claim_uid AS a, b.claim_uid AS b
+FROM la_figure a JOIN la_figure b ON b.parcel_uid = a.parcel_uid AND b.figure = a.figure
+                                 AND a.claim_uid < b.claim_uid
+WHERE list_has_any(a.people, b.people) AND list_has_any(a.holders, b.holders);
+"""
+
+SQL = """
 CREATE OR REPLACE TEMP TABLE la_value AS
 SELECT parcel_uid, CAST(value AS DOUBLE) AS value, basis, tax_year, source_id
 FROM value_estimates
@@ -86,17 +113,19 @@ SELECT DISTINCT c.claim_uid AS lien_uid, 'claim' AS lien_kind, c.debt_kind AS ki
        c.claim_on AS lien_on,
        CASE WHEN {source} IN (SELECT source_id FROM la_unstated) THEN NULL
             ELSE CAST(c.amount AS DOUBLE) END AS amount,
-       CAST(c.amount AS DOUBLE) AS figure,
-       coalesce(c.creditor_names, []) AS holders, coalesce(c.person_ids, []) AS people,
-       l.parcel_uid
+       coalesce(c.creditor_names, []) AS holders, l.parcel_uid,
+       coalesce(o.debt_uid, c.claim_uid) AS debt_uid, c.claim_uid AS record_uid,
+       NULL::DATE AS agreement_on, NULL::DOUBLE AS agreement_amount
 FROM claims c JOIN la_lots l USING (claim_uid)
+LEFT JOIN la_one o ON o.claim_uid = c.claim_uid
 WHERE c.is_claim AND NOT coalesce(c.released, false)
   AND coalesce(c.debt_kind, '') NOT IN (SELECT kind FROM la_restricted)
 UNION ALL
 SELECT DISTINCT instrument_uid, 'mortgage', 'mortgage', recorded_on,
-       CAST(principal_amount AS DOUBLE), CAST(principal_amount AS DOUBLE), [], [], parcel_uid
-FROM mortgage_status
-WHERE status = 'open' AND NOT coalesce(via_unit, false)
+       CAST(principal_amount AS DOUBLE), [], parcel_uid, debt_uid, record_uid,
+       agreement_on, CAST(agreement_amount AS DOUBLE)
+FROM la_mortgage
+WHERE status = 'open' AND debt_open AND NOT coalesce(via_unit, false)
   AND parcel_uid IN (SELECT parcel_uid FROM la_lots);
 CREATE OR REPLACE TEMP TABLE la_reason AS
 SELECT subject_id AS lien_uid, related_id AS parcel_uid, 'not_recorded_in_county' AS reason
@@ -110,17 +139,43 @@ WHERE fact = 'holder_registry_status' AND value_text <> 'active'
   AND subject_id NOT IN (SELECT uid FROM la_assigned);
 CREATE OR REPLACE TEMP TABLE liens_ahead AS
 SELECT o.claim_uid, o.parcel_uid, x.lien_uid, x.lien_kind, x.kind, x.lien_on, x.amount,
-       x.holders,
+       x.holders, x.debt_uid, x.record_uid,
+       CASE WHEN x.agreement_on <= c.claim_on THEN x.agreement_amount END AS agreement_amount,
        coalesce((SELECT list(DISTINCT r.reason ORDER BY r.reason) FROM la_reason r
                  WHERE r.lien_uid = x.lien_uid
                    AND (r.parcel_uid IS NULL OR r.parcel_uid = o.parcel_uid)), [])
            AS unperfected
 FROM la_lots o JOIN claims c ON c.claim_uid = o.claim_uid
+LEFT JOIN la_one m ON m.claim_uid = c.claim_uid
 JOIN la_liens x ON x.parcel_uid = o.parcel_uid AND x.lien_uid <> o.claim_uid
 WHERE c.claim_on IS NOT NULL AND x.lien_on IS NOT NULL AND x.lien_on <= c.claim_on
-  AND NOT (x.lien_kind = 'claim' AND coalesce(x.figure = CAST(c.amount AS DOUBLE), false)
-           AND list_has_any(x.people, coalesce(c.person_ids, []))
-           AND list_has_any(x.holders, coalesce(c.creditor_names, [])));
+  AND NOT (x.lien_kind = 'claim' AND x.debt_uid = coalesce(m.debt_uid, c.claim_uid));
+-- What each lien ahead adds on the claim's parcels that have a value: one paper carries its
+-- debt's amount, the others 0. An agreement's amount stands for every mortgage it joins;
+-- without one, the latest paper of each recorded mortgage that states an amount.
+CREATE OR REPLACE TEMP TABLE la_count AS
+WITH a AS (
+    SELECT claim_uid, lien_uid, any_value(lien_kind) AS lien_kind, any_value(lien_on) AS lien_on,
+           any_value(amount) AS amount, any_value(debt_uid) AS debt_uid,
+           any_value(CASE WHEN agreement_amount IS NULL THEN record_uid END) AS part,
+           any_value(agreement_amount) AS agreement_amount,
+           bool_and(len(unperfected) > 0) AS unperfected
+    FROM liens_ahead WHERE parcel_uid IN (SELECT parcel_uid FROM la_value)
+    GROUP BY claim_uid, lien_uid
+), r AS (
+    SELECT *, bool_and(unperfected) OVER (PARTITION BY claim_uid, lien_kind, debt_uid)
+                  AS debt_unperfected,
+           row_number() OVER (
+               PARTITION BY claim_uid, lien_kind, debt_uid,
+                            CASE WHEN lien_kind = 'mortgage' THEN part END
+               ORDER BY amount IS NULL, lien_on DESC, lien_uid) = 1 AS carries
+    FROM a
+)
+SELECT claim_uid, lien_uid, lien_kind, debt_uid, amount, carries, debt_unperfected,
+       CASE WHEN carries THEN coalesce(agreement_amount, amount) ELSE 0 END AS counted,
+       first_value(lien_uid) OVER (PARTITION BY claim_uid, lien_kind, debt_uid
+                                   ORDER BY carries DESC, lien_on DESC, lien_uid) AS carried_by
+FROM r;
 CREATE OR REPLACE TEMP TABLE la_checked AS
 SELECT m.instrument_uid AS claim_uid, bool_and(coalesce(d.checked, false)) AS checked
 FROM matches m LEFT JOIN ({checked}) d ON d.debtor_party_id = m.debtor_party_id
@@ -130,21 +185,20 @@ CREATE OR REPLACE TEMP TABLE claim_equity AS
 WITH v AS (
     SELECT o.claim_uid, count(*) AS parcels_valued, sum(v.value) AS value_total
     FROM la_lots o JOIN la_value v USING (parcel_uid) GROUP BY o.claim_uid
-), a AS (
-    SELECT claim_uid, lien_uid, any_value(amount) AS amount,
-           bool_and(len(unperfected) > 0) AS unperfected
-    FROM liens_ahead WHERE parcel_uid IN (SELECT parcel_uid FROM la_value)
-    GROUP BY claim_uid, lien_uid
 ), s AS (
     SELECT claim_uid, count(*) AS liens_ahead,
-           coalesce(sum(amount), 0) AS amount_ahead,
-           count(*) FILTER (WHERE amount IS NULL) AS liens_no_amount,
-           count(*) FILTER (WHERE unperfected) AS liens_unperfected,
-           coalesce(sum(amount) FILTER (WHERE unperfected), 0) AS amount_unperfected
-    FROM a GROUP BY claim_uid
+           count(DISTINCT (lien_kind, debt_uid)) AS debts_ahead,
+           coalesce(sum(counted), 0) AS amount_ahead,
+           coalesce(sum(amount), 0) AS papers_amount_ahead,
+           count(*) FILTER (WHERE counted IS NULL) AS liens_no_amount,
+           count(*) FILTER (WHERE debt_unperfected) AS liens_unperfected,
+           coalesce(sum(counted) FILTER (WHERE debt_unperfected), 0) AS amount_unperfected
+    FROM la_count GROUP BY claim_uid
 )
 SELECT v.claim_uid, v.parcels_valued, v.value_total,
        coalesce(s.liens_ahead, 0) AS liens_ahead, coalesce(s.amount_ahead, 0) AS amount_ahead,
+       coalesce(s.debts_ahead, 0) AS debts_ahead,
+       coalesce(s.papers_amount_ahead, 0) AS papers_amount_ahead,
        coalesce(s.liens_no_amount, 0) AS liens_no_amount,
        coalesce(s.liens_unperfected, 0) AS liens_unperfected,
        coalesce(s.amount_unperfected, 0) AS amount_unperfected,
@@ -176,6 +230,36 @@ def _has(con: duckdb.DuckDBPyConnection, name: str) -> bool:
     return any(r[0] for r in row)
 
 
+def _claim_debts(con: duckdb.DuckDBPyConnection) -> None:
+    """la_one: the debt each claim of a pair records. Records alike in every field but filed
+    in one source, of one kind, on one day are as many debts: the k-th of a day is debt k, so
+    the group holds as many debts as its fullest day."""
+    parent: dict[str, str] = {}
+
+    def root(u: str) -> str:
+        while parent.setdefault(u, u) != u:
+            parent[u] = parent[parent[u]]
+            u = parent[u]
+        return u
+
+    for a, b in con.execute("SELECT a, b FROM la_pair ORDER BY a, b").fetchall():
+        x, y = sorted((root(a), root(b)))
+        parent[y] = x
+    con.execute("CREATE OR REPLACE TEMP TABLE la_one (claim_uid VARCHAR, debt_uid VARCHAR)")
+    if not parent:
+        return
+    seen: Counter[tuple[Any, ...]] = Counter()
+    rows = []
+    for uid, source, kind, on in con.execute("""
+            SELECT DISTINCT claim_uid, source_id, debt_kind, claim_on FROM la_figure
+            WHERE claim_uid IN (SELECT a FROM la_pair UNION SELECT b FROM la_pair)
+            ORDER BY claim_uid""").fetchall():
+        key = (root(uid), source, kind, on)
+        rows.append([uid, f"{key[0]}#{seen[key]}" if on is not None else key[0] + "#0"])
+        seen[key] += 1
+    con.executemany("INSERT INTO la_one VALUES (?, ?)", rows)
+
+
 def build(
     con: duckdb.DuckDBPyConnection,
     assigned: set[str] | None = None,
@@ -204,6 +288,11 @@ def build(
         con.executemany("INSERT INTO la_restricted VALUES (?)", [[k] for k in sorted(restricted)])
     if assigned:
         con.executemany("INSERT INTO la_assigned VALUES (?)", [[u] for u in sorted(assigned)])
+    have = {r[0] for r in con.execute("DESCRIBE mortgage_status").fetchall()}
+    new = "SELECT * FROM mortgage_status" if "debt_uid" in have else OLD_MORTGAGES
+    con.execute(f"CREATE OR REPLACE TEMP VIEW la_mortgage AS {new}")
+    con.execute(PAIR_SQL.format(source=source))
+    _claim_debts(con)
     con.execute(SQL.format(checked=checked, source=source))
 
 
@@ -233,14 +322,16 @@ def by_claim(con: duckdb.DuckDBPyConnection) -> dict[str, dict[str, Any]]:
                     WHERE n.instrument_uid = a.lien_uid), []))),
                list(DISTINCT a.parcel_uid ORDER BY a.parcel_uid),
                list_sort(list_distinct(flatten(list(a.unperfected)))),
-               bool_and(len(a.unperfected) > 0)
-        FROM liens_ahead a GROUP BY a.claim_uid, a.lien_uid
+               bool_and(len(a.unperfected) > 0), any_value(k.counted),
+               any_value(CASE WHEN NOT k.carries THEN k.carried_by END)
+        FROM liens_ahead a LEFT JOIN la_count k USING (claim_uid, lien_uid)
+        GROUP BY a.claim_uid, a.lien_uid
         ORDER BY a.claim_uid, any_value(a.lien_on), a.lien_uid""").fetchall()  # fmt: skip
-    for uid, lien, kind, debt, on, amount, holders, parcels, reasons, every in liens:
+    for uid, lien, kind, debt, on, amount, holders, parcels, reasons, every, counted, twin in liens:
         out.setdefault(uid, {"claim_uid": uid, "liens": [], "values": []})["liens"].append({
             "lien_uid": lien, "lien_kind": kind, "kind": debt, "lien_on": on,
             "amount": amount, "holders": holders, "parcels": parcels, "unperfected": reasons,
-            "unperfected_everywhere": every})  # fmt: skip
+            "unperfected_everywhere": every, "counted": counted, "same_debt_as": twin})  # fmt: skip
     values = con.execute("""
         SELECT o.claim_uid, o.parcel_uid, v.value, v.basis, v.tax_year, v.source_id
         FROM la_lots o JOIN la_value v USING (parcel_uid)
@@ -266,6 +357,10 @@ def describe(lien: dict[str, Any]) -> str:
             f"{money(lien['amount'])} on {', '.join(lien['parcels'])}")  # fmt: skip
     if lien["unperfected"]:
         text += f" (looks unperfected: {', '.join(lien['unperfected'])})"
+    if lien.get("same_debt_as"):
+        text += f" (same debt as {lien['same_debt_as']}, counted once)"
+    elif lien.get("counted") is not None and lien["counted"] != lien["amount"]:
+        text += f" (counted at {money(lien['counted'])}, as a later agreement states)"
     return f"{text} [{lien['lien_uid']}]"
 
 
@@ -279,9 +374,13 @@ def basis(e: dict[str, Any]) -> str:
         return "no parcel value loaded: no estimate"
     if not e.get("mortgages_checked"):
         return (f"value {vals}; mortgages not checked in every county of the debtor's parcels "
-                "(no recorder index loaded): no estimate")  # fmt: skip
+                "(no recorder index loaded, or not all its mortgages are tied to parcels): "
+                "no estimate")  # fmt: skip
     text = (f"value {vals}; less {e['liens_ahead']} liens ahead in recorded order at their "
             f"stated amounts ({money(e['amount_ahead'])}; no interest added)")  # fmt: skip
+    if e.get("debts_ahead") is not None and e["debts_ahead"] < e["liens_ahead"]:
+        text += (f"; they record {e['debts_ahead']} debts, each counted once "
+                 f"({money(e['papers_amount_ahead'])} as recorded)")  # fmt: skip
     if e["liens_no_amount"]:
         text += f"; {e['liens_no_amount']} with no stated amount not subtracted"
     if e["liens_unperfected"]:

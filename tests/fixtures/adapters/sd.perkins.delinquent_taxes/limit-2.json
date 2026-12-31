@@ -1,0 +1,19 @@
+{
+ "rows": [
+  {
+   "amount_due": "256.26",
+   "district": "Glendo Twp",
+   "legal": "NW of 7-20-10",
+   "owner": "TESTOWNER E8836E",
+   "tax_year": "2025"
+  },
+  {
+   "amount_due": "227.80",
+   "district": "Glendo Twp",
+   "legal": "WNE, SENE of 7-20-10",
+   "owner": "TESTOWNER E8836E",
+   "tax_year": "2025"
+  }
+ ],
+ "url": "https://www.perkinscounty.org/_files/ugd/771ae5_84652b8b7394477bb8269bf853d47c51.pdf"
+}

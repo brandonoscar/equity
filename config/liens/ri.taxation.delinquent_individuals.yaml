@@ -1,0 +1,34 @@
+source_id: ri.taxation.delinquent_individuals
+state: RI
+county_fips: "44"   # statewide
+# Rhode Island Division of Taxation, 'Top 100 income tax delinquents' (R.I. Gen. Laws 44-1-34).
+# Despite its title the page lists 361 taxpayers: name, address, and the amount owed "including
+# interest and penalty", interest accrued through September 1, 2026 (page last updated
+# December 8, 2026). $59,880,042.03 when added; the smallest is just over $50,000. Taxpayers get 30 days' notice before they are listed; the
+# state takes off anyone who pays, starts a payment plan or enters bankruptcy, so a name can
+# leave the list with the debt still owed. The page does not say a lien was recorded: a row is
+# a tax debt, not a lien on a parcel. The address is the taxpayer's, as the state prints it.
+# A few foreign addresses keep only their street line.
+# Debt kind: tax_delinquency.
+api: html
+url: https://tax.ri.gov/guidance/reports/top-100/top-100-income-tax-delinquents
+table: 0
+as_of: {field: interest_through, after: "accrued through"}
+address_split: {field: city_state_and_zip_code, prefix: addr_, form: city_state_zip}
+date_field: interest_through
+uid: [name, address, city_state_and_zip_code]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Rhode Island delinquent income tax balance
+amount: amount_owed
+parties:
+  - role: debtor
+    name: name
+    split: " & "
+    address: {line1: address, city: addr_city, state: addr_state, zip: addr_zip}
+  - {role: creditor, const: Rhode Island Division of Taxation, person_names: false}
+terms:
+  url: https://tax.ri.gov/guidance/reports/top-100
+  summary: "Rhode Island Division of Taxation's delinquent taxpayer list, a free web page published under R.I. Gen. Laws 44-1-34; no login, CAPTCHA or fee; no reuse restriction stated on the page. robots.txt does not bar /guidance."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

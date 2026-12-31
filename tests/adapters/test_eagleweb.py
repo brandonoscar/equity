@@ -12,6 +12,7 @@ import pytest
 
 from equity.adapters import day_index as di
 from equity.adapters import eagleweb as ew
+from equity.adapters.base import FetchRequest
 from equity.adapters.http import PoliteClient
 from equity.adapters.recorder_platform import CodeSpec
 
@@ -316,3 +317,43 @@ def test_eagleweb_reads_a_one_document_day_written_in_words() -> None:
     assert ew.parse_total("<p>12 items found</p>") == 12
     assert ew.parse_total("<p>No results found</p>") == 0
     assert ew.parse_total("<p>Search</p>") is None
+
+
+def test_eagleweb_keeps_a_document_id_with_hyphens_whole() -> None:
+    # Benton WA's back-converted documents; cut at the hyphen, every one asked for the same page.
+    page = "".join(
+        f"<td><strong>Deed<br/>\n{n}</strong></td>"
+        f"<td><a href='../eagleweb/viewDoc.jsp?node=DOCC-HistConv-{n}'>x</a></td>"
+        for n in (1001, 1002)
+    )
+    assert [r["node"] for r in ew.parse_rows(page)] == ["DOCC-HistConv-1001", "DOCC-HistConv-1002"]
+
+
+def test_eagleweb_reads_the_price_the_date_and_the_parcels_a_county_prints() -> None:
+    def field(label: str, value: str) -> str:
+        return (f'<span class="fieldLabel" style="x">{label}</span><span class="field" style="x">'
+                f'<span class="text" >{value}&nbsp;</span></span>')  # fmt: skip
+
+    page = (
+        field("Consideration", "$68,000.00") + field("Document Date", "05/30/2025")
+        + _detail(["TESTOWNER A"], ["TESTOWNER B"])
+        + "<table class='sortableDataTable'><tr><th>Parcel Number</th></tr>"
+        "<tr><td>0000061204&nbsp;</td></tr><tr><td>00016209X1</td></tr></table>"
+    )  # fmt: skip
+    assert ew.parse_extras(page) == {
+        "amount": "$68,000.00", "executed": "05/30/2025", "parcels": ["0000061204", "00016209X1"],
+    }  # fmt: skip
+    site = Site({"results1": _results(1, [_row("DOC1", "Warranty Deed", "7000001")]), "DOC1": page})
+    codes = {"WARRANTY DEED": CodeSpec("DEED", "grantor", "grantee", name="WARRANTY DEED")}
+    config = dataclasses.replace(CONFIG, codes=codes, parcel_strip_zeros=True)
+    adapter = _adapter(site)
+    type(adapter).config = config
+    fetched = adapter.fetch(FetchRequest({"day": str(DAY)}))
+    rows = list(adapter.normalize(fetched))
+    (doc,) = [r.row for r in rows if r.table == "instrument"]
+    assert str(doc["consideration"]) == "68000.00"
+    assert str(doc["executed_on"]) == "2025-05-30"
+    parcels = [r.row["parcel_uid"] for r in rows if r.table == "instrument_parcel"]
+    assert parcels == ["53063-61204", "53063-00016209X1"]
+    masked = type(adapter).scrub_fixture(fetched.content).decode()
+    assert "0000061204" not in masked and "TESTPARCEL1" in masked

@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "PIN": "01-31-100-001",
+   "class": "0021",
+   "mailto_address1": "6434 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "CALHOUN IL 62419",
+   "owner1_name": "TESTOWNER EC7CEA",
+   "owner2_name": "",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 2,
+   "PIN": "01-31-100-002",
+   "class": "0021",
+   "mailto_address1": "1040 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "FLORA IL 62839",
+   "owner1_name": "TESTOWNER B0B010",
+   "owner2_name": "",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 3,
+   "PIN": "01-31-100-003",
+   "class": "0021",
+   "mailto_address1": "6434 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "CALHOUN IL 62419",
+   "owner1_name": "TESTOWNER EC7CEA",
+   "owner2_name": "",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 4,
+   "PIN": "01-31-200-001",
+   "class": "0021",
+   "mailto_address1": "6434 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "CALHOUN IL 62419",
+   "owner1_name": "TESTOWNER EC7CEA",
+   "owner2_name": "",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 5,
+   "PIN": "01-31-200-002",
+   "class": "0021",
+   "mailto_address1": "6434 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "CALHOUN IL 62419",
+   "owner1_name": "TESTOWNER EC7CEA",
+   "owner2_name": "",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 6,
+   "PIN": "01-31-200-003",
+   "class": "0021",
+   "mailto_address1": "9030 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "MT ERIE IL 62446",
+   "owner1_name": "TESTOWNER D5060D",
+   "owner2_name": "",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 7,
+   "PIN": "01-31-200-004",
+   "class": "0021",
+   "mailto_address1": "6886 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "ALLENDALE IL 624102132",
+   "owner1_name": "TESTOWNER 39FE50",
+   "owner2_name": "",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 8,
+   "PIN": "01-31-300-001",
+   "class": "0021",
+   "mailto_address1": "1040 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "FLORA IL 62839",
+   "owner1_name": "TESTOWNER B0B010",
+   "owner2_name": "",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 9,
+   "PIN": "01-31-300-002",
+   "class": "0021",
+   "mailto_address1": "4939 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "INDIANAPOLIS IN 46260",
+   "owner1_name": "TESTOWNER 5E4D1D",
+   "owner2_name": "",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 10,
+   "PIN": "01-31-300-003",
+   "class": "0021",
+   "mailto_address1": "5924 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WEST SALEM IL 62476",
+   "owner1_name": "TESTOWNER 39212F",
+   "owner2_name": "",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 11,
+   "PIN": "01-31-400-001",
+   "class": "0021",
+   "mailto_address1": "8248 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "INDIANAPOLIS IN 46260",
+   "owner1_name": "TESTOWNER 5E4D1D",
+   "owner2_name": "",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 12,
+   "PIN": "01-31-400-002",
+   "class": "0011",
+   "mailto_address1": "2164 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WEST SALEM IL 62476",
+   "owner1_name": "TESTOWNER 38C01D",
+   "owner2_name": "",
+   "site_address": "8913 TEST ST"
+  },
+  {
+   "OBJECTID": 13,
+   "PIN": "01-31-400-003",
+   "class": "0021",
+   "mailto_address1": "2164 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WEST SALEM IL 62476",
+   "owner1_name": "TESTOWNER 38C01D",
+   "owner2_name": "",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 14,
+   "PIN": "01-31-400-009",
+   "class": "0021",
+   "mailto_address1": "5924 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WEST SALEM IL 62476",
+   "owner1_name": "TESTOWNER 39212F",
+   "owner2_name": "",
+   "site_address": "1858 TEST ST"
+  },
+  {
+   "OBJECTID": 15,
+   "PIN": "01-31-400-010",
+   "class": "0011",
+   "mailto_address1": "5924 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WEST SALEM IL 62476",
+   "owner1_name": "TESTOWNER 39212F",
+   "owner2_name": "",
+   "site_address": "1858 TEST ST"
+  },
+  {
+   "OBJECTID": 16,
+   "PIN": "01-31-400-011",
+   "class": "0021",
+   "mailto_address1": "761 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WEST SALEM IL 62476",
+   "owner1_name": "TESTOWNER 25D237",
+   "owner2_name": "",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 17,
+   "PIN": "01-31-400-012",
+   "class": "0021",
+   "mailto_address1": "761 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WEST SALEM IL 62476",
+   "owner1_name": "TESTOWNER 25D237",
+   "owner2_name": "",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 18,
+   "PIN": "01-31-400-013",
+   "class": "0021",
+   "mailto_address1": "3524 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WEST SALEM IL 62476",
+   "owner1_name": "TESTOWNER 02F973",
+   "owner2_name": "",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 19,
+   "PIN": "01-31-400-014",
+   "class": "0021",
+   "mailto_address1": "7645 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "PRINCETON IN 47670",
+   "owner1_name": "TESTOWNER FB7155",
+   "owner2_name": "",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 20,
+   "PIN": "01-31-400-015",
+   "class": "0011",
+   "mailto_address1": "5305 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WEST SALEM IL 62476",
+   "owner1_name": "TESTOWNER 877DF2",
+   "owner2_name": "",
+   "site_address": "8773 TEST ST"
+  },
+  {
+   "OBJECTID": 21,
+   "PIN": "01-32-100-001",
+   "class": "0011",
+   "mailto_address1": "873 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "OLNEY IL 62450",
+   "owner1_name": "TESTOWNER DCFFFA",
+   "owner2_name": "",
+   "site_address": "7332 TEST ST"
+  },
+  {
+   "OBJECTID": 22,
+   "PIN": "01-32-100-002",
+   "class": "0021",
+   "mailto_address1": "6744 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "ALBION IL 62806",
+   "owner1_name": "TESTOWNER 20A3F8",
+   "owner2_name": "",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 23,
+   "PIN": "01-32-100-003",
+   "class": "0021",
+   "mailto_address1": "873 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "OLNEY IL 62450",
+   "owner1_name": "TESTOWNER DCFFFA",
+   "owner2_name": "",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 24,
+   "PIN": "01-32-100-006",
+   "class": "0011",
+   "mailto_address1": "761 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WEST SALEM IL 62476",
+   "owner1_name": "TESTOWNER 53030A",
+   "owner2_name": "",
+   "site_address": "2298 TEST ST"
+  },
+  {
+   "OBJECTID": 25,
+   "PIN": "01-32-100-007",
+   "class": "0021",
+   "mailto_address1": "761 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WEST SALEM IL 62476",
+   "owner1_name": "TESTOWNER 86A8AE",
+   "owner2_name": "",
+   "site_address": ""
+  }
+ ],
+ "layer": "https://services5.arcgis.com/anr3PwUmzQdlCbyr/arcgis/rest/services/PARCELS/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -88.1440264,
+    38.5672407
+   ]
+  },
+  {
+   "centroid": [
+    -88.1459431,
+    38.5635648
+   ]
+  },
+  {
+   "centroid": [
+    -88.1421927,
+    38.5635844
+   ]
+  },
+  {
+   "centroid": [
+    -88.1379797,
+    38.5672934
+   ]
+  },
+  {
+   "centroid": [
+    -88.1345201,
+    38.5673423
+   ]
+  },
+  {
+   "centroid": [
+    -88.1322147,
+    38.5673623
+   ]
+  },
+  {
+   "centroid": [
+    -88.1356527,
+    38.5636682
+   ]
+  },
+  {
+   "centroid": [
+    -88.1460102,
+    38.5581045
+   ]
+  },
+  {
+   "centroid": [
+    -88.1422067,
+    38.5599435
+   ]
+  },
+  {
+   "centroid": [
+    -88.1422089,
+    38.5563315
+   ]
+  },
+  {
+   "centroid": [
+    -88.1379658,
+    38.5599981
+   ]
+  },
+  {
+   "centroid": [
+    -88.134482,
+    38.5612927
+   ]
+  },
+  {
+   "centroid": [
+    -88.1344886,
+    38.560376
+   ]
+  },
+  {
+   "centroid": [
+    -88.1391645,
+    38.5572593
+   ]
+  },
+  {
+   "centroid": [
+    -88.1391613,
+    38.5554363
+   ]
+  },
+  {
+   "centroid": [
+    -88.1371647,
+    38.5563486
+   ]
+  },
+  {
+   "centroid": [
+    -88.1359715,
+    38.5563531
+   ]
+  },
+  {
+   "centroid": [
+    -88.1333428,
+    38.556362
+   ]
+  },
+  {
+   "centroid": [
+    -88.134495,
+    38.5591103
+   ]
+  },
+  {
+   "centroid": [
+    -88.1321784,
+    38.5600441
+   ]
+  },
+  {
+   "centroid": [
+    -88.1287215,
+    38.5674148
+   ]
+  },
+  {
+   "centroid": [
+    -88.1240312,
+    38.5674339
+   ]
+  },
+  {
+   "centroid": [
+    -88.1286879,
+    38.5637628
+   ]
+  },
+  {
+   "centroid": [
+    -88.1257845,
+    38.5637915
+   ]
+  },
+  {
+   "centroid": [
+    -88.1240197,
+    38.563793
+   ]
+  }
+ ],
+ "where": "1=1"
+}

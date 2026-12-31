@@ -1,0 +1,43 @@
+source_id: id.clearwater.parcels
+state: ID
+# Clearwater County (Orofino) 'Parcels for Cloud Permit', the county GIS department's hosted
+# layer: 11,593 rows, 11,496 parcels on 2026-12-23 (last edited 2026-12-01), owner on all but 5, with
+# mailing and site address, class, year built and the Assessor's values. id.statewide.parcels has
+# no Clearwater rows.
+# AttentionLine (care-of or a second name, on 6 percent of rows) is not mapped.
+# PMDRN1..PMDRN5 hold the last five recorded documents ('251240 CPA': the Recorder's instrument
+# number and a deed type). They are not mapped: the layer does not say whether Deed_Date is the
+# date of recording.
+layer_url: https://services2.arcgis.com/bkAz0G7Qq4dmkYCg/arcgis/rest/services/Parcels_for_Cloud_Permit/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 0.5
+county: {constant: "035"}
+use_restrictions: [no_mailing_list]
+fields:
+  parcel_id: PARCEL_ID       # 'RP006300010060'
+  owner1: DisplayName
+  mail_line1: MailingAddress
+  mail_line2: AddlAddrLine
+  mail_city: MailingCity
+  mail_state: MailingState
+  mail_zip: MailingZip
+  situs_line1: SitusAddress
+  situs_city: SitusCity
+  situs_state: {const: ID}
+  situs_zip: SitusZip
+  land_value: WorkValue_Land
+  bldg_value: WorkValue_Impv
+  total_value: WorkValue_Total
+  tax_year: {as_retrieved: true}
+  land_use_desc: PropClassDescr   # '537 -Residential Imp on Cat 15'
+  year_built: YrBlt
+  effective_year_built: EffcYrBlt
+value_basis: "WorkValue_Land / _Impv / _Total are the Assessor's working values (Idaho assesses at market value). No roll year is published: values are recorded as observed on the retrieval date."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=601d3e4981cf46e6823216a71f87fc9e
+  summary: "Clearwater County, Idaho GIS department (gis_ClearwaterCounty) public ArcGIS Online item, no login, token or fee; no licence or use text on the item or layer (read 2026-12-23). Idaho Code 74-120: a list of persons prepared by a public agency may not be used as a mailing or telephone list; recorded as no_mailing_list, as for id.statewide.parcels."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

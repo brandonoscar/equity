@@ -1,0 +1,43 @@
+# City of Las Vegas business licences (ArcGIS item f6b923ee5eb9450baf6adebaf0f307ed, updated
+# weekly): 214,263 rows on 2026-12-27, one per licence and owner. The owner cell prints
+# "LAST, FIRST - Title". A title is split off only when it is on the list below, which covers
+# all but 1,264 of the first 60,000 rows; the rest keep the cell as printed.
+# 91 rows have no licence number and are not stored.
+# The layer's phone number field is not asked for.
+source_id: nv.las_vegas.business_licenses
+state: NV
+jurisdiction: "32003"
+fetch: arcgis
+urls: [https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Business_Licenses_OpenData/FeatureServer/0]
+columns: [License__, Business_Name, Type_of_Business, Address, Zip_Code, Status, Owner_and_Owner_Title, Within_City_Limits]
+key: License__
+keyless_max: 150
+id_prefix: "CLV-BL:"
+terms_url: https://www.arcgis.com/home/item.html?id=f6b923ee5eb9450baf6adebaf0f307ed
+terms_summary: "City of Las Vegas open data. The item's terms only disclaim accuracy and liability; no restriction on use."
+checked_on: 2026-12-27
+license:
+  name: Business_Name
+  type: Type_of_Business
+  status: Status
+  address: {street: Address, zip: Zip_Code}
+join_titles: true
+holders:
+  - role: other
+    title: OWNER AS PRINTED
+    name: Owner_and_Owner_Title
+    last_first: true
+    titles:
+      sep: " - "
+      words:
+        {OWNER: member, CO-OWNER: member, OWNER/MANAGER: member, SOLE: member, SOLE PROPRIETOR: member,
+         SPRO: member, PARTNER: member, GENERAL PARTNER: member, SHAREHOLDER: member, MEMBER: member,
+         MANAGING MEMBER: manager, MNG MBR: manager, MANAGER: manager, MANAGING PARTNER: manager,
+         PRES: officer, PRESIDENT: officer, VP: officer, VICE PRESIDENT: officer, SECRETARY: officer,  # pragma: allowlist secret
+         TREASURE: officer, TREASURER: officer, OFFICER: officer, CEO: officer, CFO: officer,
+         DIRECTOR: director, DIR: director, BOARD MEMBER: director, LLC: other, CORP: other,
+         CORPORATION: other, LIMITED LIABILITY COMPANY: other, PRIMARY: other, AGENT: other,
+         APPLICANT: other, BROKER: other, BROKERAGE: other, REALTOR: other, LICENSE HOLDER: other,
+         OTHER: other, AUTHORIZED PORTAL USER: other, AUTHORIZED SIGNER: other, TRUSTEE: other,
+         PROFESSIONAL: other, PRINCIPAL: other}
+pii_fields: [Business_Name, Owner_and_Owner_Title, Address]

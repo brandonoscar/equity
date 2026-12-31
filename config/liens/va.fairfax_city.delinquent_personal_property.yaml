@@ -1,0 +1,40 @@
+source_id: va.fairfax_city.delinquent_personal_property
+state: VA
+county_fips: "51600"   # City of Fairfax (independent city, not Fairfax County)
+# City of Fairfax Treasurer: the personal property delinquent accounts list, "as of December 1,
+# 2026", published under Va. Code 58.1-3924 and updated each quarter: 4,263 people and businesses
+# owing $2,972,306.16 on 2026-12-22 (sum of the rows; the file prints a total of $2,973,328.90). Each row
+# is the first owner and the amount due with penalty and interest. Personal property tax (mostly
+# on vehicles) is owed by the person named; it is not a lien on real estate by itself. A new
+# quarter's file has a new address (the page fills its list by script), so `url` is moved by
+# hand. The Treasurer's business license and meals tax lists print names with no amounts and are
+# not loaded. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.fairfaxva.gov/files/c1927072-90e9-4d63-9847-cbf0dbce7206/December-2026-Personal-Property-Delinquent-Accounts-by-Name.pdf
+header: Personal Property
+pdf_blocks:   # one line a row; long names are printed in pieces, so runs are joined as they are
+  start: '[0-9]\.[0-9]{2}\s*$'
+  drop: '^\s*(CITY OF FAIRFAX\s*$|Delinquent Accounts By|Real Estate$|Personal Property$|Account Name|Page [0-9]|Data as of)'
+  regions:
+    name_column: [40, 505]
+    amount_column: [505, 600]
+  fields:
+    name: {region: name_column, pattern: '^\s*(.*[A-Za-z0-9].*?)\s*$'}
+    amount_due: {region: amount_column, pattern: '^\s*([0-9][0-9,]*\.[0-9]{2})'}
+  doc_fields:
+    list_as_of: 'as of:\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+us_dates: [list_as_of]
+date_field: list_as_of
+uid: [name, amount_due]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: City of Fairfax delinquent personal property tax
+amount: amount_due
+parties:
+  - {role: debtor, name: name, split: ";"}
+  - {role: creditor, const: City of Fairfax Treasurer, person_names: false}
+terms:
+  url: https://www.fairfaxva.gov/Property-Business/Taxes/Delinquent-Taxpayer-Lists
+  summary: "City of Fairfax VA Treasurer delinquent taxpayer lists, free PDFs, no login or CAPTCHA; the page states no license, terms or reuse limit. robots.txt disallows named test and form pages only."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "080 ",
+   "Name": "058360056",
+   "OBJECTID": 11687770,
+   "Roll_Land": "0",
+   "Roll_Structure": "0",
+   "Situs_Address": null,
+   "ZIP": "95691"
+  },
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "080 ",
+   "Name": "058360054",
+   "OBJECTID": 11687771,
+   "Roll_Land": "0",
+   "Roll_Structure": "0",
+   "Situs_Address": "8792 TEST ST",
+   "ZIP": "95691"
+  },
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "080 ",
+   "Name": "058360063",
+   "OBJECTID": 11687772,
+   "Roll_Land": "0",
+   "Roll_Structure": "0",
+   "Situs_Address": null,
+   "ZIP": "95691"
+  },
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "010 ",
+   "Name": "058360045",
+   "OBJECTID": 11687773,
+   "Roll_Land": "145014",
+   "Roll_Structure": "344693",
+   "Situs_Address": "6083 TEST ST",
+   "ZIP": "95691"
+  },
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "010 ",
+   "Name": "058360046",
+   "OBJECTID": 11687774,
+   "Roll_Land": "96592",
+   "Roll_Structure": "351372",
+   "Situs_Address": "3668 TEST ST",
+   "ZIP": "95691"
+  },
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "010 ",
+   "Name": "058360034",
+   "OBJECTID": 11687775,
+   "Roll_Land": "87916",
+   "Roll_Structure": "259453",
+   "Situs_Address": "7819 TEST ST",
+   "ZIP": "95691"
+  },
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "010 ",
+   "Name": "058360035",
+   "OBJECTID": 11687776,
+   "Roll_Land": "75357",
+   "Roll_Structure": "251207",
+   "Situs_Address": "2686 TEST ST",
+   "ZIP": "95691"
+  },
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "010 ",
+   "Name": "058360047",
+   "OBJECTID": 11687777,
+   "Roll_Land": "131654",
+   "Roll_Structure": "247541",
+   "Situs_Address": "7535 TEST ST",
+   "ZIP": "95691"
+  },
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "010 ",
+   "Name": "058360044",
+   "OBJECTID": 11687778,
+   "Roll_Land": "156060",
+   "Roll_Structure": "354715",
+   "Situs_Address": "8372 TEST ST",
+   "ZIP": "95691"
+  },
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "010 ",
+   "Name": "058360048",
+   "OBJECTID": 11687779,
+   "Roll_Land": "132600",
+   "Roll_Structure": "413100",
+   "Situs_Address": "6685 TEST ST",
+   "ZIP": "95691"
+  },
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "010 ",
+   "Name": "058360043",
+   "OBJECTID": 11687780,
+   "Roll_Land": "145656",
+   "Roll_Structure": "433846",
+   "Situs_Address": "4502 TEST ST",
+   "ZIP": "95691"
+  },
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "082 ",
+   "Name": "058360051",
+   "OBJECTID": 11687781,
+   "Roll_Land": "0",
+   "Roll_Structure": "0",
+   "Situs_Address": "3961 TEST ST",
+   "ZIP": "95691"
+  },
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "010 ",
+   "Name": "058360049",
+   "OBJECTID": 11687782,
+   "Roll_Land": "131654",
+   "Roll_Structure": "220072",
+   "Situs_Address": "9028 TEST ST",
+   "ZIP": "95691"
+  },
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "010 ",
+   "Name": "058360033",
+   "OBJECTID": 11687783,
+   "Roll_Land": "87916",
+   "Roll_Structure": "232350",
+   "Situs_Address": "1067 TEST ST",
+   "ZIP": "95691"
+  },
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "010 ",
+   "Name": "058360032",
+   "OBJECTID": 11687784,
+   "Roll_Land": "75357",
+   "Roll_Structure": "247078",
+   "Situs_Address": "8720 TEST ST",
+   "ZIP": "95691"
+  },
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "010 ",
+   "Name": "058360042",
+   "OBJECTID": 11687785,
+   "Roll_Land": "131654",
+   "Roll_Structure": "218093",
+   "Situs_Address": "7489 TEST ST",
+   "ZIP": "95691"
+  },
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "010 ",
+   "Name": "058360050",
+   "OBJECTID": 11687786,
+   "Roll_Land": "145656",
+   "Roll_Structure": "342291",
+   "Situs_Address": "7989 TEST ST",
+   "ZIP": "95691"
+  },
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "010 ",
+   "Name": "058360036",
+   "OBJECTID": 11687787,
+   "Roll_Land": "118377",
+   "Roll_Structure": "110525",
+   "Situs_Address": "5078 TEST ST",
+   "ZIP": "95691"
+  },
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "010 ",
+   "Name": "058360041",
+   "OBJECTID": 11687788,
+   "Roll_Land": "131654",
+   "Roll_Structure": "232968",
+   "Situs_Address": "2691 TEST ST",
+   "ZIP": "95691"
+  },
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "010 ",
+   "Name": "058360037",
+   "OBJECTID": 11687789,
+   "Roll_Land": "119066",
+   "Roll_Structure": "334470",
+   "Situs_Address": "1381 TEST ST",
+   "ZIP": "95691"
+  },
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "010 ",
+   "Name": "058360031",
+   "OBJECTID": 11687790,
+   "Roll_Land": "87916",
+   "Roll_Structure": "221959",
+   "Situs_Address": "5918 TEST ST",
+   "ZIP": "95691"
+  },
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "010 ",
+   "Name": "058360030",
+   "OBJECTID": 11687791,
+   "Roll_Land": "132487",
+   "Roll_Structure": "347784",
+   "Situs_Address": "6112 TEST ST",
+   "ZIP": "95691"
+  },
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "010 ",
+   "Name": "058360040",
+   "OBJECTID": 11687792,
+   "Roll_Land": "154570",
+   "Roll_Structure": "327909",
+   "Situs_Address": "4202 TEST ST",
+   "ZIP": "95691"
+  },
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "010 ",
+   "Name": "058360004",
+   "OBJECTID": 11687793,
+   "Roll_Land": "132600",
+   "Roll_Structure": "413100",
+   "Situs_Address": "597 TEST ST",
+   "ZIP": "95691"
+  },
+  {
+   "CITY": "WEST SACRAMENTO",
+   "LU_LandUseCode": "010 ",
+   "Name": "058360038",
+   "OBJECTID": 11687794,
+   "Roll_Land": "170671",
+   "Roll_Structure": "307211",
+   "Situs_Address": "3734 TEST ST",
+   "ZIP": "95691"
+  }
+ ],
+ "layer": "https://gis.yolocounty.gov/ext/rest/services/Public/Parcels_Public/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -121.5195755,
+    38.5785118
+   ]
+  },
+  {
+   "centroid": [
+    -121.5199844,
+    38.5788113
+   ]
+  },
+  {
+   "centroid": [
+    -121.5182474,
+    38.578776
+   ]
+  },
+  {
+   "centroid": [
+    -121.5186341,
+    38.5792314
+   ]
+  },
+  {
+   "centroid": [
+    -121.5187269,
+    38.5793041
+   ]
+  },
+  {
+   "centroid": [
+    -121.5181817,
+    38.5793518
+   ]
+  },
+  {
+   "centroid": [
+    -121.5182866,
+    38.5793635
+   ]
+  },
+  {
+   "centroid": [
+    -121.5187896,
+    38.5793778
+   ]
+  },
+  {
+   "centroid": [
+    -121.5185074,
+    38.5794254
+   ]
+  },
+  {
+   "centroid": [
+    -121.5188527,
+    38.5794528
+   ]
+  },
+  {
+   "centroid": [
+    -121.5185775,
+    38.579501
+   ]
+  },
+  {
+   "centroid": [
+    -121.5188935,
+    38.579356
+   ]
+  },
+  {
+   "centroid": [
+    -121.5189195,
+    38.5795253
+   ]
+  },
+  {
+   "centroid": [
+    -121.5181505,
+    38.5795147
+   ]
+  },
+  {
+   "centroid": [
+    -121.5182543,
+    38.5795269
+   ]
+  },
+  {
+   "centroid": [
+    -121.5186448,
+    38.579573
+   ]
+  },
+  {
+   "centroid": [
+    -121.518989,
+    38.5795971
+   ]
+  },
+  {
+   "centroid": [
+    -121.5184477,
+    38.5796424
+   ]
+  },
+  {
+   "centroid": [
+    -121.518712,
+    38.5796449
+   ]
+  },
+  {
+   "centroid": [
+    -121.5184849,
+    38.5796881
+   ]
+  },
+  {
+   "centroid": [
+    -121.5182292,
+    38.5796876
+   ]
+  },
+  {
+   "centroid": [
+    -121.5181179,
+    38.5796823
+   ]
+  },
+  {
+   "centroid": [
+    -121.5187782,
+    38.5797184
+   ]
+  },
+  {
+   "centroid": [
+    -121.5191155,
+    38.5797294
+   ]
+  },
+  {
+   "centroid": [
+    -121.5185321,
+    38.5797486
+   ]
+  }
+ ],
+ "where": "1=1"
+}

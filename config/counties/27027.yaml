@@ -1,0 +1,45 @@
+source_id: mn.clay.parcels
+state: MN
+# Clay County, Minnesota 'Tax Parcels with Tax Parcel Data in State Standard' (county ArcGIS
+# Server map.claycountymn.gov, folder Authoritative, layer 0; ArcGIS Online item
+# 9f9d7c8662bc4fd98d8340272bcd888d in the ClayCountyMN org): parcel fabric polygons joined to
+# the county tax system in the MN GAC parcel standard. Taxpayer name and mailing lines, situs,
+# EMV, use class, homestead. 31,569 rows on 2026-12-22 (TAX_NAME on 30,478; TAX_YEAR and
+# MKT_YEAR 2026). mn.statewide.parcels carries Clay with no owner names (0 of 31,478 rows) and
+# a dash-separated county_pin ('01-001-1401'); this layer's PIN is the same digits without
+# punctuation ('010011401', COUNTY_PIN '01.001.1401'). PIN is the key, as the county's own
+# Parcel Sales layer (mn.clay.parcel_sales) publishes it.
+# 287 polygons carry PIN 'ROAD' and 11 'RIVER' (right of way and water, no taxpayer) and 10
+# have no PIN: filtered out so they do not collapse into fake parcels. 145 PINs have more than
+# one polygon (condominium units on one tax parcel); the lowest OBJECTID is used.
+layer_url: https://map.claycountymn.gov/arcgis/rest/services/Authoritative/Tax_Parcels_with_Tax_Data_in_State_Standard/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "027"}
+filter: "PIN IS NOT NULL AND PIN NOT IN ('ROAD', 'RIVER')"
+fields:
+  parcel_id: PIN          # '010011401' (COUNTY_PIN '01.001.1401', STATE_PIN '27027-010011401')
+  owner1: TAX_NAME        # taxpayer, which can differ from the fee owner
+  mail_line1: TAX_ADD_L1
+  mail_city: TAX_ADD_L2
+  mail_state: TAX_ADD_L3
+  mail_zip: TAX_ADD_L4
+  situs_line1: PropertyAddress
+  situs_city: POSTCOMM
+  situs_state: {const: MN}
+  situs_zip: ZIP
+  land_use_desc: USECLASS1   # '100 Res 1 unit', '200 Agricultural' ...
+  homestead: HOMESTEAD    # Yes / No (16,086 / 14,144 rows)
+  land_value: EMV_LAND
+  bldg_value: EMV_BLDG
+  total_value: EMV_TOTAL
+  tax_year: TAX_YEAR
+value_basis: "EMV_LAND / EMV_BLDG / EMV_TOTAL = county estimated market value per the MN parcel standard (land + building = total on 31,549 of 31,569 rows). tax_year = TAX_YEAR, the taxes-payable year in the standard (2026 on 30,066 rows, 0 on 412, null on 1,091; MKT_YEAR, the assessment year, is also 2026), used as in mn.statewide.parcels and mn.rice.parcels. RMV (referendum market value), TMV (taxable market value), TAX_CAPAC, TOTAL_TAX, SPEC_ASSES, NET_TAX and the payment / balance / delinquency fields are not mapped. 1,557 rows have EMV_TOTAL 0 or null."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=9f9d7c8662bc4fd98d8340272bcd888d
+  summary: "Clay County, MN GIS (ClayCountyMN ArcGIS Online org), public feature service on the county's own ArcGIS Server, no login, token or fee; 31,569 rows on 2026-12-22. The item's licenseInfo is empty; the same publisher's GIS terms on its other parcel items: Tax Parcel Data Table (8d336678469b4aee970a6eb1dfd0425a) 'This data is in the public domain and may be used without permission; citation of the source is appreciated'; ClayMap (CLAY_LINK) 'GIS information is in the public domain and may be copied without permission; citation of the source is appreciated', maps and data for reference purposes only, no responsibility for accuracy; the Clay County Open Data hub is licensed CC-BY-SA. No ban on reproduction, redistribution, commercial or automated use. map.claycountymn.gov/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

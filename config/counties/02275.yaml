@@ -1,0 +1,44 @@
+source_id: ak.wrangell.parcels
+state: AK
+# City and Borough of Wrangell 'Parcels' (ArcGIS Online item on the wrangell.maps.arcgis.com
+# organization, owner kmcthomas: 'Parcel boundaries and Assessor database attributes for the City
+# and Borough of Wrangell, AK ... Data reflect Tax Year 2027'; the Planning page 'Online Parcel
+# Mapping and Data' on wrangell.com links the public map built on it; layer 0, 2,437 rows on
+# 2026-12-18, data edited 2026-09-07): owners, mailing address, street address, zoning, land use,
+# Borough Assessor land/improvement/total value by TAX_YEAR.
+# Rows with a blank or 'Unknown' PARCELNUM are left out by the filter. A few ids repeat (a parcel
+# drawn as two polygons) and are read as one parcel.
+# Owner names come in parts (LAST_NAME/FIRST_NAME, joined last-first) for people; BUSINESS holds
+# the name for entities (726 rows with no LAST_NAME) and is mapped as the second owner name, so an
+# entity-only row gets it as its only owner. ADDRESS1 with CITY/STATE/ZIP is the mailing address
+# (2,066 rows); ST_ADDRES (street address) is filled on 914 rows.
+layer_url: https://services7.arcgis.com/7cBSaoaaRaH5ojZy/arcgis/rest/services/Parcels/FeatureServer/0
+filter: "PARCELNUM IS NOT NULL AND PARCELNUM <> '' AND PARCELNUM <> 'Unknown'"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "275"}
+fields:
+  parcel_id: PARCELNUM   # '11-200-090'
+  owner1: {join: [LAST_NAME, FIRST_NAME]}
+  owner2: BUSINESS
+  mail_line1: ADDRESS1
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIP
+  situs_line1: ST_ADDRES
+  situs_state: {const: AK}
+  land_value: LAND_VALUE
+  bldg_value: IMPR_VALUE
+  total_value: TOTAL_VALUE
+  tax_year: TAX_YEAR
+  zoning: ZONING
+  land_use_desc: USE_CODE
+value_basis: "LAND_VALUE / IMPR_VALUE / TOTAL_VALUE = City and Borough of Wrangell Assessor land, improvement and total value for TAX_YEAR (2027 on 2,399 rows; the item says 'Data reflect Tax Year 2027'); Alaska assesses at full and true value as of Jan 1 (AS 29.45.110). TOTAL_VALUE is above 0 on 2,307 rows. TOTAL_EXEMP (exemption amount, not documented as homestead), NET_VALUE, MILL_RATE and TAX_TOTAL_DUE are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=1ab11d9f6c2b4ee186743e3da3bd7fab
+  summary: "City and Borough of Wrangell public hosted feature service on ArcGIS Online (accessInformation 'City and Borough of Wrangell, AK'), no login, token or fee. Item licenseInfo 'Disclaimer: Parcels are shown for planning purposes only.' (read 2026-12-18), an accuracy disclaimer with no use or redistribution restriction. services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx, no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

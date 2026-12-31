@@ -1,0 +1,42 @@
+source_id: va.roanoke_county.sales_history
+state: VA
+county_fips: "51161"
+# Roanoke County VA parcel layer (the layer va.roanoke_county.parcels reads): each parcel's last
+# six sales side by side, newest first. Replaces va.roanoke_county.last_sale, which reads sale 1
+# alone. LEGAL_REF is the deed book reference ('DB201604385'). No seller or buyer is published.
+api: arcgis
+layer_url: https://services1.arcgis.com/VlZ73DcE2ya6FnSK/arcgis/rest/services/Parcels_Hosted/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelID, SaleDateYMD1, SalePrice1, SaleLegalReference1, SaleInstrumentType1,
+         SaleValidityDescription1, SaleDateYMD2, SalePrice2, SaleLegalReference2,
+         SaleInstrumentType2, SaleValidityDescription2, SaleDateYMD3, SalePrice3,
+         SaleLegalReference3, SaleInstrumentType3, SaleValidityDescription3, SaleDateYMD4,
+         SalePrice4, SaleLegalReference4, SaleInstrumentType4, SaleValidityDescription4,
+         SaleDateYMD5, SalePrice5, SaleLegalReference5, SaleInstrumentType5,
+         SaleValidityDescription5, SaleDateYMD6, SalePrice6, SaleLegalReference6,
+         SaleInstrumentType6, SaleValidityDescription6]
+where: "SaleDateYMD1 >= date '1901-01-01'"   # none of the other rows has a later slot dated
+partition: none
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+sales_per_row:
+  count: 6
+  fields:
+    SALE_DATE: "SaleDateYMD{n}"
+    PRICE: "SalePrice{n}"
+    LEGAL_REF: "SaleLegalReference{n}"
+    INSTRUMENT: "SaleInstrumentType{n}"
+    VALIDITY: "SaleValidityDescription{n}"
+date_field: SALE_DATE
+uid: [ParcelID, SALE_DATE, LEGAL_REF]
+doc_type: DEED
+doc_type_raw: {field: INSTRUMENT}
+consideration: PRICE
+facts: {sale_validity: VALIDITY}
+parties: []   # the layer names the current owner, not the parties to a sale
+parcel: {kind: pin, field: ParcelID, county_fips: "51161"}   # = va.roanoke_county.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e439b99c594f4bf598eb31268ca55c2d
+  summary: "Roanoke County (VA) ArcGIS Online item 'Parcels_Hosted' (owner wrayda; description: real property areas 'combined with assessing and tax information from CAMA and Tax systems'), public hosted feature service, no login, token or fee. accessInformation and licenseInfo are empty (re-read 2026-12-24); no resale, redistribution or mailing-list clause. The county withholds owner data for protected owners (OwnerInfoIsProtected). services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

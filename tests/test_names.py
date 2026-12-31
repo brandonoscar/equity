@@ -73,6 +73,13 @@ def test_business_names_are_not_split_into_people() -> None:
     assert owner_name_variants("JOHN A SMITH REVOCABLE TRUST") == [("JOHN A SMITH", "trust")]
 
 
+def test_ohio_survivorship_endings_are_tags_not_names() -> None:
+    assert owner_name_variants("SMITH JOHN A & JANE B SURV") == owner_name_variants(
+        "SMITH JOHN A & JANE B"
+    )
+    assert owner_name_variants("SMITH JOHN A S&T") == owner_name_variants("SMITH JOHN A")
+
+
 def test_every_nickname_names_one_formal_name() -> None:
     from equity.matching.nicknames import GROUPS, nickname_map
 
@@ -100,6 +107,10 @@ def test_a_suffix_only_part_is_not_a_surname() -> None:
         ("SMITH JOHN & JANE JTWROS", "joint_survivorship"),
         ("SMITH JOHN JT TEN", "joint_survivorship"),
         ("DOE JANE & ROE RICK TEN COM", "in_common"),
+        ("SMITH JOHN & MARY SURV", "joint_survivorship"),  # Ohio auditors' rolls
+        ("SMITH JOHN & MARY SURVIVORSHIP", "joint_survivorship"),
+        ("SMITH MARY A       R/S", "joint_survivorship"),  # Essex County VA's roll
+        ("SURVIVOR JOHN", None),
         ("SMITH MARY L/E", "life_estate"),
         ("SMITH JOHN H/W", "spouses"),
         ("SMITH JOHN ET UX", "spouses"),

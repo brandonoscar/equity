@@ -1,0 +1,33 @@
+source_id: mn.le_sueur.parcels
+state: MN
+# Le Sueur County (MN) property data, the county's ArcGIS Online org (item 'Le Sueur County Property Data
+# 090525'; 22,124 rows with an owner on 2026-12-23): owner names and address, property address and class.
+# Owners are as of September 2025, not today. Not in mn.statewide.parcels on 2026-12-23.
+layer_url: https://services6.arcgis.com/sc5vWAWqbZRsgaBb/arcgis/rest/services/Le_Sueur_County_Property_Data_090525/FeatureServer/1
+filter: "PARCEL_NUMBER IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "079"}
+fields:
+  parcel_id: PARCEL_NUMBER   # '11.026.0200'
+  owner1: OWNER_NAME_1
+  owner2: OWNER_NAME_2
+  mail_line1: OWNER_ADDRESS_LINE_1
+  mail_line2: OWNER_ADDRESS_LINE_2
+  mail_city: OWNER_CITY
+  mail_state: OWNER_STATE
+  mail_zip: OWNER_ZIP_6
+  situs_line1: PROPERTY_ADDRESS_LINE_1
+  situs_city: PROPERTY_CITY
+  situs_state: {const: MN}
+  situs_zip: PROPERTY_ZIP_6
+  land_use_desc: CLASSIFICATION_1
+value_basis: "No values are mapped: the layer has none."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e46bab02427945c881647b6dd88e32fe
+  summary: "Le Sueur County, MN ArcGIS Online organization, public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

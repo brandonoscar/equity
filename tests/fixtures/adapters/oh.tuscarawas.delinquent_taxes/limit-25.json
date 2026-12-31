@@ -1,0 +1,205 @@
+{
+ "rows": [
+  {
+   "amount": "618.89",
+   "location_address": "2555 TEST ST",
+   "owner_name": "TESTOWNER B0356C",
+   "property_number": "39-00006-000",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=28799&Tax_Year=2025"
+  },
+  {
+   "amount": "1,409.97",
+   "location_address": "5783 TEST ST",
+   "owner_name": "TESTOWNER 2115E3",
+   "property_number": "39-00046-000",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=28830&Tax_Year=2025"
+  },
+  {
+   "amount": "506.09",
+   "location_address": "406 TEST ST",
+   "owner_name": "TESTOWNER 42F247",
+   "property_number": "39-00085-000",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=28861&Tax_Year=2025"
+  },
+  {
+   "amount": "998.47",
+   "location_address": "5002 TEST ST",
+   "owner_name": "TESTOWNER 7B8117",
+   "property_number": "39-00129-000",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=28903&Tax_Year=2025"
+  },
+  {
+   "amount": "265.13",
+   "location_address": "1989 TEST ST",
+   "owner_name": "TESTOWNER CF1F18",
+   "property_number": "39-00131-000",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=28905&Tax_Year=2025"
+  },
+  {
+   "amount": "239.33",
+   "location_address": "5625 TEST ST",
+   "owner_name": "TESTOWNER 77AB39",
+   "property_number": "39-00267-005",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=29065&Tax_Year=2025"
+  },
+  {
+   "amount": "708.07",
+   "location_address": "5625 TEST ST",
+   "owner_name": "TESTOWNER 77AB39",
+   "property_number": "39-00267-006",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=29066&Tax_Year=2025"
+  },
+  {
+   "amount": "1,501.38",
+   "location_address": "5916 TEST ST",
+   "owner_name": "TESTOWNER 009E0C",
+   "property_number": "39-00292-000",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=29084&Tax_Year=2025"
+  },
+  {
+   "amount": "9.59",
+   "location_address": "5918 TEST ST",
+   "owner_name": "TESTOWNER 39C1E1",
+   "property_number": "39-00298-001",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=68174&Tax_Year=2025"
+  },
+  {
+   "amount": "780.20",
+   "location_address": "1878 TEST ST",
+   "owner_name": "TESTOWNER 960131",
+   "property_number": "39-00400-000",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=29168&Tax_Year=2025"
+  },
+  {
+   "amount": "31.16",
+   "location_address": "3097 TEST ST",
+   "owner_name": "TESTOWNER 960131",
+   "property_number": "39-00400-002",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=69800&Tax_Year=2025"
+  },
+  {
+   "amount": "185.09",
+   "location_address": "3097 TEST ST",
+   "owner_name": "TESTOWNER 7E13A2",
+   "property_number": "39-00400-003",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=79324&Tax_Year=2025"
+  },
+  {
+   "amount": "559.37",
+   "location_address": "7294 TEST ST",
+   "owner_name": "TESTOWNER 6603E8",
+   "property_number": "39-00603-000",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=29358&Tax_Year=2025"
+  },
+  {
+   "amount": "120.73",
+   "location_address": "",
+   "owner_name": "TESTOWNER 38FD47",
+   "property_number": "39-00605-000",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=29360&Tax_Year=2025"
+  },
+  {
+   "amount": "3,029.77",
+   "location_address": "7896 TEST ST",
+   "owner_name": "TESTOWNER F4B95C",
+   "property_number": "39-00626-000",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=29375&Tax_Year=2025"
+  },
+  {
+   "amount": "38.55",
+   "location_address": "4819 TEST ST",
+   "owner_name": "TESTOWNER E840AE",
+   "property_number": "39-01552-001",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=70768&Tax_Year=2025"
+  },
+  {
+   "amount": "1,138.41",
+   "location_address": "5063 TEST ST",
+   "owner_name": "TESTOWNER DE416E",
+   "property_number": "39-01788-000",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=29938&Tax_Year=2025"
+  },
+  {
+   "amount": "133.59",
+   "location_address": "5095 TEST ST",
+   "owner_name": "TESTOWNER B56139",
+   "property_number": "39-01838-000",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=29975&Tax_Year=2025"
+  },
+  {
+   "amount": "964.21",
+   "location_address": "8469 TEST ST",
+   "owner_name": "TESTOWNER 9B2A81",
+   "property_number": "39-01852-008",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=30016&Tax_Year=2025"
+  },
+  {
+   "amount": "3.03",
+   "location_address": "4819 TEST ST",
+   "owner_name": "TESTOWNER 38E970",
+   "property_number": "39-01915-001",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=78487&Tax_Year=2025"
+  },
+  {
+   "amount": "994.47",
+   "location_address": "7372 TEST ST",
+   "owner_name": "TESTOWNER E4CC3C",
+   "property_number": "39-01925-001",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=30094&Tax_Year=2025"
+  },
+  {
+   "amount": "359.32",
+   "location_address": "6981 TEST ST",
+   "owner_name": "TESTOWNER BAB85D",
+   "property_number": "39-01970-000",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=30140&Tax_Year=2025"
+  },
+  {
+   "amount": "1,315.81",
+   "location_address": "1297 TEST ST",
+   "owner_name": "TESTOWNER C8C597",
+   "property_number": "39-01987-000",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=30149&Tax_Year=2025"
+  },
+  {
+   "amount": "388.32",
+   "location_address": "7650 TEST ST",
+   "owner_name": "TESTOWNER B6DA6B",
+   "property_number": "39-02022-000",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=30231&Tax_Year=2025"
+  },
+  {
+   "amount": "207.89",
+   "location_address": "7825 TEST ST",
+   "owner_name": "TESTOWNER A13098",
+   "property_number": "39-02023-001",
+   "school_district": "CLAYMONT SD",
+   "view_property": "https://auditor.co.tuscarawas.oh.us/RealEstate/Index?Property_ID=69537&Tax_Year=2025"
+  }
+ ],
+ "url": "https://auditor.co.tuscarawas.oh.us/DelinquentList/ExportCsv?TaxYear=2025"
+}

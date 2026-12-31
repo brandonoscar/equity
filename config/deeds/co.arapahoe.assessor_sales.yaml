@@ -1,0 +1,31 @@
+source_id: co.arapahoe.assessor_sales
+state: CO
+county_fips: "08005"
+# Arapahoe County CO assessor sales for the 2023 and 2025 reappraisals (ArcGIS Online items
+# 'Parcel_Sales_2023_gdb' and 'Assessor_Sales_2025' in the Arapahoe County Online GIS
+# organisation): 30,328 rows with sale dates 2020-07-01 to 2022-06-30 and 18,567 rows dated
+# 2022-07-05 to 2024-06-28 (19,136 object ids) on 2026-12-22, each a sale with price and the
+# assessor's qualified flag (qu_flg Q or U). Loaded as DEED instruments with no parties: the
+# layers carry no names, deed type or reception number. PIN is the state parcel number
+# ('1973-28-3-29-022'), the same as co.statewide.parcels parcel_id for Arapahoe
+# (countyFips 005). Rows without a sale date are skipped.
+api: arcgis
+layer_urls:
+  - https://services2.arcgis.com/OSbOBWdLkmvu5I9F/arcgis/rest/services/Parcel_Sales_2023_gdb/FeatureServer/0
+  - https://services2.arcgis.com/OSbOBWdLkmvu5I9F/arcgis/rest/services/Assessor_Sales_2025/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, saledate, price, qu_flg]
+date_field: saledate
+uid: [PIN, saledate, price]
+doc_type: DEED
+doc_type_raw: Arapahoe County CO assessor sale
+consideration: price
+facts: {sale_qualified: qu_flg}
+parties: []   # no names in the layers
+parcel: {kind: pin, field: PIN, county_fips: "08005"}   # = co.statewide parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a4d8e974b3c540b1889fb0da2cd8fdc3
+  summary: "Arapahoe County CO assessor items 'Assessor_Sales_2025' (owner MichaelHubbard) and 'Parcel_Sales_2023_gdb' (item 8f3fb89227334f138e0420351268e09e, owner ArapahoeAdmin, tag 'Arapahoe County Assessor'), both in the Arapahoe County Online GIS organisation (urlKey arapahoegov), public hosted FeatureServers, free, no login, token or fee. licenseInfo and accessInformation are empty on both (read 2026-12-22): no license grant, use, resale or redistribution clause. services2.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

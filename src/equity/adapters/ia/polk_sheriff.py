@@ -177,8 +177,8 @@ def split_parties(raw: str | None) -> list[str]:
 
 
 def street_address(raw: str | None) -> dict[str, Any] | None:
-    """'1544 E Park Ave, Des Moines, IA 50320' / '..., Pleasant Hill, IA, USA' /
-    '831 JERLYNN AVE DES MOINES, IA 50313' -> an address row; no street -> None."""
+    """'100 E Test Ave, Des Moines, IA 50320' / '..., Pleasant Hill, IA, USA' /
+    '100 TEST AVE DES MOINES, IA 50313' -> an address row; no street -> None."""
     text = re.sub(r"[,\s]+USA$", "", (raw or "").strip(), flags=re.IGNORECASE)
     if not text:
         return None
@@ -484,7 +484,9 @@ class PolkSheriffWrits(Adapter):
         ctx = RecordContext(fetched, COUNTY, number, "sheriff_writ", rec)
         yield ctx.source_record()
         history = rec.get("history") or []
-        dated = sorted((d, h) for h in history if (d := us_date(h.get("Date"))) is not None)
+        # by date alone: two entries on one date keep the page's order (dicts do not compare)
+        dated = sorted(((d, h) for h in history if (d := us_date(h.get("Date"))) is not None),
+                       key=lambda e: e[0])  # fmt: skip
         status = dated[-1][1].get("Status") if dated else None
         yield ctx.fact(
             "court_case", case_uid=uid, court_id=COURT_ID, case_number_raw=f["Court Case Number"],

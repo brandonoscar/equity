@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "Address_1": "4208 TEST ST",
+   "City_Mailing": "MINOT",
+   "OBJECTID": 1,
+   "PIN": "22000004644000",
+   "State": "ND",
+   "TL": "36070",
+   "Tax_List_Name": "TESTOWNER C524EF",
+   "Year_": "2026",
+   "Zip": "58703"
+  },
+  {
+   "Address_1": "8265 TEST ST",
+   "City_Mailing": "TOLLEY",
+   "OBJECTID": 2,
+   "PIN": "28000106313000",
+   "State": "ND",
+   "TL": "1610",
+   "Tax_List_Name": "TESTOWNER 73FB14",
+   "Year_": "2026",
+   "Zip": "58787"
+  },
+  {
+   "Address_1": "2181 TEST ST",
+   "City_Mailing": "TOLLEY",
+   "OBJECTID": 3,
+   "PIN": "28000206345000",
+   "State": "ND",
+   "TL": "2410",
+   "Tax_List_Name": "TESTOWNER C27676",
+   "Year_": "2026",
+   "Zip": "58787"
+  },
+  {
+   "Address_1": "1336 TEST ST",
+   "City_Mailing": "WINCHESTER",
+   "OBJECTID": 4,
+   "PIN": "22000004644010",
+   "State": "TN",
+   "TL": "34338",
+   "Tax_List_Name": "TESTOWNER 9F7588",
+   "Year_": "2026",
+   "Zip": "37398"
+  },
+  {
+   "Address_1": "6504 TEST ST",
+   "City_Mailing": "BISMARCK",
+   "OBJECTID": 5,
+   "PIN": "28000106194000",
+   "State": "ND",
+   "TL": "50350",
+   "Tax_List_Name": "TESTOWNER 657E64",
+   "Year_": "2026",
+   "Zip": "58501"
+  },
+  {
+   "Address_1": "5113 TEST ST",
+   "City_Mailing": "MINOT",
+   "OBJECTID": 6,
+   "PIN": "12000002538000",
+   "State": "ND",
+   "TL": "118584",
+   "Tax_List_Name": "TESTOWNER 46D4C6",
+   "Year_": "2026",
+   "Zip": "58701"
+  },
+  {
+   "Address_1": "8265 TEST ST",
+   "City_Mailing": "TOLLEY",
+   "OBJECTID": 7,
+   "PIN": "28000106303000",
+   "State": "ND",
+   "TL": "1610",
+   "Tax_List_Name": "TESTOWNER 73FB14",
+   "Year_": "2026",
+   "Zip": "58787"
+  },
+  {
+   "Address_1": "8265 TEST ST",
+   "City_Mailing": "TOLLEY",
+   "OBJECTID": 8,
+   "PIN": "28000106312000",
+   "State": "ND",
+   "TL": "1610",
+   "Tax_List_Name": "TESTOWNER 73FB14",
+   "Year_": "2026",
+   "Zip": "58787"
+  },
+  {
+   "Address_1": "366 TEST ST",
+   "City_Mailing": "KENMARE",
+   "OBJECTID": 9,
+   "PIN": "28000106253000",
+   "State": "ND",
+   "TL": "790",
+   "Tax_List_Name": "TESTOWNER C2D2A1",
+   "Year_": "2026",
+   "Zip": "58746"
+  },
+  {
+   "Address_1": "4327 TEST ST",
+   "City_Mailing": "GLENBURN",
+   "OBJECTID": 10,
+   "PIN": "22000004646000",
+   "State": "ND",
+   "TL": "63704",
+   "Tax_List_Name": "TESTOWNER 278D66",
+   "Year_": "2026",
+   "Zip": "58740"
+  },
+  {
+   "Address_1": "2412 TEST ST",
+   "City_Mailing": "TOLLEY",
+   "OBJECTID": 11,
+   "PIN": "28000106185000",
+   "State": "ND",
+   "TL": "2410",
+   "Tax_List_Name": "TESTOWNER F59F20",
+   "Year_": "2026",
+   "Zip": "58787"
+  },
+  {
+   "Address_1": "354 TEST ST",
+   "City_Mailing": "GLENBURN",
+   "OBJECTID": 12,
+   "PIN": "24000005060020",
+   "State": "ND",
+   "TL": "367091",
+   "Tax_List_Name": "TESTOWNER E6443C",
+   "Year_": "2026",
+   "Zip": "58740"
+  },
+  {
+   "Address_1": "6504 TEST ST",
+   "City_Mailing": "BISMARCK",
+   "OBJECTID": 13,
+   "PIN": "28000106193000",
+   "State": "ND",
+   "TL": "1610",
+   "Tax_List_Name": "TESTOWNER 657E64",
+   "Year_": "2026",
+   "Zip": "58501"
+  },
+  {
+   "Address_1": "4766 TEST ST",
+   "City_Mailing": "CHICAGO",
+   "OBJECTID": 14,
+   "PIN": "24000005054000",
+   "State": "IL",
+   "TL": "131288",
+   "Tax_List_Name": "TESTOWNER 13BF0E",
+   "Year_": "2026",
+   "Zip": "60647"
+  },
+  {
+   "Address_1": "3954 TEST ST",
+   "City_Mailing": "TOLLEY",
+   "OBJECTID": 15,
+   "PIN": "28000106247000",
+   "State": "ND",
+   "TL": "1580",
+   "Tax_List_Name": "TESTOWNER 23A4C8",
+   "Year_": "2026",
+   "Zip": "58787"
+  },
+  {
+   "Address_1": "1907 TEST ST",
+   "City_Mailing": "CENTER",
+   "OBJECTID": 16,
+   "PIN": "22000004623000",
+   "State": "ND",
+   "TL": "68340",
+   "Tax_List_Name": "TESTOWNER DD8DEE",
+   "Year_": "2026",
+   "Zip": "58530"
+  },
+  {
+   "Address_1": "366 TEST ST",
+   "City_Mailing": "KENMARE",
+   "OBJECTID": 17,
+   "PIN": "28000106254000",
+   "State": "ND",
+   "TL": "790",
+   "Tax_List_Name": "TESTOWNER E9764C",
+   "Year_": "2026",
+   "Zip": "58746"
+  },
+  {
+   "Address_1": "5273 TEST ST",
+   "City_Mailing": "FARGO",
+   "OBJECTID": 18,
+   "PIN": "21000004484000",
+   "State": "ND",
+   "TL": "133728",
+   "Tax_List_Name": "TESTOWNER 42A95F",
+   "Year_": "2026",
+   "Zip": "58102"
+  },
+  {
+   "Address_1": "366 TEST ST",
+   "City_Mailing": "KENMARE",
+   "OBJECTID": 19,
+   "PIN": "28000106266000",
+   "State": "ND",
+   "TL": "1640",
+   "Tax_List_Name": "TESTOWNER E9764C",
+   "Year_": "2026",
+   "Zip": "58746"
+  },
+  {
+   "Address_1": "8265 TEST ST",
+   "City_Mailing": "TOLLEY",
+   "OBJECTID": 20,
+   "PIN": "28000106304000",
+   "State": "ND",
+   "TL": "1610",
+   "Tax_List_Name": "TESTOWNER 73FB14",
+   "Year_": "2026",
+   "Zip": "58787"
+  },
+  {
+   "Address_1": "1790 TEST ST",
+   "City_Mailing": "SOUIX FALLS",
+   "OBJECTID": 21,
+   "PIN": "22000004645000",
+   "State": "SD",
+   "TL": "48324",
+   "Tax_List_Name": "TESTOWNER 903252",
+   "Year_": "2026",
+   "Zip": "57117"
+  },
+  {
+   "Address_1": "8265 TEST ST",
+   "City_Mailing": "TOLLEY",
+   "OBJECTID": 22,
+   "PIN": "28000106311000",
+   "State": "ND",
+   "TL": "1610",
+   "Tax_List_Name": "TESTOWNER 73FB14",
+   "Year_": "2026",
+   "Zip": "58787"
+  },
+  {
+   "Address_1": "1858 TEST ST",
+   "City_Mailing": "MOUNT VERNON",
+   "OBJECTID": 23,
+   "PIN": "12000002535000",
+   "State": "WA",
+   "TL": "65924",
+   "Tax_List_Name": "TESTOWNER 77E0E8",
+   "Year_": "2026",
+   "Zip": "98274"
+  },
+  {
+   "Address_1": "2181 TEST ST",
+   "City_Mailing": "TOLLEY",
+   "OBJECTID": 24,
+   "PIN": "28000206346000",
+   "State": "ND",
+   "TL": "54890",
+   "Tax_List_Name": "TESTOWNER C27676",
+   "Year_": "2026",
+   "Zip": "58787"
+  },
+  {
+   "Address_1": "5600 TEST ST",
+   "City_Mailing": "TOLLEY",
+   "OBJECTID": 25,
+   "PIN": "28000106186000",
+   "State": "ND",
+   "TL": "1610",
+   "Tax_List_Name": "TESTOWNER A75BC0",
+   "Year_": "2026",
+   "Zip": "58787"
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_Renville2/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -101.323605,
+    48.4588332
+   ]
+  },
+  {
+   "centroid": [
+    -101.8304536,
+    48.7278279
+   ]
+  },
+  {
+   "centroid": [
+    -101.8241975,
+    48.7278879
+   ]
+  },
+  {
+   "centroid": [
+    -101.328988,
+    48.4588428
+   ]
+  },
+  {
+   "centroid": [
+    -101.8257303,
+    48.7279606
+   ]
+  },
+  {
+   "centroid": [
+    -101.8957333,
+    48.7237858
+   ]
+  },
+  {
+   "centroid": [
+    -101.8297905,
+    48.7279643
+   ]
+  },
+  {
+   "centroid": [
+    -101.8304534,
+    48.7279649
+   ]
+  },
+  {
+   "centroid": [
+    -101.8282366,
+    48.7280657
+   ]
+  },
+  {
+   "centroid": [
+    -101.3380157,
+    48.4630363
+   ]
+  },
+  {
+   "centroid": [
+    -101.8250673,
+    48.7280285
+   ]
+  },
+  {
+   "centroid": [
+    -101.1105759,
+    48.4590514
+   ]
+  },
+  {
+   "centroid": [
+    -101.82573,
+    48.7280977
+   ]
+  },
+  {
+   "centroid": [
+    -101.1457442,
+    48.4593782
+   ]
+  },
+  {
+   "centroid": [
+    -101.8272837,
+    48.7280991
+   ]
+  },
+  {
+   "centroid": [
+    -101.4380375,
+    48.4589922
+   ]
+  },
+  {
+   "centroid": [
+    -101.8282365,
+    48.7281342
+   ]
+  },
+  {
+   "centroid": [
+    -101.4568872,
+    48.4626527
+   ]
+  },
+  {
+   "centroid": [
+    -101.8288994,
+    48.7281006
+   ]
+  },
+  {
+   "centroid": [
+    -101.8297902,
+    48.7281014
+   ]
+  },
+  {
+   "centroid": [
+    -101.3308874,
+    48.4595547
+   ]
+  },
+  {
+   "centroid": [
+    -101.8304531,
+    48.728102
+   ]
+  },
+  {
+   "centroid": [
+    -101.8929805,
+    48.731028
+   ]
+  },
+  {
+   "centroid": [
+    -101.824197,
+    48.728162
+   ]
+  },
+  {
+   "centroid": [
+    -101.8250668,
+    48.7282341
+   ]
+  }
+ ],
+ "where": "1=1"
+}

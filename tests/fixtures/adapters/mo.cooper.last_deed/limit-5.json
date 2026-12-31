@@ -1,0 +1,36 @@
+{
+ "layer": "https://coopergis.integritygis.com/Geocortex/Essentials/REST/sites/Cooper_County_MO/map/mapservices/2/rest/services/x/MapServer/11",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "PID": "027036000000002000",
+   "date_acquire": 252288000000,
+   "deed_bkpg": "154-854"
+  },
+  {
+   "OBJECTID": 2,
+   "PID": "027036000000001000",
+   "date_acquire": 16761600000,
+   "deed_bkpg": "141-129"
+  },
+  {
+   "OBJECTID": 3,
+   "PID": "031011000000009000",
+   "date_acquire": 1734393600000,
+   "deed_bkpg": "2024-2631"
+  },
+  {
+   "OBJECTID": 4,
+   "PID": "031011000000008000",
+   "date_acquire": 1715817600000,
+   "deed_bkpg": "2024-1347"
+  },
+  {
+   "OBJECTID": 5,
+   "PID": "031011000000007000",
+   "date_acquire": 1715817600000,
+   "deed_bkpg": "2024-1347"
+  }
+ ],
+ "where": "(PID IS NOT NULL AND date_acquire >= DATE '1901-01-01' AND date_acquire <= CURRENT_TIMESTAMP)"
+}

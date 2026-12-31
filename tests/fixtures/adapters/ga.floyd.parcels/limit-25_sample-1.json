@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "ADDRESS1": "5493 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "CHARLOTTE",
+   "DIGCLASS": "Q",
+   "IMP_VAL": 0,
+   "LAND_VAL": 182783,
+   "OBJECTID": 1,
+   "OWNERNAME": "TESTOWNER DCEECC LLC",
+   "Parcel_No": "A12 001",
+   "STATE": "NC",
+   "VALUE_2026": 182783,
+   "ZIP": "28277"
+  },
+  {
+   "ADDRESS1": "6315 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "CEDAR BLUFF",
+   "DIGCLASS": "V",
+   "IMP_VAL": 0,
+   "LAND_VAL": 760244,
+   "OBJECTID": 2,
+   "OWNERNAME": "TESTOWNER 58E38B",
+   "Parcel_No": "A12 002",
+   "STATE": "AL",
+   "VALUE_2026": 760244,
+   "ZIP": "35959"
+  },
+  {
+   "ADDRESS1": "5493 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "CHARLOTTE",
+   "DIGCLASS": "Q",
+   "IMP_VAL": 0,
+   "LAND_VAL": 46083,
+   "OBJECTID": 3,
+   "OWNERNAME": "TESTOWNER DCEECC LLC",
+   "Parcel_No": "A13 001",
+   "STATE": "NC",
+   "VALUE_2026": 46083,
+   "ZIP": "28277"
+  },
+  {
+   "ADDRESS1": "5493 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "CHARLOTTE",
+   "DIGCLASS": "Q",
+   "IMP_VAL": 0,
+   "LAND_VAL": 388078,
+   "OBJECTID": 4,
+   "OWNERNAME": "TESTOWNER DCEECC LLC",
+   "Parcel_No": "A13 002",
+   "STATE": "NC",
+   "VALUE_2026": 388078,
+   "ZIP": "28277"
+  },
+  {
+   "ADDRESS1": "3032 TEST ST",
+   "ADDRESS2": "3412 TEST ST",
+   "CITY": "CEDAR BLUFF",
+   "DIGCLASS": "A",
+   "IMP_VAL": 0,
+   "LAND_VAL": 214235,
+   "OBJECTID": 5,
+   "OWNERNAME": "TESTOWNER 426084",
+   "Parcel_No": "A13 003",
+   "STATE": "AL",
+   "VALUE_2026": 214235,
+   "ZIP": "35959"
+  },
+  {
+   "ADDRESS1": "4675 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "MOBILE",
+   "DIGCLASS": "J",
+   "IMP_VAL": 0,
+   "LAND_VAL": 1510787,
+   "OBJECTID": 6,
+   "OWNERNAME": "TESTOWNER 39C753 LLC",
+   "Parcel_No": "A13 004",
+   "STATE": "AL",
+   "VALUE_2026": 1510787,
+   "ZIP": "36633"
+  },
+  {
+   "ADDRESS1": "4291 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "ROME",
+   "DIGCLASS": "R",
+   "IMP_VAL": 0,
+   "LAND_VAL": 152064,
+   "OBJECTID": 7,
+   "OWNERNAME": "TESTOWNER A9DDEE LLC",
+   "Parcel_No": "A13 005",
+   "STATE": "GA",
+   "VALUE_2026": 152064,
+   "ZIP": "30165"
+  },
+  {
+   "ADDRESS1": "4889 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "ROME",
+   "DIGCLASS": "R",
+   "IMP_VAL": 0,
+   "LAND_VAL": 164766,
+   "OBJECTID": 8,
+   "OWNERNAME": "TESTOWNER D5CEC6",
+   "Parcel_No": "A13 005A",
+   "STATE": "GA",
+   "VALUE_2026": 164766,
+   "ZIP": "30165"
+  },
+  {
+   "ADDRESS1": null,
+   "ADDRESS2": "1934 TEST ST",
+   "CITY": "SUMMERVILLE",
+   "DIGCLASS": "V",
+   "IMP_VAL": 0,
+   "LAND_VAL": 213463,
+   "OBJECTID": 9,
+   "OWNERNAME": "TESTOWNER 84874E",
+   "Parcel_No": "A13 006",
+   "STATE": "GA",
+   "VALUE_2026": 213463,
+   "ZIP": "307476833"
+  },
+  {
+   "ADDRESS1": null,
+   "ADDRESS2": "2185 TEST ST",
+   "CITY": "ROME",
+   "DIGCLASS": "V",
+   "IMP_VAL": 0,
+   "LAND_VAL": 176497,
+   "OBJECTID": 10,
+   "OWNERNAME": "TESTOWNER 488C34",
+   "Parcel_No": "A13 007",
+   "STATE": "GA",
+   "VALUE_2026": 176497,
+   "ZIP": "301657992"
+  },
+  {
+   "ADDRESS1": "8405 TEST ST",
+   "ADDRESS2": "1380 TEST ST",
+   "CITY": "ROME",
+   "DIGCLASS": "A",
+   "IMP_VAL": 418455,
+   "LAND_VAL": 226188,
+   "OBJECTID": 11,
+   "OWNERNAME": "TESTOWNER 66274B",
+   "Parcel_No": "A14 001",
+   "STATE": "GA",
+   "VALUE_2026": 644643,
+   "ZIP": "30165"
+  },
+  {
+   "ADDRESS1": "1203 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "ROME",
+   "DIGCLASS": "C",
+   "IMP_VAL": 563224,
+   "LAND_VAL": 36360,
+   "OBJECTID": 12,
+   "OWNERNAME": "TESTOWNER 40924A LLC",
+   "Parcel_No": "A14 002",
+   "STATE": "GA",
+   "VALUE_2026": 599584,
+   "ZIP": "30165"
+  },
+  {
+   "ADDRESS1": "8819 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "ROME",
+   "DIGCLASS": "V",
+   "IMP_VAL": 17743,
+   "LAND_VAL": 185453,
+   "OBJECTID": 13,
+   "OWNERNAME": "TESTOWNER F96AE1",
+   "Parcel_No": "A14 003",
+   "STATE": "GA",
+   "VALUE_2026": 203196,
+   "ZIP": "30165"
+  },
+  {
+   "ADDRESS1": "7319 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "COOSA",
+   "DIGCLASS": "R",
+   "IMP_VAL": 62491,
+   "LAND_VAL": 66827,
+   "OBJECTID": 14,
+   "OWNERNAME": "TESTOWNER D2F7FF",
+   "Parcel_No": "A14 004",
+   "STATE": "GA",
+   "VALUE_2026": 129318,
+   "ZIP": "30129"
+  },
+  {
+   "ADDRESS1": null,
+   "ADDRESS2": "4390 TEST ST",
+   "CITY": "COOSA",
+   "DIGCLASS": "R",
+   "IMP_VAL": 0,
+   "LAND_VAL": 54945,
+   "OBJECTID": 15,
+   "OWNERNAME": "TESTOWNER F9F901",
+   "Parcel_No": "A14 005",
+   "STATE": "GA",
+   "VALUE_2026": 54945,
+   "ZIP": "301290043"
+  },
+  {
+   "ADDRESS1": "8305 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "ROME",
+   "DIGCLASS": "R",
+   "IMP_VAL": 58020,
+   "LAND_VAL": 117810,
+   "OBJECTID": 16,
+   "OWNERNAME": "TESTOWNER B731CA",
+   "Parcel_No": "A14 008",
+   "STATE": "GA",
+   "VALUE_2026": 175830,
+   "ZIP": "30165"
+  },
+  {
+   "ADDRESS1": null,
+   "ADDRESS2": "7975 TEST ST",
+   "CITY": "NEWNAN",
+   "DIGCLASS": "V",
+   "IMP_VAL": 0,
+   "LAND_VAL": 834959,
+   "OBJECTID": 17,
+   "OWNERNAME": "TESTOWNER 938778",
+   "Parcel_No": "A14 009",
+   "STATE": "GA",
+   "VALUE_2026": 834959,
+   "ZIP": "302651918"
+  },
+  {
+   "ADDRESS1": "8047 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "ROCKMART",
+   "DIGCLASS": "R",
+   "IMP_VAL": 0,
+   "LAND_VAL": 51797,
+   "OBJECTID": 18,
+   "OWNERNAME": "TESTOWNER E55097",
+   "Parcel_No": "A14 010",
+   "STATE": "GA",
+   "VALUE_2026": 51797,
+   "ZIP": "301534219"
+  },
+  {
+   "ADDRESS1": "2981 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "ROME",
+   "DIGCLASS": "A",
+   "IMP_VAL": 0,
+   "LAND_VAL": 160727,
+   "OBJECTID": 19,
+   "OWNERNAME": "TESTOWNER DB70FF INC",
+   "Parcel_No": "A14 011",
+   "STATE": "GA",
+   "VALUE_2026": 160727,
+   "ZIP": "30161"
+  },
+  {
+   "ADDRESS1": "8302 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "CEDARTOWN",
+   "DIGCLASS": "V",
+   "IMP_VAL": 0,
+   "LAND_VAL": 80850,
+   "OBJECTID": 20,
+   "OWNERNAME": "TESTOWNER 6C78CE",
+   "Parcel_No": "A15 002",
+   "STATE": "GA",
+   "VALUE_2026": 80850,
+   "ZIP": "30125"
+  },
+  {
+   "ADDRESS1": "5588 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "ROME",
+   "DIGCLASS": "V",
+   "IMP_VAL": 0,
+   "LAND_VAL": 188646,
+   "OBJECTID": 21,
+   "OWNERNAME": "TESTOWNER 33BCDC LLC",
+   "Parcel_No": "A15 003",
+   "STATE": "GA",
+   "VALUE_2026": 188646,
+   "ZIP": "30165"
+  },
+  {
+   "ADDRESS1": "5493 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "CHARLOTTE",
+   "DIGCLASS": "Q",
+   "IMP_VAL": 0,
+   "LAND_VAL": 2188,
+   "OBJECTID": 22,
+   "OWNERNAME": "TESTOWNER A07BBB LLC",
+   "Parcel_No": "B12 001",
+   "STATE": "NC",
+   "VALUE_2026": 2188,
+   "ZIP": "28277"
+  },
+  {
+   "ADDRESS1": "3451 TEST ST",
+   "ADDRESS2": "2744 TEST ST",
+   "CITY": "RYDAL",
+   "DIGCLASS": "V",
+   "IMP_VAL": 0,
+   "LAND_VAL": 1383250,
+   "OBJECTID": 23,
+   "OWNERNAME": "TESTOWNER 86D26C",
+   "Parcel_No": "B12 002",
+   "STATE": "GA",
+   "VALUE_2026": 1383250,
+   "ZIP": "30171"
+  },
+  {
+   "ADDRESS1": "3451 TEST ST",
+   "ADDRESS2": "2744 TEST ST",
+   "CITY": "RYDAL",
+   "DIGCLASS": "A",
+   "IMP_VAL": 0,
+   "LAND_VAL": 672313,
+   "OBJECTID": 24,
+   "OWNERNAME": "TESTOWNER 86D26C",
+   "Parcel_No": "B12 003",
+   "STATE": "GA",
+   "VALUE_2026": 672313,
+   "ZIP": "30171"
+  },
+  {
+   "ADDRESS1": "3451 TEST ST",
+   "ADDRESS2": "2744 TEST ST",
+   "CITY": "RYDAL",
+   "DIGCLASS": "A",
+   "IMP_VAL": 0,
+   "LAND_VAL": 423516,
+   "OBJECTID": 25,
+   "OWNERNAME": "TESTOWNER 86D26C",
+   "Parcel_No": "B13 001A",
+   "STATE": "GA",
+   "VALUE_2026": 423516,
+   "ZIP": "30171"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/nV67H1IJR8GS6SAA/arcgis/rest/services/CurrentParcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -85.4476396,
+    34.282748
+   ]
+  },
+  {
+   "centroid": [
+    -85.4564844,
+    34.2828232
+   ]
+  },
+  {
+   "centroid": [
+    -85.4499037,
+    34.2773018
+   ]
+  },
+  {
+   "centroid": [
+    -85.4550868,
+    34.2741637
+   ]
+  },
+  {
+   "centroid": [
+    -85.4551524,
+    34.2667682
+   ]
+  },
+  {
+   "centroid": [
+    -85.4464999,
+    34.2637828
+   ]
+  },
+  {
+   "centroid": [
+    -85.4549176,
+    34.2548811
+   ]
+  },
+  {
+   "centroid": [
+    -85.4535631,
+    34.254774
+   ]
+  },
+  {
+   "centroid": [
+    -85.4516541,
+    34.2544771
+   ]
+  },
+  {
+   "centroid": [
+    -85.4492409,
+    34.2554877
+   ]
+  },
+  {
+   "centroid": [
+    -85.4488121,
+    34.2511955
+   ]
+  },
+  {
+   "centroid": [
+    -85.4520365,
+    34.2512519
+   ]
+  },
+  {
+   "centroid": [
+    -85.4511485,
+    34.2489171
+   ]
+  },
+  {
+   "centroid": [
+    -85.4490092,
+    34.2483826
+   ]
+  },
+  {
+   "centroid": [
+    -85.4482986,
+    34.2486374
+   ]
+  },
+  {
+   "centroid": [
+    -85.4467782,
+    34.2491745
+   ]
+  },
+  {
+   "centroid": [
+    -85.4485207,
+    34.242085
+   ]
+  },
+  {
+   "centroid": [
+    -85.4534756,
+    34.2456163
+   ]
+  },
+  {
+   "centroid": [
+    -85.4534424,
+    34.2490331
+   ]
+  },
+  {
+   "centroid": [
+    -85.4458231,
+    34.223553
+   ]
+  },
+  {
+   "centroid": [
+    -85.4468373,
+    34.2183536
+   ]
+  },
+  {
+   "centroid": [
+    -85.4133254,
+    34.2857856
+   ]
+  },
+  {
+   "centroid": [
+    -85.4216588,
+    34.2788497
+   ]
+  },
+  {
+   "centroid": [
+    -85.4303936,
+    34.2825615
+   ]
+  },
+  {
+   "centroid": [
+    -85.4134382,
+    34.2796842
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import runpy
 import sys
+import threading
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -176,7 +177,8 @@ def _recorder(lake: Path) -> None:
     _write(r / "instrument_parcel" / "0.parquet",
            [{"instrument_uid": u, "parcel_uid": lot} for u, *_, lot in docs])  # fmt: skip
     names = {"smith": "JOHN A SMITH", "smith2": "SMITH JOHN A", "old": "OLD OWNER CORP",
-             "doe": "JANE DOE", "jones": "MARY JONES"}  # fmt: skip
+             "doe": "JANE DOE", "jones": "MARY JONES", "bank": "TESTLENDER SAVINGS BANK",
+             "bank2": "OTHERLENDER MORTGAGE CORP", "bank3": "DTLENDER TRUST CO"}  # fmt: skip
     _write(r / "party" / "0.parquet", [
         {"party_id": k, "raw_name": v, "party_kind": "unknown", "org_name_norm": None,
          "address_id": None} for k, v in names.items()])  # fmt: skip
@@ -185,7 +187,11 @@ def _recorder(lake: Path) -> None:
              ("m_self", "smith", "borrower"), ("m_partial", "smith", "borrower"),
              ("s_same", "smith2", "borrower"), ("s_other", "doe", "borrower"),
              ("p_rel", "smith", "borrower"), ("d_sale", "smith", "grantee"),
-             ("d_self", "smith2", "grantee"), ("m_far", "jones", "borrower")]  # fmt: skip
+             ("d_self", "smith2", "grantee"), ("m_far", "jones", "borrower"),
+             # release_links: the payoff's releasing party is the mortgage's lender
+             ("m_payoff", "bank", "lender"), ("s_same", "bank", "lender"),
+             ("m_open", "bank2", "lender"), ("m_ref", "bank2", "lender"),
+             ("m_self", "bank2", "lender"), ("m_partial", "bank2", "lender")]  # fmt: skip
     _write(
         r / "instrument_party" / "0.parquet",
         [{"instrument_uid": u, "party_id": p, "role": role} for u, p, role in roles],
@@ -412,7 +418,10 @@ def test_a_deed_of_trust_is_a_mortgage(lake: Path, tmp_path: Path) -> None:
     )
     _write(r / "instrument_party" / "1.parquet", [
         {"instrument_uid": u, "party_id": "smith", "role": "borrower"}
-        for u in ("dt_paid", "rel_dt", "dt_open")])  # fmt: skip
+        for u in ("dt_paid", "rel_dt", "dt_open")]
+        # release_links: the release is by the deed of trust's lender
+        + [{"instrument_uid": u, "party_id": "bank3", "role": "lender"}
+           for u in ("dt_paid", "rel_dt")])  # fmt: skip
     out = tmp_path / "out"
     run(lake, out, ["zz.debts"], ["zz.parcels"], ["zz.recorder"])
     got = _lien_status(out)
@@ -1070,6 +1079,8 @@ def test_list_sources_names_every_source_a_state_reads(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     from equity.matching.resolve import (
+        FEDERAL_COURTS,
+        FEDERAL_DEBTS,
         STATES,
         TABLES_READ,
         main,
@@ -1081,18 +1092,18 @@ def test_list_sources_names_every_source_a_state_reads(
                                           *STATES["NY"]["record_owners"],
                                           "ny.sos.business", "ny.sos.name_history",
                                           "ny.nyc.acris.real", "ny.sullivan.conveyances",
-                                          "ny.nyc.dof.condo_units",
+                                          "ny.nyc.dof.condo_units", "ny.niagara.last_sale",
                                           "us.nynb.rss", "us.nysb.rss", "us.nywb.rss",  # NY bankr.
                                           "us.courtlistener.bankruptcy_dockets",
-                                          "us.sba.chargeoffs",
-                                          "us.sba.ppp_chargeoffs"})  # fmt: skip
+                                          *STATES["NY"]["courts"], *FEDERAL_DEBTS})  # fmt: skip
+    assert set(FEDERAL_COURTS) <= set(STATES["NY"]["courts"])
     assert main(["--state", "TX-TRAVIS", "--list-sources"]) == 0
     got = json.loads(capsys.readouterr().out)
-    assert got == {"sources": ["tx.statewide.parcels", "tx.travis.cad_roll",
-                               "tx.travis.tax_delinquent",
-                               "us.courtlistener.bankruptcy_dockets",
-                               "us.sba.chargeoffs", "us.sba.ppp_chargeoffs",
-                               "us.txeb.rss", "us.txnb.rss", "us.txwb.rss"],
+    assert got == {"sources": sorted(["tx.statewide.parcels", "tx.travis.cad_roll",
+                                      "tx.travis.tax_delinquent",
+                                      "us.courtlistener.bankruptcy_dockets",
+                                      *STATES["TX-TRAVIS"]["courts"], *FEDERAL_DEBTS,
+                                      "us.txeb.rss", "us.txnb.rss", "us.txwb.rss"]),
                    "tables": list(TABLES_READ),
                    "optional_sources": optional_registries("TX-TRAVIS")}  # fmt: skip
     # Optional registries: the national lists plus Texas's own license boards, no others.
@@ -1331,6 +1342,31 @@ def test_federal_debt_lists_count_whatever_the_state_doc_type_filter(
     assert m == [("s1", "person_name_address")]
 
 
+def test_an_epa_order_match_is_only_ever_for_review(lake: Path, tmp_path: Path) -> None:
+    """EPA's list does not say which penalties were paid: the same name at the same address is
+    confirmed on any other list, a review match on this one, and nothing of it is totalled."""
+    epa = lake / "us.epa.echo.administrative_orders"
+    _write(epa / "address" / "0.parquet", [_addr("ea1", "12 MAIN ST", "10001")])
+    _write(epa / "party" / "0.parquet", [
+        {"party_id": "e1", "raw_name": "JOHN A SMITH", "party_kind": "person",
+         "org_name_norm": None, "address_id": "ea1"}])  # fmt: skip
+    _write(epa / "instrument_party" / "0.parquet", [
+        {"instrument_uid": "epa1", "party_id": "e1", "role": "debtor"}])  # fmt: skip
+    _write(epa / "instrument" / "0.parquet", [
+        {"instrument_uid": "epa1", "source_id": epa.name, "doc_type": "COURT_ORDER",
+         "recorded_on": "2006-05-01", "principal_amount": 50000.0}])  # fmt: skip
+    out = tmp_path / "out"
+    result = run(lake, out, ["zz.debts", epa.name], ["zz.parcels"])
+    found = duckdb.connect().execute(
+        "SELECT debtor_party_id, rule_id, decision FROM "
+        f"'{out.as_posix()}/matches.parquet' WHERE debtor_party_id IN ('d1', 'e1') ORDER BY 1"
+    ).fetchall()  # fmt: skip
+    assert found == [("d1", "person_name_address", "auto"),
+                     ("e1", "person_name_address", "review")]  # fmt: skip
+    kinds = result["open_linked_by_kind"]
+    assert isinstance(kinds, dict) and "administrative_order" not in kinds
+
+
 def test_a_per_source_doc_type_filter_leaves_other_sources_alone(
     lake: Path, tmp_path: Path
 ) -> None:
@@ -1369,7 +1405,7 @@ def test_every_mortgage_source_yields_mortgages_on_parcels() -> None:
     for sid in sources:
         cls = by_source_id(sid)
         path = sorted((fixtures / sid).glob("*"))[0].resolve()
-        rows = list(cls().normalize(Fetched(sid, path.as_uri(), datetime(2025, 12, 31, tzinfo=UTC),
+        rows = list(cls().normalize(Fetched(sid, path.as_uri(), datetime(2026, 12, 31, tzinfo=UTC),
                                             200, path.read_bytes(), "")))  # fmt: skip
         mortgages = {r.row["instrument_uid"] for r in rows
                      if r.table == "instrument"
@@ -1631,6 +1667,114 @@ def test_a_company_whose_tax_bill_goes_to_a_debtors_home_is_a_review_lead(
         f"SELECT debtor_party_id, category FROM '{out.as_posix()}/review_queue.parquet'"
     ).fetchall())  # fmt: skip
     assert q == {"d1": "at_company_mailing"}
+
+
+def _mail_run(
+    tmp_path: Path, debtors: dict[str, tuple[str, str]], owners: dict[str, tuple[str, str]]
+) -> dict[str, str]:
+    """Rule by "debtor>owner" for person debtors {id: (name, street)} and company owners
+    {id: (name, street the tax bill goes to)}, each owning one lot elsewhere."""
+    lk = tmp_path / "lake"
+    d, o = lk / "zz.debts", lk / "zz.parcels"
+    _write(d / "address" / "0.parquet",
+           [_addr(f"a{k}", a, "10001") for k, (_, a) in debtors.items()])  # fmt: skip
+    _write(d / "party" / "0.parquet", [
+        {"party_id": k, "raw_name": n, "party_kind": "unknown", "org_name_norm": None,
+         "address_id": f"a{k}"} for k, (n, _) in debtors.items()])  # fmt: skip
+    _write(
+        d / "instrument_party" / "0.parquet",
+        [{"instrument_uid": f"i{k}", "party_id": k, "role": "debtor"} for k in debtors],
+    )
+    _write(d / "instrument" / "0.parquet", [
+        {"instrument_uid": f"i{k}", "source_id": "zz.debts", "doc_type": "TAX_LIEN_STATE",
+         "recorded_on": "2026-01-01", "principal_amount": 10.0} for k in debtors])  # fmt: skip
+    _write(
+        o / "address" / "0.parquet",
+        [
+            *[_addr(f"m{k}", a, "10001") for k, (_, a) in owners.items()],
+            *[_addr(f"s{k}", f"{i + 900} LOT RD", "10001") for i, k in enumerate(owners)],
+        ],
+    )
+    _write(o / "parcel" / "0.parquet",
+           [{"parcel_uid": f"p{k}", "situs_address_id": f"s{k}"} for k in owners])  # fmt: skip
+    _write(o / "party" / "0.parquet", [
+        {"party_id": k, "raw_name": n, "party_kind": "org", "org_name_norm": n,
+         "address_id": f"m{k}"} for k, (n, _) in owners.items()])  # fmt: skip
+    _write(o / "owner_snapshot" / "0.parquet",
+           [{"parcel_uid": f"p{k}", "party_id": k} for k in owners])  # fmt: skip
+    run(lk, tmp_path / "out", ["zz.debts"], ["zz.parcels"])
+    return {f"{a}>{b}": rule for a, b, rule in duckdb.connect().execute(
+        f"SELECT debtor_party_id, owner_party_id, rule_id "
+        f"FROM '{(tmp_path / 'out').as_posix()}/matches.parquet'").fetchall()}  # fmt: skip
+
+
+def test_a_mail_drop_links_no_debtor_to_the_companies_there(tmp_path: Path) -> None:
+    """Six debtors give one registered agent's building, each a different suite: sharing it
+    with a company says nothing. Two people at one home still lead to its company."""
+    names = ["ANN LEE", "BO RAY", "CY DOE", "DEE FOX", "ED KAY", "FAY ROE"]
+    m = _mail_run(
+        tmp_path,
+        {**{f"d{i}": (n, f"30 AGENT ST STE {i + 1}") for i, n in enumerate(names)},
+         "h1": ("GUS HALE", "1 HOME ST"), "h2": ("IDA HALE", "1 HOME ST")},
+        {"o1": ("BLUE SKY LLC", "30 AGENT ST STE 2"), "o2": ("RED BARN LLC", "1 HOME ST")},
+    )  # fmt: skip
+    assert m == {"h1>o2": "person_at_org_owner_mailing", "h2>o2": "person_at_org_owner_mailing"}
+
+
+def test_a_building_shared_without_the_unit_needs_a_shared_name(tmp_path: Path) -> None:
+    """The debtor prints no unit and the company's bill goes to unit 12: another tenant,
+    unless the company's name holds one of the debtor's. The same unit is one address."""
+    m = _mail_run(
+        tmp_path,
+        {"d1": ("ANN LEE", "5 TOWER RD"), "d2": ("BO RAYBURN", "6 TOWER RD"),
+         "d3": ("CY DOE", "7 TOWER RD APT 3")},
+        {"o1": ("BLUE SKY LLC", "5 TOWER RD APT 12"),
+         "o2": ("RAYBURN RENTALS LLC", "6 TOWER RD APT 12"),
+         "o3": ("RED BARN LLC", "7 TOWER RD APT 3")},
+    )  # fmt: skip
+    assert set(m) == {"d2>o2", "d3>o3"}
+
+
+def test_a_company_mailing_lead_needs_a_person_and_a_company(tmp_path: Path) -> None:
+    """A shop or an unnamed tenant is no person; a city or another family's trust is not the
+    debtor's company. A trust with the debtor's surname, or a shop's own company, stays."""
+    m = _mail_run(
+        tmp_path,
+        {"d1": ("LUNA NAIL SALON", "1 ELM ST"), "d2": ("UNKNOWN TENANT", "2 ELM ST"),
+         "d3": ("CY DOE", "3 ELM ST"), "d4": ("DEE FOX", "4 ELM ST"),
+         "d5": ("ED KAYE", "5 ELM ST"), "d6": ("ZORBO CAFE", "6 ELM ST")},
+        {"o1": ("BLUE SKY LLC", "1 ELM ST"), "o2": ("RED BARN LLC", "2 ELM ST"),
+         "o3": ("CITY OF ELMTOWN", "3 ELM ST"), "o4": ("HART FAMILY TRUST", "4 ELM ST"),
+         "o5": ("KAYE FAMILY TRUST", "5 ELM ST"), "o6": ("ZORBO CAFE LLC", "6 ELM ST")},
+    )  # fmt: skip
+    assert set(m) == {"d5>o5", "d6>o6"}
+
+
+def test_a_pair_that_matches_under_two_names_keeps_the_same_one_every_run(
+    tmp_path: Path,
+) -> None:
+    """A couple's lien and the couple's lot meet under either name: the first in name order is
+    kept, so the review or automatic decision that hangs on it never changes between runs."""
+    lk = tmp_path / "lake"
+    d, o = lk / "zz.debts", lk / "zz.parcels"
+    couple = "ZED ROE & ANN ROE"
+    party = {"raw_name": couple, "party_kind": "unknown", "org_name_norm": None}
+    _write(d / "address" / "0.parquet", [_addr("a1", "1 ELM ST", "10001")])
+    _write(d / "party" / "0.parquet", [{"party_id": "d1", "address_id": "a1", **party}])
+    _write(d / "instrument_party" / "0.parquet",
+           [{"instrument_uid": "i1", "party_id": "d1", "role": "debtor"}])  # fmt: skip
+    _write(d / "instrument" / "0.parquet", [
+        {"instrument_uid": "i1", "source_id": "zz.debts", "doc_type": "TAX_LIEN_STATE",
+         "recorded_on": "2026-01-01", "principal_amount": 10.0}])  # fmt: skip
+    _write(o / "address" / "0.parquet", [_addr("m1", "1 ELM ST", "10001")])
+    _write(o / "parcel" / "0.parquet", [{"parcel_uid": "p1", "situs_address_id": "m1"}])
+    _write(o / "party" / "0.parquet", [{"party_id": "o1", "address_id": "m1", **party}])
+    _write(o / "owner_snapshot" / "0.parquet", [{"parcel_uid": "p1", "party_id": "o1"}])
+    run(lk, tmp_path / "out", ["zz.debts"], ["zz.parcels"])
+    got = duckdb.connect().execute(
+        f"SELECT rule_id, key FROM '{(tmp_path / 'out').as_posix()}/matches.parquet'"
+    ).fetchall()  # fmt: skip
+    assert got == [("person_name_address", "ANN ROE")]
 
 
 def test_debtor_aliases_and_joint_debtors_match_by_each_name(tmp_path: Path) -> None:
@@ -2270,7 +2414,9 @@ def test_a_new_surname_at_the_same_address_is_a_review_lead(tmp_path: Path) -> N
     lk = tmp_path / "lake"
     d, o = lk / "zz.debts", lk / "zz.parcels"
     pairs = {"1": ("JANE SMITH", "DOE JANE", "person_name_change_address"),
-             "2": ("JOHN SMITH", "SMITH MARY", None)}  # fmt: skip
+             "2": ("JOHN SMITH", "SMITH MARY", None),
+             # JACKSON is a first name too, but more often a surname: relatives.
+             "3": ("ZORVAN JACKSON", "JACKSON ERIC", None)}  # fmt: skip
     _write(d / "address" / "0.parquet",
            [_addr(f"a{n}", f"{n} ELM ST", "10001") for n in pairs])  # fmt: skip
     _write(d / "party" / "0.parquet", [
@@ -2300,9 +2446,12 @@ def test_a_new_surname_at_the_same_address_is_a_review_lead(tmp_path: Path) -> N
     )
     assert m.get("d1") == "person_name_change_address"
     assert m.get("d2") is None
+    assert m.get("d3") is None
 
 
-def test_two_independent_kinds_of_review_evidence_make_one_strong_link(tmp_path: Path) -> None:
+def test_two_independent_kinds_of_review_evidence_make_one_strong_link(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     """JOHN KING's lien is at 1 OLD RD (he sold it: the deed's seller mails at 5 NEW ST), and
     KING JOHN owns 5 NEW ST in the same ZIP. Name + ZIP (place) and a former address are two
     independent kinds of evidence: one automatic link. ANN LEE has only name + ZIP: review."""
@@ -2352,6 +2501,12 @@ def test_two_independent_kinds_of_review_evidence_make_one_strong_link(tmp_path:
         f"FROM '{out.as_posix()}/matches.parquet'").fetchall()}  # fmt: skip
     assert m["d1"] == ("person_name_zip", "auto", ["former_address", "place"])
     assert m["d2"] == ("person_name_zip", "review", None)
+    # On a list that never says which debts were paid, no evidence lifts the link.
+    monkeypatch.setattr("equity.matching.resolve.REVIEW_ONLY_DEBTS", ["zz.debts"])
+    run(lk, out, ["zz.debts"], ["zz.parcels"], record_owner_sources=["zz.deeds"])
+    assert duckdb.connect().execute(
+        f"SELECT DISTINCT decision, corroborated_by FROM '{out.as_posix()}/matches.parquet'"
+    ).fetchall() == [("review", None)]  # fmt: skip
 
 
 def test_an_estate_reaches_the_deceased_debtor_for_review(tmp_path: Path) -> None:
@@ -2676,3 +2831,167 @@ def test_a_stated_share_without_recorder_sources(lake: Path, tmp_path: Path) -> 
         .fetchall()
     }
     assert "stated_share_pct" in cols and "equity_share_est" not in cols
+
+
+def test_names_are_compared_only_at_a_shared_address(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """20,000 debtors and 20,000 owners, all at addresses of their own but three: the work is
+    three pairs, not 400 million. The weekly run lost most states to a plan that joined every
+    debtor to every owner with as many words in their name before looking at the address."""
+    n = 20_000
+    lk = tmp_path / "lake"
+    con = duckdb.connect()
+    # A number as five letters, so every name is a person's and no two are a typo apart.
+    con.execute("CREATE MACRO word(i) AS translate(lpad((i * 7919 % 99991)::VARCHAR, 5, '0'),"
+                " '0123456789', 'BCDFGHJKLM')")  # fmt: skip
+
+    def table(src: str, name: str, sql: str) -> None:
+        path = lk / src / name / "0.parquet"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        con.execute(f"COPY ({sql}) TO '{path.as_posix()}' (FORMAT PARQUET)")
+
+    for src, side, first, planted in (
+        ("zz.debts", "d", 1, "('BOB SMITHSON'), ('MARY A JONES'), ('CARL ANDERSEN')"),
+        ("zz.parcels", "o", n + 1, "('SMITHSON ROBERT'), ('JONES MARY ANN'), ('ANDERSON CARL')"),
+    ):
+        table(src, "party", f"SELECT '{side}' || i AS party_id, word(i) || ' ' || word(i + 50000) "
+              f"AS raw_name, 'person' AS party_kind, NULL::VARCHAR AS org_name_norm, 'a' || i AS "
+              f"address_id FROM range({first}, {first + n}) t(i) UNION ALL "
+              f"SELECT '{side}x' || row_number() OVER (), v, 'person', NULL, "
+              f"'x' || row_number() OVER () FROM (VALUES {planted}) p(v)")  # fmt: skip
+        table(src, "address", f"SELECT 'a' || i AS address_id, i || ' MAIN ST' AS line1, "
+              f"'10001' AS zip5 FROM range({first}, {first + n}) t(i) UNION ALL "
+              "SELECT 'x' || i, i || ' ELM AVE', '10002' FROM range(1, 4) t(i)")  # fmt: skip
+    parties = f"'{(lk / 'zz.debts/party/0.parquet').as_posix()}'"
+    table(
+        "zz.debts",
+        "instrument_party",
+        f"SELECT 'i' || party_id AS instrument_uid, party_id, 'debtor' AS role FROM {parties}",
+    )
+    table(
+        "zz.debts",
+        "instrument",
+        "SELECT 'i' || party_id AS instrument_uid, 'zz.debts' AS source_id, 'TAX_LIEN_STATE' AS "
+        f"doc_type, DATE '2025-01-01' AS recorded_on, 100.0 AS principal_amount FROM {parties}",
+    )
+    parties = f"'{(lk / 'zz.parcels/party/0.parquet').as_posix()}'"
+    table(
+        "zz.parcels",
+        "owner_snapshot",
+        f"SELECT 'p' || party_id AS parcel_uid, party_id FROM {parties}",
+    )
+
+    # Stop a run that compares everyone with everyone instead of leaving it for hours.
+    real, timers = resolve.connect, []
+
+    def connect(*args: Any, **kwargs: Any) -> duckdb.DuckDBPyConnection:
+        db = real(*args, **kwargs)
+        timers.append(threading.Timer(90, db.interrupt))
+        timers[0].start()
+        return db
+
+    monkeypatch.setattr(resolve, "connect", connect)
+    try:
+        run(lk, tmp_path / "out", ["zz.debts"], ["zz.parcels"])
+    finally:
+        for t in timers:
+            t.cancel()
+    matches = f"'{(tmp_path / 'out/matches.parquet').as_posix()}'"
+    found = con.execute(
+        f"SELECT debtor_party_id, owner_party_id, rule_id FROM {matches} ORDER BY 1"
+    ).fetchall()
+    assert found == [("dx1", "ox1", "person_nickname_address"),
+                     ("dx2", "ox2", "person_middle_name_address"),
+                     ("dx3", "ox3", "person_name_typo_address")]  # fmt: skip
+
+
+def test_compact_gives_temp_space_back_and_keeps_the_tables(tmp_path: Path) -> None:
+    """A small table written after a big one holds the temp file open once the big one is
+    dropped; compact() frees the file and leaves the small table as it was."""
+    con = duckdb.connect()
+    con.execute("SET memory_limit = '200MB'; SET threads = 2")
+    con.execute(f"SET temp_directory = '{(tmp_path / 'tmp').as_posix()}'")
+    rows = "SELECT md5(CAST(i * {k} AS VARCHAR)) AS a, i::HUGEINT AS n FROM range({n}) t(i)"
+    con.execute("CREATE TEMP TABLE big AS " + rows.format(k=1, n=5_000_000))
+    con.execute("CREATE TEMP TABLE small AS " + rows.format(k=3, n=1_500_000))
+    digest = "SELECT sum(hash(a, n, rowid)), count(*), any_value(typeof(n)) FROM small"
+    want = con.execute(digest).fetchall()
+    con.execute("CREATE TEMP TABLE big2 AS " + rows.format(k=5, n=3_000_000))
+    con.execute("DROP TABLE big; DROP TABLE big2")
+    size = "SELECT coalesce(sum(size), 0) FROM duckdb_temporary_files()"
+    before = con.execute(size).fetchall()[0][0]
+    assert before > 0
+    resolve.compact(con, tmp_path)
+    assert con.execute(size).fetchall()[0][0] < before / 2
+    assert con.execute(digest).fetchall() == want
+    assert not list(tmp_path.glob("compact*"))
+
+
+def test_a_judgment_paid_by_a_satisfaction_that_cites_nothing(lake: Path, tmp_path: Path) -> None:
+    """equity.matching.judgment_releases in the match: the debtor's judgment is paid by matching
+    parties; the debtor stays (nothing is dropped) and open_amount still counts it."""
+    _recorder(lake)
+    d = lake / "zz.debts"
+    _write(d / "instrument" / "0.parquet", [
+        {"instrument_uid": f"i{n}", "source_id": "zz.debts",
+         "doc_type": "ABSTRACT_OF_JUDGMENT" if n == 1 else "TAX_LIEN_STATE",
+         "recorded_on": "2025-01-01", "principal_amount": 100.0 * n} for n in range(1, 6)
+    ] + [{"instrument_uid": "sat1", "source_id": "zz.debts", "doc_type": "RELEASE",
+          "recorded_on": "2025-06-01", "principal_amount": None}])  # fmt: skip
+    parties = duckdb.connect().execute(
+        f"SELECT * FROM '{(d / 'party' / '0.parquet').as_posix()}'").fetchall()  # fmt: skip
+    _write(d / "party" / "0.parquet", [
+        {"party_id": p[0], "raw_name": p[1], "party_kind": p[2], "org_name_norm": p[3],
+         "address_id": p[4]} for p in parties
+    ] + [{"party_id": "c1", "raw_name": "TESTCREDITOR FUNDING LLC", "party_kind": "org",
+          "org_name_norm": None, "address_id": None}])  # fmt: skip
+    _write(d / "instrument_party" / "0.parquet", [
+        {"instrument_uid": f"i{n}", "party_id": f"d{n}", "role": "debtor"} for n in range(1, 6)
+    ] + [{"instrument_uid": "i1", "party_id": "c1", "role": "creditor"},
+         {"instrument_uid": "sat1", "party_id": "d1", "role": "borrower"},
+         {"instrument_uid": "sat1", "party_id": "c1", "role": "lender"}])  # fmt: skip
+    out = tmp_path / "out"
+    run(lake, out, ["zz.debts"], ["zz.parcels"], ["zz.recorder"])
+    row = duckdb.connect().execute(
+        "SELECT open_amount, judgments_paid_parties, judgments_paid_unclear, "
+        "judgment_release_links "
+        f"FROM '{out.as_posix()}/debtor_summary.parquet' WHERE debtor_party_id = 'd1'"
+    ).fetchone()  # fmt: skip
+    assert row is not None
+    assert row[1:3] == (1, 0)
+    assert row[3] == [{"instrument_uid": "i1", "status": "paid_parties", "release_uid": "sat1",
+                       "basis": "creditor", "candidates": 1}]  # fmt: skip
+    assert row[0] >= 100.0  # still counted: the label says paid, nothing is dropped
+
+
+def test_two_records_with_no_known_address_share_no_address(tmp_path: Path) -> None:
+    """A debtor at "UNKNOWN" and an owner of the same name whose bill goes to "UNKNOWN" in one
+    ZIP are a same-name-and-ZIP review lead, not one address; a real shared street is auto."""
+    lk = tmp_path / "lake"
+    d, o = lk / "zz.debts", lk / "zz.parcels"
+    lines = {"1": "UNKNOWN", "2": "12 ELM ST"}
+    names = {"1": "TESTOWNER ANN", "2": "TESTOWNER BEA"}
+    _write(d / "address" / "0.parquet", [_addr(f"a{n}", s, "10001") for n, s in lines.items()])
+    _write(o / "address" / "0.parquet", [
+        *[_addr(f"m{n}", s, "10001") for n, s in lines.items()],
+        *[_addr(f"s{n}", f"90{n} LOT RD", "10002") for n in lines]])  # fmt: skip
+    for folder, p, a in ((d, "d", "a"), (o, "o", "m")):
+        _write(folder / "party" / "0.parquet", [
+            {"party_id": f"{p}{n}", "raw_name": names[n], "party_kind": "person",
+             "org_name_norm": None, "address_id": f"{a}{n}"} for n in lines])  # fmt: skip
+    _write(d / "instrument_party" / "0.parquet",
+           [{"instrument_uid": f"i{n}", "party_id": f"d{n}", "role": "debtor"}
+            for n in lines])  # fmt: skip
+    _write(d / "instrument" / "0.parquet", [
+        {"instrument_uid": f"i{n}", "source_id": "zz.debts", "doc_type": "TAX_LIEN_STATE",
+         "recorded_on": "2026-01-01", "principal_amount": 10.0} for n in lines])  # fmt: skip
+    _write(o / "parcel" / "0.parquet",
+           [{"parcel_uid": f"p{n}", "situs_address_id": f"s{n}"} for n in lines])  # fmt: skip
+    _write(o / "owner_snapshot" / "0.parquet",
+           [{"parcel_uid": f"p{n}", "party_id": f"o{n}"} for n in lines])  # fmt: skip
+    run(lk, tmp_path / "out", ["zz.debts"], ["zz.parcels"])
+    got = {p: (rule, how) for p, rule, how in duckdb.connect().execute(
+        f"SELECT debtor_party_id, rule_id, decision "
+        f"FROM '{(tmp_path / 'out').as_posix()}/matches.parquet'").fetchall()}  # fmt: skip
+    assert got == {"d1": ("person_name_zip", "review"), "d2": ("person_name_address", "auto")}

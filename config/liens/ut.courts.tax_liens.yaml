@@ -1,0 +1,56 @@
+source_id: ut.courts.tax_liens
+state: UT
+county_fips: "49"   # statewide; the row's county is used
+# Utah State Courts, "Tax Liens by County": State Tax Commission warrants (income, sales,
+# withholding and other state taxes) docketed in the district court of each county, with the
+# debtor's name and mailing address, the amount and the docket date, and each one resolved, with
+# its release date (the Commission gives no reason: paid, withdrawn or vacated alike). A docketed
+# warrant has the effect of a judgment lien on the debtor's real property in that county (Utah
+# Code 59-1-1414). One zip a week per county; only about six weeks are up, so it is polled weekly
+# in append mode and a warrant's release joins it when it comes. Files began to be kept with the
+# one of 2026-11-17: an older warrant is known here only once it is released.
+# The files carry a number masked to its last four digits and the tax account number: neither is
+# read into a row (equity.adapters.ut_tax_liens). Child support liens (/liens/ors/) are not read.
+# Debt kind: tax_warrant.
+api: ut_tax_liens
+url: https://legacy.utcourts.gov/liens/tax/
+single_partition: true
+append_polls: true
+select: [court, case_number, county, status, warrant_number, cause, amount, docketed, released,
+         name_1, kind_1, street_1, city_1, state_1, zip_1,
+         name_2, kind_2, street_2, city_2, state_2, zip_2,
+         name_3, kind_3, street_3, city_3, state_3, zip_3,
+         name_4, kind_4, street_4, city_4, state_4, zip_4,
+         name_5, kind_5, street_5, city_5, state_5, zip_5,
+         name_6, kind_6, street_6, city_6, state_6, zip_6,
+         name_7, kind_7, street_7, city_7, state_7, zip_7,
+         name_8, kind_8, street_8, city_8, state_8, zip_8,
+         name_9, kind_9, street_9, city_9, state_9, zip_9,
+         name_10, kind_10, street_10, city_10, state_10, zip_10]
+date_field: docketed
+released_on: released
+uid: [court, case_number]
+number: case_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Utah State Tax Commission warrant
+amount: amount
+county_name_field: county
+county_aliases: {FILLMORE: MILLARD, SILVER SUMMIT: SUMMIT}   # the page heads two lists by the court's city
+parties:
+  - {role: debtor, name: name_1, address: {line1: street_1, city: city_1, state: state_1, zip: zip_1}}
+  - {role: debtor, name: name_2, address: {line1: street_2, city: city_2, state: state_2, zip: zip_2}}
+  - {role: debtor, name: name_3, address: {line1: street_3, city: city_3, state: state_3, zip: zip_3}}
+  - {role: debtor, name: name_4, address: {line1: street_4, city: city_4, state: state_4, zip: zip_4}}
+  - {role: debtor, name: name_5, address: {line1: street_5, city: city_5, state: state_5, zip: zip_5}}
+  - {role: debtor, name: name_6, address: {line1: street_6, city: city_6, state: state_6, zip: zip_6}}
+  - {role: debtor, name: name_7, address: {line1: street_7, city: city_7, state: state_7, zip: zip_7}}
+  - {role: debtor, name: name_8, address: {line1: street_8, city: city_8, state: state_8, zip: zip_8}}
+  - {role: debtor, name: name_9, address: {line1: street_9, city: city_9, state: state_9, zip: zip_9}}
+  - {role: debtor, name: name_10, address: {line1: street_10, city: city_10, state: state_10, zip: zip_10}}
+  - {role: creditor, const: Utah State Tax Commission, person_names: false}
+terms:
+  url: https://legacy.utcourts.gov/liens/
+  summary: "Utah State Courts post the State Tax Commission's tax liens as zip files 'which can be downloaded for your convenience', free, no login, no CAPTCHA, no limit on use or automated download stated. robots.txt does not name /liens/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

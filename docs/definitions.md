@@ -78,6 +78,11 @@ means the claim is released or a statement of release is stored for it (`claim_e
 `no_release_found` means its source states a release of some claim on or before this one's
 date (coverage by source, not county); otherwise `releases_not_loaded`.
 
+`claims.payoffs` reads `payoffs not checked` on an unreleased Florida debt whose own source states
+no release of any claim on or before its date, unless the source is a list its publisher keeps to
+what is still owed (`config/payoffs.yaml`, `matching/payoffs.py`); empty otherwise. The lead export,
+the intake sheet (notes and lead flags) and the `open_claims` search show it. The debt stays listed.
+
 `release_problem` (yes/no): the matched release cites the lien but was recorded before it.
 `statutory_deadline` (date, may be empty) and `deadline_rule_ref`: the last day of the lien's
 life under the cited, owner-approved state rule. Empty when no rule is loaded.
@@ -419,6 +424,19 @@ hand otherwise). With two or more snapshots, `lake` writes
 The search index loads every `business_role` row with a `valid_to` as the supplement
 `role_last_seen`; `--show` prints it as `role_valid_to` beside the role.
 
+### Colorado charity people (`co.sos.charity_people`; `equity.adapters.co_charity_people`)
+
+Who runs or acts for an organization in Colorado's charity register. The state prints everyone
+named in every filing; one `business_role` is stored per person, role and organization, on the
+organization's `co.sos.charities` row (`sos_id` = `CO-CHAR:<entity id>`).
+
+| Column | Definition |
+|---|---|
+| `role` | `registered_agent` for the register's person type REGAGNT; for the others the printed title, read as for Form 990 officers: an office is `officer`, a board seat `director`, anything else `other`; the board's chair (BODCHR) without such a title is `director` |
+| `title` | as printed in the last filing that names the person in that role |
+| `valid_from` | the day the register approved the first filing that names the person in that role (the day of reading when the filing has no date) |
+| `valid_to` | the day it approved the organization's first later filing that lists people and not this one; empty while the last such filing names them. The role ended, if it did, some time before that day. Someone who left and came back has one role over the whole time |
+
 ### Business name changes (`co.sos.name_changes`, `ct.sos.name_changes`; `equity.adapters.name_changes`)
 
 A name change as the state's open-data filing history prints it, stored as `business` rows
@@ -485,7 +503,8 @@ matcher are unchanged: `config/doc_types.yaml` does not list `LAND_CONTRACT` as 
 
 | Field | Definition |
 |---|---|
-| `subordination_links` | on each stack document: the recorded subordinations pointing at it (`direction` `by`: a `SUBORDINATION` or other document whose `instrument_refs` row of `ref_type` `subordinates` names it) or that it points at (`of`), each with the other document's uid and recording date; cut to the as-of date like `renewal_links`. Listed only: the stack's order stays by recording date, and nothing is reordered for what a subordination says |
+| `subordination_links` | on each stack document: the recorded subordinations pointing at it (`direction` `by`: a `SUBORDINATION` or other document whose `instrument_refs` row of `ref_type` `subordinates` names it) or that it points at (`of`), each with the other document's uid and recording date; cut to the as-of date like `renewal_links`. The document named may be the lien put behind or the new loan moved ahead: `lien_order` reads which ([lien_order](lien_order.md)) |
+| `lien_order` | the open liens by recording date and in the order recorded subordinations state, or `not_settled` with the reason; each lien's recorded amount beside the later papers that change it. `rank` and the amounts ahead stay by recording date |
 | `values_by_source` | each value source's latest row for the parcel (one per `source_id`, its highest tax year; with an as-of date, up to that year from the current and superseded values), with `basis` `appraised` where the source gives an appraised total, else `assessed`, and `value` as the source gives it; never averaged across sources and never adjusted by an index or a ratio |
 | `equity_by_value` | beside each `values_by_source` row: the principal the open mortgages and deeds of trust of the stack state (`open_mortgage_principal_known`), how many state none (`open_mortgages_without_amount`; then the figure is an upper bound), and `value_less_open_mortgages`. Gross equity per value source, never combined |
 | rights map (`--rights-map REF --as-of-petition DATE`) | the debtor's parts cut to a petition date by the as-of rule: `parcels` its name held then (a snapshot owner observed by then and not superseded under one of its records, `basis` `snapshot_owner`, or a grantee of the last deed recorded by then, `last_deed_grantee`) with each parcel's stack as of the date; `judgments` entered by then; `pending_suits` (non-bankruptcy cases filed by then with no judgment entered and no closing date by then); `lis_pendens` recorded by then, naming the name or on a parcel above, with no release recorded by then; `forced_sales` on those parcels marked `before` or `on_or_after` the date (a sale row's status is the latest list's); the entity ring's `businesses` formed by then; the timeline's `events` up to the date. Gathered by exact name in the state, so a namesake's records can appear |
@@ -632,7 +651,7 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `holder_registry_status` | instrument or judgment | text | the registry status (active, inactive, dissolved, revoked) of the one registry entity the claim's creditor of record names; assignees are not loaded, so the holder is the creditor the record names |
 | `index_document_mismatch` | instrument | text | the fields (date, book/page, amount, parties) where the index and the document image disagree |
 | `instrument_unmatched` | instrument | yes/no | a recorded instrument tied to no parcel after every matching rule |
-| `debtor_named_as_creditor` | party × instrument | text | a record in the run names a party with the debtor's name (organization by normalized name, person by a name key of two or more words) as the one owed: `creditor_of_record` (a claim's creditor, or a court judgment's creditor or plaintiff), `secured_party` (a UCC financing statement the run does not count as a debt) or `lender` (a mortgage); name only, a lead to read against the record (V0043) |
+| `debtor_named_as_creditor` | party × instrument | text | a record in the run names a party with the debtor's name (organization by normalized name, person by a name key of two or more words) as the one owed: `creditor_of_record` (a claim's creditor, or a court judgment's creditor or plaintiff), `secured_party` (a UCC financing statement the run does not count as a debt) or `lender` (a mortgage); name only, a lead to read against the record (V0043). A name with more than 100,000 debtor-and-record pairs in the run (a national bank) has one row per debtor instead: `value_num` = how many records name it, no related record |
 | `debtor_borrower_not_owner` | instrument × party | text | a mortgage whose borrower has the debtor's name, on parcels (value) that no owner of record with the debtor's name holds and the debtor is not matched to; name only (V0043) |
 | `lender_took_title_days_after` | instrument × instrument | number | days from a mortgage on the debtor's parcel to a deed into a party with the lender's name on the same parcel (V0043) |
 | `deed_between_judgment_filings` | instrument × judgment | number | days from a judgment's recording in a county to a deed the debtor granted there before the judgment's next recording; no lapse period applied (V0044). Mortgages in the same gap are listed at index level, not as a fact: the stack's `mortgages_between_recordings` (`equity.forensic`, `docs/search.md` "Forensic tracing") |
@@ -671,7 +690,8 @@ previous grantee printed `TESTOWNER ALPHA AND BETA` as one party have different 
 | Column | Definition |
 |---|---|
 | `instrument_case.*` | derived (rule `case_link.exact_case_number` v3, `equity.case_links`): a recorded document of the recorder read by the rule (an instrument whose `doc_type_raw` `config/judgment_filings.yaml` lists for its recorder: a recorded judgment, or a judgment's renewal, revival or assignment; or one of doc_type `LIS_PENDENS` (v2), `RELEASE`, `PARTIAL_RELEASE`, `ASSIGNMENT`, `EXTENSION` (v3)) whose index text (`legal_desc_raw`, upper-cased, spaces collapsed), or one of its ` \| `-separated lines (v3), matches the recorder's `pattern` in `config/case_links.yaml` whole, giving a case number in the court's form (`case_number_norm`), linked to each current `court_case` of a listed court of the county with exactly that `case_number_norm` and `filed_on` on or before `recorded_on` (or unknown). Where the recorder's spec has a `court_suffix` (v3; Hernando: the court's trailing division code `AXMX`, which the index never prints) that trailing code is removed from the court's `case_number_norm` before comparing, and `case_number_norm` here is the number without it. `case_number_text` is the index text read. Both rows are cited (`instrument_row_id`, `case_row_id`); no name, amount or party is compared. A recorded document with no link is not evidence that it has no case. `python -m equity.case_links numbers` lists every number read, linked or not |
-| `judgment_lien_filing` (land records, `equity.judgment_filings` v2) | a recorded judgment (a recording kind: `docketed`, `certified_copy`, `abstract`, `certificate`, `transcript`, `foreign_registration`) is a filing of itself (`judgment_uid` = `instrument_uid`). A renewal, revival or assignment of a judgment (v2: a code the recorder's published doc-type list names as one of a judgment) is a filing of the judgment it cites only: the recorded judgment its own `instrument_ref` names (`extends` for renewal and revival, `assigns` for assignment), `judgment_uid` = that cited record and `instrument_uid` = the renewal or assignment; one that cites nothing gives no row. Assignments of a judgment are read where the recorder loads them with an `assigns` ref: NY Erie (10A, 103), the Tyler Self-Service counties (Delta, Ector, Kaufman, Lamar, Mills, Navarro, Randall, Winkler TX; Yuma AZ; Ada ID; Orleans NY; Garfield WA) and the Helion Oregon counties (Harney, Klamath, Lincoln, Polk, Wasco, Yamhill); where the county's own recorded judgments are not listed (AZ, ID, Orleans NY, OR, WA) the cited record gets the assignment filing only, and no lien is claimed for it. Partial assignments are not listed |
+| `judgment_lien_filing.judgment_class` (V0064, `equity.judgment_filings` v3) | what a recorded judgment's own index entry prints it to be, by the first matching rule of `config/judgment_classes.yaml`; the case number printed on the entry comes first, then the words. `state_money_judgment`: a state civil case number. `federal_money_judgment`: a federal civil (`CV`) case number. `judgment_lien`: the entry is titled a judgment lien and prints no more exact case number. `tax_lien`: it prints a tax lien or tax judgment. `other_lien`: it prints a notice of lien, or a statutory, city, municipal or mechanic's lien. `criminal_case_judgment`: a misdemeanor or felony case number (fines, costs, restitution owed to the State or a county). `unclear`: the entry does not say; the creditor's name is never used to guess. NULL: no rule set covers the recorder. Entries of family-court cases and releases filed among the judgments get no filing row. Covered: West Virginia county clerks |
+| `judgment_lien_filing` (land records, `equity.judgment_filings` v3) | a recorded judgment (a recording kind: `docketed`, `certified_copy`, `abstract`, `certificate`, `transcript`, `foreign_registration`) is a filing of itself (`judgment_uid` = `instrument_uid`). A renewal, revival or assignment of a judgment (v2: a code the recorder's published doc-type list names as one of a judgment) is a filing of the judgment it cites only: the recorded judgment its own `instrument_ref` names (`extends` for renewal and revival, `assigns` for assignment), `judgment_uid` = that cited record and `instrument_uid` = the renewal or assignment; one that cites nothing gives no row. Assignments of a judgment are read where the recorder loads them with an `assigns` ref: NY Erie (10A, 103), the Tyler Self-Service counties (Delta, Ector, Kaufman, Lamar, Mills, Navarro, Randall, Winkler TX; Yuma AZ; Ada ID; Orleans NY; Garfield WA) and the Helion Oregon counties (Harney, Klamath, Lincoln, Polk, Wasco, Yamhill); where the county's own recorded judgments are not listed (AZ, ID, Orleans NY, OR, WA) the cited record gets the assignment filing only, and no lien is claimed for it. Partial assignments are not listed |
 
 ### Court record beside land record (`rule_output`, `equity.court_land`; V0007 table)
 Rows of the generic `rule_output` table (`subject_kind` judgment, `subject_id` the court
@@ -716,6 +736,16 @@ the list row: more than one is stated, never resolved). No fuzzy or partial name
 a list row with no link may be recorded under another name or amount, or where no index with
 amounts is loaded.
 
+### Recorded mortgage ↔ parcel by its printed lot (`instrument_parcel`, `equity.lot_links`)
+Rule `lot_link.one_property` v1, for the counties `config/parcel_lots.yaml` marks `tie`, written to
+`data/lake/<recorder source>/instrument_parcel/lot_links.parquet` with `method` `legal_desc_rule`: a
+current MORTGAGE or DEED_OF_TRUST with no parcel of its own, whose legal description is read in full
+(`equity.legal_lots`; subdivision names learned from deeds tied by book and page) and can mean
+exactly one parcel of the county's roll. Every part prints a known subdivision and a lot, four lots
+at most, and the parcel's own number holds one of them and the block when one is printed.
+`evidence` holds `label` (`linked by rule`: worked out, never printed on the record), the rule, and
+the subdivisions, blocks and lots read. How often it is right: `docs/mortgage_search.md`.
+
 ### Recorded deed ↔ parcel by book and page (`instrument_parcel`, `equity.deed_links`)
 Rule `deed_link.book_page` v1 (`config/deed_links.yaml`), written to
 `data/lake/<recorder source>/instrument_parcel/deed_links.parquet` with `method`
@@ -727,6 +757,55 @@ Provenance is the instrument's; `evidence` holds `rule`, `book`, `page`, `parcel
 `parcel_source_record_id` and `parcel_observed_on`. The roll prints one deed per parcel, its
 latest, so an earlier deed (or a mortgage, lien or release) has no such link: that says nothing
 about the parcel it concerns. Rewritten by each run; run it again after each recorder build.
+
+Rule `deed_link.deed_number` v1 is the same comparison for a clerk who numbers documents in a
+series per kind and prints no book and page: Dutchess NY's deed `2022-1234` is book `22022`,
+page `1234` on the state's assessment roll. The recorder's `number` and `roll_book` patterns
+say which parts are compared, and only documents of the listed doc_types are looked at (a
+mortgage may carry the same number).
+
+Rule `deed_link.sale_book_page` v1 is the same comparison against a sales file, which prints the
+book and page of every sale it holds, not only each parcel's latest deed (Florida's
+`fl.dor.sdf`: sales of 2025 and 2026). The deed must be the only document at the sale's book and
+page and be recorded in the sale's month or the three after it; the file prints no day. It takes
+every parcel of the sale. `evidence` holds `sales_source_id`, `sale_source_record_id` and
+`sale_month` in place of the roll's three. A deed and parcel the roll ties keep the roll's row.
+
+### Recorded mortgage ↔ parcel, linked by rule (`instrument_parcel`, `equity.mortgage_links`)
+Written to `data/lake/<recorder source>/instrument_parcel/mortgage_links.parquet` for the sources
+of `config/mortgage_links.yaml`. These parcels are worked out, never printed on the record:
+`evidence.label` is always `linked by rule`, with the rule and both documents' references, and
+they are shown that way. Provenance is the linked document's own. How they were tested and how
+far they reach: `docs/mortgage_links.md`.
+
+| Rule and `method` (V0066) | A document is linked when |
+|---|---|
+| `mortgage_link.same_day_deed` v1, `same_day_deed` | a current MORTGAGE or DEED_OF_TRUST with no parcel of its own; exactly one current DEED of the same source and county, recorded the same day, names as grantee the exact name key of one of its borrowers (two or more words, not also its lender), counting deeds tied to a parcel or not; that deed is tied to exactly one parcel; and the two legal descriptions, where both print a number, have one in common (`legal_descriptions`: `same words`, `share a number` or `not compared`) |
+| `mortgage_link.cited_mortgage` v1, `cited_document` | a current assignment, payoff, partial release, modification, extension, subordination or trustee substitution with no parcel of its own that cites a mortgage (`instrument_ref`) recorded on or before it: it takes that mortgage's parcels (`mortgage_parcel` says whether those are printed in the index or linked by rule). A partial release takes one only when the mortgage has a single parcel |
+
+A mortgage without a link says nothing about any parcel: a refinance has no deed beside it. An
+index that prints no loan amount still shows that a mortgage exists, amount unknown.
+
+### ACRIS citation by CRFN or reel and page (`instrument_ref`, `equity.ref_links`)
+Rule `ref_link.acris_citation` v1, written to
+`data/lake/<ACRIS source>/instrument_ref/ref_links.parquet` with `method` `index_xref` (the
+citation is ACRIS's own cross-reference; only the key it cites by is looked up). A citation is
+one CRFN or one reel citation (year, borough, reel, page, all above zero) of a current
+`unresolved_reference` data_issue of `ny.nyc.acris.real` or `ny.nyc.acris.personal`. It links
+the citing document to the one current instrument of the same source whose `instrument_number`
+is that CRFN, or whose `book_type` is REEL with that reel as `book` and that page as `page`
+(leading zeros ignored), recorded in the borough's county in the reel's year. Exactly one
+document must carry the key, it must be another document, and it must be recorded on or before
+the citing one; otherwise no row. A release (`releases`) must also be recorded on every parcel
+the cited document is recorded on: one on some of a blanket mortgage's lots frees those lots, not
+the mortgage, and one on none of them cannot be told from an error, so neither has a row (a cited
+document with no parcel is not checked). `ref_type` is the citing document's. A partial release takes
+the citing document's one parcel as `scope_parcel_uid`, and with several parcels has no row. A
+pair the source's own `instrument_ref` rows already hold is not repeated. Provenance is the
+data_issue's (the citing document's source record). Rewritten by each run; run it again after
+each ACRIS build. On the lake of 2026-12-27 it wrote 5,498,087 rows for `ny.nyc.acris.real`
+(540,296 citations name no loaded document, 168,009 releases miss a lot of the cited document,
+63,942 partial releases cover several parcels).
 
 ### Federal judgment registrations (source `us.courtlistener.judgment_registrations`)
 
@@ -1003,6 +1082,7 @@ required (null selects nothing). Examples of the buyer's screens, written as sea
 | Insider secured party | UCC financing statements whose secured party, compared as sorted name words, is a company the filing's debtor is linked to (`debtor_companies`, `decisions` a setting, auto) or a person in that company's registry roles (`ucc_secured_party_related`). A deed by a company after its registry dissolution date is not built: no registry source loads a status date |
 | Documents against an open mortgage | `mortgage_later_instrument` on a mortgage with no matched release (`mortgage_later_documents`) |
 | Same-lender refinance | `same_lender_mortgage_days_from_release` within `max_days` (setting, 90) of the release (`same_lender_refinance`) |
+| Open mortgage, same lender before | over the search index: an unreleased MORTGAGE or DEED_OF_TRUST of `state` (no `releases` or `satisfies_judgment` reference points at it, `doc_type_raw` not ending "(satisfied)") on a parcel (`instrument_parcels`) where a MORTGAGE or DEED_OF_TRUST of the state recorded on an earlier day names a lender of the same name. "Same lender" means a party in `lender_roles` (setting: lender, beneficiary) on each document whose names are equal under one key: two organizations by `org_key` (the `name_key` words, punctuation and legal-form words dropped, so `BANK, N.A.` = `BANK NA`; placeholders never match), two other records by `name_key` when neither carries a `name_flag`; an organization never matches a person, and an assignee of record is not read. One row per (open mortgage, parcel, earlier mortgage) with `days_prior_to_mortgage`, whether the earlier one is released (`prior_released`, `prior_release_ref`, and `days_mortgage_to_prior_release`, the release's recording date minus the open mortgage's) and `match_label` `same_lender_name`. It does not say which it is: a refinance whose earlier loan was paid by the new one (its release may be missing or late, so it looks open) or two loans that stack (a first and a second); both refs are there to read. `max_days_between` (setting, null: any gap) caps the days between the two; `parcels` (null: all) narrows to a list. Computed when the search runs, no stored fact; the lead fact sheet (`equity.facts`) lists the rows per parcel as `open_mortgages_same_lender_prior` (`open_mortgage_same_lender_prior`) |
 | Possible successor company | `company_formed_after_debt` (`possible_successor_company`) |
 | Transferred, then sold on | `grantee_resold_days_after` on a deed to a tied grantee (`transfer_then_resale`) |
 | Claim-per-row lead list | unpaid claims in `claims.parquet` (`is_claim`, not `released`), largest balance then oldest (`open_claims`; `min_amount` a setting) |
@@ -1017,7 +1097,7 @@ required (null selects nothing). Examples of the buyer's screens, written as sea
 | Lapsed UCC filing | UCC financing statement past the lapse date its filing office states, not terminated, with the same debtor's open claims where the run links the debtor to a person (`lapsed_ucc_filings` over `ucc_filings`; the latest lapse date any loaded row of the filing prints, so a continuation counts once a row printing the moved date is loaded: CT prints the current date on every row and is rebuilt weekly, OR's current secured-party list is polled; a continuation filed after the last fetch can still have moved it; a termination counts only where loaded (CT UCC terminations and releases, CO); `min_days_past_lapse` a setting) |
 | Review queue by value | review-only matches (`likely`); first those with a fact, as yes/no sort keys in a fixed order and never weighed against each other (no score column): `parcel_reached_auto` (the lead parcel: the debtor's person already reaches it over auto links, `person_reach` strength auto), `may_have_survived_sale` (the three facts of `lien_may_have_survived_sale`, releases loaded), `deeded_after_debt` (`deed_out_days_after_lien`, shown); then largest parcel value, then lien amount; `value_rank` ranks by value alone (`review_by_value`; `min_value` a setting) |
 | Days left on a judgment clock | per unpaid claim of a judgment kind (`debt_kinds` setting: court judgment, recorded judgment or lien) in a run whose state has a `config/sol.yaml` rule that counts (statute and confirmer): `deadline` = `claim_on` + `judgment_enforceable_years` (clock `enforce`) or + `lien_years` (clock `lien`), `days_left` = deadline − `as_of` (setting: `today`, the day the search runs, or a date), `band` past (< 0), within (0 to `within_days`, setting 180) or current. Computed when the search runs, never stored; every row carries the rule's `statute`, `confirmed_by` as written and `verification` (`unverified` while confirmed_by says unverified research: every entry today). A renewal or revival of record is not applied (`days_left_bands`; the `sol_rule` and `run_info` views come from `equity.rules.searches`, not the run folder) |
-| Seniors likely lower | an unreleased mortgage (`lien_status`, not `release_matched`) on a parcel matched (`decisions` setting: auto) to a debtor with an unpaid claim, recorded before that claim (larger `lien_age_days`), showing a sign the balance is below the amount recorded: age at least `min_age_days` (setting, 3653) or at least `min_partial_releases` (setting, 1) partial releases (`mortgage_later_instrument` partial_release); `days_past_maturity` shown. Signs are columns; no balance is estimated (`seniors_likely_lower`). A later same-lender mortgage on an open mortgage's lot is not a column: the run states that fact only for released mortgages and carries no lender names to compare |
+| Seniors likely lower | an unreleased mortgage (`lien_status`, not `release_matched`) on a parcel matched (`decisions` setting: auto) to a debtor with an unpaid claim, recorded before that claim (larger `lien_age_days`), showing a sign the balance is below the amount recorded: age at least `min_age_days` (setting, 3653) or at least `min_partial_releases` (setting, 1) partial releases (`mortgage_later_instrument` partial_release); `days_past_maturity` shown. Signs are columns; no balance is estimated (`seniors_likely_lower`). A later same-lender mortgage on an open mortgage's lot is not a column: the run states that fact only for released mortgages and carries no lender names to compare; over the search index, `open_mortgage_same_lender_prior` lists open mortgages with an earlier same-lender mortgage on the parcel |
 | Debtor is a plaintiff | `debtor_named_as_creditor` with role `creditor_of_record` on a court judgment of the run (its creditor, or its plaintiff where the court records only plaintiff and defendant), unsatisfied unless `include_released`, with the debtor's own unpaid claims (`debtor_is_plaintiff`; name only, every row a lead; cases with no judgment against a debtor of the run are not in its tables, `--show` lists them as `held_as_creditor`) |
 | Role holder of a debtor company owns parcels | a company debtor's registry entity (`debtor_companies`, `link_rules` setting: the two org-name rules, auto, not ambiguous unless `include_ambiguous`), its role holders in `roles` (setting: registered agent, member, manager, officer, director) and the parcels each owns by the run's `officer_owner` link (same person name at the filing address) and `owns` edge (`graph_edges`). Hub agents are left out: a name that is registered agent of more than `max_agent_entities` (setting, 10) entities of the run's registries (`agent_entities`, counted by name key) (`registered_agent_owns_parcels`) |
 | Unclaimed property of an inactive holder | not built: the unclaimed-property lists (`config/person_lists/`, category `unclaimed_property`) load the owner or payee only, never the holder as a party, and none of them reaches a match run's tables, so no holder can be looked up in a registry. Needs a source that loads the holder (CA SCO, OK and TX print HOLDER_NAME) and a run step that carries the list rows |
@@ -1031,5 +1111,6 @@ required (null selects nothing). Examples of the buyer's screens, written as sea
 | Lender sued the mortgagor | over the search index: an unreleased mortgage or deed of trust of `state` whose lender (`lender_roles`) has the name of a plaintiff on a later-filed court case of the state that names, as defendant, a party with the borrower's name (`borrower_roles`); organizations by `org_key`, others by name key with no name flag; the lender of record only (assignees not read); computed when the search runs, every row a `name_match_lead` citing mortgage, lender, borrower, case, plaintiff and defendant (`lender_sued_mortgagor`) |
 | Court renewal not recorded (or the reverse) | from `court_land.renewal_dates` (the lake rule rows, the `court_land` view `equity.rules.searches` adds): `court_only` when the court shows a renewal (`court_renewals > 0`), none is recorded (`land_renewals = 0`) and the judgment has a recorded judgment; `land_only` when a renewal is recorded and the court shows none. Dates, events, documents and `court_source_renewal_events` shown; a side with no date is none loaded, not none happened (`court_renewal_unrecorded`; `side` a setting) |
 | Court and land satisfaction dates differ | from `court_land.satisfaction_dates`: `court_only` (court satisfaction date, no recorded one), `land_only` (recorded, no court one) or `both` when both are dated and `abs(land_minus_court_days)` > `max_gap_days` (a setting, unset by default: then only the one-sided rows). `court_source_satisfied_events` shown (0: the court source loads no satisfactions); nothing says which side is right (`court_land_satisfaction_gap`; `side` a setting) |
+| Unusual links | nine searches over the search index that tie a debtor to someone the debt does not name (`two_debtors_co_own_parcel`, `co_borrower_not_on_debt`, `ucc_co_debtor_not_on_debt`, `grantee_at_debtor_company_address`, `debtor_companies_share_address`, `debtors_repeatedly_together`, `debtor_on_permit_for_others_land`, `garnishee_in_other_cases`, `debtor_company_sponsors_plan`): name or address leads, never liability; see `docs/unusual_links.md` |
 | Lead minimum | `people.open_claim_amount` ≥ $30,000 (a search setting, not stored; `lead_minimum`) |
 | Involuntary-bankruptcy inputs | `open_claim_count` ≥ N and `open_claim_amount` ≥ the 11 U.S.C. 303(b) amount, with judgment counts (`involuntary_bankruptcy_inputs`) |

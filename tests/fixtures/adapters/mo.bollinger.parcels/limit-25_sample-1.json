@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "add1": " ",
+   "add2": " ",
+   "book": "C0009",
+   "city": "PATTON",
+   "ownername": "TESTOWNER 21D6C2",
+   "page": "C0009",
+   "parcel": "03-07.0-26-00.0-00-10.00000",
+   "state": "MO",
+   "zip": "63662"
+  },
+  {
+   "FID": 2,
+   "add1": "TESTOWNER D8BAA6",
+   "add2": " ",
+   "book": "0404",
+   "city": "SEDGEWICKVILLE",
+   "ownername": "TESTOWNER DC5E03",
+   "page": "0378",
+   "parcel": "07-02.1-04-00.0-00-06.00000",
+   "state": "MO",
+   "zip": "63781"
+  },
+  {
+   "FID": 3,
+   "add1": "TESTOWNER 68582F",
+   "add2": " ",
+   "book": "0486",
+   "city": "SEDGEWICKVILLE",
+   "ownername": "TESTOWNER E02DE5",
+   "page": "0537",
+   "parcel": "07-02.1-03-00.0-00-08.02000",
+   "state": "MO",
+   "zip": "63781"
+  },
+  {
+   "FID": 4,
+   "add1": "TESTOWNER 54FD54",
+   "add2": " ",
+   "book": "0550",
+   "city": "PERRYVILLE",
+   "ownername": "TESTOWNER 4B9785",
+   "page": "2184",
+   "parcel": "11-02.0-09-00.0-00-13.00000",
+   "state": "MO",
+   "zip": "63775"
+  },
+  {
+   "FID": 5,
+   "add1": "TESTOWNER 263FA4",
+   "add2": " ",
+   "book": "S",
+   "city": "MARBLE HILL",
+   "ownername": "TESTOWNER 7CB11D",
+   "page": "1012",
+   "parcel": "11-02.0-10-00.0-00-21.01000",
+   "state": "MO",
+   "zip": "63764"
+  },
+  {
+   "FID": 6,
+   "add1": "TESTOWNER 2C0668",
+   "add2": " ",
+   "book": "0534",
+   "city": "MARBLE HILL",
+   "ownername": "TESTOWNER 958593",
+   "page": "0528",
+   "parcel": "11-03.2-07-00.0-00-08.01000",
+   "state": "MO",
+   "zip": "63764"
+  },
+  {
+   "FID": 7,
+   "add1": "TESTOWNER 1AA9FE",
+   "add2": " ",
+   "book": "0291",
+   "city": "MARBLE HILL",
+   "ownername": "TESTOWNER 8162B0",
+   "page": "0808",
+   "parcel": "06-07.0-25-00.0-00-02.03000",
+   "state": "MO",
+   "zip": "63764"
+  },
+  {
+   "FID": 8,
+   "add1": "TESTOWNER 90823C",
+   "add2": " ",
+   "book": "S",
+   "city": "GLEN ALLEN",
+   "ownername": "TESTOWNER 33F774",
+   "page": "1460",
+   "parcel": "20-03.0-08-00.0-00-02.01000",
+   "state": "MO",
+   "zip": "63751"
+  },
+  {
+   "FID": 9,
+   "add1": "TESTOWNER CCEA64",
+   "add2": " ",
+   "book": "0503",
+   "city": "MARQUAND",
+   "ownername": "TESTOWNER 866E33",
+   "page": "2000",
+   "parcel": "12-01.2-12-00.0-00-06.00000",
+   "state": "MO",
+   "zip": "63655"
+  },
+  {
+   "FID": 10,
+   "add1": "TESTOWNER 44C45E",
+   "add2": " ",
+   "book": "0538",
+   "city": "ST LOUIS",
+   "ownername": "TESTOWNER 6D041B CORP",
+   "page": "2731",
+   "parcel": "12-01.2-12-00.0-00-05.00000",
+   "state": "MO",
+   "zip": "63146"
+  },
+  {
+   "FID": 11,
+   "add1": "TESTOWNER B31E51",
+   "add2": " ",
+   "book": "0539",
+   "city": "MARBLE HILL",
+   "ownername": "TESTOWNER B0B303 INC",
+   "page": "1576",
+   "parcel": "14-06.0-23-00.0-00-09.03000",
+   "state": "MO",
+   "zip": "63764"
+  },
+  {
+   "FID": 12,
+   "add1": "TESTOWNER 5A4690",
+   "add2": " ",
+   "book": "0349",
+   "city": "GLEN ALLEN",
+   "ownername": "TESTOWNER 519638 INC",
+   "page": "0460",
+   "parcel": "13-06.0-13-00.0-00-07.00000",
+   "state": "MO",
+   "zip": "63751"
+  },
+  {
+   "FID": 13,
+   "add1": "TESTOWNER 4EEB1C",
+   "add2": " ",
+   "book": "0547",
+   "city": "GLEN ALLEN",
+   "ownername": "TESTOWNER 684A96",
+   "page": "2591",
+   "parcel": "13-04.0-18-00.0-00-02.03000",
+   "state": "MO",
+   "zip": "63751"
+  },
+  {
+   "FID": 14,
+   "add1": "TESTOWNER C87B96",
+   "add2": " ",
+   "book": "0494",
+   "city": "MILLINGTON",
+   "ownername": "TESTOWNER 0576C0",
+   "page": "0549",
+   "parcel": "13-05.0-15-00.0-00-02.00000",
+   "state": "TN",
+   "zip": "38053"
+  },
+  {
+   "FID": 15,
+   "add1": "TESTOWNER EB6DD4",
+   "add2": " ",
+   "book": "0522",
+   "city": "MARBLE HILL",
+   "ownername": "TESTOWNER E9BCC7",
+   "page": "0760",
+   "parcel": "13-06.0-13-00.0-00-01.00000",
+   "state": "MO",
+   "zip": "63764"
+  },
+  {
+   "FID": 16,
+   "add1": "TESTOWNER FA60EA",
+   "add2": " ",
+   "book": "S",
+   "city": "FREDERICKTOWN",
+   "ownername": "TESTOWNER 526891 LLC",
+   "page": "2334",
+   "parcel": "13-09.0-32-00.0-00-10.01000",
+   "state": "MO",
+   "zip": "63645"
+  },
+  {
+   "FID": 17,
+   "add1": "TESTOWNER BAEF96",
+   "add2": " ",
+   "book": "0520",
+   "city": "O'FALLON",
+   "ownername": "TESTOWNER 8ADADD",
+   "page": "0509",
+   "parcel": "13-06.0-14-00.0-00-01.00000",
+   "state": "MO",
+   "zip": "63366"
+  },
+  {
+   "FID": 18,
+   "add1": "TESTOWNER BAEF96",
+   "add2": " ",
+   "book": "0520",
+   "city": "O'FALLON",
+   "ownername": "TESTOWNER 8ADADD",
+   "page": "0509",
+   "parcel": "13-06.0-13-00.0-00-05.01000",
+   "state": "MO",
+   "zip": "63366"
+  },
+  {
+   "FID": 19,
+   "add1": "TESTOWNER 9D718A",
+   "add2": " ",
+   "book": "0545",
+   "city": "GLEN ALLEN",
+   "ownername": "TESTOWNER 6C0191",
+   "page": "1884",
+   "parcel": "13-06.0-13-00.0-00-01.01000",
+   "state": "MO",
+   "zip": "63751"
+  },
+  {
+   "FID": 20,
+   "add1": "TESTOWNER F23E8B",
+   "add2": " ",
+   "book": "0299",
+   "city": "BURFORDSVILLE",
+   "ownername": "TESTOWNER 3CAB33 INC",
+   "page": "0349",
+   "parcel": "13-06.0-14-00.0-00-03.00000",
+   "state": "MO",
+   "zip": "63739"
+  },
+  {
+   "FID": 21,
+   "add1": "TESTOWNER A48E89",
+   "add2": " ",
+   "book": "0529",
+   "city": "MARBLE HILL",
+   "ownername": "TESTOWNER A4420A",
+   "page": "2537",
+   "parcel": "13-05.0-15-00.0-00-01.00000",
+   "state": "MO",
+   "zip": "63764"
+  },
+  {
+   "FID": 22,
+   "add1": "TESTOWNER E2575C",
+   "add2": " ",
+   "book": "0541",
+   "city": "GLEN ALLEN",
+   "ownername": "TESTOWNER DE6588",
+   "page": "1293",
+   "parcel": "13-06.0-13-00.0-00-02.01000",
+   "state": "MO",
+   "zip": "63751"
+  },
+  {
+   "FID": 23,
+   "add1": "TESTOWNER 66F612",
+   "add2": " ",
+   "book": "0530",
+   "city": "GLEN ALLEN",
+   "ownername": "TESTOWNER 97EED8 LLC",
+   "page": "0783",
+   "parcel": "13-05.0-16-00.0-00-01.00000",
+   "state": "MO",
+   "zip": "63751"
+  },
+  {
+   "FID": 24,
+   "add1": "TESTOWNER 34402D",
+   "add2": " ",
+   "book": "0531",
+   "city": "GLEN ALLEN",
+   "ownername": "TESTOWNER 487812",
+   "page": "1136",
+   "parcel": "13-05.0-21-00.0-00-01.00000",
+   "state": "MO",
+   "zip": "63751"
+  },
+  {
+   "FID": 25,
+   "add1": "TESTOWNER 091DBD",
+   "add2": " ",
+   "book": "0551",
+   "city": "PATTON",
+   "ownername": "TESTOWNER EDBA4A",
+   "page": "2125",
+   "parcel": "03-07.0-35-01.0-01-01.00000",
+   "state": "MO",
+   "zip": "63662"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/TyNXxLVlxt6cnCY2/arcgis/rest/services/Dispatcher_Map_WFL1_update/FeatureServer/5",
+ "shapes": [
+  {
+   "centroid": [
+    -90.0267555,
+    37.513112
+   ]
+  },
+  {
+   "centroid": [
+    -89.9364186,
+    37.4883822
+   ]
+  },
+  {
+   "centroid": [
+    -89.9192469,
+    37.4908352
+   ]
+  },
+  {
+   "centroid": [
+    -90.05854,
+    37.3741274
+   ]
+  },
+  {
+   "centroid": [
+    -90.0428478,
+    37.3750367
+   ]
+  },
+  {
+   "centroid": [
+    -90.105028,
+    37.3740734
+   ]
+  },
+  {
+   "centroid": [
+    -89.999649,
+    37.4324695
+   ]
+  },
+  {
+   "centroid": [
+    -90.1970179,
+    37.2007211
+   ]
+  },
+  {
+   "centroid": [
+    -90.124657,
+    37.3741534
+   ]
+  },
+  {
+   "centroid": [
+    -90.1107921,
+    37.3750579
+   ]
+  },
+  {
+   "centroid": [
+    -90.0286093,
+    37.2534597
+   ]
+  },
+  {
+   "centroid": [
+    -90.1115384,
+    37.2739706
+   ]
+  },
+  {
+   "centroid": [
+    -90.2186642,
+    37.2687652
+   ]
+  },
+  {
+   "centroid": [
+    -90.1628064,
+    37.2747633
+   ]
+  },
+  {
+   "centroid": [
+    -90.1104396,
+    37.2766217
+   ]
+  },
+  {
+   "centroid": [
+    -90.2011143,
+    37.2257282
+   ]
+  },
+  {
+   "centroid": [
+    -90.1308042,
+    37.2783117
+   ]
+  },
+  {
+   "centroid": [
+    -90.1258535,
+    37.2753705
+   ]
+  },
+  {
+   "centroid": [
+    -90.1097363,
+    37.2787062
+   ]
+  },
+  {
+   "centroid": [
+    -90.1450818,
+    37.2756479
+   ]
+  },
+  {
+   "centroid": [
+    -90.1544566,
+    37.2762808
+   ]
+  },
+  {
+   "centroid": [
+    -90.1135342,
+    37.2794729
+   ]
+  },
+  {
+   "centroid": [
+    -90.1683869,
+    37.2719404
+   ]
+  },
+  {
+   "centroid": [
+    -90.1674555,
+    37.263577
+   ]
+  },
+  {
+   "centroid": [
+    -90.0129691,
+    37.5095072
+   ]
+  }
+ ],
+ "where": "1=1"
+}

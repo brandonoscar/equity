@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "amount_due": "3.85",
+   "parcel_number": "05-2644000",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 065780"
+  },
+  {
+   "amount_due": "253.13",
+   "parcel_number": "07-3047001",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 5579A9"
+  },
+  {
+   "amount_due": "715.83",
+   "parcel_number": "07-3263001",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 6C2E0D"
+  },
+  {
+   "amount_due": "9.94",
+   "parcel_number": "08-3812000",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER AC8032"
+  },
+  {
+   "amount_due": "507.18",
+   "parcel_number": "11-4979000",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER C44E1F"
+  },
+  {
+   "amount_due": ".09",
+   "parcel_number": "13-5591000",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER F39964"
+  },
+  {
+   "amount_due": "18.00",
+   "parcel_number": "15-5978000",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 432158"
+  },
+  {
+   "amount_due": "21.70",
+   "parcel_number": "15-5994000",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER C9FCE5"
+  },
+  {
+   "amount_due": "828.94",
+   "parcel_number": "17-6679000",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 96B686"
+  },
+  {
+   "amount_due": "667.70",
+   "parcel_number": "17-6690000",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 4DC2BC"
+  },
+  {
+   "amount_due": ".14",
+   "parcel_number": "17-6723001",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER E8A86E"
+  },
+  {
+   "amount_due": "590.70",
+   "parcel_number": "18-6864002",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER EC2317"
+  },
+  {
+   "amount_due": "2,094.05",
+   "parcel_number": "18-6899001",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER B6CCB1"
+  },
+  {
+   "amount_due": "43.29",
+   "parcel_number": "18-6905001",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 556215"
+  },
+  {
+   "amount_due": "210.56",
+   "parcel_number": "18-6915000",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER A55E99"
+  }
+ ],
+ "url": "https://cms8.revize.com/revize/normancounty/Documents%20Center/Department/Auditor-Treasurer/Delinquent%20Tax%20Listing%20version%201.pdf"
+}

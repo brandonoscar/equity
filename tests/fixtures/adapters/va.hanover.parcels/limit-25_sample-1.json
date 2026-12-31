@@ -1,0 +1,733 @@
+{
+ "attributes": [
+  {
+   "ADDRESS": "8550 TEST ST",
+   "APT": "",
+   "CITY": "Maidens",
+   "DEED_BOOK_NUMBER": "3047",
+   "DEED_BOOK_PAGE": "1653",
+   "GPIN": "6788-69-7729",
+   "IMPROVEMENTS_VALUE": 0,
+   "LAND_VALUE": 180500,
+   "MAIL_ADDRESS": "3074 TEST ST",
+   "MAIL_CITY": "MAIDENS",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23102",
+   "OBJECTID": 1,
+   "OWN_NAME1": "TESTOWNER 07CDBF LLC",
+   "STATE": "VA",
+   "ST_NAME": "TESTOWNER FA10F7",
+   "ST_PREFIX": "",
+   "ST_SUFFIX": "",
+   "ST_TYPE": "TESTOWNER E33DCD",
+   "ZIP": "23102",
+   "ZONING_LIST": "A-1"
+  },
+  {
+   "ADDRESS": "7069 TEST ST",
+   "APT": "",
+   "CITY": "Maidens",
+   "DEED_BOOK_NUMBER": "3449",
+   "DEED_BOOK_PAGE": "3442",
+   "GPIN": "6788-79-2653",
+   "IMPROVEMENTS_VALUE": 615900,
+   "LAND_VALUE": 182200,
+   "MAIL_ADDRESS": "7386 TEST ST",
+   "MAIL_CITY": "MAIDENS",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23102",
+   "OBJECTID": 2,
+   "OWN_NAME1": "TESTOWNER 11FD0B",
+   "STATE": "VA",
+   "ST_NAME": "TESTOWNER FA10F7",
+   "ST_PREFIX": "",
+   "ST_SUFFIX": "",
+   "ST_TYPE": "TESTOWNER E33DCD",
+   "ZIP": "23102",
+   "ZONING_LIST": "A-1"
+  },
+  {
+   "ADDRESS": "5476 TEST ST",
+   "APT": "",
+   "CITY": "Maidens",
+   "DEED_BOOK_NUMBER": "2848",
+   "DEED_BOOK_PAGE": "28",
+   "GPIN": "6788-79-7531",
+   "IMPROVEMENTS_VALUE": 650400,
+   "LAND_VALUE": 182200,
+   "MAIL_ADDRESS": "4475 TEST ST",
+   "MAIL_CITY": "MAIDENS",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23102",
+   "OBJECTID": 3,
+   "OWN_NAME1": "TESTOWNER D9908C",
+   "STATE": "VA",
+   "ST_NAME": "TESTOWNER FA10F7",
+   "ST_PREFIX": "",
+   "ST_SUFFIX": "",
+   "ST_TYPE": "TESTOWNER E33DCD",
+   "ZIP": "23102",
+   "ZONING_LIST": "A-1"
+  },
+  {
+   "ADDRESS": null,
+   "APT": null,
+   "CITY": null,
+   "DEED_BOOK_NUMBER": "95",
+   "DEED_BOOK_PAGE": "1274",
+   "GPIN": "6788-88-5516",
+   "IMPROVEMENTS_VALUE": 0,
+   "LAND_VALUE": 234700,
+   "MAIL_ADDRESS": "2810 TEST ST",
+   "MAIL_CITY": "OILVILLE",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23129",
+   "OBJECTID": 4,
+   "OWN_NAME1": "TESTOWNER 02C3F1",
+   "STATE": null,
+   "ST_NAME": null,
+   "ST_PREFIX": null,
+   "ST_SUFFIX": null,
+   "ST_TYPE": null,
+   "ZIP": null,
+   "ZONING_LIST": "A-1"
+  },
+  {
+   "ADDRESS": "4425 TEST ST",
+   "APT": "",
+   "CITY": "Oilville",
+   "DEED_BOOK_NUMBER": "261",
+   "DEED_BOOK_PAGE": "277",
+   "GPIN": "6788-89-5474",
+   "IMPROVEMENTS_VALUE": 117200,
+   "LAND_VALUE": 109500,
+   "MAIL_ADDRESS": "5791 TEST ST",
+   "MAIL_CITY": "OILVILLE",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23129-0000",
+   "OBJECTID": 5,
+   "OWN_NAME1": "TESTOWNER CF8880",
+   "STATE": "VA",
+   "ST_NAME": "TESTOWNER FA10F7",
+   "ST_PREFIX": "",
+   "ST_SUFFIX": "",
+   "ST_TYPE": "TESTOWNER E33DCD",
+   "ZIP": "23129",
+   "ZONING_LIST": "A-1"
+  },
+  {
+   "ADDRESS": "2534 TEST ST",
+   "APT": "",
+   "CITY": "Oilville",
+   "DEED_BOOK_NUMBER": "3360",
+   "DEED_BOOK_PAGE": "1075",
+   "GPIN": "6788-89-8493",
+   "IMPROVEMENTS_VALUE": 1172100,
+   "LAND_VALUE": 142400,
+   "MAIL_ADDRESS": "9080 TEST ST",
+   "MAIL_CITY": "OILVILLE",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23129",
+   "OBJECTID": 6,
+   "OWN_NAME1": "TESTOWNER D9B04B",
+   "STATE": "VA",
+   "ST_NAME": "TESTOWNER C2EE92",
+   "ST_PREFIX": "",
+   "ST_SUFFIX": "",
+   "ST_TYPE": "TESTOWNER 0B6062",
+   "ZIP": "23129",
+   "ZONING_LIST": "AR-6"
+  },
+  {
+   "ADDRESS": "4814 TEST ST",
+   "APT": "",
+   "CITY": "Oilville",
+   "DEED_BOOK_NUMBER": "3242",
+   "DEED_BOOK_PAGE": "1163",
+   "GPIN": "6788-89-9965",
+   "IMPROVEMENTS_VALUE": 431500,
+   "LAND_VALUE": 146500,
+   "MAIL_ADDRESS": "166 TEST ST",
+   "MAIL_CITY": "OILVILLE",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23129",
+   "OBJECTID": 7,
+   "OWN_NAME1": "TESTOWNER 799488",
+   "STATE": "VA",
+   "ST_NAME": "TESTOWNER C2EE92",
+   "ST_PREFIX": "",
+   "ST_SUFFIX": "",
+   "ST_TYPE": "TESTOWNER 0B6062",
+   "ZIP": "23129",
+   "ZONING_LIST": "AR-6"
+  },
+  {
+   "ADDRESS": "8693 TEST ST",
+   "APT": "",
+   "CITY": "Oilville",
+   "DEED_BOOK_NUMBER": "2414",
+   "DEED_BOOK_PAGE": "97",
+   "GPIN": "6788-98-1780",
+   "IMPROVEMENTS_VALUE": 209500,
+   "LAND_VALUE": 109500,
+   "MAIL_ADDRESS": "4077 TEST ST",
+   "MAIL_CITY": "OILVILLE",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23129",
+   "OBJECTID": 8,
+   "OWN_NAME1": "TESTOWNER 45F0C7",
+   "STATE": "VA",
+   "ST_NAME": "TESTOWNER FA10F7",
+   "ST_PREFIX": "",
+   "ST_SUFFIX": "",
+   "ST_TYPE": "TESTOWNER E33DCD",
+   "ZIP": "23129",
+   "ZONING_LIST": "See Map"
+  },
+  {
+   "ADDRESS": "4364 TEST ST",
+   "APT": "",
+   "CITY": "Oilville",
+   "DEED_BOOK_NUMBER": "3302",
+   "DEED_BOOK_PAGE": "2882",
+   "GPIN": "6788-98-6740",
+   "IMPROVEMENTS_VALUE": 127600,
+   "LAND_VALUE": 283000,
+   "MAIL_ADDRESS": "4789 TEST ST",
+   "MAIL_CITY": "MANAKIN SABOT",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23103",
+   "OBJECTID": 9,
+   "OWN_NAME1": "TESTOWNER 891B68",
+   "STATE": "VA",
+   "ST_NAME": "TESTOWNER FA10F7",
+   "ST_PREFIX": "",
+   "ST_SUFFIX": "",
+   "ST_TYPE": "TESTOWNER E33DCD",
+   "ZIP": "23129",
+   "ZONING_LIST": "See Map"
+  },
+  {
+   "ADDRESS": "8001 TEST ST",
+   "APT": "",
+   "CITY": "Oilville",
+   "DEED_BOOK_NUMBER": "3021",
+   "DEED_BOOK_PAGE": "896",
+   "GPIN": "6788-99-1029",
+   "IMPROVEMENTS_VALUE": 912900,
+   "LAND_VALUE": 146600,
+   "MAIL_ADDRESS": "557 TEST ST",
+   "MAIL_CITY": "OILVILLE",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23129",
+   "OBJECTID": 10,
+   "OWN_NAME1": "TESTOWNER B97B04",
+   "STATE": "VA",
+   "ST_NAME": "TESTOWNER C2EE92",
+   "ST_PREFIX": "",
+   "ST_SUFFIX": "",
+   "ST_TYPE": "TESTOWNER 0B6062",
+   "ZIP": "23129",
+   "ZONING_LIST": "AR-6"
+  },
+  {
+   "ADDRESS": "5143 TEST ST",
+   "APT": "",
+   "CITY": "Oilville",
+   "DEED_BOOK_NUMBER": "3418",
+   "DEED_BOOK_PAGE": "2438",
+   "GPIN": "6788-99-4797",
+   "IMPROVEMENTS_VALUE": 639100,
+   "LAND_VALUE": 160200,
+   "MAIL_ADDRESS": "8529 TEST ST",
+   "MAIL_CITY": "OILVILLE",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23129",
+   "OBJECTID": 11,
+   "OWN_NAME1": "TESTOWNER 531717",
+   "STATE": "VA",
+   "ST_NAME": "TESTOWNER C2EE92",
+   "ST_PREFIX": "",
+   "ST_SUFFIX": "",
+   "ST_TYPE": "TESTOWNER 0B6062",
+   "ZIP": "23129",
+   "ZONING_LIST": "See Map"
+  },
+  {
+   "ADDRESS": null,
+   "APT": null,
+   "CITY": null,
+   "DEED_BOOK_NUMBER": "3157",
+   "DEED_BOOK_PAGE": "3374",
+   "GPIN": "6789-60-6833",
+   "IMPROVEMENTS_VALUE": 0,
+   "LAND_VALUE": 179700,
+   "MAIL_ADDRESS": "5126 TEST ST",
+   "MAIL_CITY": "MAIDENS",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23102",
+   "OBJECTID": 12,
+   "OWN_NAME1": "TESTOWNER 54A41A",
+   "STATE": null,
+   "ST_NAME": null,
+   "ST_PREFIX": null,
+   "ST_SUFFIX": null,
+   "ST_TYPE": null,
+   "ZIP": null,
+   "ZONING_LIST": "A-1"
+  },
+  {
+   "ADDRESS": "965 TEST ST",
+   "APT": "",
+   "CITY": "Maidens",
+   "DEED_BOOK_NUMBER": "3289",
+   "DEED_BOOK_PAGE": "379",
+   "GPIN": "6789-60-9784",
+   "IMPROVEMENTS_VALUE": 466300,
+   "LAND_VALUE": 179600,
+   "MAIL_ADDRESS": "2702 TEST ST",
+   "MAIL_CITY": "MAIDENS",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23102",
+   "OBJECTID": 13,
+   "OWN_NAME1": "TESTOWNER 603077",
+   "STATE": "VA",
+   "ST_NAME": "TESTOWNER FA10F7",
+   "ST_PREFIX": "",
+   "ST_SUFFIX": "",
+   "ST_TYPE": "TESTOWNER E33DCD",
+   "ZIP": "23102",
+   "ZONING_LIST": "A-1"
+  },
+  {
+   "ADDRESS": null,
+   "APT": null,
+   "CITY": null,
+   "DEED_BOOK_NUMBER": "910",
+   "DEED_BOOK_PAGE": "614",
+   "GPIN": "6789-61-6464",
+   "IMPROVEMENTS_VALUE": 0,
+   "LAND_VALUE": 4300,
+   "MAIL_ADDRESS": "7028 TEST ST",
+   "MAIL_CITY": "MAIDENS",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23102-0000",
+   "OBJECTID": 14,
+   "OWN_NAME1": "TESTOWNER FC7843",
+   "STATE": null,
+   "ST_NAME": null,
+   "ST_PREFIX": null,
+   "ST_SUFFIX": null,
+   "ST_TYPE": null,
+   "ZIP": null,
+   "ZONING_LIST": "A-1"
+  },
+  {
+   "ADDRESS": "3384 TEST ST",
+   "APT": "",
+   "CITY": "Maidens",
+   "DEED_BOOK_NUMBER": "3061",
+   "DEED_BOOK_PAGE": "2065",
+   "GPIN": "6789-70-3659",
+   "IMPROVEMENTS_VALUE": 356900,
+   "LAND_VALUE": 178800,
+   "MAIL_ADDRESS": "5817 TEST ST",
+   "MAIL_CITY": "MAIDENS",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23102-0000",
+   "OBJECTID": 15,
+   "OWN_NAME1": "TESTOWNER C82C24",
+   "STATE": "VA",
+   "ST_NAME": "TESTOWNER FA10F7",
+   "ST_PREFIX": "",
+   "ST_SUFFIX": "",
+   "ST_TYPE": "TESTOWNER E33DCD",
+   "ZIP": "23102",
+   "ZONING_LIST": "A-1"
+  },
+  {
+   "ADDRESS": "2788 TEST ST",
+   "APT": "",
+   "CITY": "Maidens",
+   "DEED_BOOK_NUMBER": "3063",
+   "DEED_BOOK_PAGE": "1683",
+   "GPIN": "6789-70-6499",
+   "IMPROVEMENTS_VALUE": 561200,
+   "LAND_VALUE": 179100,
+   "MAIL_ADDRESS": "5672 TEST ST",
+   "MAIL_CITY": "MAIDENS",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23102",
+   "OBJECTID": 16,
+   "OWN_NAME1": "TESTOWNER E6ABFD",
+   "STATE": "VA",
+   "ST_NAME": "TESTOWNER FA10F7",
+   "ST_PREFIX": "",
+   "ST_SUFFIX": "",
+   "ST_TYPE": "TESTOWNER E33DCD",
+   "ZIP": "23102",
+   "ZONING_LIST": "A-1"
+  },
+  {
+   "ADDRESS": "7477 TEST ST",
+   "APT": "",
+   "CITY": "Maidens",
+   "DEED_BOOK_NUMBER": "879",
+   "DEED_BOOK_PAGE": "777",
+   "GPIN": "6789-71-0909",
+   "IMPROVEMENTS_VALUE": 409500,
+   "LAND_VALUE": 178700,
+   "MAIL_ADDRESS": "6250 TEST ST",
+   "MAIL_CITY": "MAIDENS",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23102-2045",
+   "OBJECTID": 17,
+   "OWN_NAME1": "TESTOWNER 8B3755",
+   "STATE": "VA",
+   "ST_NAME": "TESTOWNER F8465C",
+   "ST_PREFIX": "",
+   "ST_SUFFIX": "",
+   "ST_TYPE": "TESTOWNER C67A96",
+   "ZIP": "23102",
+   "ZONING_LIST": "A-1"
+  },
+  {
+   "ADDRESS": "3882 TEST ST",
+   "APT": "",
+   "CITY": "Maidens",
+   "DEED_BOOK_NUMBER": "1567",
+   "DEED_BOOK_PAGE": "840",
+   "GPIN": "6789-71-3797",
+   "IMPROVEMENTS_VALUE": 400200,
+   "LAND_VALUE": 178700,
+   "MAIL_ADDRESS": "5208 TEST ST",
+   "MAIL_CITY": "MAIDENS",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23102",
+   "OBJECTID": 18,
+   "OWN_NAME1": "TESTOWNER 52E834",
+   "STATE": "VA",
+   "ST_NAME": "TESTOWNER F8465C",
+   "ST_PREFIX": "",
+   "ST_SUFFIX": "",
+   "ST_TYPE": "TESTOWNER C67A96",
+   "ZIP": "23102",
+   "ZONING_LIST": "A-1"
+  },
+  {
+   "ADDRESS": "727 TEST ST",
+   "APT": "",
+   "CITY": "Maidens",
+   "DEED_BOOK_NUMBER": "644",
+   "DEED_BOOK_PAGE": "171",
+   "GPIN": "6789-71-8442",
+   "IMPROVEMENTS_VALUE": 347200,
+   "LAND_VALUE": 179400,
+   "MAIL_ADDRESS": "7714 TEST ST",
+   "MAIL_CITY": "MAIDENS",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23102-0000",
+   "OBJECTID": 19,
+   "OWN_NAME1": "TESTOWNER D86726",
+   "STATE": "VA",
+   "ST_NAME": "TESTOWNER F8465C",
+   "ST_PREFIX": "",
+   "ST_SUFFIX": "",
+   "ST_TYPE": "TESTOWNER C67A96",
+   "ZIP": "23102",
+   "ZONING_LIST": "A-1"
+  },
+  {
+   "ADDRESS": "5904 TEST ST",
+   "APT": "",
+   "CITY": "Maidens",
+   "DEED_BOOK_NUMBER": "709",
+   "DEED_BOOK_PAGE": "108",
+   "GPIN": "6789-72-3966",
+   "IMPROVEMENTS_VALUE": 652400,
+   "LAND_VALUE": 178700,
+   "MAIL_ADDRESS": "7655 TEST ST",
+   "MAIL_CITY": "MAIDENS",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23102",
+   "OBJECTID": 20,
+   "OWN_NAME1": "TESTOWNER EDDB26",
+   "STATE": "VA",
+   "ST_NAME": "TESTOWNER F8465C",
+   "ST_PREFIX": "",
+   "ST_SUFFIX": "",
+   "ST_TYPE": "TESTOWNER C67A96",
+   "ZIP": "23102",
+   "ZONING_LIST": "A-1"
+  },
+  {
+   "ADDRESS": "277 TEST ST",
+   "APT": "",
+   "CITY": "Maidens",
+   "DEED_BOOK_NUMBER": "2928",
+   "DEED_BOOK_PAGE": "843",
+   "GPIN": "6789-72-7662",
+   "IMPROVEMENTS_VALUE": 736100,
+   "LAND_VALUE": 178700,
+   "MAIL_ADDRESS": "6417 TEST ST",
+   "MAIL_CITY": "MAIDENS",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23102",
+   "OBJECTID": 21,
+   "OWN_NAME1": "TESTOWNER 57AE15",
+   "STATE": "VA",
+   "ST_NAME": "TESTOWNER F8465C",
+   "ST_PREFIX": "",
+   "ST_SUFFIX": "",
+   "ST_TYPE": "TESTOWNER C67A96",
+   "ZIP": "23102",
+   "ZONING_LIST": "A-1"
+  },
+  {
+   "ADDRESS": "6388 TEST ST",
+   "APT": "",
+   "CITY": "Maidens",
+   "DEED_BOOK_NUMBER": "3179",
+   "DEED_BOOK_PAGE": "2663",
+   "GPIN": "6789-73-8764",
+   "IMPROVEMENTS_VALUE": 256900,
+   "LAND_VALUE": 127300,
+   "MAIL_ADDRESS": "3492 TEST ST",
+   "MAIL_CITY": "MAIDENS",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23102",
+   "OBJECTID": 22,
+   "OWN_NAME1": "TESTOWNER 9766E2",
+   "STATE": "VA",
+   "ST_NAME": "TESTOWNER 7205B4",
+   "ST_PREFIX": "",
+   "ST_SUFFIX": "",
+   "ST_TYPE": "TESTOWNER E33DCD",
+   "ZIP": "23102",
+   "ZONING_LIST": "A-1"
+  },
+  {
+   "ADDRESS": "3790 TEST ST",
+   "APT": "",
+   "CITY": "Maidens",
+   "DEED_BOOK_NUMBER": "2795",
+   "DEED_BOOK_PAGE": "642",
+   "GPIN": "6789-74-7128",
+   "IMPROVEMENTS_VALUE": 411700,
+   "LAND_VALUE": 102300,
+   "MAIL_ADDRESS": "5081 TEST ST",
+   "MAIL_CITY": "MAIDENS",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23102",
+   "OBJECTID": 23,
+   "OWN_NAME1": "TESTOWNER A93E56",
+   "STATE": "VA",
+   "ST_NAME": "TESTOWNER 7205B4",
+   "ST_PREFIX": "",
+   "ST_SUFFIX": "",
+   "ST_TYPE": "TESTOWNER E33DCD",
+   "ZIP": "23102",
+   "ZONING_LIST": "A-1"
+  },
+  {
+   "ADDRESS": null,
+   "APT": null,
+   "CITY": null,
+   "DEED_BOOK_NUMBER": "2814",
+   "DEED_BOOK_PAGE": "387",
+   "GPIN": "6789-74-7388",
+   "IMPROVEMENTS_VALUE": 0,
+   "LAND_VALUE": 5200,
+   "MAIL_ADDRESS": "8897 TEST ST",
+   "MAIL_CITY": "MAIDENS",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23102",
+   "OBJECTID": 24,
+   "OWN_NAME1": "TESTOWNER 356A46",
+   "STATE": null,
+   "ST_NAME": null,
+   "ST_PREFIX": null,
+   "ST_SUFFIX": null,
+   "ST_TYPE": null,
+   "ZIP": null,
+   "ZONING_LIST": "A-1"
+  },
+  {
+   "ADDRESS": null,
+   "APT": null,
+   "CITY": null,
+   "DEED_BOOK_NUMBER": "3434",
+   "DEED_BOOK_PAGE": "3080",
+   "GPIN": "6789-74-7502",
+   "IMPROVEMENTS_VALUE": 0,
+   "LAND_VALUE": 106000,
+   "MAIL_ADDRESS": "8396 TEST ST",
+   "MAIL_CITY": "MAIDENS",
+   "MAIL_STATE": "VA",
+   "MAIL_ZIP": "23102",
+   "OBJECTID": 25,
+   "OWN_NAME1": "TESTOWNER 10B813",
+   "STATE": null,
+   "ST_NAME": null,
+   "ST_PREFIX": null,
+   "ST_SUFFIX": null,
+   "ST_TYPE": null,
+   "ZIP": null,
+   "ZONING_LIST": "A-1"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/sKZWgJlU6SekCzQV/arcgis/rest/services/Hanover_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -77.7954727,
+    37.7294027
+   ]
+  },
+  {
+   "centroid": [
+    -77.7934347,
+    37.7285828
+   ]
+  },
+  {
+   "centroid": [
+    -77.7917522,
+    37.7281273
+   ]
+  },
+  {
+   "centroid": [
+    -77.7891264,
+    37.7257044
+   ]
+  },
+  {
+   "centroid": [
+    -77.7889028,
+    37.7281349
+   ]
+  },
+  {
+   "centroid": [
+    -77.7879861,
+    37.7282186
+   ]
+  },
+  {
+   "centroid": [
+    -77.7875837,
+    37.7296076
+   ]
+  },
+  {
+   "centroid": [
+    -77.7868274,
+    37.7261929
+   ]
+  },
+  {
+   "centroid": [
+    -77.7856917,
+    37.7262561
+   ]
+  },
+  {
+   "centroid": [
+    -77.7871595,
+    37.7272915
+   ]
+  },
+  {
+   "centroid": [
+    -77.7857921,
+    37.7289245
+   ]
+  },
+  {
+   "centroid": [
+    -77.7955826,
+    37.7319779
+   ]
+  },
+  {
+   "centroid": [
+    -77.7943819,
+    37.7317313
+   ]
+  },
+  {
+   "centroid": [
+    -77.7954693,
+    37.7336519
+   ]
+  },
+  {
+   "centroid": [
+    -77.7931034,
+    37.7315903
+   ]
+  },
+  {
+   "centroid": [
+    -77.7919062,
+    37.7310356
+   ]
+  },
+  {
+   "centroid": [
+    -77.7942727,
+    37.735157
+   ]
+  },
+  {
+   "centroid": [
+    -77.7929283,
+    37.7345464
+   ]
+  },
+  {
+   "centroid": [
+    -77.7913834,
+    37.7335882
+   ]
+  },
+  {
+   "centroid": [
+    -77.7930118,
+    37.7377994
+   ]
+  },
+  {
+   "centroid": [
+    -77.7916252,
+    37.7368711
+   ]
+  },
+  {
+   "centroid": [
+    -77.7917996,
+    37.7391582
+   ]
+  },
+  {
+   "centroid": [
+    -77.7919976,
+    37.7409823
+   ]
+  },
+  {
+   "centroid": [
+    -77.79156,
+    37.7414971
+   ]
+  },
+  {
+   "centroid": [
+    -77.791915,
+    37.7419496
+   ]
+  }
+ ],
+ "where": "1=1"
+}

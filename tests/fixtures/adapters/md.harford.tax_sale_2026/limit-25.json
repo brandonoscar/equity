@@ -1,0 +1,205 @@
+{
+ "rows": [
+  {
+   "account": "03005275",
+   "ad_no": "12",
+   "bid_amount": "592,116.00",
+   "certificate_holder": "TESTOWNER 36F719",
+   "owner": "TESTOWNER B1E6CE LLC",
+   "situs": "TESTOWNER 394CDC"
+  },
+  {
+   "account": "01104829",
+   "ad_no": "16",
+   "bid_amount": "71,652.00",
+   "certificate_holder": "TESTOWNER 36F719",
+   "owner": "TESTOWNER F107EC",
+   "situs": "TESTOWNER 29E2ED"
+  },
+  {
+   "account": "03401489",
+   "ad_no": "17",
+   "bid_amount": "45,003.00",
+   "certificate_holder": "TESTOWNER 540AE9",
+   "owner": "TESTOWNER 6C10F9 LLC",
+   "situs": "TESTOWNER 783CC8"
+  },
+  {
+   "account": "06025072",
+   "ad_no": "19",
+   "bid_amount": "3,000.00",
+   "certificate_holder": "TESTOWNER 2C6D6D LLC",
+   "owner": "TESTOWNER 1CA88A LLC",
+   "situs": "TESTOWNER 766915"
+  },
+  {
+   "account": "06001653",
+   "ad_no": "21",
+   "bid_amount": "6,345.00",
+   "certificate_holder": "TESTOWNER 540AE9",
+   "owner": "TESTOWNER 6E37F6 LLC",
+   "situs": "TESTOWNER E04E61"
+  },
+  {
+   "account": "06007856",
+   "ad_no": "22",
+   "bid_amount": "6,345.00",
+   "certificate_holder": "TESTOWNER 540AE9",
+   "owner": "TESTOWNER 6E37F6 LLC",
+   "situs": "TESTOWNER 378F0D"
+  },
+  {
+   "account": "01133551",
+   "ad_no": "27",
+   "bid_amount": "156,982.36",
+   "certificate_holder": "TESTOWNER 36F719",
+   "owner": "TESTOWNER F55B8B LLC",
+   "situs": "TESTOWNER 2CC4DF"
+  },
+  {
+   "account": "03001393",
+   "ad_no": "28",
+   "bid_amount": "37,100.00",
+   "certificate_holder": "TESTOWNER 270917 LLC",
+   "owner": "TESTOWNER 83F397 LLC",
+   "situs": "TESTOWNER 26F6B0"
+  },
+  {
+   "account": "01149334",
+   "ad_no": "29",
+   "bid_amount": "156,528.00",
+   "certificate_holder": "TESTOWNER 270917 LLC",
+   "owner": "TESTOWNER C0F9A1 LLC",
+   "situs": "TESTOWNER 70664B"
+  },
+  {
+   "account": "06081738",
+   "ad_no": "36",
+   "bid_amount": "682,830.00",
+   "certificate_holder": "TESTOWNER 270917 LLC",
+   "owner": "TESTOWNER 6930FB LLC",
+   "situs": "TESTOWNER CB3028"
+  },
+  {
+   "account": "03230848",
+   "ad_no": "37",
+   "bid_amount": "48,678.00",
+   "certificate_holder": "TESTOWNER 645F46 LLC",
+   "owner": "TESTOWNER 1C726E LLC",
+   "situs": "TESTOWNER 1C7B59"
+  },
+  {
+   "account": "05020646",
+   "ad_no": "38",
+   "bid_amount": "25,000.00",
+   "certificate_holder": "TESTOWNER 2C6D6D LLC",
+   "owner": "TESTOWNER 611DE3 LLC",
+   "situs": "TESTOWNER 018129"
+  },
+  {
+   "account": "02038609",
+   "ad_no": "42",
+   "bid_amount": "120,960.00",
+   "certificate_holder": "TESTOWNER 377A71 LLC",
+   "owner": "TESTOWNER 5580B1 LLC",
+   "situs": "TESTOWNER 536FC8"
+  },
+  {
+   "account": "04059263",
+   "ad_no": "43",
+   "bid_amount": "57,858.58",
+   "certificate_holder": "TESTOWNER 1A5764 LLC",
+   "owner": "TESTOWNER 2A788F LLC",
+   "situs": "TESTOWNER 3C4385"
+  },
+  {
+   "account": "01299034",
+   "ad_no": "45",
+   "bid_amount": "248,348.00",
+   "certificate_holder": "TESTOWNER 270917 LLC",
+   "owner": "TESTOWNER BBA759 LLC",
+   "situs": "TESTOWNER 04F930"
+  },
+  {
+   "account": "02398711",
+   "ad_no": "47",
+   "bid_amount": "17,500.00",
+   "certificate_holder": "TESTOWNER 58C810 LLC",
+   "owner": "TESTOWNER 5AC539",
+   "situs": "TESTOWNER 5F039C"
+  },
+  {
+   "account": "05046815",
+   "ad_no": "51",
+   "bid_amount": "200,000.00",
+   "certificate_holder": "TESTOWNER 8172AB",
+   "owner": "TESTOWNER 7EE6B9 LLC",
+   "situs": "TESTOWNER 79AF06"
+  },
+  {
+   "account": "02020637",
+   "ad_no": "53",
+   "bid_amount": "25,000.00",
+   "certificate_holder": "TESTOWNER 2C6D6D LLC",
+   "owner": "TESTOWNER 7631C3 LLC",
+   "situs": "TESTOWNER 5DAFE4"
+  },
+  {
+   "account": "02002132",
+   "ad_no": "61",
+   "bid_amount": "89,530.00",
+   "certificate_holder": "TESTOWNER 59F91D LLC",
+   "owner": "TESTOWNER 96B8AF",
+   "situs": "TESTOWNER 06859C"
+  },
+  {
+   "account": "01402986",
+   "ad_no": "64",
+   "bid_amount": "25,000.00",
+   "certificate_holder": "TESTOWNER 2C6D6D LLC",
+   "owner": "TESTOWNER BDA5DF",
+   "situs": "TESTOWNER C76CE7"
+  },
+  {
+   "account": "06081495",
+   "ad_no": "67",
+   "bid_amount": "410.00",
+   "certificate_holder": "TESTOWNER 540AE9",
+   "owner": "TESTOWNER E9BC23 INC",
+   "situs": "TESTOWNER 298466"
+  },
+  {
+   "account": "06081509",
+   "ad_no": "68",
+   "bid_amount": "5,000.00",
+   "certificate_holder": "TESTOWNER 540AE9",
+   "owner": "TESTOWNER E54E4C LLC",
+   "situs": "TESTOWNER 4FE1B1"
+  },
+  {
+   "account": "06081487",
+   "ad_no": "69",
+   "bid_amount": "5,000.00",
+   "certificate_holder": "TESTOWNER 540AE9",
+   "owner": "TESTOWNER E54E4C LLC",
+   "situs": "TESTOWNER 55A40C"
+  },
+  {
+   "account": "06035418",
+   "ad_no": "71",
+   "bid_amount": "324.59",
+   "certificate_holder": "TESTOWNER 645F46 LLC",
+   "owner": "TESTOWNER 3451A4",
+   "situs": "TESTOWNER E0C82D"
+  },
+  {
+   "account": "03401490",
+   "ad_no": "72",
+   "bid_amount": "117,918.35",
+   "certificate_holder": "TESTOWNER D28FF6 LP",
+   "owner": "TESTOWNER 3C5021",
+   "situs": "TESTOWNER 0F8E2E"
+  }
+ ],
+ "url": "https://www.harfordcountymd.gov/DocumentCenter/View/39099"
+}

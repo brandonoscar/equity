@@ -1,0 +1,41 @@
+{
+ "rows": [
+  {
+   "amount_due": "2,672.99",
+   "list_as_of": "2026-12-23",
+   "map_number": "18A0710 556",
+   "name": "TESTOWNER 07767F"
+  },
+  {
+   "amount_due": "2,279.37",
+   "list_as_of": "2026-12-23",
+   "map_number": "87B 2 4 139",
+   "name": "TESTOWNER 5F3804"
+  },
+  {
+   "amount_due": "11.76",
+   "list_as_of": "2026-12-23",
+   "map_number": "58A03 H15 18",
+   "name": "TESTOWNER ED3FCC"
+  },
+  {
+   "amount_due": "1,338.57",
+   "list_as_of": "2026-12-23",
+   "map_number": "54N 2 7 101",
+   "name": "TESTOWNER ED3FCC"
+  },
+  {
+   "amount_due": "9,031.97",
+   "list_as_of": "2026-12-23",
+   "map_number": "49B02 125 76",
+   "name": "TESTOWNER F1CE24"
+  },
+  {
+   "amount_due": "9,031.97",
+   "list_as_of": "2026-12-23",
+   "map_number": "49B02 125 77",
+   "name": "TESTOWNER F1CE24"
+  }
+ ],
+ "url": "https://frdnet.fcva.us/REDLQTAXES.pdf"
+}

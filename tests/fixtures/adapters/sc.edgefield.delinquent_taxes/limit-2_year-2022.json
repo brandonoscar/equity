@@ -1,0 +1,51 @@
+{
+ "rows": [
+  {
+   "amount_due": "568.71",
+   "bill": "2022-000132223",
+   "cost": "92.00",
+   "description": "TESTOWNER 5D5246",
+   "issue_date": "2022-09-21",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "145-00-04-024-100",
+   "market_value": "15004",
+   "notice": "000132223",
+   "owner": "TESTOWNER 36427F",
+   "penalty": "62.18",
+   "property_address": "",
+   "status": "Unpaid",
+   "tax_id": "",
+   "tax_year": "2022"
+  },
+  {
+   "amount_due": "404.02",
+   "bill": "2022-000135223",
+   "cost": "92.00",
+   "description": "TESTOWNER 53A454",
+   "issue_date": "2022-09-21",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "145-10-00-020-001",
+   "market_value": "8090",
+   "notice": "000135223",
+   "owner": "TESTOWNER 5CBD10",
+   "penalty": "40.70",
+   "property_address": "",
+   "status": "Unpaid",
+   "tax_id": "",
+   "tax_year": "2022"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "year": "2022"
+ },
+ "url": "https://edgefieldcountysc.qpaybill.com"
+}

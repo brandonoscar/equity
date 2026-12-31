@@ -1,0 +1,48 @@
+source_id: mn.morrison.delinquent_taxes
+state: MN
+county_fips: "27097"   # Morrison County (Little Falls)
+# Morrison County Auditor-Treasurer 'Current Delinquent list', a Delinquent Counter Report the
+# county replaces each month (this one posted December 1, 2026, with interest figured to December
+# 31): every real property parcel with unpaid prior-year taxes, its primary owner, property
+# address, homestead class and, per year, tax, penalty, interest, fees and total owed. The amount
+# is the parcel's total over all years. '**COJ**' marks a confession of judgment (a payment plan,
+# Minn. Stat. 279.37): kept in the raw row. A parcel that drops off the next list was paid.
+# Dated by the day it is read. Debt kind: tax_delinquency.
+api: pdf
+pdf_engine: pdfminer
+url: https://morrisoncountymn.gov/DocumentCenter/View/1204
+header: (every line)
+pdf_blocks:
+  start: '^ *[0-9]{2}\.[0-9]{4}\.[0-9]{3}'
+  drop: '^ *(?:1 - Real Property|Page [0-9]+)|Interest Calculated Through'
+  run_sep: '|'
+  line_sep: '~'
+  fields:
+    parcel_id: '^\|? *([0-9]{2}\.[0-9]{4}\.[0-9]{3})'
+    owner: 'Primary Owner: *([^|~]+)'
+    situs: 'Situs Addr: *0*([1-9][0-9]* [^|~,]*?) *,'
+    city: 'Situs Addr: *[^|~,]*, *([^|~,]*?) *,'
+    zip: 'Situs Addr: *[^~]*?MN *([0-9]{5})'
+    payment_plan: '(\*\*COJ\*\*)'
+    homestead: '((?:Non-|Rel(?:ative)? )?Homestead)'
+    total: 'Sub Totals:[^~]*\$([0-9,]+\.[0-9]{2})[ |]*(?:~|$)'
+  require: [parcel_id, owner, total]
+listed_on: listed_on
+date_field: listed_on
+uid: [parcel_id]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Morrison County delinquent real property taxes
+amount: total
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: situs, city: city, state_const: MN, zip: zip}   # the parcel, not a mailing address
+  - {role: creditor, const: Morrison County Auditor-Treasurer, person_names: false}
+parcel: {kind: pin, field: parcel_id, strip: ".", county_fips: "27097"}   # = mn.statewide.parcels
+extra_pii: [situs]
+terms:
+  url: https://morrisoncountymn.gov/copyright
+  summary: "Morrison County MN public list, a free PDF, no login, CAPTCHA or fee. The site's copyright page is blank (read 2026-12-23). morrisoncountymn.gov/robots.txt allows /DocumentCenter/View with a 10 second crawl delay."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

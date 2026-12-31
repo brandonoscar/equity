@@ -1,0 +1,106 @@
+{
+ "hidden": 1,
+ "rows": [
+  {
+   "book": "2712",
+   "buyer_name": "TESTOWNER E4C1D7",
+   "instrument_code": "WD",
+   "instrument_description": "Warranty Deed",
+   "instrument_number": "",
+   "page": "144",
+   "property_id": "02-03S-14E-02528-000000",
+   "sale_date": "2026-06-30",
+   "sale_price": "100",
+   "seller_name": "TESTOWNER D4AE17"
+  },
+  {
+   "book": "2712",
+   "buyer_name": "TESTOWNER F74E94",
+   "instrument_code": "WD",
+   "instrument_description": "Warranty Deed",
+   "instrument_number": "",
+   "page": "144",
+   "property_id": "02-03S-14E-02529-001000",
+   "sale_date": "2026-06-30",
+   "sale_price": "100",
+   "seller_name": "TESTOWNER D4AE17"
+  },
+  {
+   "book": "2714",
+   "buyer_name": "TESTOWNER 777631",
+   "instrument_code": "WD",
+   "instrument_description": "Warranty Deed",
+   "instrument_number": "",
+   "page": "211",
+   "property_id": "07-02S-12E-09868-004000",
+   "sale_date": "2026-06-30",
+   "sale_price": "160000",
+   "seller_name": "TESTOWNER 8CF4EB"
+  },
+  {
+   "book": "2712",
+   "buyer_name": "TESTOWNER AE69C0",
+   "instrument_code": "TR",
+   "instrument_description": "Trustee Deed",
+   "instrument_number": "",
+   "page": "394",
+   "property_id": "08-06S-15E-01280-000000",
+   "sale_date": "2026-06-30",
+   "sale_price": "100",
+   "seller_name": "TESTOWNER 07EB63"
+  },
+  {
+   "book": "2712",
+   "buyer_name": "TESTOWNER 63A82D",
+   "instrument_code": "WD",
+   "instrument_description": "Warranty Deed",
+   "instrument_number": "",
+   "page": "396",
+   "property_id": "08-06S-15E-01280-000000",
+   "sale_date": "2026-06-30",
+   "sale_price": "100",
+   "seller_name": "TESTOWNER 9ED285"
+  },
+  {
+   "book": "2715",
+   "buyer_name": "TESTOWNER 108169",
+   "instrument_code": "WD",
+   "instrument_description": "Warranty Deed",
+   "instrument_number": "",
+   "page": "304",
+   "property_id": "10-02S-13E-04936-010020",
+   "sale_date": "2026-06-30",
+   "sale_price": "244000",
+   "seller_name": "TESTOWNER F93588"
+  },
+  {
+   "book": "2712",
+   "buyer_name": "TESTOWNER F550AC",
+   "instrument_code": "QC",
+   "instrument_description": "Quit Claim",
+   "instrument_number": "",
+   "page": "142",
+   "property_id": "10-03S-15E-00345-001000",
+   "sale_date": "2026-06-30",
+   "sale_price": "100",
+   "seller_name": "TESTOWNER A175B8"
+  },
+  {
+   "book": "2713",
+   "buyer_name": "TESTOWNER 09D06D",
+   "instrument_code": "WD",
+   "instrument_description": "Warranty Deed",
+   "instrument_number": "",
+   "page": "233",
+   "property_id": "11-02S-11E-10981-100080",
+   "sale_date": "2026-06-30",
+   "sale_price": "20000",
+   "seller_name": "TESTOWNER 0DD806 INC"
+  }
+ ],
+ "search": {
+  "query[sale][dos_max]": "2026-06-30",
+  "query[sale][dos_min]": "2026-06-01"
+ },
+ "url": "https://suwannee-search.gsacorp.io"
+}

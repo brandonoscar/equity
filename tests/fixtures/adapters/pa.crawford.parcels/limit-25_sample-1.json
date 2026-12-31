@@ -1,0 +1,633 @@
+{
+ "attributes": [
+  {
+   "CAMA_PIN": "?",
+   "LND_USE_CODE": null,
+   "LND_USE_DESC": null,
+   "MAD_MAIL_ADDR1": null,
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": null,
+   "MAD_MAIL_STATE": null,
+   "MAD_MAIL_ZIP": null,
+   "OBJECTID": 435,
+   "OWN_NAME1": null,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": null,
+   "REM_PRCL_LOCN": null,
+   "REM_PRCL_LOCN_CITY": null,
+   "REM_PRCL_LOCN_ZIP": null,
+   "SLH_BOOK": null,
+   "SLH_PAGE": null
+  },
+  {
+   "CAMA_PIN": "2501-033-1",
+   "LND_USE_CODE": null,
+   "LND_USE_DESC": null,
+   "MAD_MAIL_ADDR1": null,
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": null,
+   "MAD_MAIL_STATE": null,
+   "MAD_MAIL_ZIP": null,
+   "OBJECTID": 436,
+   "OWN_NAME1": null,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": null,
+   "REM_PRCL_LOCN": null,
+   "REM_PRCL_LOCN_CITY": null,
+   "REM_PRCL_LOCN_ZIP": null,
+   "SLH_BOOK": null,
+   "SLH_PAGE": null
+  },
+  {
+   "CAMA_PIN": "1101-001",
+   "LND_USE_CODE": "1080",
+   "LND_USE_DESC": "OutBldg >10AC",
+   "MAD_MAIL_ADDR1": "TESTOWNER 106864",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "WATERFORD",
+   "MAD_MAIL_STATE": "PA",
+   "MAD_MAIL_ZIP": "164410000",
+   "OBJECTID": 437,
+   "OWN_NAME1": "TESTOWNER B0C37B",
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 27171,
+   "REM_PRCL_LOCN": "TESTOWNER F3EBEA",
+   "REM_PRCL_LOCN_CITY": "CENTERVILLE",
+   "REM_PRCL_LOCN_ZIP": "16404",
+   "SLH_BOOK": "537",
+   "SLH_PAGE": "632"
+  },
+  {
+   "CAMA_PIN": "1101-001-1",
+   "LND_USE_CODE": "1000",
+   "LND_USE_DESC": "1 Story Dwlg-10 Ac",
+   "MAD_MAIL_ADDR1": "TESTOWNER 1BE144",
+   "MAD_MAIL_ADDR2": "",
+   "MAD_MAIL_CITY": "CENTERVILLE",
+   "MAD_MAIL_STATE": "PA",
+   "MAD_MAIL_ZIP": "16404",
+   "OBJECTID": 438,
+   "OWN_NAME1": "TESTOWNER F24BA8",
+   "OWN_NAME2": "TESTOWNER E48813",
+   "PRC_TTL_ASSESS": 24300,
+   "REM_PRCL_LOCN": "TESTOWNER BA8248",
+   "REM_PRCL_LOCN_CITY": "CENTERVILLE",
+   "REM_PRCL_LOCN_ZIP": "16404",
+   "SLH_BOOK": "202503900",
+   "SLH_PAGE": "0"
+  },
+  {
+   "CAMA_PIN": "1101-002",
+   "LND_USE_CODE": "5000",
+   "LND_USE_DESC": "1S Agriculture dwlg/bldg +10AC",
+   "MAD_MAIL_ADDR1": "TESTOWNER 6E5E81",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "CENTERVILLE",
+   "MAD_MAIL_STATE": "PA",
+   "MAD_MAIL_ZIP": "164040000",
+   "OBJECTID": 439,
+   "OWN_NAME1": "TESTOWNER 8C8610",
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 18575,
+   "REM_PRCL_LOCN": "TESTOWNER B641AD",
+   "REM_PRCL_LOCN_CITY": "CENTERVILLE",
+   "REM_PRCL_LOCN_ZIP": "16404",
+   "SLH_BOOK": "455",
+   "SLH_PAGE": "506"
+  },
+  {
+   "CAMA_PIN": "1101-003",
+   "LND_USE_CODE": "5000",
+   "LND_USE_DESC": "1S Agriculture dwlg/bldg +10AC",
+   "MAD_MAIL_ADDR1": "TESTOWNER 29459F",
+   "MAD_MAIL_ADDR2": "",
+   "MAD_MAIL_CITY": "CENTERVILLE",
+   "MAD_MAIL_STATE": "PA",
+   "MAD_MAIL_ZIP": "16404",
+   "OBJECTID": 440,
+   "OWN_NAME1": "TESTOWNER F344FD",
+   "OWN_NAME2": "TESTOWNER 6E9345",
+   "PRC_TTL_ASSESS": 16550,
+   "REM_PRCL_LOCN": "TESTOWNER 3F50E6",
+   "REM_PRCL_LOCN_CITY": "CENTERVILLE",
+   "REM_PRCL_LOCN_ZIP": "16404",
+   "SLH_BOOK": "202009521",
+   "SLH_PAGE": "0"
+  },
+  {
+   "CAMA_PIN": "1101-004",
+   "LND_USE_CODE": "5400",
+   "LND_USE_DESC": "Agricultur  Vacant >10AC",
+   "MAD_MAIL_ADDR1": "TESTOWNER 2FE850",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "CENTERVILLE",
+   "MAD_MAIL_STATE": "PA",
+   "MAD_MAIL_ZIP": "164040000",
+   "OBJECTID": 441,
+   "OWN_NAME1": "TESTOWNER 7588FD",
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 4050,
+   "REM_PRCL_LOCN": "TESTOWNER 55EFEE",
+   "REM_PRCL_LOCN_CITY": "CENTERVILLE",
+   "REM_PRCL_LOCN_ZIP": "16404",
+   "SLH_BOOK": "571",
+   "SLH_PAGE": "943"
+  },
+  {
+   "CAMA_PIN": "1105-025-1",
+   "LND_USE_CODE": "2000",
+   "LND_USE_DESC": "Lot Vacant  <10AC",
+   "MAD_MAIL_ADDR1": "TESTOWNER C7F058",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "CENTERVILLE",
+   "MAD_MAIL_STATE": "PA",
+   "MAD_MAIL_ZIP": "16404",
+   "OBJECTID": 442,
+   "OWN_NAME1": "TESTOWNER 37A791",
+   "OWN_NAME2": "TESTOWNER 644B4B",
+   "PRC_TTL_ASSESS": 1621,
+   "REM_PRCL_LOCN": "TESTOWNER 73A718",
+   "REM_PRCL_LOCN_CITY": "CENTERVILLE",
+   "REM_PRCL_LOCN_ZIP": "16404",
+   "SLH_BOOK": "1217",
+   "SLH_PAGE": "9"
+  },
+  {
+   "CAMA_PIN": "1105-026",
+   "LND_USE_CODE": "100B",
+   "LND_USE_DESC": "2Story house w bldg -10AC",
+   "MAD_MAIL_ADDR1": "TESTOWNER 7469E5",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "CENTERVILLE",
+   "MAD_MAIL_STATE": "PA",
+   "MAD_MAIL_ZIP": "164040000",
+   "OBJECTID": 443,
+   "OWN_NAME1": "TESTOWNER 47372E",
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 11377,
+   "REM_PRCL_LOCN": "TESTOWNER AE0AE7",
+   "REM_PRCL_LOCN_CITY": "CENTERVILLE",
+   "REM_PRCL_LOCN_ZIP": "16404",
+   "SLH_BOOK": "668",
+   "SLH_PAGE": "150"
+  },
+  {
+   "CAMA_PIN": "1105-027",
+   "LND_USE_CODE": "5400",
+   "LND_USE_DESC": "Agricultur  Vacant >10AC",
+   "MAD_MAIL_ADDR1": "TESTOWNER 857247",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "CENTERVILLE",
+   "MAD_MAIL_STATE": "PA",
+   "MAD_MAIL_ZIP": "16404",
+   "OBJECTID": 444,
+   "OWN_NAME1": "TESTOWNER 17DC17",
+   "OWN_NAME2": "TESTOWNER 764906",
+   "PRC_TTL_ASSESS": 4631,
+   "REM_PRCL_LOCN": "TESTOWNER 5D1438",
+   "REM_PRCL_LOCN_CITY": "CENTERVILLE",
+   "REM_PRCL_LOCN_ZIP": "16404",
+   "SLH_BOOK": "202302720",
+   "SLH_PAGE": "0"
+  },
+  {
+   "CAMA_PIN": "1105-028",
+   "LND_USE_CODE": "015V",
+   "LND_USE_DESC": "State Exempt-VAC",
+   "MAD_MAIL_ADDR1": "TESTOWNER F18C6E",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "HARRISBURG",
+   "MAD_MAIL_STATE": "PA",
+   "MAD_MAIL_ZIP": "171109797",
+   "OBJECTID": 445,
+   "OWN_NAME1": "TESTOWNER 05851D",
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 10100,
+   "REM_PRCL_LOCN": "TESTOWNER 400C8E",
+   "REM_PRCL_LOCN_CITY": "CENTERVILLE",
+   "REM_PRCL_LOCN_ZIP": "16404",
+   "SLH_BOOK": "399",
+   "SLH_PAGE": "504"
+  },
+  {
+   "CAMA_PIN": "1105-029",
+   "LND_USE_CODE": "015V",
+   "LND_USE_DESC": "State Exempt-VAC",
+   "MAD_MAIL_ADDR1": "TESTOWNER F18C6E",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "HARRISBURG",
+   "MAD_MAIL_STATE": "PA",
+   "MAD_MAIL_ZIP": "171109797",
+   "OBJECTID": 446,
+   "OWN_NAME1": "TESTOWNER FC0263",
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 6750,
+   "REM_PRCL_LOCN": "TESTOWNER 3D6D6B",
+   "REM_PRCL_LOCN_CITY": "CENTERVILLE",
+   "REM_PRCL_LOCN_ZIP": "16404",
+   "SLH_BOOK": "449",
+   "SLH_PAGE": "116"
+  },
+  {
+   "CAMA_PIN": "1105-030",
+   "LND_USE_CODE": "500B",
+   "LND_USE_DESC": "2S Agriculture dwlg/bldg +10AC",
+   "MAD_MAIL_ADDR1": "TESTOWNER 515453",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "CENTERVILLE",
+   "MAD_MAIL_STATE": "PA",
+   "MAD_MAIL_ZIP": "164040000",
+   "OBJECTID": 447,
+   "OWN_NAME1": "TESTOWNER 4A0E93",
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 30026,
+   "REM_PRCL_LOCN": "TESTOWNER 7B499B",
+   "REM_PRCL_LOCN_CITY": "CENTERVILLE",
+   "REM_PRCL_LOCN_ZIP": "16404",
+   "SLH_BOOK": "618",
+   "SLH_PAGE": "921"
+  },
+  {
+   "CAMA_PIN": "1105-031",
+   "LND_USE_CODE": "1070",
+   "LND_USE_DESC": "OutBldg <10AC",
+   "MAD_MAIL_ADDR1": "TESTOWNER 5764AC",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "CENTERVILLE",
+   "MAD_MAIL_STATE": "PA",
+   "MAD_MAIL_ZIP": "16404",
+   "OBJECTID": 448,
+   "OWN_NAME1": "TESTOWNER AD6B23",
+   "OWN_NAME2": "",
+   "PRC_TTL_ASSESS": 4272,
+   "REM_PRCL_LOCN": "TESTOWNER 73A718",
+   "REM_PRCL_LOCN_CITY": "CENTERVILLE",
+   "REM_PRCL_LOCN_ZIP": "16404",
+   "SLH_BOOK": "202003837",
+   "SLH_PAGE": "0"
+  },
+  {
+   "CAMA_PIN": "1105-031-1",
+   "LND_USE_CODE": "1000",
+   "LND_USE_DESC": "1 Story Dwlg-10 Ac",
+   "MAD_MAIL_ADDR1": "TESTOWNER 8A0841",
+   "MAD_MAIL_ADDR2": "",
+   "MAD_MAIL_CITY": "CENTERVILLE",
+   "MAD_MAIL_STATE": "PA",
+   "MAD_MAIL_ZIP": "16404",
+   "OBJECTID": 449,
+   "OWN_NAME1": "TESTOWNER BC009C",
+   "OWN_NAME2": "TESTOWNER 778440",
+   "PRC_TTL_ASSESS": 23260,
+   "REM_PRCL_LOCN": "TESTOWNER B3EFCD",
+   "REM_PRCL_LOCN_CITY": "CENTERVILLE",
+   "REM_PRCL_LOCN_ZIP": "16404",
+   "SLH_BOOK": "202209190",
+   "SLH_PAGE": "0"
+  },
+  {
+   "CAMA_PIN": "1105-031-2",
+   "LND_USE_CODE": "5200",
+   "LND_USE_DESC": "Agricultur  MH bldgs +10AC",
+   "MAD_MAIL_ADDR1": "TESTOWNER 5764AC",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "CENTERVILLE",
+   "MAD_MAIL_STATE": "PA",
+   "MAD_MAIL_ZIP": "16404",
+   "OBJECTID": 450,
+   "OWN_NAME1": "TESTOWNER AD6B23",
+   "OWN_NAME2": "",
+   "PRC_TTL_ASSESS": 24169,
+   "REM_PRCL_LOCN": "TESTOWNER 47B831",
+   "REM_PRCL_LOCN_CITY": "CENTERVILLE",
+   "REM_PRCL_LOCN_ZIP": "16404",
+   "SLH_BOOK": "202003837",
+   "SLH_PAGE": "0"
+  },
+  {
+   "CAMA_PIN": "1105-032",
+   "LND_USE_CODE": "1830",
+   "LND_USE_DESC": "Sea or OOCO Vacant Land +aoAC",
+   "MAD_MAIL_ADDR1": "TESTOWNER 4A256A",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "PEN YAN",
+   "MAD_MAIL_STATE": "NY",
+   "MAD_MAIL_ZIP": "14527-1042",
+   "OBJECTID": 451,
+   "OWN_NAME1": "TESTOWNER C91E46",
+   "OWN_NAME2": "",
+   "PRC_TTL_ASSESS": 3743,
+   "REM_PRCL_LOCN": "TESTOWNER 73A718",
+   "REM_PRCL_LOCN_CITY": "CENTERVILLE",
+   "REM_PRCL_LOCN_ZIP": "16404",
+   "SLH_BOOK": "202003189",
+   "SLH_PAGE": "0"
+  },
+  {
+   "CAMA_PIN": "1105-032-1",
+   "LND_USE_CODE": "5400",
+   "LND_USE_DESC": "Agricultur  Vacant >10AC",
+   "MAD_MAIL_ADDR1": "TESTOWNER 7EABE1",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "CENTERVILLE",
+   "MAD_MAIL_STATE": "PA",
+   "MAD_MAIL_ZIP": "164040000",
+   "OBJECTID": 452,
+   "OWN_NAME1": "TESTOWNER 40B402",
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 8750,
+   "REM_PRCL_LOCN": "TESTOWNER 73A718",
+   "REM_PRCL_LOCN_CITY": "CENTERVLLE",
+   "REM_PRCL_LOCN_ZIP": "16404",
+   "SLH_BOOK": "459",
+   "SLH_PAGE": "1129"
+  },
+  {
+   "CAMA_PIN": "1105-032-2",
+   "LND_USE_CODE": "5400",
+   "LND_USE_DESC": "Agricultur  Vacant >10AC",
+   "MAD_MAIL_ADDR1": "TESTOWNER F80A2A",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "PEN YAN",
+   "MAD_MAIL_STATE": "NY",
+   "MAD_MAIL_ZIP": "14527-1042",
+   "OBJECTID": 453,
+   "OWN_NAME1": "TESTOWNER C91E46",
+   "OWN_NAME2": "",
+   "PRC_TTL_ASSESS": 3395,
+   "REM_PRCL_LOCN": "TESTOWNER 73A718",
+   "REM_PRCL_LOCN_CITY": "CENTERVILLE",
+   "REM_PRCL_LOCN_ZIP": "16404",
+   "SLH_BOOK": "202003189",
+   "SLH_PAGE": "0"
+  },
+  {
+   "CAMA_PIN": "1105-032-3",
+   "LND_USE_CODE": "1830",
+   "LND_USE_DESC": "Sea or OOCO Vacant Land +aoAC",
+   "MAD_MAIL_ADDR1": "TESTOWNER F80A2A",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "PEN YAN",
+   "MAD_MAIL_STATE": "NY",
+   "MAD_MAIL_ZIP": "14527",
+   "OBJECTID": 454,
+   "OWN_NAME1": "TESTOWNER C91E46",
+   "OWN_NAME2": "",
+   "PRC_TTL_ASSESS": 3482,
+   "REM_PRCL_LOCN": "TESTOWNER A8B402",
+   "REM_PRCL_LOCN_CITY": "CENTERVILLE",
+   "REM_PRCL_LOCN_ZIP": "16404",
+   "SLH_BOOK": "202003189",
+   "SLH_PAGE": "0"
+  },
+  {
+   "CAMA_PIN": "1105-033",
+   "LND_USE_CODE": "500B",
+   "LND_USE_DESC": "2S Agriculture dwlg/bldg +10AC",
+   "MAD_MAIL_ADDR1": "TESTOWNER 9E8B85",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "CENTERVILLE",
+   "MAD_MAIL_STATE": "PA",
+   "MAD_MAIL_ZIP": "164040000",
+   "OBJECTID": 455,
+   "OWN_NAME1": "TESTOWNER 40B402",
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 63150,
+   "REM_PRCL_LOCN": "TESTOWNER D30FF8",
+   "REM_PRCL_LOCN_CITY": "CENTERVILLE",
+   "REM_PRCL_LOCN_ZIP": "16404",
+   "SLH_BOOK": "721",
+   "SLH_PAGE": "672"
+  },
+  {
+   "CAMA_PIN": "1105-034",
+   "LND_USE_CODE": "1080",
+   "LND_USE_DESC": "OutBldg >10AC",
+   "MAD_MAIL_ADDR1": "TESTOWNER 395C6C",
+   "MAD_MAIL_ADDR2": "TESTOWNER 16A1F1",
+   "MAD_MAIL_CITY": "CENTERVILLE",
+   "MAD_MAIL_STATE": "PA",
+   "MAD_MAIL_ZIP": "16404",
+   "OBJECTID": 456,
+   "OWN_NAME1": "TESTOWNER DE1196",
+   "OWN_NAME2": "TESTOWNER 6F5355",
+   "PRC_TTL_ASSESS": 14159,
+   "REM_PRCL_LOCN": "TESTOWNER D93F7A",
+   "REM_PRCL_LOCN_CITY": "CENTERVILLE",
+   "REM_PRCL_LOCN_ZIP": "16404",
+   "SLH_BOOK": "1161",
+   "SLH_PAGE": "144"
+  },
+  {
+   "CAMA_PIN": "1105-035",
+   "LND_USE_CODE": "1000",
+   "LND_USE_DESC": "1 Story Dwlg-10 Ac",
+   "MAD_MAIL_ADDR1": "TESTOWNER 9A0079",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "CENTERVILLE",
+   "MAD_MAIL_STATE": "PA",
+   "MAD_MAIL_ZIP": "16404",
+   "OBJECTID": 457,
+   "OWN_NAME1": "TESTOWNER 3D88B2",
+   "OWN_NAME2": "TESTOWNER 6AC71A",
+   "PRC_TTL_ASSESS": 26950,
+   "REM_PRCL_LOCN": "TESTOWNER 1479D0",
+   "REM_PRCL_LOCN_CITY": "CENTERVILLE",
+   "REM_PRCL_LOCN_ZIP": "16404",
+   "SLH_BOOK": "202613075",
+   "SLH_PAGE": "0"
+  },
+  {
+   "CAMA_PIN": "1105-036",
+   "LND_USE_CODE": "500A",
+   "LND_USE_DESC": "1.5 S Agriculture dwlg/bldg+10",
+   "MAD_MAIL_ADDR1": "TESTOWNER 395C6C",
+   "MAD_MAIL_ADDR2": "TESTOWNER 16A1F1",
+   "MAD_MAIL_CITY": "CENTERVILLE",
+   "MAD_MAIL_STATE": "PA",
+   "MAD_MAIL_ZIP": "16404",
+   "OBJECTID": 458,
+   "OWN_NAME1": "TESTOWNER DE1196",
+   "OWN_NAME2": "TESTOWNER 6F5355",
+   "PRC_TTL_ASSESS": 50462,
+   "REM_PRCL_LOCN": "TESTOWNER F7B66A",
+   "REM_PRCL_LOCN_CITY": "CENTERVILLE",
+   "REM_PRCL_LOCN_ZIP": "16404",
+   "SLH_BOOK": "1161",
+   "SLH_PAGE": "141"
+  },
+  {
+   "CAMA_PIN": "1105-037",
+   "LND_USE_CODE": "5400",
+   "LND_USE_DESC": "Agricultur  Vacant >10AC",
+   "MAD_MAIL_ADDR1": "TESTOWNER 515453",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "CENTERVILLE",
+   "MAD_MAIL_STATE": "PA",
+   "MAD_MAIL_ZIP": "164040000",
+   "OBJECTID": 459,
+   "OWN_NAME1": "TESTOWNER 4A0E93",
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 2917,
+   "REM_PRCL_LOCN": "TESTOWNER 3D6D6B",
+   "REM_PRCL_LOCN_CITY": "CENTERVILLE",
+   "REM_PRCL_LOCN_ZIP": "16404",
+   "SLH_BOOK": "618",
+   "SLH_PAGE": "921"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/CcJI8wbz22fo71LO/arcgis/rest/services/CivQuest_Core/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -80.4916813,
+    41.5597381
+   ]
+  },
+  {
+   "centroid": [
+    -80.3622389,
+    41.5467893
+   ]
+  },
+  {
+   "centroid": [
+    -79.9033572,
+    41.7714688
+   ]
+  },
+  {
+   "centroid": [
+    -79.9037071,
+    41.7743119
+   ]
+  },
+  {
+   "centroid": [
+    -79.8977721,
+    41.7700716
+   ]
+  },
+  {
+   "centroid": [
+    -79.8935807,
+    41.7724748
+   ]
+  },
+  {
+   "centroid": [
+    -79.8938982,
+    41.7681286
+   ]
+  },
+  {
+   "centroid": [
+    -79.781451,
+    41.7634839
+   ]
+  },
+  {
+   "centroid": [
+    -79.7799903,
+    41.7644046
+   ]
+  },
+  {
+   "centroid": [
+    -79.7829226,
+    41.762278
+   ]
+  },
+  {
+   "centroid": [
+    -79.8163917,
+    41.7511631
+   ]
+  },
+  {
+   "centroid": [
+    -79.8079999,
+    41.7534152
+   ]
+  },
+  {
+   "centroid": [
+    -79.8018838,
+    41.7517248
+   ]
+  },
+  {
+   "centroid": [
+    -79.7771965,
+    41.7614639
+   ]
+  },
+  {
+   "centroid": [
+    -79.7714424,
+    41.7614267
+   ]
+  },
+  {
+   "centroid": [
+    -79.7793033,
+    41.7604072
+   ]
+  },
+  {
+   "centroid": [
+    -79.7794167,
+    41.7557605
+   ]
+  },
+  {
+   "centroid": [
+    -79.7733249,
+    41.7579106
+   ]
+  },
+  {
+   "centroid": [
+    -79.77999,
+    41.7591046
+   ]
+  },
+  {
+   "centroid": [
+    -79.7795589,
+    41.757399
+   ]
+  },
+  {
+   "centroid": [
+    -79.7719129,
+    41.754451
+   ]
+  },
+  {
+   "centroid": [
+    -79.8169633,
+    41.7462551
+   ]
+  },
+  {
+   "centroid": [
+    -79.8121374,
+    41.7490097
+   ]
+  },
+  {
+   "centroid": [
+    -79.8092505,
+    41.7473943
+   ]
+  },
+  {
+   "centroid": [
+    -79.8024425,
+    41.7475611
+   ]
+  }
+ ],
+ "where": "(PID IS NOT NULL) AND (1=1)"
+}

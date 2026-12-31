@@ -31,7 +31,7 @@ from equity.schema.ids import sha256_hex
 from equity.schema.load import load_rows
 
 ADAPTER_FIXTURES = Path(__file__).parent / "fixtures" / "adapters"
-CLOCK = fixed_clock(datetime(2026, 1, 1, tzinfo=UTC))
+CLOCK = fixed_clock(datetime(2027, 1, 1, tzinfo=UTC))
 
 
 def check_contract(cls: type[Adapter], fixture_files: list[Path], con, gate: bool = True) -> None:  # type: ignore[no-untyped-def]
@@ -51,7 +51,7 @@ def check_contract(cls: type[Adapter], fixture_files: list[Path], con, gate: boo
         fetched = Fetched(
             cls.source_id,
             path.as_uri(),
-            datetime(2025, 12, 31, tzinfo=UTC),
+            datetime(2026, 12, 31, tzinfo=UTC),  # after every fixture was recorded
             200,
             content,
             "application/octet-stream",
@@ -78,12 +78,27 @@ def check_contract(cls: type[Adapter], fixture_files: list[Path], con, gate: boo
         assert provenance_violations(con) == []
 
 
-def test_registered_adapters(empty_db) -> None:  # type: ignore[no-untyped-def]
-    # A loop, not parametrize: with zero adapters this passes instead of reporting a skip.
-    for cls in REGISTRY:
+SHARDS = 32  # each a fresh database over every 32nd adapter, so the tests run side by side
+
+
+def shard(k: int) -> list[type[Adapter]]:
+    return list(REGISTRY)[k::SHARDS]
+
+
+@pytest.mark.parametrize("k", range(SHARDS))
+def test_registered_adapters(empty_db, k: int) -> None:  # type: ignore[no-untyped-def]
+    for cls in shard(k):
         files = sorted((ADAPTER_FIXTURES / cls.source_id).glob("*"))
         check_contract(cls, files, empty_db, gate=False)
     assert provenance_violations(empty_db) == []
+
+
+def test_the_shards_cover_every_adapter_once() -> None:
+    """Splitting the loop loses no adapter, and no two adapters share an id (rows of different
+    sources meet in one database only within a shard)."""
+    ids = [c.source_id for k in range(SHARDS) for c in shard(k)]
+    assert sorted(ids) == sorted(c.source_id for c in REGISTRY)
+    assert len(set(ids)) == len(ids)
 
 
 def test_courtlistener_dockets_contract(empty_db) -> None:  # type: ignore[no-untyped-def]

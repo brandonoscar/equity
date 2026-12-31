@@ -1,0 +1,24 @@
+source_id: ks.franklin.parcels
+state: KS
+# Franklin County (KS) ArcGIS Online organization (org 'Franklin County Kansas', item owner
+# Wallace.William.FRCo), hosted feature service 'Appraiser_Parcel_Search_WFL1' layer 4 'Parcels'
+# (15,460 rows on 2026-12-18, data last edited 2026-12-09; PropertyNumber and SitusAddress on
+# 15,452): parcel polygons with the Kansas property number and situs. NO owner names, mailing
+# address or values: the county publishes those only through its ORKA / appraiser search.
+# 8 rows are road and right-of-way polygons with no number (PARCEL_CAM 'VACATED ROAD').
+layer_url: https://services1.arcgis.com/Cdr6tOjJ99MjOR6x/arcgis/rest/services/Appraiser_Parcel_Search_WFL1/FeatureServer/4
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "059"}
+fields:
+  parcel_id: PropertyNumber  # dashed 19-digit Kansas PIN 'NNN-NNN-NN-N-NN-NN-NNN.NN-N'; PARCEL_CAM is the 16-digit form
+  situs_full: SitusAddress   # 'LINE, CITY, KS  ZIP'
+value_basis: "No value or owner fields in this layer (property number, situs, township / range / section, legal description and a link to the appraiser's search only)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=18cd435d3e5c410486eb74955f639add
+  summary: "Franklin County, Kansas ArcGIS Online organization (urlKey franklincountyks), public hosted feature service, no login, token or fee. Item description, licenseInfo and accessInformation empty (read 2026-12-18); none of the org's 135 public items states a licence or use restriction (only Esri template Apache notices). No owner names are in this layer. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

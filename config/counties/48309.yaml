@@ -1,0 +1,57 @@
+source_id: tx.mclennan.parcels
+state: TX
+# 'Parcel Tax Roll With Main Area Year Built' (hosted feature layer
+# ParcelTaxRollWithMainAreaYearBuilt in the City of Waco's ArcGIS Online org, item owner
+# ericp@wacotx.gov_WacoGIS, the org of the city's utility, zoning and public map layers):
+# McLennan County Appraisal District parcels joined to the district's 2025 roll for the whole
+# county (situs in 32 cities and places: Waco 75,006 rows, Woodway, McGregor, Lorena, West,
+# Hewitt ...); 143,753 rows on 2026-12-22, item modified 2025-02. Mapped: owner, owner
+# mailing address, situs, 2025 market value, year built, state category, last deed
+# (instrument number or book and page, date, type).
+# tx.statewide.parcels (StratMap, annual) covers the same county once a year.
+# McLennan CAD is not a BIS Consulting client (no gis.bisclient.com site, no product on BIS's
+# data store). Parcels split into several polygons repeat PROP_ID on more than one row.
+# addr_line1 is an attention / care-of line where filled (16,232 rows, 'C/O ...' on 63), so it
+# is kept as personal data only; the mailing street is addr_line2 (+ addr_line3).
+# GRANTEE_DOC / CURRENT_DOC / DATE_DOC are the map's source document, not the roll's deed.
+layer_url: https://services2.arcgis.com/oUXiR7ziAPAzGw6X/arcgis/rest/services/ParcelTaxRollWithMainAreaYearBuilt/FeatureServer/6
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "309"}
+filter: "PROP_ID IS NOT NULL"   # 20 polygons have no property id
+fields:
+  parcel_id: PROP_ID       # MCAD property id, e.g. 147976 (GEO_ID is the map id)
+  owner1: file_as_name     # blank on 970 rows
+  mail_line1: addr_line2
+  mail_line2: addr_line3
+  mail_city: addr_city
+  mail_state: addr_state
+  mail_zip: addr_zip       # ZIP+4 as '76643-1234'
+  situs_line1: {join: [situs_num, situs_street_prefx, situs_street, situs_street_sufix]}
+  situs_city: situs_city
+  situs_state: {const: TX}
+  situs_zip: situs_zip
+  tax_year: prop_val_yr    # 2025 on every row with a property id
+  total_value: market
+  year_built: yr_built
+  land_use_code: state_cd  # Comptroller state property category (A1, A2, F1 ...)
+  land_sqft: land_total_sqft
+  deed_number: deed_num            # county clerk instrument number; '0' / blank on 26,424 rows
+  deed_book: deed_book_id          # volume, filled on 11,910 rows (older deeds)
+  deed_page: deed_book_page
+  deed_date: {date_of: deed_dt}
+  deed_type: deed_type_cd_1
+deed_types:
+  "WD": [DEED, "Warranty deed"]
+  "SWD": [DEED, "Special warranty deed"]
+  "QCD": [DEED, "Quitclaim deed"]
+extra_pii: [addr_line1, first_name, last_name, dba_name, GRANTEE_DOC, situs_display, Address, situs_num, situs_street, legal_desc, legal_desc_2]
+value_basis: "market = McLennan County Appraisal District market value for prop_val_yr (2025 on every row with a property id); appraised_val (after the homestead cap) and assessed_val are not mapped. market is 0 or blank on 971 rows. No exemption field, so homestead is not mapped. deed_num / deed_book_id + deed_book_page / deed_dt = the district's deed of record for the account, written as an instrument linked to the parcel (no parties, no price) only when deed_type_cd_1 is WD, SWD or QCD (50,858 rows); the district's other codes (DL 43,800, OT, DE, GD, CD, PLAT, AFF ...) have no published meaning here and write nothing."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=f0f71b615cfa4cfdafdb73c4927f46b6
+  summary: "Public hosted feature service in the City of Waco's ArcGIS Online org (WacoGIS; item 'Parcel Tax Roll With Main Area Year Built', owner ericp@wacotx.gov_WacoGIS), no login, token or fee. Item licenseInfo, accessInformation, description and layer copyright empty (read 2026-12-22). The city's other public items and its Public Waco Map page carry only a no-warranty disclaimer ('for informational purposes and may not have been prepared for or be suitable for legal, engineering, or surveying purposes ... No liability is assumed'); one unrelated item in the org ('Blue Duck Map masterdata') says 'For use only by City of Waco' and does not concern the parcel layer. No licence, redistribution, commercial-use or consent clause on the parcel item. The district's site (mclennancad.org) is a script-only portal with no readable terms page. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

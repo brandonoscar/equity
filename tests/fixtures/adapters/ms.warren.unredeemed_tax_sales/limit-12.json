@@ -1,0 +1,89 @@
+{
+ "rows": [
+  {
+   "legal": "TESTOWNER 94227B",
+   "lienor": "",
+   "owner": "TESTOWNER 0C1E4A INC",
+   "parcel": "1128 08 9999 000100",
+   "ppin": "30690"
+  },
+  {
+   "legal": "TESTOWNER 011EC6",
+   "lienor": "",
+   "owner": "TESTOWNER 28D2BB",
+   "parcel": "0964 23 9999 003800",
+   "ppin": "26765"
+  },
+  {
+   "legal": "TESTOWNER C28760",
+   "lienor": "",
+   "owner": "TESTOWNER 7DC544",
+   "parcel": "094G 13 0340 006800",
+   "ppin": "19028"
+  },
+  {
+   "legal": "TESTOWNER 99D23F",
+   "lienor": "",
+   "owner": "TESTOWNER 375AB8",
+   "parcel": "0954 19 9999 007301",
+   "ppin": "22730"
+  },
+  {
+   "legal": "TESTOWNER 66E7C3",
+   "lienor": "",
+   "owner": "TESTOWNER 66D965",
+   "parcel": "1127 08 9999 001900",
+   "ppin": "3823"
+  },
+  {
+   "legal": "TESTOWNER 0258EA",
+   "lienor": "",
+   "owner": "TESTOWNER 4ACA3D",
+   "parcel": "1118 12 1090 001300",
+   "ppin": "7231"
+  },
+  {
+   "legal": "TESTOWNER 2B2041",
+   "lienor": "",
+   "owner": "TESTOWNER F449C4 LLC",
+   "parcel": "1322 29 1030 005600",
+   "ppin": "11047"
+  },
+  {
+   "legal": "TESTOWNER 8D8F2A",
+   "lienor": "",
+   "owner": "TESTOWNER F449C4 LLC",
+   "parcel": "107 31 0040 001800",
+   "ppin": "13392"
+  },
+  {
+   "legal": "TESTOWNER B6DAE4",
+   "lienor": "",
+   "owner": "TESTOWNER F449C4 LLC",
+   "parcel": "0964 23 9999 008701",
+   "ppin": "32898"
+  },
+  {
+   "legal": "TESTOWNER F4A4C7",
+   "lienor": "CITY OF VICKSBURG",
+   "owner": "TESTOWNER 011D69",
+   "parcel": "108N 34 2600 005400",
+   "ppin": "17019"
+  },
+  {
+   "legal": "TESTOWNER 98A554",
+   "lienor": "",
+   "owner": "TESTOWNER 8EC1D6",
+   "parcel": "0942 13 9999 009500",
+   "ppin": "19806"
+  },
+  {
+   "legal": "TESTOWNER 175DBB",
+   "lienor": "",
+   "owner": "TESTOWNER A88BD3",
+   "parcel": "0122 05 1400 009300",
+   "ppin": "1826"
+  }
+ ],
+ "url": "https://warrencountyms.gov/wp-content/uploads/2026/10/chancery-delinquent-taxes-2026.pdf"
+}

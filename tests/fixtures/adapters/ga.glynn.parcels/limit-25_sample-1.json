@@ -1,0 +1,658 @@
+{
+ "attributes": [
+  {
+   "ASMT": "12000",
+   "ASMT1": "0",
+   "ASMT2": "12000",
+   "LEGDAT2": "TESTOWNER 4C7226",
+   "LEGDAT3": "TESTOWNER F4F2BD",
+   "LEGDAT4": "TESTOWNER 33348C",
+   "LEGDAT5": "",
+   "LEGDAT6": "31520",
+   "OBJECTID": 1,
+   "OWNDAT": "TESTOWNER 6290F1",
+   "OWNDAT1": "",
+   "OWNDAT2": "TESTOWNER ADEE40",
+   "OWNDAT3": "",
+   "OWNDAT4": "BRUNSWICK",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "31520",
+   "PARCEL_ID": "01-03384",
+   "ZONE_1": "GR"
+  },
+  {
+   "ASMT": "425000",
+   "ASMT1": "842800",
+   "ASMT2": "1267800",
+   "LEGDAT2": "TESTOWNER 106FBB",
+   "LEGDAT3": "TESTOWNER 7104AD",
+   "LEGDAT4": "",
+   "LEGDAT5": "SAINT SIMONS ISLAND",
+   "LEGDAT6": "31522",
+   "OBJECTID": 2,
+   "OWNDAT": "TESTOWNER 4BA1C2",
+   "OWNDAT1": "TESTOWNER D3EE36",
+   "OWNDAT2": "TESTOWNER 5D7E7A",
+   "OWNDAT3": "",
+   "OWNDAT4": "ST SIMONS ISLAND",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "31522",
+   "PARCEL_ID": "04-08183",
+   "ZONE_1": "PDG"
+  },
+  {
+   "ASMT": "8900",
+   "ASMT1": "32500",
+   "ASMT2": "41400",
+   "LEGDAT2": "TESTOWNER BF6FB0",
+   "LEGDAT3": "TESTOWNER 04725D",
+   "LEGDAT4": "TESTOWNER 33348C",
+   "LEGDAT5": "BRUNSWICK",
+   "LEGDAT6": "31520",
+   "OBJECTID": 3,
+   "OWNDAT": "TESTOWNER AEDA79 LP",
+   "OWNDAT1": "",
+   "OWNDAT2": "TESTOWNER 86EC78",
+   "OWNDAT3": "",
+   "OWNDAT4": "BRUNSWICK",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "31520",
+   "PARCEL_ID": "01-05619",
+   "ZONE_1": "GC"
+  },
+  {
+   "ASMT": "198500",
+   "ASMT1": "663900",
+   "ASMT2": "862400",
+   "LEGDAT2": "TESTOWNER 675D84",
+   "LEGDAT3": "TESTOWNER F4A302",
+   "LEGDAT4": "TESTOWNER 33348C",
+   "LEGDAT5": "ST SIMONS ISLAND",
+   "LEGDAT6": "31522",
+   "OBJECTID": 4,
+   "OWNDAT": "TESTOWNER BA5C22",
+   "OWNDAT1": "TESTOWNER A853EB",
+   "OWNDAT2": "TESTOWNER 0A0906",
+   "OWNDAT3": "",
+   "OWNDAT4": "STATESBORO",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "30458",
+   "PARCEL_ID": "04-08559",
+   "ZONE_1": "R12"
+  },
+  {
+   "ASMT": "425000",
+   "ASMT1": "1362600",
+   "ASMT2": "1787600",
+   "LEGDAT2": "TESTOWNER CCA71C",
+   "LEGDAT3": "TESTOWNER 836E07",
+   "LEGDAT4": "",
+   "LEGDAT5": "SAINT SIMONS ISLAND",
+   "LEGDAT6": "31522",
+   "OBJECTID": 5,
+   "OWNDAT": "TESTOWNER 8714E1",
+   "OWNDAT1": "TESTOWNER 043187",
+   "OWNDAT2": "TESTOWNER C471CF",
+   "OWNDAT3": "",
+   "OWNDAT4": "ST SIMONS ISLAND",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "31522",
+   "PARCEL_ID": "04-06211",
+   "ZONE_1": "PDG"
+  },
+  {
+   "ASMT": "242000",
+   "ASMT1": "493600",
+   "ASMT2": "735600",
+   "LEGDAT2": "TESTOWNER 7C9A55",
+   "LEGDAT3": "TESTOWNER D9A926",
+   "LEGDAT4": "TESTOWNER CDE7AF",
+   "LEGDAT5": "SAINT SIMONS ISLAND",
+   "LEGDAT6": "31522",
+   "OBJECTID": 6,
+   "OWNDAT": "TESTOWNER 8745A8",
+   "OWNDAT1": "TESTOWNER F16FE0",
+   "OWNDAT2": "TESTOWNER 61FE18",
+   "OWNDAT3": "",
+   "OWNDAT4": "ST SIMONS ISLAND",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "31522",
+   "PARCEL_ID": "04-01395",
+   "ZONE_1": "R12"
+  },
+  {
+   "ASMT": "3500",
+   "ASMT1": "0",
+   "ASMT2": "3500",
+   "LEGDAT2": "TESTOWNER F4FEB6",
+   "LEGDAT3": "TESTOWNER BEB2E2",
+   "LEGDAT4": "TESTOWNER 33348C",
+   "LEGDAT5": "BRUNSWICK",
+   "LEGDAT6": "31520",
+   "OBJECTID": 7,
+   "OWNDAT": "TESTOWNER 91CCBE",
+   "OWNDAT1": "",
+   "OWNDAT2": "TESTOWNER 3B1E60",
+   "OWNDAT3": "",
+   "OWNDAT4": "BRUNSWICK",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "31520",
+   "PARCEL_ID": "01-03354",
+   "ZONE_1": "GR"
+  },
+  {
+   "ASMT": "17000",
+   "ASMT1": "36000",
+   "ASMT2": "53000",
+   "LEGDAT2": "TESTOWNER FA49DF",
+   "LEGDAT3": "TESTOWNER 58460C",
+   "LEGDAT4": "TESTOWNER 33348C",
+   "LEGDAT5": "",
+   "LEGDAT6": "31520",
+   "OBJECTID": 8,
+   "OWNDAT": "TESTOWNER 1745AA",
+   "OWNDAT1": "TESTOWNER 8A5C6D",
+   "OWNDAT2": "TESTOWNER 630594",
+   "OWNDAT3": "",
+   "OWNDAT4": "BRUNSWICK",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "31520",
+   "PARCEL_ID": "03-08053",
+   "ZONE_1": "GR"
+  },
+  {
+   "ASMT": "325000",
+   "ASMT1": "1718000",
+   "ASMT2": "2043000",
+   "LEGDAT2": "TESTOWNER 75CDF0",
+   "LEGDAT3": "TESTOWNER 78873B",
+   "LEGDAT4": "TESTOWNER 2729F2",
+   "LEGDAT5": "ST SIMONS ISLAND",
+   "LEGDAT6": "31522",
+   "OBJECTID": 9,
+   "OWNDAT": "TESTOWNER 783E4D",
+   "OWNDAT1": "",
+   "OWNDAT2": "TESTOWNER 87B781",
+   "OWNDAT3": "TESTOWNER 02C407",
+   "OWNDAT4": "ST SIMONS ISLAND",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "31522",
+   "PARCEL_ID": "04-10606",
+   "ZONE_1": "R12"
+  },
+  {
+   "ASMT": "178800",
+   "ASMT1": "1495000",
+   "ASMT2": "1673800",
+   "LEGDAT2": "TESTOWNER 58377F",
+   "LEGDAT3": "TESTOWNER 25291B",
+   "LEGDAT4": "TESTOWNER E5F22D",
+   "LEGDAT5": "BRUNSWICK",
+   "LEGDAT6": "31525",
+   "OBJECTID": 10,
+   "OWNDAT": "TESTOWNER 5E4B2C INC",
+   "OWNDAT1": "",
+   "OWNDAT2": "TESTOWNER 4E3820",
+   "OWNDAT3": "",
+   "OWNDAT4": "BRUNSWICK",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "31525",
+   "PARCEL_ID": "03-01519",
+   "ZONE_1": "HC"
+  },
+  {
+   "ASMT": "28500",
+   "ASMT1": "246100",
+   "ASMT2": "274600",
+   "LEGDAT2": "TESTOWNER 9F1ECC",
+   "LEGDAT3": "TESTOWNER D3D8DC",
+   "LEGDAT4": "TESTOWNER 2729F2",
+   "LEGDAT5": "BRUNSWICK",
+   "LEGDAT6": "31525",
+   "OBJECTID": 11,
+   "OWNDAT": "TESTOWNER 5A3F7B",
+   "OWNDAT1": "",
+   "OWNDAT2": "TESTOWNER 7881A3",
+   "OWNDAT3": "",
+   "OWNDAT4": "BRUNSWICK",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "31521",
+   "PARCEL_ID": "03-15385",
+   "ZONE_1": "R12"
+  },
+  {
+   "ASMT": "28500",
+   "ASMT1": "290500",
+   "ASMT2": "319000",
+   "LEGDAT2": "TESTOWNER 482C15",
+   "LEGDAT3": "TESTOWNER D3D8DC",
+   "LEGDAT4": "TESTOWNER 2729F2",
+   "LEGDAT5": "BRUNSWICK",
+   "LEGDAT6": "31525",
+   "OBJECTID": 12,
+   "OWNDAT": "TESTOWNER C893C7",
+   "OWNDAT1": "",
+   "OWNDAT2": "TESTOWNER 0C17DF",
+   "OWNDAT3": "",
+   "OWNDAT4": "BRUNSWICK",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "31525",
+   "PARCEL_ID": "03-15441",
+   "ZONE_1": "R12"
+  },
+  {
+   "ASMT": "500000",
+   "ASMT1": "1621100",
+   "ASMT2": "2121100",
+   "LEGDAT2": "TESTOWNER 61ECC2",
+   "LEGDAT3": "TESTOWNER 78873B",
+   "LEGDAT4": "TESTOWNER CDE7AF",
+   "LEGDAT5": "SAINT SIMONS ISLAND",
+   "LEGDAT6": "31522",
+   "OBJECTID": 13,
+   "OWNDAT": "TESTOWNER F2C89E LLC",
+   "OWNDAT1": "",
+   "OWNDAT2": "TESTOWNER CBD9EE",
+   "OWNDAT3": "",
+   "OWNDAT4": "BRUNSWICK",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "31520",
+   "PARCEL_ID": "04-10567",
+   "ZONE_1": "R12"
+  },
+  {
+   "ASMT": "28500",
+   "ASMT1": "322200",
+   "ASMT2": "350700",
+   "LEGDAT2": "TESTOWNER 3DCF04",
+   "LEGDAT3": "TESTOWNER D3D8DC",
+   "LEGDAT4": "TESTOWNER 2729F2",
+   "LEGDAT5": "",
+   "LEGDAT6": "31525",
+   "OBJECTID": 14,
+   "OWNDAT": "TESTOWNER 8D8641",
+   "OWNDAT1": "",
+   "OWNDAT2": "TESTOWNER 1AB9D9",
+   "OWNDAT3": "",
+   "OWNDAT4": "BRUNSWICK",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "31525",
+   "PARCEL_ID": "03-15411",
+   "ZONE_1": "R12"
+  },
+  {
+   "ASMT": "28500",
+   "ASMT1": "226100",
+   "ASMT2": "254600",
+   "LEGDAT2": "TESTOWNER 1E5369",
+   "LEGDAT3": "TESTOWNER D3D8DC",
+   "LEGDAT4": "TESTOWNER 2729F2",
+   "LEGDAT5": "BRUNSWICK",
+   "LEGDAT6": "31525",
+   "OBJECTID": 15,
+   "OWNDAT": "TESTOWNER 874BBE",
+   "OWNDAT1": "",
+   "OWNDAT2": "TESTOWNER D5DBDF",
+   "OWNDAT3": "",
+   "OWNDAT4": "BRUNSWICK",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "31525",
+   "PARCEL_ID": "03-15415",
+   "ZONE_1": "R12"
+  },
+  {
+   "ASMT": "28500",
+   "ASMT1": "222100",
+   "ASMT2": "250600",
+   "LEGDAT2": "TESTOWNER C5E110",
+   "LEGDAT3": "TESTOWNER D3D8DC",
+   "LEGDAT4": "TESTOWNER 2729F2",
+   "LEGDAT5": "BRUNSWICK",
+   "LEGDAT6": "31525",
+   "OBJECTID": 16,
+   "OWNDAT": "TESTOWNER 3749ED",
+   "OWNDAT1": "TESTOWNER D6F6CA",
+   "OWNDAT2": "TESTOWNER 4A8116",
+   "OWNDAT3": "",
+   "OWNDAT4": "BRUNSWICK",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "31525",
+   "PARCEL_ID": "03-15416",
+   "ZONE_1": "R12"
+  },
+  {
+   "ASMT": "20500",
+   "ASMT1": "92100",
+   "ASMT2": "112600",
+   "LEGDAT2": "TESTOWNER 905A58",
+   "LEGDAT3": "TESTOWNER C254C4",
+   "LEGDAT4": "TESTOWNER 33348C",
+   "LEGDAT5": "BRUNSWICK",
+   "LEGDAT6": "31525",
+   "OBJECTID": 17,
+   "OWNDAT": "TESTOWNER B20A9C",
+   "OWNDAT1": "TESTOWNER A7F1BE",
+   "OWNDAT2": "TESTOWNER C91277",
+   "OWNDAT3": "",
+   "OWNDAT4": "BRUNSWICK",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "31525",
+   "PARCEL_ID": "03-03324",
+   "ZONE_1": "R12"
+  },
+  {
+   "ASMT": "17800",
+   "ASMT1": "188800",
+   "ASMT2": "206600",
+   "LEGDAT2": "TESTOWNER 1E5369",
+   "LEGDAT3": "TESTOWNER 12A6BB",
+   "LEGDAT4": "TESTOWNER CDE7AF",
+   "LEGDAT5": "BRUNSWICK",
+   "LEGDAT6": "31525",
+   "OBJECTID": 18,
+   "OWNDAT": "TESTOWNER C88C36",
+   "OWNDAT1": "",
+   "OWNDAT2": "TESTOWNER F0EF11",
+   "OWNDAT3": "",
+   "OWNDAT4": "BRUNSWICK",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "31525",
+   "PARCEL_ID": "03-03466",
+   "ZONE_1": "R12"
+  },
+  {
+   "ASMT": "28500",
+   "ASMT1": "247200",
+   "ASMT2": "275700",
+   "LEGDAT2": "TESTOWNER 736EB5",
+   "LEGDAT3": "TESTOWNER 7C5B8B",
+   "LEGDAT4": "TESTOWNER CDE7AF",
+   "LEGDAT5": "BRUNSWICK",
+   "LEGDAT6": "31525",
+   "OBJECTID": 19,
+   "OWNDAT": "TESTOWNER A74811",
+   "OWNDAT1": "",
+   "OWNDAT2": "TESTOWNER 4E39D7",
+   "OWNDAT3": "",
+   "OWNDAT4": "BRUNSWICK",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "31525",
+   "PARCEL_ID": "03-13034",
+   "ZONE_1": "R12"
+  },
+  {
+   "ASMT": "28500",
+   "ASMT1": "198700",
+   "ASMT2": "227200",
+   "LEGDAT2": "TESTOWNER 110DFE",
+   "LEGDAT3": "TESTOWNER 7C5B8B",
+   "LEGDAT4": "TESTOWNER CDE7AF",
+   "LEGDAT5": "BRUNSWICK",
+   "LEGDAT6": "31525",
+   "OBJECTID": 20,
+   "OWNDAT": "TESTOWNER 806D77",
+   "OWNDAT1": "",
+   "OWNDAT2": "TESTOWNER 3102D2",
+   "OWNDAT3": "",
+   "OWNDAT4": "BRUNSWICK",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "31525",
+   "PARCEL_ID": "03-13037",
+   "ZONE_1": "R12"
+  },
+  {
+   "ASMT": "586000",
+   "ASMT1": "1123800",
+   "ASMT2": "1709800",
+   "LEGDAT2": "TESTOWNER FC1100",
+   "LEGDAT3": "TESTOWNER 2DAC2D",
+   "LEGDAT4": "TESTOWNER CDE7AF",
+   "LEGDAT5": "SAINT SIMONS ISLAND",
+   "LEGDAT6": "31522",
+   "OBJECTID": 21,
+   "OWNDAT": "TESTOWNER F9DEB2",
+   "OWNDAT1": "",
+   "OWNDAT2": "TESTOWNER 594C91",
+   "OWNDAT3": "",
+   "OWNDAT4": "ST SIMONS ISLAND",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "31522",
+   "PARCEL_ID": "04-01033",
+   "ZONE_1": "R12"
+  },
+  {
+   "ASMT": "25100",
+   "ASMT1": "228300",
+   "ASMT2": "253400",
+   "LEGDAT2": "TESTOWNER 2C0676",
+   "LEGDAT3": "TESTOWNER F6F4DE",
+   "LEGDAT4": "TESTOWNER E5F22D",
+   "LEGDAT5": "BRUNSWICK",
+   "LEGDAT6": "31525",
+   "OBJECTID": 22,
+   "OWNDAT": "TESTOWNER 34D460",
+   "OWNDAT1": "TESTOWNER 51C077",
+   "OWNDAT2": "TESTOWNER E50519",
+   "OWNDAT3": "",
+   "OWNDAT4": "BRUNSWICK",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "31525",
+   "PARCEL_ID": "03-03450",
+   "ZONE_1": "R12"
+  },
+  {
+   "ASMT": "28500",
+   "ASMT1": "280300",
+   "ASMT2": "308800",
+   "LEGDAT2": "TESTOWNER 3976BB",
+   "LEGDAT3": "TESTOWNER 15D3B3",
+   "LEGDAT4": "TESTOWNER 42BF99",
+   "LEGDAT5": "BRUNSWICK",
+   "LEGDAT6": "31525",
+   "OBJECTID": 23,
+   "OWNDAT": "TESTOWNER 937C8F",
+   "OWNDAT1": "",
+   "OWNDAT2": "TESTOWNER BD3011",
+   "OWNDAT3": "",
+   "OWNDAT4": "BRUNSWICK",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "31525",
+   "PARCEL_ID": "03-15383",
+   "ZONE_1": "R12"
+  },
+  {
+   "ASMT": "28500",
+   "ASMT1": "280900",
+   "ASMT2": "309400",
+   "LEGDAT2": "TESTOWNER BA1522",
+   "LEGDAT3": "TESTOWNER 15D3B3",
+   "LEGDAT4": "TESTOWNER 42BF99",
+   "LEGDAT5": "BRUNSWICK",
+   "LEGDAT6": "31525",
+   "OBJECTID": 24,
+   "OWNDAT": "TESTOWNER 2A0304",
+   "OWNDAT1": "",
+   "OWNDAT2": "TESTOWNER AC34BC",
+   "OWNDAT3": "",
+   "OWNDAT4": "BRUNSWICK",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "31525",
+   "PARCEL_ID": "03-15384",
+   "ZONE_1": "R12"
+  },
+  {
+   "ASMT": "28500",
+   "ASMT1": "254500",
+   "ASMT2": "283000",
+   "LEGDAT2": "TESTOWNER 65BF20",
+   "LEGDAT3": "TESTOWNER 07DAD3",
+   "LEGDAT4": "TESTOWNER 42BF99",
+   "LEGDAT5": "BRUNSWICK",
+   "LEGDAT6": "31525",
+   "OBJECTID": 25,
+   "OWNDAT": "TESTOWNER 179063",
+   "OWNDAT1": "TESTOWNER AC8311",
+   "OWNDAT2": "TESTOWNER AC111F",
+   "OWNDAT3": "",
+   "OWNDAT4": "BRUNSWICK",
+   "OWNDAT5": "GA",
+   "OWNDAT6": "31525",
+   "PARCEL_ID": "03-15369",
+   "ZONE_1": "R12"
+  }
+ ],
+ "layer": "https://services.arcgis.com/5iWzb1srkjPDXmpL/arcgis/rest/services/CAMA_Data_2026/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -81.4947757,
+    31.1619734
+   ]
+  },
+  {
+   "centroid": [
+    -81.3955568,
+    31.1541128
+   ]
+  },
+  {
+   "centroid": [
+    -81.4998767,
+    31.1715169
+   ]
+  },
+  {
+   "centroid": [
+    -81.3764176,
+    31.2002924
+   ]
+  },
+  {
+   "centroid": [
+    -81.3917915,
+    31.1572884
+   ]
+  },
+  {
+   "centroid": [
+    -81.3815833,
+    31.1927895
+   ]
+  },
+  {
+   "centroid": [
+    -81.4939346,
+    31.1618761
+   ]
+  },
+  {
+   "centroid": [
+    -81.4970705,
+    31.1780629
+   ]
+  },
+  {
+   "centroid": [
+    -81.3991229,
+    31.1928594
+   ]
+  },
+  {
+   "centroid": [
+    -81.4619387,
+    31.2267962
+   ]
+  },
+  {
+   "centroid": [
+    -81.5019872,
+    31.2695569
+   ]
+  },
+  {
+   "centroid": [
+    -81.5011808,
+    31.2700997
+   ]
+  },
+  {
+   "centroid": [
+    -81.3968806,
+    31.1925321
+   ]
+  },
+  {
+   "centroid": [
+    -81.5001173,
+    31.26961
+   ]
+  },
+  {
+   "centroid": [
+    -81.5003568,
+    31.2685274
+   ]
+  },
+  {
+   "centroid": [
+    -81.5004168,
+    31.2682569
+   ]
+  },
+  {
+   "centroid": [
+    -81.5185056,
+    31.2408243
+   ]
+  },
+  {
+   "centroid": [
+    -81.5158658,
+    31.2389117
+   ]
+  },
+  {
+   "centroid": [
+    -81.5014299,
+    31.2637084
+   ]
+  },
+  {
+   "centroid": [
+    -81.501592,
+    31.2629783
+   ]
+  },
+  {
+   "centroid": [
+    -81.3909176,
+    31.2381735
+   ]
+  },
+  {
+   "centroid": [
+    -81.5170426,
+    31.2389712
+   ]
+  },
+  {
+   "centroid": [
+    -81.5026664,
+    31.2698864
+   ]
+  },
+  {
+   "centroid": [
+    -81.5023316,
+    31.2697831
+   ]
+  },
+  {
+   "centroid": [
+    -81.5030146,
+    31.2681031
+   ]
+  }
+ ],
+ "where": "1=1"
+}

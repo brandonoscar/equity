@@ -1,0 +1,32 @@
+source_id: wy.sheridan.parcels
+state: WY
+# Sheridan County WY parcels, the county's own digital parcel layer (assessor and GIS), last edited
+# 2026-12-21: owners, mailing address, situs, value and tax year; 19,194 rows on 2026-12-23, 19,116
+# with a parcel number and an owner. It has the owner on parcels wy.statewide.parcels leaves blank
+# (1,720 of its 18,800 Sheridan rows name no owner; 878 of 899 tested are here, all named).
+# pidn is the same 14 digits as the state layer's parcelnb, so both give 56033-<number>. The
+# deeds on the same layer are wy.sheridan.last_deed.
+layer_url: https://services5.arcgis.com/V4b98G4pSkzvUam9/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: OBJECTID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 2.0
+county: {constant: "033"}
+fields:
+  parcel_id: pidn           # 14 digits (= wy.statewide.parcels parcelnb)
+  owner1: name
+  mail_line1: address
+  mail_city: city
+  mail_state: state
+  mail_zip: zip
+  situs_line1: st_address
+  situs_state: {const: WY}
+  total_value: totalval
+  tax_year: taxyear
+value_basis: "totalval = the county's total value of the account; on 69 sampled accounts it is 1.02 times (median) the 2025 actual value on wy.statewide.parcels, so it is the actual (market) value, not the assessed one."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e9bb2ba7cc5b4cadb2d8a480c349dbed
+  summary: "Sheridan County GIS public item 'Parcels' ('the official digital parcel data for Sheridan County, Wyoming'), free, no login, token or CAPTCHA. Licence text (read 2026-12-23): no warranty, an approximation, not survey-grade, user holds the county harmless; nothing on automated access, copying or commercial use. services5.arcgis.com/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -216,6 +216,12 @@ def test_per_county_mapping() -> None:
     assert sussex.spec("satisfaction-s") == m.DocSpec("RELEASE", "creditor", "debtor", "releases")
     assert sussex.spec("FEDERAL TAX LIEN") == m.DocSpec("TAX_LIEN_FEDERAL", "debtor", "creditor")
     assert sussex.spec("FEDERAL  TAX RELEASE") == m.DocSpec("RELEASE", "creditor", "debtor")
+    # the labels used until August 2018: these mortgages once loaded as OTHER, seen by no lien list
+    assert sussex.spec("MORTGAGE") == sussex.spec("MTG-M")
+    assert sussex.spec("SATISFACTION") == sussex.spec("SATISFACTION-S")
+    assert sussex.spec("FEDERAL TAX RELEASE-M") == sussex.spec("FEDERAL TAX RELEASE")
+    assert sussex.spec("TERMINATION-U").doc_type == "RELEASE"
+    assert sussex.spec("SUBORDINATION-M").doc_type == "SUBORDINATION"
     assert sussex.excluded("Death Certificate")
     assert sussex.parcel_pattern is not None and sussex.parcel_pattern.match("134-18.00-279.00")
     assert not sussex.parcel_pattern.match("MTG 14187-90")

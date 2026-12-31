@@ -1,0 +1,37 @@
+source_id: nm.lincoln.parcels
+state: NM
+# Lincoln County (Carrizozo, Ruidoso) parcels behind the county's 'New Mexico Property Map'
+# (ArcGIS Online org 'County of Lincoln'): 39,200 polygons for 38,682 parcel codes on 2026-12-23,
+# 38,900 with an owner. Same Assessor columns as nm.lea.parcels: owner, mailing address, situs,
+# values, and the last deed's book and page. A code drawn as several polygons
+# repeats; the lowest FID row is used.
+layer_url: https://services7.arcgis.com/4LbiazNcRaSJw3X0/arcgis/rest/services/Lincoln_County__New_Mexico_Property_Map_WFL1/FeatureServer/8
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "027"}
+fields:
+  parcel_id: Name            # the 13-digit uniform parcel code (UPC), padded with zeros to 19 digits
+  owner1: GONAM
+  mail_line1: GOAD1
+  mail_line2: GOAD2
+  mail_city: GOCIT
+  mail_state: GOST
+  mail_zip: GOZP5
+  situs_line1: [GANUM, GADIR, GSTNAM]
+  situs_state: {const: NM}
+  land_value: GTVALL
+  bldg_value: GTVALI
+  total_value: GTFULL
+  assessed_value: GTTXBL
+  tax_year: {as_retrieved: true}   # GTYRC, the values' year in nm.lea.parcels, is 0 on every row here
+  deed_book: GPBK
+  deed_page: GPPG
+value_basis: "GTVALL / GTVALI = Assessor land and improvement full value, GTFULL = total full value (New Mexico full value, the Assessor's current and correct value). GTTXBL = taxable value (one third of full value, NMSA 7-37-3). GTEXMP / GTNET (exemptions, net taxable) and the other class columns are not mapped. GTYRC (the year of the values) is 0 on every row, so values are recorded as observed on the retrieval date; GPYRC, the year of the parcel record, is 2026 on 38,632 rows and is not read as a tax year. GPBK / GPPG = book and page of the last recorded document; GPTYP, its type, has no published code list, so no instrument row is written from it."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8b6017500b2d4fd7b46390628e9bcea2
+  summary: "County of Lincoln, NM ArcGIS Online organization (urlKey LCNMPlanning), public hosted feature service behind the county's property map; no login, token or fee. The item has no licenseInfo or accessInformation (read 2026-12-23), so no use restriction was found. services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

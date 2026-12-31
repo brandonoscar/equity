@@ -1,0 +1,38 @@
+source_id: nd.grandforks.parcels
+state: ND
+# Grand Forks (ND) active parcels with the assessor's property data, as published by the City of
+# Grand Forks GIS (Grand Forks city-county GIS org, urlKey GFGIS; service OpenDataLayers layer 50
+# 'Parcel Info Active'; 19,228 rows on 2026-12-22, last edited 2026-12-20). Covers the City of
+# Grand Forks and the townships around it (Grand Forks, Brenna, Walle, Rye, Falconer, Allendale
+# ...), not the whole county. Owner, owner mailing address, physical address and land / dwelling /
+# total values for PropYear. PhysicalAddress is 'RURAL ...' on 1,037 rural rows (kept as
+# published). OwnerAddress1 is a care-of line on 2,993 rows; OwnerAddress2 is the street line.
+layer_url: https://services5.arcgis.com/tEvkdB384rqq9Ook/arcgis/rest/services/OpenDataLayers/FeatureServer/50
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "035"}
+fields:
+  parcel_id: CountyPropNumberWithDashes   # '44-2622-00023-000' style
+  owner1: OwnerName1
+  mail_line1: OwnerAddress1
+  mail_line2: OwnerAddress2
+  mail_city: OwnerCity
+  mail_state: OwnerState
+  mail_zip: OwnerZip
+  situs_line1: PhysicalAddress
+  situs_city: PhysicalAddressCity
+  situs_state: {const: ND}
+  situs_zip: PhysicalAddressZip
+  land_use_desc: LandUse
+  land_value: LandValue
+  total_value: TotalValue
+  tax_year: PropYear
+value_basis: "LandValue / TotalValue = the assessor's land and total value for PropYear, as published (PropYear 2024 on 17,223 rows, 2026 on 39, 2025 on 8, 'NULL' text on 2, 2026-12-22); TotalValue = LandValue + DwellingValue + ImprovementValue on sampled rows. The layer does not say whether these are true-and-full or assessed values. NetTotalValue (after ExemptValue) and DwellingValue / ImprovementValue are not mapped. Rows with TotalValue '0' (rural and exempt parcels, 2,828 rows) carry no value."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=0479a581578c4336b0710d4373332796
+  summary: "Public hosted feature service on the City of Grand Forks ArcGIS Online org (urlKey GFGIS), item 'OpenDataLayers' (the city's open-data layers), no login, token or fee. Item licenseInfo and accessInformation empty; no copyright or use-constraint text on the service or layer (read 2026-12-22); the org has no description. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

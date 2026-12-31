@@ -1,0 +1,61 @@
+source_id: oh.fairfield.tax_sale_excess_funds
+state: OH
+county_fips: "39045"   # Fairfield County OH (Lancaster)
+# Fairfield County OH Treasurer "Excess Funds from Tax Foreclosures" (PDF, 4 pages, revised
+# November 30, 2026): money left over from a tax foreclosure sale and held three years for the
+# former owner (R.C. 5721.20): case number, former owner(s), last known and property address,
+# date of sale, date paid in, unclaimed amount, parcel number(s) and the day the money goes to
+# the county land bank. SURPLUS FUNDS: no doc type holds money owed back to an owner, so each
+# row is OTHER (amount = the unclaimed amount), dated by its sale, and a held forced_sale. The
+# owners print as one text ('A DOE & B DOE') and are kept as one name. The parcel is
+# oh.fairfield.parcels' id without dashes. A new file, at a new address, with each revision.
+api: pdf
+pdf_engine: pdfminer   # the built-in reader returns one run per glyph and loses the spaces
+url: https://www.co.fairfield.oh.us/TREASURER/pdf/EXCESS-FUNDS-FROM-TAX-FORECLOSURES-November2026.pdf
+link_from: {page: "https://www.co.fairfield.oh.us/TREASURER/", pattern: '(?i)EXCESS-FUNDS-FROM-TAX-FORECLOSURES[^/]*\.pdf$'}
+header: "Case #"
+pdf_blocks:
+  start: '^20\d\d\s+[A-Z]{2}\s+\d+'
+  drop: '^EXCESS FUNDS|Treasurer|Date Paid|^Case #|^Excess Funds|Page \d+ of \d+|^O\.R\.C\.|^Reutilization'
+  regions:
+    case: [20, 95]
+    names: [20, 230]   # two rows print the owner in the case number's run
+    last_known: [230, 340]
+    property: [340, 455]
+    sold: [455, 515]
+    paid_in: [515, 568]
+    money: [568, 700]
+    land_bank: [700, 9999]
+  fields:
+    case_number: {region: case, pattern: '^(20\d\d\s+[A-Z]{2}\s+\d+)'}
+    owner: {region: names, pattern: '^\s*20\d\d\s+[A-Z]{2}\s+\d+\s*(.+?)\s*$'}
+    last_known: {region: last_known, pattern: '^\s*(.+?)\s*$'}
+    property: {region: property, pattern: '^\s*(.+?)\s*$'}
+    sale_date: {region: sold, pattern: '(\d{1,2}/\d{1,2}/\d{4})'}
+    paid_in: {region: paid_in, pattern: '(\d{1,2}/\d{1,2}/\d{4})'}
+    amount: {region: money, pattern: '(\$\s*[0-9][0-9,]*\.[0-9]{2})'}
+    parcel: {region: money, pattern: '\.\d{2}\s+(\d{3}-\s*\d{4,5}-\s*\d{2})'}
+    second_parcel: {region: money, pattern: '\.\d{2}\s+\d{3}-\s*\d{4,5}-\s*\d{2}\D+(\d{3}-\s*\d{4,5}-\s*\d{2})'}
+    to_land_bank: {region: land_bank, pattern: '(\d{1,2}/\d{1,2}/\d{4})'}
+  require: [case_number, owner, sale_date, amount]
+us_dates: [sale_date, paid_in, to_land_bank]
+date_field: sale_date
+uid: [case_number, amount]
+number: case_number
+doc_type: OTHER
+doc_type_raw: Fairfield County OH tax foreclosure excess funds held for the former owner
+amount: amount
+positive_amount: true
+surplus: {sale_type: tax_deed, holder: county, held_on: sale_date}
+parties:
+  - {role: other, name: owner}
+  - {role: other, const: Fairfield County OH Treasurer, person_names: false}
+property_address: {line1: property, state_const: OH}
+parcel: {kind: pin, field: [parcel, second_parcel], county_fips: "39045", strip: "- "}
+extra_pii: [owner, last_known, property]
+terms:
+  url: https://www.co.fairfield.oh.us/TREASURER/pdf/Unclaimed-Funds-Policy.html
+  summary: "Fairfield County OH Treasurer's own list, a free text PDF, no login, CAPTCHA or fee. The Unclaimed Funds Policy page (read 2026-12-23 before the download) covers how owners claim; no terms of use, licence, copying or automation clause was found on it, the Treasurer's page or the home page. robots.txt allows everything but parts of /COMMISH/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,29 @@
+source_id: mo.boone.parcels
+state: MO
+# Boone County (MO) Assessor parcels as published by the City of Columbia (item 'Parcels view',
+# layer 6, 'data ... from the Boone County assessor'; 73,710 rows on 2026-12-23, all with an owner,
+# data last edited 2026-10): owner, mailing address and property street line. The layer has no
+# value, class or deed column. ADDZIP is blank on all but 82 rows and there is no situs city, so
+# only the street line is mapped.
+layer_url: https://services.arcgis.com/GHhNHT1xiCkCAXvo/arcgis/rest/services/Parcels_view_/FeatureServer/6
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "019"}
+fields:
+  parcel_id: PARCEL          # '2031311000220001'
+  owner1: {join: [OWNER1, AS_OWNER_NAME_2_DA]}   # one name printed over two 26-character lines ('... JR &', '...')
+  mail_line1: AS_MAILING_DATA
+  mail_city: AS_CITY
+  mail_state: AS_STATE
+  mail_zip: AS_ZIP_PREFIX
+  situs_line1: {join: [ADDNUM, STDIR, STNAME]}
+  situs_state: {const: MO}
+value_basis: "The layer has no value or roll-year column, so no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=592096a44bbb46f8a7ee210cb174cc06
+  summary: "City of Columbia (MO) ArcGIS Online organization, public hosted feature service, no login, token or fee; layer credits: 'Boone County Assessor'. The item has no description or licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

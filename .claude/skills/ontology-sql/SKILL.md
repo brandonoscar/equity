@@ -23,7 +23,7 @@ source record (never merged); identity between parties comes only from evidenced
 | `parcels` | source_id, parcel_uid, parid_raw, situs_address_id, land_use_desc, zoning | parcel_uid |
 | `parcel_values` | latest per parcel: tax_year, appraised_total, assessed_value, homestead | parcel_uid |
 | `addresses` | address_id, line1, city, state, zip5, street_key | (none) |
-| `instruments` | source_id, instrument_uid, doc_type, doc_type_raw, recorded_on, amount | instrument_uid |
+| `instruments` | source_id, instrument_uid, doc_type, doc_type_raw, recorded_on, executed_on (the signing date, where the source prints one), amount | instrument_uid |
 | `instrument_parties` | instrument_uid, party_id, role (debtor, creditor, grantor, ...) | party_id |
 | `instrument_parcels` | instrument_uid, parcel_uid, method | parcel_uid |
 | `cases`, `case_parties`, `judgments` | case_uid, court_id, role, entered_on, principal | case_uid / party_id |
@@ -32,7 +32,7 @@ source record (never merged); identity between parties comes only from evidenced
 | `value_history` | every assessment year per parcel | parcel_uid |
 | `instrument_refs` | from_uid -> to_uid, ref_type (releases, satisfies_judgment, assigns...) | to_uid |
 | `instrument_facts` | instrument_uid, fact, value_num, value_text, source_field (sale flags, PTAX lines, permit status, work class, square feet, units; `docs/definitions.md`) | instrument_uid |
-| `parcel_equity` | value, mortgages, open_mortgages, open_principal, equity_est (recorder counties only) | parcel_uid |
+| `parcel_equity` | value, mortgages, open_mortgages, open_principal, equity_est (NULL where `mortgage_search` is `partly_searched`; `equity_partial_est` there), mortgage_check (`searched`, `possible_mortgage`, `unknown`: the one property's answer, `docs/mortgage_search.md`), counties with a mortgage tied to a parcel only | parcel_uid |
 | `parcel_facts` | owner_mailing_is_situs, owner_mailing_in_state, deeds_loaded, last_deed_on (stored by compact) | parcel_uid |
 | `m_matches`, `m_debtor_summary`, `m_people`, `m_person_of`, `m_bankruptcy_flags`, `m_transfer_flags`, `m_mortgage_status` | the matcher's output per state (`state` column) | (none) |
 | `nicknames` | word -> alt (equivalent given names) | (none) |

@@ -1,0 +1,583 @@
+{
+ "attributes": [
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": null,
+   "InstrumentNumber": "260001140",
+   "MAP_NO": "2 1 1",
+   "MLNAM": "TESTOWNER C4257F",
+   "MLUSE": "SINGLE FAMILY SUBURB",
+   "MTOTB": 0,
+   "MTOTLD": 82900,
+   "MTOTPR": 82900,
+   "MZONE": "AGRICULTURE/RESIDENT",
+   "OBJECTID": 1,
+   "OwnerAddress1": "219 TEST ST",
+   "OwnerAddress2": "WAYNESBORO , VA 22980-1562",
+   "ParcelAddress1": "",
+   "RecordedDate": 1776729600000
+  },
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": null,
+   "InstrumentNumber": "210001214",
+   "MAP_NO": "2 1 2",
+   "MLNAM": "TESTOWNER C4E4A6",
+   "MLUSE": "SINGLE FAMILY SUBURB",
+   "MTOTB": 194700,
+   "MTOTLD": 82900,
+   "MTOTPR": 277600,
+   "MZONE": "AGRICULTURE/RESIDENT",
+   "OBJECTID": 2,
+   "OwnerAddress1": "7142 TEST ST",
+   "OwnerAddress2": "VESUVIUS, VA 24483-2845",
+   "ParcelAddress1": "",
+   "RecordedDate": 1617235200000
+  },
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": "1017/273",
+   "InstrumentNumber": null,
+   "MAP_NO": "2 1 3",
+   "MLNAM": "TESTOWNER D8DDC0",
+   "MLUSE": "SINGLE FAMILY SUBURB",
+   "MTOTB": 429100,
+   "MTOTLD": 82900,
+   "MTOTPR": 537160,
+   "MZONE": "AGRICULTURE/RESIDENT",
+   "OBJECTID": 3,
+   "OwnerAddress1": "7142 TEST ST",
+   "OwnerAddress2": "VESUVIUS, VA 24483-2845",
+   "ParcelAddress1": "4780 TEST ST",
+   "RecordedDate": 1125619200000
+  },
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": "674/831",
+   "InstrumentNumber": null,
+   "MAP_NO": "2 1 4",
+   "MLNAM": "TESTOWNER C07406",
+   "MLUSE": "SINGLE FAMILY SUBURB",
+   "MTOTB": 287200,
+   "MTOTLD": 82900,
+   "MTOTPR": 371982,
+   "MZONE": "AGRICULTURE/RESIDENT",
+   "OBJECTID": 4,
+   "OwnerAddress1": "3935 TEST ST",
+   "OwnerAddress2": "BUENA VISTA, VA 24416-1204",
+   "ParcelAddress1": "206 TEST ST",
+   "RecordedDate": 765158400000
+  },
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": "674/831",
+   "InstrumentNumber": null,
+   "MAP_NO": "2 1 5",
+   "MLNAM": "TESTOWNER C07406",
+   "MLUSE": "SINGLE FAMILY SUBURB",
+   "MTOTB": 0,
+   "MTOTLD": 82900,
+   "MTOTPR": 82900,
+   "MZONE": "AGRICULTURE/RESIDENT",
+   "OBJECTID": 5,
+   "OwnerAddress1": "3935 TEST ST",
+   "OwnerAddress2": "BUENA VISTA, VA 24416-1204",
+   "ParcelAddress1": "",
+   "RecordedDate": 765158400000
+  },
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": "477/94",
+   "InstrumentNumber": null,
+   "MAP_NO": "2 1 6",
+   "MLNAM": "TESTOWNER AA3E76",
+   "MLUSE": "SINGLE FAMILY SUBURB",
+   "MTOTB": 0,
+   "MTOTLD": 80200,
+   "MTOTPR": 80200,
+   "MZONE": "AGRICULTURE/RESIDENT",
+   "OBJECTID": 6,
+   "OwnerAddress1": "516 TEST ST",
+   "OwnerAddress2": "BUENA VISTA, VA 24416-1401",
+   "ParcelAddress1": "",
+   "RecordedDate": -2208988800000
+  },
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": null,
+   "InstrumentNumber": "170000000",
+   "MAP_NO": "2 1 7",
+   "MLNAM": "TESTOWNER 3712C6",
+   "MLUSE": "SINGLE FAMILY SUBURB",
+   "MTOTB": 0,
+   "MTOTLD": 82900,
+   "MTOTPR": 82900,
+   "MZONE": "AGRICULTURE/RESIDENT",
+   "OBJECTID": 7,
+   "OwnerAddress1": "562 TEST ST",
+   "OwnerAddress2": "PALM BAY, FL 32909-7112",
+   "ParcelAddress1": "",
+   "RecordedDate": 1483401600000
+  },
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": "1075/323",
+   "InstrumentNumber": null,
+   "MAP_NO": "2 1 8",
+   "MLNAM": "TESTOWNER D03CB8",
+   "MLUSE": "SINGLE FAMILY SUBURB",
+   "MTOTB": 0,
+   "MTOTLD": 82900,
+   "MTOTPR": 99540,
+   "MZONE": "AGRICULTURE/RESIDENT",
+   "OBJECTID": 8,
+   "OwnerAddress1": "164 TEST ST",
+   "OwnerAddress2": "CRIMORA, VA 24431-2329",
+   "ParcelAddress1": "",
+   "RecordedDate": 1175472000000
+  },
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": null,
+   "InstrumentNumber": "250003892",
+   "MAP_NO": "2 A 5A",
+   "MLNAM": "TESTOWNER 9B5E9E",
+   "MLUSE": "SINGLE FAMILY SUBURB",
+   "MTOTB": 0,
+   "MTOTLD": 35000,
+   "MTOTPR": 35000,
+   "MZONE": "AGRICULTURE/RESIDENT",
+   "OBJECTID": 9,
+   "OwnerAddress1": "5887 TEST ST",
+   "OwnerAddress2": "VESUVIUS , VA 24483",
+   "ParcelAddress1": "",
+   "RecordedDate": 1766361600000
+  },
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": null,
+   "InstrumentNumber": "250003892",
+   "MAP_NO": "2 A 6",
+   "MLNAM": "TESTOWNER 9B5E9E",
+   "MLUSE": "SINGLE FAMILY SUBURB",
+   "MTOTB": 190300,
+   "MTOTLD": 42000,
+   "MTOTPR": 232556,
+   "MZONE": "AGRICULTURE/RESIDENT",
+   "OBJECTID": 10,
+   "OwnerAddress1": "5887 TEST ST",
+   "OwnerAddress2": "VESUVIUS , VA 24483",
+   "ParcelAddress1": "5118 TEST ST",
+   "RecordedDate": 1766361600000
+  },
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": "1296/488",
+   "InstrumentNumber": null,
+   "MAP_NO": "2 A 7,8,9",
+   "MLNAM": "TESTOWNER 0F15CC",
+   "MLUSE": "AGR/UNDEV 100 UP ACR",
+   "MTOTB": 0,
+   "MTOTLD": 427300,
+   "MTOTPR": 427300,
+   "MZONE": "AGRICULTURE/RESIDENT",
+   "OBJECTID": 11,
+   "OwnerAddress1": "8519 TEST ST",
+   "OwnerAddress2": "VESUVIUS, VA 24483-2903",
+   "ParcelAddress1": "",
+   "RecordedDate": 1464825600000
+  },
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": "1296/488",
+   "InstrumentNumber": null,
+   "MAP_NO": "2 A 7,8,9",
+   "MLNAM": "TESTOWNER 0F15CC",
+   "MLUSE": "AGR/UNDEV 100 UP ACR",
+   "MTOTB": 0,
+   "MTOTLD": 427300,
+   "MTOTPR": 427300,
+   "MZONE": "AGRICULTURE/RESIDENT",
+   "OBJECTID": 12,
+   "OwnerAddress1": "8519 TEST ST",
+   "OwnerAddress2": "VESUVIUS, VA 24483-2903",
+   "ParcelAddress1": "",
+   "RecordedDate": 1464825600000
+  },
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": "1296/488",
+   "InstrumentNumber": null,
+   "MAP_NO": "2 A 7,8,9",
+   "MLNAM": "TESTOWNER 0F15CC",
+   "MLUSE": "AGR/UNDEV 100 UP ACR",
+   "MTOTB": 0,
+   "MTOTLD": 427300,
+   "MTOTPR": 427300,
+   "MZONE": "AGRICULTURE/RESIDENT",
+   "OBJECTID": 13,
+   "OwnerAddress1": "8519 TEST ST",
+   "OwnerAddress2": "VESUVIUS, VA 24483-2903",
+   "ParcelAddress1": "",
+   "RecordedDate": 1464825600000
+  },
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": "256/199",
+   "InstrumentNumber": null,
+   "MAP_NO": "2 A 10,10A",
+   "MLNAM": "TESTOWNER 703783",
+   "MLUSE": "AGR/UNDDEV 20-99 ACR",
+   "MTOTB": 0,
+   "MTOTLD": 208800,
+   "MTOTPR": 208800,
+   "MZONE": "AGRICULTURE/RESIDENT",
+   "OBJECTID": 14,
+   "OwnerAddress1": "7300 TEST ST",
+   "OwnerAddress2": "OKEMOS, MI 48864-3465",
+   "ParcelAddress1": "",
+   "RecordedDate": -2208988800000
+  },
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": null,
+   "InstrumentNumber": "220003239",
+   "MAP_NO": "90 1 4",
+   "MLNAM": "TESTOWNER 75E25B",
+   "MLUSE": "SINGLE FAMILY SUBURB",
+   "MTOTB": 0,
+   "MTOTLD": 39600,
+   "MTOTPR": 39600,
+   "MZONE": "AGRICULTURE/RESIDENT",
+   "OBJECTID": 15,
+   "OwnerAddress1": "5390 TEST ST",
+   "OwnerAddress2": "MONROE, VA 24574-3329",
+   "ParcelAddress1": "",
+   "RecordedDate": 1662422400000
+  },
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": "1155/905",
+   "InstrumentNumber": null,
+   "MAP_NO": "91 A 28",
+   "MLNAM": "TESTOWNER 1B7FAD",
+   "MLUSE": "AGR/UNDDEV 20-99 ACR",
+   "MTOTB": 313500,
+   "MTOTLD": 102000,
+   "MTOTPR": 416100,
+   "MZONE": "AGRICULTURE/RESIDENT",
+   "OBJECTID": 16,
+   "OwnerAddress1": "3629 TEST ST",
+   "OwnerAddress2": "MONROE, VA 24574-2585",
+   "ParcelAddress1": "8513 TEST ST",
+   "RecordedDate": 1260835200000
+  },
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": "1277/142",
+   "InstrumentNumber": null,
+   "MAP_NO": "91 A 5A",
+   "MLNAM": "TESTOWNER 63D482",
+   "MLUSE": "SINGLE FAMILY SUBURB",
+   "MTOTB": 185000,
+   "MTOTLD": 49200,
+   "MTOTPR": 242840,
+   "MZONE": "AGRICULTURE/RESIDENT",
+   "OBJECTID": 17,
+   "OwnerAddress1": "581 TEST ST",
+   "OwnerAddress2": "MONROE, VA 24574-2569",
+   "ParcelAddress1": "2547 TEST ST",
+   "RecordedDate": 1434067200000
+  },
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": "1153/280",
+   "InstrumentNumber": null,
+   "MAP_NO": "92 7 2A",
+   "MLNAM": "TESTOWNER B17FE2",
+   "MLUSE": "SINGLE FAMILY SUBURB",
+   "MTOTB": 213500,
+   "MTOTLD": 31800,
+   "MTOTPR": 248269,
+   "MZONE": "AGRICULTURE/RESIDENT",
+   "OBJECTID": 18,
+   "OwnerAddress1": "7047 TEST ST",
+   "OwnerAddress2": "MONROE, VA 24574-2835",
+   "ParcelAddress1": "5091 TEST ST",
+   "RecordedDate": 1257206400000
+  },
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": "1214/933",
+   "InstrumentNumber": null,
+   "MAP_NO": "95 A 85B",
+   "MLNAM": "TESTOWNER 39FE74",
+   "MLUSE": "SINGLE FAMILY URBAN",
+   "MTOTB": 315700,
+   "MTOTLD": 33000,
+   "MTOTPR": 348700,
+   "MZONE": "TRANSITIONAL USE",
+   "OBJECTID": 19,
+   "OwnerAddress1": "2972 TEST ST",
+   "OwnerAddress2": "AMHERST, VA 24521-3957",
+   "ParcelAddress1": "220 TEST ST",
+   "RecordedDate": 1345680000000
+  },
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": "1279/904",
+   "InstrumentNumber": null,
+   "MAP_NO": "94 2 6",
+   "MLNAM": "TESTOWNER D04B99",
+   "MLUSE": "SINGLE FAMILY SUBURB",
+   "MTOTB": 241100,
+   "MTOTLD": 30300,
+   "MTOTPR": 276116,
+   "MZONE": "AGRICULTURE/RESIDENT",
+   "OBJECTID": 20,
+   "OwnerAddress1": "1019 TEST ST",
+   "OwnerAddress2": "AMHERST, VA 24521-4754",
+   "ParcelAddress1": "2436 TEST ST",
+   "RecordedDate": 1438128000000
+  },
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": null,
+   "InstrumentNumber": "250003448",
+   "MAP_NO": "94 2 7",
+   "MLNAM": "TESTOWNER DD3E80",
+   "MLUSE": "SINGLE FAMILY SUBURB",
+   "MTOTB": 321600,
+   "MTOTLD": 34300,
+   "MTOTPR": 357500,
+   "MZONE": "AGRICULTURE/RESIDENT",
+   "OBJECTID": 21,
+   "OwnerAddress1": "3267 TEST ST",
+   "OwnerAddress2": "VESUVIUS , VA 24483-2813",
+   "ParcelAddress1": "6040 TEST ST",
+   "RecordedDate": 1762992000000
+  },
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": "1208/812",
+   "InstrumentNumber": null,
+   "MAP_NO": "96 A 25D",
+   "MLNAM": "TESTOWNER 0BA2D3",
+   "MLUSE": "SINGLE FAMILY SUBURB",
+   "MTOTB": 226500,
+   "MTOTLD": 30000,
+   "MTOTPR": 256500,
+   "MZONE": "LIMITED RESIDENTIAL",
+   "OBJECTID": 22,
+   "OwnerAddress1": "2410 TEST ST",
+   "OwnerAddress2": "AMHERST, VA 24521-4045",
+   "ParcelAddress1": "8017 TEST ST",
+   "RecordedDate": 1337126400000
+  },
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": null,
+   "InstrumentNumber": "220000035",
+   "MAP_NO": "97 7 2",
+   "MLNAM": "TESTOWNER C4A59F",
+   "MLUSE": "SINGLE FAMILY SUBURB",
+   "MTOTB": 113200,
+   "MTOTLD": 73500,
+   "MTOTPR": 193900,
+   "MZONE": "AGRICULTURE/RESIDENT",
+   "OBJECTID": 23,
+   "OwnerAddress1": "5225 TEST ST",
+   "OwnerAddress2": "AMHERST, VA 24521-4666",
+   "ParcelAddress1": "248 TEST ST",
+   "RecordedDate": 1641340800000
+  },
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": null,
+   "InstrumentNumber": "230000551",
+   "MAP_NO": "97 7 1",
+   "MLNAM": "TESTOWNER 435843",
+   "MLUSE": "SINGLE FAMILY SUBURB",
+   "MTOTB": 276800,
+   "MTOTLD": 73600,
+   "MTOTPR": 362400,
+   "MZONE": "AGRICULTURE/RESIDENT",
+   "OBJECTID": 24,
+   "OwnerAddress1": "5060 TEST ST",
+   "OwnerAddress2": "AMHERST, VA 24521-4666",
+   "ParcelAddress1": "8490 TEST ST",
+   "RecordedDate": 1677542400000
+  },
+  {
+   "AssessedYear": 2026,
+   "DeedBookPage": null,
+   "InstrumentNumber": "230003180",
+   "MAP_NO": "2 A 14,15,18",
+   "MLNAM": "TESTOWNER 3E26CD LLC",
+   "MLUSE": "AGR/UNDEV 100 UP ACR",
+   "MTOTB": 362700,
+   "MTOTLD": 415900,
+   "MTOTPR": 794880,
+   "MZONE": "AGRICULTURE/RESIDENT",
+   "OBJECTID": 25,
+   "OwnerAddress1": "7564 TEST ST",
+   "OwnerAddress2": "VIRGINIA BEACH, VA 23455-5603",
+   "ParcelAddress1": "1964 TEST ST",
+   "RecordedDate": 1700179200000
+  }
+ ],
+ "layer": "https://services8.arcgis.com/TvqqWejphpVuqRec/arcgis/rest/services/Amherst_WL_P/FeatureServer/30",
+ "shapes": [
+  {
+   "centroid": [
+    -79.2429698,
+    37.792085
+   ]
+  },
+  {
+   "centroid": [
+    -79.2430732,
+    37.7931356
+   ]
+  },
+  {
+   "centroid": [
+    -79.2432876,
+    37.7942098
+   ]
+  },
+  {
+   "centroid": [
+    -79.2430894,
+    37.7952677
+   ]
+  },
+  {
+   "centroid": [
+    -79.2431915,
+    37.7961535
+   ]
+  },
+  {
+   "centroid": [
+    -79.243101,
+    37.7970741
+   ]
+  },
+  {
+   "centroid": [
+    -79.2437606,
+    37.7979875
+   ]
+  },
+  {
+   "centroid": [
+    -79.2451499,
+    37.7991927
+   ]
+  },
+  {
+   "centroid": [
+    -79.2440038,
+    37.7872568
+   ]
+  },
+  {
+   "centroid": [
+    -79.243773,
+    37.7881784
+   ]
+  },
+  {
+   "centroid": [
+    -79.2435994,
+    37.789845
+   ]
+  },
+  {
+   "centroid": [
+    -79.2409437,
+    37.7915222
+   ]
+  },
+  {
+   "centroid": [
+    -79.2378422,
+    37.7880642
+   ]
+  },
+  {
+   "centroid": [
+    -79.2324966,
+    37.7912019
+   ]
+  },
+  {
+   "centroid": [
+    -79.2456966,
+    37.5845435
+   ]
+  },
+  {
+   "centroid": [
+    -79.2217173,
+    37.5796372
+   ]
+  },
+  {
+   "centroid": [
+    -79.2146661,
+    37.5826593
+   ]
+  },
+  {
+   "centroid": [
+    -79.1692162,
+    37.5737917
+   ]
+  },
+  {
+   "centroid": [
+    -79.0608214,
+    37.5729045
+   ]
+  },
+  {
+   "centroid": [
+    -79.086868,
+    37.5922374
+   ]
+  },
+  {
+   "centroid": [
+    -79.0862469,
+    37.5923508
+   ]
+  },
+  {
+   "centroid": [
+    -79.0454849,
+    37.5693685
+   ]
+  },
+  {
+   "centroid": [
+    -79.012406,
+    37.5871288
+   ]
+  },
+  {
+   "centroid": [
+    -79.0123009,
+    37.5893656
+   ]
+  },
+  {
+   "centroid": [
+    -79.2308019,
+    37.795124
+   ]
+  }
+ ],
+ "where": "1=1"
+}

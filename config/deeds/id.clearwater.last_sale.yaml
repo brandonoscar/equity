@@ -1,0 +1,27 @@
+source_id: id.clearwater.last_sale
+state: ID
+county_fips: "16035"
+# Clearwater County ID parcel layer (the layer id.clearwater.parcels reads;
+# 11,593 rows, 9,205 with a real date on 2026-12-23): each parcel's latest sale or deed
+# as the assessor carries it, the date only (Idaho does not disclose prices).
+# No seller or buyer is published. One DEED instrument per parcel and date, linked to
+# 16035-<PARCEL_ID>: the id.clearwater.parcels key. Placeholders (1900-01-01) and dates after today are left out.
+api: arcgis
+layer_url: https://services2.arcgis.com/bkAz0G7Qq4dmkYCg/arcgis/rest/services/Parcels_for_Cloud_Permit/FeatureServer/0
+where: "Deed_Date > DATE '1900-01-02' AND Deed_Date <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL_ID, Deed_Date]
+date_field: Deed_Date
+single_partition: true
+uid: [PARCEL_ID, Deed_Date]
+doc_type: DEED
+doc_type_raw: Clearwater County ID assessor last sale
+use_restrictions: [no_mailing_list]
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCEL_ID, county_fips: "16035"}   # = id.clearwater.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=601d3e4981cf46e6823216a71f87fc9e
+  summary: 'The id.clearwater.parcels layer: public ArcGIS REST, no login, token or fee; the item or service carries no licence or use-restriction text (read 2026-12-23). services*.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules). No names are read here.'
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

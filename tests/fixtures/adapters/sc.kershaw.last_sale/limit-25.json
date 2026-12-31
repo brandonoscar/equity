@@ -1,0 +1,231 @@
+{
+ "layer": "https://services9.arcgis.com/RvqSyw3diI7dTKo5/arcgis/rest/services/Fairfield_Kershaw_Richland_Map_WFL1/FeatureServer/7",
+ "rows": [
+  {
+   "OBJECTID": 19,
+   "taxDeedBoo": "569-98",
+   "taxGrantor": null,
+   "taxParcelI": "002-00-00-001",
+   "taxSaleDat": 877305600000,
+   "taxSalePri": 1,
+   "taxSaleTyp": "True Sale"
+  },
+  {
+   "OBJECTID": 20,
+   "taxDeedBoo": "2669-191",
+   "taxGrantor": null,
+   "taxParcelI": "002-00-00-002",
+   "taxSaleDat": 1273622400000,
+   "taxSalePri": 135000,
+   "taxSaleTyp": "True Sale"
+  },
+  {
+   "OBJECTID": 21,
+   "taxDeedBoo": "2673-58",
+   "taxGrantor": null,
+   "taxParcelI": "002-00-00-003",
+   "taxSaleDat": 1274659200000,
+   "taxSalePri": 10,
+   "taxSaleTyp": "Foreclosure"
+  },
+  {
+   "OBJECTID": 23,
+   "taxDeedBoo": "5250-26",
+   "taxGrantor": "TESTOWNER 846055",
+   "taxParcelI": "002-00-00-005",
+   "taxSaleDat": 1731542400000,
+   "taxSalePri": 126000,
+   "taxSaleTyp": "True Sale"
+  },
+  {
+   "OBJECTID": 24,
+   "taxDeedBoo": "5250-23",
+   "taxGrantor": "TESTOWNER 846055",
+   "taxParcelI": "002-00-00-006",
+   "taxSaleDat": 1731542400000,
+   "taxSalePri": 1,
+   "taxSaleTyp": "No Match ATI"
+  },
+  {
+   "OBJECTID": 26,
+   "taxDeedBoo": "IT-1333",
+   "taxGrantor": null,
+   "taxParcelI": "002-00-00-008",
+   "taxSaleDat": 434246400000,
+   "taxSalePri": 5,
+   "taxSaleTyp": "True Sale"
+  },
+  {
+   "OBJECTID": 27,
+   "taxDeedBoo": "5051-68",
+   "taxGrantor": "TESTOWNER A13259",
+   "taxParcelI": "002-00-00-009",
+   "taxSaleDat": 1700006400000,
+   "taxSalePri": 0,
+   "taxSaleTyp": "Family Sale"
+  },
+  {
+   "OBJECTID": 28,
+   "taxDeedBoo": "580-125",
+   "taxGrantor": null,
+   "taxParcelI": "002-00-00-010",
+   "taxSaleDat": 880329600000,
+   "taxSalePri": 5,
+   "taxSaleTyp": "Family Sale"
+  },
+  {
+   "OBJECTID": 31,
+   "taxDeedBoo": "4962-7",
+   "taxGrantor": "TESTOWNER 989F2B",
+   "taxParcelI": "002-00-00-013",
+   "taxSaleDat": 1686182400000,
+   "taxSalePri": 1,
+   "taxSaleTyp": "Family Sale"
+  },
+  {
+   "OBJECTID": 32,
+   "taxDeedBoo": "3109-291",
+   "taxGrantor": "TESTOWNER A00C33",
+   "taxParcelI": "002-00-00-014",
+   "taxSaleDat": 1372809600000,
+   "taxSalePri": 1,
+   "taxSaleTyp": "Family Sale"
+  },
+  {
+   "OBJECTID": 36,
+   "taxDeedBoo": "187-025",
+   "taxGrantor": null,
+   "taxParcelI": "002-00-00-017",
+   "taxSaleDat": 742521600000,
+   "taxSalePri": 2848,
+   "taxSaleTyp": "True Sale"
+  },
+  {
+   "OBJECTID": 37,
+   "taxDeedBoo": "932-188",
+   "taxGrantor": null,
+   "taxParcelI": "002-00-00-018",
+   "taxSaleDat": 975369600000,
+   "taxSalePri": 10,
+   "taxSaleTyp": "Family Sale"
+  },
+  {
+   "OBJECTID": 38,
+   "taxDeedBoo": "458-333",
+   "taxGrantor": null,
+   "taxParcelI": "002-00-00-019",
+   "taxSaleDat": 842400000000,
+   "taxSalePri": 2000,
+   "taxSaleTyp": "True Sale"
+  },
+  {
+   "OBJECTID": 39,
+   "taxDeedBoo": "3969-135",
+   "taxGrantor": "TESTOWNER A0A929",
+   "taxParcelI": "002-00-00-020",
+   "taxSaleDat": 1543881600000,
+   "taxSalePri": 25000,
+   "taxSaleTyp": "No Match ATI"
+  },
+  {
+   "OBJECTID": 40,
+   "taxDeedBoo": "569-92",
+   "taxGrantor": null,
+   "taxParcelI": "002-00-00-021",
+   "taxSaleDat": 877305600000,
+   "taxSalePri": 1,
+   "taxSaleTyp": "True Sale"
+  },
+  {
+   "OBJECTID": 41,
+   "taxDeedBoo": "569-95",
+   "taxGrantor": null,
+   "taxParcelI": "002-00-00-022",
+   "taxSaleDat": 877305600000,
+   "taxSalePri": 1,
+   "taxSaleTyp": "True Sale"
+  },
+  {
+   "OBJECTID": 42,
+   "taxDeedBoo": "843-211",
+   "taxGrantor": null,
+   "taxParcelI": "002-00-00-023",
+   "taxSaleDat": 950227200000,
+   "taxSalePri": 10,
+   "taxSaleTyp": "Gift"
+  },
+  {
+   "OBJECTID": 43,
+   "taxDeedBoo": "2750-73",
+   "taxGrantor": null,
+   "taxParcelI": "003-00-00-001",
+   "taxSaleDat": 1292371200000,
+   "taxSalePri": 244553,
+   "taxSaleTyp": "Other"
+  },
+  {
+   "OBJECTID": 44,
+   "taxDeedBoo": "3562-76",
+   "taxGrantor": "TESTOWNER C53446",
+   "taxParcelI": "003-00-00-002",
+   "taxSaleDat": 1470009600000,
+   "taxSalePri": 1,
+   "taxSaleTyp": "No Match"
+  },
+  {
+   "OBJECTID": 46,
+   "taxDeedBoo": "5214-9",
+   "taxGrantor": "TESTOWNER 96459B",
+   "taxParcelI": "003-00-00-005",
+   "taxSaleDat": 1724371200000,
+   "taxSalePri": 0,
+   "taxSaleTyp": "Family Sale"
+  },
+  {
+   "OBJECTID": 47,
+   "taxDeedBoo": "3761-45",
+   "taxGrantor": "TESTOWNER 94FF8D",
+   "taxParcelI": "003-00-00-006",
+   "taxSaleDat": 1506988800000,
+   "taxSalePri": 1,
+   "taxSaleTyp": "No Match"
+  },
+  {
+   "OBJECTID": 48,
+   "taxDeedBoo": "3763-148",
+   "taxGrantor": "TESTOWNER ED5D09",
+   "taxParcelI": "003-00-00-007",
+   "taxSaleDat": 1507075200000,
+   "taxSalePri": 120000,
+   "taxSaleTyp": "No Match ATI"
+  },
+  {
+   "OBJECTID": 49,
+   "taxDeedBoo": "2750-73",
+   "taxGrantor": null,
+   "taxParcelI": "003-00-00-007A",
+   "taxSaleDat": 1292371200000,
+   "taxSalePri": 244553,
+   "taxSaleTyp": "Other"
+  },
+  {
+   "OBJECTID": 50,
+   "taxDeedBoo": "3513-299",
+   "taxGrantor": "TESTOWNER BFC647",
+   "taxParcelI": "003-00-00-007B",
+   "taxSaleDat": 1460937600000,
+   "taxSalePri": 1,
+   "taxSaleTyp": "No Match"
+  },
+  {
+   "OBJECTID": 51,
+   "taxDeedBoo": "JG-2347",
+   "taxGrantor": null,
+   "taxParcelI": "003-00-00-007C",
+   "taxSaleDat": 631411200000,
+   "taxSalePri": 3500,
+   "taxSaleTyp": "True Sale"
+  }
+ ],
+ "where": "(taxParcelI IS NOT NULL AND taxParcelI <> '' AND taxOwnerNa > ' ' AND taxSaleDat >= DATE '1901-01-01' AND taxSaleDat <= CURRENT_TIMESTAMP)"
+}

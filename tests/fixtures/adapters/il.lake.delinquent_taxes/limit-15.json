@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "address": "5631 TEST ST",
+   "amount_due": "$183.45",
+   "lot": "01-11-307-018",
+   "owner": "TESTOWNER 742098",
+   "parcel_number": "01-11-307-018",
+   "sale_date": "2026-11-13"
+  },
+  {
+   "address": "5736 TEST ST",
+   "amount_due": "$1,206.75",
+   "lot": "01-11-309-013",
+   "owner": "TESTOWNER 70BEA3",
+   "parcel_number": "01-11-309-013",
+   "sale_date": "2026-11-13"
+  },
+  {
+   "address": "678 TEST ST",
+   "amount_due": "$4,470.18",
+   "lot": "01-11-309-014",
+   "owner": "TESTOWNER 5FFE2C",
+   "parcel_number": "01-11-309-014",
+   "sale_date": "2026-11-13"
+  },
+  {
+   "address": "9022 TEST ST",
+   "amount_due": "$299.10",
+   "lot": "01-11-310-001",
+   "owner": "TESTOWNER 95944E",
+   "parcel_number": "01-11-310-001",
+   "sale_date": "2026-11-13"
+  },
+  {
+   "address": "1146 TEST ST",
+   "amount_due": "$548.81",
+   "lot": "01-11-310-018",
+   "owner": "TESTOWNER 78EF87",
+   "parcel_number": "01-11-310-018",
+   "sale_date": "2026-11-13"
+  },
+  {
+   "address": "6340 TEST ST",
+   "amount_due": "$3,904.15",
+   "lot": "01-11-311-004",
+   "owner": "TESTOWNER 700650",
+   "parcel_number": "01-11-311-004",
+   "sale_date": "2026-11-13"
+  },
+  {
+   "address": "8272 TEST ST",
+   "amount_due": "$2,891.01",
+   "lot": "01-11-313-006",
+   "owner": "TESTOWNER 00F1A3",
+   "parcel_number": "01-11-313-006",
+   "sale_date": "2026-11-13"
+  },
+  {
+   "address": "710 TEST ST",
+   "amount_due": "$822.93",
+   "lot": "01-11-313-014",
+   "owner": "TESTOWNER 811949",
+   "parcel_number": "01-11-313-014",
+   "sale_date": "2026-11-13"
+  },
+  {
+   "address": "7706 TEST ST",
+   "amount_due": "$1,590.78",
+   "lot": "01-11-315-066",
+   "owner": "TESTOWNER FB8BE6",
+   "parcel_number": "01-11-315-066",
+   "sale_date": "2026-11-13"
+  },
+  {
+   "address": "8608 TEST ST",
+   "amount_due": "$6,932.32",
+   "lot": "01-11-316-002",
+   "owner": "TESTOWNER B08C1A",
+   "parcel_number": "01-11-316-002",
+   "sale_date": "2026-11-13"
+  },
+  {
+   "address": "3446 TEST ST",
+   "amount_due": "$210.38",
+   "lot": "01-11-403-025",
+   "owner": "TESTOWNER 084E50",
+   "parcel_number": "01-11-403-025",
+   "sale_date": "2026-11-13"
+  },
+  {
+   "address": "1510 TEST ST",
+   "amount_due": "$357.57",
+   "lot": "01-11-403-031",
+   "owner": "TESTOWNER 5AE8EB",
+   "parcel_number": "01-11-403-031",
+   "sale_date": "2026-11-13"
+  },
+  {
+   "address": "6208 TEST ST",
+   "amount_due": "$451.42",
+   "lot": "01-11-405-024",
+   "owner": "TESTOWNER 47573E",
+   "parcel_number": "01-11-405-024",
+   "sale_date": "2026-11-13"
+  },
+  {
+   "address": "761 TEST ST",
+   "amount_due": "$7,501.27",
+   "lot": "01-11-407-007",
+   "owner": "TESTOWNER 2E4F61",
+   "parcel_number": "01-11-407-007",
+   "sale_date": "2026-11-13"
+  },
+  {
+   "address": "6618 TEST ST",
+   "amount_due": "$4,570.70",
+   "lot": "01-11-407-037",
+   "owner": "TESTOWNER D65728",
+   "parcel_number": "01-11-407-037",
+   "sale_date": "2026-11-13"
+  }
+ ],
+ "url": "https://www.lakecountyil.gov/DocumentCenter/View/48998/LCJ_LAKE-CO-DEL-LIST_101625-Publication"
+}

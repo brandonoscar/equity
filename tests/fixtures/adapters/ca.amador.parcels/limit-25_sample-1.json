@@ -1,0 +1,358 @@
+{
+ "attributes": [
+  {
+   "APN": "012190008000",
+   "AddressCit": "OAKLAND",
+   "AddressStr": "7396 TEST ST",
+   "AddressZip": "94607",
+   "FID": 1,
+   "LandUse2": "JVFD"
+  },
+  {
+   "APN": "003470006000",
+   "AddressCit": "OAKLAND",
+   "AddressStr": "7396 TEST ST",
+   "AddressZip": "94607",
+   "FID": 2,
+   "LandUse2": "JVFD"
+  },
+  {
+   "APN": "003470005000",
+   "AddressCit": "OAKLAND",
+   "AddressStr": "7396 TEST ST",
+   "AddressZip": "94607",
+   "FID": 3,
+   "LandUse2": "JVFD"
+  },
+  {
+   "APN": "003850048000",
+   "AddressCit": "RED BLUFF",
+   "AddressStr": "2600 TEST ST",
+   "AddressZip": "96080",
+   "FID": 4,
+   "LandUse2": "JVFD"
+  },
+  {
+   "APN": "012180001000",
+   "AddressCit": "OAKLAND",
+   "AddressStr": "7396 TEST ST",
+   "AddressZip": "94607",
+   "FID": 5,
+   "LandUse2": "JVFD"
+  },
+  {
+   "APN": "003460043000",
+   "AddressCit": "IONE",
+   "AddressStr": "4546 TEST ST",
+   "AddressZip": "95640",
+   "FID": 6,
+   "LandUse2": "JVFD"
+  },
+  {
+   "APN": "012190010000",
+   "AddressCit": "OAKLAND",
+   "AddressStr": "7396 TEST ST",
+   "AddressZip": "94607",
+   "FID": 7,
+   "LandUse2": "JVFD"
+  },
+  {
+   "APN": "012190001000",
+   "AddressCit": "OAKLAND",
+   "AddressStr": "7396 TEST ST",
+   "AddressZip": "94607",
+   "FID": 8,
+   "LandUse2": "JVFD"
+  },
+  {
+   "APN": "012190009000",
+   "AddressCit": "STOCKTON",
+   "AddressStr": "255 TEST ST",
+   "AddressZip": "952043123",
+   "FID": 9,
+   "LandUse2": "JVFD"
+  },
+  {
+   "APN": "003460042000",
+   "AddressCit": "IONE",
+   "AddressStr": "4546 TEST ST",
+   "AddressZip": "95640",
+   "FID": 10,
+   "LandUse2": "JVFD"
+  },
+  {
+   "APN": "003662002000",
+   "AddressCit": "SUTTER CREEK",
+   "AddressStr": "8547 TEST ST",
+   "AddressZip": "95685",
+   "FID": 11,
+   "LandUse2": "JVFD"
+  },
+  {
+   "APN": "003682007000",
+   "AddressCit": "SUTTER CREEK",
+   "AddressStr": "8547 TEST ST",
+   "AddressZip": "95685",
+   "FID": 12,
+   "LandUse2": "JVFD"
+  },
+  {
+   "APN": "003702009000",
+   "AddressCit": "SUTTER CREEK",
+   "AddressStr": "8547 TEST ST",
+   "AddressZip": "95685",
+   "FID": 13,
+   "LandUse2": "JVFD"
+  },
+  {
+   "APN": "003682016000",
+   "AddressCit": "SACRAMENTO",
+   "AddressStr": "6102 TEST ST",
+   "AddressZip": "958645638",
+   "FID": 14,
+   "LandUse2": "JVFD"
+  },
+  {
+   "APN": "003692001000",
+   "AddressCit": "IONE",
+   "AddressStr": "1012 TEST ST",
+   "AddressZip": "95640",
+   "FID": 15,
+   "LandUse2": "JVFD"
+  },
+  {
+   "APN": "003682015000",
+   "AddressCit": "FREMONT",
+   "AddressStr": "6889 TEST ST",
+   "AddressZip": "94538-2905",
+   "FID": 16,
+   "LandUse2": "JVFD"
+  },
+  {
+   "APN": "003682014000",
+   "AddressCit": "ELK GROVE",
+   "AddressStr": "1740 TEST ST",
+   "AddressZip": "95758-6353",
+   "FID": 17,
+   "LandUse2": "JVFD"
+  },
+  {
+   "APN": "003692002000",
+   "AddressCit": "IONE",
+   "AddressStr": "3668 TEST ST",
+   "AddressZip": "95640",
+   "FID": 18,
+   "LandUse2": "JVFD"
+  },
+  {
+   "APN": "003682013000",
+   "AddressCit": "IONE",
+   "AddressStr": "1388 TEST ST",
+   "AddressZip": "95640-9405",
+   "FID": 19,
+   "LandUse2": "JVFD"
+  },
+  {
+   "APN": "003682012000",
+   "AddressCit": "IONE",
+   "AddressStr": "2552 TEST ST",
+   "AddressZip": "956409549",
+   "FID": 20,
+   "LandUse2": "JVFD"
+  },
+  {
+   "APN": "003692003000",
+   "AddressCit": "SOUTH SAN FRANCISCO",
+   "AddressStr": "3712 TEST ST",
+   "AddressZip": "940805646",
+   "FID": 21,
+   "LandUse2": "JVFD"
+  },
+  {
+   "APN": "003682011000",
+   "AddressCit": "IONE",
+   "AddressStr": "8608 TEST ST",
+   "AddressZip": "95640-9405",
+   "FID": 22,
+   "LandUse2": "JVFD"
+  },
+  {
+   "APN": "003682010000",
+   "AddressCit": "IONE",
+   "AddressStr": "5978 TEST ST",
+   "AddressZip": "95640-9405",
+   "FID": 23,
+   "LandUse2": "JVFD"
+  },
+  {
+   "APN": "003692004000",
+   "AddressCit": "IONE",
+   "AddressStr": "2469 TEST ST",
+   "AddressZip": "95640-9457",
+   "FID": 24,
+   "LandUse2": "JVFD"
+  },
+  {
+   "APN": "003692005000",
+   "AddressCit": "IONE",
+   "AddressStr": "4713 TEST ST",
+   "AddressZip": "95640",
+   "FID": 25,
+   "LandUse2": "JVFD"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/Z65sx307Hunxj6eq/arcgis/rest/services/Public_Land_Use_Parcels_2025/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -120.9067085,
+    38.2270179
+   ]
+  },
+  {
+   "centroid": [
+    -120.9899334,
+    38.2304566
+   ]
+  },
+  {
+   "centroid": [
+    -120.9736039,
+    38.2282846
+   ]
+  },
+  {
+   "centroid": [
+    -120.9434106,
+    38.2358133
+   ]
+  },
+  {
+   "centroid": [
+    -120.9189932,
+    38.2325624
+   ]
+  },
+  {
+   "centroid": [
+    -120.9466475,
+    38.2370249
+   ]
+  },
+  {
+   "centroid": [
+    -120.8858764,
+    38.2320288
+   ]
+  },
+  {
+   "centroid": [
+    -120.8988035,
+    38.2321509
+   ]
+  },
+  {
+   "centroid": [
+    -120.8882706,
+    38.235307
+   ]
+  },
+  {
+   "centroid": [
+    -120.9499232,
+    38.2385398
+   ]
+  },
+  {
+   "centroid": [
+    -120.9634119,
+    38.2400709
+   ]
+  },
+  {
+   "centroid": [
+    -120.9580953,
+    38.2400604
+   ]
+  },
+  {
+   "centroid": [
+    -120.9478236,
+    38.2400413
+   ]
+  },
+  {
+   "centroid": [
+    -120.9551367,
+    38.2401272
+   ]
+  },
+  {
+   "centroid": [
+    -120.9547612,
+    38.2401252
+   ]
+  },
+  {
+   "centroid": [
+    -120.955491,
+    38.240129
+   ]
+  },
+  {
+   "centroid": [
+    -120.9558759,
+    38.2401324
+   ]
+  },
+  {
+   "centroid": [
+    -120.9543652,
+    38.2401279
+   ]
+  },
+  {
+   "centroid": [
+    -120.9562841,
+    38.2401294
+   ]
+  },
+  {
+   "centroid": [
+    -120.9566621,
+    38.2401513
+   ]
+  },
+  {
+   "centroid": [
+    -120.9539596,
+    38.2401225
+   ]
+  },
+  {
+   "centroid": [
+    -120.9570237,
+    38.2401479
+   ]
+  },
+  {
+   "centroid": [
+    -120.9573669,
+    38.2401542
+   ]
+  },
+  {
+   "centroid": [
+    -120.9535935,
+    38.2401247
+   ]
+  },
+  {
+   "centroid": [
+    -120.9532609,
+    38.2401232
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,308 @@
+{
+ "attributes": [
+  {
+   "OBJECTID_1": 12790,
+   "OwnerName": "TESTOWNER F057AD",
+   "PIN": "0730110100000001000",
+   "SitusAddr": "TESTOWNER 5CCF67"
+  },
+  {
+   "OBJECTID_1": 12791,
+   "OwnerName": "TESTOWNER 7013F3",
+   "PIN": "0730110100000002000",
+   "SitusAddr": "TESTOWNER 5CCF67"
+  },
+  {
+   "OBJECTID_1": 12792,
+   "OwnerName": "TESTOWNER 122D76",
+   "PIN": "0730110100000002010",
+   "SitusAddr": "TESTOWNER 5B0922"
+  },
+  {
+   "OBJECTID_1": 12793,
+   "OwnerName": "TESTOWNER 200830",
+   "PIN": "0730110100000003000",
+   "SitusAddr": "TESTOWNER 68B62F"
+  },
+  {
+   "OBJECTID_1": 12794,
+   "OwnerName": "TESTOWNER 702E3C",
+   "PIN": "0730110100000003010",
+   "SitusAddr": "TESTOWNER 5CCF67"
+  },
+  {
+   "OBJECTID_1": 12795,
+   "OwnerName": "TESTOWNER C5EF18",
+   "PIN": "0730110100000004000",
+   "SitusAddr": "TESTOWNER 5CCF67"
+  },
+  {
+   "OBJECTID_1": 12796,
+   "OwnerName": "TESTOWNER 964E72",
+   "PIN": "0730110100000005000",
+   "SitusAddr": "TESTOWNER 5CCF67"
+  },
+  {
+   "OBJECTID_1": 12797,
+   "OwnerName": "TESTOWNER D3DDFE",
+   "PIN": "0730110200000001000",
+   "SitusAddr": "TESTOWNER 12D0C3"
+  },
+  {
+   "OBJECTID_1": 12798,
+   "OwnerName": "TESTOWNER 8DBA2A",
+   "PIN": "0730110200000001010",
+   "SitusAddr": "TESTOWNER 5CCF67"
+  },
+  {
+   "OBJECTID_1": 12799,
+   "OwnerName": "TESTOWNER C25077",
+   "PIN": "0730110200000002000",
+   "SitusAddr": "TESTOWNER 90E343"
+  },
+  {
+   "OBJECTID_1": 12800,
+   "OwnerName": "TESTOWNER 8DBA2A",
+   "PIN": "0730110200000003000",
+   "SitusAddr": "TESTOWNER 5CCF67"
+  },
+  {
+   "OBJECTID_1": 12801,
+   "OwnerName": "TESTOWNER D24FBD",
+   "PIN": "0730110200000004000",
+   "SitusAddr": "TESTOWNER 5CCF67"
+  },
+  {
+   "OBJECTID_1": 12802,
+   "OwnerName": "TESTOWNER 489700",
+   "PIN": "0730110200000005000",
+   "SitusAddr": "TESTOWNER 4AF406"
+  },
+  {
+   "OBJECTID_1": 12803,
+   "OwnerName": "TESTOWNER 8ACAAE",
+   "PIN": "0730110200000006000",
+   "SitusAddr": "TESTOWNER 5CCF67"
+  },
+  {
+   "OBJECTID_1": 12804,
+   "OwnerName": "TESTOWNER C5EF18",
+   "PIN": "0730111100000001000",
+   "SitusAddr": "TESTOWNER 5CCF67"
+  },
+  {
+   "OBJECTID_1": 12805,
+   "OwnerName": "TESTOWNER 702E3C",
+   "PIN": "0730111100000002000",
+   "SitusAddr": "TESTOWNER 5CCF67"
+  },
+  {
+   "OBJECTID_1": 12806,
+   "OwnerName": "TESTOWNER 95BEE2 LLC",
+   "PIN": "0730111100000003000",
+   "SitusAddr": "TESTOWNER 5CCF67"
+  },
+  {
+   "OBJECTID_1": 12807,
+   "OwnerName": "TESTOWNER 95BEE2 LLC",
+   "PIN": "0730111100000004000",
+   "SitusAddr": "TESTOWNER 0DC463"
+  },
+  {
+   "OBJECTID_1": 12808,
+   "OwnerName": "TESTOWNER 7013F3",
+   "PIN": "0730111100000005000",
+   "SitusAddr": "TESTOWNER 5CCF67"
+  },
+  {
+   "OBJECTID_1": 12809,
+   "OwnerName": "TESTOWNER 95BEE2 LLC",
+   "PIN": "0730111100000006000",
+   "SitusAddr": "TESTOWNER 5CCF67"
+  },
+  {
+   "OBJECTID_1": 12810,
+   "OwnerName": "TESTOWNER B36554",
+   "PIN": "0730111100000007000",
+   "SitusAddr": "TESTOWNER 3ACD74"
+  },
+  {
+   "OBJECTID_1": 12811,
+   "OwnerName": "TESTOWNER 292CF7",
+   "PIN": "0730111200000001000",
+   "SitusAddr": "TESTOWNER 5CCF67"
+  },
+  {
+   "OBJECTID_1": 12812,
+   "OwnerName": "TESTOWNER 4F3E51",
+   "PIN": "0730111200000002000",
+   "SitusAddr": "TESTOWNER 5CCF67"
+  },
+  {
+   "OBJECTID_1": 12813,
+   "OwnerName": "TESTOWNER 292CF7",
+   "PIN": "0730111200000003000",
+   "SitusAddr": "TESTOWNER 5CCF67"
+  },
+  {
+   "OBJECTID_1": 12814,
+   "OwnerName": "TESTOWNER 4AB9F7",
+   "PIN": "0730111200000003010",
+   "SitusAddr": "TESTOWNER 5CCF67"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/zDY8zW24CdJKhVIw/arcgis/rest/services/PawneeCountyGIS/FeatureServer/12",
+ "shapes": [
+  {
+   "centroid": [
+    -99.037101,
+    38.3447144
+   ]
+  },
+  {
+   "centroid": [
+    -99.0461004,
+    38.3447667
+   ]
+  },
+  {
+   "centroid": [
+    -99.0494406,
+    38.3441058
+   ]
+  },
+  {
+   "centroid": [
+    -99.0493953,
+    38.3385776
+   ]
+  },
+  {
+   "centroid": [
+    -99.046023,
+    38.3374529
+   ]
+  },
+  {
+   "centroid": [
+    -99.0393514,
+    38.3375598
+   ]
+  },
+  {
+   "centroid": [
+    -99.0347501,
+    38.3375185
+   ]
+  },
+  {
+   "centroid": [
+    -99.0542283,
+    38.3475071
+   ]
+  },
+  {
+   "centroid": [
+    -99.0555291,
+    38.3446476
+   ]
+  },
+  {
+   "centroid": [
+    -99.064559,
+    38.3465757
+   ]
+  },
+  {
+   "centroid": [
+    -99.0646094,
+    38.3429537
+   ]
+  },
+  {
+   "centroid": [
+    -99.0645738,
+    38.3375524
+   ]
+  },
+  {
+   "centroid": [
+    -99.0522622,
+    38.3363522
+   ]
+  },
+  {
+   "centroid": [
+    -99.0560369,
+    38.337765
+   ]
+  },
+  {
+   "centroid": [
+    -99.0554331,
+    38.3301871
+   ]
+  },
+  {
+   "centroid": [
+    -99.0645062,
+    38.330209
+   ]
+  },
+  {
+   "centroid": [
+    -99.0645085,
+    38.3248062
+   ]
+  },
+  {
+   "centroid": [
+    -99.0645268,
+    38.3212314
+   ]
+  },
+  {
+   "centroid": [
+    -99.0554188,
+    38.3212083
+   ]
+  },
+  {
+   "centroid": [
+    -99.055815,
+    38.3247352
+   ]
+  },
+  {
+   "centroid": [
+    -99.0514032,
+    38.3250838
+   ]
+  },
+  {
+   "centroid": [
+    -99.0370482,
+    38.330182
+   ]
+  },
+  {
+   "centroid": [
+    -99.0461679,
+    38.3301916
+   ]
+  },
+  {
+   "centroid": [
+    -99.0437715,
+    38.3229844
+   ]
+  },
+  {
+   "centroid": [
+    -99.0483147,
+    38.3230359
+   ]
+  }
+ ],
+ "where": "1=1"
+}

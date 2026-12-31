@@ -1,0 +1,280 @@
+# Otero County, NM (Alamogordo): county clerk recordings index on ClerkTrack Web
+# (http://66.18.160.121/CTWeb/). Read by the generic adapter src/equity/adapters/clerktrack.py
+# (platform: clerktrack), which presses the sign-in page's "Public Login" button.
+#
+# A money judgment becomes a lien on real estate in New Mexico when a transcript of judgment is
+# recorded with the county clerk (NMSA 39-1-6), so this index is where Otero's judgment liens are.
+#
+# The codes are the site's own type list (2026-12-22), drafted with
+# equity.adapters.tyler_scaffold.map_type and then set by hand for the clerk's abbreviations.
+# Party directions were read from live rows of 2023 to 2026 (counts only):
+#  - TRANSCRIPT OF JUDGMENT, DEFAULT JUDGMENT, LIEN, the state and federal tax liens and WARRANT
+#    OF LEVY AND LIEN name the creditor as grantor and the debtor as grantee; LIEN is mostly a
+#    water and sanitation district's. JUDGEMENT runs both ways: other/other.
+#  - A release names its claimant as grantor and cites the released document among the grantees
+#    ("INSTRUMENT #202504600"), which the adapter loads as the ref, not as a party.
+#  - AMENDED TJ and UPDATED TRANSCRIPT OF JUDGE restate an earlier transcript: OTHER.
+#  - The amount is printed on some liens and judgments only.
+#  - exclude_codes: vital, family, guardianship, medical, name-change and military records are
+#    dropped before anything is stored, and their pages are never opened.
+platform: clerktrack
+# PARTIAL, not in storage yet: the first load works backwards by recording day and was paused on
+# 2026-12-24 after 3,369 of 3,651 days (106,473 instruments recorded 2017-09-19 to 2026-12-09).
+# 2016-12-11 to 2017-09-18 (282 days) is still to be read; the same build command goes on from there.
+source_id: nm.otero.recorder_index
+name: "Otero County NM Clerk recordings index (ClerkTrack)"
+state: NM
+county_name: Otero
+county_fips: "35035"
+base_url: http://66.18.160.121/CTWeb/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: http://66.18.160.121/CTWeb/main.aspx
+  summary: "The disclaimer on the page after Public Login (read in full 2026-12-22) disclaims accuracy and liability; no clause on automated access, scraping or bulk copying, and nothing to accept. The sign-in page offers public users a Public Login button that takes no name, password or account. No CAPTCHA. The host serves no robots.txt rules."
+  quote: "The County shall not be liable for errors contained herein"
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+  owner_decision: "2026-12-22: owner allowed free guest sessions with no account and no CAPTCHA, form posts and disclaimer click-throughs"
+codes:
+  "AFFIDAVIT": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT - LIQUID WASTE": {name: "AFFIDAVIT - LIQUID WASTE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT - NM TAX & REV": {name: "AFFIDAVIT - NM TAX & REV", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF AFFIXATION": {name: "AFFIDAVIT OF AFFIXATION", doc_type: AFFIDAVIT_OF_AFFIXATION, grantors: other, grantees: other}
+  "AFFIDAVIT OF CORRECTION": {name: "AFFIDAVIT OF CORRECTION", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF HEIRSHIP": {name: "AFFIDAVIT OF HEIRSHIP", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF HOMESTEAD TRANS": {name: "AFFIDAVIT OF HOMESTEAD TRANS", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
+  "AFFIDAVIT OF SMALL ESTATES": {name: "AFFIDAVIT OF SMALL ESTATES", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF SURVIVING SPOUSE": {name: "AFFIDAVIT OF SURVIVING SPOUSE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF UNCURED DEFAULT": {name: "AFFIDAVIT OF UNCURED DEFAULT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OWNERSHIP PER DC": {name: "AFFIDAVIT OWNERSHIP PER DC", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIV OF SURVIVING JOINT TENAN": {name: "AFFIV OF SURVIVING JOINT TENAN", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGREEMENT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ALLONGE": {name: "ALLONGE", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDED LIS PENDENS": {name: "AMENDED LIS PENDENS", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDED TJ": {name: "AMENDED TJ", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDED TRUST": {name: "AMENDED TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT RESTRICTIVE COVENANT": {name: "AMENDMENT RESTRICTIVE COVENANT", doc_type: OTHER, grantors: other, grantees: other}
+  "ANNUAL ASSESSMENT": {name: "ANNUAL ASSESSMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "APPLICATION PLAT APPROVAL": {name: "APPLICATION PLAT APPROVAL", doc_type: OTHER, grantors: other, grantees: other}
+  "ASN DEED OF TRUST": {name: "ASN DEED OF TRUST", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASN E/C": {name: "ASN E/C", doc_type: OTHER, grantors: other, grantees: other}
+  "ASN LAND CONTRACT": {name: "ASN LAND CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "ASN LEASE": {name: "ASN LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "ASN MTG": {name: "ASN MTG", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASN O/G LS": {name: "ASN O/G LS", doc_type: OTHER, grantors: other, grantees: other}
+  "ASN R/E CON": {name: "ASN R/E CON", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASSIGNMENT OF RENTS": {name: "ASSIGNMENT OF RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
+  "ASSUMPTION OF MORTGAGE": {name: "ASSUMPTION OF MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "BANKRUPTCY": {name: "BANKRUPTCY", doc_type: OTHER, grantors: other, grantees: other}
+  "BL OF SALE": {name: "BL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "BLANKET CONVEYANCE": {name: "BLANKET CONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "BUSINESS LICENSE": {name: "BUSINESS LICENSE", doc_type: OTHER, grantors: other, grantees: other}
+  "BY-LAWS": {name: "BY-LAWS", doc_type: OTHER, grantors: other, grantees: other}
+  "CEMETERY DEED": {name: "CEMETERY DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "CERTIFICATE": {name: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF REDEMPTION": {name: "CERTIFICATE OF REDEMPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF TRUST": {name: "CERTIFICATE OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CHANGE OF WATER RIGHT OWNERSHI": {name: "CHANGE OF WATER RIGHT OWNERSHI", doc_type: OTHER, grantors: other, grantees: other}
+  "CLAIM OF EXEMPTION": {name: "CLAIM OF EXEMPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "COMPLAINT OF FORECLOSURE LIENS": {name: "COMPLAINT OF FORECLOSURE LIENS", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSENT AGREEMENT": {name: "CONSENT AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTRACT/MISC": {name: "CONTRACT/MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "CONVEYANCE OF OWNERSHIP": {name: "CONVEYANCE OF OWNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "DECLARATION": {name: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DEDICATION": {name: "DEDICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED DIST": {name: "DEED DIST", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED IN LIEU OF FORECLOSURE": {name: "DEED IN LIEU OF FORECLOSURE", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED OF TRUST": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "DEED RESTRICTIONS": {name: "DEED RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: grantor, grantees: grantee}
+  "DEED-CORRECTION": {name: "DEED-CORRECTION", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "DEFAULT": {name: "DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "DEFAULT JUDGMENT": {name: "DEFAULT JUDGMENT", doc_type: COURT_ORDER, grantors: creditor, grantees: debtor}
+  "DISCLAIMER OF INTEREST IN R/E": {name: "DISCLAIMER OF INTEREST IN R/E", doc_type: OTHER, grantors: other, grantees: other}
+  "DISCLOSURE STATEMENT": {name: "DISCLOSURE STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "DITCH WATER RIGHTS": {name: "DITCH WATER RIGHTS", doc_type: OTHER, grantors: other, grantees: other}
+  "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "ESTATE TAX CERTIFICATE": {name: "ESTATE TAX CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "EXT OF R.E. NOTE": {name: "EXT OF R.E. NOTE", doc_type: OTHER, grantors: other, grantees: other}
+  "FD TX LIEN": {name: "FD TX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "FD TX WITHDRAWL": {name: "FD TX WITHDRAWL", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+  "FEDERAL NOTICE OF LIEN": {name: "FEDERAL NOTICE OF LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "FINAL DECREE": {name: "FINAL DECREE", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "FINAL PROPERTY TAX LIST": {name: "FINAL PROPERTY TAX LIST", doc_type: OTHER, grantors: other, grantees: other}
+  "FINANCE AND INVESTMENT REPORT": {name: "FINANCE AND INVESTMENT REPORT", doc_type: OTHER, grantors: other, grantees: other}
+  "FORECLOSURE": {name: "FORECLOSURE", doc_type: OTHER, grantors: other, grantees: other}
+  "GIFT DEED": {name: "GIFT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "HAZARDOUS SUBSTANCE CERT.": {name: "HAZARDOUS SUBSTANCE CERT.", doc_type: OTHER, grantors: other, grantees: other}
+  "HOSPITAL LIEN": {name: "HOSPITAL LIEN", doc_type: OTHER, grantors: creditor, grantees: debtor}
+  "JUDGEMENT": {name: "JUDGEMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LANDLORD'S RELEASE AND CONSENT": {name: "LANDLORD'S RELEASE AND CONSENT", doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LETTER TESTAMENTARY": {name: "LETTER TESTAMENTARY", doc_type: OTHER, grantors: other, grantees: other}
+  "LETTERS OF ADMINISTRATION": {name: "LETTERS OF ADMINISTRATION", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: creditor, grantees: debtor}
+  "LIQUID WASTE PERMIT": {name: "LIQUID WASTE PERMIT", doc_type: OTHER, grantors: other, grantees: other}
+  "LIQUOR LICENSE": {name: "LIQUOR LICENSE", doc_type: OTHER, grantors: other, grantees: other}
+  "LIS PEND": {name: "LIS PEND", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "LIVING TRUST": {name: "LIVING TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "LOC NOTICE": {name: "LOC NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "LTD PRTNR": {name: "LTD PRTNR", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMORANDUM AGREEMENT": {name: "MEMORANDUM AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMORANDUM OF 1ST REFUSAL": {name: "MEMORANDUM OF 1ST REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMORANDUM OF LEASE": {name: "MEMORANDUM OF LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "MEMORANDUM OF TRUST": {name: "MEMORANDUM OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMORANDUM RIGHT OF 1ST OFFER": {name: "MEMORANDUM RIGHT OF 1ST OFFER", doc_type: OTHER, grantors: other, grantees: other}
+  "MERGER": {name: "MERGER", doc_type: OTHER, grantors: other, grantees: other}
+  "MFTG HOME AFFIDAVIT OF AFFIXAT": {name: "MFTG HOME AFFIDAVIT OF AFFIXAT", doc_type: AFFIDAVIT_OF_AFFIXATION, grantors: other, grantees: other}
+  "MINERAL DEED": {name: "MINERAL DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "MISC": {name: "MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "MISC - STATE OF NEW MEXICO": {name: "MISC - STATE OF NEW MEXICO", doc_type: OTHER, grantors: other, grantees: other}
+  "MODIFICATION AGREEMENT": {name: "MODIFICATION AGREEMENT", doc_type: MODIFICATION, grantors: other, grantees: other}
+  "MODIFICATION OF DEED OF TRUST": {name: "MODIFICATION OF DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "MODIFICATION OF MORTGAGE": {name: "MODIFICATION OF MORTGAGE", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "N/E": {name: "N/E", doc_type: OTHER, grantors: other, grantees: other}
+  "NAME AFFIDAVIT": {name: "NAME AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "NOT USED FOR RECORDING": {name: "NOT USED FOR RECORDING", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF ADMINISTRATION": {name: "NOTICE OF ADMINISTRATION", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF DEFAULT": {name: "NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "NOTICE OF INTENT TO HOLD": {name: "NOTICE OF INTENT TO HOLD", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF REDEMPTION": {name: "NOTICE OF REDEMPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "OATH OF OFFICE": {name: "OATH OF OFFICE", doc_type: OTHER, grantors: other, grantees: other}
+  "OIL/GAS LS": {name: "OIL/GAS LS", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER": {name: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "ORDINANCE": {name: "ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "PART REL LIS PEN": {name: "PART REL LIS PEN", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PART REL LN": {name: "PART REL LN", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor}
+  "PART REL MTG": {name: "PART REL MTG", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "PART REL TJ": {name: "PART REL TJ", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PART RL ASN RC": {name: "PART RL ASN RC", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL": {name: "PARTIAL", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL REL": {name: "PARTIAL REL", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PARTIAL REL FEDERAL TAX LIEN": {name: "PARTIAL REL FEDERAL TAX LIEN", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "PARTIAL REL OF STATE WARRANT": {name: "PARTIAL REL OF STATE WARRANT", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor, creditor_side: new_mexico_state}
+  "PARTIAL REL. STATE TAX LIEN": {name: "PARTIAL REL. STATE TAX LIEN", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor, creditor_side: new_mexico_state}
+  "PATENT": {name: "PATENT", doc_type: OTHER, grantors: other, grantees: other}
+  "PLACER LOC": {name: "PLACER LOC", doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT - LARGE": {name: "PLAT - LARGE", doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT - SMALL": {name: "PLAT - SMALL", doc_type: OTHER, grantors: other, grantees: other}
+  "PR DEED": {name: "PR DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "PRF LBR": {name: "PRF LBR", doc_type: OTHER, grantors: other, grantees: other}
+  "PROBATE": {name: "PROBATE", doc_type: OTHER, grantors: other, grantees: other}
+  "PROBATE ADMINISTRATION": {name: "PROBATE ADMINISTRATION", doc_type: OTHER, grantors: other, grantees: other}
+  "PROBATE CLAIM": {name: "PROBATE CLAIM", doc_type: OTHER, grantors: other, grantees: other}
+  "PROBATE RECORD": {name: "PROBATE RECORD", doc_type: OTHER, grantors: other, grantees: other}
+  "PROMISSORY NOTE": {name: "PROMISSORY NOTE", doc_type: OTHER, grantors: other, grantees: other}
+  "PROOF OF AUTHORITY": {name: "PROOF OF AUTHORITY", doc_type: OTHER, grantors: other, grantees: other}
+  "PUBLIC OFFICIAL BOND": {name: "PUBLIC OFFICIAL BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "PWR OF ATTORNEY": {name: "PWR OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "QC DEED": {name: "QC DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "QUIET TITLE": {name: "QUIET TITLE", doc_type: OTHER, grantors: other, grantees: other}
+  "R AS R/E CONTRACT": {name: "R AS R/E CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "R/E CONT.": {name: "R/E CONT.", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "RATIFICATION": {name: "RATIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "RECISSION": {name: "RECISSION", doc_type: OTHER, grantors: other, grantees: other}
+  "REINSTATEMENT OF DEED OF TRUST": {name: "REINSTATEMENT OF DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "REL ASSGN": {name: "REL ASSGN", doc_type: OTHER, grantors: other, grantees: other}
+  "REL DEED OF TRUST": {name: "REL DEED OF TRUST", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "REL ESCROW CONTRACT": {name: "REL ESCROW CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "REL FED TX LN": {name: "REL FED TX LN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+  "REL JDGMNT": {name: "REL JDGMNT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "REL LEASE": {name: "REL LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "REL LIEN": {name: "REL LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "REL LIS PEN": {name: "REL LIS PEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "REL MTG": {name: "REL MTG", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "REL ST TX LN": {name: "REL ST TX LN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: new_mexico_state}
+  "REL TRANSCRIPT JUDGMENT": {name: "REL TRANSCRIPT JUDGMENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RELEASE OF ASSIGN OF EXCROW CN": {name: "RELEASE OF ASSIGN OF EXCROW CN", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE OF STATE WARRANT": {name: "RELEASE OF STATE WARRANT", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: new_mexico_state}
+  "REMOVAL OF LIS PENDENS": {name: "REMOVAL OF LIS PENDENS", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RES ASN DEED OF TRUST": {name: "RES ASN DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "RESIGNATION OF TRUSTEE": {name: "RESIGNATION OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "RESOLUTION": {name: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "REST COV": {name: "REST COV", doc_type: RESTRICTIVE_COVENANT, grantors: grantor, grantees: grantee}
+  "REVOCATION": {name: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "REVOCATION POA": {name: "REVOCATION POA", doc_type: OTHER, grantors: other, grantees: other}
+  "REVOCATION DEATH DEED": {name: "REVOCATION DEATH DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "REVOCATION OF EASEMENT": {name: "REVOCATION OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "REVOCATION OF RELEASE": {name: "REVOCATION OF RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "REVOCATION OF TRUST": {name: "REVOCATION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "RT OF WAY": {name: "RT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
+  "SCRIVENER'S AFFIDAVIT": {name: "SCRIVENER'S AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "SEC AGGR": {name: "SEC AGGR", doc_type: OTHER, grantors: other, grantees: other}
+  "SECOND DEED OF TRUST": {name: "SECOND DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "SECOND MORTGAGE": {name: "SECOND MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "SEPARATE PROPERTY AGREEMENT": {name: "SEPARATE PROPERTY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "SHARED WELL AGREEMENT": {name: "SHARED WELL AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "SMALL ESTATES": {name: "SMALL ESTATES", doc_type: OTHER, grantors: other, grantees: other}
+  "SP MS DEED": {name: "SP MS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "SP WAR DEED": {name: "SP WAR DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "SPEC POA": {name: "SPEC POA", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "SRVEY PLAT": {name: "SRVEY PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "SRVEY PLAT - SMALL": {name: "SRVEY PLAT - SMALL", doc_type: OTHER, grantors: other, grantees: other}
+  "ST TX LIEN": {name: "ST TX LIEN", doc_type: TAX_LIEN_STATE, grantors: creditor, grantees: debtor, creditor_side: new_mexico_state}
+  "STATEMENT": {name: "STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "STATEMENT OF HEIRSHIP": {name: "STATEMENT OF HEIRSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBORDINATION": {name: "SUBORDINATION", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
+  "SUBORDINATION OF MORTGAGE": {name: "SUBORDINATION OF MORTGAGE", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
+  "SUBSTITUTION OF TRUSTEE": {name: "SUBSTITUTION OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
+  "SURETY BOND PUBLIC OFFICIAL": {name: "SURETY BOND PUBLIC OFFICIAL", doc_type: OTHER, grantors: other, grantees: other}
+  "TERMINATION AGREEMENT": {name: "TERMINATION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "TERMINATION OF LEASE": {name: "TERMINATION OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "TERMINATION OF TRUST": {name: "TERMINATION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "TERMINATION REST COVENANTS": {name: "TERMINATION REST COVENANTS", doc_type: OTHER, grantors: other, grantees: other}
+  "TERMINATION SEC AGR": {name: "TERMINATION SEC AGR", doc_type: OTHER, grantors: other, grantees: other}
+  "TEST RECORD": {name: "TEST RECORD", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANSCRIPT OF JUDGEMENT WFS": {name: "TRANSCRIPT OF JUDGEMENT WFS", doc_type: ABSTRACT_OF_JUDGMENT, grantors: creditor, grantees: debtor}
+  "TRANSCRIPT OF JUDGMENT": {name: "TRANSCRIPT OF JUDGMENT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: creditor, grantees: debtor}
+  "TRANSFER OF LIEN": {name: "TRANSFER OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANSFER ON DEATH DEED": {name: "TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "TREASURER TRANSFER RECORD": {name: "TREASURER TRANSFER RECORD", doc_type: OTHER, grantors: other, grantees: other}
+  "TREASURER'S DELINQUENT REPORT": {name: "TREASURER'S DELINQUENT REPORT", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUST": {name: "TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUST DEED": {name: "TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "UCC - PARTIAL REL": {name: "UCC - PARTIAL REL", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC AMENDMENT - 1 TO 3 PAGES": {name: "UCC AMENDMENT - 1 TO 3 PAGES", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC ASSIGNMENT- 1 TO 3 PAGES": {name: "UCC ASSIGNMENT- 1 TO 3 PAGES", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC CONTINUATION - 4 TO 24 PGS": {name: "UCC CONTINUATION - 4 TO 24 PGS", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC CONTINUATION -1 TO 3 PAGES": {name: "UCC CONTINUATION -1 TO 3 PAGES", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC FILING - 1 TO 3 PAGES": {name: "UCC FILING - 1 TO 3 PAGES", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC FILING - 25 OR MORE": {name: "UCC FILING - 25 OR MORE", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC FILING - 26 PAGES": {name: "UCC FILING - 26 PAGES", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC FILING - 27 PAGES": {name: "UCC FILING - 27 PAGES", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC FILING - 32 PAGES": {name: "UCC FILING - 32 PAGES", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC FILING - 4 TO 24 PAGES": {name: "UCC FILING - 4 TO 24 PAGES", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC TERMINATION": {name: "UCC TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "UNDERGROUND WATER RIGHT": {name: "UNDERGROUND WATER RIGHT", doc_type: OTHER, grantors: other, grantees: other}
+  "UPDATED TRANSCRIPT OF JUDGE": {name: "UPDATED TRANSCRIPT OF JUDGE", doc_type: OTHER, grantors: other, grantees: other}
+  "VACATED PLAT": {name: "VACATED PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "VACATING EASEMENT": {name: "VACATING EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "VACATION": {name: "VACATION", doc_type: OTHER, grantors: other, grantees: other}
+  "VARIANCE": {name: "VARIANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "WAIVER": {name: "WAIVER", doc_type: OTHER, grantors: other, grantees: other}
+  "WAR. DEED": {name: "WAR. DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "WARRANT OF LEVY AND LIEN": {name: "WARRANT OF LEVY AND LIEN", doc_type: TAX_LIEN_STATE, grantors: creditor, grantees: debtor, creditor_side: new_mexico_state}
+  "WELL AGREEMENT": {name: "WELL AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "WILL": {name: "WILL", doc_type: OTHER, grantors: other, grantees: other}
+  "WITHDRAWAL OF FEDERAL TAX LIEN": {name: "WITHDRAWAL OF FEDERAL TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+exclude_codes:
+  - "ADVANCE DIRECTIVE"
+  - "ADVANCED HEALTH CARE DIRECTIVE"
+  - "BIRTH/CERT"
+  - "DD214"
+  - "DEATH/CERT"
+  - "FOREIGN BIRTH CERTIFICATE"
+  - "FOREIGN MARRIAGE LICENSE"
+  - "GUARDIANSHIP"
+  - "LIVING WILL"
+  - "MARRIAGE"
+  - "MARRIAGE SETTLEMENT AGREEMENT"
+  - "NAME CHANGE ORDER"

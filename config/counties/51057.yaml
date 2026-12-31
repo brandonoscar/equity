@@ -1,0 +1,36 @@
+source_id: va.essex.parcels
+state: VA
+# Essex County (Tappahannock) 'Tax Parcels (Updated December 10, 2026)': 10,257 rows, 10,079 parcels
+# on 2026-12-23 with owner, co-owner, mailing address and the appraised values.
+layer_url: https://services7.arcgis.com/hPGyuBCaFm583AVs/arcgis/rest/services/Tax_Parcels_20230726/FeatureServer/5
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 0.5
+county: {constant: "057"}
+use_restrictions: [no_redistribution, no_resale]
+fields:
+  # The account id of the assessment database (gis.vgsi.com). The tax map number (TaxMap,
+  # ' 60C  2    36') is positional: without its spaces 531 parcels share another one's number.
+  parcel_id: PID
+  owner1: OwnerName
+  owner2: CoOwner_Fi
+  mail_line1: MailingAdd
+  mail_city: MailingCit
+  mail_state: MailingSta
+  mail_zip: MailingZip
+  situs_line1: Address
+  situs_state: {const: VA}
+  land_value: TotalLand
+  bldg_value: TotalImp
+  total_value: TotalParc
+  tax_year: {as_retrieved: true}
+  land_use_code: PrimaryUse   # '200R'
+  zoning: Zoning              # 'A-2'
+value_basis: "TotalParc / TotalLand / TotalImp are the Commissioner of the Revenue's appraised values (item description: 'Total Parcel Value as appraised in the Commissioner of the Revenue'). No assessment year is published: values are recorded as observed on the retrieval date."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=21b86744e82c4082a83456fb92ef8402
+  summary: "County of Essex, Virginia public ArcGIS Online item, no login, token or fee. licenseInfo (read 2026-12-23): data are copyright and proprietary to the County, given without warranty, and no one may 'sell, give or receive for the purpose of selling or offering for sale, any portion of the information': used internally only, recorded as no_redistribution and no_resale."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

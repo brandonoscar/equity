@@ -1,0 +1,55 @@
+source_id: va.halifax.sales_history
+state: VA
+county_fips: "51083"
+# Halifax County VA parcel layer 'TaxParcel_HAL_ALL' (Southside Planning District Commission;
+# the layer va.halifax.parcels reads, updated monthly): each parcel's last six sales side by
+# side. On 2026-12-24 slots 1 to 6 held 37,676 / 24,275 / 13,634 / 6,262 / 2,645 / 1,155 dates.
+# OWNER_NAME_n is who owned the parcel from sale n on, so the buyer: OWNER_NAME_1 is the owner of
+# record on nearly every row. No seller is published and none is derived from the sale before.
+# SALE_DATE_n is MMDDYYYY text, BOOK_PAGE_n the deed book and page, SALE_PRICE_n the price (0 or
+# blank on most rows = none), VALIDITY_CODE_n the county's sale test, kept as doc_type_raw. A
+# parcel drawn as several polygons repeats its sales; read in one pass, the uid merges them.
+# Dates before 2015 are often the year alone, published as January 1 (6,619 of the 14,957 sales
+# of 2010-2014; none from 2015 on): the sale happened some time in that year.
+api: arcgis
+layer_url: https://services.arcgis.com/O8ZpeBC0xLM5nL34/arcgis/rest/services/TaxParcel_HAL_ALL/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, PRNText, BOOK_PAGE_1, SALE_DATE_1, OWNER_NAME_1,
+         VALIDITY_CODE_1, QUALIFIED_UNQUALIFIED_1, SALE_PRICE_1,
+         BOOK_PAGE_2, SALE_DATE_2, OWNER_NAME_2,
+         VALIDITY_CODE_2, QUALIFIED_UNQUALIFIED_2, SALE_PRICE_2,
+         BOOK_PAGE_3, SALE_DATE_3, OWNER_NAME_3,
+         VALIDITY_CODE_3, QUALIFIED_UNQUALIFIED_3, SALE_PRICE_3,
+         BOOK_PAGE_4, SALE_DATE_4, OWNER_NAME_4,
+         VALIDITY_CODE_4, QUALIFIED_UNQUALIFIED_4, SALE_PRICE_4,
+         BOOK_PAGE_5, SALE_DATE_5, OWNER_NAME_5,
+         VALIDITY_CODE_5, QUALIFIED_UNQUALIFIED_5, SALE_PRICE_5,
+         BOOK_PAGE_6, SALE_DATE_6, OWNER_NAME_6,
+         VALIDITY_CODE_6, QUALIFIED_UNQUALIFIED_6, SALE_PRICE_6]
+where: "ACCOUNT_NUMBER IS NOT NULL AND SALE_DATE_1 > ' '"
+partition: none
+sales_per_row:
+  count: 6
+  fields:
+    BOOK_PAGE: "BOOK_PAGE_{n}"
+    SALE_DATE: "SALE_DATE_{n}"
+    BUYER: "OWNER_NAME_{n}"
+    VALIDITY: "VALIDITY_CODE_{n}"
+    QUALIFIED: "QUALIFIED_UNQUALIFIED_{n}"
+    PRICE: "SALE_PRICE_{n}"
+date_field: SALE_DATE
+date_format: {SALE_DATE: mmddyyyy}
+uid: [PRNText, SALE_DATE, BOOK_PAGE]
+doc_type: DEED
+doc_type_raw: {field: VALIDITY}
+consideration: PRICE
+facts: {sale_validity: QUALIFIED}
+parties:
+  - {role: grantee, name: BUYER}
+parcel: {kind: pin, field: PRNText, county_fips: "51083"}   # = va.halifax.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2cec89e3452d43f6ab5bb324f83545a5
+  summary: "Southside Planning District Commission ArcGIS Online organization (spdc), public hosted feature service, no login, token or fee; item licenseInfo, description and accessInformation empty (read 2026-12-24): no licence grant, no use, resale or redistribution clause. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

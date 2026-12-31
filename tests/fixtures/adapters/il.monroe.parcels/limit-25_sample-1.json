@@ -1,0 +1,308 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 785038,
+   "Owner": "TESTOWNER 5FAC1B LLC",
+   "PARCEL_NUM": "04-16-349-008-000",
+   "UseCode": 60
+  },
+  {
+   "OBJECTID": 785039,
+   "Owner": "TESTOWNER D5266F LLC",
+   "PARCEL_NUM": "04-16-349-006-000",
+   "UseCode": 60
+  },
+  {
+   "OBJECTID": 785040,
+   "Owner": "TESTOWNER 0EB8EF LLC",
+   "PARCEL_NUM": "04-16-349-016-000",
+   "UseCode": 60
+  },
+  {
+   "OBJECTID": 785041,
+   "Owner": "TESTOWNER 313499 LLC",
+   "PARCEL_NUM": "04-16-349-005-000",
+   "UseCode": 60
+  },
+  {
+   "OBJECTID": 785042,
+   "Owner": "TESTOWNER 708A13 LLC",
+   "PARCEL_NUM": "04-16-349-004-000",
+   "UseCode": 60
+  },
+  {
+   "OBJECTID": 785043,
+   "Owner": "TESTOWNER 0EB8EF LLC",
+   "PARCEL_NUM": "04-16-349-003-000",
+   "UseCode": 60
+  },
+  {
+   "OBJECTID": 785044,
+   "Owner": "TESTOWNER 89D721",
+   "PARCEL_NUM": "04-17-403-011-000",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 785045,
+   "Owner": "TESTOWNER 420329",
+   "PARCEL_NUM": "04-17-402-011-000",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 785046,
+   "Owner": "TESTOWNER BB8F01",
+   "PARCEL_NUM": "04-17-401-007-000",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 785047,
+   "Owner": "TESTOWNER F9FE06",
+   "PARCEL_NUM": "04-17-402-003-000",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 785048,
+   "Owner": "TESTOWNER 1F010E",
+   "PARCEL_NUM": "04-17-401-009-000",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 785049,
+   "Owner": "TESTOWNER 16E46E",
+   "PARCEL_NUM": "04-17-401-008-000",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 785050,
+   "Owner": "TESTOWNER 9165BD",
+   "PARCEL_NUM": "04-17-402-010-000",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 785051,
+   "Owner": "TESTOWNER BE5269 LLC",
+   "PARCEL_NUM": "04-17-468-007-000",
+   "UseCode": 60
+  },
+  {
+   "OBJECTID": 785052,
+   "Owner": "TESTOWNER 5CF474",
+   "PARCEL_NUM": "04-17-402-004-000",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 785053,
+   "Owner": "TESTOWNER D74A48",
+   "PARCEL_NUM": "04-17-404-009-000",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 785054,
+   "Owner": "TESTOWNER 01BADF",
+   "PARCEL_NUM": "04-17-402-009-000",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 785055,
+   "Owner": "TESTOWNER 9CAE10 INC",
+   "PARCEL_NUM": "04-17-402-900-000",
+   "UseCode": 30
+  },
+  {
+   "OBJECTID": 785056,
+   "Owner": "TESTOWNER AF0FEB",
+   "PARCEL_NUM": "04-17-404-010-000",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 785057,
+   "Owner": "TESTOWNER 43E476 LLC",
+   "PARCEL_NUM": "04-17-468-006-000",
+   "UseCode": 60
+  },
+  {
+   "OBJECTID": 785058,
+   "Owner": "TESTOWNER B4C3A9",
+   "PARCEL_NUM": "04-17-402-005-000",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 785059,
+   "Owner": "TESTOWNER 79FF34",
+   "PARCEL_NUM": "04-17-402-008-000",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 785060,
+   "Owner": "TESTOWNER B161BE",
+   "PARCEL_NUM": "04-17-404-011-000",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 785061,
+   "Owner": "TESTOWNER 8B27D5",
+   "PARCEL_NUM": "04-17-402-006-000",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 785062,
+   "Owner": "TESTOWNER B82256",
+   "PARCEL_NUM": "04-17-402-007-000",
+   "UseCode": 40
+  }
+ ],
+ "layer": "https://services.arcgis.com/AZVIEb4WFZST2UYx/arcgis/rest/services/Parcels2019/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -90.2164507,
+    38.4407122
+   ]
+  },
+  {
+   "centroid": [
+    -90.215179,
+    38.4408428
+   ]
+  },
+  {
+   "centroid": [
+    -90.2169528,
+    38.4413469
+   ]
+  },
+  {
+   "centroid": [
+    -90.2152657,
+    38.4414561
+   ]
+  },
+  {
+   "centroid": [
+    -90.2153958,
+    38.4417931
+   ]
+  },
+  {
+   "centroid": [
+    -90.2156707,
+    38.4420891
+   ]
+  },
+  {
+   "centroid": [
+    -90.2225674,
+    38.4479826
+   ]
+  },
+  {
+   "centroid": [
+    -90.2238348,
+    38.4475678
+   ]
+  },
+  {
+   "centroid": [
+    -90.2243317,
+    38.4474935
+   ]
+  },
+  {
+   "centroid": [
+    -90.2231666,
+    38.4474726
+   ]
+  },
+  {
+   "centroid": [
+    -90.2250516,
+    38.4474611
+   ]
+  },
+  {
+   "centroid": [
+    -90.2246214,
+    38.4472936
+   ]
+  },
+  {
+   "centroid": [
+    -90.2239587,
+    38.4473863
+   ]
+  },
+  {
+   "centroid": [
+    -90.2194159,
+    38.4471442
+   ]
+  },
+  {
+   "centroid": [
+    -90.2232905,
+    38.4472911
+   ]
+  },
+  {
+   "centroid": [
+    -90.2253504,
+    38.4470644
+   ]
+  },
+  {
+   "centroid": [
+    -90.2240826,
+    38.4472049
+   ]
+  },
+  {
+   "centroid": [
+    -90.2233772,
+    38.4471641
+   ]
+  },
+  {
+   "centroid": [
+    -90.2249109,
+    38.4470331
+   ]
+  },
+  {
+   "centroid": [
+    -90.219806,
+    38.4468867
+   ]
+  },
+  {
+   "centroid": [
+    -90.223464,
+    38.4470371
+   ]
+  },
+  {
+   "centroid": [
+    -90.2242065,
+    38.4470235
+   ]
+  },
+  {
+   "centroid": [
+    -90.2246256,
+    38.4468277
+   ]
+  },
+  {
+   "centroid": [
+    -90.2235879,
+    38.4468557
+   ]
+  },
+  {
+   "centroid": [
+    -90.2237118,
+    38.4466742
+   ]
+  }
+ ],
+ "where": "1=1"
+}

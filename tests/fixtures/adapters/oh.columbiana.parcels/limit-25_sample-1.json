@@ -1,0 +1,308 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "OwnerName": "TESTOWNER B29793 LTD",
+   "ParcelNumber": "37-01222.000",
+   "PropertyLocation": "TESTOWNER E24D43"
+  },
+  {
+   "OBJECTID": 2,
+   "OwnerName": "TESTOWNER CF9A0E",
+   "ParcelNumber": "37-00422.000",
+   "PropertyLocation": "TESTOWNER 798AA7"
+  },
+  {
+   "OBJECTID": 3,
+   "OwnerName": "TESTOWNER B29793 LTD",
+   "ParcelNumber": "37-07692.000",
+   "PropertyLocation": "TESTOWNER C7BE0D"
+  },
+  {
+   "OBJECTID": 4,
+   "OwnerName": "TESTOWNER 56354A LLC",
+   "ParcelNumber": "37-90010.004",
+   "PropertyLocation": "TESTOWNER C7BE0D"
+  },
+  {
+   "OBJECTID": 5,
+   "OwnerName": "TESTOWNER B29793 LTD",
+   "ParcelNumber": "37-04368.000",
+   "PropertyLocation": "TESTOWNER C7BE0D"
+  },
+  {
+   "OBJECTID": 6,
+   "OwnerName": "TESTOWNER 16A26E",
+   "ParcelNumber": "37-90013.001",
+   "PropertyLocation": "TESTOWNER C7BE0D"
+  },
+  {
+   "OBJECTID": 7,
+   "OwnerName": "TESTOWNER 27EDBA",
+   "ParcelNumber": "37-03707.000",
+   "PropertyLocation": "TESTOWNER C7BE0D"
+  },
+  {
+   "OBJECTID": 8,
+   "OwnerName": "TESTOWNER 27EDBA",
+   "ParcelNumber": "37-03716.000",
+   "PropertyLocation": "TESTOWNER C7BE0D"
+  },
+  {
+   "OBJECTID": 9,
+   "OwnerName": "TESTOWNER 27EDBA",
+   "ParcelNumber": "37-11761.000",
+   "PropertyLocation": "TESTOWNER C7BE0D"
+  },
+  {
+   "OBJECTID": 10,
+   "OwnerName": "TESTOWNER B29793 LTD",
+   "ParcelNumber": "37-01073.000",
+   "PropertyLocation": "TESTOWNER 0D99B2"
+  },
+  {
+   "OBJECTID": 11,
+   "OwnerName": "TESTOWNER 27EDBA",
+   "ParcelNumber": "37-03711.000",
+   "PropertyLocation": "TESTOWNER C7BE0D"
+  },
+  {
+   "OBJECTID": 12,
+   "OwnerName": "TESTOWNER 27EDBA",
+   "ParcelNumber": "37-03709.000",
+   "PropertyLocation": "TESTOWNER C7BE0D"
+  },
+  {
+   "OBJECTID": 13,
+   "OwnerName": "TESTOWNER 27EDBA",
+   "ParcelNumber": "37-03708.000",
+   "PropertyLocation": "TESTOWNER C7BE0D"
+  },
+  {
+   "OBJECTID": 14,
+   "OwnerName": "TESTOWNER B29793 LTD",
+   "ParcelNumber": "37-01869.000",
+   "PropertyLocation": "TESTOWNER 8976B2"
+  },
+  {
+   "OBJECTID": 15,
+   "OwnerName": "TESTOWNER B29793 LTD",
+   "ParcelNumber": "37-08925.000",
+   "PropertyLocation": "TESTOWNER C7BE0D"
+  },
+  {
+   "OBJECTID": 16,
+   "OwnerName": "TESTOWNER 160782 INC",
+   "ParcelNumber": "37-08612.000",
+   "PropertyLocation": "TESTOWNER BB69E6"
+  },
+  {
+   "OBJECTID": 17,
+   "OwnerName": "TESTOWNER B29793 LTD",
+   "ParcelNumber": "37-03325.000",
+   "PropertyLocation": "TESTOWNER 3A84F9"
+  },
+  {
+   "OBJECTID": 18,
+   "OwnerName": "TESTOWNER 2E71AE",
+   "ParcelNumber": "37-50220.000",
+   "PropertyLocation": "TESTOWNER C7BE0D"
+  },
+  {
+   "OBJECTID": 19,
+   "OwnerName": "TESTOWNER 2E71AE",
+   "ParcelNumber": "37-50221.000",
+   "PropertyLocation": "TESTOWNER C7BE0D"
+  },
+  {
+   "OBJECTID": 20,
+   "OwnerName": "TESTOWNER AB590B INC",
+   "ParcelNumber": "37-01367.000",
+   "PropertyLocation": "TESTOWNER 3AA851"
+  },
+  {
+   "OBJECTID": 21,
+   "OwnerName": "TESTOWNER 2E71AE",
+   "ParcelNumber": "37-50222.000",
+   "PropertyLocation": "TESTOWNER C7BE0D"
+  },
+  {
+   "OBJECTID": 22,
+   "OwnerName": "TESTOWNER B29793 LTD",
+   "ParcelNumber": "37-03681.000",
+   "PropertyLocation": "TESTOWNER AEC9D0"
+  },
+  {
+   "OBJECTID": 23,
+   "OwnerName": "TESTOWNER 212887",
+   "ParcelNumber": "37-11232.000",
+   "PropertyLocation": "TESTOWNER 75E755"
+  },
+  {
+   "OBJECTID": 24,
+   "OwnerName": "TESTOWNER 1E3B71 LLC",
+   "ParcelNumber": "37-03612.000",
+   "PropertyLocation": "TESTOWNER C7BE0D"
+  },
+  {
+   "OBJECTID": 25,
+   "OwnerName": "TESTOWNER EF94B9 CO",
+   "ParcelNumber": "37-90015.003",
+   "PropertyLocation": "TESTOWNER C7BE0D"
+  }
+ ],
+ "layer": "https://services8.arcgis.com/234WKrCI77bh5yOY/arcgis/rest/services/Parcels_Public/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -80.5774985,
+    40.6152562
+   ]
+  },
+  {
+   "centroid": [
+    -80.5786804,
+    40.6147039
+   ]
+  },
+  {
+   "centroid": [
+    -80.5779014,
+    40.6153261
+   ]
+  },
+  {
+   "centroid": [
+    -80.5781419,
+    40.6153964
+   ]
+  },
+  {
+   "centroid": [
+    -80.5782903,
+    40.6154461
+   ]
+  },
+  {
+   "centroid": [
+    -80.575819,
+    40.6154904
+   ]
+  },
+  {
+   "centroid": [
+    -80.5786476,
+    40.6155088
+   ]
+  },
+  {
+   "centroid": [
+    -80.5789444,
+    40.6156083
+   ]
+  },
+  {
+   "centroid": [
+    -80.5791752,
+    40.6156856
+   ]
+  },
+  {
+   "centroid": [
+    -80.5810226,
+    40.6154092
+   ]
+  },
+  {
+   "centroid": [
+    -80.5793071,
+    40.6157298
+   ]
+  },
+  {
+   "centroid": [
+    -80.5795049,
+    40.6157961
+   ]
+  },
+  {
+   "centroid": [
+    -80.5797122,
+    40.6158656
+   ]
+  },
+  {
+   "centroid": [
+    -80.5803203,
+    40.61607
+   ]
+  },
+  {
+   "centroid": [
+    -80.580714,
+    40.6162026
+   ]
+  },
+  {
+   "centroid": [
+    -80.5822499,
+    40.6158803
+   ]
+  },
+  {
+   "centroid": [
+    -80.5808128,
+    40.6162359
+   ]
+  },
+  {
+   "centroid": [
+    -80.5809603,
+    40.6162855
+   ]
+  },
+  {
+   "centroid": [
+    -80.5810591,
+    40.6163188
+   ]
+  },
+  {
+   "centroid": [
+    -80.5728482,
+    40.6158369
+   ]
+  },
+  {
+   "centroid": [
+    -80.5811741,
+    40.6163577
+   ]
+  },
+  {
+   "centroid": [
+    -80.5815385,
+    40.6164416
+   ]
+  },
+  {
+   "centroid": [
+    -80.5759269,
+    40.6165172
+   ]
+  },
+  {
+   "centroid": [
+    -80.5816443,
+    40.6165051
+   ]
+  },
+  {
+   "centroid": [
+    -80.5800488,
+    40.6164893
+   ]
+  }
+ ],
+ "where": "(OwnerName IS NOT NULL) AND (1=1)"
+}

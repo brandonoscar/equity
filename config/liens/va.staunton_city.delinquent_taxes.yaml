@@ -1,0 +1,30 @@
+source_id: va.staunton_city.delinquent_taxes
+state: VA
+county_fips: "51790"
+# City of Staunton VA tax parcel layer (edited 2026-12-17): the parcels the City flags TaxDue = 'Y'
+# (457 of 11,897 on 2026-12-23), with the owner and mailing address. The flag is not explained and
+# no amount or year is published. Property tax is a lien on the parcel (Va. Code 58.1-3340); senior,
+# not a judgment. The date is the day the list was read. Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://services.arcgis.com/bp3MWUdz4OBPF6xz/arcgis/rest/services/Tax_Parcels/FeatureServer/0
+where: "TaxDue = 'Y'"
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL_IDA, OWNER_N, STREET, CITY, STATE, ZIP, TaxDue]
+listed_on: listed_on
+date_field: listed_on
+uid: PARCEL_IDA
+doc_type: TAX_LIEN_STATE
+doc_type_raw: City of Staunton parcel flagged tax due
+parties:
+  - role: debtor
+    name: OWNER_N
+    address: {line1: STREET, city: CITY, state: STATE, zip: ZIP}
+  - {role: creditor, const: City of Staunton Treasurer}
+parcel: {kind: pin, field: PARCEL_IDA, county_fips: "51790"}   # = va.staunton_city.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=42b4fb128af74188895a9d463b39eaa0
+  summary: "City of Staunton, VA public item 'Tax Parcels' (owner StauntonGIS), no login, token or fee; no licenseInfo (read 2026-12-23). services.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

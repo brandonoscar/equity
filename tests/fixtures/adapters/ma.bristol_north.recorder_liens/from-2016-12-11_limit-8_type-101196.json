@@ -1,0 +1,236 @@
+{
+ "cap": null,
+ "day": "2016-12-11 to 2026-12-08, RELEASE OF EXECUTION",
+ "docs": [
+  {
+   "book": "1",
+   "cited": [
+    {
+     "book": "1",
+     "code": "EXECUTION OR SEIZURE",
+     "id": "9000001",
+     "page": "0"
+    }
+   ],
+   "code": "RELEASE OF EXECUTION",
+   "filed": "2/26/2025",
+   "grantees": [
+    "TESTOWNER 554C39"
+   ],
+   "grantors": [],
+   "key": "9000000",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00001",
+   "page": "1",
+   "refs": [
+    "9000001"
+   ],
+   "verified": "Y"
+  },
+  {
+   "book": "1",
+   "cited": [
+    {
+     "book": "1",
+     "code": "EXECUTION OR SEIZURE",
+     "id": "9000003",
+     "page": "0"
+    },
+    {
+     "book": "1",
+     "code": "BRINGING FORWARD EXEC OR SEIZURE",
+     "id": "9000004",
+     "page": "0"
+    }
+   ],
+   "code": "RELEASE OF EXECUTION",
+   "filed": "2/23/2022",
+   "grantees": [
+    "TESTOWNER 05D43D"
+   ],
+   "grantors": [],
+   "key": "9000002",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2022-00002",
+   "page": "2",
+   "refs": [
+    "9000003"
+   ],
+   "verified": "Y"
+  },
+  {
+   "book": "1",
+   "cited": [
+    {
+     "book": "1",
+     "code": "EXECUTION OR SEIZURE",
+     "id": "9000006",
+     "page": "0"
+    }
+   ],
+   "code": "RELEASE OF EXECUTION",
+   "filed": "3/4/2024",
+   "grantees": [
+    "TESTOWNER 60D7AF"
+   ],
+   "grantors": [],
+   "key": "9000005",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2024-00003",
+   "page": "3",
+   "refs": [
+    "9000006"
+   ],
+   "verified": "Y"
+  },
+  {
+   "book": "1",
+   "cited": [
+    {
+     "book": "1",
+     "code": "EXECUTION OR SEIZURE",
+     "id": "9000008",
+     "page": "0"
+    }
+   ],
+   "code": "RELEASE OF EXECUTION",
+   "filed": "2/25/2020",
+   "grantees": [
+    "TESTOWNER 3530CC"
+   ],
+   "grantors": [],
+   "key": "9000007",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2020-00004",
+   "page": "4",
+   "refs": [
+    "9000008"
+   ],
+   "verified": "Y"
+  },
+  {
+   "book": "1",
+   "cited": [
+    {
+     "book": "1",
+     "code": "EXECUTION OR SEIZURE",
+     "id": "9000010",
+     "page": "0"
+    }
+   ],
+   "code": "RELEASE OF EXECUTION",
+   "filed": "2/25/2020",
+   "grantees": [
+    "TESTOWNER 3530CC"
+   ],
+   "grantors": [],
+   "key": "9000009",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2020-00005",
+   "page": "5",
+   "refs": [
+    "9000010"
+   ],
+   "verified": "Y"
+  },
+  {
+   "book": "1",
+   "cited": [
+    {
+     "book": "1",
+     "code": "EXECUTION OR SEIZURE",
+     "id": "9000012",
+     "page": "0"
+    },
+    {
+     "book": "1",
+     "code": "EXECUTION OR SEIZURE",
+     "id": "9000013",
+     "page": "0"
+    }
+   ],
+   "code": "RELEASE OF EXECUTION",
+   "filed": "6/29/2023",
+   "grantees": [
+    "TESTOWNER D75A86"
+   ],
+   "grantors": [],
+   "key": "9000011",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2023-00006",
+   "page": "6",
+   "refs": [
+    "9000012",
+    "9000013"
+   ],
+   "verified": "Y"
+  },
+  {
+   "book": "1",
+   "cited": [
+    {
+     "book": "1",
+     "code": "EXECUTION OR SEIZURE",
+     "id": "9000015",
+     "page": "0"
+    }
+   ],
+   "code": "RELEASE OF EXECUTION",
+   "filed": "8/6/2021",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER FF28CF"
+   ],
+   "key": "9000014",
+   "legal": [],
+   "number": "2021-00007",
+   "page": "7",
+   "refs": [
+    "9000015"
+   ],
+   "verified": "Y"
+  },
+  {
+   "book": "1",
+   "cited": [
+    {
+     "book": "1",
+     "code": "EXECUTION OR SEIZURE",
+     "id": "9000017",
+     "page": "0"
+    }
+   ],
+   "code": "RELEASE OF EXECUTION",
+   "filed": "1/15/2021",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER FF28CF"
+   ],
+   "key": "9000016",
+   "legal": [],
+   "number": "2021-00008",
+   "page": "8",
+   "refs": [
+    "9000017"
+   ],
+   "verified": "Y"
+  }
+ ],
+ "pages": 3,
+ "partial": true,
+ "read": 60,
+ "total": 60,
+ "unit": "party rows"
+}

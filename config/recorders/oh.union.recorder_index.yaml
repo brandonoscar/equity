@@ -1,0 +1,132 @@
+# Union County, OH: Recorder index on DTS PAXWorld ("Public Access"), read by
+# src/equity/adapters/dts_paxworld.py.
+#
+# Checked 2026-12-23: no login, no terms found, robots.txt is 404, no CAPTCHA. One recording day is
+# one search with no name.
+#
+# Mapped from the page's own type list (94 types) and 1,774 documents of 39 days, 2016-12 to 2026-09
+# (the rows read equal the site's count on every day). A release names the lender first.
+#  the site has no disclaimer page: its address opens on the search page as a guest.
+#  COURT RELEASE is a mortgage released by a foreclosure court (14 of 15 name the lender first,
+#  most cite the mortgage or its assignment).
+#  The deed amount is not used: one of 232 deeds had a figure (fee_codes). Mortgages print the sum.
+#  LIEN, JUDGMENT ENTRY and MEDICAID ESTATE LIEN had no row in the sample: they are typed by name.
+#  The legal text has the survey number, acreage and lot, no parcel number.
+platform: dts_paxworld
+source_id: oh.union.recorder_index
+name: "Union County OH recorder index (DTS PAXWorld)"
+state: OH
+county_name: Union
+county_fips: "39159"
+base_url: https://www2.co.union.oh.us/PaxWorld5/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://www2.co.union.oh.us/PaxWorld5/
+  summary: "Entry page read 2026-12-23: no disclaimer and no terms of any kind were found on it. No clause on automated access, scraping or bulk copying."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-22: free guest sessions with no account and no CAPTCHA are allowed"
+cited_codes: ["MORTGAGE", "RERECORD MORTGAGE", "ASSIGNMENT OF RENTS", "LOAN MODIFICATION", "MODIFICATION", "FEDERAL TAX LIEN", "MECHANIC LIEN", "BWC LIEN", "OBWC LIEN", "WORKERS COMP LIEN", "OBES LIEN", "ODJFS LIEN", "LIEN"]
+fee_codes: ["DEED"]
+codes:
+  "ADDENDUM": {doc_type: OTHER, grantors: other, grantees: other}
+  "AFFIDAVIT": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT TRUST": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGREEMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "AGREEMENT RIDER": {doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDED DECLARATION": {doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDED PARTNERSHIP": {doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "ANNEXATION": {doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT": {doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASSIGNMENT OF RENTS": {doc_type: ASSIGNMENT_OF_RENTS, grantors: borrower, grantees: lender}
+  "AUDITORS DEED": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "BILL OF SALE": {doc_type: OTHER, grantors: other, grantees: other}
+  "BOND": {doc_type: OTHER, grantors: other, grantees: other}
+  "BWC LIEN": {doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "BWC RELEASE": {doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "BYLAWS": {doc_type: OTHER, grantors: other, grantees: other}
+  "CANCEL": {doc_type: OTHER, grantors: other, grantees: other}
+  "CANCEL MORTGAGE": {doc_type: OTHER, grantors: other, grantees: other}
+  "CANCELLATION ARTICLES INCORP": {doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF PARTNERSHIP": {doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF TERMINATION": {doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF TRANSFER": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "CERTIFICATE OF TRUST": {doc_type: OTHER, grantors: other, grantees: other}
+  "CONTINUE LIEN": {doc_type: OTHER, grantors: other, grantees: other}
+  "CORRECTIVE DEED": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "COUNTY DOCUMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "COURT PARTIAL RELEASE": {doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "COURT RELEASE": {doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "DECLARATION": {doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "DEDICATION": {doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED OF CORRECTION": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED RESTRICTIONS": {doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "DISCLAIMER": {doc_type: OTHER, grantors: other, grantees: other}
+  "EASEMENT": {doc_type: EASEMENT, grantors: grantor, grantees: grantee}
+  "EX DEED": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "FEDERAL TAX LIEN": {doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
+  "FID DEED": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "GOV DEED": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "INDENTURE": {doc_type: OTHER, grantors: other, grantees: other}
+  "JUDGMENT ENTRY": {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LAND CONTRACT": {doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "LEASE": {doc_type: LEASE, grantors: other, grantees: other}
+  "LIEN": {doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "LIS PENDENS": {doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "LOAN MODIFICATION": {doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "MASTER MORTGAGE": {doc_type: OTHER, grantors: other, grantees: other}
+  "MECHANIC LIEN": {doc_type: MECHANICS_LIEN, grantors: debtor, grantees: creditor}
+  "MEDICAID ESTATE LIEN": {doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "MEMORANDUM": {doc_type: OTHER, grantors: other, grantees: other}
+  "MEMORANDUM OF LEASE": {doc_type: LEASE, grantors: other, grantees: other}
+  "MEMORANDUM OF TRUST": {doc_type: OTHER, grantors: other, grantees: other}
+  "MERGER": {doc_type: OTHER, grantors: other, grantees: other}
+  "MODIFICATION": {doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "MORTGAGE": {doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "NOTICE": {doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF COMMENCEMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF ENCUMBRANCE": {doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF PERSON PROPERTY TRANSFER - REAL PROPERTY": {doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF PERSONAL PROPERTY TRANSFER - PERSONAL": {doc_type: OTHER, grantors: other, grantees: other}
+  "OBES LIEN": {doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "OBES RELEASE": {doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "OBJFS RELEASE": {doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "OBJFS RELEASE- NC": {doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "OBWC LIEN": {doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "ODJFS LIEN": {doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "ORDINANCE": {doc_type: OTHER, grantors: other, grantees: other}
+  "PART RELEASE": {doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "PERSONAL TAX LIEN": {doc_type: TAX_LIEN_STATE, grantors: debtor, grantees: creditor}
+  "POA": {doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "Q CL DEED": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "RELEASE": {doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "RELEASE FEDERAL TAX LIEN": {doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "RELEASE JUDGEMENT ENTRY": {doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE MECHANICS LIEN": {doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "RELEASE RESTRICTIONS": {doc_type: OTHER, grantors: other, grantees: other}
+  "RESOLUTION": {doc_type: OTHER, grantors: other, grantees: other}
+  "RESTRICTIONS": {doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "REVOCATION OF POA": {doc_type: OTHER, grantors: other, grantees: other}
+  "SHERIFF DEED": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "SUBORDINATION OF MORTGAGE": {doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "SURV DEED": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TRANSFER OF DEATH DESIGNATION": {doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "TRUST": {doc_type: OTHER, grantors: other, grantees: other}
+  "TRUSTEES DEED": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "UCC AMENDMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "UCC CONTINUATION": {doc_type: OTHER, grantors: other, grantees: other}
+  "UCC FINANCE STATEMENT": {doc_type: FIXTURE_FILING, grantors: debtor, grantees: creditor}
+  "UCC TERMINATION": {doc_type: OTHER, grantors: other, grantees: other}
+  "WORKERS COMP LIEN": {doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "PLAT": {doc_type: OTHER, grantors: other, grantees: other}
+  "WAIVER OF PRIORITY": {doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "RERECORD MORTGAGE": {doc_type: MORTGAGE, grantors: borrower, grantees: lender, ref: re_records}
+exclude_codes:
+  - "CHILD SUPPORT LIEN"
+  - "BANKRUPTCY"

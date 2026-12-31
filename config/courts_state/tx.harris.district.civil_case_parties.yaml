@@ -1,0 +1,76 @@
+# Harris County (TX) District Clerk "Public Datasets": the Civil_Historical file, every party of
+# every civil case with the case's disposition. Read by
+# src/equity/adapters/tx/harris_district_parties.py.
+#
+# Same page and download button as tx.harris.district.civil_judgments (an ASP.NET form post, no
+# login, no account, no fee). The page offers one "<yyyy-mm-dd> Civil_Historical.zip"
+# (2026-02-07 when read on 2026-12-23: a 314,739,508-byte zip holding one 8,313,406,508-byte
+# fixed-width text file, 14,878,382 rows, cases filed up to 2026-02-06). Columns, from its
+# header and dash line: CaseNbr, CDI, FileDt, CurrentCourt, CaseType (words, e.g.
+# 'Debt/Contract - Debt/Contract'), CaseStatus, PartyRole, PartyName, AttyBarNum, AttyName,
+# Disposition (the case's disposition text, the same on each of its rows), DispositionDt
+# (yyyymmdd). No addresses, no amounts.
+#
+# What it adds to tx.harris.district.civil_judgments (CaseSummaryMods: the first plaintiff and
+# first defendant only): every plaintiff, defendant, intervenor and cross or third party of the
+# case. Loaded as court_case (same case_uid, so the two sources meet on the case), party and
+# case_party, and the disposition as one docket_entry (its date and text as printed). No
+# judgment rows: the disposition is the case's, not a party's (a co-defendant nonsuited earlier
+# carries the same text), and the case's judgment is already a judgment row of
+# tx.harris.district.civil_judgments. Not in any match run until the matcher reads it.
+#
+# Attorney columns are dropped at fetch time and never stored; so are rows whose role is not a
+# party to the claim (registered agents, mediators, ad litems, receivers, interpreters...).
+source_id: tx.harris.district.civil_case_parties
+page_url: https://www.hcdistrictclerk.com/Common/e-services/PublicDatasets.aspx
+download_field: hiddenDownloadFile
+download_button: ctl00$ctl00$ctl00$ContentPlaceHolder1$ContentPlaceHolder2$ContentPlaceHolder2$buttonDownload
+folder: Civil
+# Cases filed before this are dropped (owner ruling 2026-12-22: 10 years for county judgment
+# sources).
+first_day: 2016-12-11
+# CaseType words kept: the debt case types of tx.harris.district.civil_judgments (its cs_typ
+# codes, named in FIELD_CODES.xlsx) as this file prints them, read from the 2026-02-07 file
+# (cases filed from 2016-12-11 with a disposition containing JUDG, by case type: Debt/Contract
+# - Debt/Contract 50,185 rows, SWORN ACCOUNT 12,770, Debt/Contract - Consumer/DTPA 7,591,
+# Foreign Judgment 5,178, Register Foreign Judgment 2,443; the older words below are rare:
+# BREACH OF CONTRACT, CONTRACT, DEBT, ENFORCE FOREIGN JUDGMENT, NOTE, 11 to 178 rows each).
+# TODO(Brandon): left out, as in tx.harris.district.civil_judgments: GARNISHMENT AFT JUDGMENT
+# (its defendant is the garnishee bank, the debtor is not a party), FORECLOSURE, HOMEOWNERS
+# ASSOCIATION, TAX SUIT (tx.harris.tax_judgments has those), torts and family case types.
+case_types:
+  - Debt/Contract - Debt/Contract
+  - Debt/Contract - Consumer/DTPA
+  - SWORN ACCOUNT
+  - Foreign Judgment
+  - Register Foreign Judgment
+  - ENFORCE FOREIGN JUDGMENT
+  - BREACH OF CONTRACT
+  - CONTRACT
+  - NOTE
+  - DEBT
+# PartyRole (case-insensitive, spaces collapsed) -> case_party.role. Roles not listed are not
+# stored.
+party_roles:
+  "PLAINTIFF - CIVIL": plaintiff
+  "PLAINTIFF PRO SE": plaintiff
+  "DEFENDANT - CIVIL": defendant
+  "DEFENDANT PRO SE": defendant
+  "INTERVENOR PLAINTIFF": intervenor
+  "INTERVENOR DEFENDANT": intervenor
+  "INTERVENOR PLAINTIFF PRO SE": intervenor
+  "INTERVENOR DEFANDANT PRO SE": intervenor  # spelt as the file prints it
+  "CROSS PLAINTIFF": other
+  "CROSS DEFENDANT": other
+  "CROSS-PLAINTIFF PRO SE": other
+  "CROSS-DEFANDANT PRO SE": other
+  "THIRD PARTY PLAINTIFF": other
+  "THIRD PARTY DEFENDANT": other
+  "THIRD PARTY PLAINTIFF PRO SE": other
+  "THIRD PARTY DEFENDANT PRO SE": other
+terms:
+  url: https://www.hcdistrictclerk.com/Common/e-services/PublicDatasets.aspx
+  summary: "Harris County District Clerk Public Datasets: extracts 'made available at no cost' (Civil OVERVIEW.pdf, 2014-03-26). The Civil_Historical zip is downloaded anonymously through the page's own Download button (an ASP.NET form post); no login, no account, no CAPTCHA, no fee. No terms of use are posted on the page. robots.txt disallows only /edocs/public/ case search pages and *.axd, not the datasets page (re-read 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,241 @@
+{
+ "cap": null,
+ "day": "2021-03-08",
+ "docs": [
+  {
+   "amount": "$35,000.00",
+   "book": null,
+   "code": "MORTGAGE",
+   "executed": "",
+   "filed": "03/08/2021",
+   "grantees": [
+    "TESTOWNER 2477A1"
+   ],
+   "grantors": [
+    "TESTOWNER E3E8D4",
+    "TESTOWNER FEF562"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202103080003125",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": ""
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "FID DEED",
+   "executed": "",
+   "filed": "03/08/2021",
+   "grantees": [
+    "TESTOWNER F6C2FA",
+    "TESTOWNER A01B05",
+    "TESTOWNER 5B55E2"
+   ],
+   "grantors": [
+    "TESTOWNER F6479A",
+    "TESTOWNER DABDC2",
+    "TESTOWNER 77FB53"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202103080003126",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": ""
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "DEED",
+   "executed": "",
+   "filed": "03/08/2021",
+   "grantees": [
+    "TESTOWNER F66D9C"
+   ],
+   "grantors": [
+    "TESTOWNER 95555B LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202103080003128",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": ""
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "AFFIDAVIT",
+   "executed": "",
+   "filed": "03/08/2021",
+   "grantees": [
+    "TESTOWNER ACB30D",
+    "TESTOWNER A35417",
+    "TESTOWNER A1AA7D"
+   ],
+   "grantors": [
+    "TESTOWNER 75FC8F",
+    "TESTOWNER DB63CE"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202103080003136",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": ""
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "RELEASE",
+   "executed": "",
+   "filed": "03/08/2021",
+   "grantees": [
+    "TESTOWNER 802495",
+    "TESTOWNER 30CFE4"
+   ],
+   "grantors": [
+    "TESTOWNER BE7728"
+   ],
+   "legal": [],
+   "number": "202103080003141",
+   "page": null,
+   "parcels": [],
+   "refs": [
+    "201912230010692"
+   ],
+   "status": ""
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "RELEASE MECHANICS LIEN",
+   "executed": "",
+   "filed": "03/08/2021",
+   "grantees": [
+    "TESTOWNER D58EAB",
+    "TESTOWNER 0DF9EE",
+    "TESTOWNER D6E8F7"
+   ],
+   "grantors": [
+    "TESTOWNER 001AAE"
+   ],
+   "legal": [],
+   "number": "202103080003167",
+   "page": null,
+   "parcels": [],
+   "refs": [
+    "202101130000600"
+   ],
+   "status": ""
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "PART RELEASE",
+   "executed": "",
+   "filed": "03/08/2021",
+   "grantees": [
+    "TESTOWNER 734268",
+    "TESTOWNER 489468"
+   ],
+   "grantors": [
+    "TESTOWNER 4088BF"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202103080003173",
+   "page": null,
+   "parcels": [],
+   "refs": [
+    "201910230008727",
+    "202004030003016"
+   ],
+   "status": ""
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "SURV DEED",
+   "executed": "",
+   "filed": "03/08/2021",
+   "grantees": [
+    "TESTOWNER CACBA5",
+    "TESTOWNER FD3F5C",
+    "TESTOWNER 60EF3B"
+   ],
+   "grantors": [
+    "TESTOWNER 1DB5CC LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202103080003174",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": ""
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "CERTIFICATE OF TRANSFER",
+   "executed": "",
+   "filed": "03/08/2021",
+   "grantees": [
+    "TESTOWNER 17760D",
+    "TESTOWNER 537357"
+   ],
+   "grantors": [
+    "TESTOWNER 74F345",
+    "TESTOWNER 13CC49"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202103080003178",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": ""
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "TRANSFER OF DEATH DESIGNATION",
+   "executed": "",
+   "filed": "03/08/2021",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 5715DB"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202103080003180",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": ""
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 56,
+ "total": 56,
+ "unit": "documents"
+}

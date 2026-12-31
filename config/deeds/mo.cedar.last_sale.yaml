@@ -1,0 +1,28 @@
+source_id: mo.cedar.last_sale
+state: MO
+county_fips: "29039"
+# Cedar County MO parcel layer (the layer mo.cedar.parcels reads; 12,620 rows, 11,757 with
+# SALE_DATE on 2026-12-23): each parcel's latest sale as the layer carries it. RECORDING is the
+# deed book and page, SALE_TYPE the kind of document. One DEED instrument per parcel and sale
+# date, the seller as grantor, the price as consideration (0 or blank = none), linked to
+# 29039-<PARCELPIN>: the mo.cedar.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://cedarcomogis.integritygis.com/Geocortex/Essentials/REST/sites/Cedar_County_MO/map/mapservices/0/rest/services/x/MapServer/26
+where: "SALE_DATE >= DATE '1901-01-01' AND SALE_DATE <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PARCELPIN, SALE_DATE, SALE_AMOUNT, RECORDING, SALE_TYPE, SELLER]
+date_field: SALE_DATE
+single_partition: true
+uid: [PARCELPIN, SALE_DATE]
+doc_type: DEED
+doc_type_raw: {field: SALE_TYPE}
+consideration: SALE_AMOUNT
+parties:
+  - {role: grantor, name: SELLER}
+parcel: {kind: pin, field: PARCELPIN, county_fips: "29039"}   # = mo.cedar.parcels parcel_id
+terms:
+  url: https://cedarcomogis.integritygis.com/Geocortex/Essentials/REST/sites/Cedar_County_MO
+  summary: "Cedar County (MO) Assessor's public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Cedar_County_MO; public, no login, token or fee (guest access; sibling county sites on the same servers that require login answer 403 to guests and are not used). Map service copyrightText and description are empty; the site's public viewer configuration (read 2026-12-18) carries no licence, copyright, redistribution or commercial-use text, and a scan of every public viewer configuration on the IntegrityGIS servers (2026-12-18) found no no-reproduction, no-redistribution or consent-required clause. cedarcomogis.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

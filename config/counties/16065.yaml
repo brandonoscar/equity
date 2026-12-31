@@ -1,0 +1,34 @@
+source_id: id.madison.parcels
+state: ID
+# Madison County ID 'Madison County Parcels (Live)' on the county and City of Rexburg GIS server:
+# 17,946 polygons for 17,829 parcel ids on 2026-12-23, 17,776 with an owner; owner, mailing address,
+# situs and total value.
+layer_url: https://madison.rexburg.org/mrgis/rest/services/Data/Parcels/MapServer/0
+order_by: OBJECTID
+location: rings   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "065"}
+fields:
+  parcel_id: PARCEL_ID       # 'RPS4LE00030010'
+  owner1: OWNER1
+  owner2: OWNER2
+  mail_line1: MAIL_ADD1
+  mail_line2: MAIL_ADD2
+  mail_city: MAIL_CITY
+  mail_state: MAIL_STATE
+  mail_zip: MAIL_ZIP
+  situs_line1: SITE_ADD
+  situs_city: SITE_CITY
+  situs_state: {const: ID}
+  situs_zip: SITE_ZIP
+  total_value: TOT_VALUE
+  tax_year: {as_retrieved: true}
+value_basis: "TOT_VALUE = the Assessor's total value (Idaho assesses at market value). No roll year is published: values are recorded as observed on the retrieval date."
+terms:
+  url: https://madison.rexburg.org/mrgis/rest/services/Data/Parcels/MapServer/0
+  summary: "Madison County Assessor's Office and Madison County - City of Rexburg GIS Department public ArcGIS Server, no login, token or fee; no licence or use text on the item or service (read 2026-12-23). Idaho Code 74-120: a list of persons prepared by a public agency may not be used as a mailing or telephone list; recorded as no_mailing_list, as for id.statewide.parcels. madison.rexburg.org/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+use_restrictions: [no_mailing_list]

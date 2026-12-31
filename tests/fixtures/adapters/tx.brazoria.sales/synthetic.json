@@ -1,0 +1,37 @@
+{
+ "export": "https://example.org/made-up-export.zip",
+ "file_date": null,
+ "rows": [
+  {
+   "account": "100001",
+   "transfers": [
+    {
+     "account": "100001",
+     "book": "2022",
+     "code": "DV",
+     "grantee": "TESTOWNER NEW",
+     "grantor": "TESTOWNER OLD",
+     "number": "",
+     "page": "027064",
+     "recorded": "2022-05-03",
+     "signed": "2022-04-26"
+    },
+    {
+     "account": "100001",
+     "book": "",
+     "code": "OT",
+     "grantee": "TESTOWNER NEW",
+     "grantor": "TESTOWNER OLD",
+     "number": "",
+     "page": "",
+     "recorded": "2016-12-14",
+     "signed": "2016-12-08"
+    }
+   ]
+  }
+ ],
+ "slice": [
+  0,
+  1
+ ]
+}

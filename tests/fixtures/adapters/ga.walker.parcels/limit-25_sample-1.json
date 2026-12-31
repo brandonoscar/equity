@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "Parcel_No": "0001     001",
+   "address1": " ",
+   "address2": " ",
+   "address3": "5137 TEST ST",
+   "city": "LOOKOUT MOUNTAIN",
+   "curr_val": 660902,
+   "digclass": "V",
+   "lastname": "TESTOWNER EB8629 LP",
+   "state": "GA",
+   "zip_code": "30750"
+  },
+  {
+   "FID": 2,
+   "Parcel_No": "0001     001A",
+   "address1": " ",
+   "address2": " ",
+   "address3": "5137 TEST ST",
+   "city": "LOOKOUT MOUNTAIN",
+   "curr_val": 931056,
+   "digclass": "E",
+   "lastname": "TESTOWNER EB8629 LP",
+   "state": "GA",
+   "zip_code": "30750"
+  },
+  {
+   "FID": 3,
+   "Parcel_No": "0001     002",
+   "address1": " ",
+   "address2": "8534 TEST ST",
+   "address3": "7059 TEST ST",
+   "city": "CHATTANOOGA",
+   "curr_val": 264044,
+   "digclass": "R",
+   "lastname": "TESTOWNER 79344D",
+   "state": "TN",
+   "zip_code": "37404"
+  },
+  {
+   "FID": 4,
+   "Parcel_No": "0001     003",
+   "address1": " ",
+   "address2": " ",
+   "address3": "7059 TEST ST",
+   "city": "CHATTANOOGA",
+   "curr_val": 856148,
+   "digclass": "A",
+   "lastname": "TESTOWNER 51E363",
+   "state": "TN",
+   "zip_code": "37404"
+  },
+  {
+   "FID": 5,
+   "Parcel_No": "0002     001",
+   "address1": " ",
+   "address2": " ",
+   "address3": "6837 TEST ST",
+   "city": "RISING FAWN",
+   "curr_val": 227020,
+   "digclass": "R",
+   "lastname": "TESTOWNER 237489",
+   "state": "GA",
+   "zip_code": "30738"
+  },
+  {
+   "FID": 6,
+   "Parcel_No": "0002     002",
+   "address1": " ",
+   "address2": " ",
+   "address3": "3827 TEST ST",
+   "city": "RISING FAWN",
+   "curr_val": 215272,
+   "digclass": "R",
+   "lastname": "TESTOWNER 2C847E",
+   "state": "GA",
+   "zip_code": "30738"
+  },
+  {
+   "FID": 7,
+   "Parcel_No": "0002     002A",
+   "address1": " ",
+   "address2": " ",
+   "address3": "3800 TEST ST",
+   "city": "RISING FAWN",
+   "curr_val": 46377,
+   "digclass": "R",
+   "lastname": "TESTOWNER 1AFE95",
+   "state": "GA",
+   "zip_code": "30738"
+  },
+  {
+   "FID": 8,
+   "Parcel_No": "0002     004",
+   "address1": "3654 TEST ST",
+   "address2": " ",
+   "address3": "5893 TEST ST",
+   "city": "LOUISVILLE",
+   "curr_val": 292997,
+   "digclass": "A",
+   "lastname": "TESTOWNER D57589",
+   "state": "CO",
+   "zip_code": "800270000"
+  },
+  {
+   "FID": 9,
+   "Parcel_No": "0002     005",
+   "address1": "5945 TEST ST",
+   "address2": " ",
+   "address3": "1628 TEST ST",
+   "city": "CHATTANOOGA",
+   "curr_val": 247683,
+   "digclass": "A",
+   "lastname": "TESTOWNER B3F5EF",
+   "state": "TN",
+   "zip_code": "37409"
+  },
+  {
+   "FID": 10,
+   "Parcel_No": "0002     006",
+   "address1": " ",
+   "address2": " ",
+   "address3": "1628 TEST ST",
+   "city": "CHATTANOOGA",
+   "curr_val": 141693,
+   "digclass": "R",
+   "lastname": "TESTOWNER DF9E69",
+   "state": "TN",
+   "zip_code": "37409"
+  },
+  {
+   "FID": 11,
+   "Parcel_No": "0002     007",
+   "address1": " ",
+   "address2": " ",
+   "address3": "2759 TEST ST",
+   "city": "LAFAYETTE",
+   "curr_val": 694161,
+   "digclass": "A",
+   "lastname": "TESTOWNER 7B1116",
+   "state": "GA",
+   "zip_code": "30728"
+  },
+  {
+   "FID": 12,
+   "Parcel_No": "0002     007A",
+   "address1": " ",
+   "address2": " ",
+   "address3": "4567 TEST ST",
+   "city": "RISING FAWN",
+   "curr_val": 239515,
+   "digclass": "R",
+   "lastname": "TESTOWNER 7B1116",
+   "state": "GA",
+   "zip_code": "30738"
+  },
+  {
+   "FID": 13,
+   "Parcel_No": "0002     008",
+   "address1": " ",
+   "address2": " ",
+   "address3": "665 TEST ST",
+   "city": "RISING FAWN",
+   "curr_val": 269312,
+   "digclass": "R",
+   "lastname": "TESTOWNER C2389D",
+   "state": "GA",
+   "zip_code": "30738"
+  },
+  {
+   "FID": 14,
+   "Parcel_No": "0002     009",
+   "address1": " ",
+   "address2": " ",
+   "address3": "6779 TEST ST",
+   "city": "LOOKOUT MOUNTAIN",
+   "curr_val": 261839,
+   "digclass": "A",
+   "lastname": "TESTOWNER 9BAF46",
+   "state": "TN",
+   "zip_code": "373500000"
+  },
+  {
+   "FID": 15,
+   "Parcel_No": "0002     010",
+   "address1": " ",
+   "address2": " ",
+   "address3": "926 TEST ST",
+   "city": "RISING FAWN",
+   "curr_val": 124210,
+   "digclass": "R",
+   "lastname": "TESTOWNER EF76E2",
+   "state": "GA",
+   "zip_code": "30738"
+  },
+  {
+   "FID": 16,
+   "Parcel_No": "0002     010A",
+   "address1": " ",
+   "address2": " ",
+   "address3": "5593 TEST ST",
+   "city": "RISING FAWN",
+   "curr_val": 200723,
+   "digclass": "R",
+   "lastname": "TESTOWNER CC0ED6",
+   "state": "GA",
+   "zip_code": "30738"
+  },
+  {
+   "FID": 17,
+   "Parcel_No": "0002     010B",
+   "address1": " ",
+   "address2": " ",
+   "address3": "2928 TEST ST",
+   "city": "RISING FAWN",
+   "curr_val": 141190,
+   "digclass": "R",
+   "lastname": "TESTOWNER F3331E LLC",
+   "state": "GA",
+   "zip_code": "30738"
+  },
+  {
+   "FID": 18,
+   "Parcel_No": "0002     010C",
+   "address1": " ",
+   "address2": " ",
+   "address3": "7223 TEST ST",
+   "city": "ROSSVILLE",
+   "curr_val": 52685,
+   "digclass": "R",
+   "lastname": "TESTOWNER 939A2B",
+   "state": "GA",
+   "zip_code": "307410000"
+  },
+  {
+   "FID": 19,
+   "Parcel_No": "0002     010D",
+   "address1": "4726 TEST ST",
+   "address2": " ",
+   "address3": "3238 TEST ST",
+   "city": "ROSSVILLE",
+   "curr_val": 59172,
+   "digclass": "R",
+   "lastname": "TESTOWNER 7E4BE1",
+   "state": "GA",
+   "zip_code": "30741"
+  },
+  {
+   "FID": 20,
+   "Parcel_No": "0002     011",
+   "address1": "2507 TEST ST",
+   "address2": " ",
+   "address3": "2607 TEST ST",
+   "city": "ROME",
+   "curr_val": 97461,
+   "digclass": "R",
+   "lastname": "TESTOWNER 1DCDE1",
+   "state": "GA",
+   "zip_code": "301620000"
+  },
+  {
+   "FID": 21,
+   "Parcel_No": "0002     013",
+   "address1": "3856 TEST ST",
+   "address2": " ",
+   "address3": "2607 TEST ST",
+   "city": "ROME",
+   "curr_val": 323942,
+   "digclass": "A",
+   "lastname": "TESTOWNER 33C513",
+   "state": "GA",
+   "zip_code": "301620000"
+  },
+  {
+   "FID": 22,
+   "Parcel_No": "0002     013A",
+   "address1": " ",
+   "address2": " ",
+   "address3": "3320 TEST ST",
+   "city": "LAFAYETTE",
+   "curr_val": 41579,
+   "digclass": "E",
+   "lastname": "TESTOWNER DBA720",
+   "state": "GA",
+   "zip_code": "30728"
+  },
+  {
+   "FID": 23,
+   "Parcel_No": "0002     013B",
+   "address1": " ",
+   "address2": " ",
+   "address3": "3320 TEST ST",
+   "city": "LAFAYETTE",
+   "curr_val": 9006,
+   "digclass": "E",
+   "lastname": "TESTOWNER DBA720",
+   "state": "GA",
+   "zip_code": "30728"
+  },
+  {
+   "FID": 24,
+   "Parcel_No": "0002     013C",
+   "address1": " ",
+   "address2": " ",
+   "address3": "3320 TEST ST",
+   "city": "LAFAYETTE",
+   "curr_val": 31632,
+   "digclass": "E",
+   "lastname": "TESTOWNER DBA720",
+   "state": "GA",
+   "zip_code": "30728"
+  },
+  {
+   "FID": 25,
+   "Parcel_No": "0002     013D",
+   "address1": " ",
+   "address2": " ",
+   "address3": "3320 TEST ST",
+   "city": "LAFAYETTE",
+   "curr_val": 1106,
+   "digclass": "E",
+   "lastname": "TESTOWNER DBA720",
+   "state": "GA",
+   "zip_code": "30728"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/tzrZqCyu9DgupjuD/arcgis/rest/services/Parcels_view/FeatureServer/2",
+ "shapes": [
+  {
+   "centroid": [
+    -85.4313303,
+    34.8731469
+   ]
+  },
+  {
+   "centroid": [
+    -85.4361226,
+    34.8639733
+   ]
+  },
+  {
+   "centroid": [
+    -85.4335738,
+    34.8661847
+   ]
+  },
+  {
+   "centroid": [
+    -85.4367523,
+    34.8551195
+   ]
+  },
+  {
+   "centroid": [
+    -85.4158192,
+    34.888575
+   ]
+  },
+  {
+   "centroid": [
+    -85.4168378,
+    34.8877297
+   ]
+  },
+  {
+   "centroid": [
+    -85.416835,
+    34.8875523
+   ]
+  },
+  {
+   "centroid": [
+    -85.4182462,
+    34.8813158
+   ]
+  },
+  {
+   "centroid": [
+    -85.4223345,
+    34.8816653
+   ]
+  },
+  {
+   "centroid": [
+    -85.4241442,
+    34.8817566
+   ]
+  },
+  {
+   "centroid": [
+    -85.4200972,
+    34.8881073
+   ]
+  },
+  {
+   "centroid": [
+    -85.4183949,
+    34.8867419
+   ]
+  },
+  {
+   "centroid": [
+    -85.4181785,
+    34.8879321
+   ]
+  },
+  {
+   "centroid": [
+    -85.4173392,
+    34.8946839
+   ]
+  },
+  {
+   "centroid": [
+    -85.4145242,
+    34.8905909
+   ]
+  },
+  {
+   "centroid": [
+    -85.4168188,
+    34.8888182
+   ]
+  },
+  {
+   "centroid": [
+    -85.4154433,
+    34.8899036
+   ]
+  },
+  {
+   "centroid": [
+    -85.4161948,
+    34.8894015
+   ]
+  },
+  {
+   "centroid": [
+    -85.4166973,
+    34.8904358
+   ]
+  },
+  {
+   "centroid": [
+    -85.4300433,
+    34.8801863
+   ]
+  },
+  {
+   "centroid": [
+    -85.4272838,
+    34.8843866
+   ]
+  },
+  {
+   "centroid": [
+    -85.4259648,
+    34.8802485
+   ]
+  },
+  {
+   "centroid": [
+    -85.4283537,
+    34.8792611
+   ]
+  },
+  {
+   "centroid": [
+    -85.4258609,
+    34.8817354
+   ]
+  },
+  {
+   "centroid": [
+    -85.4263582,
+    34.8809053
+   ]
+  }
+ ],
+ "where": "1=1"
+}

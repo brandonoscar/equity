@@ -1,0 +1,1097 @@
+{
+ "rows": [
+  {
+   "certified": "429.99",
+   "file": "2020-11-12",
+   "parcel_number": "65-124-4200",
+   "service_address": "8131 TEST ST"
+  },
+  {
+   "certified": "1,035.63",
+   "file": "2020-11-12",
+   "parcel_number": "65-404-0211",
+   "service_address": "1993 TEST ST"
+  },
+  {
+   "certified": "115.47",
+   "file": "2020-11-12",
+   "parcel_number": "65-404-0230",
+   "service_address": "8295 TEST ST"
+  },
+  {
+   "certified": "395.25",
+   "file": "2020-11-12",
+   "parcel_number": "65-404-0250",
+   "service_address": "1663 TEST ST"
+  },
+  {
+   "certified": "667.31",
+   "file": "2020-11-12",
+   "parcel_number": "65-406-0115",
+   "service_address": "6124 TEST ST"
+  },
+  {
+   "certified": "1,082.31",
+   "file": "2020-11-12",
+   "parcel_number": "65-410-0281",
+   "service_address": "2355 TEST ST"
+  },
+  {
+   "certified": "1,119.18",
+   "file": "2020-11-12",
+   "parcel_number": "65-410-0282",
+   "service_address": "4650 TEST ST"
+  },
+  {
+   "certified": "353.56",
+   "file": "2020-11-12",
+   "parcel_number": "65-412-0105",
+   "service_address": "3478 TEST ST"
+  },
+  {
+   "certified": "498.97",
+   "file": "2020-11-12",
+   "parcel_number": "65-412-0230",
+   "service_address": "1960 TEST ST"
+  },
+  {
+   "certified": "1,263.68",
+   "file": "2020-11-12",
+   "parcel_number": "65-412-0410",
+   "service_address": "2174 TEST ST"
+  },
+  {
+   "certified": "170.18",
+   "file": "2020-11-12",
+   "parcel_number": "65-412-0425",
+   "service_address": "1179 TEST ST"
+  },
+  {
+   "certified": "440.54",
+   "file": "2020-11-12",
+   "parcel_number": "65-414-0106",
+   "service_address": "279 TEST ST"
+  },
+  {
+   "certified": "501.31",
+   "file": "2020-11-12",
+   "parcel_number": "65-415-0110",
+   "service_address": "4392 TEST ST"
+  },
+  {
+   "certified": "130.19",
+   "file": "2020-11-12",
+   "parcel_number": "65-418-0420",
+   "service_address": "4000 TEST ST"
+  },
+  {
+   "certified": "405.53",
+   "file": "2020-11-12",
+   "parcel_number": "65-418-0465",
+   "service_address": "2164 TEST ST"
+  },
+  {
+   "certified": "167.78",
+   "file": "2020-11-12",
+   "parcel_number": "65-421-0124",
+   "service_address": "3171 TEST ST"
+  },
+  {
+   "certified": "409.16",
+   "file": "2020-11-12",
+   "parcel_number": "65-421-0138",
+   "service_address": "5667 TEST ST"
+  },
+  {
+   "certified": "372.16",
+   "file": "2020-11-12",
+   "parcel_number": "65-422-0335",
+   "service_address": "5092 TEST ST"
+  },
+  {
+   "certified": "50.38",
+   "file": "2020-11-12",
+   "parcel_number": "65-422-0375",
+   "service_address": "5390 TEST ST"
+  },
+  {
+   "certified": "269.70",
+   "file": "2020-11-12",
+   "parcel_number": "65-423-0220",
+   "service_address": "8010 TEST ST"
+  },
+  {
+   "certified": "435.36",
+   "file": "2020-11-12",
+   "parcel_number": "65-424-0110",
+   "service_address": "8140 TEST ST"
+  },
+  {
+   "certified": "57.69",
+   "file": "2020-11-12",
+   "parcel_number": "65-424-0427",
+   "service_address": "4660 TEST ST"
+  },
+  {
+   "certified": "507.52",
+   "file": "2020-11-12",
+   "parcel_number": "65-425-0108",
+   "service_address": "3762 TEST ST"
+  },
+  {
+   "certified": "15.30",
+   "file": "2020-11-12",
+   "parcel_number": "65-425-0110",
+   "service_address": "8444 TEST ST"
+  },
+  {
+   "certified": "74.02",
+   "file": "2020-11-12",
+   "parcel_number": "65-425-0140",
+   "service_address": "2890 TEST ST"
+  },
+  {
+   "certified": "1,107.98",
+   "file": "2020-11-12",
+   "parcel_number": "65-428-0210",
+   "service_address": "1579 TEST ST"
+  },
+  {
+   "certified": "25.74",
+   "file": "2020-11-12",
+   "parcel_number": "65-429-0840",
+   "service_address": "6634 TEST ST"
+  },
+  {
+   "certified": "308.49",
+   "file": "2020-11-12",
+   "parcel_number": "65-429-0860",
+   "service_address": "2070 TEST ST"
+  },
+  {
+   "certified": "1,345.95",
+   "file": "2020-11-12",
+   "parcel_number": "65-430-0150",
+   "service_address": "796 TEST ST"
+  },
+  {
+   "certified": "2,035.19",
+   "file": "2020-11-12",
+   "parcel_number": "65-430-0440",
+   "service_address": "3269 TEST ST"
+  },
+  {
+   "certified": "47.32",
+   "file": "2020-11-12",
+   "parcel_number": "65-430-0450",
+   "service_address": "4914 TEST ST"
+  },
+  {
+   "certified": "533.01",
+   "file": "2020-11-12",
+   "parcel_number": "65-433-0145",
+   "service_address": "138 TEST ST"
+  },
+  {
+   "certified": "390.50",
+   "file": "2020-11-12",
+   "parcel_number": "65-433-0160",
+   "service_address": "2968 TEST ST"
+  },
+  {
+   "certified": "511.35",
+   "file": "2020-11-12",
+   "parcel_number": "65-436-0130",
+   "service_address": "116 TEST ST"
+  },
+  {
+   "certified": "353.96",
+   "file": "2020-11-12",
+   "parcel_number": "65-439-0320",
+   "service_address": "8525 TEST ST"
+  },
+  {
+   "certified": "118.83",
+   "file": "2020-11-12",
+   "parcel_number": "65-439-0410",
+   "service_address": "7902 TEST ST"
+  },
+  {
+   "certified": "1,164.50",
+   "file": "2020-11-12",
+   "parcel_number": "65-439-0645",
+   "service_address": "1673 TEST ST"
+  },
+  {
+   "certified": "417.41",
+   "file": "2020-11-12",
+   "parcel_number": "65-439-0655",
+   "service_address": "1666 TEST ST"
+  },
+  {
+   "certified": "1,434.88",
+   "file": "2020-11-12",
+   "parcel_number": "65-443-0450",
+   "service_address": "7846 TEST ST"
+  },
+  {
+   "certified": "337.52",
+   "file": "2020-11-12",
+   "parcel_number": "65-443-0712",
+   "service_address": "7217 TEST ST"
+  },
+  {
+   "certified": "555.94",
+   "file": "2020-11-12",
+   "parcel_number": "65-443-0914",
+   "service_address": "8214 TEST ST"
+  },
+  {
+   "certified": "754.97",
+   "file": "2020-11-12",
+   "parcel_number": "65-448-0230",
+   "service_address": "917 TEST ST"
+  },
+  {
+   "certified": "643.71",
+   "file": "2020-11-12",
+   "parcel_number": "65-451-0740",
+   "service_address": "829 TEST ST"
+  },
+  {
+   "certified": "594.45",
+   "file": "2020-11-12",
+   "parcel_number": "65-451-0920",
+   "service_address": "6117 TEST ST"
+  },
+  {
+   "certified": "84.91",
+   "file": "2020-11-12",
+   "parcel_number": "65-468-0215",
+   "service_address": "3679 TEST ST"
+  },
+  {
+   "certified": "1,548.87",
+   "file": "2020-11-12",
+   "parcel_number": "65-468-0340",
+   "service_address": "5547 TEST ST"
+  },
+  {
+   "certified": "87.72",
+   "file": "2020-11-12",
+   "parcel_number": "65-469-0125",
+   "service_address": "3454 TEST ST"
+  },
+  {
+   "certified": "311.10",
+   "file": "2020-11-12",
+   "parcel_number": "65-469-0140",
+   "service_address": "7711 TEST ST"
+  },
+  {
+   "certified": "215.69",
+   "file": "2020-11-12",
+   "parcel_number": "65-471-0306",
+   "service_address": "7667 TEST ST"
+  },
+  {
+   "certified": "1,474.20",
+   "file": "2020-11-12",
+   "parcel_number": "65-475-0212",
+   "service_address": "2655 TEST ST"
+  },
+  {
+   "certified": "165.31",
+   "file": "2020-11-12",
+   "parcel_number": "65-475-0218",
+   "service_address": "2159 TEST ST"
+  },
+  {
+   "certified": "162.55",
+   "file": "2020-11-12",
+   "parcel_number": "65-475-0416",
+   "service_address": "5646 TEST ST"
+  },
+  {
+   "certified": "1,806.71",
+   "file": "2020-11-12",
+   "parcel_number": "65-475-0512",
+   "service_address": "5108 TEST ST"
+  },
+  {
+   "certified": "513.82",
+   "file": "2020-11-12",
+   "parcel_number": "65-478-0105",
+   "service_address": "6415 TEST ST"
+  },
+  {
+   "certified": "99.18",
+   "file": "2020-11-12",
+   "parcel_number": "65-478-0120",
+   "service_address": "386 TEST ST"
+  },
+  {
+   "certified": "1,870.13",
+   "file": "2020-11-12",
+   "parcel_number": "65-479-0105",
+   "service_address": "3423 TEST ST"
+  },
+  {
+   "certified": "47.12",
+   "file": "2020-11-12",
+   "parcel_number": "65-480-0155",
+   "service_address": "2374 TEST ST"
+  },
+  {
+   "certified": "454.40",
+   "file": "2020-11-12",
+   "parcel_number": "65-480-0205",
+   "service_address": "2236 TEST ST"
+  },
+  {
+   "certified": "196.04",
+   "file": "2020-11-12",
+   "parcel_number": "65-480-0320",
+   "service_address": "8749 TEST ST"
+  },
+  {
+   "certified": "791.99",
+   "file": "2020-11-12",
+   "parcel_number": "65-480-0525",
+   "service_address": "6284 TEST ST"
+  },
+  {
+   "certified": "52.04",
+   "file": "2020-11-12",
+   "parcel_number": "65-481-0506",
+   "service_address": "4293 TEST ST"
+  },
+  {
+   "certified": "203.12",
+   "file": "2020-11-12",
+   "parcel_number": "65-481-0728",
+   "service_address": "3462 TEST ST"
+  },
+  {
+   "certified": "581.53",
+   "file": "2020-11-12",
+   "parcel_number": "65-483-0140",
+   "service_address": "8710 TEST ST"
+  },
+  {
+   "certified": "114.72",
+   "file": "2020-11-12",
+   "parcel_number": "65-483-0205",
+   "service_address": "3142 TEST ST"
+  },
+  {
+   "certified": "294.28",
+   "file": "2020-11-12",
+   "parcel_number": "65-484-0585",
+   "service_address": "8468 TEST ST"
+  },
+  {
+   "certified": "824.63",
+   "file": "2020-11-12",
+   "parcel_number": "65-484-0590",
+   "service_address": "8032 TEST ST"
+  },
+  {
+   "certified": "1,156.69",
+   "file": "2020-11-12",
+   "parcel_number": "65-485-0130",
+   "service_address": "2784 TEST ST"
+  },
+  {
+   "certified": "326.67",
+   "file": "2020-11-12",
+   "parcel_number": "65-485-0134",
+   "service_address": "159 TEST ST"
+  },
+  {
+   "certified": "140.17",
+   "file": "2020-11-12",
+   "parcel_number": "65-485-0138",
+   "service_address": "4606 TEST ST"
+  },
+  {
+   "certified": "191.37",
+   "file": "2020-11-12",
+   "parcel_number": "65-485-0140",
+   "service_address": "7258 TEST ST"
+  },
+  {
+   "certified": "69.89",
+   "file": "2020-11-12",
+   "parcel_number": "65-485-0216",
+   "service_address": "3423 TEST ST"
+  },
+  {
+   "certified": "532.53",
+   "file": "2020-11-12",
+   "parcel_number": "65-485-0432",
+   "service_address": "8681 TEST ST"
+  },
+  {
+   "certified": "566.00",
+   "file": "2020-11-12",
+   "parcel_number": "65-485-0438",
+   "service_address": "1943 TEST ST"
+  },
+  {
+   "certified": "1,339.98",
+   "file": "2020-11-12",
+   "parcel_number": "65-487-0345",
+   "service_address": "5881 TEST ST"
+  },
+  {
+   "certified": "337.88",
+   "file": "2020-11-12",
+   "parcel_number": "65-490-0320",
+   "service_address": "6745 TEST ST"
+  },
+  {
+   "certified": "1,940.54",
+   "file": "2020-11-12",
+   "parcel_number": "65-490-0350",
+   "service_address": "8586 TEST ST"
+  },
+  {
+   "certified": "189.44",
+   "file": "2020-11-12",
+   "parcel_number": "65-490-0365",
+   "service_address": "3551 TEST ST"
+  },
+  {
+   "certified": "1,455.04",
+   "file": "2020-11-12",
+   "parcel_number": "65-490-0455",
+   "service_address": "2724 TEST ST"
+  },
+  {
+   "certified": "3,125.17",
+   "file": "2020-11-12",
+   "parcel_number": "65-490-0525",
+   "service_address": "3528 TEST ST"
+  },
+  {
+   "certified": "301.61",
+   "file": "2020-11-12",
+   "parcel_number": "65-491-0135",
+   "service_address": "7271 TEST ST"
+  },
+  {
+   "certified": "3.00",
+   "file": "2020-11-12",
+   "parcel_number": "65-491-0305",
+   "service_address": "2563 TEST ST"
+  },
+  {
+   "certified": "1,352.67",
+   "file": "2020-11-12",
+   "parcel_number": "65-492-0220",
+   "service_address": "4816 TEST ST"
+  },
+  {
+   "certified": "353.43",
+   "file": "2020-11-12",
+   "parcel_number": "65-492-0315",
+   "service_address": "8482 TEST ST"
+  },
+  {
+   "certified": "275.49",
+   "file": "2020-11-12",
+   "parcel_number": "65-492-0380",
+   "service_address": "539 TEST ST"
+  },
+  {
+   "certified": "200.38",
+   "file": "2020-11-12",
+   "parcel_number": "65-493-0112",
+   "service_address": "2030 TEST ST"
+  },
+  {
+   "certified": "462.48",
+   "file": "2020-11-12",
+   "parcel_number": "65-493-0210",
+   "service_address": "362 TEST ST"
+  },
+  {
+   "certified": "1,651.61",
+   "file": "2020-11-12",
+   "parcel_number": "65-493-0310",
+   "service_address": "6335 TEST ST"
+  },
+  {
+   "certified": "74.41",
+   "file": "2020-11-12",
+   "parcel_number": "65-493-0330",
+   "service_address": "6930 TEST ST"
+  },
+  {
+   "certified": "2,125.31",
+   "file": "2020-11-12",
+   "parcel_number": "65-493-0332",
+   "service_address": "6831 TEST ST"
+  },
+  {
+   "certified": "815.92",
+   "file": "2020-11-12",
+   "parcel_number": "65-493-0340",
+   "service_address": "3102 TEST ST"
+  },
+  {
+   "certified": "218.53",
+   "file": "2020-11-12",
+   "parcel_number": "65-493-0350",
+   "service_address": "1869 TEST ST"
+  },
+  {
+   "certified": "1,150.46",
+   "file": "2020-11-12",
+   "parcel_number": "65-493-0610",
+   "service_address": "7534 TEST ST"
+  },
+  {
+   "certified": "3,214.63",
+   "file": "2020-11-12",
+   "parcel_number": "65-496-0140",
+   "service_address": "3644 TEST ST"
+  },
+  {
+   "certified": "764.07",
+   "file": "2020-11-12",
+   "parcel_number": "65-496-0202",
+   "service_address": "345 TEST ST"
+  },
+  {
+   "certified": "33.93",
+   "file": "2020-11-12",
+   "parcel_number": "65-496-0206",
+   "service_address": "7816 TEST ST"
+  },
+  {
+   "certified": "685.80",
+   "file": "2020-11-12",
+   "parcel_number": "65-496-0208",
+   "service_address": "916 TEST ST"
+  },
+  {
+   "certified": "1,173.71",
+   "file": "2020-11-12",
+   "parcel_number": "65-496-0228",
+   "service_address": "5403 TEST ST"
+  },
+  {
+   "certified": "1,952.49",
+   "file": "2020-11-12",
+   "parcel_number": "65-496-0306",
+   "service_address": "5296 TEST ST"
+  },
+  {
+   "certified": "1,354.24",
+   "file": "2020-11-12",
+   "parcel_number": "65-496-0504",
+   "service_address": "6670 TEST ST"
+  },
+  {
+   "certified": "1,452.26",
+   "file": "2020-11-12",
+   "parcel_number": "65-498-0324",
+   "service_address": "6006 TEST ST"
+  },
+  {
+   "certified": "83.92",
+   "file": "2020-11-12",
+   "parcel_number": "65-500-0310",
+   "service_address": "690 TEST ST"
+  },
+  {
+   "certified": "402.01",
+   "file": "2020-11-12",
+   "parcel_number": "65-502-0206",
+   "service_address": "6283 TEST ST"
+  },
+  {
+   "certified": "803.37",
+   "file": "2020-11-12",
+   "parcel_number": "65-502-0230",
+   "service_address": "6438 TEST ST"
+  },
+  {
+   "certified": "1,633.85",
+   "file": "2020-11-12",
+   "parcel_number": "65-503-0110",
+   "service_address": "7944 TEST ST"
+  },
+  {
+   "certified": "1,241.46",
+   "file": "2020-11-12",
+   "parcel_number": "65-503-0210",
+   "service_address": "1867 TEST ST"
+  },
+  {
+   "certified": "78.64",
+   "file": "2020-11-12",
+   "parcel_number": "65-503-0216",
+   "service_address": "2826 TEST ST"
+  },
+  {
+   "certified": "1,234.17",
+   "file": "2020-11-12",
+   "parcel_number": "65-503-0308",
+   "service_address": "8246 TEST ST"
+  },
+  {
+   "certified": "1,396.42",
+   "file": "2020-11-12",
+   "parcel_number": "65-504-0250",
+   "service_address": "5366 TEST ST"
+  },
+  {
+   "certified": "105.01",
+   "file": "2020-11-12",
+   "parcel_number": "65-504-0355",
+   "service_address": "208 TEST ST"
+  },
+  {
+   "certified": "106.35",
+   "file": "2020-11-12",
+   "parcel_number": "65-507-0145",
+   "service_address": "3591 TEST ST"
+  },
+  {
+   "certified": "266.31",
+   "file": "2020-11-12",
+   "parcel_number": "65-507-0370",
+   "service_address": "6835 TEST ST"
+  },
+  {
+   "certified": "152.54",
+   "file": "2020-11-12",
+   "parcel_number": "65-507-0380",
+   "service_address": "6726 TEST ST"
+  },
+  {
+   "certified": "162.14",
+   "file": "2020-11-12",
+   "parcel_number": "65-509-0110",
+   "service_address": "6756 TEST ST"
+  },
+  {
+   "certified": "145.43",
+   "file": "2020-11-12",
+   "parcel_number": "65-511-0224",
+   "service_address": "257 TEST ST"
+  },
+  {
+   "certified": "780.37",
+   "file": "2020-11-12",
+   "parcel_number": "65-511-0308",
+   "service_address": "8847 TEST ST"
+  },
+  {
+   "certified": "321.35",
+   "file": "2020-11-12",
+   "parcel_number": "65-511-0336",
+   "service_address": "457 TEST ST"
+  },
+  {
+   "certified": "1,586.43",
+   "file": "2020-11-12",
+   "parcel_number": "65-511-0410",
+   "service_address": "4284 TEST ST"
+  },
+  {
+   "certified": "214.44",
+   "file": "2020-11-12",
+   "parcel_number": "65-513-0265",
+   "service_address": "3957 TEST ST"
+  },
+  {
+   "certified": "73.52",
+   "file": "2020-11-12",
+   "parcel_number": "65-515-0205",
+   "service_address": "3164 TEST ST"
+  },
+  {
+   "certified": "763.64",
+   "file": "2020-11-12",
+   "parcel_number": "65-515-0418",
+   "service_address": "6711 TEST ST"
+  },
+  {
+   "certified": "1,381.48",
+   "file": "2020-11-12",
+   "parcel_number": "65-515-0440",
+   "service_address": "1323 TEST ST"
+  },
+  {
+   "certified": "2,295.53",
+   "file": "2020-11-12",
+   "parcel_number": "65-515-0444",
+   "service_address": "3699 TEST ST"
+  },
+  {
+   "certified": "530.40",
+   "file": "2020-11-12",
+   "parcel_number": "65-515-0540",
+   "service_address": "3480 TEST ST"
+  },
+  {
+   "certified": "51.91",
+   "file": "2020-11-12",
+   "parcel_number": "65-515-0546",
+   "service_address": "5186 TEST ST"
+  },
+  {
+   "certified": "1,246.95",
+   "file": "2020-11-12",
+   "parcel_number": "65-515-0640",
+   "service_address": "2707 TEST ST"
+  },
+  {
+   "certified": "257.09",
+   "file": "2020-11-12",
+   "parcel_number": "65-518-0115",
+   "service_address": "1809 TEST ST"
+  },
+  {
+   "certified": "502.23",
+   "file": "2020-11-12",
+   "parcel_number": "65-518-0135",
+   "service_address": "4753 TEST ST"
+  },
+  {
+   "certified": "418.98",
+   "file": "2020-11-12",
+   "parcel_number": "65-518-0220",
+   "service_address": "4916 TEST ST"
+  },
+  {
+   "certified": "109.15",
+   "file": "2020-11-12",
+   "parcel_number": "65-520-0132",
+   "service_address": "2918 TEST ST"
+  },
+  {
+   "certified": "26.75",
+   "file": "2020-11-12",
+   "parcel_number": "65-520-0142",
+   "service_address": "3490 TEST ST"
+  },
+  {
+   "certified": "2,002.39",
+   "file": "2020-11-12",
+   "parcel_number": "65-520-0208",
+   "service_address": "7712 TEST ST"
+  },
+  {
+   "certified": "875.81",
+   "file": "2020-11-12",
+   "parcel_number": "65-520-1008",
+   "service_address": "5062 TEST ST"
+  },
+  {
+   "certified": "242.70",
+   "file": "2020-11-12",
+   "parcel_number": "65-520-1102",
+   "service_address": "2321 TEST ST"
+  },
+  {
+   "certified": "308.46",
+   "file": "2020-11-12",
+   "parcel_number": "65-521-0420",
+   "service_address": "3630 TEST ST"
+  },
+  {
+   "certified": "212.43",
+   "file": "2020-11-12",
+   "parcel_number": "65-521-0510",
+   "service_address": "1147 TEST ST"
+  },
+  {
+   "certified": "119.55",
+   "file": "2020-11-12",
+   "parcel_number": "65-523-0110",
+   "service_address": "5599 TEST ST"
+  },
+  {
+   "certified": "210.82",
+   "file": "2020-11-12",
+   "parcel_number": "65-524-0204",
+   "service_address": "1905 TEST ST"
+  },
+  {
+   "certified": "243.67",
+   "file": "2020-11-12",
+   "parcel_number": "65-524-0324",
+   "service_address": "1798 TEST ST"
+  },
+  {
+   "certified": "284.28",
+   "file": "2020-11-12",
+   "parcel_number": "65-524-0410",
+   "service_address": "5879 TEST ST"
+  },
+  {
+   "certified": "701.54",
+   "file": "2020-11-12",
+   "parcel_number": "65-524-0522",
+   "service_address": "4163 TEST ST"
+  },
+  {
+   "certified": "874.28",
+   "file": "2020-11-12",
+   "parcel_number": "65-524-0552",
+   "service_address": "3740 TEST ST"
+  },
+  {
+   "certified": "645.45",
+   "file": "2020-11-12",
+   "parcel_number": "65-524-0610",
+   "service_address": "4454 TEST ST"
+  },
+  {
+   "certified": "1,288.48",
+   "file": "2020-11-12",
+   "parcel_number": "65-524-0612",
+   "service_address": "3618 TEST ST"
+  },
+  {
+   "certified": "213.15",
+   "file": "2020-11-12",
+   "parcel_number": "65-524-0620",
+   "service_address": "6617 TEST ST"
+  },
+  {
+   "certified": "3,916.94",
+   "file": "2020-11-12",
+   "parcel_number": "65-524-0622",
+   "service_address": "115 TEST ST"
+  },
+  {
+   "certified": "2,747.74",
+   "file": "2020-11-12",
+   "parcel_number": "65-524-0636",
+   "service_address": "6344 TEST ST"
+  },
+  {
+   "certified": "234.97",
+   "file": "2020-11-12",
+   "parcel_number": "65-526-0205",
+   "service_address": "3844 TEST ST"
+  },
+  {
+   "certified": "1,053.74",
+   "file": "2020-11-12",
+   "parcel_number": "65-526-0520",
+   "service_address": "4702 TEST ST"
+  },
+  {
+   "certified": "607.35",
+   "file": "2020-11-12",
+   "parcel_number": "65-527-0120",
+   "service_address": "3047 TEST ST"
+  },
+  {
+   "certified": "585.84",
+   "file": "2020-11-12",
+   "parcel_number": "65-527-0210",
+   "service_address": "6251 TEST ST"
+  },
+  {
+   "certified": "158.64",
+   "file": "2020-11-12",
+   "parcel_number": "65-529-0320",
+   "service_address": "3893 TEST ST"
+  },
+  {
+   "certified": "817.81",
+   "file": "2020-11-12",
+   "parcel_number": "65-529-0350",
+   "service_address": "1432 TEST ST"
+  },
+  {
+   "certified": "435.24",
+   "file": "2020-11-12",
+   "parcel_number": "65-529-0415",
+   "service_address": "6021 TEST ST"
+  },
+  {
+   "certified": "447.74",
+   "file": "2020-11-12",
+   "parcel_number": "65-531-0125",
+   "service_address": "7074 TEST ST"
+  },
+  {
+   "certified": "1,078.94",
+   "file": "2020-11-12",
+   "parcel_number": "65-533-0410",
+   "service_address": "2292 TEST ST"
+  },
+  {
+   "certified": "1,653.64",
+   "file": "2020-11-12",
+   "parcel_number": "65-533-0420",
+   "service_address": "4546 TEST ST"
+  },
+  {
+   "certified": "518.68",
+   "file": "2020-11-12",
+   "parcel_number": "65-535-0112",
+   "service_address": "9010 TEST ST"
+  },
+  {
+   "certified": "740.69",
+   "file": "2020-11-12",
+   "parcel_number": "65-535-0304",
+   "service_address": "7965 TEST ST"
+  },
+  {
+   "certified": "693.72",
+   "file": "2020-11-12",
+   "parcel_number": "65-537-0104",
+   "service_address": "2613 TEST ST"
+  },
+  {
+   "certified": "281.69",
+   "file": "2020-11-12",
+   "parcel_number": "65-537-0130",
+   "service_address": "870 TEST ST"
+  },
+  {
+   "certified": "195.20",
+   "file": "2020-11-12",
+   "parcel_number": "65-537-0152",
+   "service_address": "5339 TEST ST"
+  },
+  {
+   "certified": "2,216.11",
+   "file": "2020-11-12",
+   "parcel_number": "65-537-0162",
+   "service_address": "7755 TEST ST"
+  },
+  {
+   "certified": "14.25",
+   "file": "2020-11-12",
+   "parcel_number": "65-537-0210",
+   "service_address": "121 TEST ST"
+  },
+  {
+   "certified": "213.71",
+   "file": "2020-11-12",
+   "parcel_number": "65-537-0332",
+   "service_address": "7915 TEST ST"
+  },
+  {
+   "certified": "164.86",
+   "file": "2020-11-12",
+   "parcel_number": "65-540-0230",
+   "service_address": "2219 TEST ST"
+  },
+  {
+   "certified": "180.41",
+   "file": "2020-11-12",
+   "parcel_number": "65-540-0232",
+   "service_address": "4454 TEST ST"
+  },
+  {
+   "certified": "608.25",
+   "file": "2020-11-12",
+   "parcel_number": "65-540-0410",
+   "service_address": "1341 TEST ST"
+  },
+  {
+   "certified": "1,183.80",
+   "file": "2020-11-12",
+   "parcel_number": "65-540-0412",
+   "service_address": "2242 TEST ST"
+  },
+  {
+   "certified": "3,419.58",
+   "file": "2020-11-12",
+   "parcel_number": "65-541-0324",
+   "service_address": "4761 TEST ST"
+  },
+  {
+   "certified": "424.54",
+   "file": "2020-11-12",
+   "parcel_number": "65-541-0402",
+   "service_address": "8437 TEST ST"
+  },
+  {
+   "certified": "448.44",
+   "file": "2020-11-12",
+   "parcel_number": "65-541-0522",
+   "service_address": "7748 TEST ST"
+  },
+  {
+   "certified": "949.31",
+   "file": "2020-11-12",
+   "parcel_number": "65-541-0610",
+   "service_address": "7051 TEST ST"
+  },
+  {
+   "certified": "1,262.91",
+   "file": "2020-11-12",
+   "parcel_number": "65-544-0405",
+   "service_address": "2430 TEST ST"
+  },
+  {
+   "certified": "534.15",
+   "file": "2020-11-12",
+   "parcel_number": "65-544-0820",
+   "service_address": "8278 TEST ST"
+  },
+  {
+   "certified": "1,076.59",
+   "file": "2020-11-12",
+   "parcel_number": "65-547-0104",
+   "service_address": "6482 TEST ST"
+  },
+  {
+   "certified": "259.61",
+   "file": "2020-11-12",
+   "parcel_number": "65-547-0110",
+   "service_address": "3166 TEST ST"
+  },
+  {
+   "certified": "949.04",
+   "file": "2020-11-12",
+   "parcel_number": "65-547-0132",
+   "service_address": "7963 TEST ST"
+  },
+  {
+   "certified": "218.03",
+   "file": "2020-11-12",
+   "parcel_number": "65-547-0150",
+   "service_address": "3367 TEST ST"
+  },
+  {
+   "certified": "437.56",
+   "file": "2020-11-12",
+   "parcel_number": "65-548-0115",
+   "service_address": "5003 TEST ST"
+  },
+  {
+   "certified": "99.78",
+   "file": "2020-11-12",
+   "parcel_number": "65-573-0110",
+   "service_address": "2395 TEST ST"
+  },
+  {
+   "certified": "100.54",
+   "file": "2020-11-12",
+   "parcel_number": "65-588-0115",
+   "service_address": "847 TEST ST"
+  },
+  {
+   "certified": "150.94",
+   "file": "2020-11-12",
+   "parcel_number": "65-591-0130",
+   "service_address": "3397 TEST ST"
+  }
+ ],
+ "url": "https://www.biglakemn.org/AgendaCenter/ViewFile/Agenda/_11122020-746"
+}
