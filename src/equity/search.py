@@ -2156,12 +2156,11 @@ def judgments(
         batch = [r for r in batch if _may_list(r, wanted)]
         while batch and len(out) < limit:
             now = len(batch) if wanted else limit - len(out)
-            graded, batch = add_collect_grade(con, batch[:now]), batch[now:]
-            out += [r for r in graded
+            shown, batch = batch[:now], batch[now:]
+            flag_creditor_is_debtor(con, shown)
+            out += [r for r in add_collect_grade(con, shown)
                     if (r["collect_grade"] in wanted if wanted else not _not_live(r))]  # fmt: skip
-    out = out[:limit]
-    flag_creditor_is_debtor(con, out)
-    return add_case_links(con, label_amounts(out))
+    return add_case_links(con, label_amounts(out[:limit]))
 
 
 # The collect checks that read other tables. Without them they are unknown, and looking them up can
