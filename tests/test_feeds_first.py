@@ -60,6 +60,7 @@ class Runner:
         patch.setattr(lake, "DATA", tmp_path)
         patch.setattr(lake, "LAKE", tmp_path / "lake")
         patch.setattr(lake, "build_catalog", list)
+        patch.setattr(lake, "paused", dict)  # every feed, whichever are paused today
         patch.setattr(lake.time, "sleep", sleep)
         patch.setattr(lake.time, "monotonic", lambda: self.now)
         with contextlib.suppress(TimeIsUp):
