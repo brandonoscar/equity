@@ -306,10 +306,14 @@ def _party_rows(ids: list[str] | None, excl: str, table: str, key: str) -> str:
     # both sides by source: names is the country's, and the join reads all that is not cut
     only = f"ip.source_id IN {_lit(ids)} AND n.source_id IN {_lit(ids)} AND " if (
         ids is not None) else ""  # fmt: skip
-    more = "" if table != "case_parties" else """
+    more = (
+        ""
+        if table != "case_parties"
+        else """
           AND NOT (ip.role = 'defendant' AND EXISTS (
               SELECT 1 FROM case_parties d WHERE d.source_id = ip.source_id
               AND d.case_uid = ip.case_uid AND d.role = 'debtor'))"""
+    )
     return f"""
         SELECT ip.source_id, ip.{key}, ip.party_id, n.raw_name, n.name_key, n.address_id
         FROM {table} ip JOIN names n USING (source_id, party_id)
@@ -1164,33 +1168,43 @@ def _shape(r: dict[str, Any]) -> dict[str, Any]:
     }  # fmt: skip
 
 
+_FACTS = ("amount", "debt_status", "satisfied_on", "vacated_on", "partial_satisfied_on",
+          "amount_basis")  # fmt: skip
+
+
 def _with_status(con: duckdb.DuckDBPyConnection, rows: list[dict[str, Any]]
                  ) -> list[dict[str, Any]]:  # fmt: skip
     """Rows of a court case that has a judgment, with what the judgment list
     (equity.court_judgments) says of that party: the amount they owe and whether it is open,
-    paid or vacated. A party it does not list (a one-word name, a plaintiff) keeps the case's
-    total, and the row says that is what it is."""
-    due = [r for r in rows if r["case_uid"] and r["ref"]]
+    paid or vacated. A row it does not list (a one-word name, a case that names nobody) keeps
+    the case's total, and says that is what it is."""
+    due = [r for r in rows if r["case_uid"]]
     if not due:
         return rows
     known: dict[tuple[str, str], tuple[Any, ...]] = {}
-    if "debt_status" in _columns(con, "court_judgments"):
+    if {"judgment_ref", "debtor_ref", *_FACTS} <= _columns(con, "court_judgments"):
         cases = _lit(f"{r['source_id']}:{r['case_uid']}" for r in due)
-        known = {(str(j), str(d)): tuple(facts) for j, d, *facts in con.execute(f"""
-            SELECT judgment_ref, debtor_ref, any_value(amount), any_value(debt_status),
-                   any_value(satisfied_on), any_value(vacated_on)
-            FROM court_judgments WHERE judgment_ref IN {cases}
-            GROUP BY judgment_ref, debtor_ref""").fetchall()}  # noqa: S608
+        cols = ", ".join(f"any_value({c})" for c in _FACTS)
+        sql = f"""SELECT judgment_ref, debtor_ref, {cols} FROM court_judgments
+                  WHERE judgment_ref IN {cases} GROUP BY judgment_ref, debtor_ref"""  # noqa: S608
+        known = {(str(j), str(d)): tuple(f) for j, d, *f in con.execute(sql).fetchall()}
     for r in due:
         facts = known.get((f"{r['source_id']}:{r['case_uid']}", str(r["ref"])))
+        says = []
         if facts is None:
             if r["amount"] is not None:
-                r["detail"] += "; the amount is the whole case's, paid or not is not known"
-            continue
-        r["amount"], r["debt_status"], paid, vacated = facts
-        if r["debt_status"] != "open":
-            day = {"paid": paid, "vacated": vacated}.get(str(r["debt_status"]))
-            r["detail"] += f"; {r['debt_status']}" + (f" {day}" if day else "")
+                says.append("the amount is the whole case's, and paid or not is not known")
+        else:
+            r["amount"], r["debt_status"], paid, vacated, partly, basis = facts
+            status = r["debt_status"]
+            if status and status != "open":
+                day = {"paid": paid, "vacated": vacated}.get(str(status))
+                says.append(f"{status} {day}" if day else str(status))
+            elif partly:
+                says.append(f"partly paid, or paid for one debtor, {partly}")
+            if r["amount"] is not None and basis not in (None, "judgment"):
+                says.append(f"amount from {str(basis).replace('_', ' ')}")
+        r["detail"] = "; ".join(x for x in (r["detail"], *says) if x) or None
     return rows
 
 
