@@ -139,6 +139,8 @@ Four of the 7 left are owed to a city, whose judgments may not be for sale.
   amount. A title search answers both, one parcel at a time.
 - Names are read loosely against a lead and strictly for it: a loan, sale, lien or bankruptcy under the
   same name with another middle initial counts against it.
+- A loan the seller took before December 2016 cannot be seen, paid or not. A normal sale pays it off; only
+  a title search proves it. The same holds for Erie below.
 - Not checked, because it is not stored: state tax warrants, property tax debts, mechanics' liens. For a
   judgment sent from another court, the day that court filed it: the ten years may run from that day.
 - A separate agent counted every step again with its own code. Steps 1 to 5, 7 and 8 at grade A agree.
@@ -146,3 +148,96 @@ Four of the 7 left are owed to a city, whose judgments may not be for sale.
   agreement as a loan, and this count does.
 - The matcher changes still open that day (pull requests 381 and 423) were tried on the same copy: no new
   judgment reaches step 5, 59 wrong grade B matches go, and 13 grade A matches of two debtors become B.
+
+### Two matcher changes, tried on the private copy only
+
+Neither is in the code: `names.py` and `resolve.py` belong to other work, and the lines are in the pull
+request that added this section. Counted 2026-12-31.
+
+1. **A name that ends in DBA, AKA, FKA, NKA or T/A.** The clerk ends a party's name with the word
+   and prints the trade name as the next party. `debtor_name_variants` returns nothing for such a name, so
+   it never matches. 10,300 debtor entries on the stored Westchester judgments end so.
+2. **The buyer on the deed that the owner list cites.** The list often prints one owner of two, or cuts a
+   name short. The deed it cites, by number, names every buyer in full. The change adds those buyers as
+   owners beside the list's names, with the list's address, only where the list prints the surname (or
+   the company's first word) of somebody who bought by that deed: 89,298 of the 94,315 tied deeds.
+
+| | Main | With 1 | With 1 and 2 |
+|---|---|---|---|
+| Debtors matched, grade A | 3,362 | 3,536 | **3,922** |
+| Step 5, grade A (A or B) | 272 (578) | 289 (588) | **310 (620)** |
+| Step 6 | 26 (53) | 27 (54) | 33 (62) |
+| Step 7 | 3 (9) | 3 (10) | 3 (10) |
+| Step 8 | 3 (7) | 3 (8) | 3 (8) |
+
+- **Is a buyer the list leaves out still an owner?** On parcels where the list prints one of two buyers,
+  6,655 later loans (more than 30 days after the deed): the buyer it leaves out signs 94.0%, the one it
+  prints 98.1%. Where it prints both, each signs 97%.
+- **Are the new matches right?** 50 of the grade A ones that change 2 adds, drawn at random and read by
+  Claude: 49 right, 1 cannot be told, none wrong. 3 of the 50 debtors are public bodies.
+- No grade A match is lost.
+- 28,206 of the 52,679 parcels whose cited deed has two or more people as buyers print only one person
+  on the list.
+- The end of the count hardly moves: the one judgment added at step 8 is grade B and owed to a very
+  large bank. More matches do not help while old loans and loan amounts cannot be seen.
+
+## The backup county: Erie
+
+Counted on 2026-12-31 on a private copy. Nothing was loaded or changed. Steps 5 to 8 are for companies only.
+
+**What differs from Westchester.** Erie's index prints the amount of every judgment, tax lien and loan,
+and a satisfaction cites the judgment it ends. It prints no debtor address and no town for a loan. So a
+company can only be matched by its name (grade B), and every open loan under the name anywhere in the
+county counts as ahead.
+
+| Step | All | Companies | People only |
+|---|---|---|---|
+| 1. Judgments docketed since 12 December 2016 | 194,022 | 16,139 | 177,883 |
+| 2. $30,000 or more | 10,074 | 7,585 | 2,489 |
+| 3. No satisfaction, vacatur or cancellation cites it | 8,339 | 6,181 | 2,158 |
+| 4. Docketed in the last ten years | 8,294 | 6,151 | 2,143 |
+| 5. A debtor company's name is an owner's on the parcel list (grade B) | | 99 | |
+| 6. The loans on it since December 2016 are known | | 18 | |
+| 7. The printed value is above everything that may be ahead | | 9 | |
+| 8. No New York bankruptcy under the name | | 9 | |
+
+Where the 99 stop at step 6 (one can stand under two reasons through two parcels):
+
+| Reason | Judgments |
+|---|---|
+| bought before December 2016, or no deed that can be found | 73 |
+| the debtor deeded the parcel away | 9 |
+| the deed the list prints does not name the debtor | 8 |
+| the debtor deeded land away after the owner list was made, parcel not known | 6 |
+| no real price on the deed, or from themselves | 3 |
+| a suit over land names the debtor | 3 |
+
+Of the 18, 7 stop at step 7 because what may be ahead is more than the value, and 2 because the parcel is
+on the county's tax foreclosure list: it may be sold, and those deeds do not name the owner. Six of the
+nine left are owed to a public body, so three may be for sale.
+
+- **A company's name is read without the clerk's closing word** (DBA, AKA) and a legal form counts
+  against a match only when both sides print one and they differ.
+- **Which loan a payoff ends is not printed.** Each payoff ends one earlier loan of that lender; where
+  loans are left, the largest that can still be open count as ahead.
+- **A separate agent counted every step again, twice.** Its last count has the same 18
+  and 9, and each difference at steps 1, 2 and 5 was traced and settled.
+  It found errors in the first two versions: a payoff rule that kept paid loans open, a loan under a
+  shortened name, people's own names taken for companies, and the tax foreclosure list.
+
+**How far a name alone goes for a person.** Westchester prints addresses, so it can check a name match.
+A stranger's rate comes from matching each county's debtors to the other county's owners.
+
+| The owner's and debtor's names, owner on one parcel | Same street address, Westchester | Same address or town | Right, by the strangers' rate (Erie; Westchester) |
+|---|---|---|---|
+| Three words or more, all the same | 71% of 45 | 82% | 98%; 96% |
+| Two words and the same middle initial | 73% of 525 | 84% | 92%; 95% |
+| Two words, an initial on one side only | 43% of 2,621 | 54% | 64%; 55% |
+| Two words, no initial | 52% of 3,234 | 65% | 77%; 72% |
+
+- The strangers' rate is the kinder figure: family names cluster in one county, and it cannot see that.
+  An address that differs is not proof of a stranger either: people move.
+- Two people named together on one judgment who own one parcel together: 60 of 77 pairs (78%) also share a
+  street address. Across the two counties only one pair met by chance.
+- So a middle initial makes a lead worth checking, not a match. Without one, a quarter to a half
+  can be somebody else.
