@@ -1,0 +1,78 @@
+{
+ "layer": "https://dcgis.org/server/rest/services/Hosted/DC_Tax_Liens_view/FeatureServer/0",
+ "rows": [
+  {
+   "addition": "MAYNES ADD",
+   "address": "3270 TEST ST",
+   "amt": 162,
+   "class": "Residential",
+   "objectid": 527,
+   "pin": "1721400002",
+   "year": "2023"
+  },
+  {
+   "addition": "LANDS",
+   "address": " ",
+   "amt": 246,
+   "class": "Residential",
+   "objectid": 948,
+   "pin": "0125940002",
+   "year": "2022"
+  },
+  {
+   "addition": "LANDS",
+   "address": " ",
+   "amt": 133,
+   "class": "Commercial",
+   "objectid": 949,
+   "pin": "0143330008",
+   "year": "2022"
+  },
+  {
+   "addition": "SOUTH OMAHA CITY LOTS",
+   "address": "6509 TEST ST",
+   "amt": 2196,
+   "class": "Multiple Res",
+   "objectid": 950,
+   "pin": "0415370000",
+   "year": "2022"
+  },
+  {
+   "addition": "ALTECH BUSINESS PARK",
+   "address": " ",
+   "amt": 11,
+   "class": "Commercial",
+   "objectid": 952,
+   "pin": "0512230151",
+   "year": "2022"
+  },
+  {
+   "addition": "ARCHER PLACE",
+   "address": "1428 TEST ST",
+   "amt": 14085,
+   "class": "Residential",
+   "objectid": 953,
+   "pin": "0525280002",
+   "year": "2022"
+  },
+  {
+   "addition": "ARCHER PLACE",
+   "address": "2613 TEST ST",
+   "amt": 15918,
+   "class": "Residential",
+   "objectid": 954,
+   "pin": "0525340000",
+   "year": "2022"
+  },
+  {
+   "addition": "BEDFORD PLACE",
+   "address": "2712 TEST ST",
+   "amt": 9,
+   "class": "Commercial",
+   "objectid": 955,
+   "pin": "0541280000",
+   "year": "2023"
+  }
+ ],
+ "where": "1=1"
+}

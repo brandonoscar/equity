@@ -1,0 +1,50 @@
+source_id: oh.wood.delinquent_water_sewer
+state: OH
+county_fips: "39173"   # Wood County (Bowling Green)
+# Northwestern Water & Sewer District, 'December, 2026 Delinquency List': water and sewer accounts
+# unpaid from September 2025 to September 2026, certified to the Wood County auditor to be put on the
+# 2026 property tax bills collected in 2027 (Ohio Rev. Code 6119.06), so each is a charge on the
+# parcel. It is pages 53 to 88 of the auditor's special-assessment file; the rest of the file
+# (villages' own certifications, long-term projects) is not read.
+# 1,104 lines, $422,738.39 as added from the file (2026-12-28). The list prints a total of $422,709.27,
+# $29.12 less than its own lines. Three lines of one customer are identical in every column and load
+# as one, so 1,102 records, $421,264.19.
+# The name is the 'customer', who may be a tenant and not the owner (the list says 'owner/tenant'):
+# loaded as `other`; the parcel ties the debt to its owner. An amount may have been paid since.
+# A newer file replaces it at a new address (the September 3 one had 1,093 lines, $520,499.96).
+# 1,038 of its 1,052 parcels are in oh.statewide.parcels (2026-12-28). Debt kind: utility_lien.
+api: pdf
+url: https://auditor.co.wood.oh.us/wp-content/uploads/2026/12/SPA-PENDING-FILE12.23.2026.pdf
+header: CUSTOMER NAME
+pdf_blocks:
+  start: '[A-Za-z][0-9]{2}[-0-9A-Z]{12,19}\s*\$[0-9,]+\.[0-9]{2}\s*$'
+  run_sep: "|"
+  line_sep: " // "
+  fields:
+    customer: '^ *([^|]+?) *\|'
+    service_address: '^[^|]+\| *([^|]+?) *\|'
+    parcel_number: '\| *([A-Za-z][0-9]{2}[-0-9A-Z]{12,19}) *\|'
+    balance: '\$[ |]*([0-9,]+\.[0-9]{2})\s*(?://|$)'
+  require: [customer, service_address, parcel_number, balance]
+listed_on: list_date
+list_date: "2026-12-23"
+date_field: list_date
+uid: [parcel_number, service_address, customer, balance]
+doc_type: STATUTORY_LIEN
+doc_type_raw: Northwestern Water & Sewer District delinquent account certified to the 2026 tax bill
+amount: balance
+parties:
+  - {role: other, name: customer}
+  - {role: creditor, const: Northwestern Water and Sewer District, person_names: false}
+parcel:   # the state parcel layer writes A03311330303004000 as A03-311-330303004000
+  kind: pin
+  field: parcel_number
+  county_fips: "39173"
+  rewrite: {pattern: '^([A-Za-z][0-9]{2})-?([0-9]{3})-?', replace: '\1-\2-'}
+extra_pii: [customer, service_address]
+terms:
+  url: https://auditor.co.wood.oh.us/
+  summary: "Wood County OH Auditor's special-assessment file, a free PDF linked from the auditor's home page, no login, CAPTCHA or fee; no reuse limit stated in the file. robots.txt bars only the site's admin pages."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

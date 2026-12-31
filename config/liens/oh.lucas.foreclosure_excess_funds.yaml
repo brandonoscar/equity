@@ -1,0 +1,38 @@
+source_id: oh.lucas.foreclosure_excess_funds
+state: OH
+county_fips: "39095"   # Lucas County (Toledo)
+# Lucas County Auditor 'Unclaimed Funds Report - Outstanding (2021 to present)' (xlsx, 9,125
+# payments, $1,557,020.31, as of 2026-09-30): only the 59 payments the Clerk of Courts turned
+# over as foreclosure excess funds are read ($310,530.09); jury fees, vendor checks, bonds and
+# tax refunds are left out. Each row is OTHER (money owed back, not a debt) with the payee
+# (the foreclosed owner or their heirs) as 'other' and the last known address. The report has
+# no case number, sale date or parcel; `year` is the year the money reached the Auditor. The
+# county keeps unclaimed money five years (Ohio Rev. Code 9.39, as the page says). A new file
+# with a new name each quarter, linked from the Auditor's Unclaimed Funds page.
+api: xlsx
+url: https://www.lucascountyohioauditor.gov/_files/ugd/c4ab5f_d07f956b0fbe4402b3db8126a4eff368.xlsx
+link_from:
+  page: https://www.lucascountyohioauditor.gov/unclaimedfunds
+  pattern: 'https://www\.lucascountyohioauditor\.gov/_files/ugd/[0-9a-z_]+\.xlsx'
+skip_rows: {nature_of_funds_description: '(?i)^(?!.*(excess|foreclos))'}
+listed_on: list_date
+list_date: 2026-09-30
+date_field: list_date
+uid: [pio_number, owner_name, amount]
+doc_type: OTHER
+doc_type_raw: Lucas County unclaimed foreclosure excess funds
+amount: amount
+positive_amount: true
+# Each row is also a forced_sale; the type is other, as the report does not say whether a
+# mortgage or a tax lien was foreclosed.
+surplus: {sale_type: other, holder: county}
+parties:
+  - {role: other, name: owner_name, address: {line1: owner_address, city: city, state: state, zip: zip_code}}
+  - {role: other, const: Lucas County Auditor, person_names: false}
+extra_pii: [owner_name, owner_address]
+terms:
+  url: https://www.lucascountyohioauditor.gov/unclaimedfunds
+  summary: "Lucas County OH Auditor's unclaimed funds list, a free xlsx linked from the Unclaimed Funds page, no login, CAPTCHA or fee; the page states no license or limit on reuse and says professional finders must present a valid contract with a claim (read 2026-12-29). robots.txt allows all paths but ?lightbox= and its Content-Signal says search=yes, ai-input=yes."
+  checked_on: 2026-12-29
+  robots_checked_on: 2026-12-29
+  cost_model: free

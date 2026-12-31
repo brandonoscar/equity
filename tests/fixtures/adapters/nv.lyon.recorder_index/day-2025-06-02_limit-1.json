@@ -1,0 +1,492 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 59,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor/Party 1": {
+     "count": 0,
+     "values": []
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:35 PM"
+     ]
+    }
+   },
+   "desc": "DECLARATION OF VALUE",
+   "docid": "DOC273S4335",
+   "number": "DV-695291",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER D9C9C9 LLC",
+      "TESTOWNER 794F87 INC"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 7B4BFB",
+      "TESTOWNER 90A1FF",
+      "TESTOWNER E4FA93"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:35 PM"
+     ]
+    }
+   },
+   "desc": "DEED OF TRUST",
+   "docid": "DOC273S4337",
+   "number": "695292",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 7B4BFB",
+      "TESTOWNER 90A1FF",
+      "TESTOWNER E4FA93"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 30EDE1 LLC"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:35 PM"
+     ]
+    }
+   },
+   "desc": "DEED",
+   "docid": "DOC273S4336",
+   "number": "695291",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER D7596E",
+      "TESTOWNER E44BEA"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER D7596E"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:16 PM"
+     ]
+    }
+   },
+   "desc": "SUB/TR & RECON.",
+   "docid": "DOC273S4330",
+   "number": "695290",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "DEED OF TRUST",
+     "number": "670058",
+     "recorded": "05/22/2023"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor/Party 1": {
+     "count": 3,
+     "values": [
+      "TESTOWNER DAA4A7",
+      "TESTOWNER FF9F0D",
+      "TESTOWNER C304D0"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:34 PM"
+     ]
+    }
+   },
+   "desc": "HOMESTEAD",
+   "docid": "DOC273S4312",
+   "number": "695283",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 1FE313"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 4D4189"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:34 PM"
+     ]
+    }
+   },
+   "desc": "REVOC/BENE DEED",
+   "docid": "DOC273S4309",
+   "number": "695281",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER DEB584",
+      "TESTOWNER DF7B1F"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 0,
+     "values": []
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:48 PM"
+     ]
+    }
+   },
+   "desc": "RECONVEYANCE",
+   "docid": "DOC273S4284",
+   "number": "695271",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 9DD9C3"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 3AE800"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:44 PM"
+     ]
+    }
+   },
+   "desc": "NOTICE/TR/SALE",
+   "docid": "DOC273S4283",
+   "number": "695270",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER C076D4"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 258ED8"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:15 PM"
+     ]
+    }
+   },
+   "desc": "AFF/DEATH",
+   "docid": "DOC273S4276",
+   "number": "695269",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER F4FD9B CORP"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER EEFFB9"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:56 AM"
+     ]
+    }
+   },
+   "desc": "FIXTURE FILING",
+   "docid": "DOC273S4265",
+   "number": "695265",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER E99CC4 LLC"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 670CD2"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:30 AM"
+     ]
+    }
+   },
+   "desc": "REL/DEFER/LIEN",
+   "docid": "DOC273S4264",
+   "number": "695264",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 6B4DAF"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 75EC79"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:44 AM"
+     ]
+    }
+   },
+   "desc": "ORDER",
+   "docid": "DOC273S4258",
+   "number": "695262",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 13BE85 LLC"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 08:18 AM"
+     ]
+    }
+   },
+   "desc": "REAL PROP NOTICE/COPY",
+   "docid": "DOC273S4240",
+   "number": "695255",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 428477"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 957B7D INC"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 08:04 AM"
+     ]
+    }
+   },
+   "desc": "RESC/DEFAULT",
+   "docid": "DOC273S4237",
+   "number": "695252",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH197S2",
+ "total": 59
+}

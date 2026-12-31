@@ -1,0 +1,231 @@
+{
+ "layer": "https://services3.arcgis.com/zlwh2vfgpx3iW3YR/arcgis/rest/services/Parcel_Sales/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "PARCEL_NUMBER": "08170207030",
+   "date_of_sale": 1628035200000,
+   "document_number": "A02711212",
+   "gross_selling_price": 167000,
+   "sale_type": "TRD",
+   "valid_sale_flag": "N"
+  },
+  {
+   "OBJECTID": 2,
+   "PARCEL_NUMBER": "08170205020",
+   "date_of_sale": 1657065600000,
+   "document_number": "A02752110",
+   "gross_selling_price": 133000,
+   "sale_type": "WD",
+   "valid_sale_flag": "Y"
+  },
+  {
+   "OBJECTID": 3,
+   "PARCEL_NUMBER": "08170205009",
+   "date_of_sale": 1668556800000,
+   "document_number": "A02767944",
+   "gross_selling_price": 150000,
+   "sale_type": "WD",
+   "valid_sale_flag": "Y"
+  },
+  {
+   "OBJECTID": 4,
+   "PARCEL_NUMBER": "08170204050",
+   "date_of_sale": 1638921600000,
+   "document_number": "A02729210",
+   "gross_selling_price": 110000,
+   "sale_type": "ADM",
+   "valid_sale_flag": "N"
+  },
+  {
+   "OBJECTID": 5,
+   "PARCEL_NUMBER": "08170204020",
+   "date_of_sale": 1764806400000,
+   "document_number": "A02868179",
+   "gross_selling_price": 253000,
+   "sale_type": "WD",
+   "valid_sale_flag": "Y"
+  },
+  {
+   "OBJECTID": 6,
+   "PARCEL_NUMBER": "08170203025",
+   "date_of_sale": 1626307200000,
+   "document_number": "A02710625",
+   "gross_selling_price": 80500,
+   "sale_type": "WD",
+   "valid_sale_flag": "Y"
+  },
+  {
+   "OBJECTID": 7,
+   "PARCEL_NUMBER": "08170203015",
+   "date_of_sale": 1635292800000,
+   "document_number": "A02725092",
+   "gross_selling_price": 145500,
+   "sale_type": "WD",
+   "valid_sale_flag": "Y"
+  },
+  {
+   "OBJECTID": 8,
+   "PARCEL_NUMBER": "08170203013",
+   "date_of_sale": 1630368000000,
+   "document_number": "A02715687",
+   "gross_selling_price": 129900,
+   "sale_type": "WD",
+   "valid_sale_flag": "Y"
+  },
+  {
+   "OBJECTID": 9,
+   "PARCEL_NUMBER": "08170201008",
+   "date_of_sale": 1672963200000,
+   "document_number": "A02770550",
+   "gross_selling_price": 135000,
+   "sale_type": "WD",
+   "valid_sale_flag": "Y"
+  },
+  {
+   "OBJECTID": 10,
+   "PARCEL_NUMBER": "08170121030",
+   "date_of_sale": 1750636800000,
+   "document_number": "A02852721",
+   "gross_selling_price": 84900,
+   "sale_type": "TRD",
+   "valid_sale_flag": "Y"
+  },
+  {
+   "OBJECTID": 11,
+   "PARCEL_NUMBER": "08170119005",
+   "date_of_sale": 1668729600000,
+   "document_number": "A02766612",
+   "gross_selling_price": 36000,
+   "sale_type": "WD",
+   "valid_sale_flag": "Y"
+  },
+  {
+   "OBJECTID": 12,
+   "PARCEL_NUMBER": "08170118091",
+   "date_of_sale": 1754006400000,
+   "document_number": "A02855691",
+   "gross_selling_price": 120000,
+   "sale_type": "WD",
+   "valid_sale_flag": "Y"
+  },
+  {
+   "OBJECTID": 13,
+   "PARCEL_NUMBER": "08170118018",
+   "date_of_sale": 1760659200000,
+   "document_number": "A02864105",
+   "gross_selling_price": 28000,
+   "sale_type": "LWD",
+   "valid_sale_flag": "Y"
+  },
+  {
+   "OBJECTID": 14,
+   "PARCEL_NUMBER": "08170117082",
+   "date_of_sale": 1711584000000,
+   "document_number": "A02809607",
+   "gross_selling_price": 47500,
+   "sale_type": "WD",
+   "valid_sale_flag": "N"
+  },
+  {
+   "OBJECTID": 15,
+   "PARCEL_NUMBER": "08170116097",
+   "date_of_sale": 1777248000000,
+   "document_number": "A02882102",
+   "gross_selling_price": 99000,
+   "sale_type": "WD",
+   "valid_sale_flag": "N"
+  },
+  {
+   "OBJECTID": 16,
+   "PARCEL_NUMBER": "08170116044",
+   "date_of_sale": 1638748800000,
+   "document_number": "A02728778",
+   "gross_selling_price": 145000,
+   "sale_type": "WD",
+   "valid_sale_flag": "Y"
+  },
+  {
+   "OBJECTID": 17,
+   "PARCEL_NUMBER": "09050306013",
+   "date_of_sale": 1750204800000,
+   "document_number": "A02852308",
+   "gross_selling_price": 386000,
+   "sale_type": "WD",
+   "valid_sale_flag": "Y"
+  },
+  {
+   "OBJECTID": 18,
+   "PARCEL_NUMBER": "08170115036",
+   "date_of_sale": 1629676800000,
+   "document_number": "A02714039",
+   "gross_selling_price": 20000,
+   "sale_type": "TRD",
+   "valid_sale_flag": "Y"
+  },
+  {
+   "OBJECTID": 19,
+   "PARCEL_NUMBER": "09050305018",
+   "date_of_sale": 1644364800000,
+   "document_number": "A02736926",
+   "gross_selling_price": 100000,
+   "sale_type": "WD",
+   "valid_sale_flag": "Y"
+  },
+  {
+   "OBJECTID": 20,
+   "PARCEL_NUMBER": "08170115031",
+   "date_of_sale": 1689292800000,
+   "document_number": "A02786707",
+   "gross_selling_price": 1369000,
+   "sale_type": "WD",
+   "valid_sale_flag": "Y"
+  },
+  {
+   "OBJECTID": 21,
+   "PARCEL_NUMBER": "14330101031",
+   "date_of_sale": 1684886400000,
+   "document_number": "A02784220",
+   "gross_selling_price": 411000,
+   "sale_type": "WD",
+   "valid_sale_flag": "Y"
+  },
+  {
+   "OBJECTID": 22,
+   "PARCEL_NUMBER": "10300201001",
+   "date_of_sale": 1708905600000,
+   "document_number": "A02806248",
+   "gross_selling_price": 237000,
+   "sale_type": "WD",
+   "valid_sale_flag": "Y"
+  },
+  {
+   "OBJECTID": 23,
+   "PARCEL_NUMBER": "09050305015",
+   "date_of_sale": 1686787200000,
+   "document_number": "A02784103",
+   "gross_selling_price": 779264,
+   "sale_type": "WD",
+   "valid_sale_flag": "Y"
+  },
+  {
+   "OBJECTID": 24,
+   "PARCEL_NUMBER": "09050302010",
+   "date_of_sale": 1652227200000,
+   "document_number": "A02746787",
+   "gross_selling_price": 265000,
+   "sale_type": "WD",
+   "valid_sale_flag": "Y"
+  },
+  {
+   "OBJECTID": 25,
+   "PARCEL_NUMBER": "09050301017",
+   "date_of_sale": 1717977600000,
+   "document_number": "A02816741",
+   "gross_selling_price": 329900,
+   "sale_type": "WD",
+   "valid_sale_flag": "Y"
+  }
+ ],
+ "where": "OBJECTID >= 1 AND OBJECTID < 10001"
+}

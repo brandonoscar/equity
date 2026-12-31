@@ -1,0 +1,30 @@
+source_id: la.caddo.parcels
+state: LA
+# Caddo Parish (Shreveport), LA: the parish assessor's roll by parcel, on the map the area planning
+# agency (Northwest Louisiana Council of Governments, NLCOG) publishes as 'Caddo Parish Adjudicated
+# Properties'. It holds every parcel, not the adjudicated ones alone: 139,675 rows on 2026-12-28,
+# 1,016 without a parcel number (left out). Owner, mailing address, property address,
+# homestead and assessed land and building values. The owner list for
+# la.shreveport.adjudicated_property, which uses the same geographic numbers.
+layer_url: https://utility.arcgis.com/usrsvcs/servers/692face8622f457f81e25890d5bea246/rest/services/Assessor_Data/Caddo_Parish_Adjudicated_Properties/MapServer/0
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000             # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "017"}
+mail_form: line_city_state_zip
+fields:
+  parcel_id: GEOG_NUMBER
+  owner1: OWNER             # 'Last, First M. & Spouse', mixed case; several heirs share one text
+  mail_full: MAIL_ADDRESS   # '1 MAIN ST SHREVEPORT LA 71101', no commas
+  situs_line1: PROP_ADDRESS
+  situs_state: {const: LA}
+  homestead: HOMESTEAD      # Yes / No
+  tax_year: {as_retrieved: true}   # the flag is kept with the day it was read
+value_basis: "LAND_VALUE / IMPROVED_VALUE (assessed) are present but the layer names no tax year, so no values are mapped. The homestead flag is recorded as read on the retrieval date."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=692face8622f457f81e25890d5bea246
+  summary: "ArcGIS Online item 'Caddo Parish Adjudicated Properties' (owner kevinreeves_NLCOG, Northwest Louisiana Council of Governments), shared with everyone; no licence text or use restriction on the item or the service (read 2026-12-28). Free REST, no login."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

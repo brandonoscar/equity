@@ -27,6 +27,10 @@ a day that reaches 10000 is marked search_capped. A document cites others by boo
 not number, so a document's key is its book kind, book and page (RBK-1934-982: the Record
 Book, the kind the citations name); kinds kept in another book (plats) take that book's
 prefix from the config's book_codes. The instrument number stays the document's number.
+Orange County NC leaves the citation fields empty and prints the book and page as the whole
+description; its config names the pattern (legal_citation). Once in 3,651 Orange days
+(2020-07-16, loaded 2026-12-23) the page held 2 rows of another day instead of the 252 counted;
+asked again, all 252 came.
 """
 
 from __future__ import annotations
@@ -98,6 +102,14 @@ def parse_page(text: str) -> list[dict[str, Any]] | None:
     return rows
 
 
+def cite_from_legal(rows: list[dict[str, Any]], pattern: re.Pattern[str]) -> None:
+    """Fill the empty citation of a row whose whole description names a book and page (the
+    pattern's two groups): a county that prints '6880/348' there instead of in rki/rbk/rpg."""
+    for r in rows:
+        if r["ref"] is None and r["legal"] and (m := pattern.search(r["legal"][0])):
+            r["ref"] = book_key(RECORD_BOOK, m.group(1), m.group(2))
+
+
 def merge_rows(rows: list[dict[str, Any]], book_codes: Mapping[str, str]) -> list[dict[str, Any]]:
     """Documents from the pair rows: rows with the same number are one document, its grantors
     and grantees and citations gathered in row order."""
@@ -125,12 +137,28 @@ class CcsAsp(DayIndexAdapter):
     source_id: ClassVar[str] = PLATFORM
     # Kinds kept in a book other than the Record Book, and that book's key prefix.
     book_codes: ClassVar[Mapping[str, str]] = {}
+    # A description that is a citation (book, page), where the citation fields are empty.
+    legal_citation: ClassVar[re.Pattern[str] | None] = None
 
     @property
     def search_url(self) -> str:
         return f"{self.config.base_url}application.asp"
 
     def search(self, day: date, all_pages: bool = True) -> DaySearch:
+        """The day's documents. An answer with fewer rows than its count, or with a document
+        of another day, is asked for once more; another day's document twice is refused, and
+        an answer still short is marked search_rows_missing."""
+        when = day.strftime("%m/%d/%Y")
+        for _ in range(2):
+            found = self._search(day, all_pages)
+            other_day = any(d["filed"] and d["filed"] != when for d in found.docs)
+            if not other_day and (found.read >= found.total or not all_pages):
+                break
+        if other_day:
+            raise SearchRefused(f"{self.source_id}: the answer to {day} lists another day")
+        return found
+
+    def _search(self, day: date, all_pages: bool) -> DaySearch:
         service = f"{self.config.base_url}SearchService.asp?"
         when = day.strftime("%m/%d/%Y")
         query = {
@@ -159,6 +187,8 @@ class CcsAsp(DayIndexAdapter):
             if part is None:
                 raise SearchRefused(f"{self.source_id}: page {n} of {day} is not a results page")
             rows.extend(part)
+        if self.legal_citation is not None:
+            cite_from_legal(rows, self.legal_citation)
         docs = merge_rows(rows, self.book_codes)
         return DaySearch(total=total, unit="party rows", read=len(rows),
                          cap=ANSWER_CAP, pages=pages, docs=docs)  # fmt: skip
@@ -171,6 +201,8 @@ def ccs_asp_adapters() -> tuple[type[DayIndexAdapter], ...]:
         cfg = load_config(d)
         books = {str(k): str(v) for k, v in (d.get("book_codes") or {}).items()}
         name = "CcsAsp_" + cfg.source_id.replace(".", "_")
-        attrs = {"source_id": cfg.source_id, "config": cfg, "book_codes": books}
+        cite = d.get("legal_citation")
+        attrs = {"source_id": cfg.source_id, "config": cfg, "book_codes": books,
+                 "legal_citation": re.compile(str(cite)) if cite else None}  # fmt: skip
         out.append(type(name, (CcsAsp,), attrs))
     return tuple(out)

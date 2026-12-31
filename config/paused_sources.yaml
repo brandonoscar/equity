@@ -100,6 +100,11 @@ pauses:
     published: "the licence of the Muncie Land Bank's layer"
     sure: high
     checked_on: 2026-12-28
+  - sources: [in.delaware.tax_sale_results_2025, in.delaware.tax_sale_history]
+    says: "earlier editions of the same compilation; these two layers print no licence of their own"
+    published: "the licence of the Muncie Land Bank's 2026 layer"
+    sure: medium
+    checked_on: 2026-12-28
   # Owner, 2026-12-28: pause both. Replaces the owner's approval of 2026-12-09.
   - sources: [ut.utah.delinquent_taxes, ut.utah.recorder_index]
     says: "copying is allowed for personal or informational use, which may not cover a business"
@@ -243,5 +248,26 @@ pauses:
     says: "the site refused one of two requests (HTTP 403); the Columbus site, of the same vendor
       and also behind Cloudflare, answers with a challenge"
     published: "the answers to two requests for robots.txt"
+    sure: medium
+    checked_on: 2026-12-28
+
+  # Found on 2026-12-28 and 2026-12-29 by reading the sites no one had checked.
+  # The quote saved in this source's config stops in the middle of the licence's name.
+  - sources: [ut.iron.recorder_index]
+    says: "noncommercial use only (Creative Commons Attribution-NonCommercial 4.0)"
+    published: "the licence on the front page of Iron County's recorder search"
+    sure: high
+    checked_on: 2026-12-30
+  # Public and free when the config was written; the publisher has since closed the layer.
+  - sources: [tx.harris.tax_judgments]
+    says: "the publisher closed the layer to the public: it now asks for a sign-in token"
+    published: "the answer of the map layer itself"
+    sure: high
+    checked_on: 2026-12-30
+  # The feed itself still answers some requests and drops others. A challenge is a stop (owner's
+  # rulings of 2026-12-17). The other courts' feeds showed none.
+  - sources: [us.paed.rss]
+    says: "the court site's front page answers a script with a bot challenge"
+    published: "the answer to a request for the site's front page"
     sure: medium
     checked_on: 2026-12-28

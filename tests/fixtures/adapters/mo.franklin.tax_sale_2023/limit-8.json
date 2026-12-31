@@ -1,0 +1,62 @@
+{
+ "layer": "https://services7.arcgis.com/HM4C7tGF5KT34U6h/arcgis/rest/services/2023_TAX_SALE_PARCELS/FeatureServer/0",
+ "rows": [
+  {
+   "FID": 1,
+   "Owner1": "TESTOWNER 27A022",
+   "Owner2": " ",
+   "PID_1": "03-1-02.0-3-001-032.000",
+   "Total_Due": 5076.75
+  },
+  {
+   "FID": 2,
+   "Owner1": "TESTOWNER 27A022",
+   "Owner2": " ",
+   "PID_1": "03-1-02.0-4-001-040.000",
+   "Total_Due": 224.78
+  },
+  {
+   "FID": 3,
+   "Owner1": "TESTOWNER AB55AF",
+   "Owner2": " ",
+   "PID_1": "03-1-02.0-4-002-102.000",
+   "Total_Due": 3371.24
+  },
+  {
+   "FID": 4,
+   "Owner1": "TESTOWNER 42DAEB",
+   "Owner2": " ",
+   "PID_1": "04-7-35.0-4-002-007.000",
+   "Total_Due": 4191.17
+  },
+  {
+   "FID": 5,
+   "Owner1": "TESTOWNER 084727",
+   "Owner2": " ",
+   "PID_1": "04-7-36.0-2-005-147.000",
+   "Total_Due": 1135.28
+  },
+  {
+   "FID": 6,
+   "Owner1": "TESTOWNER BCBFE0",
+   "Owner2": "TESTOWNER FC85FC",
+   "PID_1": "04-7-36.0-2-006-116.000",
+   "Total_Due": 4198.99
+  },
+  {
+   "FID": 7,
+   "Owner1": "TESTOWNER 14A981",
+   "Owner2": " ",
+   "PID_1": "04-7-36.0-2-004-010.100",
+   "Total_Due": 558.77
+  },
+  {
+   "FID": 8,
+   "Owner1": "TESTOWNER 2DC1F7",
+   "Owner2": "TESTOWNER 5F8BA5",
+   "PID_1": "04-7-36.0-2-008-171.000",
+   "Total_Due": 945.76
+  }
+ ],
+ "where": "(Total_Due > 0)"
+}

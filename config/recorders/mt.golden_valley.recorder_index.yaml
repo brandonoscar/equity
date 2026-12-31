@@ -1,0 +1,90 @@
+# Golden Valley County, MT: county Clerk and Recorder index on mtcounty.com Document Search (https://webx.mtcounty.com/bmsrdl.php?customer_id=410). Read by the generic adapter
+# src/equity/adapters/mtcounty_webx.py (platform: mtcounty_webx).
+#
+# Drafted on 2026-12-23 from the document types of 17 sampled recording months, 2016-12 to 2026-11 (556 rows; the site lists no types); types not yet seen load as OTHER.
+# Codes also in mt.lincoln.recorder_index or mt.liberty.recorder_index keep their mapping (LIEN keeps
+# mt.valley.recorder_index's OTHER); new codes load as OTHER unless the abbreviation plainly names
+# the same instrument as a mapped code.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction: the list's Grantor column is the grantor side, Grantee the grantee side;
+#    in the sampled rows D OF TRUST and MORTGAGE run from people to organizations
+#    (borrower/lender) and SATISFACTI and SAT OF MOR mostly from organizations; releases keep
+#    other/other roles;
+#  - MT: judgment liens are docketed with the clerk of district court (MCA 25-9-301), not
+#    recorded here; no judgment_filings.yaml entry.
+#  - new codes mapped as plainly named: D OF TRUST (deed of trust), EASEMENTS (easement),
+#    MOD OF MOR (modification of mortgage), PA GENERAL (power of attorney), PART RELEA (partial
+#    release), SAT OF MOR and SATISFACTI (satisfaction, ref releases), LIEN REL and LIEN RELEA
+#    (release of lien, no ref, as Liberty's REL FED LI).
+#  - new codes left OTHER until their documents are read: B-FILE, BOARD MINU, CONTRACT B,
+#    DECL OF HO (declaration of homestead?), ELECTION, MISC, MISCELLANE, PA (no legal on most
+#    rows; power of attorney?), SUBSTITUTI (substitution of trustee?), TA, TAX REDP,
+#    TERMINATIO (termination of joint tenancy?), UCC. LIEN stays OTHER (which lien needs the
+#    documents), as Lincoln's LIENS does.
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization): MIL DISC (military discharge), PA HEALTH
+#    (health care power of attorney), and B-CERT and D - CERT, read as birth and death
+#    certificates (one person a side, no legal description; Montana clerks and recorders are
+#    local registrars): confirm.
+platform: mtcounty_webx
+source_id: mt.golden_valley.recorder_index
+name: "Golden Valley County MT recorder index (mtcounty.com Document Search)"
+state: MT
+county_name: Golden Valley
+county_fips: "30037"
+base_url: https://webx.mtcounty.com/
+# The county's account on the shared host: bmsrdl.php?customer_id=410.
+customer_id: "410"
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://webx.mtcounty.com/bmsrdl.php?customer_id=410&current_app=doc&header_text=Document%20Search&body_include=doc_search_form
+  summary: "Golden Valley County's Document Search on webx.mtcounty.com shows no disclaimer or terms, no login, no fee text and no CAPTCHA; the only notice is a copyright footer (owner ruling 2026-12-15: a bare copyright footer is not a bar). robots.txt is 404 (RFC 9309: no restrictions). The same host and app as mt.lincoln.recorder_index; the county was found by its customer number on the host (2026-12-22) and answered on 2026-12-23 after timing out the day before. Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "(No disclaimer or terms page: the Document Search form opens directly. The footer reads \"© Copyright 2026. All Rights Reserved.\")"
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-09: informational-use terms are not a bar when nothing forbids automation"
+codes:
+  "AFF OF PUB": {name: "AFF OF PUB", doc_type: OTHER, grantors: other, grantees: other}
+  "APPOINT": {name: "APPOINT", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "B-FILE": {name: "B-FILE", doc_type: OTHER, grantors: other, grantees: other}
+  "BOARD MINU": {name: "BOARD MINU", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTRACT B": {name: "CONTRACT B", doc_type: OTHER, grantors: other, grantees: other}
+  "COS": {name: "COS", doc_type: OTHER, grantors: other, grantees: other}
+  "D OF TRUST": {name: "D OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "DECL OF HO": {name: "DECL OF HO", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "EASEMENTS": {name: "EASEMENTS", doc_type: EASEMENT, grantors: other, grantees: other}
+  "ELECTION": {name: "ELECTION", doc_type: OTHER, grantors: other, grantees: other}
+  "FULL RECON": {name: "FULL RECON", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN REL": {name: "LIEN REL", doc_type: RELEASE, grantors: other, grantees: other}
+  "LIEN RELEA": {name: "LIEN RELEA", doc_type: RELEASE, grantors: other, grantees: other}
+  "LIS PENDEN": {name: "LIS PENDEN", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "MISC": {name: "MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "MISCELLANE": {name: "MISCELLANE", doc_type: OTHER, grantors: other, grantees: other}
+  "MOD OF MOR": {name: "MOD OF MOR", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "PA": {name: "PA", doc_type: OTHER, grantors: other, grantees: other}
+  "PA GENERAL": {name: "PA GENERAL", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "PART RELEA": {name: "PART RELEA", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "SAT OF MOR": {name: "SAT OF MOR", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "SATISFACTI": {name: "SATISFACTI", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "SUBSTITUTI": {name: "SUBSTITUTI", doc_type: OTHER, grantors: other, grantees: other}
+  "TA": {name: "TA", doc_type: OTHER, grantors: other, grantees: other}
+  "TAX REDP": {name: "TAX REDP", doc_type: OTHER, grantors: other, grantees: other}
+  "TERMINATIO": {name: "TERMINATIO", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC": {name: "UCC", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "B-CERT": "B-CERT"
+  "D - CERT": "D - CERT"
+  "MIL DISC": "MIL DISC"
+  "PA HEALTH": "PA HEALTH"
