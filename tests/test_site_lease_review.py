@@ -72,21 +72,30 @@ def test_a_take_whose_answer_is_lost_leaves_no_lease() -> None:
     acquire(make_store(bucket), NEBRASKA, "two", clock)
 
 
-def test_a_take_that_never_arrived_leaves_the_site_to_others() -> None:
-    bucket, clock = Bucket(), Clock()
+@pytest.mark.parametrize("taken", [True, False], ids=["another loader took it", "nobody did"])
+def test_a_take_that_never_arrived_leaves_the_site_to_others(taken: bool) -> None:
+    bucket, clock, tries = Bucket(), Clock(), [0]
     store = make_store(bucket)
 
     def cut(method: str, url: str, data: lake_sync.Body, headers: dict[str, str]) -> bytes:
         if headers.get("x-upsert") == "false":
-            acquire(make_store(bucket), NEBRASKA, "two", clock)  # at that very moment
+            tries[0] += 1
+            if taken and tries[0] == 1:
+                acquire(make_store(bucket), NEBRASKA, "two", clock)  # at that very moment
             raise OSError("connection reset")
         return bucket(method, url, data, headers)
 
     store.transport = cut
-    with pytest.raises(OSError, match="reset"):
-        acquire(store, NEBRASKA, "one", clock)
-    with pytest.raises(LockedError, match="two"):
+    if taken:  # busy, not a fault: the build is tried again
+        with pytest.raises(LockedError, match="taken by another loader"):
+            acquire(store, NEBRASKA, "one", clock)
+        with pytest.raises(LockedError, match="two"):
+            acquire(make_store(bucket), NEBRASKA, "three", clock)
+    else:
+        with pytest.raises(OSError, match="reset"):
+            acquire(store, NEBRASKA, "one", clock)
         acquire(make_store(bucket), NEBRASKA, "three", clock)
+    assert tries[0] == 3
 
 
 def test_a_load_is_stopped_in_time_while_storage_hangs(monkeypatch: pytest.MonkeyPatch) -> None:

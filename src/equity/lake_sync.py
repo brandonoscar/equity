@@ -82,10 +82,13 @@ FAILED = "_refresh_failed.json"
 # The lock this folder's loader holds on its source (equity.source_lock), so each push of a
 # --watch, and the last push after it, is known to be the same loader's.
 LOCK = "_lock.json"
+# The lock it was asking storage for: a loader stopped before the answer finds out here whether
+# it got it.
+ASKED = "_lock_asked.json"
 # The stored state this copy was last level with (note_level). While storage still holds that
 # state, whatever changed here since was done to it on purpose, and may be stored.
 BASE = "_base.json"
-LOCAL_ONLY = (PULLED, START_FAILED, UNACCEPTED, LOCK, BASE)
+LOCAL_ONLY = (PULLED, START_FAILED, UNACCEPTED, LOCK, ASKED, BASE)
 PLAN = "_plan.json"
 COUNTS = "_counts.json"
 REFRESHED = "_refreshed.json"
@@ -207,6 +210,10 @@ class Store:
                        {"Content-Type": "application/json"})  # fmt: skip
 
 
+# Seconds the last push of a load waits before it asks again for a source another loader holds.
+LOCK_WAITS = (15.0, 45.0, 120.0)
+
+
 class LockedError(RuntimeError):
     """Another loader holds the source."""
 
@@ -237,9 +244,24 @@ class Guard:
         if self.checked and (now - self.checked).total_seconds() < source_lock.RECHECK:
             return
         note = self.src / LOCK
+        asked = self.src / ASKED
+        # The last loader here may have been stopped before it could note a lock it did get.
+        if asked.exists():
+            ours = asked.read_text()
+            last = source_lock.current(self.store, self.src.name)
+            if last and last.token == json.loads(ours)["token"]:
+                write_whole(note, ours)
         mine = source_lock.Lock(**json.loads(note.read_text())) if note.exists() else None
-        lock = source_lock.keep(self.store, self.src.name, self.holder, mine)
+        try:
+            lock = source_lock.keep(
+                self.store, self.src.name, self.holder, mine,
+                lambda k: write_whole(asked, k.dump().decode()),
+            )  # fmt: skip
+        except LockedError:
+            asked.unlink(missing_ok=True)
+            raise
         write_whole(note, lock.dump().decode())
+        asked.unlink(missing_ok=True)
         self.checked = now
 
     def release(self) -> None:
@@ -262,6 +284,7 @@ class PushReport:
     # Storage has finished parts this copy lacks: no stored part of the source was replaced.
     behind: dict[str, list[str]] = field(default_factory=dict)
     locked: list[str] = field(default_factory=list)  # another loader holds these: not stored
+    refused: list[str] = field(default_factory=list)  # the names of those sources
 
 
 def _same(path: Path, size: int, stored: tuple[int, str | None] | None) -> bool:
@@ -707,6 +730,7 @@ def push(
                     _SourcePush(store, src, mirror, guard, done, remote, sent).run()
             except LockedError as exc:
                 done.locked.append(str(exc))
+                done.refused.append(src.name)
                 return done
             except BehindError as exc:
                 done.behind[src.name] = exc.names
@@ -731,6 +755,7 @@ def push(
             report.deleted.extend(done.deleted)
             report.behind |= done.behind
             report.locked.extend(done.locked)
+            report.refused.extend(done.refused)
     for src in held:
         _store_failure(store, src)
     if prune_finished:
@@ -1492,8 +1517,14 @@ def main(argv: list[str]) -> int:
     lake = Path(args.lake)
     holder = None
     if os.environ.get("LAKE_LOCKS") == "1":
+        from equity.source_lock import github_holder
+
         run = os.environ.get("GITHUB_RUN_ID")
-        holder = f"GitHub run {run}" if run else f"a load on {socket.gethostname()}"
+        holder = (
+            github_holder(os.environ.get("GITHUB_WORKFLOW", "?"), run,
+                          os.environ.get("GITHUB_RUN_ATTEMPT", "1"))
+            if run else f"a load on {socket.gethostname()}"
+        )  # fmt: skip
     if args.cmd == "pull-parts":
         print(f"pulled {pull_parts(store, lake, args.sources, args.tables)} parquet files")
         return 0
@@ -1513,8 +1544,14 @@ def main(argv: list[str]) -> int:
     if args.cmd == "pull-state":
         print(f"pulled {pull_state(store, lake, only)} state files")
         return 0
+    waits = [] if args.watch else list(LOCK_WAITS)  # a watch looks again by itself
+    asked, behind, held = only, dict[str, list[str]](), set[str]()  # over every try of a push
     while True:
+        if args.watch:
+            behind.clear()
         r = push(store, lake, args.prune_finished, only, args.mirror, holder, bool(args.watch))
+        behind |= r.behind
+        held.update(r.held)
         print(f"uploaded {r.uploaded}, unchanged {r.unchanged}, too big {len(r.too_big)}, "
               f"pruned {r.pruned}, deleted {len(r.deleted)}", flush=True)  # fmt: skip
         for name in r.too_big:
@@ -1526,24 +1563,35 @@ def main(argv: list[str]) -> int:
                   flush=True)  # fmt: skip
         if r.held:
             print(f"refresh not accepted, stored build kept: {' '.join(r.held)}", flush=True)
+        if r.refused and waits:  # the other loader may only be adding a file: try those again
+            for why in r.locked:
+                print(f"waiting: {why}", flush=True)
+            only = frozenset(r.refused)
+            store.sleep(waits.pop(0))
+            continue
         for why in r.locked:
             print(f"not stored: {why}", flush=True)
         # One source that another loader took further meanwhile: storage keeps its parts, and the
         # next run starts from them. More than one, or nothing else stored, is a fault of this run.
-        others = {s for s in only or () if (lake / s).is_dir()} - r.behind.keys() - {*r.held}
+        others = {s for s in asked or () if (lake / s).is_dir()}
+        others -= behind.keys() | held | {*r.refused}
         skipped = set[str]()
-        if args.mirror and len(r.behind) == 1 and others:
-            name = min(r.behind)
+        if args.mirror and len(behind) == 1 and others:
+            name = min(behind)
             print(f"::warning::{name}: skipped, another loader stored more of it meanwhile; "
                   "the next run starts from what is stored", flush=True)  # fmt: skip
             skipped = {name}
-            r.behind.clear()
+            behind.clear()
         if args.mirror:
-            count_overtaken(store, others - r.behind.keys(), skipped)
+            count_overtaken(store, others, skipped)
         if not args.watch:
-            return 3 if r.behind else 1 if r.locked else 0
+            return 3 if behind else 1 if r.locked else 0
         time.sleep(args.watch)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1:]))
+    # Not this copy's main: source_lock imports equity.lake_sync, and its LockedError must be the
+    # one that push catches.
+    from equity.lake_sync import main as command
+
+    raise SystemExit(command(sys.argv[1:]))
