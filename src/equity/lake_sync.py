@@ -745,6 +745,8 @@ class _SourcePush:
     # shared by the push: {file storage holds as it is here: when it was written}
     sent: dict[Path, int]
     whole: bool = False  # whether this copy replaces all of the source
+    # the markers beside the state when this push began, with their tags
+    began: dict[str, tuple[int, str]] = field(default_factory=dict)
     looked: float = 0.0  # when _not_overtaken last asked storage
 
     def run(self) -> None:
@@ -762,6 +764,7 @@ class _SourcePush:
         if self.guard and (whole or changed or self._state_differs(state, top, parts)):
             self.guard.hold()
             top, parts = self._listing()  # another loader may have stored something since
+        self.began = dict(parts)
         tag = top[BUNDLE][1] if BUNDLE in top else None
         numbers = {part_of(p.name) for p in changed if p.suffix == ".parquet"}
         stale, stored = self._make_room(copy, whole, tag, parts, numbers)
@@ -773,7 +776,8 @@ class _SourcePush:
         elif left_over := self._left_over(stored, parts, numbers, []):
             self._delete_markers(left_over, parts)
         changed, left_out = self._store_data(changed, state, stored)
-        self._settle(changed, stored.tag)
+        for number in self._settle(changed, stored):
+            state.pop(f"{PARTS}{number}.json", None)
         if whole or left_out:
             self._not_overtaken(state, stored.tag, changed)
         if whole:  # the data is stored, the state that names it is not yet
@@ -806,7 +810,7 @@ class _SourcePush:
                 size, md5 = top.get(p.name, (-1, ""))
                 self._upload(p, (size, md5) if size >= 0 else None)
         if changed:
-            self._settle(changed, stored.tag, state)
+            self._settle(changed, stored, state)
         if state:
             self._store_state(state, stored.tag, changed)
         if whole:
@@ -855,10 +859,9 @@ class _SourcePush:
                 now = self._top().get(BUNDLE)
                 if now is not None and now[1] != stored.tag:
                     theirs = json.loads(self.store.download(f"{self.src.name}/{BUNDLE}"))
-            number, name = part_of(p.name), f"{PARTS}{part_of(p.name)}.json"
-            if theirs is not None and p.parent.parent == self.src and number not in begun and (
-                    theirs.get(PLAN) != state.get(PLAN)
-                    or (name in theirs and theirs[name] != stored.files.get(name))):  # fmt: skip
+            number = part_of(p.name)
+            if (theirs is not None and p.parent.parent == self.src and number not in begun
+                    and self._taken(number, theirs, state.get(PLAN), stored)):  # fmt: skip
                 continue
             self._upload(p)
             begun.add(number)
@@ -872,6 +875,17 @@ class _SourcePush:
         return [p for d in self.remote if d.parent == self.src and d.is_dir()
                 for p in d.iterdir() if part_of(p.name) in touched and p in self.sent]  # fmt: skip
 
+    def _taken(self, number: str, theirs: dict[str, str], plan: str | None, was: Stored) -> bool:
+        """Whether the state another push stored meanwhile (`theirs`) gives this part to another
+        day than the plan here, or names a fetch of it that was not stored when we began."""
+        name = f"{PARTS}{number}.json"
+        i = int(number) if number.isdigit() else 0
+        ours, now = (_json(text) or [] for text in (plan, theirs.get(PLAN)))
+        if ours[i : i + 1] and now[i : i + 1] and ours[i] != now[i]:
+            return True
+        return (name in theirs and theirs[name] != was.files.get(name)
+                and not _same_text(theirs[name], self.began.get(name[len(PARTS) :])))  # fmt: skip
+
     def _overtaken(self, tag: str | None) -> bool:
         """Whether another push has stored its state since this one looked. Two first loads (no
         tag) may each bring days of one plan, and are told apart at the end."""
@@ -884,8 +898,8 @@ class _SourcePush:
             self._give_way(state, changed)
             raise BehindError([BUNDLE])
 
-    def _settle(self, changed: list[Path], tag: str | None,
-                state: dict[str, str] | None = None) -> None:  # fmt: skip
+    def _settle(self, changed: list[Path], was: Stored,
+                state: dict[str, str] | None = None) -> set[str]:  # fmt: skip
         """Look again once the data is stored, and once more when its markers are (`state`):
         without the locks, another push may have stored its own files of the same parts meanwhile,
         and a part must not be half one fetch and half another. The parts stored from here are
@@ -893,8 +907,9 @@ class _SourcePush:
         here (a table or a chunk this fetch has no rows for) stays beside ours, for a file deleted
         while others push may be one that a stored state names. A push that writes after the last
         look is not seen: only the locks (LAKE_LOCKS=1) stop that one. A part of which no file is
-        ours any more stays theirs, once their state is stored."""
-        ours = self._ours(changed)
+        ours any more stays theirs, once their state names it. Returns the numbers of those."""
+        ours, left_out = self._ours(changed), set[str]()
+        plan = _read(self.src / PLAN)
         for _ in range(3):
             # A file that a build here has written since belongs to a later push.
             mine = [p for p in ours if p.exists()
@@ -905,10 +920,13 @@ class _SourcePush:
                 self.remote[folder] = {n: size for n, (size, _) in there.items()}
                 again += [p for p in mine if p.parent == folder
                           and not _same(p, p.stat().st_size, there.get(p.name))]  # fmt: skip
-            still = {part_of(p.name) for p in mine if p not in again}
-            if any(part_of(p.name) not in still for p in again) and self._overtaken(tag):
-                ours = [p for p in ours if part_of(p.name) in still]
-                mine, again = ([p for p in ps if part_of(p.name) in still] for ps in (mine, again))
+            lost = {part_of(p.name) for p in again} - {
+                part_of(p.name) for p in mine if p not in again}  # fmt: skip
+            if lost and self._overtaken(was.tag):
+                theirs = json.loads(self.store.download(f"{self.src.name}/{BUNDLE}"))
+                left_out |= {n for n in lost if self._taken(n, theirs, plan, was)}
+                ours, mine, again = ([p for p in ps if part_of(p.name) not in left_out]
+                                     for ps in (ours, mine, again))  # fmt: skip
             for p in again:
                 self._upload(p)
             marked = False
@@ -920,8 +938,9 @@ class _SourcePush:
                         self._upload_text(name, state[name], None)
                         marked = True
             if state is None or not (again or marked):  # before the markers one look will do
-                return
-        # Still at it: whoever stores its state first stands, and the other gives way to it.
+                break
+        # Still at it after three looks: whoever stores its state first stands.
+        return left_out
 
     def _changed(self, folder: Path) -> list[Path]:
         """The files of a folder that storage lacks or holds with other content."""
@@ -1108,7 +1127,9 @@ class _SourcePush:
         ours, plan = _json(state.get(PLAN)) or [], _json(theirs.get(PLAN)) or []
         files: dict[str, list[Path]] = {}
         for p in self._ours(changed):
-            files.setdefault(part_of(p.name), []).append(p)
+            # A file stored by an earlier try, that a build here has written since, says nothing.
+            if p in changed or p.stat().st_mtime_ns == self.sent[p]:
+                files.setdefault(part_of(p.name), []).append(p)
         now = {
             t: self.store.list_files(f"{self.src.name}/{t}/")[0]
             for t in self.store.list_dir(f"{self.src.name}/")[1]
@@ -1204,7 +1225,7 @@ def _merge(store: Store, src: Path, stored: Stored) -> int:
     longer = mine is not None and theirs is not None and theirs[: len(mine)] == mine
     # Without markers nothing says which files here are of the older refresh: all go aside.
     adds = (_json(stored.files.get(REFRESHED)) or {}).get("mode") in ("append", "extend")
-    old_files = REFRESHED in lacks and not base and not adds and any(src.glob("[!_]*/*.parquet"))
+    old_files = REFRESHED in lacks and not base and not adds and _differs(store, src)
     remade = not stored.markers and (COUNTS in lacks or old_files)
     other = remade or (PLAN in lacks and not longer)  # another build of it altogether
     if (other and not remade and not _local_markers(src)
@@ -1277,6 +1298,16 @@ def _merge(store: Store, src: Path, stored: Stored) -> int:
     _drop_lost_lock(store, src)
     note_level(src, stored)
     return written
+
+
+def _differs(store: Store, src: Path) -> bool:
+    """Whether storage holds another file by the name of any local Parquet file."""
+    for folder in sorted(src.glob("[!_]*/")):
+        stored, _ = store.list_files(f"{src.name}/{folder.name}/")
+        if any(p.name in stored and not _same(p, p.stat().st_size, stored[p.name])
+               for p in folder.glob("*.parquet")):  # fmt: skip
+            return True
+    return False
 
 
 def _not_stored(store: Store, src: Path, parts: set[str]) -> list[Path]:
