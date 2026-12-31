@@ -7,6 +7,7 @@
 #   partial   raw codes that release something else; listed so nobody adds them by mistake
 #   min_days  a payoff recorded sooner than this after a mortgage is not taken as its payoff:
 #             after a refinance the old loan's payoff is recorded days after the new loan
+#   mers_min_days  the same when only MERS (the registry) ties the two papers: a weaker tie
 sources:
   pa.dauphin.recorder_index:
     payoff: [SATP, DIS, DISC]
@@ -14,3 +15,4 @@ sources:
     # stays open on the rest). REL is any other release. TERM ends a UCC filing.
     partial: [REL MTG, REL, TERM]
     min_days: 90
+    mers_min_days: 180

@@ -12,12 +12,13 @@ import duckdb
 import pytest
 
 from equity import search_index
+from equity.claim_package import _open_mortgages_on
 from equity.forensic import priority_stack
 from equity.matching import payoff_links
-from equity.title_report import _payoff_note
+from equity.title_report import _payoff_note, _release
 
 SID = "pa.test.recorder_index"
-SPEC = {SID: {"payoff": ["SATP"], "partial": ["REL MTG"], "min_days": 90}}
+SPEC = {SID: {"payoff": ["SATP"], "partial": ["REL MTG"], "min_days": 90, "mers_min_days": 180}}
 LOT = "42999-1"
 OWNER, BANK, MERS = "TESTOWNER ALPHA", "TESTBANK ONE NA", "MERS"
 
@@ -138,7 +139,59 @@ def test_the_day_limit_is_the_configured_one(con: duckdb.DuckDBPyConnection) -> 
     payoff(con, "r1", "2021-03-31")  # 89 days
     loan(con, "m2", "2021-01-01", lot="42999-2")
     payoff(con, "r2", "2021-04-01", lot="42999-2")  # 90 days
-    assert {k: v[0] for k, v in links(con).items()} == {"m1": "recent_loan", "m2": "paid"}
+    loan(con, "m3", "2021-01-01", lender=MERS, lot="42999-3")  # a weaker tie, a longer limit
+    payoff(con, "r3", "2021-06-29", lender=MERS, lot="42999-3")  # 179 days
+    loan(con, "m4", "2021-01-01", lender=MERS, lot="42999-4")
+    payoff(con, "r4", "2021-06-30", lender=MERS, lot="42999-4")
+    assert {k: v[0] for k, v in links(con).items()} == {
+        "m1": "recent_loan", "m2": "paid", "m3": "recent_loan", "m4": "paid"}  # fmt: skip
+
+
+def test_a_doubtful_payoff_never_helps_close_a_loan(con: duckdb.DuckDBPyConnection) -> None:
+    """Two loans, one good payoff and one days after both: only one is known to be paid."""
+    loan(con, "m1", "2018-01-02")
+    loan(con, "m2", "2018-01-02")
+    payoff(con, "r1", "2018-01-12")
+    payoff(con, "r2", "2023-01-02")
+    assert {k: v[:2] for k, v in links(con).items()} == {
+        "m1": ("one_of_n", None), "m2": ("one_of_n", None)}  # fmt: skip
+    assert closed(con) == set()
+
+
+def test_a_payoff_is_not_named_when_a_doubtful_one_could_be_it(
+    con: duckdb.DuckDBPyConnection,
+) -> None:
+    loan(con, "m1", "2018-01-02")
+    payoff(con, "r1", "2018-01-12")
+    payoff(con, "r2", "2023-01-02")
+    assert links(con) == {"m1": ("paid", None, "lender")}
+
+
+def test_the_rows_travel_with_a_shared_index_and_go_with_their_source() -> None:
+    """Without payoff_links a pulled index would take the rule's references for citations."""
+    assert "payoff_links" in search_index.TABLES
+
+
+def test_a_reindexed_source_keeps_a_citation_the_rule_had_guessed(
+    con: duckdb.DuckDBPyConnection,
+) -> None:
+    class Empty:
+        def files(self, *_a: Any) -> list[str]:
+            return []
+
+        def tables(self, *_a: Any) -> set[str]:
+            return set()
+
+    loan(con, "m1", "2018-01-02")
+    payoff(con, "r1", "2023-01-02")
+    before = search_index._payoffs_mark(con)
+    links(con)
+    assert search_index._payoffs_mark(con) != before
+    search_index.index_source(con, Empty(), SID)
+    assert con.execute("SELECT count(*) FROM payoff_links").fetchone() == (0,)
+    con.execute("INSERT INTO instrument_refs VALUES (?, 'r1', 'm1', 'releases')", [SID])
+    payoff_links.apply_to_index(con, {})
+    assert closed(con) == {("m1", "r1")}
 
 
 def test_two_loans_and_two_payoffs_close_both_without_naming_which(
@@ -152,9 +205,17 @@ def test_two_loans_and_two_payoffs_close_both_without_naming_which(
     assert closed(con) == {("m1", None), ("m2", None)}
     now = {d["instrument_uid"]: d for d in priority_stack(con, LOT)["encumbrances"]}
     assert all(d["released"] for d in now.values())
-    then = priority_stack(con, LOT, as_of=date(2023, 1, 1))["encumbrances"]
-    assert [(d["released"], d["release_link"]["status"]) for d in then] == [
-        (False, "date_unknown")] * 2  # fmt: skip
+    con.execute("UPDATE payoff_links SET last_on = '2022-06-01'")  # the payoffs months apart
+    want = {"2021-01-01": (False, None, 2), "2022-03-01": (False, "date_unknown", 2),
+            "2022-06-01": (True, "released_parties", 0)}  # fmt: skip
+    for day, (released, status, still_open) in want.items():
+        on = date.fromisoformat(day)
+        for d in priority_stack(con, LOT, as_of=on)["encumbrances"]:
+            assert (d["released"], (d["release_link"] or {}).get("status")) == (released, status)
+            if released:
+                assert _release(d, {"as_of": day}) == "recorded by 2022-06-01"
+        got = _open_mortgages_on(con, LOT, on, {LOT[:5]: True})
+        assert len(got["mortgages"]) == still_open
 
 
 def test_a_tangled_parcel_is_not_solved(

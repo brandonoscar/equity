@@ -9,15 +9,17 @@ recorder source listed in config/payoff_links.yaml and adds what such an index n
                       land (`partial`, a Pennsylvania release of mortgage) pays nothing off.
   assignments         one that cites no mortgage counts for a mortgage on its parcel, recorded on
                       or before it, whose lender (or an earlier assignee) is its assignor.
-  recent loans        a payoff recorded less than `min_days` after the mortgage usually pays the
-                      loan that mortgage replaced, so the pair is only a doubt.
+  recent loans        a payoff recorded less than `min_days` after the mortgage (`mers_min_days`
+                      when only MERS ties them) usually pays the loan that mortgage replaced, so
+                      the pair is only a doubt.
   one-word lenders    count for a lender ('MERS', 'PSECU'); a borrower needs a key of two words.
   tangled parcels     a parcel with more than MAX_PAIRS possible pairs (a timeshare resort) is
                       not solved.
 
 A date never picks between two mortgages. Statuses, one row per mortgage some payoff may pay:
 
-  paid          release_links' 'released_parties': the records leave no other reading
+  paid          every reading needs it paid, counting only the good payoffs and also counting
+                the doubtful ones
   likely_paid   every reading needs it paid, but the releasing party is not shown to hold it
                 (a servicer, a renamed bank, MERS on one side)
   recent_loan   the payoff came less than min_days after it, so it more likely pays an older loan
@@ -31,7 +33,9 @@ counts as open, with its status saying why it may not be.
 `apply_to_index` runs at the end of an index build and in a full compact, on the index only (the
 lake is not touched). It stores the rows in `payoff_links` and, for each `paid` mortgage, a
 'releases' row in `instrument_refs`, where every reader looks for a payoff. from_uid is NULL when
-the mortgage is paid by one of several payoffs and which one is unknown.
+the mortgage is paid by one of several payoffs and which one is unknown. first_on and last_on
+are the first and last day a payoff that could pay the mortgage was recorded (the payoff's own
+day when it is known).
 """
 
 from __future__ import annotations
@@ -49,9 +53,6 @@ CONFIG = Path(__file__).resolve().parents[3] / "config" / "payoff_links.yaml"
 MAX_PAIRS = 500  # possible payoff-mortgage pairs on one parcel, above which it is not solved
 RECENT = 6  # this module's own: a payoff too soon after the mortgage
 BASIS = {**release_links.BASIS, RECENT: "recent"}
-SCHEMA = """CREATE TABLE IF NOT EXISTS payoff_links (
-    source_id VARCHAR, mortgage_uid VARCHAR, status VARCHAR, release_uid VARCHAR,
-    basis VARCHAR, candidates INTEGER, releases INTEGER)"""
 STATUSES = ("paid", "likely_paid", "recent_loan", "one_of_n", "too_many")
 
 
@@ -65,9 +66,11 @@ def load_config(path: Path = CONFIG) -> dict[str, dict[str, Any]]:
             raise ValueError(f"{sid}: payoff and partial list raw document codes")
         if set(payoff) & set(partial):
             raise ValueError(f"{sid}: a code is a payoff or a partial release, not both")
-        if not isinstance(days, int) or isinstance(days, bool) or days < 0:
-            raise ValueError(f"{sid}: min_days is a whole number of days")
-        out[str(sid)] = {"payoff": payoff, "partial": partial, "min_days": days}
+        mers = spec.get("mers_min_days", days)
+        if any(not isinstance(n, int) or isinstance(n, bool) or n < 0 for n in (days, mers)):
+            raise ValueError(f"{sid}: min_days and mers_min_days are whole numbers of days")
+        out[str(sid)] = {"payoff": payoff, "partial": partial, "min_days": days,
+                         "mers_min_days": mers}  # fmt: skip
     return out
 
 
@@ -107,9 +110,9 @@ SELECT instrument_uid, k FROM rl_names WHERE role = 'lender';
 
 
 def _needed(pairs: list[tuple[str, str, int]], upto: int) -> dict[str, str | None]:
-    """{mortgage: the payoff, when only one fits} for the mortgages every reading pays, with
-    ties up to `upto` counted as good ones."""
-    got = release_links.resolve([(r, m, min(t, 3) if t <= upto else t) for r, m, t in pairs], BASIS)
+    """{mortgage: the payoff, when only one fits} for the mortgages every reading pays, when only
+    the pairs with ties up to `upto` exist and each counts as a good one."""
+    got = release_links.resolve([(r, m, min(t, 3)) for r, m, t in pairs if t <= upto])
     return {row[0]: row[2] for row in got if row[1] == "released_parties"}
 
 
@@ -120,6 +123,7 @@ def solve(con: duckdb.DuckDBPyConnection, spec: Mapping[str, Any]) -> dict[str, 
         if sql.strip():
             con.execute(sql, {"payoff": list(spec["payoff"])} if "$payoff" in sql else None)
     con.execute(release_links.CANDIDATES_SQL)
+    days = int(spec.get("min_days", 0))
     con.execute(f"""CREATE OR REPLACE TEMP TABLE _tangled AS
         SELECT m.lot_uid FROM rl_pair p JOIN rl_docs m ON m.instrument_uid = p.mortgage_uid
         GROUP BY 1 HAVING count(*) > {MAX_PAIRS}""")  # noqa: S608 - a fixed number
@@ -129,7 +133,8 @@ def solve(con: duckdb.DuckDBPyConnection, spec: Mapping[str, Any]) -> dict[str, 
     # a mortgage on a tangled parcel is out of every group, wherever else it is recorded
     pairs = con.execute(
         """SELECT p.release_uid, p.mortgage_uid,
-                  max(CASE WHEN r.recorded_on - m.recorded_on < ? THEN ? ELSE p.tie END)
+                  max(CASE WHEN r.recorded_on - m.recorded_on
+                                < CASE WHEN p.tie = 3 THEN ? ELSE ? END THEN ? ELSE p.tie END)
            FROM rl_pair p
            JOIN (SELECT DISTINCT instrument_uid, recorded_on FROM rl_docs) r
              ON r.instrument_uid = p.release_uid
@@ -139,22 +144,27 @@ def solve(con: duckdb.DuckDBPyConnection, spec: Mapping[str, Any]) -> dict[str, 
              AND p.release_uid NOT IN (SELECT instrument_uid FROM rl_docs
                                        WHERE lot_uid IN (FROM _tangled))
            GROUP BY 1, 2 ORDER BY 1, 2""",
-        [int(spec.get("min_days", 0)), RECENT],
+        [max(days, int(spec.get("mers_min_days", 0))), days, RECENT],
     ).fetchall()  # fmt: skip
-    # the same pairing with doubts taken as ties: which mortgages every reading needs
-    unnamed = _needed(pairs, 5)
-    any_doubt = _needed(pairs, RECENT)
+    # Which mortgages must be paid counting only good payoffs, then with doubtful ones, then with
+    # every one: a doubtful payoff may leave a mortgage uncertain, and never helps close one.
+    good, doubtful, every = _needed(pairs, 3), _needed(pairs, 5), _needed(pairs, RECENT)
+    best: dict[str, int] = {}  # each mortgage's strongest tie
+    for _r, m, t in pairs:
+        best[m] = min(t, best.get(m, t))
     rows = []
-    for uid, status, release, basis, candidates, releases in release_links.resolve(pairs, BASIS):
-        if status == "released_parties":
-            name = "paid"
-        elif uid in unnamed:
-            name, release = "likely_paid", unnamed[uid]
-        elif uid in any_doubt:
-            name, release = "recent_loan", any_doubt[uid]
+    for uid, _status, _release, _basis, candidates, releases in release_links.resolve(pairs, BASIS):
+        if uid in good and uid in every:
+            name, same = "paid", good
+        elif uid in doubtful and uid in every:
+            name, same = "likely_paid", doubtful
+        elif uid in every and best[uid] == RECENT:
+            name, same = "recent_loan", every
         else:
-            name = "one_of_n"
-        rows.append((uid, name, release, basis, candidates, releases))
+            name, same = "one_of_n", {}
+        # the payoff is named only when both readings use the same one
+        release = every[uid] if uid in same and same[uid] == every[uid] else None
+        rows.append((uid, name, release, BASIS[best[uid]], candidates, releases))
     con.execute("""CREATE OR REPLACE TEMP TABLE pay_link (mortgage_uid VARCHAR, status VARCHAR,
                    release_uid VARCHAR, basis VARCHAR, candidates INTEGER, releases INTEGER)""")
     if rows:
@@ -163,6 +173,10 @@ def solve(con: duckdb.DuckDBPyConnection, spec: Mapping[str, Any]) -> dict[str, 
                     "unnest(?), unnest(?)", [list(c) for c in cols])  # fmt: skip
     con.execute("INSERT INTO pay_link SELECT mortgage_uid, 'too_many', NULL, 'doubt', NULL, NULL "
                 "FROM _many")  # fmt: skip
+    # the first and the last day any payoff that could pay it was recorded
+    con.execute("""CREATE OR REPLACE TEMP TABLE pay_dates AS
+        SELECT p.mortgage_uid, min(r.recorded_on) AS first_on, max(r.recorded_on) AS last_on
+        FROM rl_pair p JOIN rl_docs r ON r.instrument_uid = p.release_uid GROUP BY 1""")
     counts = dict(con.execute("SELECT status, count(*) FROM pay_link GROUP BY 1").fetchall())
     return {s: int(counts.get(s, 0)) for s in STATUSES}
 
@@ -193,7 +207,6 @@ def apply_to_index(
 ) -> dict[str, dict[str, int]]:
     """Tie the payoffs of every configured source the index holds; returns {source: rows by
     status}. A second run takes out what the first wrote and writes it again."""
-    con.execute(SCHEMA)
     done: dict[str, dict[str, int]] = {}
     todo: dict[str, Mapping[str, Any] | None] = dict(load_config() if config is None else config)
     for (sid,) in con.execute("SELECT DISTINCT source_id FROM payoff_links").fetchall():
@@ -217,7 +230,10 @@ def apply_to_index(
             counts = solve(con, spec)
             con.execute(
                 """INSERT INTO payoff_links SELECT ?, mortgage_uid, status, release_uid,
-                basis, candidates, releases FROM pay_link ORDER BY mortgage_uid""",
+                basis, candidates, releases, coalesce(paid.recorded_on, first_on),
+                coalesce(paid.recorded_on, last_on)
+                FROM pay_link LEFT JOIN pay_dates USING (mortgage_uid)
+                LEFT JOIN pl_doc paid ON paid.uid = release_uid ORDER BY mortgage_uid""",
                 [sid],
             )
             con.execute("""INSERT INTO instrument_refs (source_id, from_uid, to_uid, ref_type)

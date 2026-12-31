@@ -538,7 +538,7 @@ PAYOFF_NOTES = {
     "recent_loan": "still counted open; a payoff soon after it more likely pays an older loan",
     "one_of_n": "still counted open; payoffs pay some of these mortgages, which ones is unknown",
     "too_many": "still counted open; too many payoffs on this parcel to tell",
-    "date_unknown": "still counted open; a payoff may pay it, on a date not known",
+    "date_unknown": "still counted open; paid by one of several payoffs, some recorded later",
 }
 
 
@@ -552,6 +552,9 @@ def _release(e: dict[str, Any], r: dict[str, Any]) -> str:
     """The release column of an as-of report: a release counted on the date, one recorded
     after it, one with no recording date (not counted), or none."""
     if e["released"]:
+        link = e.get("release_link") or {}
+        if link.get("release_uid") is None and link.get("last_on"):  # one of several payoffs
+            return f"recorded by {link['last_on']}"
         return f"recorded {e.get('release_recorded_on')}"
     if e.get("release_recorded_on"):
         return f"recorded {e['release_recorded_on']}, after {r['as_of']}"

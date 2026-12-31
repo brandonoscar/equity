@@ -117,7 +117,7 @@ CREATE TABLE IF NOT EXISTS instrument_refs (
 -- (config/payoff_links.yaml sources only). Only 'paid' closes a mortgage (its instrument_refs row).
 CREATE TABLE IF NOT EXISTS payoff_links (
     source_id VARCHAR, mortgage_uid VARCHAR, status VARCHAR, release_uid VARCHAR,
-    basis VARCHAR, candidates INTEGER, releases INTEGER);
+    basis VARCHAR, candidates INTEGER, releases INTEGER, first_on DATE, last_on DATE);
 CREATE TABLE IF NOT EXISTS instrument_parties (
     source_id VARCHAR, instrument_uid VARCHAR, party_id VARCHAR, role VARCHAR);
 CREATE TABLE IF NOT EXISTS cases (
@@ -1707,7 +1707,8 @@ def index_source(con: duckdb.DuckDBPyConnection, source: Any, source_id: str) ->
     Raises MissingFilesError, before anything is deleted, when its build says it has rows of a
     table and no file holds them."""
     require_files(source, source_id)
-    for t in PER_SOURCE:
+    # payoff_links with the references it wrote: the build's end works both out again
+    for t in (*PER_SOURCE, "payoff_links"):
         con.execute(f"DELETE FROM {t} WHERE source_id = ?", [source_id])  # noqa: S608
     counts: dict[str, int] = {}
     for table, (lake_table, cols, current) in INDEXED.items():
@@ -3074,8 +3075,8 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
 
 SHARE_PREFIX = "_search_index"
 PART_BYTES = 40_000_000  # object storage takes 50 MB per object; stay well under it
-TABLES = ("sources", *PER_SOURCE, "addresses", "word_sounds", "word_edits", "matcher_runs",
-          "supplement_runs", *SUPPLEMENTS,
+TABLES = ("sources", *PER_SOURCE, "payoff_links", "addresses", "word_sounds", "word_edits",
+          "matcher_runs", "supplement_runs", *SUPPLEMENTS,
           *(f"m_{t}" for t in MATCHER))  # fmt: skip
 
 
@@ -3399,6 +3400,12 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
     return n
 
 
+def _payoffs_mark(con: duckdb.DuckDBPyConnection) -> tuple[Any, ...]:
+    """Changes when any payoff_links row does."""
+    row = con.execute("SELECT count(*), bit_xor(hash(p)) FROM payoff_links p").fetchone()
+    return tuple(row or ())
+
+
 def refresh(
     db: Path,
     workers: int = 6,
@@ -3447,12 +3454,15 @@ def refresh(
             con.execute("LOAD httpfs")
             source = RemoteSource(store)
         known = {r[0] for r in con.execute("SELECT source_id FROM sources").fetchall()}
+        paid = _payoffs_mark(con)
         done = build(con, source, workers=workers, remote=remote, log=log)
         dropped = known - {r[0] for r in con.execute("SELECT source_id FROM sources").fetchall()}
         states = index_matcher(con, source, log=log)
         supplements = index_supplements(con, source, log=log)
         watch.run(db, watch.WATCHLIST, watch.OUT, log=log, con=con)
-        changed = bool(done or dropped or states or supplements)
+        changed = bool(
+            done or dropped or states or supplements or _payoffs_mark(con) != paid
+        )  # its rule or config changed
         log(f"{len(done)} sources, {len(states)} matcher states, "
             f"{len(supplements)} supplement sources changed")  # fmt: skip
         if changed or left == "compact":

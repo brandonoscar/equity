@@ -14,19 +14,21 @@ the payoff, a shared borrower, and a releasing party that is the lender, its ass
 both. One payoff pays one loan. A date never picks between two loans. On top of that:
 
 - Only the codes that pay a loan off count: `SATP`, `DIS`, `DISC`. `REL MTG` (4,809 papers) frees
-  part of the land: 63% are recorded within 30 days of a deed out by the same borrower, against
-  23% of satisfactions, and a borrower on one has 42 of them at the median. `REL` and `TERM` are not
+  part of the land: 63% are recorded within 30 days of a deed by the same borrower somewhere in the
+  county, against 23% of satisfactions, and a borrower on one has 42 of them at the median. `REL` and `TERM` are not
   mortgage payoffs.
 - An assignment that names no loan counts when its assignor holds a loan on that parcel.
-- A payoff recorded less than 90 days after a loan is not taken as that loan's payoff. After a
-  refinance the old loan's payoff arrives days after the new loan.
+- A payoff recorded less than 90 days after a loan (180 when only MERS ties them) is not taken as
+  that loan's payoff. After a refinance the old loan's payoff arrives days after the new loan.
+- A loan is `paid` only when it must be on the good payoffs alone, and still must be with the
+  doubtful ones added. A doubtful payoff never helps close a loan.
 - A parcel with more than 500 possible pairs is not solved (one timeshare resort).
 
 | Status | Meaning | Counted open? |
 |---|---|---|
-| `paid` | the records leave no other reading | no |
+| `paid` | every reading needs it paid | no |
 | `likely_paid` | a payoff fits, but its releasing party is not shown to hold the loan | yes |
-| `recent_loan` | the payoff came under 90 days after the loan; more likely an older loan's | yes |
+| `recent_loan` | the payoff came too soon after the loan; more likely an older loan's | yes |
 | `one_of_n` | payoffs pay some of these loans, and which ones is unknown | yes |
 | `too_many` | tangled parcel | yes |
 
@@ -37,18 +39,18 @@ A mortgage with no row has no payoff that could be its own in the loaded records
 | | Mortgages |
 |---|---:|
 | All | 97,839 |
-| `paid` | 25,704 |
-| **Still counted open** | **72,135** |
+| `paid` | 26,108 |
+| **Still counted open** | **71,731** |
 | of those: no payoff found | 50,992 |
-| `one_of_n` | 10,562 |
-| `recent_loan` | 7,243 |
-| `likely_paid` | 2,093 |
+| `one_of_n` | 10,908 |
+| `recent_loan` | 6,442 |
+| `likely_paid` | 2,144 |
 | `too_many` | 1,245 |
 
 There are 99,506 papers with a payoff code. The records start on 2016-12-12, so a large share pay
 older loans that are not loaded. **An open mortgage here means "no payoff could be tied to it",
-not "unpaid".** `basis` for the paid ones: lender 15,827, MERS 9,085, assignee 792. For 8,429 the
-loan is paid by one of several payoffs and which one is unknown, so it has no date.
+not "unpaid".** `basis` for the paid ones: lender 15,796, MERS 9,529, assignee 783. For 9,126 the
+loan is paid by one of several payoffs and which one is unknown: `first_on` and `last_on` bound the day.
 
 ## How often it is right
 
@@ -58,29 +60,29 @@ satisfaction cites that loan. As in Dauphin, one name per side was kept.
 
 | Status | Loans | Right |
 |---|---:|---:|
-| `paid` | 11,441 | 11,259 (98.4%) |
-| `likely_paid` | 3,674 | 3,453 (94.0%) |
-| `recent_loan` | 2,664 | 937 (35.2%) |
-| `one_of_n` | 6,798 | 3,892 (57.3%) |
+| `paid` | 11,455 | 11,307 (98.7%) |
+| `likely_paid` | 3,743 | 3,544 (94.7%) |
+| `recent_loan` | 2,301 | 612 (26.6%) |
+| `one_of_n` | 7,078 | 4,078 (57.6%) |
 
-Split in two by parcel, both halves give the same `paid` rate (98.5% and 98.3%). The payoff named
-is the one that cites the loan in 8,860 of 8,993 (98.5%). With no day limit `paid` was right about 92% of
-the time, which is why there is one; 90 days was chosen on this same data, where 60 to 180 days
-all give about 98%.
+Split in two by parcel, both halves give the same `paid` rate (98.8% and 98.6%). The payoff named
+is the one that cites the loan in 8,832 of 8,941 (98.8%). The day limits were chosen on this same
+data; without one, `paid` was right about 92% of the time.
 
-Butler never prints MERS, and Dauphin does on most loans, so the 98.4% does not carry over as it
-is. Two stand-ins, again on Butler: with half the lenders reprinted as MERS, `paid` is right 97.9%
-(MERS ties alone 97.5%); with every lender reprinted as MERS, 95.3%. Dauphin's own rate should be
-between those and has not been measured directly.
+Butler never prints MERS, and Dauphin does on most loans, so the 98.7% does not carry over as it
+is. Two stand-ins, again on Butler: with half the lenders reprinted as MERS, `paid` is right 98.5%
+(MERS ties alone 98.3%); with every lender reprinted as MERS, 96.3%. Dauphin's own rate should be
+between those and has not been measured directly. At 96% to 98.5%, 400 to 1,000 of the 26,108
+would be closed in error.
 
-### Hand check of 55 in Dauphin
+### Hand check of 70 in Dauphin
 
 Drawn in a fixed hash order and read against every paper on the parcel. The names are private.
 This is the same index the rule reads, not the paper images.
 
 | | Right | Wrong | Can't tell |
 |---|---:|---:|---:|
-| `paid` (45, 25 of them MERS) | 43 | 0 | 2 |
+| `paid` (60) | 58 | 0 | 2 |
 | `likely_paid` (10) | 8 | 1 | 1 |
 
 The one wrong: MERS released a loan made by a credit union, six weeks after a refinance; an older loan
@@ -93,7 +95,8 @@ fits better. In 10 `recent_loan` cases, 8 read as an older loan's payoff and 2 a
 - `instrument_refs`: a `releases` row for each `paid` mortgage, so everything that reads releases
   counts it closed. `from_uid` is NULL when which payoff paid it is unknown.
 - The lien stack and title report: `release_link`, and the reason in words beside the release. As
-  of a past date, a loan paid by an unknown one of several payoffs stays open (`date_unknown`).
+  of a past date, a loan paid by an unknown one of several payoffs stays open (`date_unknown`) until
+  the last of them is recorded.
 - `parcel_equity.open_mortgages_maybe_paid`: open mortgages on the parcel with one of the uncertain
   statuses. Until they are settled, `open_principal` is a ceiling on what is owed.
 

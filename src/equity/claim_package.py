@@ -165,6 +165,13 @@ def _open_mortgages_on(con: duckdb.DuckDBPyConnection, uid: str, on: date,
     """Mortgages recorded against the parcel by a date with no release recorded by then;
     covered is False when not all of the county's mortgages can be found by parcel."""
     covered = _county_searched(con, uid[:5], searched)
+    has = con.execute(
+        "SELECT count(*) FROM duckdb_tables() WHERE table_name = 'payoff_links'"
+    ).fetchone()  # fmt: skip
+    # paid by one of several payoffs, all recorded by then (its instrument_refs row names none)
+    paid = """AND NOT EXISTS (SELECT 1 FROM payoff_links p WHERE p.source_id = i.source_id
+              AND p.mortgage_uid = i.instrument_uid AND p.status = 'paid'
+              AND p.last_on <= ?)""" if has and has[0] else ""  # fmt: skip
     rows = _rows(con, f"""
         SELECT i.source_id || ':' || i.instrument_uid AS ref, i.recorded_on, i.amount
         FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
@@ -173,8 +180,8 @@ def _open_mortgages_on(con: duckdb.DuckDBPyConnection, uid: str, on: date,
               SELECT 1 FROM instrument_refs r JOIN instruments ri
                 ON ri.source_id = r.source_id AND ri.instrument_uid = r.from_uid
               WHERE r.source_id = i.source_id AND r.to_uid = i.instrument_uid
-                AND r.ref_type = 'releases' AND ri.recorded_on <= ?)
-        ORDER BY i.recorded_on, ref""", [uid, on, on])  # noqa: S608  # fmt: skip
+                AND r.ref_type = 'releases' AND ri.recorded_on <= ?) {paid}
+        ORDER BY i.recorded_on, ref""", [uid, on, on, *([on] if paid else [])])  # noqa: S608  # fmt: skip
     known = sum(float(r["amount"]) for r in rows if r["amount"] is not None)
     return {"covered": covered, "mortgages": rows, "principal_known": known,
             "without_amount": sum(r["amount"] is None for r in rows)}  # fmt: skip

@@ -346,8 +346,9 @@ def _stored_payoffs(
     return those sources: release_links' lot rule is not run on them, since it would take a
     partial release or a refinance's payoff for theirs. 'paid' there reads released_parties;
     its other statuses (likely_paid, recent_loan, one_of_n, too_many) leave the mortgage open.
-    With as_of, a link counts only when its payoff is known and recorded by then; one paid by
-    an unknown paper of several reads date_unknown and stays open."""
+    With as_of, a link whose payoffs were all recorded later is left out; a mortgage paid by an
+    unknown one of several payoffs, some recorded by then and some not, reads date_unknown and
+    stays open."""
     has = con.execute(
         "SELECT count(*) FROM duckdb_tables() WHERE table_name = 'payoff_links'"
     ).fetchone()  # fmt: skip
@@ -359,21 +360,20 @@ def _stored_payoffs(
     if not covered:
         return covered
     rows = {(r["source_id"], r["mortgage_uid"]): r for r in _rows(con, f"""
-        SELECT p.*, i.recorded_on AS paid_on FROM payoff_links p LEFT JOIN instruments i
-          ON i.source_id = p.source_id AND i.instrument_uid = p.release_uid
-        WHERE p.mortgage_uid IN {_in(d["instrument_uid"] for d in mtgs)}""", [])}  # noqa: S608  # fmt: skip
+        SELECT * FROM payoff_links
+        WHERE mortgage_uid IN {_in(d["instrument_uid"] for d in mtgs)}""", [])}  # noqa: S608  # fmt: skip
     for d in mtgs:
         r = rows.get((d["source_id"], d["instrument_uid"]))
         if r is None:
             continue
         status = "released_parties" if r["status"] == "paid" else r["status"]
-        if as_of is not None and r["release_uid"] is None:
-            status = "date_unknown"
-        elif as_of is not None and (r["paid_on"] is None or r["paid_on"] > as_of):
+        if as_of is not None and (r["first_on"] is None or r["first_on"] > as_of):
             continue
+        if as_of is not None and status == "released_parties" and r["last_on"] > as_of:
+            status = "date_unknown"
         d["release_link"] = {"status": status, "release_uid": r["release_uid"],
                              "basis": r["basis"], "candidates": r["candidates"],
-                             "releases": r["releases"]}  # fmt: skip
+                             "releases": r["releases"], "last_on": r["last_on"]}  # fmt: skip
         if status == "released_parties":
             d["released"] = True
     return covered
