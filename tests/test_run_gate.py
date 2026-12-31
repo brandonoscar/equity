@@ -293,3 +293,46 @@ def test_a_run_without_the_whole_owner_lookup_is_held(
     (out / "summary.json").write_text(json.dumps({**summary, "owner_lookup": lookup}))
     r = run_gate.check(STATE, lake, tmp_path / "derived", None)
     assert r["reasons"] == ([why] if why else [])
+
+
+def test_a_first_run_with_nothing_stored_says_so_and_writes_the_step_summary(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    class Empty:
+        def __init__(self, **_: object) -> None: ...
+
+        def list_dir(self, prefix: str) -> tuple[dict[str, int], list[str]]:
+            return {}, []
+
+        def download(self, key: str) -> bytes:  # pragma: no cover - nothing is listed
+            raise AssertionError(key)
+
+    monkeypatch.setattr(run_gate, "Store", Empty)
+    step = tmp_path / "step.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(step))
+    lake = _lake(tmp_path / "lake")
+    _match(lake, tmp_path / "derived")
+    args = ["--run", STATE, "--lake", str(lake), "--derived", str(tmp_path / "derived")]
+    assert run_gate.main(args) == 0  # a whole first run is published
+    said = capsys.readouterr().out
+    assert "no stored run to compare with" in said
+    assert "no stored run to compare with" in step.read_text()
+
+
+def test_an_old_run_with_neither_debts_file_compares_with_no_debts(tmp_path: Path) -> None:
+    con = duckdb.connect()
+    assert not explain_changes._debts(con, "old_debts", tmp_path)
+    assert con.execute("SELECT count(*) FROM old_debts").fetchone() == (0,)
+
+
+def test_a_run_stored_before_the_owners_file_still_blames_a_missing_owner_source(
+    tmp_path: Path, stored: Path
+) -> None:
+    (stored / explain_changes.RUN_OWNERS).unlink(missing_ok=True)
+    lake = _lake(tmp_path / "lake")
+    for f in lake.glob(f"{OWNERS}/*/*.parquet"):
+        f.unlink()
+    run(lake, tmp_path / "derived" / "ak", [DEBTS, MORE], [OWNERS])
+    r = run_gate.check(STATE, lake, tmp_path / "derived", stored)
+    assert r["lost"] == _only("source_missing", 2 * N)
+    assert r["held"]

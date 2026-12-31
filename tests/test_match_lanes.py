@@ -164,3 +164,13 @@ def test_runs_the_machine_has_no_time_for_are_reported(tmp_path: Path) -> None:
 def test_a_command_over_its_time_is_stopped() -> None:
     assert match_lanes._step(["sleep", "5"], 0.1) == 124
     assert match_lanes._step(["true"], 5) == 0
+
+
+def test_the_command_prints_each_failed_run_and_exits_1(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(match_lanes, "run", lambda states, accept=(): {"AK": "held"})
+    assert match_lanes.main(["run", "AK", "UT"]) == 1
+    assert "::error::AK: held" in capsys.readouterr().out
+    monkeypatch.setattr(match_lanes, "run", lambda states, accept=(): {})
+    assert match_lanes.main(["run", "AK"]) == 0
