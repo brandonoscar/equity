@@ -518,7 +518,9 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
         and (settled := extend.settle(src, extend.today_in(source_id, now))) is not None
     ):
         if settled.refused is not None:
-            if busy:  # another loader has the site, so the days not read say nothing about it
+            # Another loader has the site: days that were not read say nothing about it. Days that
+            # were read and have no document do.
+            if busy and settled.refused[0] == "build not finished":
                 record_busy(src, now)
             elif settled.began:  # else it had no turn, and has the first one in the next run
                 record_failure(src, now, *settled.refused, settled.tried, settled.room)
@@ -899,7 +901,9 @@ def main(argv: list[str] | None = None) -> int:
                 rec = finish(sid, args.lake, now, rule)
                 refreshed += rec is not None
                 why = failed_try(args.lake / sid) if rec is None else None
-                if rec is None and met:
+                counted = why is not None and why["at"] == now.astimezone(UTC).isoformat(
+                    timespec="seconds")  # fmt: skip
+                if rec is None and met and not counted:
                     busy += 1
                     print(f"{sid}: another loader is reading its site, left for the next run")
                 elif why:

@@ -905,7 +905,7 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
                 if proc.returncode == site_lease.BUSY:
                     print(f"busy {sid}: another loader is reading {host}", flush=True)
                     again[sid] = time.monotonic() + BUSY_WAIT_S
-                    queue.append(sid)
+                    queue.insert(0 if is_court_feed(sid) else len(queue), sid)  # feeds go first
                 elif proc.returncode:
                     why = f"{sid}: {failure_in(logs / f'lake_{sid}.log')}"
                     print(f"failed {why}", flush=True)
@@ -1038,13 +1038,16 @@ def main(argv: list[str]) -> int:
         check = not args.no_storage_check
         note = site_lease.busy_note(LAKE, args.source_id)
         still = site_lease.kept_note(LAKE, args.source_id)
-        note.unlink(missing_ok=True)
         still.unlink(missing_ok=True)
-        if not site_lease.is_on():
+
+        def load() -> int:
+            note.unlink(missing_ok=True)  # not before: a stop while the site is asked for keeps it
             return build_command(args.source_id, check)
+
+        if not site_lease.is_on():
+            return load()
         # The site first: what storage holds may have changed until it is ours.
-        rc = site_lease.guarded(_store(), args.source_id,
-                                lambda: build_command(args.source_id, check), still)  # fmt: skip
+        rc = site_lease.guarded(_store(), args.source_id, load, still)
         if rc == site_lease.BUSY:
             LAKE.mkdir(parents=True, exist_ok=True)
             note.touch()
