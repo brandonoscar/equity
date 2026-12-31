@@ -32,7 +32,8 @@ source record (never merged); identity between parties comes only from evidenced
 | `value_history` | every assessment year per parcel | parcel_uid |
 | `instrument_refs` | from_uid -> to_uid, ref_type (releases, satisfies_judgment, assigns...) | to_uid |
 | `instrument_facts` | instrument_uid, fact, value_num, value_text, source_field (sale flags, PTAX lines, permit status, work class, square feet, units; `docs/definitions.md`) | instrument_uid |
-| `parcel_equity` | value, mortgages, open_mortgages, open_principal, equity_est (NULL where `mortgage_search` is `partly_searched`; `equity_partial_est` there), mortgage_check (`searched`, `possible_mortgage`, `unknown`: the one property's answer, `docs/mortgage_search.md`), counties with a mortgage tied to a parcel only | parcel_uid |
+| `parcel_equity` | value, mortgages, open_mortgages, open_principal, equity_est (NULL where `mortgage_search` is `partly_searched`; `equity_partial_est` there), mortgage_check (`searched`, `possible_mortgage`, `unknown`: the one property's answer, `docs/mortgage_search.md`), counties with a mortgage tied to a parcel only; `open_mortgages_maybe_paid`: open ones a payoff may have paid | parcel_uid |
+| `payoff_links` | mortgage_uid, status (`paid` closes it; `likely_paid`, `recent_loan`, `one_of_n`, `too_many` do not), release_uid, basis: payoffs that cite nothing, one county so far (`docs/payoff_links.md`) | mortgage_uid |
 | `parcel_facts` | owner_mailing_is_situs, owner_mailing_in_state, deeds_loaded, last_deed_on (stored by compact) | parcel_uid |
 | `m_matches`, `m_debtor_summary`, `m_people`, `m_person_of`, `m_bankruptcy_flags`, `m_transfer_flags`, `m_mortgage_status` | the matcher's output per state (`state` column) | (none) |
 | `nicknames` | word -> alt (equivalent given names) | (none) |

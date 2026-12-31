@@ -477,6 +477,7 @@ def markdown(r: dict[str, Any]) -> str:
             )
         release = (_release(e, r) if "as_of_rule" in r
                    else "found" if e["released"] else "none found")  # fmt: skip
+        release += _payoff_note(e)
         lines.append(f"| {e['recorded_on']} | `{e['source_id']}:{e['instrument_uid']}` | "
                      f"{kind} | {_money(e.get('amount'))} | {release} | {assigned} | "
                      f"{held} |")  # fmt: skip
@@ -529,6 +530,22 @@ def _court_land_text(f: dict[str, Any]) -> str:
             f"recorded {', '.join(ren.get('land_renewal_dates') or []) or 'none loaded'}"
         )
     return out
+
+
+PAYOFF_NOTES = {
+    "released_parties": "paid, by matching parties",
+    "likely_paid": "still counted open; a payoff by the same borrower probably pays it",
+    "recent_loan": "still counted open; a payoff soon after it more likely pays an older loan",
+    "one_of_n": "still counted open; payoffs pay some of these mortgages, which ones is unknown",
+    "too_many": "still counted open; too many payoffs on this parcel to tell",
+    "date_unknown": "still counted open; a payoff may pay it, on a date not known",
+}
+
+
+def _payoff_note(e: dict[str, Any]) -> str:
+    """' (paid, by matching parties)' or why a payoff that cites nothing leaves it open."""
+    note = PAYOFF_NOTES.get((e.get("release_link") or {}).get("status", ""))
+    return f" ({note})" if note else ""
 
 
 def _release(e: dict[str, Any], r: dict[str, Any]) -> str:

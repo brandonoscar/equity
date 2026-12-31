@@ -294,6 +294,8 @@ def _party_releases(
     mtgs = [d for d in docs if d["doc_type"] in MORTGAGES]
     for d in mtgs:
         d["release_link"] = None
+    stored = _stored_payoffs(con, mtgs, as_of)
+    mtgs = [d for d in mtgs if d["source_id"] not in stored]
     if not mtgs:
         return
     cut = "" if as_of is None else "AND i.recorded_on <= ?"
@@ -302,6 +304,7 @@ def _party_releases(
         FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
         WHERE x.parcel_uid = ? AND i.doc_type = 'RELEASE' {cut}""",  # noqa: S608
         [parcel] if as_of is None else [parcel, as_of])  # fmt: skip
+    rels = [x for x in rels if x["source_id"] not in stored]
     if not rels:
         return
     uids = [d["instrument_uid"] for d in mtgs] + [r["instrument_uid"] for r in rels]
@@ -334,6 +337,46 @@ def _party_releases(
                              "candidates": candidates, "releases": releases}  # fmt: skip
         if status == "released_parties":
             d["released"] = True
+
+
+def _stored_payoffs(
+    con: duckdb.DuckDBPyConnection, mtgs: list[dict[str, Any]], as_of: date | None
+) -> set[str]:
+    """Set release_link from payoff_links on the mortgages of the sources that table covers, and
+    return those sources: release_links' lot rule is not run on them, since it would take a
+    partial release or a refinance's payoff for theirs. 'paid' there reads released_parties;
+    its other statuses (likely_paid, recent_loan, one_of_n, too_many) leave the mortgage open.
+    With as_of, a link counts only when its payoff is known and recorded by then; one paid by
+    an unknown paper of several reads date_unknown and stays open."""
+    has = con.execute(
+        "SELECT count(*) FROM duckdb_tables() WHERE table_name = 'payoff_links'"
+    ).fetchone()  # fmt: skip
+    if not mtgs or not has or not has[0]:
+        return set()
+    covered = {str(r[0]) for r in con.execute(f"""
+        SELECT DISTINCT source_id FROM payoff_links
+        WHERE source_id IN {_in(d["source_id"] for d in mtgs)}""").fetchall()}  # noqa: S608  # fmt: skip
+    if not covered:
+        return covered
+    rows = {(r["source_id"], r["mortgage_uid"]): r for r in _rows(con, f"""
+        SELECT p.*, i.recorded_on AS paid_on FROM payoff_links p LEFT JOIN instruments i
+          ON i.source_id = p.source_id AND i.instrument_uid = p.release_uid
+        WHERE p.mortgage_uid IN {_in(d["instrument_uid"] for d in mtgs)}""", [])}  # noqa: S608  # fmt: skip
+    for d in mtgs:
+        r = rows.get((d["source_id"], d["instrument_uid"]))
+        if r is None:
+            continue
+        status = "released_parties" if r["status"] == "paid" else r["status"]
+        if as_of is not None and r["release_uid"] is None:
+            status = "date_unknown"
+        elif as_of is not None and (r["paid_on"] is None or r["paid_on"] > as_of):
+            continue
+        d["release_link"] = {"status": status, "release_uid": r["release_uid"],
+                             "basis": r["basis"], "candidates": r["candidates"],
+                             "releases": r["releases"]}  # fmt: skip
+        if status == "released_parties":
+            d["released"] = True
+    return covered
 
 
 def _judgment_party_releases(

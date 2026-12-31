@@ -1,0 +1,237 @@
+"""Payoffs that cite nothing, tied to their mortgages in the index (equity.matching.payoff_links).
+Made-up records only."""
+
+from __future__ import annotations
+
+from collections.abc import Iterator
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+import duckdb
+import pytest
+
+from equity import search_index
+from equity.forensic import priority_stack
+from equity.matching import payoff_links
+from equity.title_report import _payoff_note
+
+SID = "pa.test.recorder_index"
+SPEC = {SID: {"payoff": ["SATP"], "partial": ["REL MTG"], "min_days": 90}}
+LOT = "42999-1"
+OWNER, BANK, MERS = "TESTOWNER ALPHA", "TESTBANK ONE NA", "MERS"
+
+
+@pytest.fixture
+def con(tmp_path: Path) -> Iterator[duckdb.DuckDBPyConnection]:
+    c = search_index.connect(tmp_path / "i.duckdb")
+    yield c
+    c.close()
+
+
+def add(con: duckdb.DuckDBPyConnection, uid: str, kind: str, on: str, side: dict[str, str],
+        lot: str = LOT, raw: str | None = None) -> None:  # fmt: skip
+    raw = raw or {"MORTGAGE": "MTG", "RELEASE": "SATP", "ASSIGNMENT": "ASG MTG"}[kind]
+    con.execute("INSERT INTO instruments VALUES (?, ?, ?, ?, ?, 1000, NULL)",
+                [SID, uid, kind, raw, on])  # fmt: skip
+    con.execute("INSERT INTO instrument_parcels (source_id, instrument_uid, parcel_uid) "
+                "VALUES (?, ?, ?)", [SID, uid, lot])  # fmt: skip
+    for role, name in side.items():
+        con.execute("INSERT INTO names (source_id, party_id, raw_name, name_key) "
+                    "VALUES (?, ?, ?, name_key(?))",
+                    [SID, f"{uid}-{role}", name, name])  # fmt: skip
+        con.execute("INSERT INTO instrument_parties VALUES (?, ?, ?, ?)",
+                    [SID, uid, f"{uid}-{role}", role])  # fmt: skip
+
+
+def loan(con: Any, uid: str, on: str, lender: str = BANK, who: str = OWNER, **kw: Any) -> None:
+    add(con, uid, "MORTGAGE", on, {"borrower": who, "lender": lender}, **kw)
+
+
+def payoff(con: Any, uid: str, on: str, lender: str = BANK, who: str = OWNER, **kw: Any) -> None:
+    add(con, uid, "RELEASE", on, {"borrower": who, "lender": lender}, **kw)
+
+
+def links(con: duckdb.DuckDBPyConnection) -> dict[str, tuple[Any, ...]]:
+    payoff_links.apply_to_index(con, SPEC)
+    return {r[0]: r[1:] for r in con.execute(
+        "SELECT mortgage_uid, status, release_uid, basis FROM payoff_links"
+    ).fetchall()}  # fmt: skip
+
+
+def closed(con: duckdb.DuckDBPyConnection) -> set[tuple[Any, ...]]:
+    return set(con.execute("SELECT to_uid, from_uid FROM instrument_refs "
+                           "WHERE ref_type = 'releases'").fetchall())  # fmt: skip
+
+
+def test_the_lender_the_assignee_and_mers_close_a_loan(con: duckdb.DuckDBPyConnection) -> None:
+    loan(con, "m1", "2020-01-02")
+    payoff(con, "r1", "2022-01-02")
+    loan(con, "m2", "2020-01-02", lot="42999-2")
+    parties = {"assignor": BANK, "assignee": "TESTFUND TWO LLC"}
+    add(con, "a2", "ASSIGNMENT", "2020-02-02", parties, lot="42999-2")
+    again = {"assignor": "TESTFUND TWO LLC", "assignee": "TESTHOLDER THREE LP"}
+    add(con, "a3", "ASSIGNMENT", "2021-02-02", again, lot="42999-2")
+    payoff(con, "r2", "2022-01-02", lender="TESTHOLDER THREE LP", lot="42999-2")
+    loan(con, "m3", "2020-01-02", lender=MERS, lot="42999-3")
+    long = "MORTGAGE ELECTRONIC REGISTRATION SYSTEMS INC"
+    payoff(con, "r3", "2022-01-02", lender=long, lot="42999-3")
+    loan(con, "m4", "2020-01-02", lender="TESTCU", lot="42999-4")  # a one-word lender
+    payoff(con, "r4", "2022-01-02", lender="TESTCU", lot="42999-4")
+    assert links(con) == {
+        "m1": ("paid", "r1", "lender"),
+        "m2": ("paid", "r2", "assignee"),
+        "m3": ("paid", "r3", "mers"),
+        "m4": ("paid", "r4", "lender"),
+    }
+    assert closed(con) == {("m1", "r1"), ("m2", "r2"), ("m3", "r3"), ("m4", "r4")}
+
+
+def test_an_assignment_must_follow_the_loan_and_come_from_its_holder(
+    con: duckdb.DuckDBPyConnection,
+) -> None:
+    loan(con, "m1", "2020-01-02")
+    add(con, "a0", "ASSIGNMENT", "2019-01-02", {"assignor": BANK, "assignee": "TESTFUND TWO LLC"})
+    add(con, "a1", "ASSIGNMENT", "2021-01-02",
+        {"assignor": "TESTOTHER BANK", "assignee": "TESTFUND TWO LLC"})  # fmt: skip
+    payoff(con, "r1", "2022-01-02", lender="TESTFUND TWO LLC")
+    assert links(con) == {} and closed(con) == set()
+
+
+def test_what_never_ties(con: duckdb.DuckDBPyConnection) -> None:
+    """Another borrower, another parcel, another lender, a payoff before the loan, a one-word
+    borrower and a partial release: no row and nothing closed."""
+    loan(con, "m1", "2020-01-02")
+    payoff(con, "r1", "2022-01-02", who="TESTOWNER BETA")
+    payoff(con, "r2", "2022-01-02", lot="42999-2")
+    payoff(con, "r3", "2022-01-02", lender="OTHERLENDER ZETA")
+    payoff(con, "r4", "2019-01-02")
+    payoff(con, "r5", "2022-01-02", raw="REL MTG")
+    loan(con, "m6", "2020-01-02", who="TESTOWNER", lot="42999-6")
+    payoff(con, "r6", "2022-01-02", who="TESTOWNER", lot="42999-6")
+    assert links(con) == {} and closed(con) == set()
+
+
+def test_uncertain_fits_are_named_and_stay_open(con: duckdb.DuckDBPyConnection) -> None:
+    # two loans, one payoff: which one is unknown, whatever the dates
+    loan(con, "m1", "2018-01-02")
+    loan(con, "m2", "2021-01-02")
+    payoff(con, "r1", "2022-01-02")
+    # days after a refinance: the payoff is more likely the older, unloaded loan's
+    loan(con, "m3", "2021-01-02", lot="42999-3")
+    payoff(con, "r3", "2021-01-20", lot="42999-3")
+    # MERS on one side only
+    loan(con, "m4", "2020-01-02", lot="42999-4")
+    payoff(con, "r4", "2022-01-02", lender=MERS, lot="42999-4")
+    got = links(con)
+    assert got == {
+        "m1": ("one_of_n", None, "lender"),
+        "m2": ("one_of_n", None, "lender"),
+        "m3": ("recent_loan", "r3", "recent"),
+        "m4": ("likely_paid", "r4", "doubt"),
+    }
+    assert closed(con) == set()
+
+
+def test_the_day_limit_is_the_configured_one(con: duckdb.DuckDBPyConnection) -> None:
+    loan(con, "m1", "2021-01-01")
+    payoff(con, "r1", "2021-03-31")  # 89 days
+    loan(con, "m2", "2021-01-01", lot="42999-2")
+    payoff(con, "r2", "2021-04-01", lot="42999-2")  # 90 days
+    assert {k: v[0] for k, v in links(con).items()} == {"m1": "recent_loan", "m2": "paid"}
+
+
+def test_two_loans_and_two_payoffs_close_both_without_naming_which(
+    con: duckdb.DuckDBPyConnection,
+) -> None:
+    for uid in ("m1", "m2"):
+        loan(con, uid, "2018-01-02")
+    for uid in ("r1", "r2"):
+        payoff(con, uid, "2022-01-02")
+    assert links(con) == {"m1": ("paid", None, "lender"), "m2": ("paid", None, "lender")}
+    assert closed(con) == {("m1", None), ("m2", None)}
+    now = {d["instrument_uid"]: d for d in priority_stack(con, LOT)["encumbrances"]}
+    assert all(d["released"] for d in now.values())
+    then = priority_stack(con, LOT, as_of=date(2023, 1, 1))["encumbrances"]
+    assert [(d["released"], d["release_link"]["status"]) for d in then] == [
+        (False, "date_unknown")] * 2  # fmt: skip
+
+
+def test_a_tangled_parcel_is_not_solved(
+    con: duckdb.DuckDBPyConnection, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(payoff_links, "MAX_PAIRS", 3)
+    for i in range(2):
+        loan(con, f"m{i}", "2018-01-02")
+        payoff(con, f"r{i}", "2022-01-02")
+    loan(con, "m9", "2018-01-02", lot="42999-9")
+    payoff(con, "r9", "2022-01-02", lot="42999-9")
+    assert {k: v[0] for k, v in links(con).items()} == {
+        "m0": "too_many", "m1": "too_many", "m9": "paid"}  # fmt: skip
+    assert closed(con) == {("m9", "r9")}
+
+
+def test_a_second_run_changes_nothing_and_a_citation_wins(con: duckdb.DuckDBPyConnection) -> None:
+    loan(con, "m1", "2020-01-02")
+    payoff(con, "r1", "2022-01-02")
+    loan(con, "m2", "2020-01-02")
+    payoff(con, "r2", "2022-01-02")
+    con.execute("INSERT INTO instrument_refs VALUES (?, 'r1', 'm1', 'releases')", [SID])
+    first = links(con)
+    assert first == {"m2": ("paid", "r2", "lender")}
+    assert links(con) == first and closed(con) == {("m1", "r1"), ("m2", "r2")}
+    assert con.execute("SELECT count(*) FROM instrument_refs").fetchone() == (2,)
+    # the source taken out of the config: what the rule wrote goes, the citation stays
+    payoff_links.apply_to_index(con, {})
+    assert closed(con) == {("m1", "r1")}
+    assert con.execute("SELECT count(*) FROM payoff_links").fetchone() == (0,)
+    links(con)
+    # a payoff gone from the source: its row goes too
+    con.execute("DELETE FROM instruments WHERE instrument_uid = 'r2'")
+    assert links(con) == {} and closed(con) == {("m1", "r1")}
+
+
+def test_readers_show_the_reason_and_the_date(con: duckdb.DuckDBPyConnection) -> None:
+    loan(con, "m1", "2018-01-02")
+    payoff(con, "r1", "2022-01-02")
+    loan(con, "m2", "2022-01-02", lender="TESTCU")
+    payoff(con, "r2", "2022-01-20", lender="TESTCU")
+    con.execute("INSERT INTO parcel_values VALUES (?, ?, 2024, 100000, NULL, NULL)", [SID, LOT])
+    links(con)
+    docs = {d["instrument_uid"]: d for d in priority_stack(con, LOT)["encumbrances"]}
+    assert docs["m1"]["released"] and docs["m1"]["release_status"] == "released_by_parties"
+    assert not docs["m2"]["released"]
+    assert _payoff_note(docs["m1"]) == " (paid, by matching parties)"
+    assert "still counted open" in _payoff_note(docs["m2"])
+    assert _payoff_note({"release_link": None}) == ""
+    then = {d["instrument_uid"]: d for d in priority_stack(
+        con, LOT, as_of=date(2022, 1, 1))["encumbrances"]}  # fmt: skip
+    assert not then["m1"]["released"] and then["m1"]["release_link"] is None
+    row = con.execute("SELECT mortgages, open_mortgages, open_mortgages_maybe_paid "
+                      "FROM v_parcel_equity WHERE parcel_uid = ?", [LOT]).fetchone()  # fmt: skip
+    assert row == (2, 1, 1)
+
+
+def test_a_partial_release_does_not_close_a_loan_in_the_stack(
+    con: duckdb.DuckDBPyConnection,
+) -> None:
+    """The lot rule for other sources reads any RELEASE; a covered source's stack does not."""
+    loan(con, "m1", "2018-01-02")
+    payoff(con, "r1", "2022-01-02", raw="REL MTG")
+    loan(con, "m2", "2018-01-02", lot="42999-2")
+    payoff(con, "r2", "2022-01-02", lot="42999-2")
+    links(con)
+    (m1,) = priority_stack(con, LOT)["encumbrances"]
+    assert not m1["released"] and m1["release_link"] is None
+
+
+def test_the_shipped_config_and_its_checks(tmp_path: Path) -> None:
+    dauphin = payoff_links.load_config()["pa.dauphin.recorder_index"]
+    assert "REL MTG" in dauphin["partial"] and "REL MTG" not in dauphin["payoff"]
+    assert dauphin["min_days"] == 90
+    for body in ("payoff: []", "payoff: [A]\n    partial: [A]", "payoff: [A]\n    min_days: -1",
+                 "payoff: [A]\n    min_days: yes", "payoff: [1]"):  # fmt: skip
+        f = tmp_path / "c.yaml"
+        f.write_text(f"sources:\n  x.y:\n    {body}\n")
+        with pytest.raises(ValueError, match=r"x\.y"):
+            payoff_links.load_config(f)
