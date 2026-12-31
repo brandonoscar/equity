@@ -17,7 +17,7 @@ sorted), so word order and punctuation never matter:
   sounds_like  every query word is in the name or has the same        0.82
                sound as a name word (3+ letters): Soundex after the first
                letters' sound (PH = F, CHR = KR, C = K...); counts within 1
-  company_begins  a company whose longer name begins with the words   0.84 to 0.78
+  company_begins  a company whose longer name begins with the words   0.80 to 0.74
                typed (MIDLAND: MIDLAND CREDIT MANAGEMENT INC), 3+ words more
   joint_name   one of the people in a record of several (SMITH JOHN R    0.83 to 0.77
                & MARY ELLEN), when the record has 3+ words more
@@ -64,7 +64,7 @@ import duckdb
 from equity import address_lines as al
 from equity import name_spellings as ns
 from equity.matching import orgs
-from equity.matching.names import trust_facts
+from equity.matching.names import BUSINESS_WORDS, trust_facts
 from equity.matching.resolve import STOP
 from equity.search_index import (
     DEFAULT_DB,
@@ -103,7 +103,7 @@ MAX_CANDIDATES = 20000  # name_keys per candidate branch that are scored
 # does not favor names early in the alphabet.
 _CAPPED = f"GROUP BY name_key ORDER BY hash(name_key), name_key LIMIT {MAX_CANDIDATES}"
 JOINT = 0.86  # one of several names in a record, less 0.01 for each word that is not asked for
-COMPANY = 0.87  # a longer company name that begins with the words typed, less 0.01 for each other
+COMPANY = 0.83  # a longer company name that begins with the words typed, less 0.01 for each other
 MAX_JOINT = 9  # more other words than this is a list of people, not two owners
 MAX_KEYS = 500  # best-scored name_keys whose parties are fetched
 STRICT_ENOUGH = 50  # strict candidates that make the capped fallback unnecessary
@@ -138,7 +138,7 @@ class Hit:
     bankruptcy: bool = False  # the matcher flagged a bankruptcy case for this party
     gate: str | None = None  # equity.matching.gate: "eligible", or "blocked: <reasons>"
     deceased: bool = False  # equity.matching.deaths: the name is on a death list
-    same_name: int = 0  # records found under this very name, this one included (_by_name)
+    same_name: int = 0  # records found under this name key (JR and SR alike), with this one
     change: str | None = None  # what the rule changed in the name typed: "BILL -> WILLIAM";
     # for case_number, the party's role, the number as printed, the court and the case's ref
 
@@ -882,28 +882,36 @@ def _in_cases(con: duckdb.DuckDBPyConnection, number: str, docket: re.Match[str]
     """, params)  # noqa: S608  # fmt: skip
 
 
-ORG_SHARE = 3  # records of one organization listed before the other names that fit get a turn
+ORG_SHARE = 3  # records of one organization that keep their place while other names wait
+# Rules that find every word typed in the name: only these names are worth a place that another
+# record of an exact match would take.
+WHOLE = frozenset({"exact", "all_words", "company_begins", "accent", "joined_word",
+                   "company_form", "abbreviation"})  # fmt: skip
 
 
 def _is_org(raw: str, kind: str | None) -> bool:
     if kind in ("org", "business", "person"):
         return kind != "person"
-    return orgs.classify(raw).party_kind == "org"  # most sources do not say what a party is
+    # Most sources do not say. A legal form or two business words: JOHN CHURCH is a person.
+    words = set(orgs.clean(raw).split())
+    return orgs.classify(raw).org_form is not None or len(words & BUSINESS_WORDS) > 1
 
 
 def _share(rows: list[dict[str, Any]], limit: int) -> list[dict[str, Any]]:
-    """The first `limit` rows, less an organization's records past ORG_SHARE while other names
-    wait: a court prints a bank once per case, and 25 copies of it hid every other company the
-    words fit. People are not held back: two records of one name can be two people. The order
-    of the rows does not change."""
+    """The first `limit` rows, where an organization's records past ORG_SHARE make room for other
+    names that have every word typed: a court prints a bank once per case, and 25 copies of it
+    hid every other company the words fit. Nobody else loses a place: two records of one
+    person's name can be two people. The order of the rows does not change."""
     seen: Counter[str] = Counter()
-    first: list[int] = []
-    rest: list[int] = []
-    for i, r in enumerate(rows):
+    held: list[bool] = []
+    for r in rows:
         seen[r["name_key"]] += 1
-        held = seen[r["name_key"]] > ORG_SHARE and _is_org(r["raw_name"], r["party_kind"])
-        (rest if held else first).append(i)
-    return [rows[i] for i in sorted((first + rest)[:limit])]
+        held.append(seen[r["name_key"]] > ORG_SHARE and _is_org(r["raw_name"], r["party_kind"]))
+    waiting = [i for i in range(limit, len(rows)) if not held[i]
+               and rows[i]["match"].rule in WHOLE]  # fmt: skip
+    give = [i for i in range(min(limit, len(rows))) if held[i]][::-1][: len(waiting)]
+    keep = set(range(min(limit, len(rows)))) - set(give) | set(waiting[: len(give)])
+    return [rows[i] for i in sorted(keep)]
 
 
 def _by_name(con: duckdb.DuckDBPyConnection, name: str, state: str | None, kind: str | None,
@@ -939,8 +947,11 @@ def _by_name(con: duckdb.DuckDBPyConnection, name: str, state: str | None, kind:
                 found.append({**r, "match": m})
         tier, batch, asked = [], batch * 2, set()
         if len(found) >= limit:
-            named = Counter(r["name_key"] for r in found if _is_org(r["raw_name"], r["party_kind"]))
-            if len(found) - sum(max(0, n - ORG_SHARE) for n in named.values()) >= limit:
+            named = Counter(r["name_key"] for r in found
+                            if _is_org(r["raw_name"], r["party_kind"]))  # fmt: skip
+            held = sum(max(0, n - ORG_SHARE) for n in named.values())
+            left = any(m.score < score and m.rule in WHOLE for ms in rule.values() for m in ms)
+            if len(found) - held >= limit or not left:
                 break
     rows = sorted(
         found,
@@ -953,7 +964,8 @@ def _by_name(con: duckdb.DuckDBPyConnection, name: str, state: str | None, kind:
             r["party_id"],
         ),
     )
-    same = Counter(r["name_key"] for r in rows)
+    same = Counter(k for k, _s, _p in {(r["name_key"], r["source_id"], r["party_id"])
+                                       for r in rows})  # fmt: skip
     rows = _share(rows, limit)
     hits = [
         Hit(

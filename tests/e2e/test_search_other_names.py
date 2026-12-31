@@ -68,4 +68,30 @@ def test_a_longer_company_name_is_found_by_how_it_begins(tmp_path: Path) -> None
                ("TESTMID CREDIT ANN MARY JOE", "person", 2))  # fmt: skip
     hits = search.search(con, "Testmid Credit", limit=10)
     assert {(h.raw_name, h.rule, h.score) for h in hits} == {
-        ("TESTMID CREDIT MANAGEMENT SERVICES INC", "company_begins", 0.84)}  # fmt: skip
+        ("TESTMID CREDIT MANAGEMENT SERVICES INC", "company_begins", 0.8)}  # fmt: skip
+
+
+@pytest.mark.parametrize("word", ["CHURCH", "TOWN", "BANK"])
+def test_a_person_named_like_a_business_is_not_held_back(tmp_path: Path, word: str) -> None:
+    con = _con(tmp_path, (f"{word} CEDAR", "unknown", 6), (f"{word} CEDAR ANN", "unknown", 3))
+    assert _names(search.search(con, f"Cedar {word}", limit=6)) == {f"{word} CEDAR": 6}
+
+
+def test_only_names_with_every_word_typed_take_a_place(tmp_path: Path) -> None:
+    con = _con(tmp_path, ("TESTMID SAVINGS BANK", "org", 12), ("TESTMIT SAVINGS BANK", "org", 9),
+               ("TESTMID SAVINGS BANK CEDAR", "org", 1))  # fmt: skip
+    assert _names(search.search(con, "Testmid Savings Bank", limit=10)) == {
+        "TESTMID SAVINGS BANK": 9, "TESTMID SAVINGS BANK CEDAR": 1}  # fmt: skip
+
+
+def test_a_couple_comes_before_a_longer_company_name(tmp_path: Path) -> None:
+    con = _con(tmp_path, ("ALDER JOHN R & MARY ELLEN", "unknown", 1),
+               ("JOHN ALDER PLUMBING HEATING SERVICES INC", "org", 1))  # fmt: skip
+    hits = search.search(con, "John Alder", limit=5)
+    assert [h.rule for h in hits] == ["joint_name", "company_begins"]
+
+
+def test_same_name_counts_records_not_their_addresses(tmp_path: Path) -> None:
+    con = _con(tmp_path, ("TESTMID LLC", "org", 2))
+    con.execute("INSERT INTO names SELECT * FROM names")
+    assert {h.same_name for h in search.search(con, "Testmid LLC")} == {2}
