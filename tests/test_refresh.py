@@ -93,11 +93,13 @@ def test_every_match_run_debtor_is_refreshed_or_loaded_once_on_purpose() -> None
 
 def test_the_hosted_loader_builds_every_match_run_source() -> None:
     """A source wired into a match run gets its first build from the lake workflow without
-    being listed by hand (court RSS feeds are polled by the refresh workflow instead)."""
+    being listed by hand (court RSS feeds are polled by the refresh workflow instead, and a
+    source whose config says `enabled: false` waits for the owner)."""
     from equity import lake
     from equity.matching.resolve import STATES, state_sources
 
-    ids = {c.source_id for c in REGISTRY}
+    ids = {c.source_id for c in REGISTRY
+           if getattr(getattr(c(), "config", None), "enabled", True)}  # fmt: skip
     built = set(lake.parcel_sources())
     wanted = {s for state in STATES for s in state_sources(state)
               if s in ids and not s.endswith(".rss")}  # fmt: skip
@@ -442,3 +444,18 @@ def test_sources_whose_last_build_did_not_finish_go_in_the_second_lane(
     assert capsys.readouterr().out == "zz.empty zz.new\n"
     assert refresh.main([*args, "retry", *ids]) == 0
     assert capsys.readouterr().out == "zz.slow\n"
+
+
+def test_held_sources_are_never_listed_as_due(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The refresh workflow builds what `due` prints: a held source keeps its cadence but is
+    left alone, and every held id is a registered source with a rule."""
+    held = refresh.held()
+    rules = refresh.rules()
+    assert held <= set(refresh.registered())
+    assert all(refresh.rule_for(s, rules) for s in held)
+    monkeypatch.setattr(refresh, "due", lambda *_: ["a.free", "b.held"])
+    monkeypatch.setattr(refresh, "held", lambda: frozenset({"b.held"}))
+    assert refresh.main(["--lake", str(tmp_path), "due"]) == 0
+    assert capsys.readouterr().out.split() == ["a.free"]

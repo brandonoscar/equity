@@ -1,0 +1,114 @@
+{
+ "cap": null,
+ "day": "2026-06-10",
+ "docs": [
+  {
+   "amount": "$10.00",
+   "book": null,
+   "code": "WARRANTY DEED",
+   "executed": "06/05/2026",
+   "filed": "06/10/2026",
+   "grantees": [
+    "TESTOWNER 63A491",
+    "TESTOWNER EF034B",
+    "TESTOWNER 954D35"
+   ],
+   "grantors": [
+    "TESTOWNER DB0764",
+    "TESTOWNER C27AEA",
+    "TESTOWNER 0BBA86",
+    "TESTOWNER CC49D9"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00325992",
+   "page": null,
+   "parcels": [
+    "TESTPARCEL1"
+   ],
+   "refs": []
+  },
+  {
+   "amount": "$400,000.00",
+   "book": null,
+   "code": "TRUST DEED",
+   "executed": "06/05/2026",
+   "filed": "06/10/2026",
+   "grantees": [
+    "TESTOWNER 0A872A",
+    "TESTOWNER 9D7427"
+   ],
+   "grantors": [
+    "TESTOWNER 1171C0",
+    "TESTOWNER 4993D9",
+    "TESTOWNER 954D35"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00325993",
+   "page": null,
+   "parcels": [
+    "TESTPARCEL1"
+   ],
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "ASSIGNMENT OF TRUST DEED",
+   "executed": "06/10/2026",
+   "filed": "06/10/2026",
+   "grantees": [
+    "TESTOWNER DA4C2D LLC"
+   ],
+   "grantors": [
+    "TESTOWNER E5A9F1",
+    "TESTOWNER 0B3245 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00325998",
+   "page": null,
+   "parcels": [
+    "TESTPARCEL1"
+   ],
+   "refs": [
+    "00308967"
+   ]
+  },
+  {
+   "amount": "$1,068,550.93",
+   "book": null,
+   "code": "NOTICE OF LIEN",
+   "executed": "06/10/2026",
+   "filed": "06/10/2026",
+   "grantees": [
+    "TESTOWNER E210CA CORP"
+   ],
+   "grantors": [
+    "TESTOWNER E3DA88 LLC",
+    "TESTOWNER 9A989D CORP"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00326000",
+   "page": null,
+   "parcels": [
+    "TESTPARCEL1",
+    "TESTPARCEL2",
+    "TESTPARCEL3",
+    "TESTPARCEL4"
+   ],
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 10,
+ "total": 10,
+ "unit": "documents"
+}

@@ -1,0 +1,110 @@
+{
+ "rows": [
+  {
+   "block": "1",
+   "list_date": "2026-12-08",
+   "lot": "27",
+   "qualifier": "",
+   "total": "449.87"
+  },
+  {
+   "block": "3",
+   "list_date": "2026-12-08",
+   "lot": "6.01",
+   "qualifier": "",
+   "total": "8,446.83"
+  },
+  {
+   "block": "3",
+   "list_date": "2026-12-08",
+   "lot": "7.01",
+   "qualifier": "",
+   "total": "8,178.46"
+  },
+  {
+   "block": "5",
+   "list_date": "2026-12-08",
+   "lot": "9",
+   "qualifier": "",
+   "total": "4,943.05"
+  },
+  {
+   "block": "5",
+   "list_date": "2026-12-08",
+   "lot": "11",
+   "qualifier": "C0001",
+   "total": "2,536.29"
+  },
+  {
+   "block": "5",
+   "list_date": "2026-12-08",
+   "lot": "15",
+   "qualifier": "",
+   "total": "1,286.86"
+  },
+  {
+   "block": "5",
+   "list_date": "2026-12-08",
+   "lot": "26",
+   "qualifier": "C0003",
+   "total": "278.61"
+  },
+  {
+   "block": "5",
+   "list_date": "2026-12-08",
+   "lot": "26",
+   "qualifier": "C0009",
+   "total": "379.35"
+  },
+  {
+   "block": "5",
+   "list_date": "2026-12-08",
+   "lot": "28",
+   "qualifier": "",
+   "total": "2,202.66"
+  },
+  {
+   "block": "5",
+   "list_date": "2026-12-08",
+   "lot": "32",
+   "qualifier": "C0206",
+   "total": "1,161.29"
+  },
+  {
+   "block": "5",
+   "list_date": "2026-12-08",
+   "lot": "32",
+   "qualifier": "C0413",
+   "total": "2,429.70"
+  },
+  {
+   "block": "5",
+   "list_date": "2026-12-08",
+   "lot": "32",
+   "qualifier": "C0506",
+   "total": "1,249.42"
+  },
+  {
+   "block": "5",
+   "list_date": "2026-12-08",
+   "lot": "32",
+   "qualifier": "C0714",
+   "total": "2,225.62"
+  },
+  {
+   "block": "5",
+   "list_date": "2026-12-08",
+   "lot": "32",
+   "qualifier": "C0807",
+   "total": "1,381.46"
+  },
+  {
+   "block": "5",
+   "list_date": "2026-12-08",
+   "lot": "32",
+   "qualifier": "C0819",
+   "total": "1,112.37"
+  }
+ ],
+ "url": "https://www.westnewyorknj.org/wp-content/uploads/2026/12/Tax-Sale-List.pdf"
+}

@@ -1,0 +1,40 @@
+source_id: az.greenlee.tax_lien_sale
+state: AZ
+county_fips: "04011"
+# Greenlee County AZ Treasurer 'Tax Lien Sale' list for February 19, 2026: 131 parcels with
+# delinquent taxes for 2024, $60,793.15 in all: a text PDF, one line per parcel (parcel number,
+# owner, description, amount). A '*' after the amount: prior-year taxes, assessments or an earlier
+# tax sale exist. '(BD)' after a name is not explained in the list and is dropped from the name.
+# The list does not say which liens sold. The link is the county's fixed 'web posting' address;
+# the 2027 file will have another name.
+api: pdf
+url: https://greenlee.az.gov/wp-content/uploads/2020/07/2026-TAX-LIEN-SALE-WEB-POSTING.pdf
+header: pin
+pdf_blocks:
+  start: '^\s*[0-9]{8}'
+  run_sep: ' '
+  regions: {left: [0, 100], owner: [100, 300], money: [690, 800]}
+  fields:
+    pin: {region: left, pattern: '^\s*([0-9]{8}[A-Z]?)(?=\s|$)'}
+    owner: {region: owner, pattern: '^\s*([^*]+?)(?:\s*\(BD\))?\s*(?:\*.*)?$'}   # the last row runs on into the footnote
+    amount: {region: money, pattern: '^\s*\$\s*([0-9][0-9,]*\.[0-9]{2})\*?\s*$'}
+  require: [pin, amount]
+listed_on: listed_on
+list_date: "2026-02-19"
+date_field: listed_on
+uid: pin
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Greenlee County 2026 tax lien sale parcel (2024 taxes)
+amount: amount
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Greenlee County Treasurer}
+parcel: {kind: pin, field: pin, county_fips: "04011"}
+tax_sale_events:
+  - {stage: offered, date: listed, amount: amount}
+terms:
+  url: https://greenlee.az.gov/tax-lien-sale-faq/
+  summary: "Greenlee County AZ public document, no login, CAPTCHA or fee. The treasurer's tax lien FAQ says the parcel list is posted for the sale. No terms, privacy or disclaimer page is linked from the page read. robots.txt disallows only /wp-admin/ and names no AI crawler."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

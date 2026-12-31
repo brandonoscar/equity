@@ -1,0 +1,38 @@
+# Miami-Dade County Local Business Tax receipts (ArcGIS item fba37cce964e4c55bd6a1614c6f789a0,
+# updated daily): 183,270 on 2026-12-27. 111,515 owner cells read "COMPANY C/O PERSON TITLE": the
+# company and the person become two holders. A last word that is not on the list stays in the name.
+source_id: fl.miami_dade.local_business_tax
+state: FL
+jurisdiction: "12086"
+fetch: arcgis
+urls: [https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/Local_Business_Tax_Feature_Layer_View/FeatureServer/0]
+columns: [RECEIPTNO, ACCOUNTNO, YEAR, ACCSTATUS, BUSSDATE, BUSCDATE, OWNERNAME, BUSNAME, BUSADDR, BUSADDR2, BUSCITY, BUSSTATE, ZIPCODE, CATGRYNAME, MAILADDR, MAILADDR2, MAILCITY, MAILSTATE, MAILZIP]
+key: RECEIPTNO
+id_prefix: "MDC-LBT:"
+terms_url: https://www.arcgis.com/home/item.html?id=fba37cce964e4c55bd6a1614c6f789a0
+terms_summary: "Miami-Dade County open data, provided as is, for illustration, not for site-specific or financial decisions on its own; no restriction on use."
+checked_on: 2026-12-27
+license:
+  name: [BUSNAME, OWNERNAME]
+  type: CATGRYNAME
+  status: ACCSTATUS
+  issued_on: BUSSDATE
+  address: {street: [BUSADDR, BUSADDR2], city: BUSCITY, state: BUSSTATE, zip: ZIPCODE}
+  mailing: {street: [MAILADDR, MAILADDR2], city: MAILCITY, state: MAILSTATE, zip: MAILZIP}
+join_titles: true
+holders:
+  - role: other
+    title: OWNER
+    name: OWNERNAME
+    cut: {at: "C/O", keep: before}
+    address: {street: [MAILADDR, MAILADDR2], city: MAILCITY, state: MAILSTATE, zip: MAILZIP}
+  - role: other
+    title: CARE OF
+    name: OWNERNAME
+    last_first: true
+    cut: {at: "C/O", keep: after}
+    titles:
+      sep: " "
+      words: {PRES: officer, PRESIDENT: officer, VP: officer, CEO: officer, CFO: officer, MGR: manager, MANAGER: manager,
+              MGRM: manager, AMBR: member, DIR: director, QUALIFIER: other, QUALIFER: other}
+pii_fields: [OWNERNAME, BUSNAME, BUSADDR, BUSADDR2, MAILADDR, MAILADDR2]

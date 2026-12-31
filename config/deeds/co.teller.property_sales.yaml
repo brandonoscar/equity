@@ -1,0 +1,32 @@
+source_id: co.teller.property_sales
+state: CO
+county_fips: "08119"
+# Teller County CO Assessor "All Sales" workbook (Sales Info page; 7,091 rows on 2026-12-23,
+# 2022-01-03 to 2026-11; the page says from 2018, the file starts in 2022): one row per account per sale
+# with the Clerk and Recorder reception number, deed code, sale date and price. No buyer or
+# seller. Every sale, not only the qualified ones. A bill of sale (BS, BOS) or a title transfer
+# (TTRN) moves a mobile home, not land, and MD and UNW are not explained on the site: OTHER.
+# 33 rows are sales of severed mineral accounts, loaded like the rest. The date is the sale
+# date, not the recording date. The county replaces the file each month.
+# TODO(Brandon): the deed codes are not defined on the site (TRD could be a treasurer's or a
+# trustee's deed, PDS a public trustee's); both are loaded as a plain DEED.
+api: xlsx
+url: https://tellercounty.gov/DocumentCenter/View/2327/All-Sales
+date_field: saledate
+date_format: {saledate: mdy}
+uid: [receptionno, accountno]
+doc_type:
+  field: deedcode
+  map: {BS: OTHER, BOS: OTHER, TTRN: OTHER, MD: OTHER, UNW: OTHER}
+  default: DEED
+doc_type_raw: {field: deedcode}
+consideration: saleprice
+parties: []   # the workbook names neither side of the sale
+extra_pii: [subname, subdivision]   # only for recorded fixtures
+parcel: {kind: pin, field: parcelno, county_fips: "08119"}   # = co.statewide.parcels parcel_id, dot kept
+terms:
+  url: https://tellercounty.gov/privacy
+  summary: "Teller County CO Assessor public Excel download, no login, CAPTCHA or fee. The page gives the data 'as a courtesy only'; the privacy policy and site disclaimer say nothing about copying, automated access or commercial use, and the copyright page says all rights reserved. robots.txt allows /DocumentCenter/View/ for every group, the one naming ClaudeBot included; Crawl-delay 10 is kept."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

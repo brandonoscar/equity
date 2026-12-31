@@ -1,0 +1,41 @@
+source_id: ca.lake.tax_auction
+state: CA
+county_fips: "06033"   # Lake County
+# Lake County Treasurer-Tax Collector 'Tax Defaulted Land Sale #165' list for the February 19 to
+# 23, 2027 online sale (PDF, 16 pages, updated December 9, 2026): fee parcel, status, minimum
+# bid, address and city. No assessee is printed. Rows marked REDEEMED or WITHDRAWN (26 of 559)
+# are left out. The minimum bid is a price, not a debt, so each row is a NOTICE_OF_SALE and a
+# scheduled forced_sale (tax_deed), with the bid kept as printed in the source record. The list
+# is posted again under a new address as parcels are redeemed, so it is found by its title.
+api: pdf
+pdf_engine: pdfminer
+url: https://www.lakecountyca.gov/DocumentCenter/View/18255/TDLS-165-TAX-SALE-2027---FEBRUARY-19TH---23RD---LIST-AS-OF-12-9-2026
+link_from:
+  page: https://www.lakecountyca.gov/1109/Tax-Collector
+  pattern: '/DocumentCenter/View/\d+/TDLS-165-'
+header: (every line)
+pdf_columns:
+  names: [item, apn, min_bid, address, city]   # a status prints in the apn's own run
+  cuts: [64, 206, 291, 455]
+  require: {apn: '^[0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3}$'}
+as_of: {field: as_of, after: 'Updated'}
+listed_on: sale_on
+list_date: 2027-02-19
+date_field: as_of
+uid: [apn, sale_on]
+doc_type: NOTICE_OF_SALE
+doc_type_raw: Lake County tax defaulted land sale 165 list
+forced_sale: {sale_type: tax_deed, date: sale_on, status: {default: scheduled}}
+property_address: {line1: address, city: city, state_const: CA}
+parties:
+  - {role: creditor, const: Lake County Tax Collector, person_names: false}
+# ca.lake.parcels keys a lot by the first 8 digits: '002-009-230-000' is its '00200923'
+parcel: {kind: pin, field: apn, strip: "-", county_fips: "06033",
+         rewrite: {pattern: '^([0-9]{8})[0-9]{4}$', replace: '\1'}}
+append_polls: true   # one list a sale: earlier ones are kept
+terms:
+  url: https://www.lakecountyca.gov/copyright
+  summary: "Lake County CA Treasurer-Tax Collector's published sale list, a free PDF linked from the Tax Collector page (/1109/Tax-Collector), no login, CAPTCHA or fee. The copyright page says only 'All rights reserved' (a bare notice, not a bar under docs/sources/access-rulings.md, 2026-12-15); the privacy page states no terms (read 2026-12-23). robots.txt (CivicPlus, Crawl-delay 10) names ClaudeBot and Claude-SearchBot but bars them only from admin, search, calendar, map, alert, bid and FAQ pages, not /DocumentCenter/View (read 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
