@@ -35,10 +35,10 @@ says that it does not know.
 
 | Page | Shows |
 |---|---|
-| Results | properties with their value and owner; names, one line per name as written, with the count of properties, debts, mortgages and papers under exactly that name |
-| Property | value as printed (appraised or assessed, and the year), owners, papers and tax lists that print this parcel number, and apart from those, debts and mortgages under an owner's name |
+| Results | properties with their value and owner; names, one line per set of name words (JR and SR share a line, and it says so), with the properties, debt papers (how many are paid off, how many do not print the side), mortgages and papers under it. The county is applied before a list is cut, and a cut list says how many there are |
+| Property | value as printed (appraised or assessed, and the year), owners, papers and tax lists that print this parcel number, and apart from those, debts and mortgages under an owner's name. A number only a paper or a tax list prints has a page too, which says it is not on the roll |
 | Name | properties, debts, mortgages, payoffs, deeds and other papers by the side the name is on; linked names; addresses |
-| What it covers | per county: properties, recorded papers and their dates, tax lists, and the days each source was read |
+| What it covers | per county: properties, recorded papers and their dates, papers held with no name and no parcel number, tax lists, and the first and last day its sources were read |
 
 ## What it never says
 
@@ -51,8 +51,8 @@ says that it does not know.
 - **No debt is called open.** A payoff often does not say which paper it pays. "Paid off" is shown
   only where a recorded release cites the paper, or the record itself says satisfied.
 - **No total, equity or score** is worked out. Amounts and values are as printed.
-- Names on the private do-not-show list (`equity.suppression`) are left out, and restricted sources
-  withhold their names. Where that list is not on the machine, the page says so.
+- Names on the private do-not-show list (`equity.suppression`) are withheld wherever they would show, and
+  restricted sources withhold their names. Where that list is not on the machine, the page says so.
 
 It is for recovering debts the business holds or may buy: never for credit, insurance, employment
 or housing decisions (FCRA).
@@ -65,4 +65,30 @@ or housing decisions (FCRA).
 - 81% of the owner addresses on that roll repeat the city, state and ZIP on the street line
   (`OwnerAddress2` or `3` repeats `OwnerCity`). The page reads them (`search_page.unsplit_at`);
   the matcher's "same name, same address" rule does not, so a true A can show as a C.
-- The county recorder indexes print names and no parcel number.
+- Of 2,343,194 recorded papers, 160,853 print a parcel number. The rest are found by name only, and
+  162,522 are held with neither a name nor a parcel number, so no search finds them.
+- 21 of the 55 counties have no recorded papers in the file, and no county has court cases,
+  business registrations or bankruptcies there. 15,497 parcel numbers printed on the state's
+  tax and land lists are not on its roll.
+
+## Checked
+
+On the full West Virginia file (31 December 2026: 1,503,369 properties, 2,765,604 papers, 1.5 GB),
+4 processors, one question at a time, 100 of each:
+
+| Question | Middle | 19 of 20 within |
+|---|---|---|
+| Name | 1.0 s | 1.7 s |
+| Address | 0.4 s | 0.7 s |
+| Parcel number | 0.6 s | 0.7 s |
+| Property page | 0.3 s | 0.8 s |
+| Name page | 0.3 s | 0.9 s |
+
+Most of a name search is the index's own name scoring (`equity.search.rank`). A post office box in
+wide use takes about 2 seconds.
+
+- **Against the stored source files**, read apart from the index: 200 name pages and 150 property
+  pages, with their properties, owners, values and papers. No difference.
+- **Against the state's own roll, live**: 150 properties. Owner, value and year the same on all.
+- **Typed back in**: 141 names, 88 addresses and 60 parcel numbers taken from the records. Each
+  found its own record.

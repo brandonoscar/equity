@@ -16,12 +16,12 @@ import json
 import queue
 import sys
 import time
-from collections.abc import Iterable, Iterator
-from contextlib import contextmanager
+from collections.abc import Callable, Iterable
+from concurrent.futures import ThreadPoolExecutor
 from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeVar
 from urllib.parse import parse_qs, urlencode, urlsplit
 
 import duckdb
@@ -29,9 +29,11 @@ import duckdb
 from equity import search_page as sp
 from equity.search_index import connect
 
+T = TypeVar("T")
 HOST = "127.0.0.1"  # this machine only: never an option
 PORT = 8765
 READERS = 4  # questions answered at once
+THREADS = 2  # processor threads each may use, so several people do not queue for them
 
 CSS = """
 :root{color-scheme:light dark;--bg:#fff;--ink:#14161a;--soft:#5a626b;--line:#d9dde1;
@@ -58,7 +60,8 @@ margin:18px 0;padding:14px 0;border-block:1px solid var(--line)}
 .facts b{display:block;font-size:22px;line-height:1.25;overflow-wrap:anywhere}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}
 th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}
-th{font-size:14px;color:var(--soft);font-weight:600}td.n,th.n{text-align:right;white-space:nowrap}
+th{font-size:14px;color:var(--soft);font-weight:600}th{vertical-align:bottom}
+td.n,th.n{text-align:right}td.n{white-space:nowrap}details .ref{max-width:26ch}
 .ref{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
 .tag{display:inline-block;background:var(--mark);padding:1px 7px;border-radius:3px;font-size:14px}
 details>summary{cursor:pointer;padding:6px 0}
@@ -73,7 +76,8 @@ def e(x: Any) -> str:
 
 
 def money(x: Any) -> str:
-    return "" if x is None else f"${float(x):,.0f}"
+    """As printed: cents when there are any."""
+    return "" if x is None else f"${float(x):,.2f}".removesuffix(".00")
 
 
 def link(path: str, text: Any, **q: str | None) -> str:
@@ -111,12 +115,21 @@ def value_of(p: dict[str, Any]) -> str:
 
 
 def parcel_table(rows: list[dict[str, Any]]) -> str:
+    def value(p: dict[str, Any]) -> str:
+        return value_of(p) if p["on_roll"] else "not on the property roll held here"
+
     return table(["Property", "County", "Owner of record", "Value"], [
         [link("/parcel", place(p) or "no street address held", id=p["parcel_uid"])
          + f'<div class=ref>{e(p["parcel_uid"])}</div>',
          e(sp.county_name(p["parcel_uid"])),
          "<br>".join(e(o) for o in p["owners"][:6]) + (" and more" if len(p["owners"]) > 6 else ""),
-         e(value_of(p))] for p in rows])  # fmt: skip
+         e(value(p))] for p in rows])  # fmt: skip
+
+
+def counted(got: dict[str, Any]) -> str:
+    """How many there are, and how many are drawn when that is fewer."""
+    n, shown = got["total"], len(got["rows"])
+    return f"{n:,}" + (f", the first {shown} shown" if shown < n else "")
 
 
 def paper_name(d: dict[str, Any]) -> str:
@@ -125,7 +138,7 @@ def paper_name(d: dict[str, Any]) -> str:
     kind = str(d["doc_type"] or "").replace("_", " ").lower()
     paid = "<br><span class=tag>paid off</span>" if d["released"] else ""
     if not printed or printed.lower() == kind:
-        return e(kind.capitalize()) + paid
+        return e(printed or kind.capitalize()) + paid
     return f"{e(printed)}{paid}<div class=ref>filed here as {e(kind)}</div>"
 
 
@@ -135,6 +148,18 @@ def amount_of(d: dict[str, Any]) -> str:
     if d.get("consideration") is not None:
         return f"{money(d['consideration'])} price"
     return "<span class=soft>none printed</span>"
+
+
+def debts_of(x: dict[str, Any]) -> str:
+    """Debt papers under a name, never called open: how many are paid off, and how many do not
+    print which side the name is on."""
+    said = (("paid", "paid off"), ("unsided", "more, side not printed"))
+    more = [f"{x[k]:,} {t}" for k, t in said if x[k]]
+    return f"{x['debts']:,}" + "".join(f"<div class=ref>{e(m)}</div>" for m in more)
+
+
+def ends(found: list[str]) -> str:
+    return f"some records end {', '.join(found)}" if found else ""
 
 
 def cite(d: dict[str, Any]) -> str:
@@ -219,12 +244,16 @@ class Page:
         bare = sum(x["properties"] - x["addressed"] for x in c["counties"])
         if bare:
             say.append(f"{bare:,} of {sum(x['properties'] for x in c['counties']):,} properties "
-                       "are held without their street address: an address finds them only when "
-                       "the owner gets mail there.")  # fmt: skip
-        loose = sum(x["papers"] - x["on_parcel"] for x in c["counties"])
-        if loose:
+                       "are held without their street address: an address finds one only when "
+                       "its owner's mailing address, as printed, is that address.")  # fmt: skip
+        lost = sum(x["lost"] for x in c["counties"])
+        loose = sum(x["papers"] - x["on_parcel"] for x in c["counties"]) - lost
+        if loose > 0:
             say.append(f"{loose:,} recorded papers print no parcel number, so they can only be "
                        "found by name.")  # fmt: skip
+        if lost:
+            say.append(f"{lost:,} papers are held with no name and no parcel number: no search "
+                       "finds them.")  # fmt: skip
         if c["missing"]:
             say.append(f"No {', '.join(c['missing'])} are in this file.")
         if not c["suppression"]:
@@ -246,56 +275,68 @@ class Page:
                 f"{c['addressed']:,}" if c["properties"] else "",
                 f"{c['papers']:,}" if c["papers"] else "none held", e(span),
                 f"{c['on_parcel']:,}" if c["papers"] else "",
+                f"{c['lost']:,}" if c["papers"] else "",
                 f"{c['lists']:,}" if c["lists"] else "none held",
-                e(read or "not known") + f'<div class=ref>{e(", ".join(c["sources"]))}</div>',
+                e(read or "not known") + f"<details><summary>{len(c['sources'])} sources</summary>"
+                f"<div class=ref>{'<br>'.join(e(x) for x in c['sources'])}</div></details>",
             ])  # fmt: skip
         return self.shell("What it covers", (
             f"<h1>What it covers</h1><p>{e(self.age())}</p>{self.gaps()}"
             + table(["County", "Properties", "With a street address", "Recorded papers",
-                     "Dates on them",
-                     "Of them, with a parcel number", "Tax, land and transfer lists",
-                     "Read from the source"], rows, (1, 2, 3, 5, 6))))  # fmt: skip
+                     "Dates on the papers",
+                     "Papers with a parcel number", "Papers with no name or parcel",
+                     "Lines on tax and land lists",
+                     "Read from the source"], rows, (1, 2, 3, 5, 6, 7))))  # fmt: skip
 
     def results(self, r: dict[str, Any], how: str, county: str | None, took: float) -> str:
         said = f'{e(r["kind"].capitalize())} search for "{e(r["q"])}"'
         where = f" in {e(sp.county_name(county))}" if county else ""
-        n = len(r["parcels"]) + len(r["parties"]) + len(r["names"])
         out = [f"<h1>{said}{where}</h1>"]
         out += [f"<p class=note>{e(x)}</p>" for x in r["notes"]]
-        if not n:
+        lists = ("parcels", "mailed", "parties")
+        if not r["names"] and not any(r[k]["total"] for k in lists):
             out.append("<p>Nothing found. Check the spelling, or choose what you typed "
                        "in the box above.</p>" + self.gaps())  # fmt: skip
-        if r.get("kept_back"):
+        if r["kept_back"]:
             out.append("<p class=note>A name that fits is on the do-not-show list.</p>")
-        if r["parcels"]:
-            out.append(f"<h2>Properties ({len(r['parcels'])})</h2>" + parcel_table(r["parcels"]))
-        if r["mailed"]:
-            out.append(f"<h2>Properties whose owner gets mail at this address ({len(r['mailed'])})"
-                       "</h2><p class='soft small'>The property itself may be somewhere else.</p>"
-                       + parcel_table(r["mailed"]))  # fmt: skip
-        if r["parties"]:
-            out.append(f"<h2>Names recorded at this address ({len(r['parties'])})</h2>"
+        if r["parcels"]["total"]:
+            out.append(f"<h2>Properties ({counted(r['parcels'])})</h2>"
+                       + parcel_table(r["parcels"]["rows"]))  # fmt: skip
+        if r["mailed"]["total"]:
+            out.append("<h2>Properties whose owner gets mail at this address "
+                       f"({counted(r['mailed'])})</h2>"
+                       "<p class='soft small'>The property itself may be somewhere else.</p>"
+                       + parcel_table(r["mailed"]["rows"]))  # fmt: skip
+        if r["parties"]["total"]:
+            out.append(f"<h2>Names recorded at this address ({counted(r['parties'])})</h2>"
                        + table(["Name", "Address", "Record"], [
-                           [link("/search", p["raw_name"], q=p["raw_name"], how="name"),
+                           [e(p["raw_name"]) if p["raw_name"] == sp.WITHHELD
+                            else link("/search", p["raw_name"], q=p["raw_name"], how="name"),
                             e(place(p)), f'<span class=ref>{e(p["ref"])}</span>']
-                           for p in r["parties"]]))  # fmt: skip
+                           for p in r["parties"]["rows"]]))  # fmt: skip
         if r["names"]:
-            more = ""
-            if r["more"]:
-                more = f", and {r['more']:,} more fit: type more of the name or pick a county"
-            out.append(
-                f"<h2>Names ({len(r['names'])}{e(more)})</h2>"
-                "<p class='soft small'>One line is one name as written. Two people can share it."
-                "</p>" + table(
-                    ["Name", "Fits because", "Properties", "Debts owed", "Mortgages", "All papers",
-                     "Counties"],
-                    [[link("/name", x["raw_name"], key=x["name_key"], county=county),
-                      e(sp.RULES.get(x["rule"], x["rule"].replace("_", " "))),
-                      f"{x['properties']:,}", f"{x['debts']:,}", f"{x['loans']:,}",
-                      f"{x['papers']:,}", e(self.places(x["counties"]))] for x in r["names"]],
-                    (2, 3, 4, 5)))  # fmt: skip
+            out.append(self.name_list(r, county))
         out.append(f"<p class='soft small'>Answered in {took:.2f} seconds.</p>")
         return self.shell(r["q"], "".join(out), r["q"], how, county)
+
+    def name_list(self, r: dict[str, Any], county: str | None) -> str:
+        rows = [
+            [link("/name", x["raw_name"], key=x["name_key"], county=county)
+             + (f"<div class=ref>{e(ends(x['endings']))}</div>" if x["endings"] else ""),
+             e(sp.RULES.get(x["rule"], x["rule"].replace("_", " "))), f"{x['properties']:,}",
+             debts_of(x), f"{x['loans']:,}", f"{x['papers']:,}", e(self.places(x["counties"]))]
+            for x in r["names"]]  # fmt: skip
+        out = (f"<h2>Names ({len(rows)}{' shown' if r['more'] else ''})</h2>"
+               "<p class='soft small'>One line is one set of name words, in any order. Two people "
+               "can share it, and JR and SR are on the same line.</p>")  # fmt: skip
+        if r["more"]:
+            wider = "" if len(rows) > sp.MAX_NAMES else " " + link(
+                "/search", "Show more", q=r["q"], how="name", county=county, more="1")  # fmt: skip
+            tip = "Type more of the name" + ("." if county else ", or pick a county.")
+            out += (f"<p class=note>At least {r['more']:,} more names fit and are not shown. "
+                    f"{tip}{wider}</p>")  # fmt: skip
+        return out + table(["Name", "Fits because", "Properties", "Debt papers", "Mortgages taken",
+                            "All papers", "Counties"], rows, (2, 3, 4, 5))  # fmt: skip
 
     def places(self, fips: list[str], most: int = 4) -> str:
         names = [self.by_fips[f]["county"].removesuffix(" County") if f in self.by_fips
@@ -317,18 +358,23 @@ class Page:
         if p["flag"]:
             out.append(f"<p class=note>This name is marked {e(p['flag'].replace('_', ' '))}: it "
                        "is not treated as a person who owes.</p>")  # fmt: skip
-        n = p["properties_total"]
-        cut = f", the first {len(p['properties'])} shown" if n > len(p["properties"]) else ""
-        out.append(f"<h2>Properties owned under this name ({n:,}{cut})</h2>"
-                   + (parcel_table(p["properties"]) if n else "<p>None held.</p>"))  # fmt: skip
+        if p["endings"]:
+            out.append(f"<p class=note>On this page {e(ends(p['endings']))} and others do not end "
+                       "the same way. They can be different people: read the name on each "
+                       "paper.</p>")  # fmt: skip
+        own = p["properties"]
+        out.append(f"<h2>Properties owned under this name ({counted(own)})</h2>")
+        out.append(parcel_table(own["rows"]) if own["total"] else "<p>None held.</p>")
         if p["papers_total"] > len(p["papers"]):
             out.append(f"<p class=note>{p['papers_total']:,} papers name them. The newest "
                        f"{len(p['papers'])} are shown.</p>")  # fmt: skip
         for g, title in (("owes", "Debts and court orders recorded against this name"),
+                         ("unsided", "Debt papers that do not say which side this name is on"),
                          ("loan", "Mortgages and loan papers"),
                          ("payoff", "Payoffs and releases"),
-                         ("debt_unknown_side", "Debt papers that do not say which side"),
+                         ("lent", "Loans this name made"),
                          ("is_owed", "Debts owed to this name"), ("deed", "Deeds"),
+                         ("says_lien", "Filed as other, though its printed name says lien"),
                          ("other", "Other papers")):  # fmt: skip
             docs = by.get(g, [])
             if docs or g in ("owes", "loan", "payoff"):
@@ -342,8 +388,9 @@ class Page:
         for g, title, unit in (("owner", "Owns a property with them", "properties"),
                                ("paper", "Named on the same paper", "papers"),
                                ("address", "Same mailing address", "sources")):  # fmt: skip
-            if rows := p["linked"][g]:
-                out.append(f"<h2>{title}</h2><p class='soft small'>A lead to follow, not proof "
+            if rows := p["linked"][g]["rows"]:
+                out.append(f"<h2>{title} ({counted(p['linked'][g])})</h2>"
+                           "<p class='soft small'>A lead to follow, not proof "
                            "of a tie.</p>" + table(["Name", unit.capitalize()], [
                                [names_link(x), str(x["n"])] for x in rows], (1,)))  # fmt: skip
         if p["addresses"]:
@@ -371,32 +418,32 @@ class Page:
 
     def parcel(self, p: dict[str, Any], took: float) -> str:
         county = self.by_fips.get(p["uid"][:5])
-        v = [r for r in p["records"] if r.get("appraised_total") is not None
-             or r.get("assessed_value") is not None]  # fmt: skip
-        best: dict[str, Any] = max(v, key=lambda r: r["tax_year"] or 0, default={})
         out = [
             f"<h1>{e(place(p) or 'No street address held')}</h1>"
             f"<p class=soft>{e(sp.county_name(p['uid']))}, parcel {e(p['uid'])}</p>"
         ]
-        facts = [(value_of(best), "value, as the source prints it")]
-        use = next((r["land_use_desc"] for r in p["records"] if r.get("land_use_desc")), None)
-        acres = next((a["acres"] for r in p["records"] for a in r.get("acres", [])), None)
-        facts += [(str(use), "land use")] if use else []
-        facts += [(f"{acres:,.2f}", "acres")] if acres else []
-        out.append(self.facts(facts))
+        if p["on_roll"]:
+            facts = [(value_of(p), "value, as the source prints it")]
+            facts += [(str(p["land_use"]), "land use")] if p["land_use"] else []
+            facts += [(f"{p['acres']:,.2f}", "acres")] if p["acres"] else []
+            out.append(self.facts(facts))
+        else:
+            out.append(
+                "<p class=note>This number is not on the property roll held here, so its owner "
+                "and value are not known. The papers and lists below print it.</p>"
+            )
         rows = [[names_link(o), e(o["mail"]), e(o["observed_on"] or ""),
                  f'<span class=ref>{e(o["ref"])}</span>'] for o in p["owners"]]  # fmt: skip
         out.append(f"<h2>Owners of record ({len(rows)})</h2>")
-        out.append(
-            table(["Name", "Gets mail at", "As of", "Record"], rows)
-            if rows
-            else "<p>None held.</p>"
-        )
+        if p["kept_back"]:
+            out.append("<p class=note>An owner is on the do-not-show list.</p>")
+        out.append(table(["Name", "Gets mail at", "As of", "Record"], rows) if rows
+                   else "<p>None held.</p>")  # fmt: skip
         out.append(self.on_parcel(p))
-        out.append(self.under_name(p, county))
-        refs = ", ".join(sorted({r["source_id"] for r in p["records"]}))
-        out.append(f"<p class=ref>Property record from {e(refs)}. "
-                   f"Answered in {took:.2f} seconds.</p>")  # fmt: skip
+        if rows:
+            out.append(self.under_name(p, county))
+        refs = f"Property record from {', '.join(p['sources'])}. " if p["sources"] else ""
+        out.append(f"<p class=ref>{e(refs)}Answered in {took:.2f} seconds.</p>")
         return self.shell(place(p) or p["uid"], "".join(out))
 
     def on_parcel(self, p: dict[str, Any]) -> str:
@@ -406,7 +453,8 @@ class Page:
                 [e(sp.printed_date(d["recorded_on"])), paper_name(d)
                  + cite(d),
                  amount_of(d), "names withheld" if d["restricted"]
-                 else "<br>".join(e(x) for x in d["parties"])]
+                 else "<br>".join(f"{names_link(x)} <span class=soft>{e(x['role'])}</span>"
+                                  for x in d["parties"])]
                 for d in p["papers"]], (2,)))  # fmt: skip
         else:
             out.append("<p>No paper or list held here prints this parcel number.</p>")
@@ -441,7 +489,8 @@ class Page:
              link("/name", d["owner"], key=d["name_key"]),
              f'<span class=tag>{e(d["grade"])}</span> '
              f'{e(sp.GRADES.get(d["grade"], "Not the same person by the rules"))}'
-             f'<div class=ref>{e(str(d["why"]).replace("_", " "))}</div>']
+             f'<div class=ref>{e(str(d["why"]).replace("_", " "))}'
+             f'{"" if d["sided"] else "; the paper does not say who owes"}</div>']
             for d in s["rows"]], (2,)))  # fmt: skip
         return "".join(out)
 
@@ -457,22 +506,34 @@ class Site:
         self.page = page
         self._free: queue.Queue[duckdb.DuckDBPyConnection] = queue.Queue()
         self._free.put(con)
+        con.execute(f"SET threads = {THREADS}")
         # Each reader has its own temporary tables, which search functions make and drop.
         for _ in range(readers - 1 if db else 0):
-            self._free.put(connect(db or Path(), read_only=True))
+            more = connect(db or Path(), read_only=True)
+            more.execute(f"SET threads = {THREADS}")
+            self._free.put(more)
+        # Its workers take questions in the order they came, so none is passed over.
+        self._pool = ThreadPoolExecutor(self._free.qsize())
 
-    @contextmanager
-    def reader(self) -> Iterator[duckdb.DuckDBPyConnection]:
-        con = self._free.get()
-        try:
-            yield con
-        finally:
-            self._free.put(con)
+    def ask(self, find: Callable[..., T], *args: Any) -> T:
+        """`find(con, *args)` on the next free reader."""
+
+        def run() -> T:
+            con = self._free.get()
+            try:
+                return find(con, *args)
+            finally:
+                self._free.put(con)
+
+        return self._pool.submit(run).result()
 
     def answer(self, target: str) -> tuple[int, str]:
         """(HTTP status, page) for a request path with its question."""
-        url = urlsplit(target)
-        ask = {k: v[0].strip()[: sp.MAX_QUERY] for k, v in parse_qs(url.query).items()}
+        try:
+            url = urlsplit(target)
+        except ValueError:  # http://[bad
+            url = urlsplit("/none")
+        ask = {k: v[0].strip() for k, v in parse_qs(url.query).items()}
         county = ask.get("county")
         if county not in self.page.by_fips:
             county = None
@@ -483,19 +544,13 @@ class Site:
             return 200, self.page.coverage()
         if url.path == "/search":
             how = ask.get("how", "auto")
-            with self.reader() as con:
-                got = sp.find(con, ask.get("q", ""), how, county)
+            most = sp.MORE_NAMES if ask.get("more") else sp.MAX_NAMES
+            got = self.ask(sp.find, ask.get("q", ""), how, county, most)
             return 200, self.page.results(got, how, county, time.perf_counter() - t)
-        if url.path == "/name" and ask.get("key"):
-            with self.reader() as con:
-                who = sp.person(con, ask["key"], county)
-            if who:
-                return 200, self.page.name(who, county, time.perf_counter() - t)
-        if url.path == "/parcel" and ask.get("id"):
-            with self.reader() as con:
-                lot = sp.parcel(con, ask["id"])
-            if lot:
-                return 200, self.page.parcel(lot, time.perf_counter() - t)
+        if url.path == "/name" and (who := self.ask(sp.person, ask.get("key", ""), county)):
+            return 200, self.page.name(who, county, time.perf_counter() - t)
+        if url.path == "/parcel" and (lot := self.ask(sp.parcel, ask.get("id", ""))):
+            return 200, self.page.parcel(lot, time.perf_counter() - t)
         return 404, self.page.shell("Not found", "<h1>Not in this search file</h1>"
                                     + self.page.gaps())  # fmt: skip
 
@@ -534,8 +589,11 @@ def handler(site: Site) -> type[BaseHTTPRequestHandler]:
                  "form-action 'self'; frame-ancestors 'none'; base-uri 'none'"),
             ):  # fmt: skip
                 self.send_header(k, v)
-            self.end_headers()
-            self.wfile.write(data)
+            try:
+                self.end_headers()
+                self.wfile.write(data)
+            except ConnectionError:  # the browser left before the answer came
+                self.close_connection = True
 
         def log_message(self, format: str, *args: Any) -> None:
             """Nothing: a request line holds the name that was looked up."""
