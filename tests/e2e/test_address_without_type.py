@@ -20,6 +20,12 @@ ROWS = [
     ("a5", "14 CLINTON ST", "TESTVILLE", "10801"),
     ("a6", "9 BROADWAY", "TESTVILLE", "10801"),
     ("a7", "9 BROADWAY AVE", "TESTVILLE", "10801"),
+    ("a8", "20 ELM ST APT 3", "TESTVILLE", "10801"),
+    ("a9", "20 ELM AVE", "TESTVILLE", "10801"),
+    ("b1", "123 5TH AVE", "TESTVILLE", "10801"),
+    ("b2", "12 DEER RUN RD", "TESTVILLE", "10801"),
+    ("b3", "12 LAKE ST", "TESTVILLE", "10801"),
+    ("b4", "12 LAKE SHORE DR", "TESTVILLE", "10801"),
 ]
 
 
@@ -48,6 +54,11 @@ def _at(con: Any, *args: Any, **kw: Any) -> tuple[list[str], bool]:
     ("12 Clinton 10999", {}, ["a3"]),
     ("12 Stone Hill", {"zip5": "10801"}, ["a4"]),
     ("12 Stone Hill Apt 3", {"zip5": "10801"}, ["a4"]),
+    ("20 Elm Apt 3", {"zip5": "10801"}, ["a8"]),
+    ("20 Elm Apt 4", {"zip5": "10801"}, ["a9"]),
+    ("123 5th", {"zip5": "10801"}, ["b1"]),
+    ("12 Deer Run", {"zip5": "10801"}, ["b2"]),
+    ("12 Lake Shore 10801", {}, ["b4"]),
 ])  # fmt: skip
 def test_every_street_of_that_name_there(con: Any, typed: str, place: Any,
                                          found: list[str]) -> None:  # fmt: skip

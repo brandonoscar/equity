@@ -1999,12 +1999,19 @@ def address_search(
             notes.append({"building": "no record gives this unit: these are the records of the "
                                       "building without a unit"})  # fmt: skip
     if not ids:  # "12 CLINTON" in a town or ZIP: every street of that name there
-        named = [(replace(r, street=s), t) for r, t in asks if r.zip5 or r.city
-                 for s in al.with_types(al.without_unit(r.street) or r.street)]  # fmt: skip
-        if ids := _addresses_at(con, named):
-            notes.append({"street_type": "no record gives this street with no type (ST, AVE): "
-                                         "these are at every street of that name there, "
-                                         "whatever the unit"})  # fmt: skip
+        # the longest reading of the street first ("12 LAKE SHORE 10801" is LAKE SHORE DR before
+        # it is LAKE ST in a town called SHORE), and its unit kept first
+        longest = max(len(al.words(r.street)) for r, _t in asks[1:] or asks)
+        for most, whole_street in ((True, True), (True, False), (False, True), (False, False)):
+            named = [(replace(r, street=s), t) for r, t in asks
+                     if (r.zip5 or r.city) and (len(al.words(r.street)) >= longest) is most
+                     for s in al.with_types(r.street if whole_street
+                                            else al.without_unit(r.street) or "")]  # fmt: skip
+            if ids := _addresses_at(con, named):
+                notes.append({"street_type": "no record gives this street with no type (ST, AVE): "
+                                             "these are at every street of that name there"
+                              + ("" if whole_street else ", whatever the unit")})  # fmt: skip
+                break
     if not ids:
         return {"parcels": [], "parties": []}
 

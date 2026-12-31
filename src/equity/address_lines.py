@@ -144,19 +144,24 @@ def unit_ways(line: str) -> list[str]:
 # The street types 99% of the index's address lines end in, commonest first.
 TYPES = ("ST", "DR", "RD", "AVE", "LN", "CT", "CIR", "PL", "WAY", "BLVD", "TER", "TRL", "LOOP",
          "PKWY", "HWY", "CV", "RUN", "PIKE", "PATH", "PT", "PARK", "SQ", "TPKE")  # fmt: skip
+# Those that also end a street's name (12 DEER RUN RD, 12 STONY POINT RD): not taken as its type.
+_NAMES_TOO = frozenset({"LOOP", "CV", "RUN", "PATH", "PT", "PARK"})
 
 
 def with_types(line: str) -> list[str]:
-    """`line` with each common street type, when it is a house number and a street name that says
-    no type of its own ("12 CLINTON": 12 CLINTON ST, 12 CLINTON DR, ...); else []."""
-    toks = words(line)
+    """`line` with each common street type, before its unit if it ends in one, when it is a house
+    number and a street name that says no type of its own ("12 CLINTON": 12 CLINTON ST, 12
+    CLINTON DR, ...); else []."""
+    street = without_unit(line) or line
+    unit = " ".join(words(line)[len(words(street)) :])
+    toks = words(street)
     if len(toks) < 2 or not toks[0][:1].isdigit() or _BOX.match(" ".join(toks[1:])):
         return []
-    if not any(w.isalpha() for w in toks[1:]):
+    if not any(c.isalpha() for w in toks[1:] for c in w):
         return []
-    if len(toks) > 2 and canon(line).split()[-1] in TYPES:  # 12 PARK is a name, not a type
+    if len(toks) > 2 and canon(street).split()[-1] in set(TYPES) - _NAMES_TOO:  # 12 PARK: a name
         return []
-    return [" ".join([*toks, w]) for w in TYPES]
+    return [" ".join([*toks, w, unit]).strip() for w in TYPES]
 
 
 def read(text: str) -> list[Reading]:
