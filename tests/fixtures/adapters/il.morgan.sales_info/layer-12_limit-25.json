@@ -1,0 +1,181 @@
+{
+ "layer": "https://services3.arcgis.com/95PFahBF8eyGEfuc/arcgis/rest/services/SalesInfo/FeatureServer/12",
+ "rows": [
+  {
+   "FID": 1,
+   "date_last_": 1742774400000,
+   "document_n": "654806",
+   "gross_sale": 85000,
+   "pin": "07-11-122-008"
+  },
+  {
+   "FID": 2,
+   "date_last_": 1743638400000,
+   "document_n": "654942",
+   "gross_sale": 97000,
+   "pin": "07-11-104-004"
+  },
+  {
+   "FID": 3,
+   "date_last_": 1735862400000,
+   "document_n": "653961",
+   "gross_sale": 39076,
+   "pin": "07-02-308-011"
+  },
+  {
+   "FID": 4,
+   "date_last_": 1736899200000,
+   "document_n": "654094",
+   "gross_sale": 1100000,
+   "pin": "07-03-400-004"
+  },
+  {
+   "FID": 5,
+   "date_last_": 1736899200000,
+   "document_n": "654094",
+   "gross_sale": 1100000,
+   "pin": "07-02-301-034"
+  },
+  {
+   "FID": 6,
+   "date_last_": 1737936000000,
+   "document_n": "654208",
+   "gross_sale": 784000,
+   "pin": "02-36-400-002"
+  },
+  {
+   "FID": 7,
+   "date_last_": 1741737600000,
+   "document_n": "654693",
+   "gross_sale": 2208000,
+   "pin": "04-25-300-002"
+  },
+  {
+   "FID": 8,
+   "date_last_": 1741737600000,
+   "document_n": "654693",
+   "gross_sale": 2208000,
+   "pin": "04-25-400-001"
+  },
+  {
+   "FID": 9,
+   "date_last_": 1742947200000,
+   "document_n": "654829",
+   "gross_sale": 65000,
+   "pin": "03-29-103-009"
+  },
+  {
+   "FID": 10,
+   "date_last_": 1737072000000,
+   "document_n": "654118",
+   "gross_sale": 874632,
+   "pin": "05-01-200-003"
+  },
+  {
+   "FID": 11,
+   "date_last_": 1736380800000,
+   "document_n": "654025",
+   "gross_sale": 10000,
+   "pin": "01-22-106-002"
+  },
+  {
+   "FID": 12,
+   "date_last_": 1743638400000,
+   "document_n": "654935",
+   "gross_sale": 110000,
+   "pin": "01-22-125-005"
+  },
+  {
+   "FID": 13,
+   "date_last_": 1741046400000,
+   "document_n": "654579",
+   "gross_sale": 51700,
+   "pin": "01-22-139-009"
+  },
+  {
+   "FID": 14,
+   "date_last_": 1735862400000,
+   "document_n": "653963",
+   "gross_sale": 9000,
+   "pin": "01-15-304-014"
+  },
+  {
+   "FID": 15,
+   "date_last_": 1742169600000,
+   "document_n": "654729",
+   "gross_sale": 11000,
+   "pin": "01-15-303-001"
+  },
+  {
+   "FID": 16,
+   "date_last_": 1739836800000,
+   "document_n": "654425",
+   "gross_sale": 72000,
+   "pin": "01-15-303-011"
+  },
+  {
+   "FID": 17,
+   "date_last_": 1741564800000,
+   "document_n": "654634",
+   "gross_sale": 52000,
+   "pin": "01-15-303-009"
+  },
+  {
+   "FID": 18,
+   "date_last_": 1742774400000,
+   "document_n": "654802",
+   "gross_sale": 435000,
+   "pin": "05-13-400-002"
+  },
+  {
+   "FID": 19,
+   "date_last_": 1742774400000,
+   "document_n": "654802",
+   "gross_sale": 435000,
+   "pin": "06-18-300-001"
+  },
+  {
+   "FID": 20,
+   "date_last_": 1740700800000,
+   "document_n": "654537",
+   "gross_sale": 265000,
+   "pin": "02-14-300-003"
+  },
+  {
+   "FID": 21,
+   "date_last_": 1743465600000,
+   "document_n": "654899",
+   "gross_sale": 708172,
+   "pin": "06-17-100-001"
+  },
+  {
+   "FID": 22,
+   "date_last_": 1742774400000,
+   "document_n": "654798",
+   "gross_sale": 478380,
+   "pin": "05-13-100-004"
+  },
+  {
+   "FID": 23,
+   "date_last_": 1743552000000,
+   "document_n": "654927",
+   "gross_sale": 704357,
+   "pin": "06-08-300-003"
+  },
+  {
+   "FID": 24,
+   "date_last_": 1736380800000,
+   "document_n": "654033",
+   "gross_sale": 50000,
+   "pin": "03-12-300-003"
+  },
+  {
+   "FID": 25,
+   "date_last_": 1752105600000,
+   "document_n": "656069",
+   "gross_sale": 95000,
+   "pin": "09-17-406-011"
+  }
+ ],
+ "where": "1=1"
+}

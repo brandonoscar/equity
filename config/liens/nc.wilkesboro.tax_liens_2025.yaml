@@ -1,0 +1,38 @@
+source_id: nc.wilkesboro.tax_liens_2025
+state: NC
+county_fips: "37193"   # Wilkes County (Town of Wilkesboro)
+# Town of Wilkesboro, 'Advertisement of Tax Liens' for the 2025 town taxes (G.S. 105-369), dated
+# April 22, 2026: parcel number, owner and the principal tax; interest and costs are added later.
+# 62 parcels, $67,716.43 as added from the file (2026-12-28), which prints no total.
+# These are the town's own taxes; Wilkes County bills its taxes apart and does not post a list.
+# A bill may have been paid since. The number is the county's tax record number, not the PIN that
+# the parcel layers key by, so no parcel id is loaded. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.wilkesboronc.org/images/documents/Finance/2025_Tax_Advertising.pdf.pdf
+header: Owner Name
+pdf_engine: pdfminer
+pdf_blocks:
+  start: '^\s*[0-9]{7}\b'
+  run_sep: "|"
+  line_sep: " // "
+  fields:
+    parcel_number: '^\s*([0-9]{7})'
+    owner: '^[^|]+[| ]+(.+?)[| ]+\$'
+    amount_due: '\$[ |]*([0-9,]+\.[0-9]{2})'
+listed_on: list_date
+list_date: "2026-04-22"
+date_field: list_date
+uid: parcel_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of Wilkesboro 2025 real estate tax lien (advertised April 2026)
+amount: amount_due
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Town of Wilkesboro Tax Collector, person_names: false}
+extra_pii: [owner]
+terms:
+  url: https://www.wilkesboronc.org/images/documents/Finance/2025_Tax_Advertising.pdf.pdf
+  summary: "Town of Wilkesboro NC's statutory tax lien advertisement, a free PDF on the town's site; no login, CAPTCHA or fee; no reuse limit stated in the file. robots.txt does not bar the file."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

@@ -15,22 +15,46 @@ A release R may pay a mortgage M (a candidate pair) when all of these hold:
   - neither is already tied by a citation (a release that cites a mortgage, and the mortgage it
     cites, are settled by that citation and take no part here).
 
+A release whose lender is only a doubt (the names share a word, or MERS stands on one side) still
+closes a mortgage when the borrowers' whole time as owners is on the record (basis 'purchase'):
+
+  - every borrower the release names bought the lot by one recorded deed, on or before the
+    release's day, and none of them conveyed the lot on or before that deed;
+  - exactly one uncited mortgage recorded on the lot by then has one of them as borrower;
+  - the release came 90 days or more after that mortgage.
+
+No loan from before the index can then explain the release. Of 10,011 New York releases by
+owners whose purchase is recorded, 2.2% have no mortgage of theirs on the lot: the share of loans
+the index misses (docs/release_links.md).
+
+And a release that comes within 90 days of a mortgage is only a doubt for it, whatever its
+lender, unless the borrowers' purchase is on the record as above: a refinance's new loan is
+recorded weeks before the release of the old one, which may be older than the index. Before this
+rule such a release closed the new loan (docs/release_links.md). When the borrower also has an
+older candidate, recorded 90 days or more before the release, a mortgage under 60 days old is no
+candidate at all: in four counties that print the loan each release pays, the older one is it in
+31,313 of 31,533.
+
 One release closes one mortgage, and one mortgage is closed by at most one release. Within a
 group of releases and mortgages joined by candidate pairs, many pairings can fit. A mortgage is
 called paid (status 'released_parties') only when every pairing that ties the most releases
 needs it; the release that pays it is named only when every such pairing uses the same one.
 Any other mortgage with a candidate pair is 'one_of_n': one or more of the group's N candidate
-mortgages are paid and the records do not say which. No tie is broken by date.
+mortgages are paid and the records do not say which. Beyond the two day counts above, no tie is
+broken by date.
 
 Inputs, as tables on the connection:
   rl_docs(instrument_uid, lot_uid, doc_type, recorded_on)   doc_type MORTGAGE or RELEASE
   rl_names(instrument_uid, role, k)       role borrower or lender; k a name_key of 2+ words
   rl_assignee(mortgage_uid, k)            assignee name keys of assignments that cite it
   rl_cited(mortgage_uid, release_uid)     releases that cite the mortgage they pay
+  rl_deeds(instrument_uid, lot_uid, recorded_on, side, k)   optional: recorded deeds, side
+                                          grantee or grantor; without it no purchase is known
 
 Output: rl_link(mortgage_uid, status, release_uid, basis, candidates, releases), one row per
 mortgage in a group: status 'released_parties' or 'one_of_n'; release_uid set only when one
-release pays it in every pairing; basis the releasing party's tie (lender, assignee, mers);
+release pays it in every pairing; basis the releasing party's tie (lender, assignee, mers,
+purchase);
 candidates the group's mortgage count; releases its release count.
 """
 
@@ -164,7 +188,72 @@ SELECT release_uid, mortgage_uid, tie FROM (
 WHERE tie < 9
 """  # noqa: S608 - only fixed word lists are interpolated
 
-BASIS = {1: "lender", 2: "assignee", 3: "mers", 4: "doubt", 5: "doubt"}
+# A release this soon after a loan more often pays the older loan it refinanced.
+SOON_DAYS = 90
+# With an older candidate on the lot (SOON_DAYS or more), it is not the loan this new.
+NEW_DAYS = 60
+
+# The releases whose borrowers bought every lot they name by a recorded deed, with no earlier
+# conveyance by any of them: no loan of theirs can be older than the index.
+BOUGHT_SQL = """
+CREATE OR REPLACE TEMP TABLE rl_bought AS
+WITH rel AS (SELECT * FROM rl_docs WHERE instrument_uid IN (SELECT release_uid FROM rl_pair)),
+bk AS (SELECT instrument_uid, list(DISTINCT k) AS ks FROM rl_names WHERE role = 'borrower'
+       GROUP BY instrument_uid),
+side AS (SELECT instrument_uid, lot_uid, side, any_value(recorded_on) AS recorded_on,
+                list(DISTINCT k) AS ks
+         FROM rl_deeds WHERE lot_uid IN (SELECT lot_uid FROM rel) GROUP BY ALL),
+bought AS (
+    SELECT DISTINCT r.instrument_uid, r.lot_uid
+    FROM rel r JOIN bk b USING (instrument_uid)
+    JOIN side g ON g.lot_uid = r.lot_uid AND g.side = 'grantee'
+               AND g.recorded_on <= r.recorded_on AND list_has_all(g.ks, b.ks)
+    WHERE NOT EXISTS (SELECT 1 FROM side o WHERE o.lot_uid = r.lot_uid
+                        AND o.side = 'grantor' AND o.recorded_on <= g.recorded_on
+                        AND list_has_any(o.ks, b.ks)))
+SELECT r.instrument_uid AS release_uid
+FROM rel r LEFT JOIN bought b USING (instrument_uid, lot_uid)
+GROUP BY r.instrument_uid HAVING count(DISTINCT r.lot_uid) = count(DISTINCT b.lot_uid)
+"""
+
+PURCHASE_SQL = f"""
+CREATE OR REPLACE TEMP TABLE rl_age AS
+SELECT p.release_uid, p.mortgage_uid,
+       min(date_diff('day', m.recorded_on, r.recorded_on)) AS days
+FROM rl_pair p JOIN rl_docs r ON r.instrument_uid = p.release_uid
+JOIN rl_docs m ON m.instrument_uid = p.mortgage_uid GROUP BY ALL;
+-- a refinance: the release pays the older loan, never the one that replaced it
+CREATE OR REPLACE TEMP TABLE rl_new AS
+SELECT release_uid, mortgage_uid FROM rl_age WHERE days < {NEW_DAYS}
+  AND release_uid IN (SELECT release_uid FROM rl_age WHERE days >= {SOON_DAYS});
+DELETE FROM rl_pair WHERE (release_uid, mortgage_uid)
+    IN (SELECT (release_uid, mortgage_uid) FROM rl_new);
+CREATE OR REPLACE TEMP TABLE rl_soon AS
+SELECT release_uid, mortgage_uid FROM rl_age WHERE days < {SOON_DAYS};
+-- too soon after the loan, and an older loan is possible: a doubt
+UPDATE rl_pair SET tie = 4 FROM rl_soon s
+WHERE s.release_uid = rl_pair.release_uid AND s.mortgage_uid = rl_pair.mortgage_uid
+  AND tie IN (1, 2, 3) AND rl_pair.release_uid NOT IN (SELECT release_uid FROM rl_bought);
+-- a doubtful pair of a release whose borrowers' purchase is on the record and who have one
+-- mortgage on the lot in all, whoever its lender
+UPDATE rl_pair SET tie = 0 WHERE tie IN (4, 5)
+  AND release_uid IN (SELECT release_uid FROM rl_bought)
+  AND (release_uid, mortgage_uid) NOT IN (SELECT (release_uid, mortgage_uid) FROM rl_soon)
+  AND release_uid IN (
+    SELECT r.instrument_uid FROM rl_docs r
+    JOIN rl_docs m ON m.lot_uid = r.lot_uid AND m.doc_type = 'MORTGAGE'
+                  AND m.recorded_on <= r.recorded_on
+    JOIN rl_names rb ON rb.instrument_uid = r.instrument_uid AND rb.role = 'borrower'
+    JOIN rl_names mb ON mb.instrument_uid = m.instrument_uid AND mb.role = 'borrower'
+                    AND mb.k = rb.k
+    WHERE r.instrument_uid IN (SELECT release_uid FROM rl_bought)
+      AND m.instrument_uid NOT IN (SELECT mortgage_uid FROM rl_cited)
+      AND (r.instrument_uid, m.instrument_uid)
+          NOT IN (SELECT (release_uid, mortgage_uid) FROM rl_new)
+    GROUP BY r.instrument_uid HAVING count(DISTINCT m.instrument_uid) = 1)
+"""  # noqa: S608 - only the two day counts are interpolated
+
+BASIS = {0: "purchase", 1: "lender", 2: "assignee", 3: "mers", 4: "doubt", 5: "doubt"}
 
 
 def _max_matching(
@@ -268,6 +357,13 @@ def _fits(rels: list[str], adj: dict[str, list[str]], r: str, m: str, size: int)
 def link(con: duckdb.DuckDBPyConnection) -> None:
     """Build rl_pair and rl_link from the rl_* input tables."""
     con.execute(CANDIDATES_SQL)
+    if not con.execute(
+        "SELECT 1 FROM duckdb_tables() WHERE table_name = 'rl_deeds' LIMIT 1"
+    ).fetchall():
+        con.execute("CREATE TEMP TABLE rl_deeds (instrument_uid VARCHAR, lot_uid VARCHAR, "
+                    "recorded_on DATE, side VARCHAR, k VARCHAR)")  # fmt: skip
+    con.execute(BOUGHT_SQL)
+    con.execute(PURCHASE_SQL)
     rows = resolve(
         con.execute("SELECT release_uid, mortgage_uid, tie FROM rl_pair ORDER BY ALL").fetchall()
     )
@@ -298,10 +394,12 @@ def for_lot(
     names: list[tuple[str, str, str]],
     assignees: list[tuple[str, str]],
     cited: list[tuple[str, str]],
+    deeds: Iterable[tuple[str, Any, str, str]] = (),
 ) -> dict[str, tuple[str, str | None, str, int, int]]:
     """link() on one lot's documents, from printed names: mortgages and releases as
     (uid, recorded_on); names as (uid, role, raw name) with role borrower or lender;
-    assignees as (mortgage uid, raw name); cited as (mortgage uid, release uid). Returns
+    assignees as (mortgage uid, raw name); cited as (mortgage uid, release uid); deeds as (uid,
+    recorded_on, grantee or grantor, raw name). Returns
     {mortgage uid: (status, release_uid, basis, candidates, releases)}."""
     con = connect()
     con.execute(
@@ -311,6 +409,7 @@ def for_lot(
     con.execute("CREATE TABLE raw_names (instrument_uid VARCHAR, role VARCHAR, n VARCHAR)")
     con.execute("CREATE TABLE raw_assignee (mortgage_uid VARCHAR, n VARCHAR)")
     con.execute("CREATE TABLE rl_cited (mortgage_uid VARCHAR, release_uid VARCHAR)")
+    con.execute("CREATE TABLE raw_deed (u VARCHAR, d DATE, side VARCHAR, n VARCHAR)")
     rows = [(u, "LOT", "MORTGAGE", on) for u, on in mortgages if on is not None]
     rows += [(u, "LOT", "RELEASE", on) for u, on in releases if on is not None]
     for table, data, marks in (
@@ -318,6 +417,7 @@ def for_lot(
         ("raw_names", names, 3),
         ("raw_assignee", assignees, 2),
         ("rl_cited", cited, 2),
+        ("raw_deed", [d for d in deeds if d[1] is not None], 4),
     ):
         if data:
             sql = f"INSERT INTO {table} VALUES ({', '.join('?' * marks)})"  # noqa: S608 - fixed names
@@ -326,7 +426,10 @@ def for_lot(
         CREATE TABLE rl_names AS SELECT DISTINCT instrument_uid, role, name_key(n) AS k
         FROM raw_names WHERE name_words(name_key(n)) >= 2;
         CREATE TABLE rl_assignee AS SELECT DISTINCT mortgage_uid, name_key(n) AS k
-        FROM raw_assignee WHERE name_words(name_key(n)) >= 2;""")
+        FROM raw_assignee WHERE name_words(name_key(n)) >= 2;
+        CREATE TABLE rl_deeds AS SELECT DISTINCT u AS instrument_uid, 'LOT' AS lot_uid,
+            d AS recorded_on, side, name_key(n) AS k
+        FROM raw_deed WHERE name_words(name_key(n)) >= 2;""")
     link(con)
     return {str(r[0]): (str(r[1]), r[2], str(r[3]), int(r[4]), int(r[5]))
             for r in con.execute("SELECT * FROM rl_link").fetchall()}  # fmt: skip

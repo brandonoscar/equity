@@ -1,0 +1,69 @@
+{
+ "rows": [
+  {
+   "amount_due": "10,380.50",
+   "charge_date": "2026-08-19",
+   "location_id": "82890.1",
+   "owner_name": "TESTOWNER 23FBDB",
+   "parcel_number": "17-028-00-00-017-002",
+   "service_address": "9063 TEST ST"
+  },
+  {
+   "amount_due": "8,086.18",
+   "charge_date": "2026-08-19",
+   "location_id": "82900.1",
+   "owner_name": "TESTOWNER 23FBDB",
+   "parcel_number": "17-028-00-00-017-002",
+   "service_address": "2498 TEST ST"
+  },
+  {
+   "amount_due": "9,955.31",
+   "charge_date": "2026-08-19",
+   "location_id": "82910.1",
+   "owner_name": "TESTOWNER 23FBDB",
+   "parcel_number": "17-028-00-00-017-002",
+   "service_address": "3758 TEST ST"
+  },
+  {
+   "amount_due": "9,769.53",
+   "charge_date": "2026-08-19",
+   "location_id": "82920.1",
+   "owner_name": "TESTOWNER 23FBDB",
+   "parcel_number": "17-028-00-00-017-002",
+   "service_address": "5294 TEST ST"
+  },
+  {
+   "amount_due": "7,733.69",
+   "charge_date": "2026-08-19",
+   "location_id": "82930.1",
+   "owner_name": "TESTOWNER 23FBDB",
+   "parcel_number": "17-028-00-00-017-002",
+   "service_address": "5861 TEST ST"
+  },
+  {
+   "amount_due": "10,330.86",
+   "charge_date": "2026-08-19",
+   "location_id": "82940.1",
+   "owner_name": "TESTOWNER 23FBDB",
+   "parcel_number": "17-028-00-00-017-002",
+   "service_address": "936 TEST ST"
+  },
+  {
+   "amount_due": "5,233.70",
+   "charge_date": "2026-08-19",
+   "location_id": "82950.1",
+   "owner_name": "TESTOWNER 23FBDB",
+   "parcel_number": "17-028-00-00-017-002",
+   "service_address": "7268 TEST ST"
+  },
+  {
+   "amount_due": "6,242.80",
+   "charge_date": "2026-08-19",
+   "location_id": "82960.1",
+   "owner_name": "TESTOWNER 23FBDB",
+   "parcel_number": "17-028-00-00-017-002",
+   "service_address": "384 TEST ST"
+  }
+ ],
+ "url": "https://www.kentohio.gov/media/3agf3iou/2026-76-memo-cert-of-delinquent-utility-debtors.pdf"
+}
