@@ -169,12 +169,27 @@ def last_refresh(src: Path) -> datetime | None:
 
 def failed_try(src: Path) -> dict[str, Any] | None:
     """The record of tries since the last good build. An unreadable one counts as none: it only
-    sets when to try again, and must not stop the other sources."""
+    sets when to try again, and must not stop the other sources. One that only says when the
+    site was busy (record_busy) is no failed try."""
     try:
         rec: dict[str, Any] = json.loads((src / FAILED).read_text())
     except (FileNotFoundError, ValueError):
         return None
-    return rec
+    return rec if rec.get("tries") else None
+
+
+def record_busy(src: Path, now: datetime) -> None:
+    """Another loader was reading the site: nothing failed, but the sources that did not have
+    their turn yet go first in the next run (due)."""
+    at = now.astimezone(UTC).isoformat(timespec="seconds")
+    write_whole(src / FAILED, json.dumps({**(failed_try(src) or {}), "busy_at": at}))
+
+
+def _busy_at(src: Path) -> datetime | None:
+    try:
+        return datetime.fromisoformat(json.loads((src / FAILED).read_text())["busy_at"])
+    except (FileNotFoundError, ValueError, KeyError):
+        return None
 
 
 def record_failure(src: Path, now: datetime, reason: str, detail: str) -> dict[str, Any]:
@@ -304,6 +319,7 @@ def due(
                 if now < retry_at(rec, rule):
                     continue
                 last = max(last or floor, datetime.fromisoformat(rec["at"]))
+            last = max(last or floor, _busy_at(src) or floor)
             found.append((last or floor, sid))
     return [sid for _, sid in sorted(found)]
 
@@ -427,7 +443,8 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
         return None
     if not counts_path.exists():
         if site_lease.busy_note(lake, source_id).exists():
-            return None  # another loader was reading its site: due again in the next run
+            record_busy(src, now)  # due again in the next run, after those that had no turn
+            return None
         if (src / UNACCEPTED).exists():
             done = len(list((src / "_parts").glob("*.json")))
             planned = len(json.loads((src / "_plan.json").read_text()))
@@ -739,7 +756,7 @@ def main(argv: list[str] | None = None) -> int:
                    key=os.environ.get("SUPABASE_SECRET_KEY") or None),
              args.lake, args.source_ids)  # fmt: skip
         return 0
-    refreshed = 0
+    refreshed = busy = 0
     tail = StoredTail(Store(base_url=os.environ.get("SUPABASE_STORAGE_URL", DEFAULT_URL),
                             key=os.environ.get("SUPABASE_SECRET_KEY") or None))  # fmt: skip
     for sid in args.source_ids:
@@ -762,6 +779,7 @@ def main(argv: list[str] | None = None) -> int:
                 refreshed += rec is not None
                 why = failed_try(args.lake / sid) if rec is None else None
                 if rec is None and site_lease.busy_note(args.lake, sid).exists():
+                    busy += 1
                     print(f"{sid}: another loader is reading its site, left for the next run")
                 elif why:
                     print(f"::warning::{sid}: refresh not accepted, last good build kept: "
@@ -775,7 +793,7 @@ def main(argv: list[str] | None = None) -> int:
                 record_failure(failed.parent, now, "not recorded", str(exc))
             print(f"::warning::{sid}: {args.cmd} failed: {exc}")
     # Skipping one source is fine; a run that refreshed none of them must show as failed.
-    return 1 if args.cmd == "finish" and not refreshed else 0
+    return 1 if args.cmd == "finish" and not refreshed and not busy else 0
 
 
 if __name__ == "__main__":

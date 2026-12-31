@@ -852,7 +852,8 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
                     with failed.open("a") as fh:
                         fh.write(why + "\n")
                 in_use.subtract(g.name for g in needs[sid])
-                if proc.returncode < 0:  # it could not give its site back: the lease has to lapse
+                if proc.returncode < 0 or site_lease.kept_note(LAKE, sid).exists():
+                    # It could not give its site back: the lease has to lapse.
                     left_at |= {g.name: time.monotonic() for g in needs[sid]}
                 del running[sid]
         ours = {n for n, at in left_at.items() if time.monotonic() < at + LAPSE_S}
@@ -960,12 +961,14 @@ def main(argv: list[str]) -> int:
     if args.cmd == "build":
         check = not args.no_storage_check
         note = site_lease.busy_note(LAKE, args.source_id)
+        still = site_lease.kept_note(LAKE, args.source_id)
         note.unlink(missing_ok=True)
+        still.unlink(missing_ok=True)
         if not site_lease.is_on():
             return build_command(args.source_id, check)
         # The site first: what storage holds may have changed until it is ours.
         rc = site_lease.guarded(_store(), args.source_id,
-                                lambda: build_command(args.source_id, check))  # fmt: skip
+                                lambda: build_command(args.source_id, check), still)  # fmt: skip
         if rc == site_lease.BUSY:
             LAKE.mkdir(parents=True, exist_ok=True)
             note.touch()

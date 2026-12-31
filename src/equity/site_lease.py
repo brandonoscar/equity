@@ -30,7 +30,7 @@ import socket
 import threading
 import urllib.request
 from collections.abc import Callable, Iterator
-from contextlib import contextmanager, suppress
+from contextlib import contextmanager
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -57,10 +57,10 @@ def _soon(method: str, url: str, data: Body, headers: dict[str, str]) -> bytes:
         return body
 
 
-def _impatient(store: Store) -> Store:
-    """The same storage, asked once and not waited for."""
+def _impatient(store: Store, retries: int = 0) -> Store:
+    """The same storage, asked once (or 1 + `retries` times) and not waited for long."""
     transport = _soon if store.transport is urllib_transport else store.transport
-    return replace(store, retries=0, transport=transport)
+    return replace(store, retries=retries, transport=transport)
 
 
 def site_of(host: str) -> str:
@@ -133,6 +133,7 @@ class Lease:
         self.store, self.now = store, now
         self.locks: list[source_lock.Lock] = []
         self.renewed = now()
+        self.ending = False  # the load is over and the site is being given back
 
     def take(self, group: Group, holder: str) -> None:
         """Take one free slot of a group, or raise LockedError naming who has it."""
@@ -171,10 +172,14 @@ class Lease:
         self.locks, self.renewed = renewed, at
 
     def release(self) -> None:
+        """Give the site back. What storage did not take stays in `locks`: it lapses by itself."""
+        kept = []
         for lock in reversed(self.locks):
-            with suppress(Exception):  # it lapses by itself
-                source_lock.release(_impatient(self.store), lock)
-        self.locks = []
+            try:
+                source_lock.release(_impatient(self.store, retries=2), lock)
+            except Exception:
+                kept.append(lock)
+        self.locks = kept
 
 
 def acquire(store: Store, source_groups: list[Group], holder: str,
@@ -215,6 +220,7 @@ def hold(store: Store, source_id: str, holder: str, stop: Callable[[], None]) ->
             thread.start()
         yield lease
     finally:
+        lease.ending = True
         over.set()
         for thread in threads:
             if thread.ident is not None:
@@ -228,12 +234,23 @@ def busy_note(lake: Path, source_id: str) -> Path:
     return lake / f".{source_id}.site_busy"
 
 
-def guarded(store: Store, source_id: str, load: Callable[[], int]) -> int:
+def kept_note(lake: Path, source_id: str) -> Path:
+    """There when the last build of a source could not give its site back: its own machine has to
+    wait until the lease lapses (equity.lake.run_all)."""
+    return lake / f".{source_id}.site_kept"
+
+
+def guarded(store: Store, source_id: str, load: Callable[[], int],
+            kept: Path | None = None) -> int:  # fmt: skip
     """Run a load as the only one on its site and return its exit code, or BUSY when another
-    loader has the site or took it over. A terminated load gives the site back at once."""
+    loader has the site or took it over. A terminated load gives the site back at once. `kept`
+    is written when the site could not be given back."""
     lost = threading.Event()
+    held: list[Lease] = []
 
     def end(signum: int, frame: Any) -> None:
+        if held and held[0].ending:  # `timeout`, then `pkill`: the first one is being obeyed
+            return
         raise SystemExit(128 + signum)
 
     def stop() -> None:
@@ -242,7 +259,8 @@ def guarded(store: Store, source_id: str, load: Callable[[], int]) -> int:
 
     before = signal.signal(signal.SIGTERM, end)
     try:
-        with hold(store, source_id, whoami(), stop):
+        with hold(store, source_id, whoami(), stop) as lease:
+            held.append(lease)
             return load()
     except LockedError as exc:
         print(f"{source_id}: not started: {exc}", flush=True)
@@ -253,3 +271,6 @@ def guarded(store: Store, source_id: str, load: Callable[[], int]) -> int:
         return BUSY
     finally:
         signal.signal(signal.SIGTERM, before)
+        if kept is not None and held and held[0].locks:
+            kept.parent.mkdir(parents=True, exist_ok=True)
+            kept.touch()
