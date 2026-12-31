@@ -122,8 +122,14 @@ def parcel_table(rows: list[dict[str, Any]]) -> str:
         [link("/parcel", place(p) or "no street address held", id=p["parcel_uid"])
          + f'<div class=ref>{e(p["parcel_uid"])}</div>',
          e(sp.county_name(p["parcel_uid"])),
-         "<br>".join(e(o) for o in p["owners"][:6]) + (" and more" if len(p["owners"]) > 6 else ""),
+         "<br>".join(few([e(o) for o in p["owners"]], 6)),
          e(value(p))] for p in rows])  # fmt: skip
+
+
+def few(cells: list[str], most: int) -> list[str]:
+    """The first `most`, and how many more there are."""
+    more = len(cells) - most
+    return [*cells[:most], f"and {more:,} more"] if more > 0 else cells
 
 
 def counted(got: dict[str, Any]) -> str:
@@ -294,7 +300,8 @@ class Page:
         out = [f"<h1>{said}{where}</h1>"]
         out += [f"<p class=note>{e(x)}</p>" for x in r["notes"]]
         lists = ("parcels", "mailed", "parties")
-        if not r["names"] and not any(r[k]["total"] for k in lists):
+        named = r["names"] or r["unread"] or r["kept_back"]
+        if not named and not any(r[k]["total"] for k in lists):
             out.append("<p>Nothing found. Check the spelling, or choose what you typed "
                        "in the box above.</p>" + self.gaps())  # fmt: skip
         if r["kept_back"]:
@@ -314,7 +321,7 @@ class Page:
                             else link("/search", p["raw_name"], q=p["raw_name"], how="name"),
                             e(place(p)), f'<span class=ref>{e(p["ref"])}</span>']
                            for p in r["parties"]["rows"]]))  # fmt: skip
-        if r["names"]:
+        if r["names"] or r["unread"]:
             out.append(self.name_list(r, county))
         out.append(f"<p class='soft small'>Answered in {took:.2f} seconds.</p>")
         return self.shell(r["q"], "".join(out), r["q"], how, county)
@@ -329,11 +336,13 @@ class Page:
         out = (f"<h2>Names ({len(rows)}{' shown' if r['more'] else ''})</h2>"
                "<p class='soft small'>One line is one set of name words, in any order. Two people "
                "can share it, and JR and SR are on the same line.</p>")  # fmt: skip
-        if r["more"]:
-            wider = "" if len(rows) > sp.MAX_NAMES else " " + link(
+        if n := r["more"] + r["unread"]:
+            wider = "" if len(rows) > sp.MAX_NAMES or not r["more"] else " " + link(
                 "/search", "Show more", q=r["q"], how="name", county=county, more="1")  # fmt: skip
             tip = "Type more of the name" + ("." if county else ", or pick a county.")
-            out += (f"<p class=note>At least {r['more']:,} more names fit and are not shown. "
+            hold = (f" {r['unread']:,} of them hold every word you typed, though some name two "
+                    "people.") if r["unread"] else ""  # fmt: skip
+            out += (f"<p class=note>{n:,} more names are close to it and are not shown.{hold} "
                     f"{tip}{wider}</p>")  # fmt: skip
         return out + table(["Name", "Fits because", "Properties", "Debt papers", "Mortgages taken",
                             "All papers", "Counties"], rows, (2, 3, 4, 5))  # fmt: skip
@@ -355,6 +364,9 @@ class Page:
             "can share a name. Match an address, a middle name or a paper before relying on "
             "it.</p>",
         ]  # fmt: skip
+        if county:
+            out.append(f"<p class=note>Only {e(sp.county_name(county))} is shown here. "
+                       + link("/name", "See every county", key=p["key"]) + "</p>")  # fmt: skip
         if p["flag"]:
             out.append(f"<p class=note>This name is marked {e(p['flag'].replace('_', ' '))}: it "
                        "is not treated as a person who owes.</p>")  # fmt: skip
@@ -365,9 +377,6 @@ class Page:
         own = p["properties"]
         out.append(f"<h2>Properties owned under this name ({counted(own)})</h2>")
         out.append(parcel_table(own["rows"]) if own["total"] else "<p>None held.</p>")
-        if p["papers_total"] > len(p["papers"]):
-            out.append(f"<p class=note>{p['papers_total']:,} papers name them. The newest "
-                       f"{len(p['papers'])} are shown.</p>")  # fmt: skip
         for g, title in (("owes", "Debts and court orders recorded against this name"),
                          ("unsided", "Debt papers that do not say which side this name is on"),
                          ("loan", "Mortgages and loan papers"),
@@ -379,7 +388,9 @@ class Page:
             docs = by.get(g, [])
             if docs or g in ("owes", "loan", "payoff"):
                 shown = self.papers(docs, p["key"]) if docs else "<p>None held.</p>"
-                out.append(f"<h2>{title} ({len(docs)})</h2>{shown}")
+                n = p["counts"].get(g, 0)
+                newest = f", the newest {len(docs)} shown" if n > len(docs) else ""
+                out.append(f"<h2>{title} ({n:,}{newest})</h2>{shown}")
             if g in ("owes", "loan") and docs:
                 out.append(
                     "<p class='soft small'>A payoff may be recorded without naming the paper it "
@@ -389,16 +400,19 @@ class Page:
                                ("paper", "Named on the same paper", "papers"),
                                ("address", "Same mailing address", "sources")):  # fmt: skip
             if rows := p["linked"][g]["rows"]:
+                cut = g == "paper" and sum(p["counts"].values()) > len(p["papers"])
+                only = "Read from the papers shown above only. " if cut else ""
                 out.append(f"<h2>{title} ({counted(p['linked'][g])})</h2>"
-                           "<p class='soft small'>A lead to follow, not proof "
-                           "of a tie.</p>" + table(["Name", unit.capitalize()], [
-                               [names_link(x), str(x["n"])] for x in rows], (1,)))  # fmt: skip
+                           f"<p class='soft small'>{only}"
+                           "A lead to follow, not proof of a tie.</p>")  # fmt: skip
+                out.append(table(["Name", unit.capitalize()],
+                                 [[names_link(x), str(x["n"])] for x in rows], (1,)))  # fmt: skip
         if p["addresses"]:
             out.append("<h2>Addresses printed with this name</h2><p>"
-                       + "<br>".join(e(a) for a in p["addresses"][:40]) + "</p>")  # fmt: skip
+                       + "<br>".join(few([e(a) for a in p["addresses"]], 40)) + "</p>")  # fmt: skip
         if len(p["printed"]) > 1:
             out.append("<p class='soft small'>Also written: "
-                       + "; ".join(e(x) for x in p["printed"][:20]) + "</p>")  # fmt: skip
+                       + "; ".join(few([e(x) for x in p["printed"]], 20)) + "</p>")  # fmt: skip
         out.append(f"<p class='soft small'>Answered in {took:.2f} seconds.</p>")
         return self.shell(p["name"], "".join(out), "", "auto", county)
 
@@ -410,7 +424,7 @@ class Page:
                 f"<span class=soft>{e(x['role'])}</span>" for x in d["parties"][:8])  # fmt: skip
             if len(d["parties"]) > 8:
                 who += f"<br>and {len(d['parties']) - 8} more"
-            lots = "<br>".join(link("/parcel", u, id=u) for u in d["parcels"][:5])
+            lots = "<br>".join(few([link("/parcel", u, id=u) for u in d["parcels"]], 5))
             rows.append([e(sp.printed_date(d["recorded_on"])), paper_name(d) + cite(d),
                          amount_of(d), who, e(self.places([d["fips"]] if d["fips"] else [])),
                          lots or "<span class=soft>none printed</span>"])  # fmt: skip
@@ -457,7 +471,7 @@ class Page:
                                   for x in d["parties"])]
                 for d in p["papers"]], (2,)))  # fmt: skip
         else:
-            out.append("<p>No paper or list held here prints this parcel number.</p>")
+            out.append("<p>No recorded paper held here prints this parcel number.</p>")
         if p["tax_lists"]:
             out.append("<h2>State delinquent land list</h2>" + table(
                 ["Seen on", "Status printed", "Times listed", "Certificate"],
@@ -474,10 +488,18 @@ class Page:
         if county and not county["papers"]:
             out.append(f"<p class=note>No recorded papers are held for {e(county['county'])}, so "
                        "its own mortgages and liens cannot show here.</p>")  # fmt: skip
+        if s["skipped"]:
+            out.append("<p class=note>Not looked up, because the name is one word or is marked as "
+                       "no person who owes: " + ", ".join(names_link(x) for x in s["skipped"])
+                       + ". Open it to see its papers.</p>")  # fmt: skip
         if not s["rows"]:
-            return "".join(out) + "<p>None held.</p>"
+            return "".join(out) + (
+                "" if len(s["skipped"]) == len({o["raw_name"] for o in p["owners"]})
+                else "<p>None held.</p>")  # fmt: skip
         if s["total"] > len(s["rows"]):
-            out.append(f"<p>The newest {len(s['rows'])} are shown.</p>")
+            out.append(f"<p>The {len(s['rows'])} best matches are shown, the newest first in each "
+                       "grade." + (f" {s['ungraded']:,} older ones were not graded and may match "
+                                   "better." if s["ungraded"] else "") + "</p>")  # fmt: skip
         if s["payoffs"]:
             out.append(
                 f"<p>{s['payoffs']:,} payoffs are recorded under the same names. A payoff may not "
@@ -547,6 +569,9 @@ class Site:
             got = self.ask(sp.find, ask.get("q", ""), how, county, most)
             return 200, self.page.results(got, how, county, time.perf_counter() - t)
         if url.path == "/name" and (who := self.ask(sp.person, ask.get("key", ""), county)):
+            if "withheld" in who:
+                return 200, self.page.shell("Withheld", "<h1>Name withheld</h1><p>This name is on "
+                                            "the private do-not-show list.</p>")  # fmt: skip
             return 200, self.page.name(who, county, time.perf_counter() - t)
         if url.path == "/parcel" and (lot := self.ask(sp.parcel, ask.get("id", ""))):
             return 200, self.page.parcel(lot, time.perf_counter() - t)

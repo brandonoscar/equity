@@ -19,6 +19,7 @@ from tests.e2e.test_scenarios import _index
 from tests.e2e.world import write_sources
 
 LOT, LOT2, FAR = "54107-01020003000400000001", "54107-01020003000400000002", "54105-0505"
+KIT, ONE = "54105-0606", "54105-0707"
 SAME = f"54105-{LOT2[6:]}"  # another county's lot under the same number
 OFF = "54107-09990003000400000009"  # a tax list prints it, the roll does not
 T = "TESTOWNER"
@@ -53,6 +54,8 @@ SOURCES: dict[str, dict[str, list[dict[str, Any]]]] = {
              "parid_raw": LOT2[6:]},
             {"parcel_uid": FAR, "jurisdiction": "54105"},
             {"parcel_uid": SAME, "jurisdiction": "54105", "parid_raw": SAME[6:]},
+            {"parcel_uid": KIT, "jurisdiction": "54105"},
+            {"parcel_uid": ONE, "jurisdiction": "54105"},
         ],
         "parcel_assessment": [
             {"parcel_uid": LOT, "tax_year": 2025, "appraised_total": 90000},
@@ -63,7 +66,9 @@ SOURCES: dict[str, dict[str, list[dict[str, Any]]]] = {
                   _who("o3", "ALDER JOAN", "54105"), _who("o4", "<script>alert(1)</script>"),
                   _who("o5", "CEDAR AL", "54105", "g1"), _who("o6", "DOGWOOD VI", aid="g2"),
                   _who("o7", "ELM RAY", aid="g3"), _who("o8", "FIR LEE JR", aid="t1"),
-                  _who("o9", "FIR LEE SR", aid="t1"), _who("o10", "GUM IDA", aid="t1")],
+                  _who("o9", "FIR LEE SR", aid="t1"), _who("o11", "JAY KIT SR"),
+                  {**_who("o12", "x"), "raw_name": "ALONE"}, _who("o13", "NUT ANN & OAK BO"),
+                  _who("o10", "GUM IDA", aid="t1")],
         "owner_snapshot": [{"party_id": "o1", "parcel_uid": LOT},
                            {"party_id": "o2", "parcel_uid": LOT},
                            {"party_id": "o1", "parcel_uid": LOT2},
@@ -73,13 +78,17 @@ SOURCES: dict[str, dict[str, list[dict[str, Any]]]] = {
                            {"party_id": "o7", "parcel_uid": SAME},
                            {"party_id": "o8", "parcel_uid": SAME},
                            {"party_id": "o9", "parcel_uid": SAME},
+                           {"party_id": "o11", "parcel_uid": KIT},
+                           {"party_id": "o12", "parcel_uid": ONE},
+                           {"party_id": "o13", "parcel_uid": ONE},
                            {"party_id": "o4", "parcel_uid": LOT2}],
     },
     BOOK: {
         "party": [_who("d1", "ALDER JOAN"), _who("c1", "BIG BANK"), _who("w1", "BIRCH WILMA"),
                   _who("d9", "ALDER JOANNE"), _who("l1", "84 LUMBER"),
                   _who("f1", "FIR LEE JR"), _who("f2", "GUM IDA"),
-                  _who("s1", "IVY ONLY", aid="g3")],
+                  _who("s1", "IVY ONLY", aid="g3"),
+                  _who("j0", "JAY KIT III"), _who("j1", "JAY KIT SR")],
         "address": [_at("g3", "RR 2 BOX 40")],
         "instrument_parcel": [{"instrument_uid": f"{BOOK}:11", "parcel_uid": FAR}],
         "instrument": [
@@ -93,6 +102,7 @@ SOURCES: dict[str, dict[str, list[dict[str, Any]]]] = {
             _doc(10, "JUDGMENT_LIEN", "2022-02-05"),
             _doc(11, "OTHER", "2023-03-03", doc_type_raw="CHILD SUPPORT LIEN"),
             _doc(12, "OTHER", "2023-03-04", doc_type_raw="RELEASE OF JUD CHILD ADV"),
+            _doc(13, "JUDGMENT_LIEN", "2024-04-04"), _doc(13, "JUDGMENT_LIEN", "2024-04-04"),
         ],
         "instrument_ref": [{"from_uid": f"{BOOK}:3", "to_uid": f"{BOOK}:1",
                             "ref_type": "releases"}],
@@ -108,6 +118,8 @@ SOURCES: dict[str, dict[str, list[dict[str, Any]]]] = {
             {"instrument_uid": f"{BOOK}:8", "party_id": "f2", "role": "other"},
             {"instrument_uid": f"{BOOK}:11", "party_id": "s1", "role": "debtor"},
             {"instrument_uid": f"{BOOK}:12", "party_id": "f2", "role": "debtor"},
+            {"instrument_uid": f"{BOOK}:13", "party_id": "j0", "role": "other"},
+            {"instrument_uid": f"{BOOK}:13", "party_id": "j1", "role": "debtor"},
             {"instrument_uid": f"{BOOK}:10", "party_id": "f2", "role": "other"},
             {"instrument_uid": f"{BOOK}:4", "party_id": "d9", "role": "debtor"},
             {"instrument_uid": f"{BOOK}:5", "party_id": "d1", "role": "grantor"},
@@ -348,6 +360,58 @@ def test_child_support_liens_find_nobody(con: duckdb.DuckDBPyConnection, site: w
     assert "IVY" not in _ok(site, f"/parcel?id={FAR}")
 
 
+def test_a_paper_stored_twice_with_two_of_the_name_on_it(con: duckdb.DuckDBPyConnection) -> None:
+    (n,) = sp.find(con, "Testowner Jay Kit")["names"]
+    assert (n["debts"], n["papers"]) == (1, 1)
+    p = sp.person(con, n["name_key"])
+    assert p is not None
+    assert (len(p["papers"]), p["counts"]) == (1, {"owes": 1})
+    lot = sp.parcel(con, KIT)
+    assert lot is not None
+    # III is printed on no side and is not the owner; SR owes and is
+    (d,) = lot["same_name"]["rows"]
+    assert (d["grade"], d["sided"]) == ("C", True)
+
+
+def test_an_owner_whose_name_is_not_looked_up_is_said_so(site: web.Site) -> None:
+    body = _ok(site, f"/parcel?id={ONE}")
+    assert "Not looked up, because the name is one word" in body
+    assert "No recorded paper held here prints this parcel number." in body
+
+
+def test_each_kind_of_paper_is_counted_before_it_is_cut(
+    site: web.Site, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(sp, "MAX_PAPERS", 1)
+    body = _ok(site, "/name?key=ALDER+JOAN+TESTOWNER")
+    assert "Debts and court orders recorded against this name (2, the newest 1 shown)" in body
+    assert "Read from the papers shown above only." in body
+    here = _ok(site, "/name?key=ALDER+JOAN+TESTOWNER&county=54107")
+    assert "Only Wood County, WV is shown here" in here
+
+
+def test_a_listed_person_is_withheld_from_joint_records_and_care_of_lines(
+    con: duckdb.DuckDBPyConnection, site: web.Site, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    keys = frozenset({"ANN NUT TESTOWNER", "A HELPER"})
+    monkeypatch.setattr("equity.search.suppression_keys", lambda folder=None: keys)
+    assert "NUT ANN" not in _ok(site, f"/parcel?id={ONE}")
+    assert "NUT ANN" not in _ok(site, "/search?q=Testowner+Nut+Ann").split("<h2>", 1)[-1]
+    body = _ok(site, f"/parcel?id={SAME}")
+    assert "HELPER" not in body
+    assert "31 CEDAR TEST ST" in body
+
+
+def test_a_restricted_source_shows_no_owner(
+    con: duckdb.DuckDBPyConnection, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(sp, "restricted_sources", lambda: frozenset({ROLL}))
+    lot = sp.parcel(con, LOT)
+    assert lot is not None
+    assert {o["raw_name"] for o in lot["owners"]} == {sp.CLOSED}
+    assert lot["same_name"]["total"] == 0
+
+
 def test_a_town_is_not_a_shared_address(con: duckdb.DuckDBPyConnection) -> None:
     p = sp.person(con, "GUM IDA TESTOWNER")
     assert p is not None
@@ -380,7 +444,7 @@ def test_a_name_page_sorts_papers_by_the_side_the_name_is_on(
     assert side == {f"{BOOK}:1": "loan", f"{BOOK}:2": "owes", f"{BOOK}:3": "payoff",
                     f"{BOOK}:6": "payoff",
                     f"{BOOK}:4": "is_owed", f"{BOOK}:5": "deed", "tax1": "owes"}  # fmt: skip
-    assert p["papers_total"] == 7
+    assert sum(p["counts"].values()) == 7
     assert [d["instrument_uid"] for d in p["papers"] if d["released"]] == [f"{BOOK}:1"]
     assert [d["parcels"] for d in p["papers"] if d["instrument_uid"] == "tax1"] == [[LOT]]
     link = {k: [r["raw_name"] for r in v["rows"]] for k, v in p["linked"].items()}
@@ -421,7 +485,9 @@ def test_a_suppressed_name_is_not_shown(
     got = sp.find(con, "Testowner Alder Joan")
     assert f"{T} ALDER JOAN" not in [n["raw_name"] for n in got["names"]]
     assert got["kept_back"] == 1
-    assert sp.person(con, "ALDER JOAN TESTOWNER") is None
+    assert sp.person(con, "ALDER JOAN TESTOWNER") == {"withheld": True}
+    assert "Name withheld" in _ok(site, "/name?key=ALDER+JOAN+TESTOWNER")
+    assert "Nothing found" not in _ok(site, "/search?q=Testowner+Alder+Joan&county=54105")
     lot = sp.parcel(con, LOT)
     assert lot is not None
     assert ([o["raw_name"] for o in lot["owners"]], lot["kept_back"]) == ([f"{T} ALDER PETE"], 1)
@@ -437,13 +503,13 @@ def test_coverage_says_what_is_held_and_what_is_not(con: duckdb.DuckDBPyConnecti
     by = {x["fips"]: x for x in c["counties"]}
     assert len(by) == 55
     wood, other, bare = by["54107"], by["54105"], by["54001"]
-    assert (wood["properties"], wood["papers"], wood["on_parcel"], wood["lists"]) == (2, 12, 1, 3)
+    assert (wood["properties"], wood["papers"], wood["on_parcel"], wood["lists"]) == (2, 13, 1, 3)
     assert wood["lost"] == 1  # the plat prints no name and no parcel
     assert (wood["addressed"], other["addressed"]) == (2, 0)
     assert (str(wood["first"]), str(wood["last"])) == ("2019-02-03", "2024-07-09")
     assert (wood["oldest_read"], wood["newest_read"]) == ("2026-11-25", "2026-11-27")
     assert wood["sources"] == sorted([ROLL, BOOK, TAX])
-    assert (other["properties"], other["papers"]) == (2, 0)
+    assert (other["properties"], other["papers"]) == (4, 0)
     assert (bare["properties"], bare["papers"], bare["oldest_read"]) == (0, 0, None)
     assert c["missing"] == ["court cases", "business registrations", "bankruptcies"]
 
@@ -478,7 +544,7 @@ def test_pages_say_what_the_data_can_bear(site: web.Site) -> None:
     assert "2 of 55" in home
     assert "between 2026-11-25 and 2026-11-27" in home
     assert "never proves there is nothing" in home
-    assert "2 of 4 properties are held without their street address" in home
+    assert "4 of 6 properties are held without their street address" in home
     assert "1 papers are held with no name and no parcel number" in home
     assert "none held" in _ok(site, "/coverage")
     lot = _ok(site, f"/parcel?id={LOT}")
