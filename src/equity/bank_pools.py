@@ -53,7 +53,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 from collections.abc import Iterable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -393,13 +393,16 @@ def bank_of(raw: str, big: BigCreditors) -> Bank | None:
             notes.append("the name is two of the largest banks': which one can't tell")
         key = " or ".join(f"FDIC {cert}" for _, cert in banks) or label
         return Bank(key, " or ".join(n for n, _ in banks) or label, label, True, "; ".join(notes))
-    if "by its brand" in why:
-        # A brand the FDIC list does not name (a trust arm, a card affiliate).
-        return Bank(_group(raw), name, f"{name} (one of the largest banks by its brand; not on "
-                    "the FDIC list, so its old names are not joined)", True)  # fmt: skip
     spaced = (name, re.sub(r"\s*&\s*", "&", name), re.sub(r"\s*&\s*", " AND ", name))
     maybe = next(filter(None, map(big.shared, spaced)), None)
     note = f"may be {maybe}: a smaller bank has this name too, so not joined" if maybe else ""
+    if "by its brand" in why:
+        # One of the largest banks by its brand, but not joined: the FDIC list does not name it
+        # (a trust arm, a card affiliate), or a smaller bank uses the name too.
+        why_not = ("a smaller bank uses this name too" if maybe
+                   else "not on the FDIC list, so its old names are not joined")  # fmt: skip
+        return Bank(_group(raw), name, f"{name} (one of the largest banks by its brand; "
+                    f"{why_not})", True, note)  # fmt: skip
     return Bank(_group(raw), name, f"{name} (by printed name; old names not known)", False, note)
 
 
@@ -459,6 +462,7 @@ def judgments(
         state, place_ = place(src)
         # Each printed name read once; rows grouped by the bank it names (a trustee apart).
         named = {raw: bank_of(raw, big) for raw in {r.creditor for r in rows}}
+        rows = _one_bank_is_not_others(rows, named)
         by: dict[str, dict[str, list[_Row]]] = defaultdict(lambda: defaultdict(list))
         for r in rows:
             if (b := named[r.creditor]) is not None:
@@ -485,6 +489,17 @@ def judgments(
                 out.append(Found(bank, src, state, place_, printed, not holders and not rec, j,
                                  prints_endings, recorded=rec))  # fmt: skip
     return _across_sources(out)
+
+
+def _one_bank_is_not_others(rows: list[_Row], named: dict[str, Bank | None]) -> list[_Row]:
+    """A judgment's other creditor that is the same bank (an old name, a bank merged in: Discover
+    beside Capital One) is not another creditor. Only cleared where every creditor named in the
+    case is that one bank."""
+    who: dict[str, set[str]] = defaultdict(set)
+    for r in rows:
+        b = named.get(r.creditor)
+        who[r.case].add(b.key if b else _group(r.creditor))
+    return [replace(r, others=False) if r.others and len(who[r.case]) == 1 else r for r in rows]
 
 
 def _prints_satisfactions(con: duckdb.DuckDBPyConnection, read: Read, court: str) -> bool:

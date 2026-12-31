@@ -468,3 +468,22 @@ def test_a_book_page_printed_with_spaces_is_one_key(tmp_path: Path) -> None:
 
 def test_fetch_reads_the_recorder_tables() -> None:
     assert {"judgment_lien_filing", "instrument", "instrument_party", "party"} <= set(bp.NEED)
+
+
+def test_two_names_of_one_bank_on_a_judgment_are_not_another_creditor(tmp_path: Path) -> None:
+    lake = tmp_path / "lake"
+    _court(lake, FILED, [("JP-1", "ZORVAN BANK", "TESTOWNER ONE", "6000.00", "default")],
+           holders=False, events=[("J0", "partial_satisfaction")])  # fmt: skip
+    _table(lake, FILED, "party", [
+        {"party_id": "P0", "raw_name": "ZORVAN BANK", "party_kind": "org"},
+        {"party_id": "P1", "raw_name": "TESTOWNER ONE", "party_kind": "person"},
+        {"party_id": "P2", "raw_name": "QUELLIN SAVINGS BANK", "party_kind": "org"},
+    ])  # fmt: skip
+    _table(lake, FILED, "case_party", [
+        {"case_uid": f"{FILED}:JP-1", "party_id": "P0", "role": "plaintiff"},
+        {"case_uid": f"{FILED}:JP-1", "party_id": "P2", "role": "plaintiff"},
+        {"case_uid": f"{FILED}:JP-1", "party_id": "P1", "role": "defendant"},
+    ])  # fmt: skip
+    banks, _ = _run(lake)
+    z = _bank(banks, "FDIC 1")
+    assert z["with_others"] == 0 and z["open_on_record"] == 1
