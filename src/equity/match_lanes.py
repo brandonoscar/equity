@@ -176,7 +176,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--accept", default="", metavar="STATES",
                     help="comma- or space-separated runs to publish even if held: a person has "
                          "read the reasons; each must also be one of the states run")  # fmt: skip
-    args = ap.parse_args(argv)
+    # Intermixed: Python 3.12 reads no states after an option that follows the command.
+    args = ap.parse_intermixed_args(argv)
     accept = args.accept.replace(",", " ").split()
     unknown = sorted({*args.states, *accept} - set(STATES))
     if unknown:
