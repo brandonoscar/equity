@@ -58,7 +58,14 @@ from typing import Any
 import duckdb
 import yaml
 
-from equity import bankruptcy_facts, chain_of_title, docket_events, legal_lots, parcel_context
+from equity import (
+    bankruptcy_facts,
+    chain_of_title,
+    docket_events,
+    legal_lots,
+    parcel_context,
+    restricted_docs,
+)
 from equity.matching.resolve import DEBT_KINDS, STOP
 from equity.matching.review import WORDS
 from equity.mortgage_search import EQUITY_LABEL, POSSIBLE_VIEWS, address_macros, county_sql
@@ -256,6 +263,9 @@ CREATE TABLE IF NOT EXISTS forced_sales (source_id VARCHAR, sale_uid VARCHAR,
 -- from config/recorders/ by compact and pull: the chain's deed_subtype.
 CREATE TABLE IF NOT EXISTS deed_subtypes (source_id VARCHAR, doc_type_raw VARCHAR,
     deed_subtype VARCHAR, label VARCHAR, config VARCHAR);
+-- The types a county's recorder index prints for child-support and hospital / medical liens
+-- (equity.restricted_docs), refilled by compact and pull: nobody is found through them.
+CREATE TABLE IF NOT EXISTS restricted_types (source_id VARCHAR, doc_type_raw VARCHAR);
 -- Parcel context (equity.parcel_context): each parcel's current point (parcel_geometry: lon,
 -- lat in WGS84 and how the point was found), the number each listing of a listed source prints
 -- (registration, licence or permit number; config/parcel_context.yaml), and, stored by
@@ -1598,7 +1608,7 @@ def require_files(source: Any, source_id: str) -> None:
 
 
 # Tables with a source_id that come from config, not from the lake.
-CONFIG_TABLES = ("restricted_sources", "deed_subtypes")
+CONFIG_TABLES = ("restricted_sources", "restricted_types", "deed_subtypes")
 
 
 def source_tables(con: duckdb.DuckDBPyConnection) -> list[str]:
@@ -1726,6 +1736,11 @@ def index_source(con: duckdb.DuckDBPyConnection, source: Any, source_id: str) ->
         counts[table] = int(con.execute(
             f"SELECT count(*) FROM {table} WHERE source_id = ?", [source_id]  # noqa: S608
         ).fetchone()[0])  # type: ignore[index]  # fmt: skip
+    if counts.get("instruments") and restricted_docs.sync_types(con, source_id):
+        # who is named on a child-support or medical lien is not searched
+        for table, gone in restricted_docs.withhold(con, source_id).items():
+            if table in counts:
+                counts[table] -= gone
     files = source.files(source_id, "parcel_assessment")
     if files:
         have = _columns(con, files)
@@ -2976,6 +2991,17 @@ def store_leads(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
     con.execute("CHECKPOINT")
 
 
+def _withhold_restricted_docs(con: duckdb.DuckDBPyConnection) -> None:
+    """equity.restricted_docs over the whole index, before the leads and other tables made from
+    it are stored: for sources read before the rule or their recorder config changed, and for
+    the matcher's rows. Drops the locators first when rows move."""
+    if restricted_docs.sync_types(con):
+        restricted_docs.withhold_matches(con)
+        if restricted_docs.named(con):
+            drop_locators(con)
+            restricted_docs.withhold(con)
+
+
 def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -> None:
     """Rewrite the search tables sorted by their lookup keys, so DuckDB's per-block min/max
     skips almost everything on an exact name or word lookup. `only` re-sorts just those
@@ -3040,6 +3066,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
             build_locators(con, log=print)
         return
     drop_locators(con)
+    _withhold_restricted_docs(con)
     for table, key in SORT_KEYS:
         sort_table(con, table, key, _sort_work(con))
     # word_sounds keeps its primary key (INSERT OR IGNORE relies on it).
@@ -3367,6 +3394,7 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
         con.execute("INSERT OR REPLACE INTO dropped_sources VALUES (?, ?, ?)",
                     [sid, when, (manifest.get("dropped_states") or {}).get(sid)])  # fmt: skip
     chain_of_title.sync_subtypes(con)
+    _withhold_restricted_docs(con)  # an export from before the rule
     steps: list[tuple[str, Any]] = [
         ("legal_lots", partial(legal_lots.store, con, log)),  # parcel_equity reads it
         *((t, partial(store_view, con, t, log, resume=True)) for t in STORED_VIEWS),

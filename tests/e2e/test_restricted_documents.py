@@ -1,0 +1,236 @@
+"""Child-support and hospital / medical liens inside a county's recorder index: stored, listed on
+their own parcel (flagged, parties withheld, still a lien ahead) and in no search across people
+(equity.restricted_docs). Told apart by the type the county prints."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+import duckdb
+import pytest
+
+from equity import connections, facts, forensic, mcp_server, restricted_docs, search, search_index
+from equity import opportunities as opp
+from equity.adapters import recorder_platform as rp
+from equity.search_index import compact, pull
+from tests.e2e.test_scenarios import _index
+from tests.e2e.world import write_sources
+from tests.test_search_index import MemStore
+
+REC = "tx.tom_green.recorder_index"  # its type names are printed whole
+CODED = "ok.cleveland.recorder_index"  # prints codes only: HL is HOSPITAL LIEN in its config
+PERMITS = "tx.testcity.permits"  # no recorder config
+ROLL = "tx.testcounty.parcels"
+PARCEL = "48451-0001"
+ONLY = "TESTOWNER ALPHA TESTMID"  # on a child-support lien, and an owner
+BOTH = "TESTOWNER BETA TESTMID"  # on a child-support lien and on a judgment
+SICK = "TESTOWNER GAMMA TESTMID"  # on a hospital lien
+HOLDER = "TESTOWNER KINGSLEY TESTMID"  # owed the child support
+ADDR = {"city": "TESTVILLE", "state": "TX", "zip5": "76901"}
+
+
+def _doc(
+    uid: str, raw: str, doc_type: str = "STATUTORY_LIEN", amount: int = 9000
+) -> dict[str, Any]:
+    return {"instrument_uid": uid, "doc_type": doc_type, "doc_type_raw": raw,
+            "recorded_on": "2025-01-15", "principal_amount": amount}  # fmt: skip
+
+
+def _on(uid: str, party: str, role: str = "debtor") -> dict[str, Any]:
+    return {"instrument_uid": uid, "party_id": party, "role": role}
+
+
+WORLD: dict[str, dict[str, list[dict[str, Any]]]] = {
+    ROLL: {
+        "party": [{"party_id": "o1", "raw_name": ONLY, "address_id": "a1"},
+                  {"party_id": "o2", "raw_name": BOTH, "address_id": "a2"},
+                  {"party_id": "o3", "raw_name": SICK, "address_id": "a3"}],
+        "owner_snapshot": [{"party_id": "o1", "parcel_uid": PARCEL},
+                           {"party_id": "o2", "parcel_uid": "48451-0002"},
+                           {"party_id": "o3", "parcel_uid": "48451-0003"}],
+        "parcel": [{"parcel_uid": f"48451-000{n}", "situs_address_id": f"a{n}"} for n in (1, 2, 3)],
+        "parcel_assessment": [{"parcel_uid": f"48451-000{n}", "tax_year": 2025,
+                               "appraised_total": 200000} for n in (1, 2, 3)],
+        "address": [{"address_id": f"a{n}", "line1": f"{n} ELM TEST ST", **ADDR}
+                    for n in (1, 2, 3)],
+    },
+    REC: {
+        "party": [{"party_id": "d1", "raw_name": ONLY, "address_id": "a1"},
+                  {"party_id": "d2", "raw_name": BOTH, "address_id": "a2"},
+                  {"party_id": "d3", "raw_name": SICK, "address_id": "a3"},
+                  {"party_id": "c1", "raw_name": HOLDER}],
+        "instrument": [_doc("cs1", "CHILD SUPPORT LIEN"), _doc("cs2", "CHILD SUPPORT LIEN"),
+                       _doc("rel1", "RELEASE CHILD SUPPORT LIEN", "RELEASE"),
+                       _doc("hosp1", "HOSPITAL LIEN"),
+                       _doc("j1", "ABSTRACT JUDGMENT", "ABSTRACT_OF_JUDGMENT", 30000)],
+        "instrument_party": [_on("cs1", "d1"), _on("cs1", "c1", "creditor"), _on("cs2", "d2"),
+                             _on("rel1", "d1"), _on("hosp1", "d3"), _on("j1", "d2")],
+        "instrument_parcel": [{"instrument_uid": "cs1", "parcel_uid": PARCEL},
+                              {"instrument_uid": "j1", "parcel_uid": "48451-0002"}],
+        "address": [{"address_id": f"a{n}", "line1": f"{n} ELM TEST ST", **ADDR}
+                    for n in (1, 2, 3)],
+    },
+    PERMITS: {
+        "party": [{"party_id": "p1", "raw_name": "TESTOWNER EPSILON TESTMID"}],
+        "instrument": [_doc("p1", "TEST ANIMAL HOSPITAL", "OTHER")],
+        "instrument_party": [_on("p1", "p1")],
+    },
+}  # fmt: skip
+
+
+def _build(tmp: Path) -> duckdb.DuckDBPyConnection:
+    write_sources(tmp / "lake", WORLD)
+    return _index(tmp / "lake", tmp / "index.duckdb")
+
+
+@pytest.fixture
+def con(tmp_path: Path) -> duckdb.DuckDBPyConnection:
+    return _build(tmp_path)
+
+
+@pytest.fixture
+def before(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> duckdb.DuckDBPyConnection:
+    """The same world in an index built before the rule."""
+    with monkeypatch.context() as m:
+        m.setattr(restricted_docs, "hidden_types", lambda *_a, **_k: [])
+        c = _build(tmp_path)
+    c.execute("DROP TABLE restricted_types")
+    return c
+
+
+def _refs(con: duckdb.DuckDBPyConnection, name: str) -> set[str]:
+    return {h.ref for h in search.search(con, name, "TX")}
+
+
+def _nowhere(con: duckdb.DuckDBPyConnection) -> None:
+    """Nobody is reachable through the hidden liens; the judgment beside them still is."""
+    assert _refs(con, ONLY) == {f"{ROLL}:o1"}
+    assert _refs(con, SICK) == {f"{ROLL}:o3"}
+    assert _refs(con, HOLDER) == set()
+    assert _refs(con, BOTH) == {f"{ROLL}:o2", f"{REC}:d2"}
+    assert search.show(con, f"{REC}:d1") is None and search.show(con, f"{REC}:d3") is None
+    kept = search.show(con, f"{REC}:d2")
+    assert kept is not None and "cs2" not in str(kept) and "j1" in str(kept)
+    leads = mcp_server.leads(con, {"state": "TX"})
+    assert [x["debtor_name"] for x in leads] == [BOTH]
+    assert "cs2" not in str(leads) and "9000" not in str(leads)
+    assert "cs2" not in str(facts.fact_sheet(con, int(leads[0]["lead_id"])))
+    names = con.execute("SELECT DISTINCT name_key FROM debtor_owner_candidates").fetchall()
+    assert names == con.execute("SELECT DISTINCT name_key(?)", [BOTH]).fetchall()
+    assert "cs1" not in str(search.network(con, f"{ROLL}:o1"))
+    people = search.address_search(con, "1 ELM TEST ST", "76901")["parties"]
+    assert [p["ref"] for p in people] == [f"{ROLL}:o1"]
+    assert "error" in forensic.timeline(con, f"{REC}:d1")
+    assert con.execute("SELECT count(*) FROM name_words WHERE source_id = ? AND word = 'KINGSLEY'",
+                       [REC]).fetchone() == (0,)  # fmt: skip
+
+
+def test_the_liens_name_nobody_in_a_search(con: duckdb.DuckDBPyConnection) -> None:
+    _nowhere(con)
+    assert con.execute("SELECT count(*) FROM restricted_types").fetchone() == (3,)
+
+
+def test_unhidden_they_are_leads(before: duckdb.DuckDBPyConnection) -> None:
+    """The control: without the rule, two people are leads on these liens alone."""
+    assert f"{REC}:d1" in _refs(before, ONLY) and f"{REC}:d3" in _refs(before, SICK)
+    names = {x["debtor_name"] for x in mcp_server.leads(before, {"state": "TX"})}
+    assert names == {ONLY, BOTH, SICK}
+    docs = search.show_parcel(before, PARCEL)[0]["documents"]
+    assert [d["restricted"] for d in docs] == [False] and docs[0]["parties"]
+
+
+def test_the_document_stays_on_its_parcel(con: duckdb.DuckDBPyConnection, tmp_path: Path) -> None:
+    """Stored, a lien ahead there, and flagged; the lake is not touched."""
+    docs = search.show_parcel(con, PARCEL)[0]["documents"]
+    assert [(d["instrument_uid"], d["restricted"], d["parties"]) for d in docs] == [
+        ("cs1", True, [])
+    ]
+    other = search.show_parcel(con, "48451-0002")[0]["documents"]
+    assert [(d["instrument_uid"], d["restricted"], len(d["parties"])) for d in other] == [
+        ("j1", False, 1)
+    ]
+    assert con.execute("SELECT count(*) FROM instruments WHERE source_id = ?",
+                       [REC]).fetchone() == (5,)  # fmt: skip
+    lake = tmp_path / "lake" / REC / "instrument_party" / "*.parquet"
+    assert con.execute(f"SELECT count(*) FROM '{lake}'").fetchone() == (6,)
+
+
+def test_a_category_leaves_them_out(con: duckdb.DuckDBPyConnection) -> None:
+    """A category listing documents gives a row to one that names nobody: not to these."""
+    ctx = opp._prepare(con, opp.load(), None, "TX")
+    part = opp._inst_rows("i.doc_type IN ('STATUTORY_LIEN', 'ABSTRACT_OF_JUDGMENT')", None,
+                          "('creditor')", ctx)  # fmt: skip
+    got = con.execute(f"SELECT DISTINCT instrument_uid FROM ({part.sql})").fetchall()
+    assert got == [("j1",)]
+
+
+def test_an_older_index_is_put_right_by_compact(before: duckdb.DuckDBPyConnection) -> None:
+    compact(before)
+    _nowhere(before)
+    n = before.execute("SELECT count(*) FROM instrument_parties").fetchone()
+    compact(before)  # again: nothing more to take out
+    assert before.execute("SELECT count(*) FROM instrument_parties").fetchone() == n
+
+
+def test_an_older_export_is_put_right_by_a_pull(
+    before: duckdb.DuckDBPyConnection, tmp_path: Path
+) -> None:
+    before.execute("CREATE TABLE restricted_types (source_id VARCHAR, doc_type_raw VARCHAR)")
+    store = MemStore()
+    search_index.export(before, store, tmp_path / "work", log=lambda _m: None)
+    db = tmp_path / "pulled.duckdb"
+    pull(store, db, tmp_path / "work2", log=lambda _m: None)
+    _nowhere(search_index.connect(db))
+
+
+def test_an_older_index_still_answers(before: duckdb.DuckDBPyConnection) -> None:
+    """Read before its next compact: no table, nothing hidden, no error."""
+    assert restricted_docs.types(before) == set() and restricted_docs.not_hidden(before, "i") == ""
+    assert search.show_parcel(before, PARCEL)
+
+
+def test_matcher_rows_about_them_go(con: duckdb.DuckDBPyConnection) -> None:
+    con.execute("INSERT INTO m_matches (state, debtor_party_id, instrument_uid) VALUES "
+                "('TX', 'd1', 'cs1'), ('TX', 'd2', 'j1')")  # fmt: skip
+    compact(con)
+    assert con.execute("SELECT instrument_uid FROM m_matches").fetchall() == [("j1",)]
+
+
+def test_other_printed_types_stay(con: duckdb.DuckDBPyConnection) -> None:
+    """A permit's printed type can be a business's name; so can a type that is a tax."""
+    assert _refs(con, "TESTOWNER EPSILON TESTMID") == {f"{PERMITS}:p1"}
+    assert restricted_docs.hidden_types(PERMITS, ["HOSPITAL LIEN"]) == []
+    stay = ["HOSPITAL DISTRICT TAX LIEN", "WAGE LIEN", "LATERAL SUPPORT AGREEMENT", "DEED",
+            "JUDGMENT ABSTRACT NON SUPPORT", "MECHANICS LIEN", "STATUTORY_LIEN", ""]  # fmt: skip
+    assert restricted_docs.hidden_types(REC, stay) == []
+
+
+def test_a_code_is_read_from_the_countys_own_list() -> None:
+    got = restricted_docs.hidden_types(CODED, ["HL", "RHL", "MED", "WD", "MTG", "hl (satisfied)"])
+    assert got == ["HL", "MED", "RHL", "hl (satisfied)"]
+
+
+def test_every_countys_types_are_read() -> None:
+    """Each type a recorder config calls a support or medical lien is hidden by its code, and no
+    type it calls anything else is, by its code or its name."""
+    hidden = 0
+    for sid, path in restricted_docs._configs().items():
+        data = rp._parsed(path.read_text(encoding="utf-8"))
+        codes = data.get("codes") if isinstance(data, dict) else None
+        hide, keep = set(), set()
+        for code, v in codes.items() if isinstance(codes, dict) else ():
+            name = str(v.get("name") or v.get("desc") or code) if isinstance(v, dict) else code
+            if rp.support_or_medical_lien(rp._type_words(str(code), v)):
+                hide.add(str(code))
+            else:
+                keep |= {str(code), str(name)}
+        assert set(restricted_docs.hidden_types(sid, hide)) == hide, sid
+        assert restricted_docs.hidden_types(sid, keep) == [], sid
+        hidden += len(hide)
+    assert hidden > 100
+
+
+def test_connections_name_nobody_on_them(con: duckdb.DuckDBPyConnection) -> None:
+    got = str(connections.connections(con, f"{ROLL}:o1"))
+    assert HOLDER not in got

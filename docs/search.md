@@ -477,6 +477,17 @@ can have hundreds): the right name comes back, and `--state` or `--kind` narrows
   withheld. The config is read at query time (`EQUITY_DEBT_KINDS` overrides the path), so
   restricting a kind hides leads an older build stored at once; `refresh` or `compact`
   stores the list (`restricted_sources`) so the rebuilt candidates leave them out.
+- **Child-support and medical liens in county recorder indexes** (`equity.restricted_docs`).
+  They sit beside a county's deeds, so they are told apart by the type the county prints
+  (`recorder_platform.support_or_medical_lien`, read through the county's own code list where
+  it prints codes), releases and amendments included. The index keeps the document and its
+  parcel, and leaves out who is named on it: no name search, lead, candidate, network, address
+  or category reaches a person through one. Someone also named on another document stays, with
+  that one only. `--parcel` lists it with `restricted: true` and its parties withheld, and it
+  still counts as a lien ahead there. The lake keeps every row. Applied as a source is indexed,
+  and by a full `compact` or a `pull` to rows an older index stored (`restricted_types` lists
+  the printed types). Only sources with a file in `config/recorders/`: elsewhere a printed type
+  can be a business's name.
 - **Suppression lists.** Lead reports leave out debtors whose name is on the private
   suppression lists (`config/private/suppression/`, `equity.suppression`: protected person,
   do not contact, deletion request): the `leads` MCP tool, `equity.facts --top` and `--out`
