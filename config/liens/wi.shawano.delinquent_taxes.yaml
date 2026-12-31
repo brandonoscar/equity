@@ -1,0 +1,92 @@
+source_id: wi.shawano.delinquent_taxes
+state: WI
+county_fips: "55115"   # Shawano County
+# Shawano County's Ascent Land Records 'Counter Book' (Taxation > Delinquent Property Tax Report,
+# a Microsoft ReportViewer report on the county's own Ascent server, run countywide as of the
+# fetch date and exported as Excel): one row per parcel and tax certificate still unpaid, with
+# the parcel number, legal description, site address, the owner of record and mailing
+# address in one cell (owner names first, ';' between co-owners, then the street and city
+# lines), the sale year (the year the county's tax certificate issued, the year after the
+# levy year), the real estate tax and special assessments due (no interest or penalty) and
+# the certificate number. Municipality headings sit between groups and a totals-by-year block
+# follows the rows; the parcel number and owner are printed on a parcel's first row only.
+# 1,167 rows on 663 parcels on the 2026-12-23 report, sale years 2016-2026, $1.26M real estate and specials due; 150 of 150 sampled parcels found as PARCELID in wi.statewide.parcels for PARCELFIPS 115 on 2026-12-23 (0 of 150 as printed).
+# Delinquent real estate taxes are a lien on the parcel (Wis. Stat. 70.01, 74.47); a senior
+# lien, not a judgment. The date is January 1 of the sale year. Only the first line of the
+# owner cell is read as the debtor(s). The 'Parcel Number' is printed without the municipality
+# code ('283300041' under the heading 'CITY OF SHAWANO'); PARCELID is the heading's 3-digit
+# code before it ('281283300041'): section_field keeps the heading and parcel prefix maps it
+# (36 headings, each code taken from parcels both sources show in the same municipality
+# (PLACENAME); 1 code rests on one parcel). No paid or redeemed flag: a redeemed certificate
+# drops off the report. Debt kind: tax_delinquency.
+api: xlsx
+url: https://ascent.co.shawano.wi.us/LandRecords/Reports/Taxation/CounterBook/CounterBook.aspx
+report_viewer:
+  steps:
+    - {__EVENTTARGET: All, __EVENTARGUMENT: "", All: "on"}
+    - {__EVENTTARGET: "", __EVENTARGUMENT: "", All: "on", txtAsOfDate: "{today}", btnSubmit: Submit}
+  format: EXCELOPENXML
+header_row: 2
+section_field: municipality
+report_sections: true
+fill_down: [parcel_number, owner_s]
+skip_rows: {sale_year: '^(?!\d{4}$)'}
+year_dates: [sale_year]
+date_field: sale_year
+uid: [parcel_number, sale_year, certificate_number]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Shawano County delinquent real estate tax certificate
+amount: [real_estate_due, specials_due]
+parties:
+  - {role: debtor, name: owner_s, split: "; ", cut_at: "\n"}
+  - {role: creditor, const: Shawano County Treasurer, person_names: false}
+parcel:
+  kind: pin
+  field: parcel_number
+  county_fips: "55115"
+  prefix:
+    field: municipality
+    map:
+      "TOWN OF ALMON": "002"
+      "TOWN OF ANGELICA": "004"
+      "TOWN OF ANIWA": "006"
+      "TOWN OF BARTELME": "008"
+      "TOWN OF BELLE PLAINE": "010"
+      "TOWN OF BIRNAMWOOD": "012"
+      "TOWN OF FAIRBANKS": "014"
+      "TOWN OF GERMANIA": "016"
+      "TOWN OF GRANT": "018"
+      "TOWN OF GREEN VALLEY": "020"
+      "TOWN OF HARTLAND": "022"
+      "TOWN OF HERMAN": "024"
+      "TOWN OF HUTCHINS": "026"
+      "TOWN OF LESSOR": "028"
+      "TOWN OF MAPLE GROVE": "030"
+      "TOWN OF MORRIS": "032"
+      "TOWN OF NAVARINO": "034"
+      "TOWN OF PELLA": "036"
+      "TOWN OF RED SPRINGS": "038"
+      "TOWN OF RICHMOND": "040"
+      "TOWN OF SENECA": "042"
+      "TOWN OF WASHINGTON": "044"
+      "TOWN OF WAUKECHON": "046"
+      "TOWN OF WESCOTT": "048"
+      "TOWN OF WITTENBERG": "050"
+      "VILLAGE OF ANIWA": "101"
+      "VILLAGE OF BIRNAMWOOD": "106"
+      "VILLAGE OF BONDUEL": "107"
+      "VILLAGE OF BOWLER": "108"
+      "VILLAGE OF CECIL": "111"
+      "VILLAGE OF ELAND": "121"
+      "VILLAGE OF GRESHAM": "131"
+      "VILLAGE OF MATTOON": "151"
+      "VILLAGE OF TIGERTON": "186"
+      "VILLAGE OF WITTENBERG": "191"
+      "CITY OF SHAWANO": "281"
+extra_pii: [owner_s, site_address, tax_description]
+terms:
+  url: https://ascent.co.shawano.wi.us/LandRecords/Shared/Disclaimer
+  summary: "Shawano County WI Ascent Land Records (the county's land records server, run by its vendor Transcendent Technologies): the Delinquent Property Tax Report is free to run and export with no login, account or CAPTCHA; its Shared/Disclaimer page is a 'Disclaimer of Accuracy of Data' only (no guarantee of accuracy, no warranties of fitness); no license, use, purpose or redistribution restriction and no click-through. ascent.co.shawano.wi.us/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,89 @@
+{
+ "rows": [
+  {
+   "as_of": "2026-11-01",
+   "balance": "$36,249.54",
+   "caption": "TESTOWNER 1F7ABC",
+   "case_number": "2005 CV 06202",
+   "defendant": "TESTOWNER 741423"
+  },
+  {
+   "as_of": "2026-11-01",
+   "balance": "$6,232.74",
+   "caption": "TESTOWNER 69D5DF",
+   "case_number": "2010 CV 00106",
+   "defendant": "TESTOWNER 370418"
+  },
+  {
+   "as_of": "2026-11-01",
+   "balance": "$1,536.83",
+   "caption": "TESTOWNER FA0C84",
+   "case_number": "2010 CV 01767",
+   "defendant": "TESTOWNER 2EDB7B"
+  },
+  {
+   "as_of": "2026-11-01",
+   "balance": "$407.47",
+   "caption": "TESTOWNER D76D75",
+   "case_number": "2012 CV 08977",
+   "defendant": "TESTOWNER A87B2D"
+  },
+  {
+   "as_of": "2026-11-01",
+   "balance": "$4,205.23",
+   "caption": "TESTOWNER 3EEB43 LLC",
+   "case_number": "2014 CV 06720",
+   "defendant": "TESTOWNER 5B273C LLC"
+  },
+  {
+   "as_of": "2026-11-01",
+   "balance": "$6,792.97",
+   "caption": "TESTOWNER B29A30",
+   "case_number": "2015 CV 00781",
+   "defendant": "TESTOWNER 297EFF"
+  },
+  {
+   "as_of": "2026-11-01",
+   "balance": "$2,707.76",
+   "caption": "TESTOWNER 67FB2F INC",
+   "case_number": "2015 CV 03339",
+   "defendant": "TESTOWNER ADAF0B INC"
+  },
+  {
+   "as_of": "2026-11-01",
+   "balance": "$855.67",
+   "caption": "TESTOWNER EE1EB4",
+   "case_number": "2015 CV 04267",
+   "defendant": "TESTOWNER 4EEF85"
+  },
+  {
+   "as_of": "2026-11-01",
+   "balance": "$61.00",
+   "caption": "TESTOWNER B38C98",
+   "case_number": "2015 CV 04319",
+   "defendant": "TESTOWNER 2FD348"
+  },
+  {
+   "as_of": "2026-11-01",
+   "balance": "$1,582.68",
+   "caption": "TESTOWNER 4B6D22",
+   "case_number": "2016 CV 00616",
+   "defendant": "TESTOWNER 69AE53"
+  },
+  {
+   "as_of": "2026-11-01",
+   "balance": "$4,613.23",
+   "caption": "TESTOWNER 5D5612",
+   "case_number": "2016 CV 03462",
+   "defendant": "TESTOWNER CBB8B5"
+  },
+  {
+   "as_of": "2026-11-01",
+   "balance": "$430.36",
+   "caption": "TESTOWNER 4B4DC8",
+   "case_number": "2016 CV 04101",
+   "defendant": "TESTOWNER 5055C3"
+  }
+ ],
+ "url": "https://www.montgomerycountyclerkoh.gov/Downloads/Excess-Funds.pdf"
+}

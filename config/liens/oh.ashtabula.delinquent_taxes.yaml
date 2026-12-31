@@ -1,0 +1,54 @@
+source_id: oh.ashtabula.delinquent_taxes
+state: OH
+county_fips: "39007"
+# Ashtabula County OH Auditor, 'Delinquent Tax Lists' as published October 2, 2025: three lists
+# in one newspaper section, delinquent land (ORC 5721.03), delinquent manufactured homes
+# (ORC 4503.06) and delinquent vacant land. Each entry prints the parcel or registration number,
+# two owner name columns and the amount due.
+# This source reads the two land lists: 3,123 parcels, $2,871,702.54 (166 of them vacant land). The homes are in
+# oh.ashtabula.delinquent_manufactured_homes.
+# An asterisk marks a parcel on a payment contract. The second name column is a co-owner, a
+# trustee title or the rest of a long name, so it is kept in other_name and is no party. The
+# amounts are those of October 2025 and may have been paid since. Delinquent taxes are a lien
+# on the parcel (ORC 5721.10); the list is dated as a whole, so that is the date.
+# Debt kind: tax_delinquency.
+api: pdf
+url: https://auditor.ashtabulacounty.gov/DNN/Portals/0/Delinquent%20Lists/PROOF-%20Del%20Tax%20List%2010.02.25.pdf
+header: (every line)
+pdf_engine: pdfminer
+pdf_blocks:
+  start: '^\s*[0-9]{2}-[0-9]{3}-[0-9]{2}-[0-9]{3}-[0-9]{2},'
+  column_edges: [36, 285, 534]
+  drop: 'GAZETTE NEWSPAPERS|THURSDAY, OCTOBER|Delinquent Tax Lists\s*$|^\s*District District|^\s*Public Notices'
+  carry:
+    list_name: '^\s*Delinquent (?:Manufactured Home |(Vacant Land)? ?(Tax List))'   # blank: a home, not read
+  run_sep: " "
+  line_sep: "~"
+  full_line: 200   # a wrapped name is one name
+  one_line: [owner, other_name]
+  fields:
+    parcel: '^([0-9]{2}-[0-9]{3}-[0-9]{2}-[0-9]{3}-[0-9]{2}),'
+    owner: '^[0-9-]+,~?((?:[^,$]|, )+)'
+    other_name: '^[0-9-]+,~?(?:[^,$]|, )+,~?((?:[^,$]|, )+)'
+    amount_due: '\$~? ?([0-9,]+\.[0-9]{2})'
+    contract: '\$~? ?[0-9,]+\.[0-9]{2}[ ~]*(\*)'
+  require: [parcel, owner, amount_due, list_name]
+listed_on: listed
+list_date: "2025-10-02"
+date_field: listed
+uid: parcel
+number: parcel
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Ashtabula County OH delinquent real property tax list
+amount: amount_due
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Ashtabula County OH Treasurer, person_names: false}
+parcel: {kind: pin, field: parcel, county_fips: "39007", strip: "-"}   # = oh.ashtabula.parcels
+extra_pii: [owner, other_name]
+terms:
+  url: https://auditor.ashtabulacounty.gov/dnn/Terms
+  summary: "Ashtabula County OH Auditor's published delinquent tax lists, a free PDF on the auditor's site; no login, CAPTCHA or fee. The site's Terms of Use (read 2026-12-28) offer the information as is, ask that the site not be overburdened and that materials be got only by means it provides; no clause limits automated reading, copying, resale or commercial use of the published files. robots.txt does not bar the file or this reader."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free
