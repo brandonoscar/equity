@@ -1,0 +1,281 @@
+{
+ "layer": "https://services6.arcgis.com/B46Y85jouykB6S9l/arcgis/rest/services/Update_Parcels_Sales2018_2022_Final_WFL1/FeatureServer/6",
+ "rows": [
+  {
+   "Instrument_Type": "SU:SURVIVORSHIP  DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 1,
+   "PARID": "15D0120000810",
+   "PIN": "15-D-012-0-00-081-0",
+   "PRICE": 20000,
+   "SALEDT": 1542326400000,
+   "SALEVAL": "0",
+   "TRANSNO": "4671"
+  },
+  {
+   "Instrument_Type": "WD:WARRANTY DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 2,
+   "PARID": "34A002B000060",
+   "PIN": "34-A-002-B-00-006-0",
+   "PRICE": 20000,
+   "SALEDT": 1542758400000,
+   "SALEVAL": "0",
+   "TRANSNO": "4752"
+  },
+  {
+   "Instrument_Type": "SU:SURVIVORSHIP  DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 3,
+   "PARID": "16B060A000500",
+   "PIN": "16-B-060-A-00-050-0",
+   "PRICE": 30000,
+   "SALEDT": 1525996800000,
+   "SALEVAL": "0",
+   "TRANSNO": "1605"
+  },
+  {
+   "Instrument_Type": "WD:WARRANTY DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 4,
+   "PARID": "15A020C000020",
+   "PIN": "15-A-020-C-00-002-0",
+   "PRICE": 30000,
+   "SALEDT": 1539907200000,
+   "SALEVAL": "0",
+   "TRANSNO": "4261"
+  },
+  {
+   "Instrument_Type": "SU:SURVIVORSHIP  DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 5,
+   "PARID": "10A028P000110",
+   "PIN": "10-A-028-P-00-011-0",
+   "PRICE": 40000,
+   "SALEDT": 1516060800000,
+   "SALEVAL": "0",
+   "TRANSNO": "129"
+  },
+  {
+   "Instrument_Type": "WD:WARRANTY DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 6,
+   "PARID": "15D015A000060",
+   "PIN": "15-D-015-A-00-006-0",
+   "PRICE": 40000,
+   "SALEDT": 1518652800000,
+   "SALEVAL": "0",
+   "TRANSNO": "444"
+  },
+  {
+   "Instrument_Type": "FD:FIDUCIARY DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 7,
+   "PARID": "29B003N000370",
+   "PIN": "29-B-003-N-00-037-0",
+   "PRICE": 40000,
+   "SALEDT": 1519603200000,
+   "SALEVAL": "0",
+   "TRANSNO": "541"
+  },
+  {
+   "Instrument_Type": "WD:WARRANTY DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 8,
+   "PARID": "29B003I000770",
+   "PIN": "29-B-003-I-00-077-0",
+   "PRICE": 40000,
+   "SALEDT": 1530230400000,
+   "SALEVAL": "0",
+   "TRANSNO": "2415"
+  },
+  {
+   "Instrument_Type": "WD:WARRANTY DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 9,
+   "PARID": "16A004D000010",
+   "PIN": "16-A-004-D-00-001-0",
+   "PRICE": 40000,
+   "SALEDT": 1532044800000,
+   "SALEVAL": "0",
+   "TRANSNO": "2786"
+  },
+  {
+   "Instrument_Type": "SU:SURVIVORSHIP  DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 10,
+   "PARID": "15C0130000430",
+   "PIN": "15-C-013-0-00-043-0",
+   "PRICE": 40000,
+   "SALEDT": 1533254400000,
+   "SALEVAL": "0",
+   "TRANSNO": "3034"
+  },
+  {
+   "Instrument_Type": "SU:SURVIVORSHIP  DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 11,
+   "PARID": "34A007G000540",
+   "PIN": "34-A-007-G-00-054-0",
+   "PRICE": 40000,
+   "SALEDT": 1540944000000,
+   "SALEVAL": "0",
+   "TRANSNO": "4462"
+  },
+  {
+   "Instrument_Type": "WD:WARRANTY DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 12,
+   "PARID": "27B055F000060",
+   "PIN": "27-B-055-F-00-006-0",
+   "PRICE": 40000,
+   "SALEDT": 1542240000000,
+   "SALEVAL": "0",
+   "TRANSNO": "4640"
+  },
+  {
+   "Instrument_Type": "SU:SURVIVORSHIP  DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 13,
+   "PARID": "15D021A000150",
+   "PIN": "15-D-021-A-00-015-0",
+   "PRICE": 40000,
+   "SALEDT": 1543536000000,
+   "SALEVAL": "0",
+   "TRANSNO": "4864"
+  },
+  {
+   "Instrument_Type": "QC:QUIT CLAIM DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 14,
+   "PARID": "16D111P000280",
+   "PIN": "16-D-111-P-00-028-0",
+   "PRICE": 40000,
+   "SALEDT": 1543795200000,
+   "SALEVAL": "0",
+   "TRANSNO": "4907"
+  },
+  {
+   "Instrument_Type": "WD:WARRANTY DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 15,
+   "PARID": "16D111H000420",
+   "PIN": "16-D-111-H-00-042-0",
+   "PRICE": 40000,
+   "SALEDT": 1544054400000,
+   "SALEVAL": "0",
+   "TRANSNO": "4970"
+  },
+  {
+   "Instrument_Type": "FD:FIDUCIARY DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 16,
+   "PARID": "11A021E000380",
+   "PIN": "11-A-021-E-00-038-0",
+   "PRICE": 40000,
+   "SALEDT": 1545350400000,
+   "SALEVAL": "0",
+   "TRANSNO": "5204"
+  },
+  {
+   "Instrument_Type": "WD:WARRANTY DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 17,
+   "PARID": "01B112A030190",
+   "PIN": "01-B-112-A-03-019-0",
+   "PRICE": 40000,
+   "SALEDT": 1545782400000,
+   "SALEVAL": "0",
+   "TRANSNO": "5227"
+  },
+  {
+   "Instrument_Type": "WD:WARRANTY DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 18,
+   "PARID": "01B115J000100",
+   "PIN": "01-B-115-J-00-010-0",
+   "PRICE": 50000,
+   "SALEDT": 1522281600000,
+   "SALEVAL": "0",
+   "TRANSNO": "953"
+  },
+  {
+   "Instrument_Type": "WD:WARRANTY DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 19,
+   "PARID": "11A011P000300",
+   "PIN": "11-A-011-P-00-030-0",
+   "PRICE": 50000,
+   "SALEDT": 1528070400000,
+   "SALEVAL": "0",
+   "TRANSNO": "1983"
+  },
+  {
+   "Instrument_Type": "WD:WARRANTY DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 20,
+   "PARID": "27B056A000560",
+   "PIN": "27-B-056-A-00-056-0",
+   "PRICE": 50000,
+   "SALEDT": 1532908800000,
+   "SALEVAL": "0",
+   "TRANSNO": "2912"
+  },
+  {
+   "Instrument_Type": "WD:WARRANTY DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 21,
+   "PARID": "29A010B000320",
+   "PIN": "29-A-010-B-00-032-0",
+   "PRICE": 50000,
+   "SALEDT": 1533081600000,
+   "SALEVAL": "0",
+   "TRANSNO": "2991"
+  },
+  {
+   "Instrument_Type": "RC:RECEIVER'S DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 22,
+   "PARID": "11B0340000050",
+   "PIN": "11-B-034-0-00-005-0",
+   "PRICE": 50000,
+   "SALEDT": 1534464000000,
+   "SALEVAL": "0",
+   "TRANSNO": "3255"
+  },
+  {
+   "Instrument_Type": "WD:WARRANTY DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 23,
+   "PARID": "01B098H001120",
+   "PIN": "01-B-098-H-00-112-0",
+   "PRICE": 50000,
+   "SALEDT": 1534809600000,
+   "SALEVAL": "0",
+   "TRANSNO": "3290"
+  },
+  {
+   "Instrument_Type": "WD:WARRANTY DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 24,
+   "PARID": "03A0340000380",
+   "PIN": "03-A-034-0-00-038-0",
+   "PRICE": 50000,
+   "SALEDT": 1536019200000,
+   "SALEVAL": "0",
+   "TRANSNO": "3523"
+  },
+  {
+   "Instrument_Type": "WD:WARRANTY DEED",
+   "No_Of_Parcels": 1,
+   "OBJECTID": 25,
+   "PARID": "19A089J000080",
+   "PIN": "19-A-089-J-00-008-0",
+   "PRICE": 50000,
+   "SALEDT": 1540512000000,
+   "SALEVAL": "0",
+   "TRANSNO": "4353"
+  }
+ ],
+ "where": "OBJECTID >= 1 AND OBJECTID < 10001"
+}

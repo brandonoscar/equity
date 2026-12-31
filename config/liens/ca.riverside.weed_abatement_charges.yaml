@@ -1,0 +1,38 @@
+source_id: ca.riverside.weed_abatement_charges
+state: CA
+county_fips: "06065"   # Riverside County, unincorporated areas
+# Riverside County Fire Department, Hazard Reduction Office: the cost of clearing hazardous weeds in
+# 2025, unpaid, confirmed by the Board of Supervisors as special assessments and liens on June 23,
+# 2026 (Resolution 2026-066, Attachment A, item 21.2). Each line is one parcel with the day the work
+# was done, which is the date used here. 197 parcels, $142,749.02; the board letter says 197 parcels
+# and $142,749 (2026-12-28). What was paid since is not marked.
+# No name is printed: the parcel ties the charge to its owner.
+# A new file each June at a new address. Debt kind: code_enforcement_charge.
+api: pdf
+url: https://media.rivcocob.org/proceeds/2026/p2026_06_23_files/21.02001.pdf
+pdf_engine: pdfminer
+header: PARCEL NUMBER
+pdf_blocks:   # a few lines start with characters the font cannot decode, printed "(cid:13)"
+  start: '[0-9]{9}\s*[1-5]\s*68-1124\s*[0-9]{2}/[0-9]{2}/[0-9]{4}\s*\$'
+  run_sep: " | "
+  line_sep: " // "
+  fields:
+    parcel_number: '^[^|]*?([0-9]{9})\s*\|'
+    abated_on: '\|\s*([0-9]{2}/[0-9]{2}/[0-9]{4})'
+    total_cost: '\$\s*([0-9,]+\.[0-9]{2})'
+    community: '\$\s*[0-9,]+\.[0-9]{2}\s*\|\s*([^|/]*[^|/\s])'
+  require: [parcel_number, abated_on, total_cost]
+date_field: abated_on
+uid: [parcel_number, abated_on, total_cost]
+doc_type: STATUTORY_LIEN
+doc_type_raw: Riverside County special assessment for hazardous weed abatement
+amount: total_cost
+parties:
+  - {role: creditor, const: "Riverside County Fire Department (weed abatement)", person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "06065"}
+terms:
+  url: https://media.rivcocob.org/proceeds/2026/p2026_06_23_files/21.02001.pdf
+  summary: "Clerk of the Board of Supervisors, County of Riverside: minutes of June 23, 2026, a free public PDF, no login, CAPTCHA or fee; no reuse limit stated in the file. The host has no robots.txt."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

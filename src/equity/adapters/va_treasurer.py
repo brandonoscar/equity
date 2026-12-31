@@ -174,3 +174,31 @@ def export_overdue(
             break
         account += 1
     return Export(out.getvalue().encode() if count else b"", hidden)
+
+
+def export_owners(client: Client, base: str, params: Mapping[str, str]) -> list[dict[str, str]]:
+    """The owner and map number on the newest ticket of every account in a block, paid or not:
+    the owner list of a county whose site has no property cards (va_property_cards)."""
+    base = base.rstrip("/")
+    limit = int(params.get("limit") or 0)
+    account, last = int(params["from"]), int(params.get("to") or 0)
+    search = f"{base}/REPublicInquiry/Webform1.aspx"
+    form = open_accounts(client, base)
+    out: list[dict[str, str]] = []
+    empty = 0
+    while account <= last if last else empty < GAP:
+        page = _page(client.post_form(search, {**form, P + "txtAccount": str(account)}))
+        if P + "btnAccept" in page or P + "btnAccount" in page:  # the session ran out
+            form = open_accounts(client, base)
+            page = _page(client.post_form(search, {**form, P + "txtAccount": str(account)}))
+        blocked = BLOCKED in page
+        found = [] if blocked else tickets(page, account)
+        empty = 0 if found or blocked else empty + 1
+        if found:
+            newest = found[-1]
+            row = {"Account": str(account), "Name": newest["Owner"]}
+            out.append({**row, "Map ID": newest["Map Number"], "Tax Year": newest["Tax Year"]})
+        if limit and len(out) >= limit:
+            break
+        account += 1
+    return out
