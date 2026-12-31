@@ -1,0 +1,590 @@
+"""A private search page: type a name, an address or a parcel number and see the property, the
+debts, the owners and the linked names in one place (docs/search_page.md).
+
+    uv run python -m equity.search_page_web --db data/wv.duckdb               # 127.0.0.1:8765
+    uv run python -m equity.search_page_web --db data/wv.duckdb --read-dates  # once per build
+
+It answers on this machine only (127.0.0.1), and there is no option to change that: hosting and
+logins are the owner's decision. It opens the index read-only (equity.search_page: no model, no
+writes), loads nothing from the internet and keeps no log of what was asked.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import queue
+import sys
+import time
+from collections.abc import Iterable, Iterator
+from contextlib import contextmanager
+from html import escape
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+from urllib.parse import parse_qs, urlencode, urlsplit
+
+import duckdb
+
+from equity import search_page as sp
+from equity.search_index import connect
+
+HOST = "127.0.0.1"  # this machine only: never an option
+PORT = 8765
+READERS = 4  # questions answered at once
+
+CSS = """
+:root{color-scheme:light dark;--bg:#fff;--ink:#14161a;--soft:#5a626b;--line:#d9dde1;
+--field:#0b4a4f;--on:#fff;--link:#0b5d63;--warn:#8a3b00;--warnbg:#fff3e6;--mark:#eef4f4}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1416;--ink:#e9edef;--soft:#a3adb5;--line:#2c353a;
+--field:#0b3538;--link:#7fd0d6;--warn:#ffc48a;--warnbg:#33231a;--mark:#172225}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+a{color:var(--link)}main,.in{max-width:1180px;margin:0 auto;padding:0 max(16px,3vw)}
+header{background:var(--field);color:var(--on);padding:14px 0}header a{color:var(--on)}
+header .in{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+form{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 420px}
+input,select,button{font:inherit;min-height:44px;border-radius:4px;border:1px solid var(--line);
+padding:0 12px;background:var(--bg);color:var(--ink)}
+input{flex:3 1 240px}select{flex:1 1 130px}button{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid #e0a100;outline-offset:1px}
+main{padding-top:22px;padding-bottom:60px}
+h1{font-size:30px;line-height:1.15;margin:0 0 4px;overflow-wrap:anywhere}
+h2{font-size:20px;margin:34px 0 6px}p{margin:6px 0;max-width:76ch}
+.soft{color:var(--soft)}.small{font-size:14px}
+.note{background:var(--warnbg);color:var(--warn);padding:10px 14px;margin:12px 0;max-width:none}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 24px;
+margin:18px 0;padding:14px 0;border-block:1px solid var(--line)}
+.facts b{display:block;font-size:22px;line-height:1.25;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--soft);font-weight:600}td.n,th.n{text-align:right;white-space:nowrap}
+.ref{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.tag{display:inline-block;background:var(--mark);padding:1px 7px;border-radius:3px;font-size:14px}
+details>summary{cursor:pointer;padding:6px 0}
+"""
+
+
+# -- drawing -----------------------------------------------------------------------------------
+
+
+def e(x: Any) -> str:
+    return escape("" if x is None else str(x), quote=True)
+
+
+def money(x: Any) -> str:
+    return "" if x is None else f"${float(x):,.0f}"
+
+
+def link(path: str, text: Any, **q: str | None) -> str:
+    args = {k: v for k, v in q.items() if v}
+    return f'<a href="{e(path + "?" + urlencode(args))}">{e(text)}</a>'
+
+
+def table(heads: list[str], rows: Iterable[list[str]], numeric: Iterable[int] = ()) -> str:
+    """Cells are HTML already escaped by the caller."""
+    num = set(numeric)
+
+    def cell(tag: str, i: int, x: str) -> str:
+        return f"<{tag}{' class=n' if i in num else ''}>{x}</{tag}>"
+
+    head = "".join(cell("th", i, e(h)) for i, h in enumerate(heads))
+    body = "".join("<tr>" + "".join(cell("td", i, c) for i, c in enumerate(r)) + "</tr>"
+                   for r in rows)  # fmt: skip
+    return (f'<div class=scroll><table><thead><tr>{head}</tr></thead>'
+            f"<tbody>{body}</tbody></table></div>")  # fmt: skip
+
+
+def place(p: dict[str, Any]) -> str:
+    tail = " ".join(str(x) for x in (p.get("city"), p.get("zip5")) if x)
+    return ", ".join(str(x) for x in (sp.street_of(p), tail) if x)
+
+
+def value_of(p: dict[str, Any]) -> str:
+    """The value as the source prints it, saying appraised or assessed, and its year."""
+    year = f", {p['tax_year']}" if p.get("tax_year") else ""
+    if p.get("appraised_total") is not None:
+        return f"{money(p['appraised_total'])} appraised{year}"
+    if p.get("assessed_value") is not None:
+        return f"{money(p['assessed_value'])} assessed{year}"
+    return "No value, or $0, printed"
+
+
+def parcel_table(rows: list[dict[str, Any]]) -> str:
+    return table(["Property", "County", "Owner of record", "Value"], [
+        [link("/parcel", place(p) or "no street address held", id=p["parcel_uid"])
+         + f'<div class=ref>{e(p["parcel_uid"])}</div>',
+         e(sp.county_name(p["parcel_uid"])),
+         "<br>".join(e(o) for o in p["owners"][:6]) + (" and more" if len(p["owners"]) > 6 else ""),
+         e(value_of(p))] for p in rows])  # fmt: skip
+
+
+def paper_name(d: dict[str, Any]) -> str:
+    """The paper as its county calls it, then the kind it is filed under here."""
+    printed = str(d["doc_type_raw"] or "").strip()
+    kind = str(d["doc_type"] or "").replace("_", " ").lower()
+    paid = "<br><span class=tag>paid off</span>" if d["released"] else ""
+    if not printed or printed.lower() == kind:
+        return e(kind.capitalize()) + paid
+    return f"{e(printed)}{paid}<div class=ref>filed here as {e(kind)}</div>"
+
+
+def amount_of(d: dict[str, Any]) -> str:
+    if d.get("amount") is not None:
+        return money(d["amount"])
+    if d.get("consideration") is not None:
+        return f"{money(d['consideration'])} price"
+    return "<span class=soft>none printed</span>"
+
+
+def cite(d: dict[str, Any]) -> str:
+    return f"<div class=ref>{e(d['source_id'])} {e(d['instrument_uid'])}</div>"
+
+
+def names_link(row: dict[str, Any]) -> str:
+    return link("/name", row["raw_name"], key=row["name_key"]) if row["name_key"] else e(
+        row["raw_name"])  # fmt: skip
+
+
+class Page:
+    """Draws every page from what equity.search_page finds. `cover` is read once, at start."""
+
+    def __init__(self, cover: dict[str, Any]) -> None:
+        self.cover = cover
+        self.by_fips = {c["fips"]: c for c in cover["counties"]}
+
+    def shell(self, title: str, body: str, q: str = "", how: str = "auto",
+              county: str | None = None) -> str:  # fmt: skip
+        kinds = "".join(
+            f'<option value={k}{" selected" if k == how else ""}>{t}</option>'
+            for k, t in (("auto", "Anything"), ("name", "Name"), ("address", "Address"),
+                         ("parcel", "Parcel number")))  # fmt: skip
+        places = '<option value="">All counties</option>' + "".join(
+            f'<option value={c["fips"]}{" selected" if c["fips"] == county else ""}>'
+            f'{e(c["county"])}</option>' for c in self.cover["counties"])  # fmt: skip
+        return (
+            f"<!doctype html><html lang=en><head><meta charset=utf-8><title>{e(title)}</title>"
+            '<meta name=viewport content="width=device-width,initial-scale=1">'
+            f"<style>{CSS}</style></head><body><header><div class=in>"
+            '<a href="/">Property search</a>'
+            '<form action="/search"><input id=q name=q autofocus autocomplete=off required '
+            f'maxlength={sp.MAX_QUERY} aria-label="Name, address or parcel number" '
+            f'placeholder="Name, address or parcel number" value="{e(q)}">'
+            f'<select id=how name=how aria-label="What you typed">{kinds}</select>'
+            f'<select id=county name=county aria-label=County>{places}</select>'
+            "<button>Search</button></form>"
+            '<a href="/coverage">What it covers</a></div></header>'
+            f"<main>{body}</main></body></html>"
+        )  # fmt: skip
+
+    def age(self) -> str:
+        c = self.cover
+        old = min((x["oldest_read"] for x in c["counties"] if x["oldest_read"]), default=None)
+        new = max((x["newest_read"] for x in c["counties"] if x["newest_read"]), default=None)
+        read = "When each source was read is not known here (run --read-dates)."
+        if old:
+            read = f"The records were read from their sources between {old} and {new}."
+        return f"{read} This search file was made on {c['made']}. It does not update itself."
+
+    def home(self) -> str:
+        c = self.cover
+        some = [x for x in c["counties"] if x["properties"]]
+        books = [x for x in c["counties"] if x["papers"]]
+        lists = [x for x in c["counties"] if x["lists"]]
+        facts = [
+            (f"{len(some)} of {len(c['counties'])}", "counties with property records"),
+            (f"{sum(x['properties'] for x in some):,}", "properties"),
+            (f"{len(books)} of {len(c['counties'])}", "counties with recorded papers"),
+            (f"{len(lists)} of {len(c['counties'])}", "counties with tax and land lists"),
+        ]
+        return self.shell("Property search", (
+            f"<h1>Search {e(' and '.join(c['states']) or 'nothing')} property, debts and names</h1>"
+            "<p>Type a name, a street address or a parcel number above.</p>"
+            + self.facts(facts) + f"<p>{e(self.age())}</p>" + self.gaps()
+            + '<p><a href="/coverage">County by county</a></p>'))  # fmt: skip
+
+    @staticmethod
+    def facts(rows: list[tuple[str, str]]) -> str:
+        return "<div class=facts>" + "".join(
+            f"<div><b>{e(v)}</b>{e(k)}</div>" for v, k in rows) + "</div>"  # fmt: skip
+
+    def gaps(self) -> str:
+        """What a blank answer does not mean."""
+        c = self.cover
+        no_book = [x["county"].removesuffix(" County") for x in c["counties"] if not x["papers"]]
+        say = []
+        if no_book:
+            say.append(f"No recorded papers are held for {len(no_book)} counties: "
+                       f"{', '.join(no_book)}.")  # fmt: skip
+        bare = sum(x["properties"] - x["addressed"] for x in c["counties"])
+        if bare:
+            say.append(f"{bare:,} of {sum(x['properties'] for x in c['counties']):,} properties "
+                       "are held without their street address: an address finds them only when "
+                       "the owner gets mail there.")  # fmt: skip
+        loose = sum(x["papers"] - x["on_parcel"] for x in c["counties"])
+        if loose:
+            say.append(f"{loose:,} recorded papers print no parcel number, so they can only be "
+                       "found by name.")  # fmt: skip
+        if c["missing"]:
+            say.append(f"No {', '.join(c['missing'])} are in this file.")
+        if not c["suppression"]:
+            say.append("The private do-not-show list is not on this machine, so no name is hidden.")
+        if not say:
+            return ""
+        return "<p class=note>Finding nothing here never proves there is nothing. " + e(
+            " ".join(say)) + "</p>"  # fmt: skip
+
+    def coverage(self) -> str:
+        rows = []
+        for c in self.cover["counties"]:
+            span = (f"{sp.printed_date(c['first'])} to {sp.printed_date(c['last'])}"
+                    if c["first"] else "")  # fmt: skip
+            read = (c["oldest_read"] if c["oldest_read"] == c["newest_read"]
+                    else f"{c['oldest_read']} to {c['newest_read']}")  # fmt: skip
+            rows.append([
+                e(c["county"]), f"{c['properties']:,}" if c["properties"] else "none held",
+                f"{c['addressed']:,}" if c["properties"] else "",
+                f"{c['papers']:,}" if c["papers"] else "none held", e(span),
+                f"{c['on_parcel']:,}" if c["papers"] else "",
+                f"{c['lists']:,}" if c["lists"] else "none held",
+                e(read or "not known") + f'<div class=ref>{e(", ".join(c["sources"]))}</div>',
+            ])  # fmt: skip
+        return self.shell("What it covers", (
+            f"<h1>What it covers</h1><p>{e(self.age())}</p>{self.gaps()}"
+            + table(["County", "Properties", "With a street address", "Recorded papers",
+                     "Dates on them",
+                     "Of them, with a parcel number", "Tax, land and transfer lists",
+                     "Read from the source"], rows, (1, 2, 3, 5, 6))))  # fmt: skip
+
+    def results(self, r: dict[str, Any], how: str, county: str | None, took: float) -> str:
+        said = f'{e(r["kind"].capitalize())} search for "{e(r["q"])}"'
+        where = f" in {e(sp.county_name(county))}" if county else ""
+        n = len(r["parcels"]) + len(r["parties"]) + len(r["names"])
+        out = [f"<h1>{said}{where}</h1>"]
+        out += [f"<p class=note>{e(x)}</p>" for x in r["notes"]]
+        if not n:
+            out.append("<p>Nothing found. Check the spelling, or choose what you typed "
+                       "in the box above.</p>" + self.gaps())  # fmt: skip
+        if r.get("kept_back"):
+            out.append("<p class=note>A name that fits is on the do-not-show list.</p>")
+        if r["parcels"]:
+            out.append(f"<h2>Properties ({len(r['parcels'])})</h2>" + parcel_table(r["parcels"]))
+        if r["mailed"]:
+            out.append(f"<h2>Properties whose owner gets mail at this address ({len(r['mailed'])})"
+                       "</h2><p class='soft small'>The property itself may be somewhere else.</p>"
+                       + parcel_table(r["mailed"]))  # fmt: skip
+        if r["parties"]:
+            out.append(f"<h2>Names recorded at this address ({len(r['parties'])})</h2>"
+                       + table(["Name", "Address", "Record"], [
+                           [link("/search", p["raw_name"], q=p["raw_name"], how="name"),
+                            e(place(p)), f'<span class=ref>{e(p["ref"])}</span>']
+                           for p in r["parties"]]))  # fmt: skip
+        if r["names"]:
+            more = ""
+            if r["more"]:
+                more = f", and {r['more']:,} more fit: type more of the name or pick a county"
+            out.append(
+                f"<h2>Names ({len(r['names'])}{e(more)})</h2>"
+                "<p class='soft small'>One line is one name as written. Two people can share it."
+                "</p>" + table(
+                    ["Name", "Fits because", "Properties", "Debts owed", "Mortgages", "All papers",
+                     "Counties"],
+                    [[link("/name", x["raw_name"], key=x["name_key"], county=county),
+                      e(sp.RULES.get(x["rule"], x["rule"].replace("_", " "))),
+                      f"{x['properties']:,}", f"{x['debts']:,}", f"{x['loans']:,}",
+                      f"{x['papers']:,}", e(self.places(x["counties"]))] for x in r["names"]],
+                    (2, 3, 4, 5)))  # fmt: skip
+        out.append(f"<p class='soft small'>Answered in {took:.2f} seconds.</p>")
+        return self.shell(r["q"], "".join(out), r["q"], how, county)
+
+    def places(self, fips: list[str], most: int = 4) -> str:
+        names = [self.by_fips[f]["county"].removesuffix(" County") if f in self.by_fips
+                 else sp.county_name(f) for f in fips]  # fmt: skip
+        return ", ".join(names[:most]) + (f" and {len(names) - most} more" if len(names) > most
+                                          else "")  # fmt: skip
+
+    def name(self, p: dict[str, Any], county: str | None, took: float) -> str:
+        by: dict[str, list[dict[str, Any]]] = {}
+        for d in p["papers"]:
+            by.setdefault(d["group"], []).append(d)
+        out = [
+            f"<h1>{e(p['name'])}</h1><p class=soft>{p['records']:,} records under this name in "
+            f"{e(self.places(p['counties'], 8))}</p>",
+            "<p class=note>These are records under one name, not proof of one person. Two people "
+            "can share a name. Match an address, a middle name or a paper before relying on "
+            "it.</p>",
+        ]  # fmt: skip
+        if p["flag"]:
+            out.append(f"<p class=note>This name is marked {e(p['flag'].replace('_', ' '))}: it "
+                       "is not treated as a person who owes.</p>")  # fmt: skip
+        n = p["properties_total"]
+        cut = f", the first {len(p['properties'])} shown" if n > len(p["properties"]) else ""
+        out.append(f"<h2>Properties owned under this name ({n:,}{cut})</h2>"
+                   + (parcel_table(p["properties"]) if n else "<p>None held.</p>"))  # fmt: skip
+        if p["papers_total"] > len(p["papers"]):
+            out.append(f"<p class=note>{p['papers_total']:,} papers name them. The newest "
+                       f"{len(p['papers'])} are shown.</p>")  # fmt: skip
+        for g, title in (("owes", "Debts and court orders recorded against this name"),
+                         ("loan", "Mortgages and loan papers"),
+                         ("payoff", "Payoffs and releases"),
+                         ("debt_unknown_side", "Debt papers that do not say which side"),
+                         ("is_owed", "Debts owed to this name"), ("deed", "Deeds"),
+                         ("other", "Other papers")):  # fmt: skip
+            docs = by.get(g, [])
+            if docs or g in ("owes", "loan", "payoff"):
+                shown = self.papers(docs, p["key"]) if docs else "<p>None held.</p>"
+                out.append(f"<h2>{title} ({len(docs)})</h2>{shown}")
+            if g in ("owes", "loan") and docs:
+                out.append(
+                    "<p class='soft small'>A payoff may be recorded without naming the paper it "
+                    "pays. Check the payoffs below before calling one open.</p>"
+                )
+        for g, title, unit in (("owner", "Owns a property with them", "properties"),
+                               ("paper", "Named on the same paper", "papers"),
+                               ("address", "Same mailing address", "sources")):  # fmt: skip
+            if rows := p["linked"][g]:
+                out.append(f"<h2>{title}</h2><p class='soft small'>A lead to follow, not proof "
+                           "of a tie.</p>" + table(["Name", unit.capitalize()], [
+                               [names_link(x), str(x["n"])] for x in rows], (1,)))  # fmt: skip
+        if p["addresses"]:
+            out.append("<h2>Addresses printed with this name</h2><p>"
+                       + "<br>".join(e(a) for a in p["addresses"][:40]) + "</p>")  # fmt: skip
+        if len(p["printed"]) > 1:
+            out.append("<p class='soft small'>Also written: "
+                       + "; ".join(e(x) for x in p["printed"][:20]) + "</p>")  # fmt: skip
+        out.append(f"<p class='soft small'>Answered in {took:.2f} seconds.</p>")
+        return self.shell(p["name"], "".join(out), "", "auto", county)
+
+    def papers(self, docs: list[dict[str, Any]], me: str) -> str:
+        rows = []
+        for d in docs:
+            who = "<br>".join(
+                f"{names_link(x) if x['name_key'] != me else e(x['raw_name'])} "
+                f"<span class=soft>{e(x['role'])}</span>" for x in d["parties"][:8])  # fmt: skip
+            if len(d["parties"]) > 8:
+                who += f"<br>and {len(d['parties']) - 8} more"
+            lots = "<br>".join(link("/parcel", u, id=u) for u in d["parcels"][:5])
+            rows.append([e(sp.printed_date(d["recorded_on"])), paper_name(d) + cite(d),
+                         amount_of(d), who, e(self.places([d["fips"]] if d["fips"] else [])),
+                         lots or "<span class=soft>none printed</span>"])  # fmt: skip
+        return table(["Date", "Paper", "Amount", "Names on it", "County", "Parcel"], rows, (2,))
+
+    def parcel(self, p: dict[str, Any], took: float) -> str:
+        county = self.by_fips.get(p["uid"][:5])
+        v = [r for r in p["records"] if r.get("appraised_total") is not None
+             or r.get("assessed_value") is not None]  # fmt: skip
+        best: dict[str, Any] = max(v, key=lambda r: r["tax_year"] or 0, default={})
+        out = [
+            f"<h1>{e(place(p) or 'No street address held')}</h1>"
+            f"<p class=soft>{e(sp.county_name(p['uid']))}, parcel {e(p['uid'])}</p>"
+        ]
+        facts = [(value_of(best), "value, as the source prints it")]
+        use = next((r["land_use_desc"] for r in p["records"] if r.get("land_use_desc")), None)
+        acres = next((a["acres"] for r in p["records"] for a in r.get("acres", [])), None)
+        facts += [(str(use), "land use")] if use else []
+        facts += [(f"{acres:,.2f}", "acres")] if acres else []
+        out.append(self.facts(facts))
+        rows = [[names_link(o), e(o["mail"]), e(o["observed_on"] or ""),
+                 f'<span class=ref>{e(o["ref"])}</span>'] for o in p["owners"]]  # fmt: skip
+        out.append(f"<h2>Owners of record ({len(rows)})</h2>")
+        out.append(
+            table(["Name", "Gets mail at", "As of", "Record"], rows)
+            if rows
+            else "<p>None held.</p>"
+        )
+        out.append(self.on_parcel(p))
+        out.append(self.under_name(p, county))
+        refs = ", ".join(sorted({r["source_id"] for r in p["records"]}))
+        out.append(f"<p class=ref>Property record from {e(refs)}. "
+                   f"Answered in {took:.2f} seconds.</p>")  # fmt: skip
+        return self.shell(place(p) or p["uid"], "".join(out))
+
+    def on_parcel(self, p: dict[str, Any]) -> str:
+        out = [f"<h2>Recorded on this property ({len(p['papers'])})</h2>"]
+        if p["papers"]:
+            out.append(table(["Date", "Paper", "Amount", "Names on it"], [
+                [e(sp.printed_date(d["recorded_on"])), paper_name(d)
+                 + cite(d),
+                 amount_of(d), "names withheld" if d["restricted"]
+                 else "<br>".join(e(x) for x in d["parties"])]
+                for d in p["papers"]], (2,)))  # fmt: skip
+        else:
+            out.append("<p>No paper or list held here prints this parcel number.</p>")
+        if p["tax_lists"]:
+            out.append("<h2>State delinquent land list</h2>" + table(
+                ["Seen on", "Status printed", "Times listed", "Certificate"],
+                [[e(t["observed_on"]), e(t["status_raw"]), e(t["times_listed"]),
+                  f'<span class=ref>{e(t["source_id"])} {e(t["certificate_no"])}</span>']
+                 for t in p["tax_lists"]]))  # fmt: skip
+        return "".join(out)
+
+    def under_name(self, p: dict[str, Any], county: dict[str, Any] | None) -> str:
+        s = p["same_name"]
+        out = [f"<h2>Debts and mortgages under an owner's name ({s['total']:,})</h2>"
+               "<p class=note>These papers do not print this parcel. They share a name with an "
+               "owner, which is a lead, not proof that this owner owes them.</p>"]  # fmt: skip
+        if county and not county["papers"]:
+            out.append(f"<p class=note>No recorded papers are held for {e(county['county'])}, so "
+                       "its own mortgages and liens cannot show here.</p>")  # fmt: skip
+        if not s["rows"]:
+            return "".join(out) + "<p>None held.</p>"
+        if s["total"] > len(s["rows"]):
+            out.append(f"<p>The newest {len(s['rows'])} are shown.</p>")
+        if s["payoffs"]:
+            out.append(
+                f"<p>{s['payoffs']:,} payoffs are recorded under the same names. A payoff may not "
+                "say which paper it pays, so open the name to compare.</p>"
+            )
+        out.append(table(["Date", "Paper", "Amount", "County", "Owner's name", "Same person?"], [
+            [e(sp.printed_date(d["recorded_on"])), paper_name(d) + cite(d), amount_of(d),
+             e(self.places([d["fips"]] if d["fips"] else [])),
+             link("/name", d["owner"], key=d["name_key"]),
+             f'<span class=tag>{e(d["grade"])}</span> '
+             f'{e(sp.GRADES.get(d["grade"], "Not the same person by the rules"))}'
+             f'<div class=ref>{e(str(d["why"]).replace("_", " "))}</div>']
+            for d in s["rows"]], (2,)))  # fmt: skip
+        return "".join(out)
+
+
+# -- serving -----------------------------------------------------------------------------------
+
+
+class Site:
+    """The index's read-only connections, a few questions at a time, and what each path answers."""
+
+    def __init__(self, con: duckdb.DuckDBPyConnection, page: Page, db: Path | None = None,
+                 readers: int = READERS) -> None:  # fmt: skip
+        self.page = page
+        self._free: queue.Queue[duckdb.DuckDBPyConnection] = queue.Queue()
+        self._free.put(con)
+        # Each reader has its own temporary tables, which search functions make and drop.
+        for _ in range(readers - 1 if db else 0):
+            self._free.put(connect(db or Path(), read_only=True))
+
+    @contextmanager
+    def reader(self) -> Iterator[duckdb.DuckDBPyConnection]:
+        con = self._free.get()
+        try:
+            yield con
+        finally:
+            self._free.put(con)
+
+    def answer(self, target: str) -> tuple[int, str]:
+        """(HTTP status, page) for a request path with its question."""
+        url = urlsplit(target)
+        ask = {k: v[0].strip()[: sp.MAX_QUERY] for k, v in parse_qs(url.query).items()}
+        county = ask.get("county")
+        if county not in self.page.by_fips:
+            county = None
+        t = time.perf_counter()
+        if url.path == "/":
+            return 200, self.page.home()
+        if url.path == "/coverage":
+            return 200, self.page.coverage()
+        if url.path == "/search":
+            how = ask.get("how", "auto")
+            with self.reader() as con:
+                got = sp.find(con, ask.get("q", ""), how, county)
+            return 200, self.page.results(got, how, county, time.perf_counter() - t)
+        if url.path == "/name" and ask.get("key"):
+            with self.reader() as con:
+                who = sp.person(con, ask["key"], county)
+            if who:
+                return 200, self.page.name(who, county, time.perf_counter() - t)
+        if url.path == "/parcel" and ask.get("id"):
+            with self.reader() as con:
+                lot = sp.parcel(con, ask["id"])
+            if lot:
+                return 200, self.page.parcel(lot, time.perf_counter() - t)
+        return 404, self.page.shell("Not found", "<h1>Not in this search file</h1>"
+                                    + self.page.gaps())  # fmt: skip
+
+
+def handler(site: Site) -> type[BaseHTTPRequestHandler]:
+    class Handler(BaseHTTPRequestHandler):
+        server_version = "equity"
+        sys_version = ""
+
+        def do_GET(self) -> None:
+            port = self.connection.getsockname()[1]
+            # A web page elsewhere can point a name it owns at 127.0.0.1 and read the answer in
+            # the browser: only a request made to this machine by its own name is answered.
+            if self.headers.get("Host") not in (f"{HOST}:{port}", f"localhost:{port}"):
+                self.send(403, "Only this machine is answered.")
+                return
+            try:
+                status, body = site.answer(self.path)
+            except Exception as x:  # the page says so; the question itself is never printed
+                print(f"search page: {type(x).__name__}", file=sys.stderr)
+                status = 500
+                body = site.page.shell("Error", "<h1>That search failed</h1><p>This is a fault "
+                                       "in the page, not an answer.</p>")  # fmt: skip
+            self.send(status, body)
+
+        def send(self, status: int, body: str) -> None:
+            data = body.encode()
+            self.send_response(status)
+            for k, v in (
+                ("Content-Type", "text/html; charset=utf-8"),
+                ("Content-Length", str(len(data))),
+                ("Cache-Control", "no-store"),
+                ("Referrer-Policy", "no-referrer"),
+                ("X-Content-Type-Options", "nosniff"),
+                ("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; "
+                 "form-action 'self'; frame-ancestors 'none'; base-uri 'none'"),
+            ):  # fmt: skip
+                self.send_header(k, v)
+            self.end_headers()
+            self.wfile.write(data)
+
+        def log_message(self, format: str, *args: Any) -> None:
+            """Nothing: a request line holds the name that was looked up."""
+
+    return Handler
+
+
+def dates_file(db: Path) -> Path:
+    return db.with_suffix(".read.json")
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="The private search page, on this machine only.")
+    ap.add_argument("--db", type=Path, required=True, help="the search file to read")
+    ap.add_argument("--port", type=int, default=PORT)
+    dates = "ask the lake when each source was read, keep the days beside --db, and stop"
+    ap.add_argument("--read-dates", action="store_true", help=dates)
+    ap.add_argument("--lake", type=Path, help="a local lake for --read-dates (default: storage)")
+    args = ap.parse_args(argv)
+    if not args.db.exists():
+        print(f"no search file at {args.db}", file=sys.stderr)
+        return 2
+    con = connect(args.db, read_only=True)
+    if args.read_dates:
+        got = sp.read_dates(con, _lake(con, args.lake))
+        dates_file(args.db).write_text(json.dumps(got, indent=1), encoding="utf-8")
+        print(f"{len(got)} sources dated in {dates_file(args.db)}")
+        return 0
+    kept = dates_file(args.db)
+    read = json.loads(kept.read_text(encoding="utf-8")) if kept.exists() else {}
+    site = Site(con, Page(sp.coverage(con, read)), args.db)
+    with ThreadingHTTPServer((HOST, args.port), handler(site)) as server:
+        print(f"http://{HOST}:{server.server_address[1]} (this machine only; Ctrl-C stops it)",
+              flush=True)  # fmt: skip
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            print()
+    return 0
+
+
+def _lake(con: duckdb.DuckDBPyConnection, lake: Path | None) -> Any:
+    from equity import search_index as si
+
+    if lake is not None:
+        return si.FileSource(lake)
+    con.execute("LOAD httpfs")  # pragma: no cover (storage)
+    return si.RemoteSource(si._store())  # pragma: no cover (storage)
+
+
+if __name__ == "__main__":  # pragma: no cover
+    sys.exit(main())
