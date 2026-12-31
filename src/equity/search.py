@@ -2479,7 +2479,7 @@ def pair_names(con: duckdb.DuckDBPyConnection, refs: Iterable[str]
     for r in sorted(rows, key=lambda r: (str(r["name_key"]), str(r["address_id"]))):
         by_party[(r["source_id"], r["party_id"])].append(r)
     for mine in by_party.values():  # "SMITH JOHN" and "SMITH JOHN JR" on one record: a junior
-        said = {r["name_key"]: r["suffix"] for r in mine if r["suffix"]}
+        said = {k: s for k, s in sorted((r["name_key"], r["suffix"]) for r in mine if r["suffix"])}
         for r in mine:
             r["suffix"] = r["suffix"] or said.get(r["name_key"])
     return {ref: {**mine[0], "rows": mine} for ref, mine in by_party.items()}
@@ -2510,7 +2510,8 @@ def grade_pair(
       C name_only          same name_key only
       reject               either record is from a restricted debt kind (restricted_record),
                            different names, conflicting generational suffixes (JR vs SR:
-                           name_key drops them, so a father and a son share one), or either
+                           name_key drops them, so a father and a son share one, and so do
+                           TEST FUND LLC and TEST FUND II LLC, two companies), or either
                            name is flagged (name_flag)"""
     from equity.court_judgments import court_county
 
@@ -2558,7 +2559,10 @@ def grade_pair(
     if in_county and not _owes_judgment(con, d_src, d_pid):
         in_county = []
     link = str(links[0][1]) if links else None
-    return min((_grade_names(a, b, link, situs, addr, in_county) for a in ds for b in os),
+    ways = [_grade_names(a, b, link, situs, addr, in_county) for a in ds for b in os]
+    if any(g["rule"] == "suffix_conflict" for g in ways):  # a link does not outweigh JR vs SR
+        ways = [g for g in ways if g["rule"] != "matcher_review"]
+    return min(ways,
                key=lambda g: str(g["grade"]) if g["grade"] != "reject" else "Z")  # fmt: skip
 
 
@@ -2570,7 +2574,8 @@ def _owes_judgment(con: duckdb.DuckDBPyConnection, source_id: str, party_id: str
         WHERE {by_key(con, "case_parties", "party_id", [party_id], "p")}
           AND p.source_id = $source AND p.role IN ('debtor', 'defendant')
           AND EXISTS (SELECT 1 FROM judgments j
-                      WHERE j.source_id = p.source_id AND j.case_uid = p.case_uid)
+                      WHERE j.source_id = p.source_id AND j.case_uid = p.case_uid
+                        AND j.entered_on IS NOT NULL)
           AND (p.role = 'debtor' OR NOT EXISTS (
                SELECT 1 FROM case_parties x WHERE x.source_id = p.source_id
                  AND x.case_uid = p.case_uid AND x.role = 'debtor'))
@@ -2587,7 +2592,8 @@ def _grade_names(d: dict[str, Any], o: dict[str, Any], link: str | None,
     for r in (d, o):
         if r["name_flag"]:
             return {"grade": "reject", "rule": f"flag_{r['name_flag']}", "evidence": []}
-    if d["suffix"] and o["suffix"] and d["suffix"] != o["suffix"]:
+    company = d["party_kind"] == "org" or d["org_form"]
+    if d["suffix"] != o["suffix"] and (company or (d["suffix"] and o["suffix"])):
         why = f"debtor suffix {d['suffix']}, owner suffix {o['suffix']}"
         return {"grade": "reject", "rule": "suffix_conflict", "evidence": [why]}
     if d["name_key"] != o["name_key"]:
@@ -2625,7 +2631,7 @@ def _grade_names(d: dict[str, Any], o: dict[str, Any], link: str | None,
     if d["zip5"] and d["zip5"] in {addr[i]["zip5"] for i in situs if i in addr}:
         return {"grade": "B", "rule": "name_zip",
                 "evidence": [f"same name_key and the property's ZIP is {d['zip5']}"]}  # fmt: skip
-    if in_county and (d["party_kind"] == "org" or d["org_form"]):
+    if in_county and company:
         return {"grade": "B", "rule": "business_county",
                 "evidence": [f"same business name_key {d['name_key']!r}, and {in_county[0]} is in "
                              "the court's county"]}  # fmt: skip

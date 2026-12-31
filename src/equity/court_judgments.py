@@ -36,7 +36,8 @@ Per judgment (one row per matched parcel, or one row with no parcel):
                   parcel in the county of the court; county courts only)
                 C same_name_same_state
                 Names of one word are not matched (surname only), nor names whose suffixes
-                conflict (JR and SR); a debtor whose name matches
+                conflict (JR and SR; for a company, FUND and FUND II too); a debtor
+                whose name matches
                 more than MAX_PARCELS parcels in the state keeps one row with no parcel and
                 owned_parcels counted, since a name that common says nothing.
   state         the source's state; a federal source's from its court id (us.nysd -> NY)
@@ -265,7 +266,9 @@ WITH m AS (
            list(DISTINCT o.source_id || ':' || o.party_id) AS owner_refs
     FROM _cj_debtors d JOIN _cj cj USING (source_id, case_uid)
     JOIN _cj_owners o ON o.name_key = d.name_key AND o.state = d.state
-    WHERE d.suffix IS NULL OR o.suffix IS NULL OR d.suffix = o.suffix  -- JR vs SR: no match
+    WHERE d.suffix IS NOT DISTINCT FROM o.suffix  -- JR vs SR: no match
+       OR ((d.suffix IS NULL OR o.suffix IS NULL)  -- FUND vs FUND II: two companies
+           AND NOT (d.party_kind = 'org' OR d.org_form IS NOT NULL))
     GROUP BY ALL
 )
 SELECT *, count(*) OVER (PARTITION BY source_id, case_uid, party_id) AS owned_parcels FROM m;
