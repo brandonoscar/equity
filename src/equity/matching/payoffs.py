@@ -110,6 +110,8 @@ def label(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str],
         {"words": NOT_CHECKED},
     )
     con.execute("DROP TABLE po_since")
+    # A judgment that later ended (vacated, satisfied, released) is not "partly paid" even if
+    # `released` was not set for it (resolve sets it on 'satisfied' only).
     # A partial payment is stated only by a docket (judgment_event, docket_entry) or a lien
     # filing (claim_events.EVENT_REASONS, FILING_REASONS): read only the sources that have one.
     paid = [s for s in sorted(set(sources)) if _has_any(lake / s, PARTIAL_TABLES)]
@@ -120,7 +122,8 @@ def label(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str],
             """
             UPDATE claims SET payoffs = $words
             WHERE NOT released
-              AND claim_uid IN (SELECT uid FROM po_pp_ending WHERE partial_payments > 0)
+              AND claim_uid IN (SELECT uid FROM po_pp_ending
+                                WHERE partial_payments > 0 AND NOT ended)
             """,
             {"words": PARTLY_PAID},
         )
