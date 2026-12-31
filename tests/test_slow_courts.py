@@ -78,7 +78,9 @@ def test_a_slow_court_gains_days_on_every_run_and_never_starts_over(
     asked: list[str] = []
     had = county.plan()
     for _ in range(9):
-        asked += scheduled_run(county, monkeypatch, capsys, now, ADD_DAYS, days=4)
+        known, *new = scheduled_run(county, monkeypatch, capsys, now, ADD_DAYS, days=5)
+        assert known in had  # one finished day first: does the court still answer with it?
+        asked += new
         plan = county.plan()
         assert plan[: len(had)] == had and len(plan) == len(had) + 4
         assert {k: v for k, v in county.data().items() if k in finished} == finished
@@ -153,3 +155,28 @@ def test_a_week_of_runs_reaches_every_index() -> None:
     added = [s for s in refresh.registered()
              if (r := refresh.rule_for(s, trial)) and r.mode == extend.MODE]  # fmt: skip
     assert refresh._load("refresh.yaml")[extend.MODE]["per_run"] * 4 * 7 >= len(added)
+
+
+def test_one_day_that_never_answers_does_not_make_a_court_due_every_day(
+    county: County, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    county.clerk.record(*range(10, 60))
+    county.clerk.broken = {day(12)}
+    now = datetime(2026, 1, 18, 12, tzinfo=UTC)
+    assert day(12) in scheduled_run(county, monkeypatch, capsys, now, ADD_DAYS, days=99)
+    for days in (1, 6):
+        at = now + timedelta(days=days)
+        assert not scheduled_run(county, monkeypatch, capsys, at, ADD_DAYS, days=99)
+    asked = scheduled_run(county, monkeypatch, capsys, now + timedelta(days=7), ADD_DAYS, days=99)
+    assert day(12) in asked and day(23) in county.plan()  # asked for again, after the new ones
+
+
+def test_a_court_with_more_days_than_one_run_may_add_is_due_again_the_next_day(
+    county: County, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    county.clerk.record(*range(10, 60))
+    now = datetime(2026, 2, 9, 1, tzinfo=UTC)
+    for run in (1, 2):
+        assert scheduled_run(county, monkeypatch, capsys, now, ADD_DAYS, days=99)
+        assert len(county.plan()) == 10 + run * (ADD_DAYS.max_new or 0)
+        now += timedelta(days=1)
