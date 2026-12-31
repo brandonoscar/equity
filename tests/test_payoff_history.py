@@ -121,6 +121,12 @@ def test_creditor_words_are_whole_words() -> None:
         ("JUDGMENT - MDJ", "money", "magistrate_transfer"),
         ("APPEAL - MDJ", "money", "magistrate_transfer"),
         ("FOREIGN JUDGMENT", "money", "foreign_judgment"),
+        ("CERTIFICATION OF JUDGMENT FROM ANOTHER COUNTY RECEIVED", "money", "foreign_judgment"),
+        (
+            "TRANSCRIPT OF JUDGMENT FROM DISTRICT JUSTICE OFFICE FILED",
+            "money",
+            "magistrate_transfer",
+        ),
         ("WRIT OF REVIVAL", "money", "revival"),
         (
             "CIVIL: REAL PROPERTY - DIVERSION MORTGAGE FORECLOSURE: RESIDENTIAL",
