@@ -1193,7 +1193,8 @@ def forensic(cat: duckdb.DuckDBPyConnection) -> duckdb.DuckDBPyConnection:
     debtor's name to the LLC the debtor's name is a member of, and a creditor on the lien."""
     d, p = "oh.cuyahoga.liens", "oh.franklin.parcels"
     cat.execute(
-        """INSERT INTO instruments VALUES
+        """INSERT INTO instruments (source_id, instrument_uid, doc_type,
+        doc_type_raw, recorded_on, amount, consideration) VALUES
         (?, 'm0', 'MORTGAGE', 'MTG', DATE '2020-03-01', 100000, NULL),
         (?, 'm2', 'MORTGAGE', 'MTG', DATE '2026-01-15', 30000, NULL),
         (?, 'dd1', 'DEED', 'QUIT CLAIM DEED', DATE '2025-09-01', NULL, NULL)""",
@@ -1266,7 +1267,8 @@ def test_priority_stack_lists_each_mortgages_assignment_chain(
     from equity.forensic import priority_stack
 
     d = "oh.cuyahoga.liens"
-    forensic.execute("""INSERT INTO instruments VALUES
+    forensic.execute("""INSERT INTO instruments (source_id, instrument_uid, doc_type,
+        doc_type_raw, recorded_on, amount, consideration) VALUES
         (?, 'a1', 'ASSIGNMENT', 'ASGN', DATE '2021-01-10', NULL, NULL),
         (?, 'a2', 'ASSIGNMENT', 'ASGN', DATE '2022-05-01', NULL, NULL)""", [d, d])  # fmt: skip
     forensic.execute("INSERT INTO instrument_refs VALUES (?, 'a2', 'm0', 'assigns'), "
@@ -1295,7 +1297,8 @@ def test_priority_stack_ties_an_uncited_release_like_the_weekly_match(
     from equity.forensic import priority_stack
 
     d, parcel = "oh.cuyahoga.liens", "39049-010-1"
-    forensic.execute("""INSERT INTO instruments VALUES
+    forensic.execute("""INSERT INTO instruments (source_id, instrument_uid, doc_type,
+        doc_type_raw, recorded_on, amount, consideration) VALUES
         (?, 'r1', 'RELEASE', 'SAT', DATE '2026-03-01', NULL, NULL)""", [d])  # fmt: skip
     forensic.execute("INSERT INTO instrument_parcels (source_id, instrument_uid, parcel_uid) "
                      "VALUES (?, 'r1', ?)", [d, parcel])  # fmt: skip
@@ -1321,15 +1324,58 @@ def test_priority_stack_ties_an_uncited_release_like_the_weekly_match(
     past = {x["instrument_uid"]: x for x in priority_stack(
         forensic, parcel, as_of=date(2026, 2, 1))["encumbrances"]}  # fmt: skip
     assert not past["m0"]["released"] and past["m0"]["release_link"] is None
-    # the same lender on both loans: the release pays one of the two, which one is unknown
+    # the same lender on both loans, the newer one weeks old: a refinance, the older one is paid
     forensic.execute(
         "UPDATE instrument_parties SET party_id = 'l1' "
         "WHERE instrument_uid = 'm2' AND role = 'lender'"
     )
     docs = {x["instrument_uid"]: x for x in priority_stack(forensic, parcel)["encumbrances"]}
+    assert docs["m0"]["released"] and not docs["m2"]["released"]
+    # a year after the newer loan the release pays one of the two, which one is unknown
+    forensic.execute(
+        "UPDATE instruments SET recorded_on = DATE '2027-03-01' WHERE instrument_uid = 'r1'"
+    )
+    docs = {x["instrument_uid"]: x for x in priority_stack(forensic, parcel)["encumbrances"]}
     assert not docs["m0"]["released"] and not docs["m2"]["released"]
     assert docs["m0"]["release_link"]["status"] == "one_of_n"
     assert docs["m0"]["release_link"]["candidates"] == 2
+
+
+def test_priority_stack_reads_the_matchs_county_payoffs(
+    forensic: duckdb.DuckDBPyConnection,
+) -> None:
+    """In a county of config/county_payoffs.yaml a payoff prints no lot, so the stack takes the
+    weekly match's answer (m_mortgage_status); before the payoff's date nothing is released."""
+    from equity.forensic import priority_stack
+
+    d, parcel = "fl.hernando.or", "39049-010-1"
+    for table in ("instruments", "instrument_parcels", "instrument_parties"):
+        forensic.execute(f"UPDATE {table} SET source_id = ? WHERE instrument_uid IN ('m0', 'm2')",
+                         [d])  # fmt: skip
+    forensic.execute("""INSERT INTO instruments (source_id, instrument_uid, doc_type,
+        doc_type_raw, recorded_on, amount, consideration) VALUES
+        (?, 'r1', 'RELEASE', 'SATISFACTION', DATE '2026-03-01', NULL, NULL)""", [d])  # fmt: skip
+    docs = {x["instrument_uid"]: x for x in priority_stack(forensic, parcel)["encumbrances"]}
+    assert docs["m0"]["release_link"] is None  # a match run before this rule: no such columns
+    forensic.execute("DROP TABLE IF EXISTS m_mortgage_status")
+    forensic.execute("""CREATE TABLE m_mortgage_status AS SELECT * FROM (VALUES
+        ('FL', 'm0', 'released_parties', NULL, 'county_lender', 1, 1, 'r1'),
+        ('FL', 'm2', 'open', 'maybe_older', 'county_older_loan', 1, 1, NULL))
+        t(state, instrument_uid, status, release_note, release_basis, release_candidates,
+          release_group_releases, party_release_uid)""")
+    docs = {x["instrument_uid"]: x for x in priority_stack(forensic, parcel)["encumbrances"]}
+    assert docs["m0"]["released"] and docs["m0"]["release_status"] == "released_by_parties"
+    assert docs["m0"]["release_link"] == {
+        "status": "released_parties",
+        "release_uid": "r1",
+        "basis": "county_lender",
+        "candidates": 1,
+        "releases": 1,
+    }
+    assert not docs["m2"]["released"] and docs["m2"]["release_link"]["status"] == "maybe_older"
+    past = {x["instrument_uid"]: x for x in priority_stack(
+        forensic, parcel, as_of=date(2026, 2, 1))["encumbrances"]}  # fmt: skip
+    assert not past["m0"]["released"] and past["m0"]["release_link"] is None
 
 
 def test_priority_stack_lists_a_land_contract_with_vendor_and_vendee(
@@ -1342,7 +1388,8 @@ def test_priority_stack_lists_a_land_contract_with_vendor_and_vendee(
     from equity.forensic import priority_stack
 
     d = "oh.cuyahoga.liens"
-    forensic.execute("INSERT INTO instruments VALUES (?, 'lc1', 'LAND_CONTRACT', "
+    forensic.execute("INSERT INTO instruments (source_id, instrument_uid, doc_type, doc_type_raw, "
+                     "recorded_on, amount, consideration) VALUES (?, 'lc1', 'LAND_CONTRACT', "
                      "'LAND CONTRACT', DATE '2024-02-01', NULL, NULL)", [d])  # fmt: skip
     forensic.execute("INSERT INTO instrument_parcels (source_id, instrument_uid, parcel_uid) "
                      "VALUES (?, 'lc1', '39049-010-1')", [d])  # fmt: skip
@@ -1392,7 +1439,8 @@ def test_stack_csv_holder_vesting_release_and_renewal(
     assert {r["release_status"] for r in rows.values()} == {"source_links_no_releases"}
     assert rows["m2"]["vesting_at_recording"] == "ACME HOLDINGS LLC"  # deed dd1 of 2025-09-01
     assert rows["i1"]["vesting_at_recording"] == ""  # recorded before the first deed loaded
-    forensic.execute("""INSERT INTO instruments VALUES
+    forensic.execute("""INSERT INTO instruments (source_id, instrument_uid, doc_type,
+        doc_type_raw, recorded_on, amount, consideration) VALUES
         (?, 'a1', 'ASSIGNMENT', 'ASGN', DATE '2021-01-10', NULL, NULL),
         (?, 'a2', 'ASSIGNMENT', 'ASGN', DATE '2022-05-01', NULL, NULL),
         (?, 'rr1', 'JUDGMENT_LIEN', 'RE-RECORDED JL', DATE '2026-02-01', NULL, NULL),
@@ -1609,7 +1657,8 @@ def test_priority_stack_ties_a_satisfaction_that_cites_nothing_to_its_judgment(
     from equity.forensic import priority_stack
 
     d, parcel = "oh.cuyahoga.liens", "39049-010-1"
-    forensic.execute("""INSERT INTO instruments VALUES
+    forensic.execute("""INSERT INTO instruments (source_id, instrument_uid, doc_type,
+        doc_type_raw, recorded_on, amount, consideration) VALUES
         (?, 's1', 'RELEASE', 'SATISFACTION', DATE '2026-06-01', NULL, NULL)""", [d])  # fmt: skip
     forensic.execute("INSERT INTO names (source_id, party_id, raw_name, party_kind, name_key) "
                      "VALUES (?, 'sd', 'SMITH JOHN A', 'unknown', name_key('SMITH JOHN A'))",
@@ -1630,7 +1679,8 @@ def test_priority_stack_ties_a_satisfaction_that_cites_nothing_to_its_judgment(
         forensic, parcel, as_of=date(2026, 5, 1))["encumbrances"]}  # fmt: skip
     assert not past["i1"]["released"] and past["i1"]["judgment_release_link"] is None
     # a second judgment by the same creditor against the same debtor: one of two is paid
-    forensic.execute("""INSERT INTO instruments VALUES
+    forensic.execute("""INSERT INTO instruments (source_id, instrument_uid, doc_type,
+        doc_type_raw, recorded_on, amount, consideration) VALUES
         (?, 'j2', 'JUDGMENT_LIEN', 'JL', DATE '2024-01-01', 5000, NULL)""", [d])  # fmt: skip
     forensic.execute("""INSERT INTO instrument_parties VALUES
         (?, 'j2', 'sd', 'debtor'), (?, 'j2', 'c1', 'creditor')""", [d, d])  # fmt: skip

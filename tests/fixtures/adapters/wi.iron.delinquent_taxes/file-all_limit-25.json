@@ -1,0 +1,280 @@
+{
+ "rows": [
+  {
+   "certificate_number": "7589",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER 9DE971",
+   "parcel_number": "0007-0000",
+   "real_estate_due": "957.53",
+   "sale_year": "2025",
+   "site_address": "6315 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER F8A1FD"
+  },
+  {
+   "certificate_number": "8000",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER 9DE971",
+   "parcel_number": "0007-0000",
+   "real_estate_due": "9632.95",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "8026",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER A19F1E",
+   "parcel_number": "0011-0000",
+   "real_estate_due": "76930.1",
+   "sale_year": "2026",
+   "site_address": "3788 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER BCDE9C"
+  },
+  {
+   "certificate_number": "8027",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER A19F1E",
+   "parcel_number": "0011-0100",
+   "real_estate_due": "20.61",
+   "sale_year": "2026",
+   "site_address": "3788 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER BCCAC5"
+  },
+  {
+   "certificate_number": "8028",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER 69CCEF",
+   "parcel_number": "0040-0000",
+   "real_estate_due": "10.75",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER F7311A"
+  },
+  {
+   "certificate_number": "8058",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER 347654",
+   "parcel_number": "0076-0000",
+   "real_estate_due": "1097.43",
+   "sale_year": "2026",
+   "site_address": "6487 TEST ST",
+   "specials_due": "274.29",
+   "tax_description": "TESTOWNER 2BB4F0"
+  },
+  {
+   "certificate_number": "8088",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER 867D4B",
+   "parcel_number": "0077-0000",
+   "real_estate_due": "633.95",
+   "sale_year": "2026",
+   "site_address": "3751 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER EFD46F"
+  },
+  {
+   "certificate_number": "8001",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER 87F0AA",
+   "parcel_number": "0084-0000",
+   "real_estate_due": "1618.8",
+   "sale_year": "2026",
+   "site_address": "9036 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 269D8D"
+  },
+  {
+   "certificate_number": "7128",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER EC0A59",
+   "parcel_number": "0105-0000",
+   "real_estate_due": "1187.4",
+   "sale_year": "2024",
+   "site_address": "7207 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 6DD8A5"
+  },
+  {
+   "certificate_number": "7556",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER EC0A59",
+   "parcel_number": "0105-0000",
+   "real_estate_due": "1594.5",
+   "sale_year": "2025",
+   "site_address": "",
+   "specials_due": "190.49",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "8089",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER EC0A59",
+   "parcel_number": "0105-0000",
+   "real_estate_due": "1489.58",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "7492",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER E6D167",
+   "parcel_number": "0110-0000",
+   "real_estate_due": "18.26",
+   "sale_year": "2025",
+   "site_address": "4127 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER D8FD4B"
+  },
+  {
+   "certificate_number": "8030",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER E6D167",
+   "parcel_number": "0110-0000",
+   "real_estate_due": "20.61",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "8031",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER 7B40BA",
+   "parcel_number": "0111-0000",
+   "real_estate_due": "767.72",
+   "sale_year": "2026",
+   "site_address": "7374 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER E64C62"
+  },
+  {
+   "certificate_number": "7130",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER 678CDE",
+   "parcel_number": "0122-0000",
+   "real_estate_due": "661.07",
+   "sale_year": "2024",
+   "site_address": "3778 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER B12C45"
+  },
+  {
+   "certificate_number": "7558",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER 678CDE",
+   "parcel_number": "0122-0000",
+   "real_estate_due": "127.89",
+   "sale_year": "2025",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "8059",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER 678CDE",
+   "parcel_number": "0122-0000",
+   "real_estate_due": "833.85",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "7034",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER BE65C8",
+   "parcel_number": "0158-0000",
+   "real_estate_due": "631.3",
+   "sale_year": "2024",
+   "site_address": "5140 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 13BC63"
+  },
+  {
+   "certificate_number": "7493",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER BE65C8",
+   "parcel_number": "0158-0000",
+   "real_estate_due": "2323.48",
+   "sale_year": "2025",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "8032",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER BE65C8",
+   "parcel_number": "0158-0000",
+   "real_estate_due": "2630.79",
+   "sale_year": "2026",
+   "site_address": "5140 TEST ST",
+   "specials_due": "209",
+   "tax_description": "TESTOWNER 3E2080"
+  },
+  {
+   "certificate_number": "8002",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER 81787B",
+   "parcel_number": "0159-0000",
+   "real_estate_due": "788.37",
+   "sale_year": "2026",
+   "site_address": "6785 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 4A76B0"
+  },
+  {
+   "certificate_number": "8061",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER EC02F5",
+   "parcel_number": "0171-0000",
+   "real_estate_due": "1071.43",
+   "sale_year": "2026",
+   "site_address": "7164 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 666E9C"
+  },
+  {
+   "certificate_number": "8062",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER 902802",
+   "parcel_number": "0172-0000",
+   "real_estate_due": "6956.25",
+   "sale_year": "2026",
+   "site_address": "4652 TEST ST",
+   "specials_due": "15",
+   "tax_description": "TESTOWNER 53EE48"
+  },
+  {
+   "certificate_number": "7591",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER 04620E",
+   "parcel_number": "0212-0000",
+   "real_estate_due": "527.01",
+   "sale_year": "2025",
+   "site_address": "7729 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 6FFA72"
+  },
+  {
+   "certificate_number": "8033",
+   "municipality": "City of Hurley",
+   "owner_s": "TESTOWNER 04620E",
+   "parcel_number": "0212-0000",
+   "real_estate_due": "646.13",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "410.96",
+   "tax_description": ""
+  }
+ ],
+ "url": "https://ascent.ironcountywi.org/LandRecords/Reports/Taxation/CounterBook/CounterBook.aspx"
+}

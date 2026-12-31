@@ -1,0 +1,206 @@
+{
+ "layer": "https://services2.arcgis.com/fjst9C4kBtvXuiLQ/arcgis/rest/services/All_Parcel_Sales_view/FeatureServer/0",
+ "rows": [
+  {
+   "AFN": "3006809",
+   "OBJECTID": 1,
+   "ParcelNumb": "03500004703",
+   "RollYr": 1998,
+   "SaleDate": 884044800000,
+   "SalePrice": "550000"
+  },
+  {
+   "AFN": "3051619-",
+   "OBJECTID": 2,
+   "ParcelNumb": "03500004704",
+   "RollYr": 2002,
+   "SaleDate": 1030665600000,
+   "SalePrice": "690000"
+  },
+  {
+   "AFN": "3055089-",
+   "OBJECTID": 3,
+   "ParcelNumb": "03500006118",
+   "RollYr": 2002,
+   "SaleDate": 1040256000000,
+   "SalePrice": "129900"
+  },
+  {
+   "AFN": "3048962-",
+   "OBJECTID": 4,
+   "ParcelNumb": "03700000902",
+   "RollYr": 2002,
+   "SaleDate": 1022716800000,
+   "SalePrice": "116000"
+  },
+  {
+   "AFN": "3032796",
+   "OBJECTID": 5,
+   "ParcelNumb": "03700000913",
+   "RollYr": 2000,
+   "SaleDate": 967075200000,
+   "SalePrice": "200000"
+  },
+  {
+   "AFN": "3011610",
+   "OBJECTID": 6,
+   "ParcelNumb": "03700000921",
+   "RollYr": 1998,
+   "SaleDate": 898473600000,
+   "SalePrice": "123000"
+  },
+  {
+   "AFN": "3012204",
+   "OBJECTID": 7,
+   "ParcelNumb": "03700000922",
+   "RollYr": 1998,
+   "SaleDate": 900374400000,
+   "SalePrice": "75760"
+  },
+  {
+   "AFN": "3042554-",
+   "OBJECTID": 8,
+   "ParcelNumb": "03700001022",
+   "RollYr": 2001,
+   "SaleDate": 1002844800000,
+   "SalePrice": "97000"
+  },
+  {
+   "AFN": "3025042",
+   "OBJECTID": 9,
+   "ParcelNumb": "03700001025",
+   "RollYr": 1999,
+   "SaleDate": 938649600000,
+   "SalePrice": "16000"
+  },
+  {
+   "AFN": "3018626",
+   "OBJECTID": 10,
+   "ParcelNumb": "03700001037",
+   "RollYr": 1999,
+   "SaleDate": 919382400000,
+   "SalePrice": "80000"
+  },
+  {
+   "AFN": "3052014-",
+   "OBJECTID": 11,
+   "ParcelNumb": "03700001040",
+   "RollYr": 2002,
+   "SaleDate": 1031875200000,
+   "SalePrice": "80000"
+  },
+  {
+   "AFN": "3038080-",
+   "OBJECTID": 12,
+   "ParcelNumb": "03700001042",
+   "RollYr": 2001,
+   "SaleDate": 988070400000,
+   "SalePrice": "26500"
+  },
+  {
+   "AFN": "3016311",
+   "OBJECTID": 13,
+   "ParcelNumb": "03700001048",
+   "RollYr": 1998,
+   "SaleDate": 912988800000,
+   "SalePrice": "27000"
+  },
+  {
+   "AFN": "3026667",
+   "OBJECTID": 14,
+   "ParcelNumb": "03700001917",
+   "RollYr": 1999,
+   "SaleDate": 943833600000,
+   "SalePrice": "67500"
+  },
+  {
+   "AFN": "3041643-",
+   "OBJECTID": 15,
+   "ParcelNumb": "03700001919",
+   "RollYr": 2001,
+   "SaleDate": 999648000000,
+   "SalePrice": "70000"
+  },
+  {
+   "AFN": "3029479",
+   "OBJECTID": 16,
+   "ParcelNumb": "03700001923",
+   "RollYr": 2000,
+   "SaleDate": 954892800000,
+   "SalePrice": "67000"
+  },
+  {
+   "AFN": "3032277",
+   "OBJECTID": 17,
+   "ParcelNumb": "03700001931",
+   "RollYr": 2000,
+   "SaleDate": 965347200000,
+   "SalePrice": "70500"
+  },
+  {
+   "AFN": "3032208",
+   "OBJECTID": 18,
+   "ParcelNumb": "03700001960",
+   "RollYr": 2000,
+   "SaleDate": 965174400000,
+   "SalePrice": "60000"
+  },
+  {
+   "AFN": "3043368-",
+   "OBJECTID": 19,
+   "ParcelNumb": "03700001965",
+   "RollYr": 2001,
+   "SaleDate": 1005696000000,
+   "SalePrice": "149700"
+  },
+  {
+   "AFN": "3016392",
+   "OBJECTID": 20,
+   "ParcelNumb": "03700002222",
+   "RollYr": 1998,
+   "SaleDate": 913075200000,
+   "SalePrice": "61300"
+  },
+  {
+   "AFN": "3041220-",
+   "OBJECTID": 21,
+   "ParcelNumb": "03700004217",
+   "RollYr": 2001,
+   "SaleDate": 998265600000,
+   "SalePrice": "800000"
+  },
+  {
+   "AFN": "3001017",
+   "OBJECTID": 22,
+   "ParcelNumb": "03800001111",
+   "RollYr": 1997,
+   "SaleDate": 861753600000,
+   "SalePrice": "50000"
+  },
+  {
+   "AFN": "3021731",
+   "OBJECTID": 23,
+   "ParcelNumb": "03800001120",
+   "RollYr": 1999,
+   "SaleDate": 927763200000,
+   "SalePrice": "35000"
+  },
+  {
+   "AFN": "3007678",
+   "OBJECTID": 24,
+   "ParcelNumb": "03800003905",
+   "RollYr": 1998,
+   "SaleDate": 887673600000,
+   "SalePrice": "370000"
+  },
+  {
+   "AFN": "3054480-",
+   "OBJECTID": 25,
+   "ParcelNumb": "03800004008",
+   "RollYr": 2002,
+   "SaleDate": 1038787200000,
+   "SalePrice": "290000"
+  }
+ ],
+ "where": "OBJECTID >= 1 AND OBJECTID < 20001"
+}

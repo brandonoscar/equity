@@ -1,0 +1,1994 @@
+# Made-up names (no real person), each labelled by hand with the people it prints, the kind
+# of reading (joint, trust, estate; null: no variants) and whether it names a company.
+# Scored by tests/matching/test_name_reading.py against floor. On 2026-12-28, main read
+# 105 of these 311 right and claude/name-reading 311.
+floor: 1.0  # share of the cases read right; may rise, never fall (test_name_reading)
+cases:
+- raw: VAN ZORVAN JOHN & MARY
+  people:
+  - VAN ZORVAN JOHN
+  - VAN ZORVAN MARY
+  kind: joint
+  company: false
+  why: particle, last first
+- raw: JOHN & MARY VAN ZORVAN
+  people:
+  - JOHN VAN ZORVAN
+  - MARY VAN ZORVAN
+  kind: joint
+  company: false
+  why: particle, first last
+- raw: VAN ZORVAN JOHN J & MARY K
+  people:
+  - VAN ZORVAN JOHN J
+  - VAN ZORVAN MARY K
+  kind: joint
+  company: false
+  why: particle + initials
+- raw: VAN ZORVAN JOHN & MARY
+  people:
+  - VAN ZORVAN JOHN
+  - VAN ZORVAN MARY
+  kind: joint
+  company: false
+  why: particle, measured order
+  order: last_first
+- raw: VON QUELLIN ROBERT & ANN
+  people:
+  - VON QUELLIN ROBERT
+  - VON QUELLIN ANN
+  kind: joint
+  company: false
+  why: particle, last first
+- raw: ROBERT & ANN VON QUELLIN
+  people:
+  - ROBERT VON QUELLIN
+  - ANN VON QUELLIN
+  kind: joint
+  company: false
+  why: particle, first last
+- raw: VON QUELLIN ROBERT J & ANN K
+  people:
+  - VON QUELLIN ROBERT J
+  - VON QUELLIN ANN K
+  kind: joint
+  company: false
+  why: particle + initials
+- raw: VON QUELLIN ROBERT & ANN
+  people:
+  - VON QUELLIN ROBERT
+  - VON QUELLIN ANN
+  kind: joint
+  company: false
+  why: particle, measured order
+  order: last_first
+- raw: DE BRASKOV PETER & JANE
+  people:
+  - DE BRASKOV PETER
+  - DE BRASKOV JANE
+  kind: joint
+  company: false
+  why: particle, last first
+- raw: PETER & JANE DE BRASKOV
+  people:
+  - PETER DE BRASKOV
+  - JANE DE BRASKOV
+  kind: joint
+  company: false
+  why: particle, first last
+- raw: DE BRASKOV PETER J & JANE K
+  people:
+  - DE BRASKOV PETER J
+  - DE BRASKOV JANE K
+  kind: joint
+  company: false
+  why: particle + initials
+- raw: DE BRASKOV PETER & JANE
+  people:
+  - DE BRASKOV PETER
+  - DE BRASKOV JANE
+  kind: joint
+  company: false
+  why: particle, measured order
+  order: last_first
+- raw: DE LA TELLMAR PAUL & ROSE
+  people:
+  - DE LA TELLMAR PAUL
+  - DE LA TELLMAR ROSE
+  kind: joint
+  company: false
+  why: particle, last first
+- raw: PAUL & ROSE DE LA TELLMAR
+  people:
+  - PAUL DE LA TELLMAR
+  - ROSE DE LA TELLMAR
+  kind: joint
+  company: false
+  why: particle, first last
+- raw: DE LA TELLMAR PAUL J & ROSE K
+  people:
+  - DE LA TELLMAR PAUL J
+  - DE LA TELLMAR ROSE K
+  kind: joint
+  company: false
+  why: particle + initials
+- raw: DE LA TELLMAR PAUL & ROSE
+  people:
+  - DE LA TELLMAR PAUL
+  - DE LA TELLMAR ROSE
+  kind: joint
+  company: false
+  why: particle, measured order
+  order: last_first
+- raw: DEL VORNICK MARK & EMMA
+  people:
+  - DEL VORNICK MARK
+  - DEL VORNICK EMMA
+  kind: joint
+  company: false
+  why: particle, last first
+- raw: MARK & EMMA DEL VORNICK
+  people:
+  - MARK DEL VORNICK
+  - EMMA DEL VORNICK
+  kind: joint
+  company: false
+  why: particle, first last
+- raw: DEL VORNICK MARK J & EMMA K
+  people:
+  - DEL VORNICK MARK J
+  - DEL VORNICK EMMA K
+  kind: joint
+  company: false
+  why: particle + initials
+- raw: DEL VORNICK MARK & EMMA
+  people:
+  - DEL VORNICK MARK
+  - DEL VORNICK EMMA
+  kind: joint
+  company: false
+  why: particle, measured order
+  order: last_first
+- raw: DI DESKALO JOHN & MARY
+  people:
+  - DI DESKALO JOHN
+  - DI DESKALO MARY
+  kind: joint
+  company: false
+  why: particle, last first
+- raw: JOHN & MARY DI DESKALO
+  people:
+  - JOHN DI DESKALO
+  - MARY DI DESKALO
+  kind: joint
+  company: false
+  why: particle, first last
+- raw: DI DESKALO JOHN J & MARY K
+  people:
+  - DI DESKALO JOHN J
+  - DI DESKALO MARY K
+  kind: joint
+  company: false
+  why: particle + initials
+- raw: DI DESKALO JOHN & MARY
+  people:
+  - DI DESKALO JOHN
+  - DI DESKALO MARY
+  kind: joint
+  company: false
+  why: particle, measured order
+  order: last_first
+- raw: DA ZORVAN ROBERT & ANN
+  people:
+  - DA ZORVAN ROBERT
+  - DA ZORVAN ANN
+  kind: joint
+  company: false
+  why: particle, last first
+- raw: ROBERT & ANN DA ZORVAN
+  people:
+  - ROBERT DA ZORVAN
+  - ANN DA ZORVAN
+  kind: joint
+  company: false
+  why: particle, first last
+- raw: DA ZORVAN ROBERT J & ANN K
+  people:
+  - DA ZORVAN ROBERT J
+  - DA ZORVAN ANN K
+  kind: joint
+  company: false
+  why: particle + initials
+- raw: DA ZORVAN ROBERT & ANN
+  people:
+  - DA ZORVAN ROBERT
+  - DA ZORVAN ANN
+  kind: joint
+  company: false
+  why: particle, measured order
+  order: last_first
+- raw: DU QUELLIN PETER & JANE
+  people:
+  - DU QUELLIN PETER
+  - DU QUELLIN JANE
+  kind: joint
+  company: false
+  why: particle, last first
+- raw: PETER & JANE DU QUELLIN
+  people:
+  - PETER DU QUELLIN
+  - JANE DU QUELLIN
+  kind: joint
+  company: false
+  why: particle, first last
+- raw: DU QUELLIN PETER J & JANE K
+  people:
+  - DU QUELLIN PETER J
+  - DU QUELLIN JANE K
+  kind: joint
+  company: false
+  why: particle + initials
+- raw: DU QUELLIN PETER & JANE
+  people:
+  - DU QUELLIN PETER
+  - DU QUELLIN JANE
+  kind: joint
+  company: false
+  why: particle, measured order
+  order: last_first
+- raw: ST BRASKOV PAUL & ROSE
+  people:
+  - ST BRASKOV PAUL
+  - ST BRASKOV ROSE
+  kind: joint
+  company: false
+  why: particle, last first
+- raw: PAUL & ROSE ST BRASKOV
+  people:
+  - PAUL ST BRASKOV
+  - ROSE ST BRASKOV
+  kind: joint
+  company: false
+  why: particle, first last
+- raw: ST BRASKOV PAUL J & ROSE K
+  people:
+  - ST BRASKOV PAUL J
+  - ST BRASKOV ROSE K
+  kind: joint
+  company: false
+  why: particle + initials
+- raw: ST BRASKOV PAUL & ROSE
+  people:
+  - ST BRASKOV PAUL
+  - ST BRASKOV ROSE
+  kind: joint
+  company: false
+  why: particle, measured order
+  order: last_first
+- raw: VAN DER TELLMAR MARK & EMMA
+  people:
+  - VAN DER TELLMAR MARK
+  - VAN DER TELLMAR EMMA
+  kind: joint
+  company: false
+  why: particle, last first
+- raw: MARK & EMMA VAN DER TELLMAR
+  people:
+  - MARK VAN DER TELLMAR
+  - EMMA VAN DER TELLMAR
+  kind: joint
+  company: false
+  why: particle, first last
+- raw: VAN DER TELLMAR MARK J & EMMA K
+  people:
+  - VAN DER TELLMAR MARK J
+  - VAN DER TELLMAR EMMA K
+  kind: joint
+  company: false
+  why: particle + initials
+- raw: VAN DER TELLMAR MARK & EMMA
+  people:
+  - VAN DER TELLMAR MARK
+  - VAN DER TELLMAR EMMA
+  kind: joint
+  company: false
+  why: particle, measured order
+  order: last_first
+- raw: TER VORNICK JOHN & MARY
+  people:
+  - TER VORNICK JOHN
+  - TER VORNICK MARY
+  kind: joint
+  company: false
+  why: particle, last first
+- raw: JOHN & MARY TER VORNICK
+  people:
+  - JOHN TER VORNICK
+  - MARY TER VORNICK
+  kind: joint
+  company: false
+  why: particle, first last
+- raw: TER VORNICK JOHN J & MARY K
+  people:
+  - TER VORNICK JOHN J
+  - TER VORNICK MARY K
+  kind: joint
+  company: false
+  why: particle + initials
+- raw: TER VORNICK JOHN & MARY
+  people:
+  - TER VORNICK JOHN
+  - TER VORNICK MARY
+  kind: joint
+  company: false
+  why: particle, measured order
+  order: last_first
+- raw: LA DESKALO ROBERT & ANN
+  people:
+  - LA DESKALO ROBERT
+  - LA DESKALO ANN
+  kind: joint
+  company: false
+  why: particle, last first
+- raw: ROBERT & ANN LA DESKALO
+  people:
+  - ROBERT LA DESKALO
+  - ANN LA DESKALO
+  kind: joint
+  company: false
+  why: particle, first last
+- raw: LA DESKALO ROBERT J & ANN K
+  people:
+  - LA DESKALO ROBERT J
+  - LA DESKALO ANN K
+  kind: joint
+  company: false
+  why: particle + initials
+- raw: LA DESKALO ROBERT & ANN
+  people:
+  - LA DESKALO ROBERT
+  - LA DESKALO ANN
+  kind: joint
+  company: false
+  why: particle, measured order
+  order: last_first
+- raw: MAC ZORVAN PETER & JANE
+  people:
+  - MAC ZORVAN PETER
+  - MAC ZORVAN JANE
+  kind: joint
+  company: false
+  why: particle, last first
+- raw: PETER & JANE MAC ZORVAN
+  people:
+  - PETER MAC ZORVAN
+  - JANE MAC ZORVAN
+  kind: joint
+  company: false
+  why: particle, first last
+- raw: MAC ZORVAN PETER J & JANE K
+  people:
+  - MAC ZORVAN PETER J
+  - MAC ZORVAN JANE K
+  kind: joint
+  company: false
+  why: particle + initials
+- raw: MAC ZORVAN PETER & JANE
+  people:
+  - MAC ZORVAN PETER
+  - MAC ZORVAN JANE
+  kind: joint
+  company: false
+  why: particle, measured order
+  order: last_first
+- raw: BIN QUELLIN PAUL & ROSE
+  people:
+  - BIN QUELLIN PAUL
+  - BIN QUELLIN ROSE
+  kind: joint
+  company: false
+  why: particle, last first
+- raw: PAUL & ROSE BIN QUELLIN
+  people:
+  - PAUL BIN QUELLIN
+  - ROSE BIN QUELLIN
+  kind: joint
+  company: false
+  why: particle, first last
+- raw: BIN QUELLIN PAUL J & ROSE K
+  people:
+  - BIN QUELLIN PAUL J
+  - BIN QUELLIN ROSE K
+  kind: joint
+  company: false
+  why: particle + initials
+- raw: BIN QUELLIN PAUL & ROSE
+  people:
+  - BIN QUELLIN PAUL
+  - BIN QUELLIN ROSE
+  kind: joint
+  company: false
+  why: particle, measured order
+  order: last_first
+- raw: AL BRASKOV MARK & EMMA
+  people:
+  - AL BRASKOV MARK
+  - AL BRASKOV EMMA
+  kind: joint
+  company: false
+  why: particle, last first
+- raw: MARK & EMMA AL BRASKOV
+  people:
+  - MARK AL BRASKOV
+  - EMMA AL BRASKOV
+  kind: joint
+  company: false
+  why: particle, first last
+- raw: AL BRASKOV MARK J & EMMA K
+  people:
+  - AL BRASKOV MARK J
+  - AL BRASKOV EMMA K
+  kind: joint
+  company: false
+  why: particle + initials
+- raw: AL BRASKOV MARK & EMMA
+  people:
+  - AL BRASKOV MARK
+  - AL BRASKOV EMMA
+  kind: joint
+  company: false
+  why: particle, measured order
+  order: last_first
+- raw: DOS TELLMAR JOHN & MARY
+  people:
+  - DOS TELLMAR JOHN
+  - DOS TELLMAR MARY
+  kind: joint
+  company: false
+  why: particle, last first
+- raw: JOHN & MARY DOS TELLMAR
+  people:
+  - JOHN DOS TELLMAR
+  - MARY DOS TELLMAR
+  kind: joint
+  company: false
+  why: particle, first last
+- raw: DOS TELLMAR JOHN J & MARY K
+  people:
+  - DOS TELLMAR JOHN J
+  - DOS TELLMAR MARY K
+  kind: joint
+  company: false
+  why: particle + initials
+- raw: DOS TELLMAR JOHN & MARY
+  people:
+  - DOS TELLMAR JOHN
+  - DOS TELLMAR MARY
+  kind: joint
+  company: false
+  why: particle, measured order
+  order: last_first
+- raw: DELLA VORNICK ROBERT & ANN
+  people:
+  - DELLA VORNICK ROBERT
+  - DELLA VORNICK ANN
+  kind: joint
+  company: false
+  why: particle, last first
+- raw: ROBERT & ANN DELLA VORNICK
+  people:
+  - ROBERT DELLA VORNICK
+  - ANN DELLA VORNICK
+  kind: joint
+  company: false
+  why: particle, first last
+- raw: DELLA VORNICK ROBERT J & ANN K
+  people:
+  - DELLA VORNICK ROBERT J
+  - DELLA VORNICK ANN K
+  kind: joint
+  company: false
+  why: particle + initials
+- raw: DELLA VORNICK ROBERT & ANN
+  people:
+  - DELLA VORNICK ROBERT
+  - DELLA VORNICK ANN
+  kind: joint
+  company: false
+  why: particle, measured order
+  order: last_first
+- raw: O'ZORVAN JOHN & MARY
+  people:
+  - O ZORVAN JOHN
+  - O ZORVAN MARY
+  kind: joint
+  company: false
+  why: O'NAME
+- raw: D'ZORVAN JOHN M & MARY
+  people:
+  - D ZORVAN JOHN M
+  - D ZORVAN MARY
+  kind: joint
+  company: false
+  why: D'NAME
+- raw: O'QUELLIN ROBERT & ANN
+  people:
+  - O QUELLIN ROBERT
+  - O QUELLIN ANN
+  kind: joint
+  company: false
+  why: O'NAME
+- raw: D'QUELLIN ROBERT M & ANN
+  people:
+  - D QUELLIN ROBERT M
+  - D QUELLIN ANN
+  kind: joint
+  company: false
+  why: D'NAME
+- raw: O'BRASKOV PETER & JANE
+  people:
+  - O BRASKOV PETER
+  - O BRASKOV JANE
+  kind: joint
+  company: false
+  why: O'NAME
+- raw: D'BRASKOV PETER M & JANE
+  people:
+  - D BRASKOV PETER M
+  - D BRASKOV JANE
+  kind: joint
+  company: false
+  why: D'NAME
+- raw: O'TELLMAR PAUL & ROSE
+  people:
+  - O TELLMAR PAUL
+  - O TELLMAR ROSE
+  kind: joint
+  company: false
+  why: O'NAME
+- raw: D'TELLMAR PAUL M & ROSE
+  people:
+  - D TELLMAR PAUL M
+  - D TELLMAR ROSE
+  kind: joint
+  company: false
+  why: D'NAME
+- raw: O'VORNICK MARK & EMMA
+  people:
+  - O VORNICK MARK
+  - O VORNICK EMMA
+  kind: joint
+  company: false
+  why: O'NAME
+- raw: D'VORNICK MARK M & EMMA
+  people:
+  - D VORNICK MARK M
+  - D VORNICK EMMA
+  kind: joint
+  company: false
+  why: D'NAME
+- raw: O'DESKALO JOHN & MARY
+  people:
+  - O DESKALO JOHN
+  - O DESKALO MARY
+  kind: joint
+  company: false
+  why: O'NAME
+- raw: D'DESKALO JOHN M & MARY
+  people:
+  - D DESKALO JOHN M
+  - D DESKALO MARY
+  kind: joint
+  company: false
+  why: D'NAME
+- raw: LE JOHN & MARY
+  people:
+  - LE JOHN
+  - LE MARY
+  kind: joint
+  company: false
+  why: whole short surname
+- raw: LE ROBERT & ANN
+  people:
+  - LE ROBERT
+  - LE ANN
+  kind: joint
+  company: false
+  why: whole short surname
+- raw: LE PETER & JANE
+  people:
+  - LE PETER
+  - LE JANE
+  kind: joint
+  company: false
+  why: whole short surname
+- raw: DO JOHN & MARY
+  people:
+  - DO JOHN
+  - DO MARY
+  kind: joint
+  company: false
+  why: whole short surname
+- raw: DO ROBERT & ANN
+  people:
+  - DO ROBERT
+  - DO ANN
+  kind: joint
+  company: false
+  why: whole short surname
+- raw: DO PETER & JANE
+  people:
+  - DO PETER
+  - DO JANE
+  kind: joint
+  company: false
+  why: whole short surname
+- raw: LO JOHN & MARY
+  people:
+  - LO JOHN
+  - LO MARY
+  kind: joint
+  company: false
+  why: whole short surname
+- raw: LO ROBERT & ANN
+  people:
+  - LO ROBERT
+  - LO ANN
+  kind: joint
+  company: false
+  why: whole short surname
+- raw: LO PETER & JANE
+  people:
+  - LO PETER
+  - LO JANE
+  kind: joint
+  company: false
+  why: whole short surname
+- raw: ZORVAN L L C
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: ZORVAN L.L.C.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: ZORVAN HOLDINGS L. L. C.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: ZORVAN I N C
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: ZORVAN & QUELLIN P.A.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: ZORVAN & QUELLIN, P.C.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: ZORVAN & QUELLIN, L.L.P.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: ZORVAN QUELLIN P L L C
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: ZORVAN LTD LIABILITY CO
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: ZORVAN & QUELLIN LLC TR
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: ZORVAN LLC A TEXAS LIMITED LIABILITY COMPANY
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: ZORVAN & QUELLIN PA TRUSTEE
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: ZORVAN AND QUELLIN L.L.C.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: ZORVAN/QUELLIN PARTNERS, L.P.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: QUELLIN L L C
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: QUELLIN L.L.C.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: QUELLIN HOLDINGS L. L. C.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: QUELLIN I N C
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: QUELLIN & BRASKOV P.A.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: QUELLIN & BRASKOV, P.C.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: QUELLIN & BRASKOV, L.L.P.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: QUELLIN BRASKOV P L L C
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: QUELLIN LTD LIABILITY CO
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: QUELLIN & BRASKOV LLC TR
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: QUELLIN LLC A TEXAS LIMITED LIABILITY COMPANY
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: QUELLIN & BRASKOV PA TRUSTEE
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: QUELLIN AND BRASKOV L.L.C.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: QUELLIN/BRASKOV PARTNERS, L.P.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: BRASKOV L L C
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: BRASKOV L.L.C.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: BRASKOV HOLDINGS L. L. C.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: BRASKOV I N C
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: BRASKOV & TELLMAR P.A.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: BRASKOV & TELLMAR, P.C.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: BRASKOV & TELLMAR, L.L.P.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: BRASKOV TELLMAR P L L C
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: BRASKOV LTD LIABILITY CO
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: BRASKOV & TELLMAR LLC TR
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: BRASKOV LLC A TEXAS LIMITED LIABILITY COMPANY
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: BRASKOV & TELLMAR PA TRUSTEE
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: BRASKOV AND TELLMAR L.L.C.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: BRASKOV/TELLMAR PARTNERS, L.P.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: TELLMAR L L C
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: TELLMAR L.L.C.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: TELLMAR HOLDINGS L. L. C.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: TELLMAR I N C
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: TELLMAR & VORNICK P.A.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: TELLMAR & VORNICK, P.C.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: TELLMAR & VORNICK, L.L.P.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: TELLMAR VORNICK P L L C
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: TELLMAR LTD LIABILITY CO
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: TELLMAR & VORNICK LLC TR
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: TELLMAR LLC A TEXAS LIMITED LIABILITY COMPANY
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: TELLMAR & VORNICK PA TRUSTEE
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: TELLMAR AND VORNICK L.L.C.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: TELLMAR/VORNICK PARTNERS, L.P.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: VORNICK L L C
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: VORNICK L.L.C.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: VORNICK HOLDINGS L. L. C.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: VORNICK I N C
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: VORNICK & DESKALO P.A.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: VORNICK & DESKALO, P.C.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: VORNICK & DESKALO, L.L.P.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: VORNICK DESKALO P L L C
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: VORNICK LTD LIABILITY CO
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: VORNICK & DESKALO LLC TR
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: VORNICK LLC A TEXAS LIMITED LIABILITY COMPANY
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: VORNICK & DESKALO PA TRUSTEE
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: VORNICK AND DESKALO L.L.C.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: VORNICK/DESKALO PARTNERS, L.P.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: DESKALO L L C
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: DESKALO L.L.C.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: DESKALO HOLDINGS L. L. C.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: DESKALO I N C
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: DESKALO & ZORVAN P.A.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: DESKALO & ZORVAN, P.C.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: DESKALO & ZORVAN, L.L.P.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: DESKALO ZORVAN P L L C
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: DESKALO LTD LIABILITY CO
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: DESKALO & ZORVAN LLC TR
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: DESKALO LLC A TEXAS LIMITED LIABILITY COMPANY
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: DESKALO & ZORVAN PA TRUSTEE
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: DESKALO AND ZORVAN L.L.C.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: DESKALO/ZORVAN PARTNERS, L.P.
+  people: []
+  kind: null
+  company: true
+  why: company form
+- raw: ZORVAN JOHN L & MARY C
+  people:
+  - ZORVAN JOHN L
+  - ZORVAN MARY C
+  kind: joint
+  company: false
+  why: initials, not L C
+- raw: ZORVAN JOHN J CO TR
+  people:
+  - ZORVAN JOHN J
+  kind: trust
+  company: false
+  why: co-trustee is a person
+- raw: ZORVAN JOHN R & MARY A CO-TRUSTEES
+  people:
+  - ZORVAN JOHN R
+  - ZORVAN MARY A
+  kind: trust
+  company: false
+  why: co-trustees
+- raw: ZORVAN, JOHN P, CO-TRUSTEE
+  people:
+  - ZORVAN JOHN P
+  kind: trust
+  company: false
+  why: co-trustee, comma
+- raw: QUELLIN ROBERT L & ANN C
+  people:
+  - QUELLIN ROBERT L
+  - QUELLIN ANN C
+  kind: joint
+  company: false
+  why: initials, not L C
+- raw: QUELLIN ROBERT J CO TR
+  people:
+  - QUELLIN ROBERT J
+  kind: trust
+  company: false
+  why: co-trustee is a person
+- raw: QUELLIN ROBERT R & ANN A CO-TRUSTEES
+  people:
+  - QUELLIN ROBERT R
+  - QUELLIN ANN A
+  kind: trust
+  company: false
+  why: co-trustees
+- raw: QUELLIN, ROBERT P, CO-TRUSTEE
+  people:
+  - QUELLIN ROBERT P
+  kind: trust
+  company: false
+  why: co-trustee, comma
+- raw: BRASKOV PETER L & JANE C
+  people:
+  - BRASKOV PETER L
+  - BRASKOV JANE C
+  kind: joint
+  company: false
+  why: initials, not L C
+- raw: BRASKOV PETER J CO TR
+  people:
+  - BRASKOV PETER J
+  kind: trust
+  company: false
+  why: co-trustee is a person
+- raw: BRASKOV PETER R & JANE A CO-TRUSTEES
+  people:
+  - BRASKOV PETER R
+  - BRASKOV JANE A
+  kind: trust
+  company: false
+  why: co-trustees
+- raw: BRASKOV, PETER P, CO-TRUSTEE
+  people:
+  - BRASKOV PETER P
+  kind: trust
+  company: false
+  why: co-trustee, comma
+- raw: TELLMAR PAUL L & ROSE C
+  people:
+  - TELLMAR PAUL L
+  - TELLMAR ROSE C
+  kind: joint
+  company: false
+  why: initials, not L C
+- raw: TELLMAR PAUL J CO TR
+  people:
+  - TELLMAR PAUL J
+  kind: trust
+  company: false
+  why: co-trustee is a person
+- raw: TELLMAR PAUL R & ROSE A CO-TRUSTEES
+  people:
+  - TELLMAR PAUL R
+  - TELLMAR ROSE A
+  kind: trust
+  company: false
+  why: co-trustees
+- raw: TELLMAR, PAUL P, CO-TRUSTEE
+  people:
+  - TELLMAR PAUL P
+  kind: trust
+  company: false
+  why: co-trustee, comma
+- raw: VORNICK MARK L & EMMA C
+  people:
+  - VORNICK MARK L
+  - VORNICK EMMA C
+  kind: joint
+  company: false
+  why: initials, not L C
+- raw: VORNICK MARK J CO TR
+  people:
+  - VORNICK MARK J
+  kind: trust
+  company: false
+  why: co-trustee is a person
+- raw: VORNICK MARK R & EMMA A CO-TRUSTEES
+  people:
+  - VORNICK MARK R
+  - VORNICK EMMA A
+  kind: trust
+  company: false
+  why: co-trustees
+- raw: VORNICK, MARK P, CO-TRUSTEE
+  people:
+  - VORNICK MARK P
+  kind: trust
+  company: false
+  why: co-trustee, comma
+- raw: DESKALO JOHN L & MARY C
+  people:
+  - DESKALO JOHN L
+  - DESKALO MARY C
+  kind: joint
+  company: false
+  why: initials, not L C
+- raw: DESKALO JOHN J CO TR
+  people:
+  - DESKALO JOHN J
+  kind: trust
+  company: false
+  why: co-trustee is a person
+- raw: DESKALO JOHN R & MARY A CO-TRUSTEES
+  people:
+  - DESKALO JOHN R
+  - DESKALO MARY A
+  kind: trust
+  company: false
+  why: co-trustees
+- raw: DESKALO, JOHN P, CO-TRUSTEE
+  people:
+  - DESKALO JOHN P
+  kind: trust
+  company: false
+  why: co-trustee, comma
+- raw: JOHN ZORVAN & MARY
+  people:
+  - JOHN ZORVAN
+  - MARY ZORVAN
+  kind: joint
+  company: false
+  why: first last source
+  order: first_last
+- raw: ZORVAN JOHN & MARY
+  people:
+  - ZORVAN JOHN
+  - ZORVAN MARY
+  kind: joint
+  company: false
+  why: last first source
+  order: last_first
+- raw: JOHN ZORVAN & MARY
+  people:
+  - JOHN ZORVAN
+  - MARY ZORVAN
+  kind: joint
+  company: false
+  why: string shows first last
+- raw: ZORVAN JOHN & MARY
+  people:
+  - ZORVAN JOHN
+  - ZORVAN MARY
+  kind: joint
+  company: false
+  why: string shows last first
+- raw: THOMAS ZORVELLO K & MARY A
+  people:
+  - THOMAS ZORVELLO K
+  - THOMAS MARY A
+  kind: joint
+  company: false
+  why: 'middle initial: last first'
+- raw: ROBERT QUELLIN & ANN
+  people:
+  - ROBERT QUELLIN
+  - ANN QUELLIN
+  kind: joint
+  company: false
+  why: first last source
+  order: first_last
+- raw: QUELLIN ROBERT & ANN
+  people:
+  - QUELLIN ROBERT
+  - QUELLIN ANN
+  kind: joint
+  company: false
+  why: last first source
+  order: last_first
+- raw: ROBERT QUELLIN & ANN
+  people:
+  - ROBERT QUELLIN
+  - ANN QUELLIN
+  kind: joint
+  company: false
+  why: string shows first last
+- raw: QUELLIN ROBERT & ANN
+  people:
+  - QUELLIN ROBERT
+  - QUELLIN ANN
+  kind: joint
+  company: false
+  why: string shows last first
+- raw: THOMAS QUELELLO K & ANN A
+  people:
+  - THOMAS QUELELLO K
+  - THOMAS ANN A
+  kind: joint
+  company: false
+  why: 'middle initial: last first'
+- raw: PETER BRASKOV & JANE
+  people:
+  - PETER BRASKOV
+  - JANE BRASKOV
+  kind: joint
+  company: false
+  why: first last source
+  order: first_last
+- raw: BRASKOV PETER & JANE
+  people:
+  - BRASKOV PETER
+  - BRASKOV JANE
+  kind: joint
+  company: false
+  why: last first source
+  order: last_first
+- raw: PETER BRASKOV & JANE
+  people:
+  - PETER BRASKOV
+  - JANE BRASKOV
+  kind: joint
+  company: false
+  why: string shows first last
+- raw: BRASKOV PETER & JANE
+  people:
+  - BRASKOV PETER
+  - BRASKOV JANE
+  kind: joint
+  company: false
+  why: string shows last first
+- raw: THOMAS BRASELLO K & JANE A
+  people:
+  - THOMAS BRASELLO K
+  - THOMAS JANE A
+  kind: joint
+  company: false
+  why: 'middle initial: last first'
+- raw: PAUL TELLMAR & ROSE
+  people:
+  - PAUL TELLMAR
+  - ROSE TELLMAR
+  kind: joint
+  company: false
+  why: first last source
+  order: first_last
+- raw: TELLMAR PAUL & ROSE
+  people:
+  - TELLMAR PAUL
+  - TELLMAR ROSE
+  kind: joint
+  company: false
+  why: last first source
+  order: last_first
+- raw: PAUL TELLMAR & ROSE
+  people:
+  - PAUL TELLMAR
+  - ROSE TELLMAR
+  kind: joint
+  company: false
+  why: string shows first last
+- raw: TELLMAR PAUL & ROSE
+  people:
+  - TELLMAR PAUL
+  - TELLMAR ROSE
+  kind: joint
+  company: false
+  why: string shows last first
+- raw: THOMAS TELLELLO K & ROSE A
+  people:
+  - THOMAS TELLELLO K
+  - THOMAS ROSE A
+  kind: joint
+  company: false
+  why: 'middle initial: last first'
+- raw: MARK VORNICK & EMMA
+  people:
+  - MARK VORNICK
+  - EMMA VORNICK
+  kind: joint
+  company: false
+  why: first last source
+  order: first_last
+- raw: VORNICK MARK & EMMA
+  people:
+  - VORNICK MARK
+  - VORNICK EMMA
+  kind: joint
+  company: false
+  why: last first source
+  order: last_first
+- raw: MARK VORNICK & EMMA
+  people:
+  - MARK VORNICK
+  - EMMA VORNICK
+  kind: joint
+  company: false
+  why: string shows first last
+- raw: VORNICK MARK & EMMA
+  people:
+  - VORNICK MARK
+  - VORNICK EMMA
+  kind: joint
+  company: false
+  why: string shows last first
+- raw: THOMAS VORNELLO K & EMMA A
+  people:
+  - THOMAS VORNELLO K
+  - THOMAS EMMA A
+  kind: joint
+  company: false
+  why: 'middle initial: last first'
+- raw: JOHN DESKALO & MARY
+  people:
+  - JOHN DESKALO
+  - MARY DESKALO
+  kind: joint
+  company: false
+  why: first last source
+  order: first_last
+- raw: DESKALO JOHN & MARY
+  people:
+  - DESKALO JOHN
+  - DESKALO MARY
+  kind: joint
+  company: false
+  why: last first source
+  order: last_first
+- raw: JOHN DESKALO & MARY
+  people:
+  - JOHN DESKALO
+  - MARY DESKALO
+  kind: joint
+  company: false
+  why: string shows first last
+- raw: DESKALO JOHN & MARY
+  people:
+  - DESKALO JOHN
+  - DESKALO MARY
+  kind: joint
+  company: false
+  why: string shows last first
+- raw: THOMAS DESKELLO K & MARY A
+  people:
+  - THOMAS DESKELLO K
+  - THOMAS MARY A
+  kind: joint
+  company: false
+  why: 'middle initial: last first'
+- raw: ZORVAN, JOHN A/EST
+  people:
+  - ZORVAN JOHN A
+  kind: estate
+  company: false
+  why: slash before EST
+- raw: ZORVAN, JOHN/TRUST
+  people:
+  - ZORVAN JOHN
+  kind: trust
+  company: false
+  why: slash before TRUST
+- raw: ZORVAN JOHN TRUST U/T/A JAN 23, 2020
+  people:
+  - ZORVAN JOHN
+  kind: trust
+  company: false
+  why: U/T/A + date
+- raw: ZORVAN JOHN K & MARY L TRUSTEES/JOHN K & MARY L ZORVAN REV TRUST
+  people:
+  - ZORVAN JOHN K
+  - ZORVAN MARY L
+  kind: trust
+  company: false
+  why: two renderings
+- raw: ZORVAN JOHN & MARY TRUSTEES/TRUSTEES OF THE ZORVAN FAMILY TRUST
+  people:
+  - ZORVAN JOHN
+  - ZORVAN MARY
+  kind: trust
+  company: false
+  why: lone surname after the slash
+- raw: ZORVAN JOHN/MARY TRUST
+  people:
+  - ZORVAN JOHN
+  - ZORVAN MARY
+  kind: trust
+  company: false
+  why: slash as and
+- raw: ZORVAN, JOHN MARY, 5/6 INT / ROSE & EMMA
+  people:
+  - ZORVAN JOHN MARY
+  - ZORVAN ROSE
+  - ZORVAN EMMA
+  kind: joint
+  company: false
+  why: a share names nobody
+- raw: JOHN & B ZORVAN
+  people:
+  - JOHN ZORVAN
+  - B ZORVAN
+  kind: joint
+  company: false
+  why: initial and surname close it
+- raw: ZORVAN JOHN & B MARY
+  people:
+  - ZORVAN JOHN
+  - ZORVAN B MARY
+  kind: joint
+  company: false
+  why: initial before a first name
+- raw: QUELLIN, ROBERT A/EST
+  people:
+  - QUELLIN ROBERT A
+  kind: estate
+  company: false
+  why: slash before EST
+- raw: QUELLIN, ROBERT/TRUST
+  people:
+  - QUELLIN ROBERT
+  kind: trust
+  company: false
+  why: slash before TRUST
+- raw: QUELLIN ROBERT TRUST U/T/A JAN 23, 2020
+  people:
+  - QUELLIN ROBERT
+  kind: trust
+  company: false
+  why: U/T/A + date
+- raw: QUELLIN ROBERT K & ANN L TRUSTEES/ROBERT K & ANN L QUELLIN REV TRUST
+  people:
+  - QUELLIN ROBERT K
+  - QUELLIN ANN L
+  kind: trust
+  company: false
+  why: two renderings
+- raw: QUELLIN ROBERT & ANN TRUSTEES/TRUSTEES OF THE QUELLIN FAMILY TRUST
+  people:
+  - QUELLIN ROBERT
+  - QUELLIN ANN
+  kind: trust
+  company: false
+  why: lone surname after the slash
+- raw: QUELLIN ROBERT/ANN TRUST
+  people:
+  - QUELLIN ROBERT
+  - QUELLIN ANN
+  kind: trust
+  company: false
+  why: slash as and
+- raw: QUELLIN, ROBERT ANN, 5/6 INT / ROSE & EMMA
+  people:
+  - QUELLIN ROBERT ANN
+  - QUELLIN ROSE
+  - QUELLIN EMMA
+  kind: joint
+  company: false
+  why: a share names nobody
+- raw: ROBERT & B QUELLIN
+  people:
+  - ROBERT QUELLIN
+  - B QUELLIN
+  kind: joint
+  company: false
+  why: initial and surname close it
+- raw: QUELLIN ROBERT & B ANN
+  people:
+  - QUELLIN ROBERT
+  - QUELLIN B ANN
+  kind: joint
+  company: false
+  why: initial before a first name
+- raw: BRASKOV, PETER A/EST
+  people:
+  - BRASKOV PETER A
+  kind: estate
+  company: false
+  why: slash before EST
+- raw: BRASKOV, PETER/TRUST
+  people:
+  - BRASKOV PETER
+  kind: trust
+  company: false
+  why: slash before TRUST
+- raw: BRASKOV PETER TRUST U/T/A JAN 23, 2020
+  people:
+  - BRASKOV PETER
+  kind: trust
+  company: false
+  why: U/T/A + date
+- raw: BRASKOV PETER K & JANE L TRUSTEES/PETER K & JANE L BRASKOV REV TRUST
+  people:
+  - BRASKOV PETER K
+  - BRASKOV JANE L
+  kind: trust
+  company: false
+  why: two renderings
+- raw: BRASKOV PETER & JANE TRUSTEES/TRUSTEES OF THE BRASKOV FAMILY TRUST
+  people:
+  - BRASKOV PETER
+  - BRASKOV JANE
+  kind: trust
+  company: false
+  why: lone surname after the slash
+- raw: BRASKOV PETER/JANE TRUST
+  people:
+  - BRASKOV PETER
+  - BRASKOV JANE
+  kind: trust
+  company: false
+  why: slash as and
+- raw: BRASKOV, PETER JANE, 5/6 INT / ROSE & EMMA
+  people:
+  - BRASKOV PETER JANE
+  - BRASKOV ROSE
+  - BRASKOV EMMA
+  kind: joint
+  company: false
+  why: a share names nobody
+- raw: PETER & B BRASKOV
+  people:
+  - PETER BRASKOV
+  - B BRASKOV
+  kind: joint
+  company: false
+  why: initial and surname close it
+- raw: BRASKOV PETER & B JANE
+  people:
+  - BRASKOV PETER
+  - BRASKOV B JANE
+  kind: joint
+  company: false
+  why: initial before a first name
+- raw: TELLMAR, PAUL A/EST
+  people:
+  - TELLMAR PAUL A
+  kind: estate
+  company: false
+  why: slash before EST
+- raw: TELLMAR, PAUL/TRUST
+  people:
+  - TELLMAR PAUL
+  kind: trust
+  company: false
+  why: slash before TRUST
+- raw: TELLMAR PAUL TRUST U/T/A JAN 23, 2020
+  people:
+  - TELLMAR PAUL
+  kind: trust
+  company: false
+  why: U/T/A + date
+- raw: TELLMAR PAUL K & ROSE L TRUSTEES/PAUL K & ROSE L TELLMAR REV TRUST
+  people:
+  - TELLMAR PAUL K
+  - TELLMAR ROSE L
+  kind: trust
+  company: false
+  why: two renderings
+- raw: TELLMAR PAUL & ROSE TRUSTEES/TRUSTEES OF THE TELLMAR FAMILY TRUST
+  people:
+  - TELLMAR PAUL
+  - TELLMAR ROSE
+  kind: trust
+  company: false
+  why: lone surname after the slash
+- raw: TELLMAR PAUL/ROSE TRUST
+  people:
+  - TELLMAR PAUL
+  - TELLMAR ROSE
+  kind: trust
+  company: false
+  why: slash as and
+- raw: TELLMAR, PAUL ROSE, 5/6 INT / ROSE & EMMA
+  people:
+  - TELLMAR PAUL ROSE
+  - TELLMAR ROSE
+  - TELLMAR EMMA
+  kind: joint
+  company: false
+  why: a share names nobody
+- raw: PAUL & B TELLMAR
+  people:
+  - PAUL TELLMAR
+  - B TELLMAR
+  kind: joint
+  company: false
+  why: initial and surname close it
+- raw: TELLMAR PAUL & B ROSE
+  people:
+  - TELLMAR PAUL
+  - B ROSE
+  kind: joint
+  company: false
+  why: >-
+    an initial before a word that is as often a surname (ROSE, KIM, DEAN) is a full name, as
+    main reads it: a roll printing LAST FIRST prints a spouse ROSE B, not B ROSE (changed
+    2026-12-30 after the second review; the 656 hand-labelled names score the same either way)
+- raw: TELLMAR PAUL & B JANE
+  people:
+  - TELLMAR PAUL
+  - TELLMAR B JANE
+  kind: joint
+  company: false
+  why: an initial before a first name that is not a common surname
+- raw: VORNICK, MARK A/EST
+  people:
+  - VORNICK MARK A
+  kind: estate
+  company: false
+  why: slash before EST
+- raw: VORNICK, MARK/TRUST
+  people:
+  - VORNICK MARK
+  kind: trust
+  company: false
+  why: slash before TRUST
+- raw: VORNICK MARK TRUST U/T/A JAN 23, 2020
+  people:
+  - VORNICK MARK
+  kind: trust
+  company: false
+  why: U/T/A + date
+- raw: VORNICK MARK K & EMMA L TRUSTEES/MARK K & EMMA L VORNICK REV TRUST
+  people:
+  - VORNICK MARK K
+  - VORNICK EMMA L
+  kind: trust
+  company: false
+  why: two renderings
+- raw: VORNICK MARK & EMMA TRUSTEES/TRUSTEES OF THE VORNICK FAMILY TRUST
+  people:
+  - VORNICK MARK
+  - VORNICK EMMA
+  kind: trust
+  company: false
+  why: lone surname after the slash
+- raw: VORNICK MARK/EMMA TRUST
+  people:
+  - VORNICK MARK
+  - VORNICK EMMA
+  kind: trust
+  company: false
+  why: slash as and
+- raw: VORNICK, MARK EMMA, 5/6 INT / ROSE & EMMA
+  people:
+  - VORNICK MARK EMMA
+  - VORNICK ROSE
+  - VORNICK EMMA
+  kind: joint
+  company: false
+  why: a share names nobody
+- raw: MARK & B VORNICK
+  people:
+  - MARK VORNICK
+  - B VORNICK
+  kind: joint
+  company: false
+  why: initial and surname close it
+- raw: VORNICK MARK & B EMMA
+  people:
+  - VORNICK MARK
+  - VORNICK B EMMA
+  kind: joint
+  company: false
+  why: initial before a first name
+- raw: DESKALO, JOHN A/EST
+  people:
+  - DESKALO JOHN A
+  kind: estate
+  company: false
+  why: slash before EST
+- raw: DESKALO, JOHN/TRUST
+  people:
+  - DESKALO JOHN
+  kind: trust
+  company: false
+  why: slash before TRUST
+- raw: DESKALO JOHN TRUST U/T/A JAN 23, 2020
+  people:
+  - DESKALO JOHN
+  kind: trust
+  company: false
+  why: U/T/A + date
+- raw: DESKALO JOHN K & MARY L TRUSTEES/JOHN K & MARY L DESKALO REV TRUST
+  people:
+  - DESKALO JOHN K
+  - DESKALO MARY L
+  kind: trust
+  company: false
+  why: two renderings
+- raw: DESKALO JOHN & MARY TRUSTEES/TRUSTEES OF THE DESKALO FAMILY TRUST
+  people:
+  - DESKALO JOHN
+  - DESKALO MARY
+  kind: trust
+  company: false
+  why: lone surname after the slash
+- raw: DESKALO JOHN/MARY TRUST
+  people:
+  - DESKALO JOHN
+  - DESKALO MARY
+  kind: trust
+  company: false
+  why: slash as and
+- raw: DESKALO, JOHN MARY, 5/6 INT / ROSE & EMMA
+  people:
+  - DESKALO JOHN MARY
+  - DESKALO ROSE
+  - DESKALO EMMA
+  kind: joint
+  company: false
+  why: a share names nobody
+- raw: JOHN & B DESKALO
+  people:
+  - JOHN DESKALO
+  - B DESKALO
+  kind: joint
+  company: false
+  why: initial and surname close it
+- raw: DESKALO JOHN & B MARY
+  people:
+  - DESKALO JOHN
+  - DESKALO B MARY
+  kind: joint
+  company: false
+  why: initial before a first name
+- raw: JOHN ZORVAN
+  people: []
+  kind: null
+  company: false
+  why: one name, no variants
+- raw: ZORVAN JOHN A & MARY B
+  people:
+  - ZORVAN JOHN A
+  - ZORVAN MARY B
+  kind: joint
+  company: false
+  why: classic last first
+- raw: JOHN A & MARY B ZORVAN
+  people:
+  - JOHN A ZORVAN
+  - MARY B ZORVAN
+  kind: joint
+  company: false
+  why: classic first last
+- raw: ZORVAN & JONES PROPERTIES
+  people: []
+  kind: null
+  company: true
+  why: business word
+- raw: ZORVAN FAMILY TRUST
+  people: []
+  kind: null
+  company: false
+  why: a trust that names no person
+- raw: ROBERT QUELLIN
+  people: []
+  kind: null
+  company: false
+  why: one name, no variants
+- raw: QUELLIN ROBERT A & ANN B
+  people:
+  - QUELLIN ROBERT A
+  - QUELLIN ANN B
+  kind: joint
+  company: false
+  why: classic last first
+- raw: ROBERT A & ANN B QUELLIN
+  people:
+  - ROBERT A QUELLIN
+  - ANN B QUELLIN
+  kind: joint
+  company: false
+  why: classic first last
+- raw: QUELLIN & JONES PROPERTIES
+  people: []
+  kind: null
+  company: true
+  why: business word
+- raw: QUELLIN FAMILY TRUST
+  people: []
+  kind: null
+  company: false
+  why: a trust that names no person
+- raw: PETER BRASKOV
+  people: []
+  kind: null
+  company: false
+  why: one name, no variants
+- raw: BRASKOV PETER A & JANE B
+  people:
+  - BRASKOV PETER A
+  - BRASKOV JANE B
+  kind: joint
+  company: false
+  why: classic last first
+- raw: PETER A & JANE B BRASKOV
+  people:
+  - PETER A BRASKOV
+  - JANE B BRASKOV
+  kind: joint
+  company: false
+  why: classic first last
+- raw: BRASKOV & JONES PROPERTIES
+  people: []
+  kind: null
+  company: true
+  why: business word
+- raw: BRASKOV FAMILY TRUST
+  people: []
+  kind: null
+  company: false
+  why: a trust that names no person
+- raw: PAUL TELLMAR
+  people: []
+  kind: null
+  company: false
+  why: one name, no variants
+- raw: TELLMAR PAUL A & ROSE B
+  people:
+  - TELLMAR PAUL A
+  - TELLMAR ROSE B
+  kind: joint
+  company: false
+  why: classic last first
+- raw: PAUL A & ROSE B TELLMAR
+  people:
+  - PAUL A TELLMAR
+  - ROSE B TELLMAR
+  kind: joint
+  company: false
+  why: classic first last
+- raw: TELLMAR & JONES PROPERTIES
+  people: []
+  kind: null
+  company: true
+  why: business word
+- raw: TELLMAR FAMILY TRUST
+  people: []
+  kind: null
+  company: false
+  why: a trust that names no person
+- raw: MARK VORNICK
+  people: []
+  kind: null
+  company: false
+  why: one name, no variants
+- raw: VORNICK MARK A & EMMA B
+  people:
+  - VORNICK MARK A
+  - VORNICK EMMA B
+  kind: joint
+  company: false
+  why: classic last first
+- raw: MARK A & EMMA B VORNICK
+  people:
+  - MARK A VORNICK
+  - EMMA B VORNICK
+  kind: joint
+  company: false
+  why: classic first last
+- raw: VORNICK & JONES PROPERTIES
+  people: []
+  kind: null
+  company: true
+  why: business word
+- raw: VORNICK FAMILY TRUST
+  people: []
+  kind: null
+  company: false
+  why: a trust that names no person
+- raw: JOHN DESKALO
+  people: []
+  kind: null
+  company: false
+  why: one name, no variants
+- raw: DESKALO JOHN A & MARY B
+  people:
+  - DESKALO JOHN A
+  - DESKALO MARY B
+  kind: joint
+  company: false
+  why: classic last first
+- raw: JOHN A & MARY B DESKALO
+  people:
+  - JOHN A DESKALO
+  - MARY B DESKALO
+  kind: joint
+  company: false
+  why: classic first last
+- raw: DESKALO & JONES PROPERTIES
+  people: []
+  kind: null
+  company: true
+  why: business word
+- raw: DESKALO FAMILY TRUST
+  people: []
+  kind: null
+  company: false
+  why: a trust that names no person
