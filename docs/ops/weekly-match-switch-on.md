@@ -1,9 +1,11 @@
 # Weekly match: can it be switched on?
 
-Read 2026-12-30, 6 PM ET. The match is off (`match.yml`, switched off Dec 27, 10 PM ET). Its next date would be
+Read 2026-12-30, 11:50 PM ET. The match is off (`match.yml`, switched off Dec 27, 10 PM ET). Its next date would be
 Monday, Jan 4, 5:13 AM ET.
 
-**Answer today: not yet.** The four rehearsals below have not run, and three PRs are not merged.
+**Answer today: no. Leave it off on Jan 4.** Four runs were rehearsed on stored data on Dec 30, and only
+Westchester, NY is ready. As the code stands, Pennsylvania and Ohio run out of memory, and too many of the
+new Pennsylvania and Texas matches read by hand were wrong. Four fixes come first (below).
 
 ## What switching on needs
 
@@ -12,7 +14,7 @@ Monday, Jan 4, 5:13 AM ET.
 | 266 more debt lists and 107 more owner lists, each debt read once | #468, open; it contains #392. `main` starts without it, but #353 merged alone would stop every run | Brandon merges |
 | A run with missing data is held, not published | #386, open | session 6, then Brandon |
 | Strangers with one name stay two people | #381, open; it contains #357 | session 6, then Brandon |
-| Four rehearsals on stored data | not run: up to 40 GB, $3.60 | Brandon's yes |
+| Four rehearsals on stored data | done Dec 30: 1 of 4 ready | four fixes, then rehearse PA, OH and TX-REAL again |
 | The six held runs below | finish the load, or accept the gap | Brandon accepts a gap |
 
 Without #386 a run whose source is missing still replaces its last result. The job stays green and names
@@ -49,20 +51,48 @@ GA, IA, NV-COUNTIES, OH and TX-COUNTIES were held on Dec 28 and are complete now
 matches on purpose, so the first run of the 7 with a stored result may be held too. Someone then reads
 why and releases it, and `match.yml` has no box for that yet (#386 gives the line).
 
-## The four rehearsals (nothing is stored)
+## The four rehearsals (nothing was stored)
 
-"Branch" is #468, #386 and #381 together, the code that would be switched on. On made-up cases the three
-work together.
+Run on Dec 30 by another session on a 15 GB machine; GitHub's have 16. "Before" is `main` (43216de3).
+"After" is #468 (ef8ae9fa) with #386 and #381, the code that would be switched on.
 
-| Run | Finishes? | What's missing | Confirmed: main → branch | Review: main → branch | 50 new matches read by hand | Minutes |
-|---|---|---|---|---|---|---:|
-| PA | **no with the branch: out of memory, twice** (yes on `main`) | | 90,833 debts → none | 36,941 debts → none | none to read | 20 → none |
-| NY, Westchester only | yes | NYC, the local rolls and some upstate lists were left out, so this does not show the full NY run finishes | 38,040 → 37,978 debts | 69,479 → 57,584 debts | only 16 were new, all for review; none looked wrong | 20 → 19 |
-| OH | **no: out of memory on `main` and on the branch** | | | | | |
-| TX-REAL | yes | | | | | 13 → 10 |
+| | PA | NY, Westchester only | OH | TX-REAL |
+|---|---:|---:|---:|---:|
+| **Ready?** | **no** | **yes** | **no** | **no** |
+| Finishes as the code stands | no (`main` does) | yes | no (nor does `main`) | yes |
+| Confirmed debts, before → after | 90,833 → 111,063 | 38,040 → 37,978 | 61,149 → 60,257 | 1,753 → 26,347 |
+| Debts to review, before → after | 36,941 → 35,830 | 69,479 → 57,584 | 24,902 → 23,432 | 8,328 → 15,159 |
+| New matches read by hand: right / wrong / can't tell | 17 / 10 / 23 | 0 / 0 / 16 | 24 / 1 / 25 | 47 / 3 / 0 |
+| Matching minutes, before → after | 20 → 10* | 20 → 19 | 6* → 5* | 13 → 10 |
+| Download minutes | 30 | 4 | 51 | under 1, most files were already there |
+| Temp disk at most | 3.0 GB | 0 | 0 | 0.2 GB |
+| Lists read as empty | 2 | 0 of the 21 downloaded | 0 | 0 |
+| Cost | $0.78 | $0.57 | $0.50 | under $0.01 |
 
-There is no earlier PA, NY or Texas result in storage to compare with, and Ohio's is from Nov 23. So the
-"before" is main's code on the same files.
+*Finished only after each list's small files were packed into one. Pennsylvania's "before" used the unpacked
+files, so its two times can't be compared.
+
+A run is not ready if it doesn't finish, or if more than 2 of 50 new matches are wrong. Westchester had only 16
+new matches, all for review.
+
+### Fix before switching on
+
+1. **Memory (PA, OH).** Court lists are stored as one small file per day. The match opens them all each time it
+   reads a list, and was stopped at about 13 GB. Packing each list into one file after the download let both
+   finish, with no change to the matching.
+2. **Properties already sold (PA).** 3,252 of about 20,000 newly confirmed debts are on properties listed as
+   already sold at a tax sale. All 10 wrong matches were of this kind.
+3. **Public bodies (TX, OH).** County trustees, housing authorities and land banks still get through. They are few
+   debts, but about 40 to 50% of the confirmed match rows.
+4. **The hold (OH).** #386 would hold Ohio's first run for the wrong reason: the old stored result doesn't say
+   which list each match came from.
+
+### Not tested
+
+- New York City, the local rolls and a few upstate lists. So Westchester's yes is not a yes for the NY run.
+- Download time on GitHub's machines. With a 150-minute limit it is still a risk for PA and OH.
+- The 5 PA and 3 OH lists added to #468 after the rehearsals began.
+- What `main` gained since 43216de3, such as the new name rules (#384), and the other 81 runs.
 
 ## Dollars
 
@@ -87,19 +117,16 @@ the largest part: 9.8 GB, downloaded once on each of eight machines. GitHub's ma
   nobody has timed that on GitHub.
 - **Each run also stops at 150 minutes, download included.** At December's download speed NY (211), IN
   (169) and FL (141, plus 16 to match) would not finish, and nothing would be stored for them.
-- **PA and OH are the worst for download time, because of how many files they have, not their size.** Their
-  court lists are stored one small file per day and table: about 218,000 files for PA and 307,000 for OH,
-  against about 3,000 for a run like Colorado. OH's took 51 minutes to download in the rehearsal, on a session's machine. Until those files
-  are combined, or the limit is raised, expect both to be cut off.
+- **PA and OH have too many files, not too much data:** about 218,000 for PA and 307,000 for OH, against
+  about 3,000 for a run like Colorado. They took 30 and 51 minutes to download on a session's machine.
 - **Last three Monday tries (Dec 7, 14, 21):** 5 of 78 runs finished each time. Of the rest, nearly all
   were cut off at the four-hour limit. On Dec 21 most had finished downloading within 30 minutes and
   then spent three hours or more matching.
 - **Why, and the fix:** one name comparison met every debtor with every owner. #318, merged Dec 27,
   rewrote it. On a 4-core machine with 16 GB, matching alone then took 47 minutes for New York, 16 for
-  Florida, 11 for Harris County, TX and under a minute for Alaska. No Monday run on GitHub has used it yet, so
-  these minutes are the main thing the rehearsals check.
+  Florida, 11 for Harris County, TX and under a minute for Alaska. No Monday run on GitHub has used it yet.
 
-## If the four rehearsals pass
+## Once the four fixes are in and PA, OH and TX-REAL pass again
 
 1. Merge #381, then #386 after pointing it at `main` (it points at #381's branch now), then #468.
 2. On a Tuesday, switch the workflow on and start two small runs by hand: NH and AZ-PIMA (about 22 GB, $2).
@@ -113,6 +140,7 @@ the largest part: 9.8 GB, downloaded once on each of eight machines. GitHub's ma
 
 ## Not checked
 
-- "Complete" means the load's own finish marker is in storage today. For the lists already on main it
+- The rehearsal numbers are the other session's report. They were not run a second time.
+- "Complete" means the load's own finish marker is in storage today. For the lists already on `main` it
   leans on #386's check of Dec 28, corrected for what finished since.
-- Sizes are from storage's file list. Nothing was downloaded, so nothing here says the new matches are right.
+- Sizes and file counts for runs that were not rehearsed come from storage's file list.
