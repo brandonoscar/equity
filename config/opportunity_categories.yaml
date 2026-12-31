@@ -93,7 +93,7 @@ categories:
       - rule: deficiency_docket_entry
         kind: docket_text
         pattern: '\bDEFICIENCY\s+(FINAL\s+)?JUDG'
-        feeds: [fl.citrus.civil, fl.hillsborough.*, us.courtlistener.*]
+        feeds: [fl.citrus.civil, fl.hillsborough.civil.*, fl.hillsborough.or, fl.hillsborough.garnishment, us.courtlistener.*]
     note: Only courts whose config maps a deficiency judgment type (FL Citrus FJD/DEFICIENCY, Hillsborough FJD) or whose docket text is loaded.
 
   - id: tax_liens

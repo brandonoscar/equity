@@ -1,0 +1,12 @@
+source_id: va.sussex.property_cards
+county_fips: "51183"   # Sussex County
+# The owner of record and property address of every property card of Sussex County, VA, from the
+# Commissioner of the Revenue's "View Property Cards" search (equity.adapters.va_property_cards).
+# The owner list for va.sussex.delinquent_taxes: both write the map number the same way.
+url: https://eservices.sussexcountyva.gov/applications
+terms:
+  url: https://eservices.sussexcountyva.gov/applications/TXdisclaimer/Webform1.aspx
+  summary: "Sussex County Commissioner of the Revenue's View Property Cards; free, no login or CAPTCHA. The statement accepted before the search (read 2026-12-28) covers accuracy, liability, spyware and the protection of social security numbers (the site shows none); no limit on automated, bulk or commercial use. robots.txt is HTTP 404 (no rules)."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

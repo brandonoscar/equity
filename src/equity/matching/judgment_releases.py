@@ -8,21 +8,27 @@ when the records leave no other reading.
 
 A satisfaction S may pay a judgment J (a candidate pair) when all of these hold:
 
-  - S and J are in the same county's records (one source);
+  - S and J are in the same county's records (one source: jr_docs.source_id; a missing source
+    reads as one unnamed source, so it never pairs with a named one);
   - J was recorded on or before S;
   - they share a debtor (the same name_key, a key of at least two words): a judgment's
-    debtor, a satisfaction's debtor or borrower;
+    debtor, a satisfaction's debtor or borrower, whose generational suffixes do not conflict
+    (JR and SR, II and III: name_key drops them, jr_names.sfx keeps them);
   - S's releasing party (its creditor or lender names) is J's creditor, or the assignee of a
     recorded assignment that cites J;
   - neither is already tied by a citation (a satisfaction that cites anything, and a judgment
     a satisfaction cites, take no part), J is not already printed as satisfied, and S's own
-    wording does not name a mortgage, deed of trust, tax lien, mechanic's lien, lis pendens or
-    tax certificate (delinquency), nor read as a termination (OTHER_WORDING).
+    wording does not name a mortgage, deed of trust, tax lien (or STATE TAX), mechanic's lien,
+    lis pendens or tax certificate (delinquency), nor read as a termination or a PARTIAL
+    satisfaction, which leaves the judgment open (OTHER_WORDING).
 
 One satisfaction closes one judgment, and one judgment is closed by at most one. Pairings are
 resolved as release_links does: a judgment is called paid only when every pairing that ties the
 most satisfactions needs it, and the satisfaction is named only when every such pairing uses
-the same one. No tie is broken by date.
+the same one. No tie is broken by date. Those pairings are taken over the satisfactions with at
+least one creditor or assignee tie only: a satisfaction whose every tie is doubt or other_lien
+stays in the group (its judgments still read one_of_n) but is never assumed to pay one, so it
+cannot push another satisfaction onto a second judgment.
 
 Two kinds of tie never close a judgment, though they keep the answer open:
 
@@ -45,8 +51,10 @@ Statuses (jr_link.status):
   unclear       its only candidates are satisfactions that could pay another lien instead
 
 Inputs, as tables on the connection:
-  jr_docs(instrument_uid, doc_type, recorded_on, raw)   doc_type JUDGMENT, RELEASE, LIEN or PAPER
-  jr_names(instrument_uid, role, k)     role debtor or creditor; k a name_key of 2+ words
+  jr_docs(instrument_uid, doc_type, recorded_on, raw[, source_id])
+                                        doc_type JUDGMENT, RELEASE, LIEN or PAPER
+  jr_names(instrument_uid, role, k[, sfx])  role debtor or creditor; k a name_key of 2+ words;
+                                        sfx the name's suffix_key ('' when none)
   jr_assignee(judgment_uid, k)          assignee name keys of assignments that cite it
   jr_cited(from_uid, to_uid)            citations from satisfactions (either side is settled)
 
@@ -83,9 +91,26 @@ OTHER_LIENS = (
 # satisfaction and after the judgment (a lawsuit's earlier papers are not paid), or whose wording
 # says judgment, may be what it pays.
 OTHER_PAPERS = ("OTHER",)
+# PARTIAL (and the whole words PART, PT, PTL, PARTL, PRTL, as in SATISFACTION IN PART): a
+# partial satisfaction leaves the judgment open; PARTY and APARTMENT do not match. STATE TAX:
+# WV prints "STATE TAX PARTIAL RELEASE" and "STATE TAX RELEASE" with no LIEN.
 OTHER_WORDING = (
     r"MORTG|MTG|DEED OF TRUST|TAX LIEN|\bFTL\b|\bSTL\b|MECHANIC|TERMINAT|LIS PENDENS|DELINQUEN"
+    r"|PARTIAL|\b(PART|PT|PTL|PARTL|PRTL)\b|STATE TAX"
 )
+# Generational suffixes, as the matcher's suffix_key reads them (equity.matching.resolve).
+SUFFIXES = ("JR", "SR", "II", "III", "IV", "V", "2ND", "3RD")
+
+
+def suffix_sql(n: str) -> str:
+    """SQL for the matcher's suffix_key of the name expression n ('' when none)."""
+    sx = ", ".join(f"'{x}'" for x in SUFFIXES)
+    return (
+        "array_to_string(list_sort(list_distinct(list_filter(string_split(trim(regexp_replace("
+        f"upper(coalesce({n}, '')), '[^A-Z0-9]+', ' ', 'g')), ' '), lambda w: w IN ({sx})))), ' ')"
+    )
+
+
 # Roles naming each side, as sources print them on judgments, satisfactions and other liens.
 DEBTOR_ROLES = ("debtor", "borrower", "defendant", "grantor")
 CREDITOR_ROLES = ("creditor", "lender", "plaintiff", "grantee")
@@ -139,13 +164,16 @@ holder AS (
     UNION
     SELECT judgment_uid, k, 'assignee' FROM jr_assignee),
 -- a shared debtor: an equi-join on the judgments' own debtor keys (judgments are few)
-jd AS (SELECT n.instrument_uid AS judgment_uid, n.k, j.recorded_on FROM jr_names n
-       JOIN jud j USING (instrument_uid) WHERE n.role = 'debtor'),
-sd AS (SELECT n.instrument_uid AS release_uid, n.k, s.recorded_on, s.raw FROM jr_names n
-       JOIN sat s USING (instrument_uid) WHERE n.role = 'debtor'),
+jd AS (SELECT n.instrument_uid AS judgment_uid, n.k, n.sfx, j.recorded_on, j.source_id
+       FROM jr_names n JOIN jud j USING (instrument_uid) WHERE n.role = 'debtor'),
+sd AS (SELECT n.instrument_uid AS release_uid, n.k, n.sfx, s.recorded_on, s.raw, s.source_id
+       FROM jr_names n JOIN sat s USING (instrument_uid) WHERE n.role = 'debtor'),
+-- one county's records; suffixes that differ (JR and SR) are two people
 pair AS (
     SELECT DISTINCT sd.release_uid, jd.judgment_uid, sd.raw
-    FROM jd JOIN sd ON sd.k = jd.k AND jd.recorded_on <= sd.recorded_on),
+    FROM jd JOIN sd ON sd.k = jd.k AND jd.recorded_on <= sd.recorded_on
+     AND sd.source_id IS NOT DISTINCT FROM jd.source_id
+     AND NOT (sd.sfx <> '' AND jd.sfx <> '' AND sd.sfx <> jd.sfx)),
 rk AS (SELECT instrument_uid AS release_uid, k FROM jr_names WHERE role = 'creditor'
        AND instrument_uid IN (SELECT release_uid FROM pair)),
 tie AS (
@@ -170,6 +198,7 @@ could_other AS (
             AND NOT regexp_matches(upper(coalesce(raw, '')), 'JUDG')) sd
     JOIN jr_names mb ON mb.k = sd.k AND mb.role = 'debtor'
     JOIN mtg m ON m.instrument_uid = mb.instrument_uid AND m.recorded_on <= sd.recorded_on
+     AND m.source_id IS NOT DISTINCT FROM sd.source_id
     JOIN jr_names ml ON ml.instrument_uid = m.instrument_uid AND ml.role = 'creditor'
     JOIN rk ON rk.release_uid = sd.release_uid AND rk.k = ml.k
     JOIN first_jud f ON f.release_uid = sd.release_uid
@@ -192,19 +221,52 @@ def resolve(
     pairs: Iterable[tuple[str, str, int]], paid: str = PAID_STATUS
 ) -> list[tuple[str, str, str | None, str, int, int]]:
     """Rows (judgment_uid, status, release_uid, basis, candidates, releases) from candidate
-    pairs (release_uid, judgment_uid, tie), resolved as release_links resolves mortgages."""
+    pairs (release_uid, judgment_uid, tie), resolved as release_links resolves mortgages.
+
+    The pairings that decide paid are taken over satisfactions with at least one tie of 3 or
+    less: one whose ties are all doubt or other_lien never closes a judgment, so it must not be
+    assumed to pay one either (that would force a creditor's satisfaction onto a second
+    judgment). It stays in the group: candidates, releases and the basis of an unpaid judgment
+    come from every pair."""
+    pairs = list(pairs)
+    strong = {r for r, _, t in pairs if t <= 3}
+    # groups (joined by pairs) holding a satisfaction with no tie of 3 or less: only there do
+    # the pairings over strong satisfactions differ from those over all, so only there are
+    # they run a second time
+    root: dict[str, str] = {}
+
+    def find(x: str) -> str:
+        while root.setdefault(x, x) != x:
+            root[x] = root[root[x]]
+            x = root[x]
+        return x
+
+    for rel, jud, _ in pairs:
+        root[find("r" + rel)] = find("j" + jud)
+    weak = {find("r" + rel) for rel, _, _ in pairs if rel not in strong}
+    full = release_links.resolve(pairs, BASIS)
+    again = [p for p in pairs if p[0] in strong and find("j" + p[1]) in weak]
+    decided = {row[0]: row for row in full if find("j" + row[0]) not in weak}
+    decided.update({row[0]: row for row in release_links.resolve(again, BASIS)} if again else {})
     out = []
-    for j, status, release, basis, n, r in release_links.resolve(pairs, BASIS):
-        if status == "released_parties":
-            status = paid
+    for j, status, release, basis, n, r in full:
+        if j in decided and decided[j][1] == "released_parties":
+            status, release, basis = paid, decided[j][2], decided[j][3]
         elif basis == "other_lien":
-            status = "unclear"
+            status, release = "unclear", None
+        else:
+            status, release = "one_of_n", None
         out.append((j, status, release, basis, n, r))
     return out
 
 
 def link(con: duckdb.DuckDBPyConnection, paid: str = PAID_STATUS) -> None:
     """Build jr_pair and jr_link from the jr_* input tables."""
+    for table, col, kind in (("jr_docs", "source_id", "VARCHAR"), ("jr_names", "sfx", "VARCHAR")):
+        have = {r[0] for r in con.execute(f"DESCRIBE {table}").fetchall()}
+        if col not in have:  # one unnamed source; names without suffixes
+            con.execute(f"ALTER TABLE {table} ADD COLUMN {col} {kind}")
+    con.execute("UPDATE jr_names SET sfx = '' WHERE sfx IS NULL")
     con.execute(CANDIDATES_SQL)
     rows = resolve(
         con.execute("SELECT release_uid, judgment_uid, tie FROM jr_pair ORDER BY ALL").fetchall(),
@@ -225,11 +287,14 @@ def build_inputs(
     judgments: str = "true",
 ) -> None:
     """The jr_* inputs from tables or views shaped like the lake's instrument(instrument_uid,
-    doc_type, doc_type_raw, recorded_on), instrument_party(instrument_uid, party_id, role),
-    party(party_id, raw_name) and instrument_ref(from_uid, to_uid, ref_type). judgments: a SQL
-    predicate on instrument_uid choosing the judgments to settle. Satisfactions and other liens are
-    read only when a debtor-side name is one of those judgments' debtors, so a whole state's
-    records stay a small join."""
+    doc_type, doc_type_raw, recorded_on[, source_id]), instrument_party(instrument_uid, party_id,
+    role), party(party_id, raw_name) and instrument_ref(from_uid, to_uid, ref_type). judgments:
+    a SQL predicate on instrument_uid choosing the judgments to settle. It picks debtor names
+    only: every recorded judgment naming one of those judgments' debtors is read as well (a
+    competitor for the same satisfactions), and so are satisfactions and other liens with such a
+    debtor-side name, so a whole state's records stay a small join."""
+    have = {r[0] for r in con.execute(f"DESCRIBE SELECT * FROM {inst}").fetchall()}  # noqa: S608
+    src = "source_id" if "source_id" in have else "NULL::VARCHAR"
     jt = ", ".join(f"'{x}'" for x in JUDGMENT_TYPES)
     dr = ", ".join(f"'{x}'" for x in DEBTOR_ROLES)
     cr = ", ".join(f"'{x}'" for x in CREDITOR_ROLES)
@@ -241,31 +306,50 @@ SELECT instrument_uid,
        CASE WHEN doc_type IN ({jt}) THEN 'JUDGMENT'
             WHEN doc_type = 'RELEASE' THEN 'RELEASE'
             WHEN doc_type IN ({op}) THEN 'PAPER' ELSE 'LIEN' END AS doc_type,
-       recorded_on, doc_type_raw AS raw
+       recorded_on, doc_type_raw AS raw, {src} AS source_id,
+       doc_type IN ({jt}) AND coalesce({judgments}, false) AS chosen
 FROM {inst}
-WHERE recorded_on IS NOT NULL
-  AND ((doc_type IN ({jt}) AND {judgments})
-       OR doc_type IN ('RELEASE', {ol}, {op}));
+WHERE recorded_on IS NOT NULL AND doc_type IN ({jt}, 'RELEASE', {ol}, {op});
 CREATE OR REPLACE TEMP TABLE jr_all_names AS
 SELECT DISTINCT ip.instrument_uid,
        CASE WHEN ip.role IN ({dr}) THEN 'debtor' ELSE 'creditor' END AS role,
-       name_key(p.raw_name) AS k
+       name_key(p.raw_name) AS k, {suffix_sql("p.raw_name")} AS sfx
 FROM {ip} ip JOIN {party} p USING (party_id)
 JOIN jr_docs d USING (instrument_uid)
 WHERE ip.role IN ({dr}, {cr}) AND name_words(name_key(p.raw_name)) >= 2;
--- the judgments' debtors; only documents naming one of them as debtor or borrower are kept
+-- the chosen judgments' debtors; only documents naming one of them as debtor are kept (other
+-- judgments too: they compete for the same satisfactions)
 CREATE OR REPLACE TEMP TABLE jr_keys AS
 SELECT DISTINCT n.k FROM jr_all_names n JOIN jr_docs d USING (instrument_uid)
-WHERE d.doc_type = 'JUDGMENT' AND n.role = 'debtor';
+WHERE d.chosen AND n.role = 'debtor';
+""")  # noqa: S608 - fixed role and type lists, and the caller's table names
+    # The co-debtors on those judgments and on satisfactions naming one of them, until none is
+    # new: a satisfaction naming a chosen debtor and a co-debtor may pay the co-debtor's
+    # judgment instead, so the filtered run reads the same groups as a run over every judgment.
+    while True:
+        con.execute("""
+CREATE OR REPLACE TEMP TABLE jr_new_keys AS
+SELECT DISTINCT n2.k FROM jr_all_names n1
+JOIN jr_docs d ON d.instrument_uid = n1.instrument_uid AND d.doc_type IN ('JUDGMENT', 'RELEASE')
+JOIN jr_all_names n2 ON n2.instrument_uid = n1.instrument_uid AND n2.role = 'debtor'
+WHERE n1.role = 'debtor' AND n1.k IN (SELECT k FROM jr_keys)
+  AND n2.k NOT IN (SELECT k FROM jr_keys)""")
+        row = con.execute("SELECT count(*) FROM jr_new_keys").fetchone()
+        if not row or not row[0]:
+            break
+        con.execute("INSERT INTO jr_keys SELECT k FROM jr_new_keys")
+    con.execute("DROP TABLE jr_new_keys")
+    con.execute(f"""
 CREATE OR REPLACE TEMP TABLE jr_names AS
 SELECT n.* FROM jr_all_names n
-WHERE n.instrument_uid IN (SELECT instrument_uid FROM jr_docs WHERE doc_type = 'JUDGMENT')
+WHERE n.instrument_uid IN (SELECT instrument_uid FROM jr_docs WHERE chosen)
    OR n.instrument_uid IN (SELECT a.instrument_uid FROM jr_all_names a
                            WHERE a.role = 'debtor' AND a.k IN (SELECT k FROM jr_keys));
 CREATE OR REPLACE TEMP TABLE jr_rel_all AS
 SELECT instrument_uid FROM jr_docs WHERE doc_type = 'RELEASE';
-DELETE FROM jr_docs WHERE doc_type <> 'JUDGMENT'
+DELETE FROM jr_docs WHERE NOT chosen
   AND instrument_uid NOT IN (SELECT instrument_uid FROM jr_names);
+ALTER TABLE jr_docs DROP COLUMN chosen;
 DROP TABLE jr_all_names;
 DROP TABLE jr_keys;
 CREATE OR REPLACE TEMP TABLE jr_ref AS
@@ -305,7 +389,8 @@ def inputs_from_lake(con: duckdb.DuckDBPyConnection, lake: str, sources: list[st
 
     con.execute(f"""
 CREATE OR REPLACE TEMP VIEW jr_v_inst AS
-SELECT source_id || ':' || instrument_uid AS instrument_uid, doc_type, doc_type_raw, recorded_on
+SELECT source_id || ':' || instrument_uid AS instrument_uid, doc_type, doc_type_raw, recorded_on,
+       source_id
 FROM {t("instrument")} WHERE superseded_at IS NULL;
 CREATE OR REPLACE TEMP VIEW jr_v_ip AS
 SELECT source_id || ':' || instrument_uid AS instrument_uid, source_id || ':' || party_id
@@ -322,27 +407,28 @@ FROM {t("instrument_ref")} WHERE superseded_at IS NULL;
 
 
 def for_records(
-    docs: list[tuple[str, str, Any, str | None]],
+    docs: list[tuple[str, str, Any, str | None]] | list[tuple[str, str, Any, str | None, str]],
     names: list[tuple[str, str, str]],
     assignees: list[tuple[str, str]],
     cited: list[tuple[str, str]],
 ) -> dict[str, tuple[str, str | None, str, int, int]]:
     """link() on one debtor's records, from printed names: docs as (uid, doc_type JUDGMENT,
-    RELEASE, LIEN (OTHER_LIENS) or PAPER (OTHER_PAPERS), recorded_on, raw wording); names as (uid,
+    RELEASE, LIEN (OTHER_LIENS) or PAPER (OTHER_PAPERS), recorded_on, raw wording[, source_id]:
+    without it every doc reads as one source); names as (uid,
     role debtor or creditor, raw name); assignees as (judgment uid, raw name); cited as (from
     uid, to uid) citations from satisfactions. Returns {judgment uid: (status, release_uid,
     basis, candidates, releases)}."""
     con = release_links.connect()
     con.execute(
         "CREATE TABLE jr_docs (instrument_uid VARCHAR, doc_type VARCHAR, recorded_on DATE, "
-        "raw VARCHAR)"
+        "raw VARCHAR, source_id VARCHAR)"
     )
     con.execute("CREATE TABLE raw_names (instrument_uid VARCHAR, role VARCHAR, n VARCHAR)")
     con.execute("CREATE TABLE raw_assignee (judgment_uid VARCHAR, n VARCHAR)")
     con.execute("CREATE TABLE jr_cited (from_uid VARCHAR, to_uid VARCHAR)")
-    rows = [d for d in docs if d[2] is not None]
+    rows = [(*d[:4], d[4] if len(d) > 4 else None) for d in docs if d[2] is not None]
     for table, data, marks in (
-        ("jr_docs", rows, 4),
+        ("jr_docs", rows, 5),
         ("raw_names", names, 3),
         ("raw_assignee", assignees, 2),
         ("jr_cited", cited, 2),
@@ -350,11 +436,12 @@ def for_records(
         if data:
             sql = f"INSERT INTO {table} VALUES ({', '.join('?' * marks)})"  # noqa: S608 - fixed names
             con.executemany(sql, data)
-    con.execute("""
-        CREATE TABLE jr_names AS SELECT DISTINCT instrument_uid, role, name_key(n) AS k
+    con.execute(f"""
+        CREATE TABLE jr_names AS SELECT DISTINCT instrument_uid, role, name_key(n) AS k,
+               {suffix_sql("n")} AS sfx
         FROM raw_names WHERE name_words(name_key(n)) >= 2;
         CREATE TABLE jr_assignee AS SELECT DISTINCT judgment_uid, name_key(n) AS k
-        FROM raw_assignee WHERE name_words(name_key(n)) >= 2;""")
+        FROM raw_assignee WHERE name_words(name_key(n)) >= 2;""")  # noqa: S608 - fixed SQL
     link(con)
     return {str(r[0]): (str(r[1]), r[2], str(r[3]), int(r[4]), int(r[5]))
             for r in con.execute("SELECT * FROM jr_link").fetchall()}  # fmt: skip

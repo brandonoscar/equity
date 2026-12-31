@@ -1,0 +1,54 @@
+source_id: ky.owensboro.city_delinquent_taxes
+state: KY
+county_fips: "21059"   # Daviess County (City of Owensboro)
+# City of Owensboro KY, 'City Delinquent Tax Notice': the city's own 2025 property tax bills not
+# paid, published under KRS 91.487 and re-issued through the year. The edition read, of July 31,
+# 2026, does not show payments made after 5 p.m. on August 3, 2026. Each bill prints its number,
+# owner of record on January 1, 2025, property location, tax, penalty with interest, and total.
+# This source reads the real property part: 381 bills, $338,065.35, as added from the file, which prints no
+# total; tax plus penalty equals the total on every row. The personal property part is in
+# ky.owensboro.city_delinquent_personal_property. These are the city's bills; the county's bills for the same
+# lots are other debts, in ky.dor.delinquent_tax_bills. The tax is a lien from the assessment
+# date, January 1 of the tax year (KRS 134.420), so that is the date. No parcel number is printed.
+# Debt kind: tax_delinquency.
+api: pdf
+pdf_engine: pdfminer
+url: https://owensboro.org/Documents/Departments/Finance/Delinquent%20Property%20Tax/Property_Tax_Delinquents_073126.pdf
+link_from:   # the file's name carries the edition's day
+  page: https://owensboro.org/departments/finance/delinquent_property_tax.php
+  pattern: "Documents/Departments/Finance/Delinquent Property Tax/[^\"?]*\\.pdf"
+header: (every line)
+pdf_blocks:
+  start: '^\s*[0-9]{8}'
+  drop: 'Bill No\.'
+  carry:
+    section: '^\s*Delinquent (?:(Real Property)|Personal Property) Taxes'
+  run_sep: '|'
+  line_sep: ' // '
+  fields:
+    bill: '^([0-9]{8})\|'
+    owner: '^[0-9]{8}\|([^|]+?) *\|'
+    location: '^[0-9]{8}\|[^|]+\| *([^|]+?) *\|[0-9,.]+\|[0-9,.]+\|[0-9,.]+ *$'
+    tax: '\| *([0-9,]+\.[0-9]{2})\|[0-9,.]+\|[0-9,.]+ *$'
+    penalty: '\| *([0-9,]+\.[0-9]{2})\|[0-9,.]+ *$'
+    amount_due: '\| *([0-9,]+\.[0-9]{2}) *$'
+  require: [bill, owner, tax, amount_due, section]
+listed_on: tax_date
+list_date: "2025-01-01"
+date_field: tax_date
+uid: bill
+number: bill
+doc_type: TAX_LIEN_STATE
+doc_type_raw: City of Owensboro KY 2025 delinquent real property tax bill
+amount: amount_due
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: City of Owensboro (delinquent property tax), person_names: false}
+property_address: {line1: location, city_const: Owensboro, state_const: KY}
+extra_pii: [owner, location]
+terms:
+  url: https://owensboro.org/departments/finance/delinquent_property_tax.php
+  summary: "City of Owensboro KY finance department's published list of unpaid 2025 city taxes, a free PDF linked from the city's page; no login, CAPTCHA or fee; neither the page nor the file states a limit on reuse or automated reading. robots.txt does not bar the page or the file."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

@@ -1,0 +1,47 @@
+source_id: pa.westmoreland.tax_claims_2023
+state: PA
+county_fips: "42129"   # Westmoreland County (Greensburg)
+# Westmoreland County PA Tax Claim Bureau balances for seven municipalities, as the county GIS
+# office joined them to its parcels: Allegheny Township, Arnold, East Vandergrift, Lower Burrell,
+# New Kensington, Vandergrift and West Leechburg. Each layer holds every parcel; only those with a
+# claim balance are read (306 rows, 298 claims, $2,944,178.38 on 2026-12-28), with the owner,
+# mailing address, balance and stage: U (upset sale) or J (judicial sale). HISTORY, not a live
+# balance: every row is as of March 8, 2023 (CURRENT_MO, _DAY, _YEAR), which is the row date, so a
+# claim paid or sold since is still here. A claim is a first lien on the land under the Real
+# Estate Tax Sale Law (72 P.S. 5860.301), not a judgment. A lot drawn as several shapes repeats
+# its claim; one is kept. PARCELID is the county's map number. Debt kind: tax_delinquency.
+api: arcgis
+layer_urls:
+  - https://services.arcgis.com/ovPvGwAAJ4YassIM/arcgis/rest/services/Allegheny_tax_del_WFL1/FeatureServer/2
+  - https://services.arcgis.com/ovPvGwAAJ4YassIM/arcgis/rest/services/Arnold_tax_del_WFL1/FeatureServer/3
+  - https://services.arcgis.com/ovPvGwAAJ4YassIM/arcgis/rest/services/East_Vandergrift_tax_del_WFL1/FeatureServer/3
+  - https://services.arcgis.com/ovPvGwAAJ4YassIM/arcgis/rest/services/Lower_Burrell_Tax_Del_WFL1/FeatureServer/2
+  - https://services.arcgis.com/ovPvGwAAJ4YassIM/arcgis/rest/services/New_Kensington_Tax_Del_WFL1/FeatureServer/2
+  - https://services.arcgis.com/ovPvGwAAJ4YassIM/arcgis/rest/services/Vandergrift_Tax_Deliquency_WFL1/FeatureServer/2
+  - https://services.arcgis.com/ovPvGwAAJ4YassIM/arcgis/rest/services/West_Leechburg_Tax_Del_WFL1/FeatureServer/3
+where: "CLAIM_BALANCE > 0"
+single_partition: true
+order_by: [PARCELID]
+select: [PARCELID, NAME_1, ADDRESS1, ADDRESS2, CITY, STATE, ZIP_CODE, FULL_ADDRESS, TAX_YEAR,
+         BAL_DUE___FACE, BAL_DUE___PENALTY, BAL_DUE___INTEREST, BAL_DUE___COSTS, CLAIM_BALANCE,
+         CONTROL_NO, CLAIM_STATUS]
+listed_on: listed_on
+list_date: 2023-03-08
+date_field: listed_on
+uid: PARCELID
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Westmoreland County PA delinquent tax claim (March 2023)
+amount: CLAIM_BALANCE
+parties:
+  - role: debtor
+    name: NAME_1
+    address: {line1: ADDRESS1, city: CITY, state: STATE, zip: ZIP_CODE}
+  - {role: creditor, const: Westmoreland County Tax Claim Bureau, person_names: false}
+parcel: {kind: pin, field: PARCELID, county_fips: "42129"}
+extra_pii: [ADDRESS2, FULL_ADDRESS]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8d53636225bf48dc9d2aac10e1e478ab
+  summary: "Westmoreland County, PA's ArcGIS Online organization (WCPAGIS; item owner JillianCaswell), public hosted feature services, no login, token or fee. The items' licenseInfo, accessInformation and description are empty (read 2026-12-28). services.arcgis.com/robots.txt answers HTTP 403 for every non-service path (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

@@ -1,0 +1,89 @@
+{
+ "rows": [
+  {
+   "case_number": "22 CV 004678",
+   "date_of_activity": "2026-11-04",
+   "defendant": "TESTOWNER BB38D9",
+   "plaintiff": "TESTOWNER 64A94E",
+   "sp_balance": "20316.2"
+  },
+  {
+   "case_number": "23 CV 002311",
+   "date_of_activity": "2026-11-04",
+   "defendant": "TESTOWNER EE1828",
+   "plaintiff": "TESTOWNER 224128",
+   "sp_balance": "41699.03"
+  },
+  {
+   "case_number": "23 CV 007187",
+   "date_of_activity": "2026-11-04",
+   "defendant": "TESTOWNER 355104",
+   "plaintiff": "TESTOWNER B13B50 LLC",
+   "sp_balance": "52857.18"
+  },
+  {
+   "case_number": "24 CV 008011",
+   "date_of_activity": "2026-11-04",
+   "defendant": "TESTOWNER A25DAE LLC",
+   "plaintiff": "TESTOWNER EFE0E2 LLC",
+   "sp_balance": "112066.57"
+  },
+  {
+   "case_number": "25 CV 002082",
+   "date_of_activity": "2026-11-04",
+   "defendant": "TESTOWNER 286050",
+   "plaintiff": "TESTOWNER B7240D",
+   "sp_balance": "37740.59"
+  },
+  {
+   "case_number": "25 CV 002584",
+   "date_of_activity": "2026-11-04",
+   "defendant": "TESTOWNER BDCF97",
+   "plaintiff": "TESTOWNER 23106B LLC",
+   "sp_balance": "44788.56"
+  },
+  {
+   "case_number": "23 CV 002965",
+   "date_of_activity": "2026-11-02",
+   "defendant": "TESTOWNER 77A72F",
+   "plaintiff": "TESTOWNER B5BB7A LLC",
+   "sp_balance": "51171.62"
+  },
+  {
+   "case_number": "25 CV 002324",
+   "date_of_activity": "2026-11-02",
+   "defendant": "TESTOWNER 8CA8F5",
+   "plaintiff": "TESTOWNER B7240D",
+   "sp_balance": "50091.52"
+  },
+  {
+   "case_number": "23 CV 003045",
+   "date_of_activity": "2026-10-30",
+   "defendant": "TESTOWNER CF522B",
+   "plaintiff": "TESTOWNER B13B50 LLC",
+   "sp_balance": "21621.81"
+  },
+  {
+   "case_number": "23 CV 003328",
+   "date_of_activity": "2026-10-30",
+   "defendant": "TESTOWNER 52EFCA",
+   "plaintiff": "TESTOWNER 9E8392",
+   "sp_balance": "23528.21"
+  },
+  {
+   "case_number": "23 CV 005017",
+   "date_of_activity": "2026-10-30",
+   "defendant": "TESTOWNER 40B885",
+   "plaintiff": "TESTOWNER 592B42",
+   "sp_balance": "15454.52"
+  },
+  {
+   "case_number": "23 CV 008624",
+   "date_of_activity": "2026-10-30",
+   "defendant": "TESTOWNER F3F85A",
+   "plaintiff": "TESTOWNER 52D63A",
+   "sp_balance": "13266.63"
+  }
+ ],
+ "url": "https://clerk.franklincountyohio.gov/files/assets/clerkofcourt/v/1/documents/public-financial-records/excesssalesproceeds.xlsx"
+}
