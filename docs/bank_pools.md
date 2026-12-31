@@ -78,10 +78,11 @@ with the instrument, its parties and the book/page. `pools` reads a source that 
 - The holder is the creditor as recorded (`holder` says so). An assignment recorded as a
   separate document is not linked.
 - No release is linked to its judgment and almost no amount is printed, so every one is
-  `cant_tell` with no amount. `cant_tell_recorded` counts them.
+  `cant_tell` with no amount (or `with_others` when another creditor is named on it).
+  `cant_tell_recorded` counts them. An entry with any filing row of a left-out kind is left out.
 - A release recorded after the judgment between a debtor and a name of the same creditor is
-  counted in `cant_tell_release_seen` (`release_same_parties` per judgment). It may be the
-  judgment's release, or a deed of trust's: it is never read as paid.
+  counted in `cant_tell_release_seen` (`release_same_parties` per judgment). Both dates must be
+  printed. It may be the judgment's release, or a deed of trust's: it is never read as paid.
 - The same judgment recorded twice in one county counts twice: nothing links the two entries.
 
 ## What it does not cover

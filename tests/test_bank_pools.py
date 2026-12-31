@@ -367,9 +367,10 @@ def _index(lake: Path, judgments: list[tuple[str, str, str, str, date]],
         ins.append({"instrument_uid": u, "doc_type": "COURT_ORDER", "recorded_on": filed,
                     "principal_amount": None})  # fmt: skip
         ip += [
-            {"instrument_uid": u, "party_id": pid(creditor, True), "role": "creditor"},
-            {"instrument_uid": u, "party_id": pid(debtor, False), "role": "debtor"},
-        ]
+            {"instrument_uid": u, "party_id": pid(c, True), "role": "creditor"}
+            for c in creditor.split("|")
+        ]  # several creditors: 'A|B'
+        ip.append({"instrument_uid": u, "party_id": pid(debtor, False), "role": "debtor"})
     for uid, names, on in releases:
         u = f"{INDEX}:{uid}"
         ins.append({"instrument_uid": u, "doc_type": "RELEASE", "recorded_on": on,
@@ -430,3 +431,40 @@ def test_held_matches_a_recorded_judgment_by_book_and_page(tmp_path: Path) -> No
     banks, rows = _run(lake, held=bp.Held.read(path))
     z = _bank(banks, "FDIC 1")
     assert z["held_already"] == 1 and z["cant_tell"] == 1 and rows[0]["docket"] == "11/101"
+
+
+def test_a_release_by_another_creditor_does_not_flag_this_bank(tmp_path: Path) -> None:
+    lake = tmp_path / "lake"
+    _index(lake, [("101", "ZORVAN BANK NA|TELLMAR STATE BANK", "TESTOWNER ONE", "unclear",
+                   date(2018, 3, 1))],
+           releases=[("201", ["TELLMAR STATE BANK", "TESTOWNER ONE"],
+                      date(2020, 1, 1))])  # fmt: skip
+    _, rows = _run(lake)
+    z = next(r for r in rows if r["holder_printed"].startswith("ZORVAN"))
+    assert z["status"] == "with_others" and not z["release_same_parties"]
+
+
+def test_a_debtor_listed_as_creditor_too_is_not_another_creditor(tmp_path: Path) -> None:
+    lake = tmp_path / "lake"
+    _index(lake, [("101", "ZORVAN BANK NA|TESTOWNER ONE", "TESTOWNER ONE", "unclear",
+                   date(2018, 3, 1))])  # fmt: skip
+    _, rows = _run(lake)
+    assert [(r["status"], r["holder_printed"][:6]) for r in rows] == [("cant_tell", "ZORVAN")]
+
+
+def test_a_book_page_is_not_a_new_york_year() -> None:
+    assert bp._forms("12/2019", "WV") == {"12-2019"}
+    assert bp._forms("12/2019", "NY") == {"12-2019", "12-19"}
+    held = bp.Held({("WV", "TESTCO", k) for k in bp._forms("12/19", "WV")})
+    assert held.has("WV", "TESTCO", "12/19") and not held.has("WV", "TESTCO", "12/2019")
+
+
+def test_a_book_page_printed_with_spaces_is_one_key(tmp_path: Path) -> None:
+    path = tmp_path / "held.csv"
+    path.write_text("state,county,docket\nWV,Testco,10 / 100\n", encoding="utf-8")
+    held = bp.Held.read(path)
+    assert held.has("WV", "TESTCO", "10/100") and not held.has("WV", "TESTCO", "100")
+
+
+def test_fetch_reads_the_recorder_tables() -> None:
+    assert {"judgment_lien_filing", "instrument", "instrument_party", "party"} <= set(bp.NEED)

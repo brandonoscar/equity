@@ -100,6 +100,10 @@ NEED = {
     "judgment_obligor": ("judgment_uid", "party_id"),
     "claim_holder": ("claim_uid", "claim_kind", "holder_party_id"),
     "case_party": ("case_uid", "party_id", "role"),
+    # A county recorder's judgment index (West Virginia's county clerks).
+    "judgment_lien_filing": ("instrument_uid", "filed_on", "judgment_class", "index_reference"),
+    "instrument": ("instrument_uid", "doc_type", "recorded_on", "principal_amount"),
+    "instrument_party": ("instrument_uid", "party_id", "role"),
 }  # fmt: skip
 _MONEY = ("money", "default", "consent", "deficiency")
 
@@ -189,7 +193,7 @@ class Recorded:
 
 def _recorded_claims(
     con: duckdb.DuckDBPyConnection, read: Read, index: str
-) -> tuple[list[_Row], dict[str, Recorded]]:
+) -> tuple[list[_Row], dict[tuple[str, str], Recorded]]:
     """A county recorder's judgment index (West Virginia's county clerks): each recorded money
     judgment as one row, its holder the creditor as recorded, its debtors as recorded. The index
     links no release to its judgment, so none is ever read as ended; a release recorded later
@@ -208,8 +212,8 @@ def _recorded_claims(
     rows = con.execute(f"""
         WITH j AS (SELECT instrument_uid, min(filed_on) AS filed_on,
                           max(judgment_class) AS kind, max(index_reference) AS ref
-                   FROM {jl} WHERE judgment_class IS NULL OR judgment_class IN ({kinds})
-                   GROUP BY 1),
+                   FROM {jl} GROUP BY 1
+                   HAVING bool_and(judgment_class IS NULL OR judgment_class IN ({kinds}))),
         who AS (SELECT ip.instrument_uid, ip.role, p.raw_name, p.party_kind = 'org' AS org
                 FROM _ip ip JOIN _p p USING (party_id) WHERE trim(p.raw_name) <> '')
         SELECT j.instrument_uid, j.filed_on, j.kind, j.ref, max(i.principal_amount),
@@ -228,24 +232,26 @@ def _recorded_claims(
         for n in names:
             releases[clean(n)].append((on, groups))
     out: list[_Row] = []
-    seen: dict[str, Recorded] = {}
+    seen: dict[tuple[str, str], Recorded] = {}
     for uid, filed, kind, ref, amount, creditors, owed in rows:
         debtors = tuple((clean(n), bool(org)) for n, org in owed or ())
+        owing = {_flat(n) for n, _ in debtors}
+        creditors = [c for c in creditors or () if _flat(clean(c)) not in owing]
         if not creditors or not debtors:
             continue
         groups = {_group(c) for c in creditors}
         m = _BOOK_PAGE.match(ref or "")
         for raw in creditors:
-            if _flat(clean(raw)) in {_flat(n) for n, _ in debtors}:
-                continue
             g = _group(raw)
-            released = any(g in gs and (filed is None or on is None or on >= filed)
-                           for n, _ in debtors for on, gs in releases.get(n, ()))  # fmt: skip
+            # A release counts only when both dates are printed and it is not before.
+            released = filed is not None and any(
+                g in gs and on is not None and on >= filed
+                for n, _ in debtors for on, gs in releases.get(n, ()))  # fmt: skip
             out.append(_Row(uid, filed, amount or None, Decimal(0), False, False,
                             "RECORDED JUDGMENT", raw, debtors, len(groups) > 1))  # fmt: skip
-            seen[uid] = Recorded(f"{m[1]}/{m[2]}" if m else "", kind or "not printed",
-                                 seen[uid].release_seen or released if uid in seen
-                                 else released)  # fmt: skip
+            was = seen.get((uid, g))
+            seen[(uid, g)] = Recorded(f"{m[1]}/{m[2]}" if m else "", kind or "not printed",
+                                      released or bool(was and was.release_seen))  # fmt: skip
     return out, seen
 
 
@@ -302,26 +308,31 @@ class Held:
         keys = set()
         for r in rows:
             state, county = r["state"].strip().upper(), _county(r["county"])
-            for d in re.split(r"\s+/\s+|;", r.get("docket") or ""):
-                keys |= {(state, county, k) for k in _forms(d)}
+            cell = _SPACED_BOOK_PAGE.sub(r"\1/\2", r.get("docket") or "")
+            for d in re.split(r"\s+/\s+|;", cell):
+                keys |= {(state, county, k) for k in _forms(d, state)}
         return cls(keys)
 
     def has(self, state: str, county: str, docket: str) -> bool:
         """Held in that county; for a court with no county here, held anywhere in the state (a
         held judgment is left out, never a judgment someone else holds counted)."""
-        keys = _forms(docket)
+        keys = _forms(docket, state)
         if county:
             return any((state, _county(county), k) in self.keys for k in keys)
         return any(s == state and k in keys for s, _, k in self.keys)
 
 
-def _forms(docket: str) -> set[str]:
-    """The keys one printed docket matches: itself, and a New York index number's year in two
-    digits as well as four (12345/2024 is 12345-24)."""
+# '12 / 345' alone is one book/page; '2019-CV-1 / 2019-CV-2' is two dockets.
+_SPACED_BOOK_PAGE = re.compile(r"(?<![\w-])(\d+)\s*/\s*(\d+)(?![\w-])")
+
+
+def _forms(docket: str, state: str = "") -> set[str]:
+    """The keys one printed docket matches: itself, and in New York an index number's year in
+    two digits as well as four (12345/2024 is 12345-24). Elsewhere 12/2019 is a book/page."""
     key = _bare(docket_key(docket))
     if not key:
         return set()
-    if m := re.fullmatch(r"(\d+)-(19|20)(\d\d)", key):
+    if state == "NY" and (m := re.fullmatch(r"(\d+)-(19|20)(\d\d)", key)):
         return {key, f"{m.group(1)}-{int(m.group(3))}"}
     return {key}
 
@@ -433,7 +444,7 @@ def judgments(
     out: list[Found] = []
     for src in sources:
         have = tables.get(src, set())
-        recorded: dict[str, Recorded] = {}
+        recorded: dict[tuple[str, str], Recorded] = {}
         if "judgment" in have:
             holders = "claim_holder" in have
             rows = _claims(con, read, src) if holders else _plaintiff_claims(con, read, src)
@@ -456,13 +467,21 @@ def judgments(
             raws = sorted({r.creditor for c in by_case.values() for r in c})
             bank = named[raws[0]]
             assert bank is not None
-            mine = [j for c in by_case.values() for j in _in_case(c, county.restates)]
-            if county.writ_dockets:
-                mine = _without_writs(mine, _dockets(by_case), dockets)
-            for j in _same_debt(mine):
+            if recorded:  # each recorded instrument is its own judgment: nothing links two
+                found_here = [_Judgment(c) for c in by_case.values()]
+            else:
+                mine = [j for c in by_case.values() for j in _in_case(c, county.restates)]
+                if county.writ_dockets:
+                    mine = _without_writs(mine, _dockets(by_case), dockets)
+                found_here = _same_debt(mine)
+            for j in found_here:
                 own = Counter(creditor_name(r.creditor) for r in j.rows)
                 printed = sorted(own, key=lambda n: (-own[n], n))[0]
-                rec = recorded.get(j.rows[0].case)
+                rec = recorded.get((j.rows[0].case, _group(j.rows[0].creditor)))
+                if rec and not rec.release_seen:
+                    others = (recorded.get((r.case, _group(r.creditor))) for r in j.rows)
+                    if any(o and o.release_seen for o in others):
+                        rec = Recorded(rec.book_page, rec.kind, True)
                 out.append(Found(bank, src, state, place_, printed, not holders and not rec, j,
                                  prints_endings, recorded=rec))  # fmt: skip
     return _across_sources(out)
