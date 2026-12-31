@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "account_number": "110-05246-01",
+   "amount_due": "759.94",
+   "file": "2026-07-22",
+   "parcel_number": "010-016-016"
+  },
+  {
+   "account_number": "110-06136-00",
+   "amount_due": "1,175.95",
+   "file": "2026-07-22",
+   "parcel_number": "010-030-031"
+  },
+  {
+   "account_number": "110-06248-03",
+   "amount_due": "1,043.59",
+   "file": "2026-07-22",
+   "parcel_number": "010-018-009"
+  },
+  {
+   "account_number": "110-12130-00",
+   "amount_due": "1,023.59",
+   "file": "2026-07-22",
+   "parcel_number": "010-019-045"
+  },
+  {
+   "account_number": "210-00013-02",
+   "amount_due": "1,158.69",
+   "file": "2026-07-22",
+   "parcel_number": "054-008-009"
+  },
+  {
+   "account_number": "210-00021-00",
+   "amount_due": "1,023.59",
+   "file": "2026-07-22",
+   "parcel_number": "054-013-048"
+  },
+  {
+   "account_number": "210-03939-01",
+   "amount_due": "1,224.20",
+   "file": "2026-07-22",
+   "parcel_number": "054-014-015"
+  },
+  {
+   "account_number": "210-06837-00",
+   "amount_due": "1,023.59",
+   "file": "2026-07-22",
+   "parcel_number": "054-013-051"
+  }
+ ],
+ "url": "https://www.ccwd.org/files/fdc8edf3b/2026.07.22+Agenda+Package.pdf"
+}

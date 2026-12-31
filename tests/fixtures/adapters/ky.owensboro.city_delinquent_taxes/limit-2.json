@@ -1,0 +1,23 @@
+{
+ "rows": [
+  {
+   "amount_due": "257.26",
+   "bill": "25035373",
+   "location": "TESTOWNER BA2EF1",
+   "owner": "TESTOWNER AB7BF6 LLC",
+   "penalty": "32.58",
+   "section": "Real Property",
+   "tax": "224.68"
+  },
+  {
+   "amount_due": "1,731.79",
+   "bill": "25075993",
+   "location": "TESTOWNER EEAE84",
+   "owner": "TESTOWNER 350725",
+   "penalty": "219.31",
+   "section": "Real Property",
+   "tax": "1,512.48"
+  }
+ ],
+ "url": "https://owensboro.org/Documents/Departments/Finance/Delinquent%20Property%20Tax/Property_Tax_Delinquents_073126.pdf?t=202608050838110"
+}

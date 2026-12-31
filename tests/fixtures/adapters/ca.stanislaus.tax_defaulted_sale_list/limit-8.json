@@ -1,0 +1,77 @@
+{
+ "rows": [
+  {
+   "amount": "3,943.32",
+   "apn": "005-042-039-000",
+   "assessee": "TESTOWNER D1188B",
+   "default_number": "200000031",
+   "file": "2026-02-24",
+   "sale_list": "LIST OF PROPERTIES FOR DELINQUENT TAX SALE",
+   "situs": "TESTOWNER 548CBC"
+  },
+  {
+   "amount": "70,593.51",
+   "apn": "006-006-043-000",
+   "assessee": "TESTOWNER C7676F",
+   "default_number": "180000104",
+   "file": "2026-02-24",
+   "sale_list": "LIST OF PROPERTIES FOR DELINQUENT TAX SALE",
+   "situs": "TESTOWNER B03A24"
+  },
+  {
+   "amount": "7,484.46",
+   "apn": "008-036-007-000",
+   "assessee": "TESTOWNER 2F8396",
+   "default_number": "200000069",
+   "file": "2026-02-24",
+   "sale_list": "LIST OF PROPERTIES FOR DELINQUENT TAX SALE",
+   "situs": "TESTOWNER E2083F"
+  },
+  {
+   "amount": "53,636.90",
+   "apn": "015-001-032-000",
+   "assessee": "TESTOWNER 892F48",
+   "default_number": "190002515",
+   "file": "2026-02-24",
+   "sale_list": "LIST OF PROPERTIES FOR DELINQUENT TAX SALE",
+   "situs": "TESTOWNER 57A0BB"
+  },
+  {
+   "amount": "32,078.71",
+   "apn": "017-020-034-000",
+   "assessee": "TESTOWNER 46C01C",
+   "default_number": "180000223",
+   "file": "2026-02-24",
+   "sale_list": "LIST OF PROPERTIES FOR DELINQUENT TAX SALE",
+   "situs": "TESTOWNER 2FEC83"
+  },
+  {
+   "amount": "10,057.32",
+   "apn": "018-070-039-000",
+   "assessee": "TESTOWNER 3444D5",
+   "default_number": "180000272",
+   "file": "2026-02-24",
+   "sale_list": "LIST OF PROPERTIES FOR DELINQUENT TAX SALE",
+   "situs": "TESTOWNER 70DBFF"
+  },
+  {
+   "amount": "111,796.07",
+   "apn": "021-089-043-000",
+   "assessee": "TESTOWNER 2A3F92",
+   "default_number": "190000253",
+   "file": "2026-02-24",
+   "sale_list": "LIST OF PROPERTIES FOR DELINQUENT TAX SALE",
+   "situs": "TESTOWNER 1CD9A6"
+  },
+  {
+   "amount": "56,158.42",
+   "apn": "022-034-010-000",
+   "assessee": "TESTOWNER 2ACA6B",
+   "default_number": "200000287",
+   "file": "2026-02-24",
+   "sale_list": "LIST OF PROPERTIES FOR DELINQUENT TAX SALE",
+   "situs": "TESTOWNER 57DA41"
+  }
+ ],
+ "url": "https://www.stancounty.com/bos/agenda/2026/20260224/DIS01.pdf"
+}

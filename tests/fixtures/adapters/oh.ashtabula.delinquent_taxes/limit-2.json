@@ -1,0 +1,21 @@
+{
+ "rows": [
+  {
+   "amount_due": "184.23",
+   "contract": "",
+   "list_name": "Tax List",
+   "other_name": "",
+   "owner": "TESTOWNER D8C889 LLC",
+   "parcel": "01-032-00-080-00"
+  },
+  {
+   "amount_due": "55.84",
+   "contract": "",
+   "list_name": "Tax List",
+   "other_name": "",
+   "owner": "TESTOWNER D8C889 LLC",
+   "parcel": "01-032-00-081-00"
+  }
+ ],
+ "url": "https://auditor.ashtabulacounty.gov/DNN/Portals/0/Delinquent%20Lists/PROOF-%20Del%20Tax%20List%2010.02.25.pdf"
+}
