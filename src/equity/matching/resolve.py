@@ -1886,15 +1886,14 @@ def match(
     decisions = " ".join(f"WHEN '{r}' THEN '{d}'" for r, d, _ in RULES)
     evidence = " ".join(f"WHEN '{r}' THEN '{k}'" for k, rules in EVIDENCE_KIND.items()
                         for r in rules)  # fmt: skip
-    variant_rank = ("CASE WHEN name_variant IS NULL THEN 0 WHEN name_variant = 'alias' THEN 1 "
-                    "WHEN name_variant = 'joint' THEN 2 ELSE 3 END")  # fmt: skip
+    variant_rank = "CASE WHEN name_variant IN ('trust', 'estate') THEN 1 ELSE 0 END"
     timed(
         "decide",
         f"""
         -- One rule can link a pair through two names (the owners' whole name and a trust's
-        -- settlor, a debtor's own name and its alias): the whole name wins, then an alias,
-        -- a joint name, a trust or estate, the owner's side first, then the key's letters,
-        -- so the pick never depends on the order rows arrive in.
+        -- settlor, a debtor's own name and its alias): a trust's or an estate's name, which
+        -- reaches review only, loses (the owner's side counts first); otherwise the first key
+        -- in name order wins, so the pick never depends on the order rows arrive in.
         CREATE TEMP TABLE tie_pref AS
         WITH t AS (
             SELECT DISTINCT debtor_party_id, instrument_uid, owner_party_id, parcel_uid, key
