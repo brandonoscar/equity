@@ -258,13 +258,14 @@ def test_a_stop_at_any_line_of_a_build_leaves_no_half_part(
                     raise SystemExit(143)
             return trace
 
+        before = sys.gettrace()  # the coverage report's, which counts the tests after this one
         sys.settrace(trace)
         try:
             lake.build("test.tiny", raw_dir=root / "raw")
         except SystemExit:
             pass
         finally:
-            sys.settrace(None)
+            sys.settrace(before)
         return root / "lake" / "test.tiny"
 
     def rows(out: Path) -> dict[str, int]:
