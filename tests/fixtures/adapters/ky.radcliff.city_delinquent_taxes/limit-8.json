@@ -1,0 +1,45 @@
+{
+ "rows": [
+  {
+   "amount_due": "780.44",
+   "owner": "TESTOWNER 965665 LLC",
+   "property_address": "8469 TEST ST"
+  },
+  {
+   "amount_due": "106.13",
+   "owner": "TESTOWNER 01B5F2",
+   "property_address": "4810 TEST ST"
+  },
+  {
+   "amount_due": "340.49",
+   "owner": "TESTOWNER F61786",
+   "property_address": "8599 TEST ST"
+  },
+  {
+   "amount_due": "86.14",
+   "owner": "TESTOWNER 77EF18",
+   "property_address": "5134 TEST ST"
+  },
+  {
+   "amount_due": "86.58",
+   "owner": "TESTOWNER 492E92",
+   "property_address": "2922 TEST ST"
+  },
+  {
+   "amount_due": "217.90",
+   "owner": "TESTOWNER 72202F",
+   "property_address": "2211 TEST ST"
+  },
+  {
+   "amount_due": "132.16",
+   "owner": "TESTOWNER 8C81CD",
+   "property_address": "8545 TEST ST"
+  },
+  {
+   "amount_due": "601.45",
+   "owner": "TESTOWNER C26B62",
+   "property_address": "2446 TEST ST"
+  }
+ ],
+ "url": "https://radcliff.org/wp-content/uploads/2026/07/2026-Deliquent-Taxes.pdf"
+}

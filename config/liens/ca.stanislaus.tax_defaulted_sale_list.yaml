@@ -1,0 +1,53 @@
+source_id: ca.stanislaus.tax_defaulted_sale_list
+state: CA
+county_fips: "06099"   # Stanislaus County
+# Stanislaus County Treasurer-Tax Collector: parcels five years or more behind on property tax, as the
+# Board of Supervisors approved them for the May 2026 online tax sale (Resolution 2026-0080, February
+# 24, 2026, the date used here). Attachment A: 74 parcels to be sold, $3,181,679.62; attachment B: 105
+# parcels kept out of the sale, $2,032,890.03 (10 owned by government, 91 under a bankruptcy stay, 4
+# under Rev. & Tax. Code 3692(a)); both totals as printed (2026-12-28). doc_type_raw says which: a kept
+# out parcel still owes its tax. The amount is what was due with fees, not the minimum bid.
+# A redemption or the sale itself (May 18 to 20, 2026) is not marked. A new list for each sale, at a new
+# address. Debt kind: tax_delinquency.
+api: pdf
+pdf_engine: pdfminer
+url: https://www.stancounty.com/bos/agenda/2026/20260224/DIS01.pdf
+files:
+  "2026-02-24": https://www.stancounty.com/bos/agenda/2026/20260224/DIS01.pdf
+pdf_pages:
+  "2026-02-24": [9, 14]
+header: (every line)
+pdf_blocks:
+  start: '^\s*[0-9]{1,3}[\s|]*[0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3}'
+  run_sep: " | "
+  line_sep: " // "
+  carry:
+    sale_list: '(LIST OF PROPERTIES (?:FOR|EXEMPTED FROM) DELINQUENT TAX SALE)'
+  fields:
+    apn: '^\s*[0-9]{1,3}[\s|]+([0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3})'
+    assessee: '^\s*[0-9]{1,3}[\s|]+[0-9-]{15}\s*\|\s*([^|]*?)\s*\|'
+    situs: '^\s*[0-9]{1,3}[\s|]+[0-9-]{15}\s*\|[^|]*\|\s*([^|]*?)\s*\|\s*[0-9]{9}'
+    default_number: '\|\s*([0-9]{9})\s*\|'
+    amount: '[0-9]{4}/[0-9]{4}[\s|]*\$[\s|]*([0-9,]+\.[0-9]{2})'
+  require: [apn, assessee, default_number, amount]
+listed_on: list_on
+list_date: 2026-02-24
+date_field: list_on
+uid: [default_number, apn, list_on]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: {field: sale_list}
+amount: amount
+parties:
+  - {role: debtor, name: assessee}
+  - {role: creditor, const: Stanislaus County Treasurer-Tax Collector, person_names: false}
+parcel: {kind: pin, field: apn, county_fips: "06099"}
+tax_sale_events:
+  - {stage: delinquent, date: listed, amount: amount}
+append_polls: true   # one list a sale: earlier ones are kept
+extra_pii: [situs]
+terms:
+  url: https://www.stancounty.com/
+  summary: "Stanislaus County CA board agenda item, a free PDF on the county's site, no login, CAPTCHA or fee; no reuse limit stated in the file. www.stancounty.com/robots.txt does not disallow the path."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

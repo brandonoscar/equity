@@ -1,0 +1,101 @@
+{
+ "rows": [
+  {
+   "claim_balance": "$623.46",
+   "control_number": "911466",
+   "map_number": "52 425 845 001",
+   "owner": "TESTOWNER 0672CC",
+   "printed_on": "12-09-2026",
+   "property_description": "TESTOWNER D2DA68"
+  },
+  {
+   "claim_balance": "$12,499.95",
+   "control_number": "17560",
+   "map_number": "52 425 213",
+   "owner": "TESTOWNER 9B7994",
+   "printed_on": "12-09-2026",
+   "property_description": "TESTOWNER 2D0F40"
+  },
+  {
+   "claim_balance": "$9,686.71",
+   "control_number": "28900",
+   "map_number": "52 427 031",
+   "owner": "TESTOWNER 38392B",
+   "printed_on": "12-09-2026",
+   "property_description": "TESTOWNER 5A1286"
+  },
+  {
+   "claim_balance": "$2,397.71",
+   "control_number": "21150",
+   "map_number": "52 427 296",
+   "owner": "TESTOWNER 7178AD",
+   "printed_on": "12-09-2026",
+   "property_description": "TESTOWNER 5D1C44"
+  },
+  {
+   "claim_balance": "$20,486.17",
+   "control_number": "12810",
+   "map_number": "52 428 550 001",
+   "owner": "TESTOWNER 93D4AD",
+   "printed_on": "12-09-2026",
+   "property_description": "TESTOWNER 560CC8"
+  },
+  {
+   "claim_balance": "$3,012.06",
+   "control_number": "8550",
+   "map_number": "52 427 030",
+   "owner": "TESTOWNER 5A819B",
+   "printed_on": "12-09-2026",
+   "property_description": "TESTOWNER 568300"
+  },
+  {
+   "claim_balance": "$3,012.06",
+   "control_number": "19610",
+   "map_number": "52 427 029",
+   "owner": "TESTOWNER 5A819B",
+   "printed_on": "12-09-2026",
+   "property_description": "TESTOWNER 9E6EDA"
+  },
+  {
+   "claim_balance": "$3,510.19",
+   "control_number": "18120",
+   "map_number": "52 425 282",
+   "owner": "TESTOWNER 9CFD76",
+   "printed_on": "12-09-2026",
+   "property_description": "TESTOWNER 125B95"
+  },
+  {
+   "claim_balance": "$5,660.20",
+   "control_number": "18130",
+   "map_number": "52 425 281",
+   "owner": "TESTOWNER BF82D4",
+   "printed_on": "12-09-2026",
+   "property_description": "TESTOWNER D85CE8"
+  },
+  {
+   "claim_balance": "$34,643.54",
+   "control_number": "28880",
+   "map_number": "52 427 035",
+   "owner": "TESTOWNER A32D2B",
+   "printed_on": "12-09-2026",
+   "property_description": "TESTOWNER 200CA9"
+  },
+  {
+   "claim_balance": "$22,769.80",
+   "control_number": "2480",
+   "map_number": "52 427 473",
+   "owner": "TESTOWNER 31225B",
+   "printed_on": "12-09-2026",
+   "property_description": "TESTOWNER 61726A"
+  },
+  {
+   "claim_balance": "$5,113.39",
+   "control_number": "24890",
+   "map_number": "52 425 505",
+   "owner": "TESTOWNER 264E2F",
+   "printed_on": "12-09-2026",
+   "property_description": "TESTOWNER 322883"
+  }
+ ],
+ "url": "https://www.mercercountypa.gov/tax/Repository.List.pdf"
+}

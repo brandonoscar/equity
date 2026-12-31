@@ -37,8 +37,8 @@ from pathlib import Path
 from typing import Any
 
 from equity.config import _load
-from equity.health_history import HISTORY
-from equity.lake_sync import Store
+from equity.health_history import HISTORY, REFUSED_TRIES
+from equity.lake_sync import OVERTAKEN, Store
 from equity.site_lease import BUSY
 
 TITLE = "Data alarms (this issue updates itself)"
@@ -64,6 +64,7 @@ QUIET = frozenset({"old_down", "not_checked"})  # listed, but never commented on
 # What an error text means. The first match wins; the text itself is never shown.
 CAUSES = (
     ("site asks for a CAPTCHA", re.compile(r"captcha|bot challenge", re.I)),
+    ("robots.txt could not be read", re.compile(r"robots\.txt could not be read")),
     ("robots.txt does not allow it", re.compile(r"robots", re.I)),
     ("file must be downloaded by hand", re.compile(r"data/manual|FileNotFound|nothing delivered")),
     ("held for the owner's ruling", re.compile(r"^held")),
@@ -125,21 +126,30 @@ class Work:
         return self.done + self.failed + self.unfinished
 
 
+def _bare(word: str) -> str:
+    """Without the mark of a warning, which GitHub's log writes as ##[warning]."""
+    return word.removeprefix("##[warning]").removeprefix("::warning::")
+
+
 def count_work(kind: str, log: str) -> Work:
     """What one job's log says it did. refresh: sources refreshed, and refused or not finished.
     build: `equity.lake run` prints "start <id>" and "done <id> rc=<n>"; a build cut off by the
     time limit prints no "done" and is resumed by the next run, so it is not a failure."""
     w = Work()
-    started: set[str] = set()
+    started, refreshed = set[str](), set[str]()
     ended: dict[str, bool] = {}
     for raw in log.splitlines():
         line = _STAMP.sub("", raw)
         if kind == "refresh":
             if line.endswith((": refreshed", ": unchanged, carried")):
                 w.done += 1
+                refreshed.add(line.split(":")[0])
             elif "refresh not accepted" in line:
                 w.unfinished += "build not finished" in line
                 w.failed += "build not finished" not in line
+            elif m := re.search(r"(\S+): skipped, another loader", line):
+                w.failed += 1
+                w.done -= _bare(m[1]) in refreshed  # until its upload was given up
         elif m := re.match(r"start (\S+) on ", line):
             started.add(m[1])
         elif m := re.match(r"done (\S+) rc=(-?\d+)", line):
@@ -215,6 +225,9 @@ def job_problems(
 
 
 # -- sources -------------------------------------------------------------------------------------
+
+
+SKIPPED = "overtaken.json"  # beside the days of source health
 
 
 def _numbers(detail: str) -> str:
@@ -390,12 +403,17 @@ def fetch_latest(store: Store, history: Path) -> str:
     """Download the newest day of the stored health history (one file of about 1 MB, not the
     whole history). Storage that cannot be read leaves no file: collect() then reports that."""
     try:
-        days = [n for n in store.list_dir("health/")[0] if DAY_FILE.fullmatch(n)]
+        files, folders = store.list_dir("health/")
+        days = [n for n in files if DAY_FILE.fullmatch(n)]
         if not days:
             return "no health record in storage"
         newest = max(days)
         history.mkdir(parents=True, exist_ok=True)
         (history / newest).write_bytes(store.download(f"health/{newest}"))
+        noted = store.list_dir(OVERTAKEN)[0] if "overtaken" in folders else {}
+        skipped = {n.removesuffix(".json"): json.loads(store.download(OVERTAKEN + n))
+                   for n in noted}  # fmt: skip
+        (history / SKIPPED).write_text(json.dumps(skipped, sort_keys=True))
     except OSError as exc:
         return f"health record not read: {type(exc).__name__}"
     return f"health record of {newest.removesuffix('.json')}"
@@ -413,7 +431,17 @@ def collect(gh: GitHub, history: Path, now: datetime, job_list: list[Job]) -> li
     else:
         text = "**Source health** has no record to read."
         out.append(Problem("job", "health:none", text, 2000.0))
+    if (history / SKIPPED).exists():
+        out += overtaken_problems(json.loads((history / SKIPPED).read_text()))
     return out
+
+
+def overtaken_problems(skipped: Mapping[str, Mapping[str, Any]]) -> list[Problem]:
+    """Sources whose last refreshes were all skipped (lake_sync.count_overtaken)."""
+    return [Problem("refused", f"overtaken:{sid}",
+                    f"`{sid}`: skipped {s['times']} times running since {s['since']}, another "
+                    "loader stored more of it each time", s["times"])
+            for sid, s in sorted(skipped.items()) if s["times"] >= REFUSED_TRIES]  # fmt: skip
 
 
 def find_issue(gh: GitHub) -> Mapping[str, Any] | None:

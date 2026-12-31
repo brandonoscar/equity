@@ -1,0 +1,181 @@
+{
+ "layer": "https://services8.arcgis.com/O6MENQVX63Jn4008/arcgis/rest/services/TaxParcelSales2025_public/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "parcelid": "O67 28804 0010",
+   "saleamnt": 469000,
+   "saleyear": 2023,
+   "transdt": 1677196800000
+  },
+  {
+   "OBJECTID": 2,
+   "parcelid": "O67 28804 0010",
+   "saleamnt": 506000,
+   "saleyear": 2025,
+   "transdt": 1752451200000
+  },
+  {
+   "OBJECTID": 3,
+   "parcelid": "R72617525 0052",
+   "saleamnt": 110000,
+   "saleyear": 2025,
+   "transdt": 1761004800000
+  },
+  {
+   "OBJECTID": 4,
+   "parcelid": "O67 17924 0013",
+   "saleamnt": 375000,
+   "saleyear": 2023,
+   "transdt": 1675036800000
+  },
+  {
+   "OBJECTID": 5,
+   "parcelid": "R72 51318 0011",
+   "saleamnt": 288000,
+   "saleyear": 2024,
+   "transdt": 1712620800000
+  },
+  {
+   "OBJECTID": 6,
+   "parcelid": "O67 20707 0001",
+   "saleamnt": 435000,
+   "saleyear": 2025,
+   "transdt": 1750982400000
+  },
+  {
+   "OBJECTID": 7,
+   "parcelid": "O67 50702 0041",
+   "saleamnt": 282070,
+   "saleyear": 2024,
+   "transdt": 1720742400000
+  },
+  {
+   "OBJECTID": 8,
+   "parcelid": "O67 22312 0010",
+   "saleamnt": 238000,
+   "saleyear": 2023,
+   "transdt": 1691366400000
+  },
+  {
+   "OBJECTID": 9,
+   "parcelid": "O67 22009 0020",
+   "saleamnt": 344900,
+   "saleyear": 2026,
+   "transdt": 1772755200000
+  },
+  {
+   "OBJECTID": 10,
+   "parcelid": "E21 17205A0017",
+   "saleamnt": 55000,
+   "saleyear": 2024,
+   "transdt": 1722556800000
+  },
+  {
+   "OBJECTID": 11,
+   "parcelid": "O67 28625 0010",
+   "saleamnt": 523000,
+   "saleyear": 2025,
+   "transdt": 1766966400000
+  },
+  {
+   "OBJECTID": 12,
+   "parcelid": "O68 01914 0008",
+   "saleamnt": 350000,
+   "saleyear": 2024,
+   "transdt": 1734393600000
+  },
+  {
+   "OBJECTID": 13,
+   "parcelid": "O67 28602 0005",
+   "saleamnt": 480000,
+   "saleyear": 2025,
+   "transdt": 1750723200000
+  },
+  {
+   "OBJECTID": 14,
+   "parcelid": "O67 50008 0002",
+   "saleamnt": 164500,
+   "saleyear": 2023,
+   "transdt": 1672963200000
+  },
+  {
+   "OBJECTID": 15,
+   "parcelid": "N64 01402 0011",
+   "saleamnt": 178000,
+   "saleyear": 2024,
+   "transdt": 1707868800000
+  },
+  {
+   "OBJECTID": 16,
+   "parcelid": "O67 20204 0002",
+   "saleamnt": 545000,
+   "saleyear": 2023,
+   "transdt": 1691366400000
+  },
+  {
+   "OBJECTID": 17,
+   "parcelid": "O67 50008 0020",
+   "saleamnt": 175000,
+   "saleyear": 2023,
+   "transdt": 1693440000000
+  },
+  {
+   "OBJECTID": 18,
+   "parcelid": "O67 50008 0018",
+   "saleamnt": 159900,
+   "saleyear": 2023,
+   "transdt": 1672876800000
+  },
+  {
+   "OBJECTID": 19,
+   "parcelid": "O68 01208 0013",
+   "saleamnt": 340000,
+   "saleyear": 2024,
+   "transdt": 1730764800000
+  },
+  {
+   "OBJECTID": 20,
+   "parcelid": "O67 50204 0031",
+   "saleamnt": 227000,
+   "saleyear": 2024,
+   "transdt": 1731369600000
+  },
+  {
+   "OBJECTID": 21,
+   "parcelid": "Q71 00907 0050",
+   "saleamnt": 435700,
+   "saleyear": 2023,
+   "transdt": 1681171200000
+  },
+  {
+   "OBJECTID": 22,
+   "parcelid": "O68 01303 0011",
+   "saleamnt": 360000,
+   "saleyear": 2026,
+   "transdt": 1773619200000
+  },
+  {
+   "OBJECTID": 23,
+   "parcelid": "K51 00104 0009",
+   "saleamnt": 230000,
+   "saleyear": 2024,
+   "transdt": 1726790400000
+  },
+  {
+   "OBJECTID": 24,
+   "parcelid": "E20 24218 0015",
+   "saleamnt": 140000,
+   "saleyear": 2023,
+   "transdt": 1697068800000
+  },
+  {
+   "OBJECTID": 25,
+   "parcelid": "E20 24218 0015",
+   "saleamnt": 273000,
+   "saleyear": 2024,
+   "transdt": 1707177600000
+  }
+ ],
+ "where": "1=1"
+}

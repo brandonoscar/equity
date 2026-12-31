@@ -657,6 +657,12 @@ def manual_sources() -> set[str]:
     return {c.source_id for c in REGISTRY if c.access_method == "manual"}
 
 
+def hosted_sources() -> set[str]:
+    """Every source the hosted loader builds until it is finished (host_groups)."""
+    by_hand = manual_sources() | paused().keys()
+    return {*parcel_sources(), *hosted_recorders().sources} - by_hand
+
+
 def host_groups(lake: Path = LAKE) -> list[dict[str, str]]:
     """Unfinished sources grouped by the host they load from, in priority order: one group
     per parallel loader, so each host still sees one build at a time. The hosted recorders

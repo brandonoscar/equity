@@ -1,0 +1,140 @@
+# How Lucas County, OH (Toledo) prints the land on a recorded document. Format: docs/county_guides.md. The numbers in the examples are made up.
+# A deed names the plat and the auditor's transfer number, and nothing else. A mortgage names the plat alone, a release nothing:
+#   Sub: <PLAT> TransNo:12345678         on deeds. Two digits of the year, one digit of the series, five running digits
+#   Sub: <PLAT>                          on mortgages, financing statements and two of five liens
+# No lot, block, parcel number, address or amount is printed.
+# The auditor's stored list of sales is numbered '<transfer number>-<parcel>', so the number on the deed leads to its parcels there. That list begins
+# in January 2021 and holds sales with a price only: series 1. A transfer without a price is series 2 and is not on it.
+# Two parties are often stored as one name, 'A/ B'.
+version: 1
+source_id: oh.lucas.recorder_index
+roll:
+  source_id: oh.lucas.parcels
+  county: "39095"
+  owners_as_of: 2026-11-16
+  owners_as_of_how: >-
+    the last day the list has the buyer of the county's own deeds (--show list-day). It was read on 24 November; from the 19th on it has the seller
+names:
+  split: '/\s*'
+  skip: ['^IN RE TO$']
+sides:
+  ASSIGNMENT: [other]  # the third party is the borrower
+ties:
+  - id: sales_list
+    kind: same_paper
+    why: the auditor's transfer number, printed on the deed, is the first part of the sale number in the auditor's list of sales, which has the parcels
+    paper: {source_id: oh.lucas.parcel_sales, pattern: '^(?P<number>\d{8})-'}
+    document: {pattern: '\bTRANSNO: ?(?P<n>\d{8})\b'}
+  - id: cited_loan
+    kind: cited
+    why: >-
+      a release or an assignment lies on the parcel of the loan the county says it belongs to. It ties nothing yet, because no rule here ties a
+      loan: a mortgage prints the plat alone
+    doc_types: [RELEASE, ASSIGNMENT]
+citations:
+  - {id: stored, stored: true}
+checks: []
+# Counts below: the tuning half (even files) of the 120 spread files, 14,143 documents, unless another count is named.
+not_possible:
+  - what: mortgages
+    why: >-
+      3,395 of 3,536 print the plat, none a lot, and 30 a transfer number. An earlier draft tied them by the plat with the owner's name: the numbers of
+      a plat run on, so tied deeds teach which numbers belong to it, and the borrower owned exactly one parcel among them. On its held-out half that gave
+      2,275 of 3,476 mortgages one parcel (560 of 566 right) and 2,285 of 4,470 deeds (889 of 900 right). This format has no rule that looks for a
+      name inside a plat
+  - what: deeds before 2021
+    why: 1,711 of 1,784 print the transfer number, but the stored list of sales begins on 1 January 2021
+  - what: transfers without a price since 2021 (series 2)
+    why: 1,066 of 3,147 deeds, one of them on the list, which holds priced sales only
+  - what: deeds since 2021 without a transfer number
+    why: 307 of 3,147
+  - what: releases and assignments
+    why: >-
+      the county names the loan on 3,206 of 3,624 releases and 467 of 636 assignments, but no loan is tied to a parcel. About two in three of the loans
+      a release names were made before the index begins (12 December 2016)
+  - what: the loan a partial release or a subordination belongs to
+    why: no cross-reference is stored (0 of 84 and 0 of 29)
+  - what: liens, court entries and transfer-on-death papers
+    why: >-
+      99 of 245 liens and 88 of 105 court entries print a plat, federal tax liens (52) and transfer-on-death papers (246) nothing. On a lien the
+      owner of the land is stored as the creditor as often as the debtor: the index lists either side first
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 2933512223
+  half: held
+  files: 56
+  documents: 11608
+  first_day: 2016-12-12
+  last_day: 2026-07-13
+  files_checked: 407
+  owners_as_of: 2026-11-16
+  ties:
+    sales_list:
+      DEED:
+        documents: 3830
+        printed: 3601
+        one_parcel: 983
+        more_parcels: 77
+        no_single_fit: 16
+        checks:
+          owner: {right: 1288, of: 1302, unknown: 416, chance: 0.0}
+        verdict: links
+    cited_loan:
+      RELEASE:
+        documents: 2914
+        printed: 2632
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 663
+        printed: 497
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+  alone: {}
+  several:
+    sales_list: {right: 81, of: 82, verdict: links}
+  first_rule:
+    DEED: {documents: 3830, tied: 1060, sales_list: 1060}
+    MORTGAGE: {documents: 3084, tied: 0}
+    RELEASE: {documents: 2914, tied: 0}
+    ASSIGNMENT: {documents: 663, tied: 0}
+    STATUTORY_LIEN: {documents: 258, tied: 0}
+    TRANSFER_ON_DEATH_DEED: {documents: 170, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 185, tied: 0}
+    COURT_ORDER: {documents: 104, tied: 0}
+    FIXTURE_FILING: {documents: 51, tied: 0}
+    PARTIAL_RELEASE: {documents: 69, tied: 0}
+    TAX_LIEN_FEDERAL: {documents: 31, tied: 0}
+    EASEMENT: {documents: 51, tied: 0}
+    LEASE: {documents: 37, tied: 0}
+    LAND_CONTRACT: {documents: 26, tied: 0}
+    SUBORDINATION: {documents: 19, tied: 0}
+    RESTRICTIVE_COVENANT: {documents: 5, tied: 0}
+  citations:
+    stored:
+      RELEASE:
+        documents: 2914
+        printed: 2632
+        found: 287
+        several: 0
+        checks:
+          same_name: {right: 440, of: 448, unknown: 508, chance: 0.0015}
+          any_name: {right: 458, of: 459, unknown: 497, chance: 0.0218}
+        verdict: links
+      ASSIGNMENT:
+        documents: 663
+        printed: 497
+        found: 83
+        several: 0
+        checks:
+          same_name: {right: 139, of: 150, unknown: 134, chance: 0.0}
+          any_name: {right: 151, of: 155, unknown: 129, chance: 0.0281}
+        verdict: possible

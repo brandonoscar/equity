@@ -1,0 +1,33 @@
+{
+ "rows": [
+  {
+   "STATEPARCELNUMBER": "49-10-17-101-013.000-101",
+   "amount_due": "383.00",
+   "case_number": "HWG25-00653",
+   "charge": "383.00",
+   "fee_date": "2026-07-15",
+   "file": "2026-07",
+   "local_parcel": "1007673",
+   "owner": "TESTOWNER 5FBFE5 INC",
+   "report": "High Weeds & Grass",
+   "set_id": "CHWG 7152026",
+   "street": "TESTOWNER C55E05",
+   "zip": "46203"
+  },
+  {
+   "STATEPARCELNUMBER": "49-10-10-145-129.000-701",
+   "amount_due": "766.00",
+   "case_number": "HWG25-00718",
+   "charge": "383.00",
+   "fee_date": "2026-07-15",
+   "file": "2026-07",
+   "local_parcel": "7016641",
+   "owner": "TESTOWNER FEB433 INC",
+   "report": "High Weeds & Grass",
+   "set_id": "CHWG 7152026",
+   "street": "TESTOWNER 83ACCB",
+   "zip": "46219"
+  }
+ ],
+ "url": "https://us-east-1-indy.graphassets.com/ActDBC5rvRWeCZlNNnLrDz/cmrywlecj00bu07lovs30a9yr"
+}

@@ -1,0 +1,198 @@
+{
+ "dataset": "ibe8-9i3q",
+ "rows": [
+  {
+   "link": "01080-1059",
+   "prior_book_page": "146/572",
+   "prior_sale_date": "2/18/2025 12:00:00 AM",
+   "property_city": "Andover",
+   "town_id": "1"
+  },
+  {
+   "link": "01080-1359",
+   "prior_book_page": "146/469",
+   "prior_sale_date": "1/7/2025 12:00:00 AM",
+   "property_city": "Andover",
+   "town_id": "1"
+  },
+  {
+   "link": "01080-1477",
+   "prior_book_page": "147/90",
+   "prior_sale_date": "5/21/2025 12:00:00 AM",
+   "property_city": "Andover",
+   "town_id": "1"
+  },
+  {
+   "link": "01080-1524",
+   "prior_book_page": "146/794",
+   "prior_sale_date": "4/21/2025 12:00:00 AM",
+   "property_city": "Andover",
+   "town_id": "1"
+  },
+  {
+   "link": "01080-188",
+   "prior_book_page": "147/388",
+   "prior_sale_date": "7/24/2025 12:00:00 AM",
+   "property_city": "Andover",
+   "town_id": "1"
+  },
+  {
+   "link": "01080-249",
+   "prior_book_page": "147/27",
+   "prior_sale_date": "5/12/2025 12:00:00 AM",
+   "property_city": "Andover",
+   "town_id": "1"
+  },
+  {
+   "link": "01080-538",
+   "prior_book_page": "147/450",
+   "prior_sale_date": "8/5/2025 12:00:00 AM",
+   "property_city": "Andover",
+   "town_id": "1"
+  },
+  {
+   "link": "01080-986",
+   "prior_book_page": "146/691",
+   "prior_sale_date": "3/31/2025 12:00:00 AM",
+   "property_city": "Andover",
+   "town_id": "1"
+  },
+  {
+   "link": "01220-12340",
+   "prior_book_page": "628/1013",
+   "prior_sale_date": "2/21/2025 12:00:00 AM",
+   "prior_sale_price": "295000.0",
+   "property_city": "Ansonia",
+   "town_id": "2"
+  },
+  {
+   "link": "01220-14400",
+   "prior_book_page": "628/ 005",
+   "prior_sale_date": "1/3/2025 12:00:00 AM",
+   "prior_sale_price": "325000.0",
+   "property_city": "Ansonia",
+   "town_id": "2"
+  },
+  {
+   "link": "01220-20331",
+   "prior_book_page": "630/ 649",
+   "prior_sale_date": "4/28/2025 12:00:00 AM",
+   "prior_sale_price": "185000.0",
+   "property_city": "Ansonia",
+   "town_id": "2"
+  },
+  {
+   "link": "01220-20780",
+   "prior_book_page": "633/ 025",
+   "prior_sale_date": "8/4/2025 12:00:00 AM",
+   "prior_sale_price": "185000.0",
+   "property_city": "Ansonia",
+   "town_id": "2"
+  },
+  {
+   "link": "01220-2570",
+   "prior_book_page": "629/ 640",
+   "prior_sale_date": "3/20/2025 12:00:00 AM",
+   "prior_sale_price": "265000.0",
+   "property_city": "Ansonia",
+   "town_id": "2"
+  },
+  {
+   "link": "01220-26180",
+   "prior_book_page": "630/ 690",
+   "prior_sale_date": "4/29/2025 12:00:00 AM",
+   "prior_sale_price": "282300.0",
+   "property_city": "Ansonia",
+   "town_id": "2"
+  },
+  {
+   "link": "01220-26950",
+   "prior_book_page": "635/ 246",
+   "prior_sale_date": "10/29/2025 12:00:00 AM",
+   "prior_sale_price": "95000.0",
+   "property_city": "Ansonia",
+   "town_id": "2"
+  },
+  {
+   "link": "01220-31100",
+   "prior_book_page": "635/ 670",
+   "prior_sale_date": "11/12/2025 12:00:00 AM",
+   "prior_sale_price": "239202.0",
+   "property_city": "Ansonia",
+   "town_id": "2"
+  },
+  {
+   "link": "01220-41170",
+   "prior_book_page": "628/ 412",
+   "prior_sale_date": "1/24/2025 12:00:00 AM",
+   "prior_sale_price": "400000.0",
+   "property_city": "Ansonia",
+   "town_id": "2"
+  },
+  {
+   "link": "01220-42810",
+   "prior_book_page": "629/1084",
+   "prior_sale_date": "3/28/2025 12:00:00 AM",
+   "prior_sale_price": "172600.0",
+   "property_city": "Ansonia",
+   "town_id": "2"
+  },
+  {
+   "link": "01220-44230",
+   "prior_book_page": "629/ 202",
+   "prior_sale_date": "3/3/2025 12:00:00 AM",
+   "prior_sale_price": "350000.0",
+   "property_city": "Ansonia",
+   "town_id": "2"
+  },
+  {
+   "link": "01220-52770",
+   "prior_book_page": "631/ 190",
+   "prior_sale_date": "5/21/2025 12:00:00 AM",
+   "prior_sale_price": "210000.0",
+   "property_city": "Ansonia",
+   "town_id": "2"
+  },
+  {
+   "link": "01220-54391",
+   "prior_book_page": "628/ 427",
+   "prior_sale_date": "1/27/2025 12:00:00 AM",
+   "prior_sale_price": "210000.0",
+   "property_city": "Ansonia",
+   "town_id": "2"
+  },
+  {
+   "link": "01220-54410",
+   "prior_book_page": "629/1081",
+   "prior_sale_date": "3/28/2025 12:00:00 AM",
+   "prior_sale_price": "153120.0",
+   "property_city": "Ansonia",
+   "town_id": "2"
+  },
+  {
+   "link": "01220-5640",
+   "prior_book_page": "635/ 150",
+   "prior_sale_date": "10/27/2025 12:00:00 AM",
+   "prior_sale_price": "225000.0",
+   "property_city": "Ansonia",
+   "town_id": "2"
+  },
+  {
+   "link": "01430-CT-003-31-A-4",
+   "prior_book_page": "214/ 513",
+   "prior_sale_date": "8/29/2025 12:00:00",
+   "prior_sale_price": "72000.0",
+   "property_city": "Ashford",
+   "town_id": "3"
+  },
+  {
+   "link": "01430-CT-003-39-A-10.1",
+   "prior_book_page": "213/  82",
+   "prior_sale_date": "2/21/2025 12:00:00",
+   "prior_sale_price": "40000.0",
+   "property_city": "Ashford",
+   "town_id": "3"
+  }
+ ],
+ "where": "(prior_sale_date NOT LIKE '1/1/1900%' AND (sale_date IS NULL OR prior_sale_date != sale_date)) AND (prior_sale_date LIKE '%/2025 %' OR prior_sale_date LIKE '%/2025')"
+}
