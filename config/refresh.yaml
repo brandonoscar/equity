@@ -254,6 +254,9 @@ held:
    sd.meade.delinquent_taxes, sd.minnehaha.commercial_sales_2025, sd.minnehaha.property_sales,
    sd.minnehaha.property_sales_2018, sd.minnehaha.property_sales_2019,
    sd.minnehaha.property_sales_2020, sd.minnehaha.property_sales_2021,
+   # Six lists merged 2026-12-30, after the hold was written.
+   mt.gallatin.delinquent_taxes, mt.sanders.delinquent_taxes, mt.stillwater.delinquent_taxes,
+   sc.florence.delinquent_tax_sale, sd.lawrence.delinquent_taxes, tn.weakley.delinquent_taxes,
    sd.minnehaha.residential_sales_2025, sd.pennington.last_deed, sd.perkins.delinquent_taxes,
    tn.chattanooga.delinquent_tax_suit_2020, tn.chattanooga.delinquent_tax_suit_2021,
    tn.chattanooga.delinquent_tax_suit_2022, tn.chattanooga.delinquent_tax_suit_2023,
