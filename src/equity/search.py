@@ -1537,15 +1537,13 @@ def show_parcel(
     classes = judgment_classes(con, inst)
     # restricted debt kinds, and child-support and medical liens among a county's recorded
     # documents: listed, flagged, parties withheld
-    hidden, hidden_types = restricted_sources(), restricted_docs.types(con)
+    hidden, hidden_docs = restricted_sources(), restricted_docs.hidden(con, iids)
     for x in links:
         d = inst.get((x["source_id"], x["instrument_uid"]))
         if d is None:
             continue
         key = (d["source_id"], d["instrument_uid"])
-        withheld = (
-            d["source_id"] in hidden or (d["source_id"], d.get("doc_type_raw")) in hidden_types
-        )
+        withheld = d["source_id"] in hidden or key in hidden_docs
         docs.append(
             {
                 "parcel_uid": x["parcel_uid"],

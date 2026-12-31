@@ -1,16 +1,18 @@
-"""Child-support and hospital / medical liens in the county recorder indexes: stored, and kept
-out of searches across people (owner, 2026-12-31).
+"""Child-support and hospital / medical liens among a county's recorded documents and in
+Colorado's state lien filings: stored, and kept out of searches across people (owner,
+2026-12-31).
 
 A restricted debt kind (config/debt_kinds.yaml restricted_kinds) hides a whole source. These
-liens sit inside ordinary recorder indexes, beside the county's deeds and mortgages, so they are
-told apart by the type the county prints (recorder_platform.support_or_medical_lien, the rule
-new loads drop them by).
+liens sit beside a county's deeds and mortgages, or a state's UCC filings, so they are told
+apart by the type printed (recorder_platform.support_or_medical_lien, the rule new recorder
+loads drop them by). A release, correction, extension or the like that cites only such liens is
+one of them, whatever its own type says.
 
 The index keeps the document and its parcel, so the parcel's own lien list and its equity still
 count it, and leaves out who is named on it: no name search, lead, candidate, network or
 category can reach a person through it. Someone also named on another document stays, with that
-one. The lake is never touched. A source with no recorder config is not read this way: a permit's
-or an inspection's printed type can be a business's name ("... ANIMAL HOSPITAL")."""
+one. The lake is never touched. Any other source is not read this way: a permit's or an
+inspection's printed type can be a business's name ("... ANIMAL HOSPITAL")."""
 
 from __future__ import annotations
 
@@ -20,6 +22,11 @@ from pathlib import Path
 
 import duckdb
 
+# Sources outside config/recorders/ whose printed type is the kind of lien (co_ucc: "Hospital
+# lien", "Hospital lien amendment-termination").
+FILINGS = frozenset({"co.sos.ucc"})
+# Papers about another document: hidden with it when they cite nothing else.
+ABOUT = ("RELEASE", "PARTIAL_RELEASE", "EXTENSION", "MODIFICATION", "ASSIGNMENT", "SUBORDINATION")
 LABELS = ("name", "desc", "description", "label")  # a config's keys for what a code means
 # Where a party can also be named: anyone found here stays in the index.
 NAMED_IN = ("instrument_parties", "owners", "owner_history", "case_parties", "business_roles")
@@ -64,27 +71,30 @@ def _codes(path: Path) -> frozenset[str]:
 
 
 def hidden_types(source_id: str, printed: Iterable[str], folder: Path | None = None) -> list[str]:
-    """Which of the types a county recorder index prints are child-support or hospital /
-    medical lien records (their releases and amendments too)."""
+    """Which of the types a county recorder index (or one of FILINGS) prints are child-support
+    or hospital / medical lien records (their releases and amendments too)."""
     from equity.adapters.recorder_platform import support_or_medical_lien
 
     path = _configs(folder).get(source_id)
-    if path is None:
+    if path is None and source_id not in FILINGS:
         return []
-    codes = _codes(path)
+    codes = _codes(path) if path else frozenset()
     return sorted(t for t in printed if support_or_medical_lien(t) or _key(t) in codes)
 
 
-def sync_types(con: duckdb.DuckDBPyConnection, source_id: str | None = None) -> int:
-    """Refill restricted_types (source_id, doc_type_raw), of one source or of all, from the
-    types its stored documents print. Returns the rows now stored for it."""
+def sync(con: duckdb.DuckDBPyConnection, source_id: str | None = None) -> int:
+    """Refill, of one source or of all, restricted_types (source_id, doc_type_raw) from the
+    types its stored documents print, and restricted_documents (source_id, instrument_uid): the
+    documents of those types and the papers that cite only them. Returns those documents."""
     con.execute("CREATE TABLE IF NOT EXISTS restricted_types "
                 "(source_id VARCHAR, doc_type_raw VARCHAR)")  # fmt: skip
-    if source_id:
-        con.execute("DELETE FROM restricted_types WHERE source_id = ?", [source_id])
-    else:
-        con.execute("DELETE FROM restricted_types")
-    ids = sorted({source_id} & _configs().keys() if source_id else _configs())
+    con.execute("CREATE TABLE IF NOT EXISTS restricted_documents "
+                "(source_id VARCHAR, instrument_uid VARCHAR)")  # fmt: skip
+    one, args = (" WHERE source_id = ?", [source_id]) if source_id else ("", [])
+    for table in ("restricted_types", "restricted_documents"):
+        con.execute(f"DELETE FROM {table}{one}", args)  # noqa: S608
+    every = _configs().keys() | FILINGS
+    ids = sorted({source_id} & every if source_id else every)
     printed: dict[str, list[str]] = {}
     for sid, raw in con.execute(
         "SELECT DISTINCT source_id, doc_type_raw FROM instruments "
@@ -93,44 +103,82 @@ def sync_types(con: duckdb.DuckDBPyConnection, source_id: str | None = None) -> 
     ).fetchall():
         printed.setdefault(str(sid), []).append(str(raw))
     rows = [[sid, t] for sid in sorted(printed) for t in hidden_types(sid, printed[sid])]
-    if rows:
-        con.executemany("INSERT INTO restricted_types VALUES (?, ?)", rows)
-    return len(rows)
+    if not rows:
+        return 0
+    con.executemany("INSERT INTO restricted_types VALUES (?, ?)", rows)
+    con.execute(
+        f"""INSERT INTO restricted_documents
+        SELECT DISTINCT i.source_id, i.instrument_uid
+        FROM instruments i SEMI JOIN (FROM restricted_types{one}) rt
+          ON rt.source_id = i.source_id AND rt.doc_type_raw = i.doc_type_raw""",  # noqa: S608
+        args,
+    )
+    con.execute(
+        f"""INSERT INTO restricted_documents
+        WITH d AS (FROM restricted_documents{one}), about AS (
+            SELECT r.source_id, r.from_uid FROM instrument_refs r
+            JOIN d ON d.source_id = r.source_id AND d.instrument_uid = r.to_uid
+        )
+        SELECT DISTINCT i.source_id, i.instrument_uid FROM instruments i
+        SEMI JOIN about a ON a.source_id = i.source_id AND a.from_uid = i.instrument_uid
+        ANTI JOIN d ON d.source_id = i.source_id AND d.instrument_uid = i.instrument_uid
+        ANTI JOIN (  -- it cites an ordinary document too
+            SELECT r.source_id, r.from_uid FROM instrument_refs r
+            SEMI JOIN about USING (source_id, from_uid)
+            ANTI JOIN d ON d.source_id = r.source_id AND d.instrument_uid = r.to_uid
+        ) o ON o.source_id = i.source_id AND o.from_uid = i.instrument_uid
+        WHERE i.doc_type IN {ABOUT!r}""",  # noqa: S608
+        args,
+    )
+    n = con.execute(f"SELECT count(*) FROM restricted_documents{one}", args).fetchone()  # noqa: S608
+    return int(n[0]) if n else 0
 
 
-def _exists(con: duckdb.DuckDBPyConnection) -> bool:
-    return bool(con.execute("SELECT 1 FROM duckdb_tables() WHERE table_name = "
-                            "'restricted_types' AND NOT temporary").fetchone())  # fmt: skip
+def _any(con: duckdb.DuckDBPyConnection) -> bool:
+    """Whether the index stores any (one built before the rule has no table)."""
+    there = con.execute("SELECT 1 FROM duckdb_tables() WHERE table_name = "
+                        "'restricted_documents' AND NOT temporary").fetchone()  # fmt: skip
+    return bool(there and con.execute("SELECT 1 FROM restricted_documents LIMIT 1").fetchone())
 
 
 def types(con: duckdb.DuckDBPyConnection) -> set[tuple[str, str]]:
-    """The stored (source_id, printed type) pairs; empty in an index built before them."""
-    if not _exists(con):
+    """The stored (source_id, printed type) pairs."""
+    if not _any(con):
         return set()
     return {(str(s), str(t)) for s, t in con.execute("FROM restricted_types").fetchall()}
+
+
+def hidden(con: duckdb.DuckDBPyConnection, uids: Iterable[str]) -> set[tuple[str, str]]:
+    """Which documents with these instrument_uids are hidden: (source_id, instrument_uid)."""
+    if not _any(con):
+        return set()
+    rows = con.execute(
+        "SELECT source_id, instrument_uid FROM restricted_documents "
+        "WHERE instrument_uid IN (SELECT unnest(?::VARCHAR[]))",
+        [sorted(uids)],
+    ).fetchall()
+    return {(str(s), str(u)) for s, u in rows}
 
 
 def not_hidden(con: duckdb.DuckDBPyConnection, alias: str) -> str:
     """An SQL condition (" AND NOT EXISTS ...") leaving out these documents, for an
     `instruments` row called alias; "" where the index stores none."""
-    if not types(con):
+    if not _any(con):
         return ""
-    return (f" AND NOT EXISTS (SELECT 1 FROM restricted_types rt WHERE rt.source_id = "  # noqa: S608
-            f"{alias}.source_id AND rt.doc_type_raw = {alias}.doc_type_raw)")  # fmt: skip
+    return (f" AND NOT EXISTS (SELECT 1 FROM restricted_documents rd WHERE rd.source_id = "  # noqa: S608
+            f"{alias}.source_id AND rd.instrument_uid = {alias}.instrument_uid)")  # fmt: skip
 
 
 def named(con: duckdb.DuckDBPyConnection) -> bool:
     """Whether the index still names anyone on these documents."""
     return bool(
-        con.execute("""SELECT 1 FROM instrument_parties ip
-        JOIN instruments i USING (source_id, instrument_uid)
-        JOIN restricted_types rt
-          ON rt.source_id = i.source_id AND rt.doc_type_raw = i.doc_type_raw LIMIT 1""").fetchone()
+        con.execute("""SELECT 1 FROM instrument_parties
+        SEMI JOIN restricted_documents USING (source_id, instrument_uid) LIMIT 1""").fetchone()
     )
 
 
 def withhold(con: duckdb.DuckDBPyConnection, source_id: str | None = None) -> dict[str, int]:
-    """Take out of the index who is named on these documents (after sync_types): the links, and
+    """Take out of the index who is named on these documents (after sync): the links, and
     the name of anyone named nowhere else in that source. Returns rows taken out per table."""
     out: dict[str, int] = {}
 
@@ -139,14 +187,8 @@ def withhold(con: duckdb.DuckDBPyConnection, source_id: str | None = None) -> di
         if n and n[0]:
             out[table] = int(n[0])
 
-    one, args = (" AND i.source_id = ?", [source_id]) if source_id else ("", [])
-    con.execute(
-        f"""CREATE OR REPLACE TEMP TABLE _rd_docs AS
-        SELECT DISTINCT i.source_id, i.instrument_uid
-        FROM instruments i JOIN restricted_types rt
-          ON rt.source_id = i.source_id AND rt.doc_type_raw = i.doc_type_raw{one}""",  # noqa: S608
-        args,
-    )
+    one, args = (" WHERE source_id = ?", [source_id]) if source_id else ("", [])
+    con.execute(f"CREATE OR REPLACE TEMP TABLE _rd_docs AS FROM restricted_documents{one}", args)
     con.execute("""CREATE OR REPLACE TEMP TABLE _rd_who AS
         SELECT DISTINCT source_id, party_id FROM instrument_parties
         SEMI JOIN _rd_docs USING (source_id, instrument_uid)""")
@@ -177,15 +219,29 @@ def withhold(con: duckdb.DuckDBPyConnection, source_id: str | None = None) -> di
 
 
 def withhold_matches(con: duckdb.DuckDBPyConnection) -> int:
-    """Take out the stored matcher rows about these documents, until the matcher itself leaves
-    them out. Returns how many."""
+    """Take out the stored matcher rows about these documents, and the totals of anyone they
+    count in (a debtor's, a person's: no total is better than one that includes them), until
+    the matcher itself leaves them out. Returns how many."""
+    n = 0
+
+    def delete(table: str, where: str) -> None:
+        nonlocal n
+        row = con.execute(f"DELETE FROM {table} WHERE {where}").fetchone()  # noqa: S608
+        n += int(row[0]) if row else 0
+
+    docs = "(SELECT instrument_uid FROM restricted_documents)"
+    con.execute(f"""CREATE OR REPLACE TEMP TABLE _rd_debtors AS
+        SELECT DISTINCT state, debtor_party_id FROM m_matches WHERE instrument_uid IN {docs}""")  # noqa: S608
+    delete(
+        "m_people",
+        """(state, person_id) IN (SELECT (p.state, p.person_id) FROM m_person_of p
+        JOIN _rd_debtors d ON d.state = p.state AND d.debtor_party_id = p.party_id)""",
+    )
+    delete("m_debtor_summary", "(state, debtor_party_id) IN (FROM _rd_debtors)")
+    con.execute("DROP TABLE _rd_debtors")
     columns = con.execute("""SELECT table_name, column_name FROM duckdb_columns()
         WHERE NOT internal AND starts_with(table_name, 'm_')
           AND column_name IN ('instrument_uid', 'debt_uid', 'uid') ORDER BY ALL""").fetchall()
-    n = 0
     for t, col in columns:
-        row = con.execute(f"""DELETE FROM {t} WHERE {col} IN (
-            SELECT i.instrument_uid FROM instruments i JOIN restricted_types rt
-              ON rt.source_id = i.source_id AND rt.doc_type_raw = i.doc_type_raw)""").fetchone()  # noqa: S608
-        n += int(row[0]) if row else 0
+        delete(str(t), f"{col} IN {docs}")
     return n

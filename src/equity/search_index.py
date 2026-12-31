@@ -264,8 +264,10 @@ CREATE TABLE IF NOT EXISTS forced_sales (source_id VARCHAR, sale_uid VARCHAR,
 CREATE TABLE IF NOT EXISTS deed_subtypes (source_id VARCHAR, doc_type_raw VARCHAR,
     deed_subtype VARCHAR, label VARCHAR, config VARCHAR);
 -- The types a county's recorder index prints for child-support and hospital / medical liens
--- (equity.restricted_docs), refilled by compact and pull: nobody is found through them.
+-- (equity.restricted_docs) and those documents, refilled by compact and pull: nobody is found
+-- through them.
 CREATE TABLE IF NOT EXISTS restricted_types (source_id VARCHAR, doc_type_raw VARCHAR);
+CREATE TABLE IF NOT EXISTS restricted_documents (source_id VARCHAR, instrument_uid VARCHAR);
 -- Parcel context (equity.parcel_context): each parcel's current point (parcel_geometry: lon,
 -- lat in WGS84 and how the point was found), the number each listing of a listed source prints
 -- (registration, licence or permit number; config/parcel_context.yaml), and, stored by
@@ -1607,8 +1609,9 @@ def require_files(source: Any, source_id: str) -> None:
         raise MissingFilesError(f"no files for {', '.join(lost)}")
 
 
-# Tables with a source_id that come from config, not from the lake.
-CONFIG_TABLES = ("restricted_sources", "restricted_types", "deed_subtypes")
+# Tables with a source_id that come from config, or are read off the index itself.
+CONFIG_TABLES = ("restricted_sources", "restricted_types", "restricted_documents",
+                 "deed_subtypes")  # fmt: skip
 
 
 def source_tables(con: duckdb.DuckDBPyConnection) -> list[str]:
@@ -1736,7 +1739,7 @@ def index_source(con: duckdb.DuckDBPyConnection, source: Any, source_id: str) ->
         counts[table] = int(con.execute(
             f"SELECT count(*) FROM {table} WHERE source_id = ?", [source_id]  # noqa: S608
         ).fetchone()[0])  # type: ignore[index]  # fmt: skip
-    if counts.get("instruments") and restricted_docs.sync_types(con, source_id):
+    if counts.get("instruments") and restricted_docs.sync(con, source_id):
         # who is named on a child-support or medical lien is not searched
         for table, gone in restricted_docs.withhold(con, source_id).items():
             if table in counts:
@@ -3000,7 +3003,7 @@ def _withhold_restricted_docs(con: duckdb.DuckDBPyConnection, log: Any = lambda 
     before = restricted_docs.types(con)
     con.execute("BEGIN TRANSACTION")
     try:
-        found = restricted_docs.sync_types(con)
+        found = restricted_docs.sync(con)
         back = sorted({s for s, _t in before - restricted_docs.types(con)})
         for sid in back:
             con.execute("UPDATE sources SET version = '' WHERE source_id = ?", [sid])

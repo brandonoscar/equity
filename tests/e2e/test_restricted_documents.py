@@ -1,6 +1,6 @@
-"""Child-support and hospital / medical liens inside a county's recorder index: stored, listed on
-their own parcel (flagged, parties withheld, still a lien ahead) and in no search across people
-(equity.restricted_docs). Told apart by the type the county prints."""
+"""Child-support and hospital / medical liens inside a county's recorder index, and in Colorado's
+state lien filings: stored, listed on their own parcel (flagged, parties withheld, still a lien
+ahead) and in no search across people (equity.restricted_docs). Told apart by the printed type."""
 
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ from tests.test_search_index import MemStore
 
 REC = "tx.tom_green.recorder_index"  # its type names are printed whole
 CODED = "ok.cleveland.recorder_index"  # prints codes only: HL is HOSPITAL LIEN in its config
+UCC = "co.sos.ucc"  # state filings, outside config/recorders
 PERMITS = "tx.testcity.permits"  # no recorder config
 ROLL = "tx.testcounty.parcels"
 PARCEL = "48451-0001"
@@ -76,6 +77,24 @@ WORLD: dict[str, dict[str, list[dict[str, Any]]]] = {
         "instrument": [_doc("p1", "TEST ANIMAL HOSPITAL", "OTHER")],
         "instrument_party": [_on("p1", "p1")],
     },
+    UCC: {
+        "party": [{"party_id": "h1", "raw_name": "TESTOWNER HARRIET TESTMID"},
+                  {"party_id": "h2", "raw_name": "TESTOWNER IGNATIUS TESTMID"},
+                  {"party_id": "h3", "raw_name": "TESTOWNER JOSEPHINE TESTMID"},
+                  {"party_id": "h4", "raw_name": "TESTOWNER LEOPOLD TESTMID"},
+                  {"party_id": "h5", "raw_name": "TESTOWNER MORTIMER TESTMID"}],
+        "instrument": [_doc("u1", "Hospital lien"),
+                       _doc("u2", "Hospital lien amendment-termination", "RELEASE"),
+                       _doc("u3", "Filing officer correction", "MODIFICATION"),
+                       _doc("u4", "Other statutory lien"),
+                       _doc("u5", "Filing officer correction", "MODIFICATION")],
+        "instrument_party": [_on("u1", "h1"), _on("u2", "h2"), _on("u3", "h3"),
+                             _on("u4", "h4"), _on("u5", "h5")],
+        # u3 corrects the hospital lien only; u5 corrects an ordinary lien too
+        "instrument_ref": [{"from_uid": f, "to_uid": t, "ref_type": r} for f, t, r in (
+            ("u2", "u1", "releases"), ("u3", "u1", "corrects"), ("u5", "u1", "corrects"),
+            ("u5", "u4", "corrects"))],
+    },
 }  # fmt: skip
 
 
@@ -96,6 +115,7 @@ def before(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> duckdb.DuckDBPyCo
         m.setattr(restricted_docs, "hidden_types", lambda *_a, **_k: [])
         c = _build(tmp_path)
     c.execute("DROP TABLE restricted_types")
+    c.execute("DROP TABLE restricted_documents")
     return c
 
 
@@ -128,7 +148,20 @@ def _nowhere(con: duckdb.DuckDBPyConnection) -> None:
 
 def test_the_liens_name_nobody_in_a_search(con: duckdb.DuckDBPyConnection) -> None:
     _nowhere(con)
-    assert con.execute("SELECT count(*) FROM restricted_types").fetchone() == (3,)
+    assert con.execute("SELECT count(*) FROM restricted_types").fetchone() == (5,)
+    papers = con.execute("SELECT instrument_uid FROM restricted_documents ORDER BY 1").fetchall()
+    assert [u for (u,) in papers] == ["cs1", "cs2", "hosp1", "rel1", "u1", "u2", "u3"]
+
+
+def test_colorado_hospital_liens(con: duckdb.DuckDBPyConnection) -> None:
+    """And a correction that says only "Filing officer correction" but cites one. The state's
+    other liens stay."""
+    for who, there in (("HARRIET", False), ("IGNATIUS", False), ("JOSEPHINE", False),
+                       ("LEOPOLD", True), ("MORTIMER", True)):  # fmt: skip
+        hits = search.search(con, f"TESTOWNER {who} TESTMID", "CO")
+        assert (who in {w for h in hits for w in h.raw_name.split()}) is there, who
+    kept = con.execute("SELECT count(*) FROM instruments WHERE source_id = ?", [UCC]).fetchone()
+    assert kept == (5,)
 
 
 def test_unhidden_they_are_leads(before: duckdb.DuckDBPyConnection) -> None:
@@ -176,7 +209,7 @@ def test_an_older_index_is_put_right_by_compact(before: duckdb.DuckDBPyConnectio
 def test_an_older_export_is_put_right_by_a_pull(
     before: duckdb.DuckDBPyConnection, tmp_path: Path
 ) -> None:
-    before.execute("CREATE TABLE restricted_types (source_id VARCHAR, doc_type_raw VARCHAR)")
+    before.execute(search_index.SCHEMA)
     store = MemStore()
     search_index.export(before, store, tmp_path / "work", log=lambda _m: None)
     db = tmp_path / "pulled.duckdb"
@@ -208,7 +241,7 @@ def test_an_interrupted_pull_stores_the_leads_again(
     before: duckdb.DuckDBPyConnection, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """A pull cut off by the code before the rule, then finished by this one."""
-    before.execute("CREATE TABLE restricted_types (source_id VARCHAR, doc_type_raw VARCHAR)")
+    before.execute(search_index.SCHEMA)
     store, db = MemStore(), tmp_path / "pulled.duckdb"
     search_index.export(before, store, tmp_path / "work", log=lambda _m: None)
 
@@ -231,7 +264,7 @@ def test_a_type_no_longer_hidden_comes_back(
     monkeypatch.setattr(restricted_docs, "hidden_types", lambda *_a, **_k: [])
     compact(con)
     lake = search_index.FileSource(tmp_path / "lake")
-    assert search_index.build(con, lake, workers=1, log=lambda _m: None) == [REC]
+    assert search_index.build(con, lake, workers=1, log=lambda _m: None) == [UCC, REC]
     compact(con)
     assert f"{REC}:d1" in _refs(con, ONLY)
 
@@ -245,6 +278,10 @@ def test_an_older_index_still_answers(before: duckdb.DuckDBPyConnection) -> None
 def test_matcher_rows_about_them_go(con: duckdb.DuckDBPyConnection) -> None:
     con.execute("INSERT INTO m_matches (state, debtor_party_id, instrument_uid) VALUES "
                 "('TX', 'd1', 'cs1'), ('TX', 'd2', 'j1')")  # fmt: skip
+    con.execute("INSERT INTO m_debtor_summary (state, debtor_party_id, liens) VALUES "
+                "('TX', 'd1', 1), ('TX', 'd2', 1)")  # fmt: skip
+    con.execute("INSERT INTO m_person_of VALUES ('TX', 'd1', 'x1'), ('TX', 'd2', 'x2')")
+    con.execute("INSERT INTO m_people (state, person_id) VALUES ('TX', 'x1'), ('TX', 'x2')")
     con.execute("ALTER TABLE m_transfer_flags ADD COLUMN IF NOT EXISTS debt_uid VARCHAR")
     con.execute("INSERT INTO m_transfer_flags (state, debt_uid) VALUES ('TX', 'cs1'), ('TX', 'j1')")
     con.execute("INSERT INTO m_claim_assignment (state, uid) VALUES ('TX', 'cs1'), ('TX', 'j1')")
@@ -252,6 +289,9 @@ def test_matcher_rows_about_them_go(con: duckdb.DuckDBPyConnection) -> None:
     for table, col in (("m_matches", "instrument_uid"), ("m_transfer_flags", "debt_uid"),
                        ("m_claim_assignment", "uid")):  # fmt: skip
         assert con.execute(f"SELECT {col} FROM {table}").fetchall() == [("j1",)], table
+    # nor the totals they count in
+    assert con.execute("SELECT debtor_party_id FROM m_debtor_summary").fetchall() == [("d2",)]
+    assert con.execute("SELECT person_id FROM m_people").fetchall() == [("x2",)]
 
 
 def test_other_printed_types_stay(con: duckdb.DuckDBPyConnection) -> None:
