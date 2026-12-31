@@ -498,10 +498,25 @@ def test_a_dauphin_mortgage_shows_on_its_parcel_after_the_index_is_built(tmp_pat
     found = ("SELECT count(*) FROM instrument_parcels x JOIN owners o USING (parcel_uid) "
              "WHERE x.instrument_uid = 'm1'")  # fmt: skip
     search_index.build(con, source, log=lambda _m: None)
-    assert con.execute(found).fetchall() == [(0,)]  # as the recorder prints it
-    search_index.compact(con)
     assert con.execute(found).fetchall() == [(1,)]
-    # a reload brings the printed number back, and the next compact ties it again
+    # a reload brings the printed number in again: tied before the watchlist looks
     search_index.build(con, source, force=True, log=lambda _m: None)
+    assert con.execute(found).fetchall() == [(1,)]
+    # an index built before the rule: the next compact ties it
+    con.execute("UPDATE instrument_parcels SET parcel_uid = parcel_uid || '-000-0000', "
+                "method = 'index_parcel_id'")  # fmt: skip
+    assert con.execute(found).fetchall() == [(0,)]
     search_index.compact(con)
     assert con.execute(found).fetchall() == [(1,)]
+
+
+def test_a_number_is_rewritten_once_and_a_document_named_once() -> None:
+    rule = {"county": "42043", "sources": [REC], "steps": [{"drop_left": 2}], "index": True}
+    con = _index([(REC, "a", "42043-9912345")], ["42043-12345"])
+    assert pc.apply_to_index(con, [rule]) == 1
+    con.execute("UPDATE parcels SET parcel_uid = '42043-345'")
+    assert pc.apply_to_index(con, [rule]) == 0  # not 12345 -> 345
+    alnum = {**rule, "steps": [{"keep_alnum": True}]}
+    con = _index([(REC, "a", "42043-1-23"), (REC, "a", "42043-1.23")], ["42043-123"])
+    assert pc.apply_to_index(con, [alnum]) == 1
+    assert sorted(p for _u, p in _lots(con)).count("42043-123") == 1

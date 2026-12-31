@@ -237,8 +237,9 @@ def apply_to_index(
     The number is replaced, not added: a deed on two numbers would read as two parcels sold.
     It is left as printed when it is itself on the roll, when its rewrite is not, when two
     printed numbers that printed_alike tells apart reach that rewrite, and when the document
-    already names it. `method` says which rows a rule wrote; the lake is never touched, and
-    indexing the source again brings the printed numbers back."""
+    already names that parcel. `method` says which rows a rule wrote, and those are not
+    rewritten again; the lake is never touched. Indexing the source again brings the printed
+    numbers back: do that after a rule is taken out, or when the roll renumbers its parcels."""
     rules = load_rules() if rules is None else list(rules)
     changed = 0
     for rule in rules:
@@ -248,11 +249,12 @@ def apply_to_index(
         sources = ", ".join(_lit(s) for s in rule["sources"])
         county = f"starts_with(parcel_uid, {_lit(fips + '-')})"
         number = f"substr(printed, {len(fips) + 2})"
+        fresh = f"NOT ends_with(coalesce(method, ''), {_lit(INDEX_METHOD)})"
         con.execute(f"""
             CREATE OR REPLACE TEMP TABLE _renumber AS
             WITH lot AS (
                 SELECT DISTINCT parcel_uid AS printed FROM instrument_parcels
-                WHERE source_id IN ({sources}) AND {county}
+                WHERE source_id IN ({sources}) AND {county} AND {fresh}
             ), rw AS (
                 SELECT printed, {_lit(fips + "-")} || {sql_rewrite(number, rule["steps"])} AS rw,
                        {_sql_alnum(number)} AS a, {_sql_layout(number)} AS g
@@ -263,15 +265,24 @@ def apply_to_index(
                 SELECT printed, rw, {_sql_ambiguous("rw", "a", "g")} AS ambiguous FROM rw)
             WHERE NOT ambiguous AND rw <> printed
               AND rw IN (SELECT parcel_uid FROM parcels WHERE {county})""")  # noqa: S608 - repo config
+        # one row per document and parcel, however many ways the document spells the number
+        con.execute(f"""
+            CREATE OR REPLACE TEMP TABLE _move AS
+            SELECT x.source_id, x.instrument_uid, m.rw, min(m.printed) AS printed
+            FROM instrument_parcels x JOIN _renumber m ON m.printed = x.parcel_uid
+            WHERE x.source_id IN ({sources}) AND {fresh}
+            GROUP BY ALL""")  # noqa: S608 - repo config
         row = con.execute(f"""
             UPDATE instrument_parcels AS x
             SET parcel_uid = m.rw, method = concat_ws(':', x.method, {_lit(INDEX_METHOD)})
-            FROM _renumber m
-            WHERE x.parcel_uid = m.printed AND x.source_id IN ({sources})
+            FROM _move m
+            WHERE x.source_id = m.source_id AND x.instrument_uid = m.instrument_uid
+              AND x.parcel_uid = m.printed
               AND NOT EXISTS (SELECT 1 FROM instrument_parcels y WHERE y.source_id = x.source_id
                               AND y.instrument_uid = x.instrument_uid
                               AND y.parcel_uid = m.rw)""").fetchone()  # noqa: S608 - repo config
         con.execute("DROP TABLE _renumber")
+        con.execute("DROP TABLE _move")
         changed += int(row[0]) if row else 0
     return changed
 
@@ -407,10 +418,10 @@ def _confirm(
     owner_sources: Sequence[str],
     roles: Sequence[str] = DEBT_ROLES,
 ) -> dict[str, Any]:
-    """Share of joined pairs whose debtor (a party in one of `roles`) shares a name with the parcel's owner or a street
-    address (house number and street, city and ZIP aside: lists fill those differently) with
-    its situs: for pairs joined by the rule, pairs joined as printed (in this list, or in
-    the county's other lists if none) and random pairs."""
+    """Share of joined pairs in which one of the document's parties (those in `roles`) shares a
+    name with the parcel's owner, or a street address (house number and street, city and ZIP
+    aside: lists fill those differently) with its situs: for pairs joined by the rule, pairs
+    joined as printed (in this list, or in the county's other lists if none) and random pairs."""
     d_party = _read(lake, [source], "party")
     d_ip = _read(lake, [source], "instrument_party")
     d_addr = _read(lake, [source], "address")

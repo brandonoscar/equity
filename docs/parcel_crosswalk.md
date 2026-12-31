@@ -90,12 +90,22 @@ uv run python -m equity.matching.parcel_crosswalk check --lake data/lake --sourc
 ```
 
 These are mortgages, deeds and releases, not a debt list, so the rule is marked `index: true`:
-the **search index** applies it (`apply_to_index`, run by `search_index compact`), which is where
+the **search index** applies it (`apply_to_index`, run by `search_index` build and compact), which is where
 the packet, the title report and `--parcel` read recorded documents. The roll's number takes the
 printed one's place there, because one deed on two numbers would read as two parcels sold.
 `instrument_parcels.method` ends in `parcel_id_rule` on those rows. The lake keeps the printed
 number. After taking the rule out, index the source again (`build --only
-pa.dauphin.recorder_index --force`).
+pa.dauphin.recorder_index --force`) and run a full `compact`, which rebuilds the tables worked
+out from it.
+
+**A tied mortgage is not known to be unpaid.** The index holds 109,447 releases, but nothing in
+them names the loan they pay off, so none is linked. Every tied mortgage (97,439) therefore
+counts as open. In a 1-in-50 sample, about half (969 of 1,871) had a later release on the same
+parcel with the same borrower's name. Read `open_mortgages` and `open_principal` here as
+"recorded", not "owed", until releases are linked.
+
+One parcel, a timeshare resort, takes 3,480 of the documents. The recorder does print its
+number on them; the total says nothing of what that parcel's owner owes.
 
 The weekly match does not read this recorder index, so the rule adds nothing to it yet.
 

@@ -10,7 +10,7 @@
 # random pairs). `checked` is that check's result on the stored data.
 #
 # `index: true` also ties the source's documents to the roll in the search index
-# (parcel_crosswalk.apply_to_index, run by `search_index compact`). There the roll's number
+# (parcel_crosswalk.apply_to_index, run by `search_index` build and compact). There the roll's number
 # stands in the printed one's place, only where it is on the roll; the lake keeps the printed one.
 #
 # Steps: drop_left N, drop_right N, keep_alnum, strip_zeros, pad_left N, upper,
