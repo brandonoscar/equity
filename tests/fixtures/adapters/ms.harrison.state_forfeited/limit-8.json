@@ -1,0 +1,110 @@
+{
+ "layer": "https://services3.arcgis.com/giRjiTL1UH17pAvy/arcgis/rest/services/MSGCDelinquentParcels/FeatureServer/0",
+ "rows": [
+  {
+   "Assessed_Owner__Company_": "",
+   "Assessed_Owner__First_Name_": "TESTOWNER 377815",
+   "Assessed_Owner__Last_Name_": "TESTOWNER D51997",
+   "F__of_Active_Applications": 0,
+   "Market_Value": 0,
+   "OBJECTID": 212116,
+   "PARCEL_ID": "0208D-01-005.001",
+   "PPIN_NUM": 97914,
+   "Property_Address": "6910 TEST ST",
+   "Tax_Sale_Date": "08/27/2023",
+   "Taxes_and_Fees_Owed": 888.68
+  },
+  {
+   "Assessed_Owner__Company_": "",
+   "Assessed_Owner__First_Name_": "TESTOWNER FB7565",
+   "Assessed_Owner__Last_Name_": "TESTOWNER 077F51",
+   "F__of_Active_Applications": 3,
+   "Market_Value": 0,
+   "OBJECTID": 213321,
+   "PARCEL_ID": "0212P-02-061.000",
+   "PPIN_NUM": 74183,
+   "Property_Address": "3285 TEST ST",
+   "Tax_Sale_Date": "08/27/2023",
+   "Taxes_and_Fees_Owed": 2174.62
+  },
+  {
+   "Assessed_Owner__Company_": "TESTOWNER E2827A INC",
+   "Assessed_Owner__First_Name_": "",
+   "Assessed_Owner__Last_Name_": "",
+   "F__of_Active_Applications": 1,
+   "Market_Value": 0,
+   "OBJECTID": 214247,
+   "PARCEL_ID": "0213H-03-079.000",
+   "PPIN_NUM": 61995,
+   "Property_Address": "3582 TEST ST",
+   "Tax_Sale_Date": "08/27/2023",
+   "Taxes_and_Fees_Owed": 596.43
+  },
+  {
+   "Assessed_Owner__Company_": "",
+   "Assessed_Owner__First_Name_": "TESTOWNER 6C55C5",
+   "Assessed_Owner__Last_Name_": "TESTOWNER 9AB79A",
+   "F__of_Active_Applications": 1,
+   "Market_Value": 460,
+   "OBJECTID": 214401,
+   "PARCEL_ID": "0213H-05-068.001",
+   "PPIN_NUM": 69380,
+   "Property_Address": "4449 TEST ST",
+   "Tax_Sale_Date": "08/24/2014",
+   "Taxes_and_Fees_Owed": 40.4
+  },
+  {
+   "Assessed_Owner__Company_": "",
+   "Assessed_Owner__First_Name_": "TESTOWNER A54B63",
+   "Assessed_Owner__Last_Name_": "TESTOWNER 37EA13",
+   "F__of_Active_Applications": 2,
+   "Market_Value": 0,
+   "OBJECTID": 219602,
+   "PARCEL_ID": "0312K-01-084.000",
+   "PPIN_NUM": 71671,
+   "Property_Address": "4456 TEST ST",
+   "Tax_Sale_Date": "08/27/2023",
+   "Taxes_and_Fees_Owed": 287.08
+  },
+  {
+   "Assessed_Owner__Company_": "",
+   "Assessed_Owner__First_Name_": "TESTOWNER 9E2CFE",
+   "Assessed_Owner__Last_Name_": "TESTOWNER D90005",
+   "F__of_Active_Applications": 0,
+   "Market_Value": 0,
+   "OBJECTID": 219612,
+   "PARCEL_ID": "0312K-01-094.000",
+   "PPIN_NUM": 71661,
+   "Property_Address": "4456 TEST ST",
+   "Tax_Sale_Date": "08/27/2023",
+   "Taxes_and_Fees_Owed": 233.75
+  },
+  {
+   "Assessed_Owner__Company_": "",
+   "Assessed_Owner__First_Name_": "TESTOWNER 9E2CFE",
+   "Assessed_Owner__Last_Name_": "TESTOWNER D90005",
+   "F__of_Active_Applications": 0,
+   "Market_Value": 0,
+   "OBJECTID": 219680,
+   "PARCEL_ID": "0312K-01-165.000",
+   "PPIN_NUM": 71707,
+   "Property_Address": "8132 TEST ST",
+   "Tax_Sale_Date": "08/27/2023",
+   "Taxes_and_Fees_Owed": 282.16
+  },
+  {
+   "Assessed_Owner__Company_": "",
+   "Assessed_Owner__First_Name_": "TESTOWNER 9E2CFE",
+   "Assessed_Owner__Last_Name_": "TESTOWNER D90005",
+   "F__of_Active_Applications": 0,
+   "Market_Value": 0,
+   "OBJECTID": 219872,
+   "PARCEL_ID": "0312K-02-105.000",
+   "PPIN_NUM": 71435,
+   "Property_Address": "",
+   "Tax_Sale_Date": "08/27/2023",
+   "Taxes_and_Fees_Owed": 216.3
+  }
+ ],
+ "where": "1=1"
+}

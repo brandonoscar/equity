@@ -1,0 +1,45 @@
+source_id: oh.marion.delinquent_taxes
+state: OH
+county_fips: "39101"   # Marion County (Marion)
+# Marion County Auditor's Office (ArcGIS Online org 'Marion County Auditor's Office', user
+# mcaogis), hosted layer 'DelqTaxDownload' (Parcel_Points), the layer behind the Auditor's public
+# 'Delinquent & Foreclosure Dashboard Map': one point per parcel with delinquent real property
+# tax, with the parcel number (PIN), the owner of record (OWNER1, continued in OWNER2) and
+# mailing address (OWNER3 street, OWNER4 city, state and ZIP), the years delinquent (YEARS),
+# delinquent real estate tax (AMTDUERE = TOTTAXDUE) and special assessments (AMTDUESA =
+# TOTSADUE), payments (TOTALPMT) and the balance (TOTALDUE = tax + assessments on every row),
+# a delinquent-contract flag (DELQC '** DELQ CONTRACT **'), 'REFERRED TO PROSC',
+# 'FORECLOSURE' and a case status ('Order of Sale', 'J.E. of Foreclosure', 'Payment Plan',
+# 'Stay in Bankruptcy', ...), all kept in the raw row as printed.
+# 2,523 parcels on 2026-12-23 (layer last edited 2026-12-22), $8.56M due, 1 to 9 years
+# delinquent. 150 of 150 sampled PINs ('123110102800') found as LocalParcelID in
+# oh.statewide.parcels for County 'Marion' on 2026-12-23.
+# Delinquent real estate taxes are a lien on the parcel (ORC 5721.10); a senior lien, not a
+# judgment. No delinquency or list date is published, so the date is the day the list is read.
+# No paid flag: a parcel paid in full drops off the layer. The same org's 'DelinquentTax'
+# Master List (34,414 parcels) is the whole county's parcel file with a land-bank program's
+# working columns, not read. Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://services.arcgis.com/T6eVl85nNm64wxjn/arcgis/rest/services/DelqTaxDownload/FeatureServer/0
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, OWNER1, OWNER2, OWNER3, OWNER4, YEARS, DELQC, AMTDUERE, AMTDUESA,
+         TOTALPMT, TOTALDUE, REFR_PROSC, TRS_FORCL, STATUS]
+listed_on: listed_on
+date_field: listed_on
+uid: PIN
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Marion County delinquent real estate tax
+amount: TOTALDUE
+parties:
+  - role: debtor
+    name: [OWNER1, OWNER2]
+    address: {line1: OWNER3, csz: OWNER4}   # the owner's mailing address
+  - {role: creditor, const: Marion County Treasurer, person_names: false}
+parcel: {kind: pin, field: PIN, county_fips: "39101"}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8c0f7c5e4ffa48ebaf0fbff5280c8f67
+  summary: "Marion County Auditor's Office (Marion County, OH) public ArcGIS Online layer, behind the Auditor's public delinquent and foreclosure dashboard map, free, no login, account or CAPTCHA. No licenseInfo, accessInformation or description on the item or its web map; no use, purpose, redistribution or commercial restriction. services.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,62 @@
+{
+ "layer": "https://services7.arcgis.com/HM4C7tGF5KT34U6h/arcgis/rest/services/TAX_SALE_2024/FeatureServer/0",
+ "rows": [
+  {
+   "FID": 1,
+   "TOWNNM1": "TESTOWNER 2EF098",
+   "TOWNNM2": " ",
+   "TPARCEL": "03-1-02.0-4-001-018.000",
+   "Total_Due": 3702.4
+  },
+  {
+   "FID": 2,
+   "TOWNNM1": "TESTOWNER 51E42C",
+   "TOWNNM2": " ",
+   "TPARCEL": "03-1-02.0-4-002-083.000",
+   "Total_Due": 3423.86
+  },
+  {
+   "FID": 3,
+   "TOWNNM1": "TESTOWNER 92E350",
+   "TOWNNM2": " ",
+   "TPARCEL": "04-4-20.0-1-001-005.000",
+   "Total_Due": 377.86
+  },
+  {
+   "FID": 4,
+   "TOWNNM1": "TESTOWNER 92E350",
+   "TOWNNM2": " ",
+   "TPARCEL": "04-4-20.0-1-001-004.000",
+   "Total_Due": 6076.06
+  },
+  {
+   "FID": 5,
+   "TOWNNM1": "TESTOWNER 3E4550",
+   "TOWNNM2": " ",
+   "TPARCEL": "04-7-26.0-4-002-020.000",
+   "Total_Due": 533.29
+  },
+  {
+   "FID": 6,
+   "TOWNNM1": "TESTOWNER 3F4EC0",
+   "TOWNNM2": "TESTOWNER A320DF",
+   "TPARCEL": "04-7-36.0-2-006-116.000",
+   "Total_Due": 4381.62
+  },
+  {
+   "FID": 7,
+   "TOWNNM1": "TESTOWNER 29DB8B",
+   "TOWNNM2": " ",
+   "TPARCEL": "10-7-26.0-2-007-093.000",
+   "Total_Due": 7617.15
+  },
+  {
+   "FID": 8,
+   "TOWNNM1": "TESTOWNER EA9C94",
+   "TOWNNM2": " ",
+   "TPARCEL": "10-6-23.0-4-005-145.000",
+   "Total_Due": 4227.86
+  }
+ ],
+ "where": "1=1"
+}

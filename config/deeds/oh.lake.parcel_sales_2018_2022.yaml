@@ -1,0 +1,32 @@
+source_id: oh.lake.parcel_sales_2018_2022
+state: OH
+county_fips: "39085"
+# Lake County OH sales 2018-2022 (ArcGIS Online item 'Update_Parcels_Sales2018_2022_Final_WFL1',
+# Lake County GIS Department organisation, layer 6 'AllYear_2018_2022_Final'; 17,786 rows on
+# 2026-12-22, sale dates 2018-01-02 to 2022-12-30): the auditor's transfers with price, the
+# instrument type ('WD:WARRANTY DEED', "SH:SHERIFF'S DEED", 'QCE:QUIT CLAIM DEED - EXEMPT'),
+# transfer number, the number of parcels in the sale and the auditor's validity code (SALEVAL
+# 0, 7, 9). Loaded as DEED instruments with no parties: DeededOwner is the owner when the layer
+# was built (the same name on every sale of a parcel), not the grantee, so it is not read. PIN is
+# the dashed parcel number, the same as oh.lake.parcels PIN. A parcel's transfer number repeats
+# across years, so the uid adds the sale date.
+api: arcgis
+layer_url: https://services6.arcgis.com/B46Y85jouykB6S9l/arcgis/rest/services/Update_Parcels_Sales2018_2022_Final_WFL1/FeatureServer/6
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, PARID, TRANSNO, SALEDT, PRICE, Instrument_Type, SALEVAL, No_Of_Parcels]
+date_field: SALEDT
+partition: oid                 # object ids 1 to 17,787
+oid_window: 10000
+uid: [TRANSNO, PARID, SALEDT]
+doc_type: DEED
+doc_type_raw: {field: Instrument_Type}
+consideration: PRICE
+facts: {sale_validity: SALEVAL, parcels_in_sale: No_Of_Parcels}
+parties: []   # DeededOwner is the current owner, not the buyer
+parcel: {kind: pin, field: PIN, county_fips: "39085"}   # = oh.lake.parcels PIN
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ebe70b5e72e64075b225cc5d03bbb942
+  summary: "Lake County (OH) GIS Department ArcGIS Online organisation (urlKey LakeOHGIS, the same organisation as oh.lake.parcels; item owner branchlakeAGO, tag 'Lake County Ohio Sales'), public hosted FeatureServer, free, no login, token or fee. Item licenseInfo, accessInformation and description are empty (read 2026-12-22): no license grant, use, resale or redistribution clause. services6.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

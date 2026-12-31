@@ -16,9 +16,13 @@ criteria (the day as both file dates, every other field blank):
 
 A day whose count or list reaches Max is asked again by document type (inst_type, a quoted list of
 the codes in Lookup/InstrumentTypeLookup), the list halved while its answer is still full, until as
-many instruments are in as the whole day's Count. That is then asked a second time: a Count that
-changed, or that does not pass Max, leaves the day search_capped. Types never stored are not asked
-for: the Count includes them, and the day's search_rows_missing lists them under not_asked.
+many instruments are in as the whole day's Count. Types never stored are not asked for. A day over
+the limit that is still short (Madison's yearly tax sale, all of one type: 3,248 instruments on
+2017-08-28, limit 2,000) is then searched by the first letter or digit of the grantor's name, then
+of the grantee's, and by two letters where one is over the limit too (an official named on every
+tax sale row), until the count is reached (that day: all 3,248, 2026-12-23). The Count is asked a
+second time at the end: one that changed, or that does not pass Max, leaves the day search_capped;
+a day still short is marked search_rows_missing, with the types left out under not_asked.
 
 An instrument gives its number (inst_num, or DuProcess's record id where a county prints 0),
 the filing time, the book and page, the type name, the first grantor (from_party) and the
@@ -26,7 +30,9 @@ first grantee (to_party), the county's parcel id, and
 the subdivision, lot, block and section-township-range. The other parties of a many-party
 instrument are on its detail page, which is not read (one more request per instrument). A
 config's codes are the county's type names in capitals, from its type list (names cut at 20
-characters) and from live rows; a row's name not in the config is tried cut at 20. The
+characters) and from live rows; a row's name not in the config is tried cut at 20. A
+config with `related: true` (Madison) also reads the documents a row cites
+(related_instrument); they become references for the types whose config names a `ref`. The
 legal fields and the parcel id are kept as legal description text. The clerk's user field
 (status_user) is never stored.
 """
@@ -34,19 +40,29 @@ legal fields and the parcel id are kept as legal description text. The clerk's u
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Mapping, Sequence
 from dataclasses import replace
 from datetime import date
 from typing import Any, ClassVar
 
-from equity.adapters.day_index import DayIndexAdapter, DaySearch, SearchRefused, by_type
-from equity.adapters.day_index import platform_adapters as _platform_adapters
-from equity.adapters.recorder_platform import ChallengeError
+from equity.adapters.day_index import (
+    DayIndexAdapter,
+    DaySearch,
+    SearchRefused,
+    by_type,
+    load_config,
+)
+from equity.adapters.recorder_platform import ChallengeError, platform_configs
 
 PLATFORM = "duprocess"
 # The county's type list (Lookup/InstrumentTypeLookup) cuts names at this many characters;
 # rows carry up to 30 ("APPOINTMENT OF SUBSTITUTED TRU").
 LOOKUP_NAME_CHARS = 20
+# The first characters of a party's name an over-limit day is searched by.
+INITIALS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+# How many characters it is split by where one answer is itself cut at the limit.
+MAX_PREFIX = 2
 
 # The criteria object the page sends (home_index.js), every field blank but the dates.
 _BLANK = ("direction", "full_name", "inst_type", "inst_book_type_id", "location_id",
@@ -59,13 +75,16 @@ _FALSE = ("greater_than_page", "q_ne", "q_nw", "q_se", "q_sw", "q_q_ne", "q_q_nw
           "q_q_sw", "q_q_search_type")  # fmt: skip
 
 
-def criteria(day: date, types: Sequence[str] = ()) -> str:
-    """The day's search, of every type or of these type codes (the page's quoted list)."""
+def criteria(day: date, types: Sequence[str] = (), side: str = "", prefix: str = "") -> str:
+    """One day's search, of every type or of these type codes (the page's quoted list); side F
+    (grantor) or T (grantee) asks only for names on that side that start with prefix."""
     us = day.strftime("%m/%d/%Y")
     c: dict[str, Any] = dict.fromkeys(_BLANK, "")
     c.update(dict.fromkeys(_FALSE, False))
     c.update(name_direction=True, file_date_start=us, file_date_end=us,
              inst_type=",".join(f"'{t}'" for t in types))  # fmt: skip
+    if side:
+        c.update(direction=side, full_name=prefix, name_direction=False)
     return json.dumps([c], separators=(",", ":"), sort_keys=True)
 
 
@@ -109,6 +128,16 @@ def instrument_number(r: Mapping[str, Any]) -> str:
     return f"GIN {gin}" if gin.strip("0") else ""
 
 
+def cited_numbers(r: Mapping[str, Any]) -> list[str]:
+    """The instrument numbers of related_instrument ("<number> bk:<book>/<page>", one a line).
+    The site lists a pair on both documents, so a later number is the document citing this
+    one and is left out; numbers of another length are another series and are kept."""
+    own = _s(r.get("inst_num"))
+    found = re.findall(r"(?m)^\s*(\d+) bk:", str(r.get("related_instrument") or ""))
+    return [n for n in dict.fromkeys(found)
+            if n != own and not (len(n) == len(own) and n > own)]  # fmt: skip
+
+
 def parse_rows(rows: list[Mapping[str, Any]]) -> list[dict[str, Any]]:
     """Documents: number, filed (MM/DD/YYYY), code (type name), book, page, legal, parties."""
     docs = []
@@ -132,6 +161,7 @@ class DuProcess(DayIndexAdapter):
 
     source_id: ClassVar[str] = PLATFORM
     access_method: ClassVar[str] = "api"
+    related: ClassVar[bool] = False
 
     def code_key(self, name: str) -> str:
         """A row's type name as the config knows it: the name itself, or, when only the
@@ -142,9 +172,11 @@ class DuProcess(DayIndexAdapter):
         short = name[:LOOKUP_NAME_CHARS].rstrip()
         return short if short in cfg.codes or short in cfg.excluded else name
 
-    def _get(self, path: str, day: date, types: Sequence[str] = ()) -> Any:
+    def _get(
+        self, path: str, day: date, types: Sequence[str] = (), side: str = "", prefix: str = ""
+    ) -> Any:
         url = self.config.base_url + path
-        params = {"criteria_array": criteria(day, types), "user_id": ""}
+        params = {"criteria_array": criteria(day, types, side, prefix), "user_id": ""}
         return _json(self.page(url, self.client.get(url, params)))
 
     def login_required(self) -> bool:
@@ -173,8 +205,38 @@ class DuProcess(DayIndexAdapter):
             return by_type(whole, (), ask, counted=True, together=True)
         codes, left_out = self.type_codes()
         found = by_type(whole, codes, ask, counted=True, together=True, not_asked=left_out)
+        if total > cap and found.read < found.total:
+            found = self._by_name(day, cap, found)
         again, _ = self._count(day)
         return found if again == total else replace(found, counted=False, recount=again)
+
+    def _by_name(self, day: date, cap: int, found: DaySearch) -> DaySearch:
+        """`found`, a day over the limit and still short of its count, completed by the first
+        characters of the parties' names. A number read before does not count towards the day's
+        total again, whatever this answer says of it."""
+        docs, read, pages = list(found.docs), found.read, found.pages
+        numbers = {d["number"] for d in docs}
+        seen = {(d["number"], d["book"], d["page"]) for d in docs}
+        queue = [(s, c) for s in "FT" for c in INITIALS]
+        while queue and read < found.total:
+            side, prefix = queue.pop(0)
+            more = self._get("Home/CriteriaSearch", day, (), side, prefix)
+            pages += 1
+            if not isinstance(more, list):
+                raise SearchRefused(f"{self.source_id}: the rest of {day} is not a list")
+            if len(more) >= cap and len(prefix) < MAX_PREFIX:
+                queue += [(side, prefix + c) for c in INITIALS[:26]]
+            for d in self._docs(more):
+                ident = (d["number"], d["book"], d["page"])
+                if ident not in seen:
+                    seen.add(ident)
+                    docs.append(d)
+                    read += d["number"] not in numbers
+                    numbers.add(d["number"])
+        found = replace(found, docs=docs, read=read, pages=pages)
+        if found.counted and read == found.total:
+            return replace(found, cap=None, full_types=())
+        return found
 
     def _count(self, day: date, types: Sequence[str] = ()) -> tuple[int, int]:
         """(the site's count, the most one answer holds) of one search."""
@@ -191,17 +253,14 @@ class DuProcess(DayIndexAdapter):
         rows = self._get("Home/CriteriaSearch", day, types) if total else []
         if not isinstance(rows, list):
             raise SearchRefused(f"{self.source_id}: the answer to {day} is not a list")
-        docs = parse_rows(rows)
-        for d in docs:
-            d["code"] = self.code_key(d["code"])
-        return total, cap, docs
+        return total, cap, self._docs(rows)
 
     def type_codes(self) -> tuple[list[str], list[str]]:
         """The codes the search page's type list sends: those to ask for, and those of the types
-        never stored."""
+        never stored. Where the list is empty only the names are asked for."""
         url = self.config.base_url + "Lookup/InstrumentTypeLookup"
         listed = _json(self.page(url, self.client.get(url, {})))
-        if not isinstance(listed, dict) or not listed:
+        if not isinstance(listed, dict):
             raise SearchRefused(f"{self.source_id}: no list of document types")
         codes: list[str] = []
         left_out: list[str] = []
@@ -210,7 +269,20 @@ class DuProcess(DayIndexAdapter):
             (left_out if never else codes).append(str(code))
         return codes, left_out
 
+    def _docs(self, rows: list[Mapping[str, Any]]) -> list[dict[str, Any]]:
+        docs = parse_rows(rows)
+        for d, r in zip(docs, rows, strict=True):
+            d["code"] = self.code_key(d["code"])
+            if self.related:
+                d["refs"] = cited_numbers(r)
+        return docs
+
 
 def duprocess_adapters() -> tuple[type[DayIndexAdapter], ...]:
     """One adapter class per config/recorders/*.yaml with platform: duprocess."""
-    return _platform_adapters(PLATFORM, DuProcess, "DuProcess_")
+    out = []
+    for d in platform_configs(PLATFORM):
+        cfg = load_config(d)
+        attrs = {"source_id": cfg.source_id, "config": cfg, "related": bool(d.get("related"))}
+        out.append(type("DuProcess_" + cfg.source_id.replace(".", "_"), (DuProcess,), attrs))
+    return tuple(out)

@@ -1,0 +1,21 @@
+{
+ "rows": [
+  {
+   "amount_due": "177.80",
+   "contract": "",
+   "home": "01-888-00-051-29",
+   "list_name": "Manufactured Home",
+   "other_name": "",
+   "owner": "TESTOWNER A33D68"
+  },
+  {
+   "amount_due": "27.26",
+   "contract": "",
+   "home": "01-888-00-012-16",
+   "list_name": "Manufactured Home",
+   "other_name": "",
+   "owner": "TESTOWNER A27F60"
+  }
+ ],
+ "url": "https://auditor.ashtabulacounty.gov/DNN/Portals/0/Delinquent%20Lists/PROOF-%20Del%20Tax%20List%2010.02.25.pdf"
+}

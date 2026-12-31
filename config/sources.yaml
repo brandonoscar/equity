@@ -1200,3 +1200,33 @@ co.gunnison.tax_lien_sale:
 
 co.park.county_held_tax_liens:
   min_interval_s: 2.5
+
+ca.lassen.recorder_index:
+  min_interval_s: 3.0
+
+co.garfield.recorder_index:
+  min_interval_s: 2.0
+
+ms.madison.recorder_index:
+  min_interval_s: 10.0
+
+ms.marion.recorder_index:
+  min_interval_s: 2.0
+
+mt.glacier.recorder_index:
+  min_interval_s: 3.0
+
+mt.golden_valley.recorder_index:
+  min_interval_s: 3.0
+
+nc.orange.recorder_index:
+  min_interval_s: 2.0
+
+nv.lyon.recorder_index:
+  min_interval_s: 3.0
+
+oh.knox.recorder_index:
+  min_interval_s: 2.5
+
+ut.washington.recorder_index:
+  min_interval_s: 2.0
