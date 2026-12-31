@@ -6,9 +6,9 @@
 # leaks, one case each, not a sample, so its shares are low by design: they show how many of
 # the known leaks are still open, and every fix raises one.
 fast:
-  title: 0.133
-  mortgage: 0.272
-  lien_order: 0.125
+  title: 0.266
+  mortgage: 0.5
+  lien_order: 0.555
   tax_sale: 0.5
   judgment: 0.4
   identity: 0.75

@@ -1,0 +1,102 @@
+{
+ "layer": "https://www.jfksgis.us/server/rest/services/PlanningZoning/TaxSale2026/MapServer/0",
+ "rows": [
+  {
+   "FIRST_NAME": "TESTOWNER 03A184",
+   "FinalTotal": 73020,
+   "KSPID": "0440293001028004000",
+   "LAST_NAME": "TESTOWNER C1AE8F",
+   "OBJECTID": 2,
+   "PartyAddress": "4228 TEST ST",
+   "PartyName": "TESTOWNER 75D374",
+   "PropertyAddress": "4449 TEST ST",
+   "QuickRefID": "R437",
+   "Years_Due": "2020-2024"
+  },
+  {
+   "FIRST_NAME": "TESTOWNER 5D9486",
+   "FinalTotal": 58680,
+   "KSPID": "0440762401024001000",
+   "LAST_NAME": "TESTOWNER 470EEE",
+   "OBJECTID": 5,
+   "PartyAddress": "4271 TEST ST",
+   "PartyName": "TESTOWNER 2E1E9A",
+   "PropertyAddress": "7965 TEST ST",
+   "QuickRefID": "R1023",
+   "Years_Due": "2019-2024"
+  },
+  {
+   "FIRST_NAME": "TESTOWNER 5D9486",
+   "FinalTotal": 17750,
+   "KSPID": "0440762401024002000",
+   "LAST_NAME": "TESTOWNER 470EEE",
+   "OBJECTID": 6,
+   "PartyAddress": "4271 TEST ST",
+   "PartyName": "TESTOWNER 2E1E9A",
+   "PropertyAddress": "3633 TEST ST",
+   "QuickRefID": "R1024",
+   "Years_Due": "2019-2024"
+  },
+  {
+   "FIRST_NAME": "TESTOWNER A3DCC2",
+   "FinalTotal": 11140,
+   "KSPID": "0440972603019010000",
+   "LAST_NAME": "TESTOWNER 8CD40E",
+   "OBJECTID": 12,
+   "PartyAddress": "2919 TEST ST",
+   "PartyName": "TESTOWNER C4C2D4",
+   "PropertyAddress": "5084 TEST ST",
+   "QuickRefID": "R2270",
+   "Years_Due": "2020-2024"
+  },
+  {
+   "FIRST_NAME": "TESTOWNER 312483",
+   "FinalTotal": 41910,
+   "KSPID": "0441293204026004000",
+   "LAST_NAME": "TESTOWNER FB0D73",
+   "OBJECTID": 24,
+   "PartyAddress": "5957 TEST ST",
+   "PartyName": "TESTOWNER E2CA6C",
+   "PropertyAddress": "1639 TEST ST",
+   "QuickRefID": "R3652",
+   "Years_Due": "2019-2024"
+  },
+  {
+   "FIRST_NAME": "TESTOWNER D5CC36",
+   "FinalTotal": 1070,
+   "KSPID": "0441392901005003000",
+   "LAST_NAME": "TESTOWNER B9424C",
+   "OBJECTID": 25,
+   "PartyAddress": "2426 TEST ST",
+   "PartyName": "TESTOWNER BAD64F",
+   "PropertyAddress": "8784 TEST ST",
+   "QuickRefID": "R4087",
+   "Years_Due": "2019-2024"
+  },
+  {
+   "FIRST_NAME": "TESTOWNER 0A2052",
+   "FinalTotal": 7710,
+   "KSPID": "0441392901005028000",
+   "LAST_NAME": "TESTOWNER EC529E",
+   "OBJECTID": 26,
+   "PartyAddress": "1839 TEST ST",
+   "PartyName": "TESTOWNER 84777D",
+   "PropertyAddress": "5599 TEST ST",
+   "QuickRefID": "R4109",
+   "Years_Due": "2019-2024"
+  },
+  {
+   "FIRST_NAME": "TESTOWNER BD11F1",
+   "FinalTotal": 1980,
+   "KSPID": "0441392901011015000",
+   "LAST_NAME": "TESTOWNER EA1848",
+   "OBJECTID": 27,
+   "PartyAddress": "395 TEST ST",
+   "PartyName": "TESTOWNER 189D51",
+   "PropertyAddress": "7536 TEST ST",
+   "QuickRefID": "R4255",
+   "Years_Due": "2019-2024"
+  }
+ ],
+ "where": "1=1"
+}

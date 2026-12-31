@@ -1,0 +1,40 @@
+source_id: ca.tuolumne.groveland_delinquent_charges
+state: CA
+county_fips: "06109"   # Tuolumne County (Groveland, Pine Mountain Lake)
+# Groveland Community Services District: unpaid utility charges and delinquencies for the fiscal year
+# 2025-2026, with the property owner, for the Tuolumne County property tax roll (Exhibit A of
+# Resolution 23-2026, board meeting of July 8, 2026, the date used here). A charge paid since is not
+# marked. 35 lines, $37,097.06, the total it prints (2026-12-28).
+# The packet says it lists "the associated property owners and the assessor's parcel numbers".
+# Tuolumne County parcels are not in the lake, so the parcel numbers have nothing to join to yet.
+# A new packet each July at a new address. Debt kind: utility_lien.
+api: pdf
+url: https://www.gcsd.org/files/b04ccfafe/Item+4A+FY+2025-26+Property+Tax+Rolls.pdf
+pdf_engine: pdfminer
+header: APN
+pdf_blocks:
+  start: '[0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3}\s*\$\s*[0-9,]+\.[0-9]{2}\s*$'
+  run_sep: " "
+  line_sep: " // "
+  fields:
+    owner_name: '^\s*(\S.*?)\s+[0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3}'
+    parcel_number: '^[^/]*?([0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3})'
+    balance: '^[^$/]*\$\s*([0-9,]+\.[0-9]{2})'
+  require: [owner_name, parcel_number, balance]
+listed_on: list_date
+list_date: "2026-07-08"
+date_field: list_date
+uid: [owner_name, parcel_number, balance]
+doc_type: STATUTORY_LIEN
+doc_type_raw: Groveland Community Services District unpaid charges for the 2026-2027 tax roll
+amount: balance
+parties:
+  - {role: debtor, name: owner_name}
+  - {role: creditor, const: Groveland Community Services District, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "06109"}
+terms:
+  url: https://www.gcsd.org/
+  summary: "Groveland Community Services District board packet, a free PDF on the district's site, no login, CAPTCHA or fee; no reuse limit stated in the file. robots.txt does not disallow the path."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

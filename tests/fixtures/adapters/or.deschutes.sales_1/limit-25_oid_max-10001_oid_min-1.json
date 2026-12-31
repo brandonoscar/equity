@@ -1,0 +1,281 @@
+{
+ "layer": "https://maps.deschutes.org/arcgis/rest/services/OpenData/TablesFD/MapServer/9",
+ "rows": [
+  {
+   "Book_Page_1": "2012-47203",
+   "Buyer_1": "TESTOWNER 92BD95 LLC",
+   "OBJECTID": 2,
+   "Reject_Code_1": "06",
+   "Reject_Description_1": "GRANTEE IS RELATED/FRIENDS/BUSINESS ASSOCIATES",
+   "Sales_Date_1": 1353283200000,
+   "Seller_1": "TESTOWNER 76B086",
+   "Taxlot": "1408000000100",
+   "Total_Sales_Price_1": 0
+  },
+  {
+   "Book_Page_1": "2020-70840",
+   "Buyer_1": "TESTOWNER 254EB3 LLC",
+   "OBJECTID": 4,
+   "Reject_Code_1": "06",
+   "Reject_Description_1": "GRANTEE IS RELATED/FRIENDS/BUSINESS ASSOCIATES",
+   "Sales_Date_1": 1608249600000,
+   "Seller_1": "TESTOWNER 76B086",
+   "Taxlot": "1408000000201",
+   "Total_Sales_Price_1": 0
+  },
+  {
+   "Book_Page_1": "2012-47203",
+   "Buyer_1": "TESTOWNER 92BD95 LLC",
+   "OBJECTID": 5,
+   "Reject_Code_1": "06",
+   "Reject_Description_1": "GRANTEE IS RELATED/FRIENDS/BUSINESS ASSOCIATES",
+   "Sales_Date_1": 1353283200000,
+   "Seller_1": "TESTOWNER 76B086",
+   "Taxlot": "1408000000202",
+   "Total_Sales_Price_1": 0
+  },
+  {
+   "Book_Page_1": "2012-47203",
+   "Buyer_1": "TESTOWNER 92BD95 LLC",
+   "OBJECTID": 6,
+   "Reject_Code_1": "06",
+   "Reject_Description_1": "GRANTEE IS RELATED/FRIENDS/BUSINESS ASSOCIATES",
+   "Sales_Date_1": 1353283200000,
+   "Seller_1": "TESTOWNER 76B086",
+   "Taxlot": "1408000000300",
+   "Total_Sales_Price_1": 0
+  },
+  {
+   "Book_Page_1": "2003-88078",
+   "Buyer_1": "TESTOWNER C34CA9",
+   "OBJECTID": 7,
+   "Reject_Code_1": "35",
+   "Reject_Description_1": "MULTIPLE ACCOUNTS INVOLVED IN SALE",
+   "Sales_Date_1": 1071792000000,
+   "Seller_1": "TESTOWNER 30FF25 CO",
+   "Taxlot": "1408000000400",
+   "Total_Sales_Price_1": 611476
+  },
+  {
+   "Book_Page_1": "2003-88078",
+   "Buyer_1": "TESTOWNER C34CA9",
+   "OBJECTID": 8,
+   "Reject_Code_1": "35",
+   "Reject_Description_1": "MULTIPLE ACCOUNTS INVOLVED IN SALE",
+   "Sales_Date_1": 1071792000000,
+   "Seller_1": "TESTOWNER 30FF25 CO",
+   "Taxlot": "1408000000500",
+   "Total_Sales_Price_1": 611476
+  },
+  {
+   "Book_Page_1": "2020-58673",
+   "Buyer_1": "TESTOWNER BEBBD0",
+   "OBJECTID": 10,
+   "Reject_Code_1": "22",
+   "Reject_Description_1": "SPECIALLY ASSESSED",
+   "Sales_Date_1": 1603843200000,
+   "Seller_1": "TESTOWNER B08EEC",
+   "Taxlot": "1409000000200",
+   "Total_Sales_Price_1": 591135
+  },
+  {
+   "Book_Page_1": "2020-58721",
+   "Buyer_1": "TESTOWNER D47C55",
+   "OBJECTID": 11,
+   "Reject_Code_1": "08",
+   "Reject_Description_1": "GRANTOR/GRANTEE ARE THE SAME",
+   "Sales_Date_1": 1603843200000,
+   "Seller_1": "TESTOWNER 700BD0",
+   "Taxlot": "1409000000201",
+   "Total_Sales_Price_1": 0
+  },
+  {
+   "Book_Page_1": "2012-47203",
+   "Buyer_1": "TESTOWNER 92BD95 LLC",
+   "OBJECTID": 14,
+   "Reject_Code_1": "06",
+   "Reject_Description_1": "GRANTEE IS RELATED/FRIENDS/BUSINESS ASSOCIATES",
+   "Sales_Date_1": 1353283200000,
+   "Seller_1": "TESTOWNER 76B086",
+   "Taxlot": "1409000000400",
+   "Total_Sales_Price_1": 0
+  },
+  {
+   "Book_Page_1": "2021-52536",
+   "Buyer_1": "TESTOWNER A49A6A LLC",
+   "OBJECTID": 16,
+   "Reject_Code_1": "22",
+   "Reject_Description_1": "SPECIALLY ASSESSED",
+   "Sales_Date_1": 1631232000000,
+   "Seller_1": "TESTOWNER 83E2D0",
+   "Taxlot": "1409000000800",
+   "Total_Sales_Price_1": 1775000
+  },
+  {
+   "Book_Page_1": "2021-52536",
+   "Buyer_1": "TESTOWNER A49A6A LLC",
+   "OBJECTID": 17,
+   "Reject_Code_1": "22",
+   "Reject_Description_1": "SPECIALLY ASSESSED",
+   "Sales_Date_1": 1631232000000,
+   "Seller_1": "TESTOWNER 83E2D0",
+   "Taxlot": "1409000000801",
+   "Total_Sales_Price_1": 1775000
+  },
+  {
+   "Book_Page_1": "2003-88078",
+   "Buyer_1": "TESTOWNER C34CA9",
+   "OBJECTID": 20,
+   "Reject_Code_1": "35",
+   "Reject_Description_1": "MULTIPLE ACCOUNTS INVOLVED IN SALE",
+   "Sales_Date_1": 1071792000000,
+   "Seller_1": "TESTOWNER 30FF25 CO",
+   "Taxlot": "1409000001500",
+   "Total_Sales_Price_1": 611476
+  },
+  {
+   "Book_Page_1": "2003-88078",
+   "Buyer_1": "TESTOWNER C34CA9",
+   "OBJECTID": 22,
+   "Reject_Code_1": "35",
+   "Reject_Description_1": "MULTIPLE ACCOUNTS INVOLVED IN SALE",
+   "Sales_Date_1": 1071792000000,
+   "Seller_1": "TESTOWNER 30FF25 CO",
+   "Taxlot": "1409000001700",
+   "Total_Sales_Price_1": 611476
+  },
+  {
+   "Book_Page_1": "2021-33445",
+   "Buyer_1": "TESTOWNER DEC888",
+   "OBJECTID": 23,
+   "Reject_Code_1": "22",
+   "Reject_Description_1": "SPECIALLY ASSESSED",
+   "Sales_Date_1": 1622505600000,
+   "Seller_1": "TESTOWNER 4D1C98",
+   "Taxlot": "1409000001800",
+   "Total_Sales_Price_1": 2350000
+  },
+  {
+   "Book_Page_1": "2025-24384",
+   "Buyer_1": "TESTOWNER 9E6B78",
+   "OBJECTID": 24,
+   "Reject_Code_1": "08",
+   "Reject_Description_1": "GRANTOR/GRANTEE ARE THE SAME",
+   "Sales_Date_1": 1757289600000,
+   "Seller_1": "TESTOWNER 8A001C",
+   "Taxlot": "1409000001801",
+   "Total_Sales_Price_1": 0
+  },
+  {
+   "Book_Page_1": "2000-46536",
+   "Buyer_1": "TESTOWNER CB4562",
+   "OBJECTID": 25,
+   "Reject_Code_1": "22",
+   "Reject_Description_1": "SPECIALLY ASSESSED",
+   "Sales_Date_1": 974160000000,
+   "Seller_1": "TESTOWNER 6FF973",
+   "Taxlot": "1409000001900",
+   "Total_Sales_Price_1": 1268000
+  },
+  {
+   "Book_Page_1": "2014-2570",
+   "Buyer_1": "TESTOWNER 8B416C",
+   "OBJECTID": 29,
+   "Reject_Code_1": "08",
+   "Reject_Description_1": "GRANTOR/GRANTEE ARE THE SAME",
+   "Sales_Date_1": 1390521600000,
+   "Seller_1": "TESTOWNER A3EA6A",
+   "Taxlot": "1409000002103",
+   "Total_Sales_Price_1": 0
+  },
+  {
+   "Book_Page_1": "2022-15155",
+   "Buyer_1": "TESTOWNER 25E60F",
+   "OBJECTID": 37,
+   "Reject_Code_1": "27",
+   "Reject_Description_1": "TRANSACTION MUST BE CONFIRMED",
+   "Sales_Date_1": 1649289600000,
+   "Seller_1": "TESTOWNER E30B8D LLC",
+   "Taxlot": "140909AA90001",
+   "Total_Sales_Price_1": 799000
+  },
+  {
+   "Book_Page_1": "2010-31525",
+   "Buyer_1": "TESTOWNER 3A4DE4",
+   "OBJECTID": 38,
+   "Reject_Code_1": "06",
+   "Reject_Description_1": "GRANTEE IS RELATED/FRIENDS/BUSINESS ASSOCIATES",
+   "Sales_Date_1": 1281398400000,
+   "Seller_1": "TESTOWNER 02D0CA",
+   "Taxlot": "140909AA90002",
+   "Total_Sales_Price_1": 21280
+  },
+  {
+   "Book_Page_1": "2023-28902",
+   "Buyer_1": "TESTOWNER E5FBC6",
+   "OBJECTID": 39,
+   "Reject_Code_1": "06",
+   "Reject_Description_1": "GRANTEE IS RELATED/FRIENDS/BUSINESS ASSOCIATES",
+   "Sales_Date_1": 1700179200000,
+   "Seller_1": "TESTOWNER BEF7C5",
+   "Taxlot": "140909AA90003",
+   "Total_Sales_Price_1": 0
+  },
+  {
+   "Book_Page_1": "2011-21526",
+   "Buyer_1": "TESTOWNER 8888FE",
+   "OBJECTID": 40,
+   "Reject_Code_1": "06",
+   "Reject_Description_1": "GRANTEE IS RELATED/FRIENDS/BUSINESS ASSOCIATES",
+   "Sales_Date_1": 1307923200000,
+   "Seller_1": "TESTOWNER 547EDA",
+   "Taxlot": "140909AA90004",
+   "Total_Sales_Price_1": 675000
+  },
+  {
+   "Book_Page_1": "2018-49030",
+   "Buyer_1": "TESTOWNER C2C1C0",
+   "OBJECTID": 41,
+   "Reject_Code_1": "30",
+   "Reject_Description_1": "UNCONFIRMED SALE",
+   "Sales_Date_1": 1544572800000,
+   "Seller_1": "TESTOWNER 67BFBA LLC",
+   "Taxlot": "140909AA90005",
+   "Total_Sales_Price_1": 450000
+  },
+  {
+   "Book_Page_1": "2017-9809",
+   "Buyer_1": "TESTOWNER C17160",
+   "OBJECTID": 42,
+   "Reject_Code_1": "08",
+   "Reject_Description_1": "GRANTOR/GRANTEE ARE THE SAME",
+   "Sales_Date_1": 1488499200000,
+   "Seller_1": "TESTOWNER 40649E",
+   "Taxlot": "140909AA90006",
+   "Total_Sales_Price_1": 0
+  },
+  {
+   "Book_Page_1": "2005-22365",
+   "Buyer_1": "TESTOWNER 78A6C8 CORP",
+   "OBJECTID": 43,
+   "Reject_Code_1": "06",
+   "Reject_Description_1": "GRANTEE IS RELATED/FRIENDS/BUSINESS ASSOCIATES",
+   "Sales_Date_1": 1113177600000,
+   "Seller_1": "TESTOWNER DD8AC5",
+   "Taxlot": "140909AA90007",
+   "Total_Sales_Price_1": 618000
+  },
+  {
+   "Book_Page_1": "2017-22042",
+   "Buyer_1": "TESTOWNER 5B3BB9",
+   "OBJECTID": 44,
+   "Reject_Code_1": "27",
+   "Reject_Description_1": "TRANSACTION MUST BE CONFIRMED",
+   "Sales_Date_1": 1496793600000,
+   "Seller_1": "TESTOWNER 74118A",
+   "Taxlot": "140909AA90008",
+   "Total_Sales_Price_1": 615000
+  }
+ ],
+ "where": "(Sales_Date_1 <= CURRENT_DATE) AND OBJECTID >= 1 AND OBJECTID < 10001"
+}

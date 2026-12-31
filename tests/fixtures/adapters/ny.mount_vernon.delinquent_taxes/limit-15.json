@@ -1,0 +1,155 @@
+{
+ "rows": [
+  {
+   "listed": "2024-12-18",
+   "map_id": "159.78-1005-12",
+   "owner": "TESTOWNER 9963D7",
+   "owner_2": "TESTOWNER 2772ED",
+   "owner_3": "",
+   "owner_cut": "TESTOWNER B28F1E",
+   "serial": "2024-1",
+   "total_due": "4359.51"
+  },
+  {
+   "listed": "2024-12-18",
+   "map_id": "165.22-1012-6.606",
+   "owner": "TESTOWNER 59F16B",
+   "owner_2": "",
+   "owner_3": "",
+   "owner_cut": "TESTOWNER C537CD",
+   "serial": "2024-2",
+   "total_due": "1452.84"
+  },
+  {
+   "listed": "2024-12-18",
+   "map_id": "165.31-1016-30",
+   "owner": "TESTOWNER 012719",
+   "owner_2": "TESTOWNER 207408",
+   "owner_3": "",
+   "owner_cut": "TESTOWNER 852703",
+   "serial": "2024-3",
+   "total_due": "3138.13"
+  },
+  {
+   "listed": "2024-12-18",
+   "map_id": "165.30-1019-18",
+   "owner": "TESTOWNER 33E100",
+   "owner_2": "TESTOWNER EB6218",
+   "owner_3": "TESTOWNER AC5D8E",
+   "owner_cut": "TESTOWNER 55C267",
+   "serial": "2024-4",
+   "total_due": "12807.57"
+  },
+  {
+   "listed": "2024-12-18",
+   "map_id": "165.21-1026-3",
+   "owner": "TESTOWNER B3F66B LLC",
+   "owner_2": "TESTOWNER 8C7AA1 LLC",
+   "owner_3": "TESTOWNER A90C5D INC",
+   "owner_cut": "TESTOWNER C3CE66 LLC",
+   "serial": "2024-5",
+   "total_due": "33913.41"
+  },
+  {
+   "listed": "2024-12-18",
+   "map_id": "164.76-1065-36",
+   "owner": "TESTOWNER A84C5B",
+   "owner_2": "TESTOWNER AFD8FF",
+   "owner_3": "TESTOWNER 901935",
+   "owner_cut": "TESTOWNER 945DA5",
+   "serial": "2024-6",
+   "total_due": "3962.58"
+  },
+  {
+   "listed": "2024-12-18",
+   "map_id": "164.76-1066-21",
+   "owner": "TESTOWNER 1B001D",
+   "owner_2": "TESTOWNER C21E8B",
+   "owner_3": "",
+   "owner_cut": "TESTOWNER 746EB2",
+   "serial": "2024-7",
+   "total_due": "2819.53"
+  },
+  {
+   "listed": "2024-12-18",
+   "map_id": "164.76-1070-15",
+   "owner": "TESTOWNER 26A04E",
+   "owner_2": "TESTOWNER 8E313C",
+   "owner_3": "",
+   "owner_cut": "TESTOWNER 24CD04",
+   "serial": "2024-8",
+   "total_due": "4572.2"
+  },
+  {
+   "listed": "2024-12-18",
+   "map_id": "164.68-1073-5",
+   "owner": "TESTOWNER 5467C9",
+   "owner_2": "TESTOWNER 233BD5",
+   "owner_3": "",
+   "owner_cut": "TESTOWNER 86B1C6",
+   "serial": "2024-9",
+   "total_due": "4191.19"
+  },
+  {
+   "listed": "2024-12-18",
+   "map_id": "164.68-1073-12",
+   "owner": "TESTOWNER 4ED0AB",
+   "owner_2": "TESTOWNER 52087B",
+   "owner_3": "",
+   "owner_cut": "TESTOWNER D4E69B",
+   "serial": "2024-10",
+   "total_due": "2743.32"
+  },
+  {
+   "listed": "2024-12-18",
+   "map_id": "164.68-1074-11",
+   "owner": "TESTOWNER C5C541",
+   "owner_2": "TESTOWNER F4F888",
+   "owner_3": "",
+   "owner_cut": "TESTOWNER B0D10B",
+   "serial": "2024-11",
+   "total_due": "3810.17"
+  },
+  {
+   "listed": "2024-12-18",
+   "map_id": "164.68-1074-20",
+   "owner": "TESTOWNER 516AF5",
+   "owner_2": "TESTOWNER 65B52D",
+   "owner_3": "",
+   "owner_cut": "TESTOWNER 77409C",
+   "serial": "2024-12",
+   "total_due": "2438.51"
+  },
+  {
+   "listed": "2024-12-18",
+   "map_id": "165.61-1078-3",
+   "owner": "TESTOWNER A2BEFB",
+   "owner_2": "TESTOWNER 78125D",
+   "owner_3": "",
+   "owner_cut": "TESTOWNER 691569",
+   "serial": "2024-13",
+   "total_due": "2,971.30"
+  },
+  {
+   "listed": "2024-12-18",
+   "map_id": "165.69-1079-3",
+   "owner": "TESTOWNER A5E8C3 LLC",
+   "owner_2": "TESTOWNER 2DE6B1 LLC",
+   "owner_3": "",
+   "owner_cut": "TESTOWNER C59E88 LLC",
+   "serial": "2024-14",
+   "total_due": "1629.04"
+  },
+  {
+   "listed": "2024-12-18",
+   "map_id": "165.61-1087-6",
+   "owner": "TESTOWNER 9E4AA4 LLC",
+   "owner_2": "TESTOWNER A2DBB4 LLC",
+   "owner_3": "",
+   "owner_cut": "TESTOWNER 770195 LLC",
+   "serial": "2024-15",
+   "total_due": "16740.77"
+  }
+ ],
+ "url": "https://mountvernonny.gov/DocumentCenter/View/10275/List-of-Deliquent-Taxesv2as-of-121624"
+}

@@ -1,0 +1,167 @@
+# Person-name word order per source (equity.matching.name_order): last_first ("SMITH JOHN")
+# or first_last ("JOHN SMITH"), measured from each source's stored raw names, never set by
+# hand. Regenerate with: uv run python -m equity.matching.name_order --lake data/lake
+# A source is listed only when at least 90% of 200 or more two-word names with one first name
+# put it on the same side (ORDER_MIN, ORDER_MIN_NAMES); the counts behind each call are kept.
+# A source not listed is read from the string alone, as before.
+# Measured 2026-12-28 on the sources with a party table in one session's local lake copy.
+sources:
+  in.st_joseph.transfer_history:
+    first_name_first: 2143
+    first_name_last: 64696
+    names: 66839
+    order: last_first
+  ms.copiah.recorder_index:
+    first_name_first: 93
+    first_name_last: 5086
+    names: 5179
+    order: last_first
+  nc.columbus.recorder_index:
+    first_name_first: 209
+    first_name_last: 13776
+    names: 13985
+    order: last_first
+  nc.forsyth.recorder_index:
+    first_name_first: 280
+    first_name_last: 20889
+    names: 21169
+    order: last_first
+  nc.mcdowell.recorder_index:
+    first_name_first: 4
+    first_name_last: 931
+    names: 935
+    order: last_first
+  nc.robeson.recorder_index:
+    first_name_first: 65
+    first_name_last: 6111
+    names: 6176
+    order: last_first
+  nj.burlington.recorder_index:
+    first_name_first: 2881
+    first_name_last: 249861
+    names: 252742
+    order: last_first
+  nv.clark.property_sales:
+    first_name_first: 1049
+    first_name_last: 62918
+    names: 63967
+    order: last_first
+  oh.franklin.transfers_010:
+    first_name_first: 1195
+    first_name_last: 70304
+    names: 71499
+    order: last_first
+  oh.franklin.transfers_020_277:
+    first_name_first: 968
+    first_name_last: 61266
+    names: 62234
+    order: last_first
+  oh.franklin.transfers_410_610:
+    first_name_first: 777
+    first_name_last: 35745
+    names: 36522
+    order: last_first
+  oh.stark.property_sales:
+    first_name_first: 265
+    first_name_last: 22469
+    names: 22734
+    order: last_first
+  or.benton.recorder_index:
+    first_name_first: 191
+    first_name_last: 17901
+    names: 18092
+    order: last_first
+  or.polk.recorder_index:
+    first_name_first: 164
+    first_name_last: 18998
+    names: 19162
+    order: last_first
+  pa.butler.civil_judgments:
+    first_name_first: 27
+    first_name_last: 2665
+    names: 2692
+    order: last_first
+  us.dol.msha_assessed_penalties:
+    first_name_first: 201
+    first_name_last: 7
+    names: 208
+    order: first_last
+  us.sba.7a_504_loans:
+    first_name_first: 23120
+    first_name_last: 1894
+    names: 25014
+    order: first_last
+  wa.adams.archive_land_records:
+    first_name_first: 27
+    first_name_last: 3889
+    names: 3916
+    order: last_first
+  wa.clallam.archive_land_records:
+    first_name_first: 152
+    first_name_last: 17454
+    names: 17606
+    order: last_first
+  wa.franklin.archive_land_records:
+    first_name_first: 208
+    first_name_last: 20967
+    names: 21175
+    order: last_first
+  wa.grays_harbor.archive_land_records:
+    first_name_first: 113
+    first_name_last: 9481
+    names: 9594
+    order: last_first
+  wa.island.archive_land_records:
+    first_name_first: 200
+    first_name_last: 16942
+    names: 17142
+    order: last_first
+  wa.jefferson.archive_land_records:
+    first_name_first: 128
+    first_name_last: 13242
+    names: 13370
+    order: last_first
+  wa.klickitat.archive_land_records:
+    first_name_first: 93
+    first_name_last: 10116
+    names: 10209
+    order: last_first
+  wa.lewis.archive_land_records:
+    first_name_first: 148
+    first_name_last: 21104
+    names: 21252
+    order: last_first
+  wa.mason.archive_land_records:
+    first_name_first: 223
+    first_name_last: 29007
+    names: 29230
+    order: last_first
+  wa.okanogan.archive_land_records:
+    first_name_first: 197
+    first_name_last: 18968
+    names: 19165
+    order: last_first
+  wa.pacific.archive_land_records:
+    first_name_first: 113
+    first_name_last: 13477
+    names: 13590
+    order: last_first
+  wa.walla_walla.archive_land_records:
+    first_name_first: 145
+    first_name_last: 13883
+    names: 14028
+    order: last_first
+  wa.whitman.archive_land_records:
+    first_name_first: 147
+    first_name_last: 9290
+    names: 9437
+    order: last_first
+# not called: fl.orange.tax_deed_sales {'order': None, 'first_name_first': 0, 'first_name_last': 0, 'names': 0}
+# not called: nc.avery.recorder_index {'order': None, 'first_name_first': 0, 'first_name_last': 116, 'names': 116}
+# not called: nc.yancey.recorder_index {'order': None, 'first_name_first': 271, 'first_name_last': 31, 'names': 302}
+# not called: nm.ptd.tax_auctions {'order': None, 'first_name_first': 81, 'first_name_last': 2, 'names': 83}
+# not called: oh.clermont.property_sales {'order': None, 'first_name_first': 1305, 'first_name_last': 8356, 'names': 9661}
+# not called: tx.camp.recorder_index {'order': None, 'first_name_first': 12, 'first_name_last': 0, 'names': 12}
+# not called: tx.comanche.recorder_index {'order': None, 'first_name_first': 6, 'first_name_last': 37, 'names': 43}
+# not called: tx.falls.recorder_index {'order': None, 'first_name_first': 0, 'first_name_last': 0, 'names': 0}
+# not called: us.eia.form860 {'order': None, 'first_name_first': 13, 'first_name_last': 2, 'names': 15}
