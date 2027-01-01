@@ -69,7 +69,13 @@ from equity import (
 from equity.matching import other_interest, payoff_links
 from equity.matching.resolve import DEBT_KINDS, STOP
 from equity.matching.review import WORDS
-from equity.mortgage_search import EQUITY_LABEL, POSSIBLE_VIEWS, address_macros, county_sql
+from equity.mortgage_search import (
+    EQUITY_LABEL,
+    POSSIBLE_VIEWS,
+    address_macros,
+    county_sql,
+    unjoined_sql,
+)
 
 DEFAULT_DB = Path("data/search_index.duckdb")
 STORAGE_VERSION = "v1.5.0"
@@ -131,6 +137,10 @@ CREATE TABLE IF NOT EXISTS other_interest_lots (
     source_id VARCHAR, instrument_uid VARCHAR, parcel_uid VARCHAR, lots INTEGER,
     lots_with_holder INTEGER, lots_borrower_named INTEGER, other_holders INTEGER,
     holder_known BOOLEAN);
+-- Recorder sources whose mortgages name parcels their county's roll numbers another way, so a
+-- property with no mortgage here may have one (equity.mortgage_search, written by compact).
+CREATE TABLE IF NOT EXISTS unjoined_recorders (
+    source_id VARCHAR, fips VARCHAR, lots BIGINT, on_roll BIGINT);
 CREATE TABLE IF NOT EXISTS instrument_parties (
     source_id VARCHAR, instrument_uid VARCHAR, party_id VARCHAR, role VARCHAR);
 CREATE TABLE IF NOT EXISTS cases (
@@ -683,7 +693,9 @@ LEFT JOIN deeds d USING (parcel_uid);
 # "Value history"). Filter on parcel_uid.
 VIEWS = (
     "CREATE OR REPLACE VIEW v_mortgage_search AS "
-    + county_sql("instruments", "instrument_parcels", "source_id, instrument_uid")
+    + county_sql(
+        "instruments", "instrument_parcels", "source_id, instrument_uid", "unjoined_recorders"
+    )
     + ";\n"
     + POSSIBLE_VIEWS
     + VIEWS.replace("@EQUITY_LABEL@", EQUITY_LABEL)
@@ -2299,7 +2311,8 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
            -- only where the county's mortgages are in the index: elsewhere unknown, not gross;
            -- delinquent property tax is ahead at an unknown amount: unknown too
            max(CASE WHEN coalesce(s.unknown, 0) = 0 AND dt.parcel_uid IS NULL
-                     AND left(ld.parcel_uid, 5) IN (SELECT fips FROM recorder_counties)
+                     AND left(ld.parcel_uid, 5) IN (SELECT fips FROM recorder_counties
+                           ANTI JOIN unjoined_recorders USING (fips))
                     THEN pv.value - coalesce(s.known, 0) END) AS equity_behind_lien
     FROM lien_docs ld
     LEFT JOIN senior s USING (lead_id, parcel_uid, instrument_uid)
@@ -2656,7 +2669,8 @@ SELECT jd.source_id || ':' || jd.instrument_uid AS judgment_ref, l.state, l.lead
        left(p.parcel_uid, 5) IN (SELECT fips FROM recorder_counties) AS mortgages_recorded,
        -- equity behind it only where the county's mortgages are in the index
        CASE WHEN p.parcel_uid IS NOT NULL AND coalesce(s.unknown, 0) = 0
-                 AND left(p.parcel_uid, 5) IN (SELECT fips FROM recorder_counties)
+                 AND left(p.parcel_uid, 5) IN (SELECT fips FROM recorder_counties
+                           ANTI JOIN unjoined_recorders USING (fips))
             THEN pv.value - coalesce(s.known, 0) END AS equity_behind_lien,
        sol.years AS enforceable_years,
        round(sol.years - date_diff('day', jd.recorded_on, current_date) / 365.25, 2)
@@ -2665,7 +2679,8 @@ SELECT jd.source_id || ':' || jd.instrument_uid AS judgment_ref, l.state, l.lead
        -- skips NULLs, so an unrecorded amount would read as the whole equity)
        CASE WHEN p.parcel_uid IS NOT NULL AND coalesce(s.unknown, 0) = 0
                  AND pv.value IS NOT NULL AND jd.amount IS NOT NULL
-                 AND left(p.parcel_uid, 5) IN (SELECT fips FROM recorder_counties)
+                 AND left(p.parcel_uid, 5) IN (SELECT fips FROM recorder_counties
+                           ANTI JOIN unjoined_recorders USING (fips))
             THEN greatest(least(jd.amount, pv.value - coalesce(s.known, 0)), 0) END
          AS recoverable,
        l.owned_parcels, l.parcel_value AS lead_parcel_value, l.net_equity_known,
@@ -2972,6 +2987,29 @@ def _store_court_judgments(con: duckdb.DuckDBPyConnection) -> int:
     return store_court_judgments(con)
 
 
+def store_unjoined(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None) -> int:
+    """unjoined_recorders (equity.mortgage_search.unjoined_sql). The rolls are the sources with
+    parcel values: without one there is no equity to be wrong, and a list of delinquent lots is
+    no roll."""
+    con.execute("BEGIN TRANSACTION")
+    try:
+        con.execute("DELETE FROM unjoined_recorders")
+        rows_sql = unjoined_sql(
+            "instruments", "instrument_parcels", "source_id, instrument_uid",
+            "(SELECT parcel_uid FROM parcels WHERE source_id IN "
+            "(SELECT DISTINCT source_id FROM parcel_values))", "parcel_links")  # fmt: skip
+        con.execute(f"INSERT INTO unjoined_recorders {rows_sql}")
+        con.execute("COMMIT")
+    except Exception:
+        con.execute("ROLLBACK")
+        raise
+    rows = con.execute("SELECT source_id, fips, on_roll, lots FROM unjoined_recorders "
+                       "ORDER BY ALL").fetchall()  # fmt: skip
+    for sid, fips, on_roll, lots in rows:
+        log(f"unjoined_recorders: {sid} in {fips}: {on_roll:,} of {lots:,} lots are on the roll")
+    return len(rows)
+
+
 def store_recorder_coverage(con: duckdb.DuckDBPyConnection) -> int:
     """recorder_counties: the county FIPS codes (first 5 of parcel_uid) where the index holds
     recorded mortgages, deeds of trust or releases. Elsewhere senior debt on a parcel is
@@ -3134,6 +3172,9 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
             if table == "other_interest_lots":
                 other_interest.build(con, log=print)
                 continue
+            if table == "unjoined_recorders":
+                store_unjoined(con, log=print)
+                continue
             if table == "docket_events":
                 docket_events.store(con, log=print)
                 continue
@@ -3163,6 +3204,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     store_view(con, "debtor_owner_candidates")
     legal_lots.store(con)  # parcel_equity reads it
     other_interest.build(con)  # and this
+    store_unjoined(con)  # and this
     store_view(con, "parcel_equity")
     store_view(con, "parcel_facts")
     bankruptcy_facts.store(con)
@@ -3487,6 +3529,7 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
     steps: list[tuple[str, Any]] = [
         ("legal_lots", partial(legal_lots.store, con, log)),  # parcel_equity reads it
         ("other_interest", partial(other_interest.build, con, log)),  # and this
+        ("unjoined_recorders", partial(store_unjoined, con, log)),  # and this
         *((t, partial(store_view, con, t, log, resume=True)) for t in STORED_VIEWS),
         ("bankruptcy_facts", partial(bankruptcy_facts.store, con, log)),
         ("docket_events", partial(docket_events.store, con, log)),

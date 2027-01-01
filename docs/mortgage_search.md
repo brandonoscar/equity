@@ -6,6 +6,12 @@ first decides whether equity is claimed.
 
 1. **The county** (`v_mortgage_search`): are at least 95% of its mortgages tied to a parcel? Only
    then does `equity_est` get a figure. This line is the owner's and is unchanged.
+   A parcel number the county's roll doesn't use ties nothing. Where under half the parcel numbers
+   on a recorder's mortgages are on the roll (`unjoined_recorders`), that recorder counts as not
+   searched in that county. Equity is then unknown in the equity table, lien stack, leads, ranked
+   and court judgments and the weekly match, as the claim package already said. Dauphin PA is one:
+   none of its 82,057 recorded lots are on the roll, and it used to read `searched`. Under half,
+   and not 95%, because lots split or merged since are off the roll in every county.
 2. **The property** (`v_parcel_equity.mortgage_check`): could any mortgage that names no parcel be
    on this one?
 

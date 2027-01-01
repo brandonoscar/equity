@@ -335,6 +335,10 @@ def report(
     if on := [f for f in stack.get("fixture_filings") or [] if f["status"] != "ended"]:
         gaps.append("financing statements on the parcel, at no stated amount and in no total: "
                     + ", ".join(f"{f['ref']} ({f['status']})" for f in on))  # fmt: skip
+    for x in stack.get("unjoined_recorders") or []:
+        gaps.append(f"{x['source_id']} numbers parcels differently from the county's roll "
+                    f"({x['on_roll']:,} of {x['lots']:,} parcel numbers on its mortgages are on "
+                    "the roll), so its mortgages on this property can't be found here")  # fmt: skip
     for x in stack.get("other_interest_loans") or []:
         if not x["released"]:
             gaps.append(f"{x['ref']} is not counted as owed on this property: it is on "

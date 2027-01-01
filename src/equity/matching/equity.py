@@ -82,7 +82,7 @@ from pathlib import Path
 import duckdb
 
 from equity.matching.release_links import suffix_sql, usable_name
-from equity.mortgage_search import county_sql
+from equity.mortgage_search import county_sql, unjoined_sql
 
 RELEASE_RULES = ("released_ref", "released_parties")
 
@@ -386,7 +386,7 @@ FROM debtor_summary d LEFT JOIN debtor_mortgages m USING (debtor_party_id)
 LEFT JOIN debtor_checked c USING (debtor_party_id)
 LEFT JOIN debtor_lease_loans o USING (debtor_party_id);
 DROP TABLE debtor_lease_loans;
-""".replace("RECORDER_COUNTY", county_sql("m_inst", "m_lot", "instrument_uid"))
+""".replace("RECORDER_COUNTY", county_sql("m_inst", "m_lot", "instrument_uid", "m_unjoined"))
 
 
 # Judgments of the match's debtors that a satisfaction citing nothing may pay
@@ -578,6 +578,16 @@ def lease_loans(con: duckdb.DuckDBPyConnection) -> None:
         con.execute(f"DROP TABLE {t}")
 
 
+def unjoined(con: duckdb.DuckDBPyConnection) -> None:
+    """m_unjoined: recorder sources whose mortgages name parcels the owner sources' rolls number
+    another way (equity.mortgage_search), so finding no mortgage there says nothing."""
+    roll = "o_parcel" if _has(con, "o_parcel") else "(SELECT NULL::VARCHAR AS parcel_uid LIMIT 0)"
+    sql = unjoined_sql("m_inst", "m_lot", "instrument_uid", roll,
+                       "(SELECT from_parcel_uid FROM m_link "
+                       "WHERE link_type = 'condo_unit_of')")  # fmt: skip
+    con.execute(f"CREATE OR REPLACE TEMP TABLE m_unjoined AS {sql}")
+
+
 def compute(
     con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str], link_sources: list[str]
 ) -> None:
@@ -590,7 +600,9 @@ def compute(
     con.execute(STATUS_SQL)
     one_debt(con, lake, sources)
     lease_loans(con)
+    unjoined(con)
     con.execute(DEBTOR_SQL)
+    con.execute("DROP TABLE m_unjoined")
     con.execute(
         "DROP TABLE IF EXISTS rl_names; DROP TABLE IF EXISTS rl_assignee; "
         "DROP TABLE IF EXISTS rl_pair; DROP TABLE IF EXISTS rl_docs; "

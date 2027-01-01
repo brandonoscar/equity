@@ -13,7 +13,7 @@ import duckdb
 import pytest
 
 from equity import claim_package as cp
-from equity import collect
+from equity import collect, forensic, search_index, title_report
 from equity import intake_court as ic
 from equity.court_judgments import store_court_judgments
 from tests.e2e.test_judgments import CIV, LIENS, WORLD, _index
@@ -294,10 +294,25 @@ def test_land_records_numbered_another_way_say_cant_tell(tmp_path: Path) -> None
     was = cp.package(con, f"{LIENS}:i1", date(2025, 9, 1), **on)
     assert was is not None and "equity behind the lien $200,000" not in cp.markdown(was)
     assert "can't tell what is ahead: the county's land records" in cp.markdown(was)
+    # every other answer about the county says the same
+    parcel = "39001-0001"
+    assert con.execute("SELECT fips, lots, on_roll FROM unjoined_recorders").fetchall() == [
+        ("39001", 3, 0)]  # fmt: skip
+    equity = "SELECT mortgage_search, equity_est, equity_partial_est FROM parcel_equity"
+    assert con.execute(f"{equity} WHERE parcel_uid = '{parcel}'").fetchall() == [
+        ("not_searched", None, None)]  # fmt: skip
+    for table in ("leads", "judgments_ranked"):
+        assert con.execute(f"SELECT count(equity_behind_lien) FROM {table}").fetchall() == [(0,)]
+    s = forensic.priority_stack(con, parcel, "i1")
+    assert s["position"]["equity_behind_lien"] is None
+    assert all(v["value_less_open_mortgages"] is None for v in s["equity_by_value"])
+    report = title_report.report(con, parcel)
+    assert report is not None and any("0 of 3 parcel numbers" in g for g in report["gaps"])
     # the same three numbered as the roll numbers them do reach a parcel
     con.execute("UPDATE instrument_parcels SET parcel_uid = '39001-0001' WHERE parcel_uid LIKE "
                 "'39001-000_-0000'")  # fmt: skip
     assert collect.land_reach(con, "39001")["why"] is None
+    assert search_index.store_unjoined(con) == 0
     con.execute("DELETE FROM parcels")
     assert collect.land_reach(con, "39001")["why"] == collect.ROLL_NOT_LOADED
 

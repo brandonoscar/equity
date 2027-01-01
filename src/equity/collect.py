@@ -34,6 +34,7 @@ from typing import Any
 
 import duckdb
 
+from equity.mortgage_search import JOINED_SHARE, SMALL_SHARE
 from equity.search import _has, _rows, judgments_from, show_parcel
 from equity.search_index import not_restricted, restricted_ref
 
@@ -371,8 +372,6 @@ def _row_then(con: duckdb.DuckDBPyConnection, r: dict[str, Any], cut: date) -> d
             "a debt open on that date was released since, or the value has changed"}  # fmt: skip
 
 
-JOINED_SHARE = 0.5  # of a source's mortgages that name a parcel, how many must be on the roll
-SMALL_SHARE = 0.05  # a source with less of the county's mortgages than this is not judged alone
 MANY = 100  # mortgages below which the earliest dates say nothing about when the records start
 EARLIEST_SKIPPED = 4  # the earliest records passed over: a misdated few must not set the start
 

@@ -18,6 +18,13 @@ one share for all of them. A share of 100% is not asked for, because every index
 mortgages with no parcel on them (measured 2026-12-27: Utah County 99.7%, Sussex DE 96.8%,
 Philadelphia 88.5%, Indian River FL 72.9%, Hamilton OH 32.5%, Horry SC 0.1%).
 
+A parcel number is no use when it is not the roll's: Dauphin PA's recorder writes
+05-040-061-000-0000 for the roll's 05-040-061, and every property there would look free of debt.
+Where under JOINED_SHARE of the numbers a recorder's mortgages name in a county are on the county's
+roll (unjoined_sql, stored as unjoined_recorders), its mortgages there are not tied. With no other
+recorder in the county there is no row; with one, the county is partly_searched. The bar is low on
+purpose: a lot split or merged since is off the roll too, in every county.
+
 One property at a time
 ----------------------
 In a county that is not fully tied, most properties can still be told apart from the mortgages
@@ -59,16 +66,47 @@ from equity.matching.review import WORDS, pub28_words
 
 SEARCHED_SHARE = 0.95
 MORTGAGES = "('MORTGAGE', 'DEED_OF_TRUST')"
+JOINED_SHARE = 0.5  # of the parcel numbers a source's mortgages name, how many must be on the roll
+SMALL_SHARE = 0.05  # a source with less of the county's than this is not judged alone
 # Printed beside every equity_checked_est, wherever the figure goes.
 EQUITY_LABEL = "ESTIMATE: no mortgage found; a missed one would make this too high"
 
 
-def county_sql(instruments: str, lots: str, key: str) -> str:
+def unjoined_sql(instruments: str, lots: str, key: str, roll: str, links: str) -> str:
+    """SELECT of (source_id, fips, lots, on_roll): the recorder sources whose mortgages name
+    parcels their county's roll numbers another way. `roll` has the parcel_uid of every parcel of
+    the rolls, `links` the from_parcel_uid of lots known to stand for one (condominium units). A
+    county with no roll is not judged."""
+    return f"""
+        WITH lot AS (
+            SELECT DISTINCT i.source_id, x.parcel_uid
+            FROM {lots} x JOIN {instruments} i USING ({key})
+            WHERE i.doc_type IN {MORTGAGES} AND x.parcel_uid IS NOT NULL
+        ), good AS (
+            SELECT DISTINCT r.parcel_uid FROM {roll} r
+            WHERE r.parcel_uid IN (SELECT parcel_uid FROM lot)
+            UNION SELECT from_parcel_uid FROM {links}
+            WHERE from_parcel_uid IN (SELECT parcel_uid FROM lot)
+        ), n AS (
+            SELECT lot.source_id, left(lot.parcel_uid, 5) AS fips, count(*) AS lots,
+                   count(good.parcel_uid) AS on_roll
+            FROM lot LEFT JOIN good USING (parcel_uid) GROUP BY ALL
+        )
+        SELECT source_id, fips, lots, on_roll FROM n
+        WHERE fips IN (SELECT DISTINCT left(parcel_uid, 5) FROM {roll})
+        QUALIFY on_roll < {JOINED_SHARE} * lots
+            AND lots >= {SMALL_SHARE} * sum(lots) OVER (PARTITION BY fips)"""  # noqa: S608
+
+
+def county_sql(instruments: str, lots: str, key: str, unjoined: str | None = None) -> str:
     """SELECT of (fips, mortgages, tied, status). `instruments` has source_id, instrument_uid
     and doc_type, one row per document; `lots` has instrument_uid and parcel_uid; `key` is the
-    column list they join on."""
+    column list they join on. `unjoined`: a table of unjoined_sql's rows."""
+    bad = unjoined or "(SELECT NULL::VARCHAR AS source_id, NULL::VARCHAR AS fips WHERE false)"
     return f"""
-        WITH tied AS (
+        WITH bad AS (
+            SELECT source_id, fips FROM {bad}
+        ), tied AS (
             SELECT DISTINCT i.source_id, i.instrument_uid, left(x.parcel_uid, 5) AS fips
             FROM {lots} x JOIN {instruments} i USING ({key})
             WHERE i.doc_type IN {MORTGAGES} AND x.parcel_uid IS NOT NULL
@@ -82,10 +120,12 @@ def county_sql(instruments: str, lots: str, key: str) -> str:
         )
         SELECT here.fips, CAST(sum(s.n) AS BIGINT) AS mortgages,
                CAST(sum(t.n) AS BIGINT) AS tied,
-               CASE WHEN sum(t.n) >= {SEARCHED_SHARE} * sum(s.n) THEN 'searched'
+               CASE WHEN sum(t.n) >= {SEARCHED_SHARE} * sum(s.n) AND count(bad.fips) = 0
+                    THEN 'searched'
                     ELSE 'partly_searched' END AS status
         FROM here JOIN by_source s USING (source_id) JOIN tied_by_source t USING (source_id)
-        GROUP BY here.fips"""  # noqa: S608
+        LEFT JOIN bad ON bad.source_id = here.source_id AND bad.fips = here.fips
+        GROUP BY here.fips HAVING count(bad.fips) < count(*)"""  # noqa: S608
 
 
 # Street types (USPS Publication 28 suffixes, less the unit words, which street_norm maps too)
