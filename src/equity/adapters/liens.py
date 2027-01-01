@@ -1059,6 +1059,13 @@ def _join(row: Mapping[str, Any], spec: Any) -> str | None:
     return " ".join(p for p in parts if p) or None
 
 
+def _join_lines(row: Mapping[str, Any], spec: Any) -> str | None:
+    """_join with the cells' line breaks kept, for a name printed above its mailing address."""
+    cells = [str(row.get(f) or "").splitlines() for f in _fields(spec)]
+    texts = ["\n".join(x for x in map(_text, lines) if x) for lines in cells]
+    return " ".join(x for x in texts if x) or None
+
+
 def _book_page(row: Mapping[str, Any], book: Any, page: Any) -> tuple[str | None, str | None]:
     """(book, page) from the config's book field (or fields, space-joined) and page field. A
     zeros placeholder ('00000') in the book's last field or in the page names no record."""
@@ -3795,7 +3802,10 @@ class LienAdapter(Adapter):
             for p in self.config["parties"]:
                 if not _party_applies(p, row) or (roles is not None and p["role"] not in roles):
                     continue
-                raw = _text(p["const"]) if "const" in p else _join(row, p.get("name"))
+                cuts = p.get("cut_at") or []  # 'DOE LLC, 1 MAIN ST, CANTON OH' -> 'DOE LLC'
+                cuts = [str(c) for c in (cuts if isinstance(cuts, list) else [cuts])]
+                join = _join_lines if "\n" in cuts else _join  # _join squeezes the line breaks out
+                raw = _text(p["const"]) if "const" in p else join(row, p.get("name"))
                 spec = p.get("split")
                 seps = [s for s in (str(x).strip() for x in (
                     spec if isinstance(spec, list) else [spec or ""])) if s]  # fmt: skip
@@ -3808,9 +3818,8 @@ class LienAdapter(Adapter):
                     names = list(split_people(raw))
                 if p.get("strip"):  # quote marks around each name: '"DOE, JANE"'
                     names = [n.strip(str(p["strip"])).strip() if n else n for n in names]
-                cuts = p.get("cut_at") or []  # 'DOE LLC, 1 MAIN ST, CANTON OH' -> 'DOE LLC'
-                for cut in cuts if isinstance(cuts, list) else [cuts]:
-                    names = [n.split(str(cut), 1)[0].strip() if n else n for n in names]
+                for cut in cuts:
+                    names = [n.split(cut, 1)[0].strip() if n else n for n in names]
                 if p.get("skip_match"):  # 'PARISH ADJUDICATION 2012' among the owners
                     names = [n for n in names if not (n and re.search(str(p["skip_match"]), n))]
                 a = p.get("address") or {}
