@@ -1,0 +1,55 @@
+# Lenders whose payoffs come under another name: equity.matching.payoff_links reads a payoff by the
+# new name as the old lender's too, from the day it took over (docs/payoff_links.md).
+#
+# Only a whole bank taken over or renamed belongs here, on a date that a filing or notice states. A
+# bank that only bought some loans or services them does not: a recorded assignment says that.
+#   was     the old lender, as the recorders print it
+#   now     the lender that took over, as the recorders print it
+#   from_day  the day it took effect; a payoff recorded before it is never read this way
+#   source  where the date was read
+successors:
+  - was: [BRANCH BANKING & TRUST COMPANY, BRANCH BANKING AND TRUST COMPANY, BRANCH BANKING & TR CO, BB&T]
+    now: [TRUIST BANK, TRUIST BK]
+    from_day: 2019-12-06
+    source: https://www.fdic.gov/news/press-releases/2019/pr19111.html  # the day: wikipedia.org/wiki/Truist
+  - was: [CITIZENS BANK OF PENNSYLVANIA, CITIZENS BANK PA]
+    now: ["CITIZENS BANK, N.A.", "CITIZENS BANK, NATIONAL ASSOCIATION"]
+    from_day: 2019-01-02
+    source: https://www.pabulletin.com/secure/data/vol49/49-6/187.html
+  - was: [RIVERVIEW BANK, RIVERVIEW BK]
+    now: [MID PENN BANK, MID PENN BK]
+    from_day: 2021-11-30
+    source: https://www.sec.gov/Archives/edgar/data/879635/000156459021058849/mpb-ex991_36.htm
+  - was: [MIDATLANTIC FARM CREDIT ACA, MIDATLANTIC FARM CREDIT, AGCHOICE FARM CREDIT ACA, AGCHOICE FARM CREDIT]
+    now: [HORIZON FARM CREDIT ACA, HORIZON FARM CREDIT]
+    from_day: 2022-07-01
+    source: https://www.horizonfc.com/events/merger-horizon-farm-credit
+  - was: [GRATZ BANK, THE GRATZ BANK]
+    now: [LINKBANK]
+    from_day: 2022-11-04
+    source: https://www.sec.gov/Archives/edgar/data/1756701/000095017023010964/lnkb-20221231.htm
+  - was: [CENTRIC BANK]
+    now: [FIRST COMMONWEALTH BANK]
+    from_day: 2023-01-31
+    source: https://www.sec.gov/Archives/edgar/data/712537/000071253723000040/fcf-20230201.htm
+  - was: [PEOPLESBANK, "PEOPLESBANK, A CODORUS VALLEY COMPANY"]
+    now: [ORRSTOWN BANK]
+    from_day: 2024-07-01
+    source: https://www.sec.gov/Archives/edgar/data/806279/000114036124031866/ef20031916_8k.htm
+  - was: [NORTHUMBERLAND NATIONAL BANK, MIFFLINBURG BANK & TRUST COMPANY]
+    now: [CENTRAL PENN BANK & TRUST]
+    from_day: 2025-08-01
+    source: https://www.wkok.com/northumberland-mifflinburg-banks-now-central-penn-bank-trust/
+  - was: [PRESENCE BANK]
+    now: [WAYNE BANK]
+    from_day: 2026-01-05
+    source: https://www.sec.gov/Archives/edgar/data/1013272/000119312525208580/d35346ds4.htm  # the day: barchart.com/story/news/36884430
+  - was: [LINKBANK]
+    now: [BURKE & HERBERT BANK & TRUST COMPANY]
+    from_day: 2026-05-01
+    source: https://burkeandherbertbank.gcs-web.com/news-releases/news-release-details/burke-herbert-financial-services-corp-completes-merger
+
+# One lender under two names, whatever the date.
+same:
+  - [PSECU, PENNSYLVANIA STATE EMPLOYEES CREDIT UNION]
+  - [M&T BANK, MANUFACTURERS & TRADERS TRUST COMPANY, MANUFACTURERS AND TRADERS TRUST COMPANY, MANUFACTURERS & TRADERS TR CO]
