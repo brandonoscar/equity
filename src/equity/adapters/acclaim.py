@@ -1001,8 +1001,9 @@ class AcclaimRecorderIndex(Adapter):
     def _document(
         self, fetched: Fetched, today: date, day: str, doc: Sequence[Mapping[str, Any]]
     ) -> Iterator[NormalizedRow]:
-        """One document from its index entries (usually one; the first gives the type,
-        dates and book/page, every entry its parties and parcel)."""
+        """One document from its index entries (usually one; the first gives the type, but for
+        a substitution of trustee that also reconveys, and the dates and book/page; every entry
+        gives its parties and parcel)."""
         cfg = self.config
         r = doc[0]
         inst = str(r.get("instrument") or "")
@@ -1039,11 +1040,28 @@ class AcclaimRecorderIndex(Adapter):
         if spec is None:
             yield issue("unknown_doc_code", "instrument", doc_type=r["doc_type"])
             spec = OTHER
-        mapped = {
-            (s or OTHER).doc_type
-            for s in (cfg.spec(e["doc_type"], e.get("book_type"), e.get("type_note")) for e in doc)
-        }
-        if len(mapped) > 1:
+        specs = [
+            cfg.spec(e["doc_type"], e.get("book_type"), e.get("type_note")) or OTHER for e in doc
+        ]
+        # Whose roles an entry's two parties take: the document's, as one type covers them all.
+        party_specs = [spec] * len(doc)
+        kinds = {s.doc_type for s in specs}
+        payoffs = [
+            s for s in specs
+            if s.doc_type in ("RELEASE", "PARTIAL_RELEASE") and "borrower" in (s.party1, s.party2)
+        ]  # fmt: skip
+        substitutes = sum(s.doc_type == "SUBSTITUTE_TRUSTEE" for s in specs)
+        if payoffs and substitutes and len(payoffs) + substitutes == len(specs):
+            # "Substitution of Trustee and Reconveyance" is indexed as two entries, mostly the
+            # substitution first (Nevada CA, Chelan, Douglas and Pend Oreille WA). The loan is
+            # paid off, so the reconveyance types the document; a partial one before a full one,
+            # as a loan must not read as paid by mistake. For that reason too, a paper with any
+            # other entry (a lien's release, a new loan) keeps its first entry's type.
+            # The entries name other parties (lender and new trustee, then trustee and
+            # borrower), so each keeps its own type's roles.
+            spec = min(payoffs, key=lambda s: s.doc_type)
+            party_specs = specs
+        if len(kinds) > 1:
             yield issue(
                 "conflicting_doc_types", "instrument", doc_types=[e["doc_type"] for e in doc]
             )
@@ -1077,11 +1095,10 @@ class AcclaimRecorderIndex(Adapter):
             legal_desc_raw=legal,
         )
         seen: dict[str, set[str]] = defaultdict(set)
-        sides = (("party1", spec.party1), ("party2", spec.party2))
         for side, role, name in (
             (col, as_role, n)
-            for e in doc
-            for col, as_role in sides
+            for e, own in zip(doc, party_specs, strict=True)
+            for col, as_role in (("party1", own.party1), ("party2", own.party2))
             for n in names(e[col], cfg.name_separator)
         ):
             if type_key(name) in cfg.placeholder_names or clean(name) in seen[role]:

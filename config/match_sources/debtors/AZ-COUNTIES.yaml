@@ -1,0 +1,5 @@
+# Tax debt lists read by the AZ-COUNTIES run for their debt document type only
+# (docs/tax_debt_lists.md). The count is the stored debts; "named" is how many name a debtor.
+sources:
+  az.greenlee.tax_lien_sale: [TAX_LIEN_STATE]  # 131 debts, named 131
+  az.mohave.tax_deed_auction: [TAX_LIEN_STATE]  # 707 debts, named 706

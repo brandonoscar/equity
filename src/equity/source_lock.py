@@ -92,6 +92,10 @@ def current(store: Store, source: str) -> Lock | None:
     return Lock(**json.loads(store.download(f"_locks/{source}/{max(names)}")))
 
 
+class Unsure(OSError):
+    """Our own lock may have been made, and storage cannot be asked."""
+
+
 def github_holder(workflow: str, run: str, attempt: str) -> str:
     return f"GitHub {workflow} run {run}.{attempt}"
 
@@ -116,20 +120,28 @@ def take(store: Store, source: str, holder: str, hours: float = HOURS,
     lock = Lock(source, last.number + 1 if last else 1, holder, uuid.uuid4().hex,
                 at.isoformat(), (at + timedelta(hours=hours)).isoformat())  # fmt: skip
     remember(lock)
+    lost: Exception | None = None
     for attempt in range(store.retries + 1):
         try:
-            made = create(store, lock.key, lock.dump())
-        except (OSError, http.client.HTTPException):
-            if attempt == store.retries:
-                raise
-            store.sleep(2**attempt)
-            continue
-        if not made:  # refused: by another loader's lock, or by ours, whose answer was lost
+            if create(store, lock.key, lock.dump()):
+                return lock
+            break
+        except (OSError, http.client.HTTPException) as exc:
+            lost = exc
+            if attempt < store.retries:
+                store.sleep(2**attempt)
+    if lost:
+        # The file may have been made and only the answer lost. Left there, our own lock would
+        # keep everybody out, us too, until it lapses.
+        try:
             newest = current(store, source)
-            if newest is None or newest.token != lock.token:
-                raise LockedError(f"{source} was taken by another loader a moment ago")
-        return lock
-    raise AssertionError("unreachable")  # pragma: no cover
+        except (OSError, http.client.HTTPException) as exc:
+            raise Unsure(f"{source} may be locked: storage did not say") from exc
+        if newest and newest.token == lock.token:
+            return lock
+        if newest is None or newest.number < lock.number:
+            raise lost
+    raise LockedError(f"{source} was taken by another loader a moment ago")
 
 
 def check(store: Store, lock: Lock, now: Callable[[], datetime] = _now) -> None:
