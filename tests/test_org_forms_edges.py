@@ -1,4 +1,4 @@
-"""Adversarial cases for the org_forms step (commit 11f61f4a). Invented names only."""
+"""Edge cases for the company forms check (org_forms in resolve.py). Invented names only."""
 
 from __future__ import annotations
 
