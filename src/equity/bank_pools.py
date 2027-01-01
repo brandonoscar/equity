@@ -35,9 +35,13 @@ How it reads, so that nothing is overstated:
 
 Recorder indexes (West Virginia's county clerks list judgments as recorded documents): each
 judgment of a kind that is money, a judgment lien, or not printed, its creditor as recorded.
-Nothing there links a release to its judgment and no amount is printed, so every one is
-`cant_tell`; a later release between the same parties is counted (`cant_tell_release_seen`),
-never read as paid. Held judgments match there by book/page.
+Most print no amount and link no release to its judgment, so there every one is `cant_tell`; a
+later release between the same parties is counted (`cant_tell_release_seen`), never read as
+paid. Where a county's releases print the book/page of the lien they release (on December 2026
+data Wood, Jefferson, Lewis and Mineral WV: "G/L 1950/709"), a judgment is `ended` when a
+release pointing at it names one of its parties, `unclear` when one points at it but names
+none of them, and `open_on_record` when none points at it. Held judgments match there by
+book/page.
 
 Money judgments only: a court's `money` judgments where it records holders (as
 `equity.creditor_contacts`), and where it records only parties, those typed money, default,
@@ -102,7 +106,8 @@ NEED = {
     "case_party": ("case_uid", "party_id", "role"),
     # A county recorder's judgment index (West Virginia's county clerks).
     "judgment_lien_filing": ("instrument_uid", "filed_on", "judgment_class", "index_reference"),
-    "instrument": ("instrument_uid", "doc_type", "recorded_on", "principal_amount"),
+    "instrument": ("instrument_uid", "doc_type", "recorded_on", "principal_amount",
+                   "legal_desc_raw"),
     "instrument_party": ("instrument_uid", "party_id", "role"),
 }  # fmt: skip
 _MONEY = ("money", "default", "consent", "deficiency")
@@ -179,6 +184,12 @@ def _plaintiff_claims(con: duckdb.DuckDBPyConnection, read: Read, court: str) ->
 # money judgments, judgment liens, and entries that do not say (NULL where no rule set covers).
 _RECORDED_KINDS = ("state_money_judgment", "federal_money_judgment", "judgment_lien", "unclear")
 _BOOK_PAGE = re.compile(r"^\s*(\d+)\s*/\s*(\d+)")
+_CITED = re.compile(r"(?<!\d)(\d+)\s*/\s*(\d+)(?!\d)")  # a book/page a release names
+_PARTIAL = re.compile(r"\bPARTIAL\b", re.IGNORECASE)
+# A county's releases link to their liens when this share of them prints a book/page, of at
+# least LINKED_MIN releases: then a judgment no release points at is open on the record.
+LINKED_SHARE = 0.9
+LINKED_MIN = 100
 
 
 @dataclass(frozen=True)
@@ -189,20 +200,26 @@ class Recorded:
     book_page: str
     kind: str
     release_seen: bool
+    # where the county's releases print the book/page they release: the first release pointing
+    # at this judgment that names one of its parties, or "unclear" when one points at it but
+    # names none of them; "" when none points at it, or the county links none
+    released: str = ""
 
 
 def _recorded_claims(
     con: duckdb.DuckDBPyConnection, read: Read, index: str
-) -> tuple[list[_Row], dict[tuple[str, str], Recorded]]:
+) -> tuple[list[_Row], dict[tuple[str, str], Recorded], bool]:
     """A county recorder's judgment index (West Virginia's county clerks): each recorded money
     judgment as one row, its holder the creditor as recorded, its debtors as recorded. The index
-    links no release to its judgment, so none is ever read as ended; a release recorded later
+    mostly links no release to its judgment, so none is read as ended; a release recorded later
     between a debtor and a name of the same creditor is noted (it may as well release a deed of
-    trust)."""
+    trust). Where the county's releases print the book/page they release (linked_releases), a
+    full release pointing at a judgment's book/page, not before it, ends it if it names one of
+    its parties, and leaves it unclear if it names none."""
     jl = read(index, "judgment_lien_filing", ("instrument_uid", "filed_on", "judgment_class",
                                               "index_reference"))  # fmt: skip
     ins = read(index, "instrument", ("instrument_uid", "doc_type", "recorded_on",
-                                     "principal_amount"))  # fmt: skip
+                                     "principal_amount", "legal_desc_raw"))  # fmt: skip
     ip = read(index, "instrument_party", ("instrument_uid", "party_id", "role"))
     party = read(index, "party", ("party_id", "raw_name", "party_kind"))
     con.execute(f"CREATE OR REPLACE TEMP TABLE _p AS SELECT DISTINCT * FROM {party}")  # noqa: S608
@@ -223,14 +240,26 @@ def _recorded_claims(
         GROUP BY ALL ORDER BY ALL
     """).fetchall()  # noqa: S608  # fmt: skip
     releases: dict[str, list[tuple[date | None, set[str]]]] = defaultdict(list)
-    for _uid, on, names in con.execute("""
-        SELECT i.instrument_uid, min(i.recorded_on), list(DISTINCT p.raw_name)
+    # a full release's cited book/page -> (recorded on, its party names as compared, groups)
+    cited: dict[str, list[tuple[date | None, set[str], set[str]]]] = defaultdict(list)
+    full = with_ref = 0
+    for _uid, on, names, doc, desc in con.execute("""
+        SELECT i.instrument_uid, min(i.recorded_on), list(DISTINCT p.raw_name),
+               max(i.doc_type), max(i.legal_desc_raw)
         FROM _i i JOIN _ip ip USING (instrument_uid) JOIN _p p USING (party_id)
         WHERE i.doc_type IN ('RELEASE', 'PARTIAL_RELEASE') GROUP BY 1
     """).fetchall():  # fmt: skip
         groups = {_group(n) for n in names}
         for n in names:
             releases[clean(n)].append((on, groups))
+        if doc != "RELEASE" or _PARTIAL.search(desc or ""):
+            continue  # a partial release frees one property, not the debt
+        full += 1
+        refs = {f"{int(b)}/{int(pg)}" for b, pg in _CITED.findall(desc or "")}
+        with_ref += bool(refs)
+        for ref in refs:
+            cited[ref].append((on, {_flat(clean(n)) for n in names}, groups))
+    linked = full >= LINKED_MIN and with_ref >= LINKED_SHARE * full
     out: list[_Row] = []
     seen: dict[tuple[str, str], Recorded] = {}
     for uid, filed, kind, ref, amount, creditors, owed in rows:
@@ -241,18 +270,27 @@ def _recorded_claims(
             continue
         groups = {_group(c) for c in creditors}
         m = _BOOK_PAGE.match(ref or "")
+        book_page = f"{int(m[1])}/{int(m[2])}" if m else ""
+        link = ""
+        if linked and book_page and filed is not None:
+            parties = owing | {_flat(clean(c)) for c in creditors}
+            after = sorted((on, ns, gs) for on, ns, gs in cited.get(book_page, ())
+                           if on is not None and on >= filed)  # fmt: skip
+            named_ = [on for on, ns, gs in after if ns & parties or gs & groups]
+            link = named_[0].isoformat() if named_ else ("unclear" if after else "")
         for raw in creditors:
             g = _group(raw)
             # A release counts only when both dates are printed and it is not before.
             released = filed is not None and any(
                 g in gs and on is not None and on >= filed
                 for n, _ in debtors for on, gs in releases.get(n, ()))  # fmt: skip
-            out.append(_Row(uid, filed, amount or None, Decimal(0), False, False,
+            out.append(_Row(uid, filed, amount or None, Decimal(0),
+                            link not in ("", "unclear"), link == "unclear",
                             "RECORDED JUDGMENT", raw, debtors, len(groups) > 1))  # fmt: skip
             was = seen.get((uid, g))
             seen[(uid, g)] = Recorded(f"{m[1]}/{m[2]}" if m else "", kind or "not printed",
-                                      released or bool(was and was.release_seen))  # fmt: skip
-    return out, seen
+                                      released or bool(was and was.release_seen), link)  # fmt: skip
+    return out, seen, linked
 
 
 # Second parts of source ids that name a statewide or federal court, not a county.
@@ -455,8 +493,8 @@ def judgments(
             rows = _claims(con, read, src) if holders else _plaintiff_claims(con, read, src)
             prints_endings = _prints_satisfactions(con, read, src)
         elif {"judgment_lien_filing", "instrument_party", "party"} <= have:
-            rows, recorded = _recorded_claims(con, read, src)
-            holders, prints_endings = False, False
+            rows, recorded, prints_endings = _recorded_claims(con, read, src)
+            holders = False
         else:
             continue
         county = COUNTIES.get(_county_key(src), County(src, "", False))
@@ -487,7 +525,7 @@ def judgments(
                 if rec and not rec.release_seen:
                     others = (recorded.get((r.case, _group(r.creditor))) for r in j.rows)
                     if any(o and o.release_seen for o in others):
-                        rec = Recorded(rec.book_page, rec.kind, True)
+                        rec = replace(rec, release_seen=True)
                 out.append(Found(bank, src, state, place_, printed, not holders and not rec, j,
                                  prints_endings, recorded=rec))  # fmt: skip
     return _across_sources(out)
@@ -578,6 +616,7 @@ def pools(
             "holder": _holder(f),
             "kind": f.recorded.kind if f.recorded else "money",
             "release_same_parties": bool(f.recorded and f.recorded.release_seen),
+            "release_linked": f.recorded.released if f.recorded else "",
             "against_company": j.company, "foreclosure": j.foreclosure, "assigned": j.assigned,
             "debtors": "; ".join(sorted(j.debtors)),
             "also_in": "; ".join(f.also_in),
@@ -600,6 +639,10 @@ def pools(
             notes.append(f"{len(rec)} from a recorder's judgment index: no release is linked to "
                          "a judgment there, no amount is printed, and the kind is often not "
                          "printed; can't tell if open")  # fmt: skip
+        if linked_open := sum(bool(f.recorded) for f in open_):
+            notes.append(f"{linked_open} open from a recorder index whose releases name the "
+                         "book/page they release: no release points at them (a debt paid and "
+                         "never released still shows open)")  # fmt: skip
         seen = sum(bool(f.recorded and f.recorded.release_seen) for f in cant)
         if seen:
             notes.append(f"{seen} have a later release between the same parties recorded: may "

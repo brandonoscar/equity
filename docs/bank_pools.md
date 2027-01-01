@@ -77,9 +77,24 @@ with the instrument, its parties and the book/page. `pools` reads a source that 
   other liens and criminal-case judgments are left out. `kind` shows which.
 - The holder is the creditor as recorded (`holder` says so). An assignment recorded as a
   separate document is not linked.
-- No release is linked to its judgment and almost no amount is printed, so every one is
-  `cant_tell` with no amount (or `with_others` when another creditor is named on it).
-  `cant_tell_recorded` counts them. An entry with any filing row of a left-out kind is left out.
+- In most counties no release is linked to its judgment and almost no amount is printed, so
+  every one is `cant_tell` with no amount (or `with_others` when another creditor is named on
+  it). `cant_tell_recorded` counts them. An entry with any filing row of a left-out kind is left
+  out.
+- **Counties whose releases name what they release.** Some clerks print the book/page of the
+  lien a release frees ("G/L 1950/709", "RELEASE - JB 48/31", "REL BK 12/34"). A county counts
+  as linked when at least 90% of its full releases print a book/page, of at least 100
+  (`LINKED_SHARE`, `LINKED_MIN`): decided from the data each run, no county list. On the
+  December 2026 data: Wood, Jefferson, Lewis and Mineral. There:
+  - a full release recorded on or after the judgment that cites its book/page and names one of
+    its parties (a debtor, or a name of the creditor) ends it (`ended`; `release_linked` gives
+    the date);
+  - one that cites it but names none of its parties makes it `unclear` (`release_linked` =
+    `unclear`): the same book/page may be another lien's in another book;
+  - a partial release (doc type, or "PARTIAL" in its description) frees one property, not the
+    debt: it is not an ending;
+  - with no release citing it, the judgment is `open_on_record`, as a court that prints
+    satisfactions: a debt paid and never released still shows open.
 - A release recorded after the judgment between a debtor and a name of the same creditor is
   counted in `cant_tell_release_seen` (`release_same_parties` per judgment). Both dates must be
   printed. It may be the judgment's release, or a deed of trust's: it is never read as paid.

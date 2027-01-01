@@ -350,8 +350,10 @@ INDEX = "wv.testco.recorder_index"
 
 
 def _index(lake: Path, judgments: list[tuple[str, str, str, str, date]],
-           releases: list[tuple[str, list[str], date]] = ()) -> None:  # type: ignore[assignment]  # fmt: skip
-    """judgments: (instrument, creditor, debtor, kind, filed); releases: (instrument, names, on)."""
+           releases: list[tuple[str, list[str], date]] = (),  # type: ignore[assignment]
+           described: dict[str, str] | None = None) -> None:  # fmt: skip
+    """judgments: (instrument, creditor, debtor, kind, filed), the nth filed at book/page
+    10+n/100+n; releases: (instrument, names, on); described: a release's printed description."""
     parties: dict[str, dict[str, str]] = {}
 
     def pid(name: str, org: bool) -> str:
@@ -365,7 +367,8 @@ def _index(lake: Path, judgments: list[tuple[str, str, str, str, date]],
         jl.append({"instrument_uid": u, "filed_on": filed, "judgment_class": kind,
                    "index_reference": f"{10 + n}/{100 + n} instrument {uid}"})  # fmt: skip
         ins.append({"instrument_uid": u, "doc_type": "COURT_ORDER", "recorded_on": filed,
-                    "principal_amount": None})  # fmt: skip
+                    "principal_amount": None, "book": str(10 + n), "page": str(100 + n),
+                    "legal_desc_raw": None})  # fmt: skip
         ip += [
             {"instrument_uid": u, "party_id": pid(c, True), "role": "creditor"}
             for c in creditor.split("|")
@@ -374,7 +377,9 @@ def _index(lake: Path, judgments: list[tuple[str, str, str, str, date]],
     for uid, names, on in releases:
         u = f"{INDEX}:{uid}"
         ins.append({"instrument_uid": u, "doc_type": "RELEASE", "recorded_on": on,
-                    "principal_amount": None})  # fmt: skip
+                    "principal_amount": None,
+                    "book": None, "page": None,
+                    "legal_desc_raw": (described or {}).get(uid)})  # fmt: skip
         ip += [
             {"instrument_uid": u, "party_id": pid(n, "BANK" in n), "role": "grantor"} for n in names
         ]
@@ -492,3 +497,68 @@ def test_two_names_of_one_bank_on_a_judgment_are_not_another_creditor(tmp_path: 
 def test_a_name_printed_with_the_at_its_end_is_the_same_bank() -> None:
     a, b = bp.bank_of("ZORVAN BANK, THE", BIG), bp.bank_of("ZORVAN BANK THE", BIG)
     assert a and b and a.key == b.key == "FDIC 1"
+
+
+def _linked(lake: Path, monkeypatch: pytest.MonkeyPatch, described: dict[str, str]) -> None:
+    monkeypatch.setattr(bp, "LINKED_MIN", 3)
+    d = date(2019, 1, 1)
+    _index(lake, [
+        ("101", "ZORVAN BANK NA", "TESTOWNER ONE", "judgment_lien", d),  # 10/100
+        ("102", "ZORVAN BANK NA", "TESTOWNER TWO", "judgment_lien", d),  # 11/101
+        ("103", "ZORVAN BANK NA", "TESTOWNER THREE", "judgment_lien", d),  # 12/102
+        ("104", "ZORVAN BANK NA", "TESTOWNER FOUR", "judgment_lien", d),  # 13/103
+        ("105", "ZORVAN BANK NA", "TESTOWNER FIVE", "judgment_lien", d),  # 14/104
+    ], [
+        ("R1", ["TESTOWNER ONE"], date(2020, 5, 1)),
+        ("R2", ["TESTOWNER NINE", "TELLMAR STATE BANK"], date(2020, 5, 1)),
+        ("R3", ["TESTOWNER THREE"], date(2020, 5, 1)),
+        ("R4", ["TESTOWNER FOUR"], date(2018, 5, 1)),
+        ("R5", ["TESTOWNER SIX"], date(2020, 5, 1)),
+    ], described)  # fmt: skip
+
+
+def test_a_release_that_names_the_judgment_ends_it_where_the_county_links_them(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    lake = tmp_path / "lake"
+    _linked(lake, monkeypatch, {
+        "R1": "G/L 10/100",  # the debtor's release of the judgment: ended
+        "R2": "G/L 11/101",  # points at it, names none of its parties: unclear
+        "R3": "G/L 12/102 - PARTIAL - LOT 4",  # frees one property, not the debt: open
+        "R4": "G/L 0013/0103",  # recorded before the judgment: open
+        "R5": "G/L 99/999",  # another lien
+    })  # fmt: skip
+    banks, rows = _run(lake, min_open=2)
+    got = {r["docket"]: (r["status"], r["release_linked"]) for r in rows}
+    assert got == {
+        "10/100": ("ended", "2020-05-01"),
+        "11/101": ("unclear", "unclear"),
+        "12/102": ("open_on_record", ""),
+        "13/103": ("open_on_record", ""),
+        "14/104": ("open_on_record", ""),
+    }
+    z = _bank(banks, "FDIC 1")
+    assert z["open_on_record"] == 3 and z["cant_tell"] == 0 and z["pool"]
+    assert "no release points at them" in z["check"]
+
+
+def test_a_county_whose_releases_mostly_name_no_lien_is_never_read_as_open(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    lake = tmp_path / "lake"
+    _linked(lake, monkeypatch, {"R1": "G/L 10/100", "R2": "LOT 4 BLOCK 2"})  # 1 of 5 cite
+    banks, rows = _run(lake, min_open=2)
+    assert {r["status"] for r in rows} == {"cant_tell"}
+    assert {r["release_linked"] for r in rows} == {""}
+    assert _bank(banks, "FDIC 1")["open_on_record"] == 0
+
+
+def test_a_release_naming_the_creditor_alone_ends_the_judgment(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    lake = tmp_path / "lake"
+    monkeypatch.setattr(bp, "LINKED_MIN", 1)
+    _index(lake, [("101", "ZORVAN BANK NA", "TESTOWNER ONE", "judgment_lien", date(2019, 1, 1))],
+           [("R1", ["ZORVAN BANK, N.A."], date(2020, 1, 1))], {"R1": "10/100"})  # fmt: skip
+    _, rows = _run(lake, min_open=1)
+    assert [r["status"] for r in rows] == ["ended"]
