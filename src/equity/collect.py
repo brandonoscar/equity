@@ -34,6 +34,7 @@ from typing import Any
 
 import duckdb
 
+from equity.mortgage_search import JOINED_SHARE, SMALL_SHARE
 from equity.search import _has, _rows, judgments_from, show_parcel
 from equity.search_index import not_restricted, restricted_ref
 
@@ -371,8 +372,6 @@ def _row_then(con: duckdb.DuckDBPyConnection, r: dict[str, Any], cut: date) -> d
             "a debt open on that date was released since, or the value has changed"}  # fmt: skip
 
 
-JOINED_SHARE = 0.5  # of a source's mortgages that name a parcel, how many must be on the roll
-SMALL_SHARE = 0.05  # a source with less of the county's mortgages than this is not judged alone
 MANY = 100  # mortgages below which the earliest dates say nothing about when the records start
 EARLIEST_SKIPPED = 4  # the earliest records passed over: a misdated few must not set the start
 
@@ -431,11 +430,26 @@ def _only_if_reached(con: duckdb.DuckDBPyConnection,
                 why = (f"the county's loaded land records start {start}, after the judgment, so "
                        "nothing recorded before it would show")  # fmt: skip
             if why:
-                r = {**r, "mortgages_recorded": False, "senior_known": None,
-                     "senior_unknown": None, "equity_behind_lien": None, "recoverable": None,
-                     "deeds_after_debt": None, "land_why": why}  # fmt: skip
+                r = _cant_tell(r, why)
         out.append(r)
     return out
+
+
+def _cant_tell(r: dict[str, Any], why: str) -> dict[str, Any]:
+    return {**r, "mortgages_recorded": False, "senior_known": None, "senior_unknown": None,
+            "equity_behind_lien": None, "recoverable": None, "deeds_after_debt": None,
+            "land_why": why}  # fmt: skip
+
+
+def without_unjoined(con: duckdb.DuckDBPyConnection,
+                     rows: list[dict[str, Any]]) -> list[dict[str, Any]]:  # fmt: skip
+    """A list of judgments as _only_if_reached gives one, by the stored unjoined_recorders (a
+    lookup, where land_reach counts a whole county)."""
+    if not _has(con, "unjoined_recorders"):
+        return rows
+    bad = {r[0] for r in con.execute("SELECT fips FROM unjoined_recorders").fetchall()}
+    return [_cant_tell(r, NUMBERS_DIFFER) if str(r.get("parcel_uid") or "")[:5] in bad else r
+            for r in rows]  # fmt: skip
 
 
 def _court_rows(con: duckdb.DuckDBPyConnection, rows: list[dict[str, Any]], case_uid: str,

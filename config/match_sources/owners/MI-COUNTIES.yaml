@@ -1,0 +1,6 @@
+# Stored owner lists no run read before (docs/owner_lists.md): owners, share with a mailing
+# address, and the date the source was last read.
+sources:
+  - mi.st_clair.parcels  # 88,267 owners, mailing 99%, read 2026-12-14
+  - mi.berrien.parcels  # 85,907 owners, mailing 100%, read 2026-12-14
+  - mi.cheboygan.parcels  # 30,315 owners, mailing 100%, read 2026-12-14

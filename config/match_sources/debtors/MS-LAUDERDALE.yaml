@@ -1,0 +1,12 @@
+# Tax debt lists added to MS-LAUDERDALE on 2026-12-28: stored, registered on main, given a debt kind in
+# config/debt_kinds.yaml, and read by no run before. Each is limited to its debt document type
+# (TAX_LIEN_STATE, or EXECUTION for a sheriff's sale), so a release or court order in the same
+# list is never read as a debt. Counts are the stored records of that type; "named" is how many
+# name a debtor, "parcel" how many are tied to a parcel id. See docs/tax_debt_lists.md.
+sources:
+  ms.desoto.tax_sale_2022: [TAX_LIEN_STATE]  # 1,828 debts, named 1,828, parcel 1,828
+  ms.desoto.tax_sale_2023: [TAX_LIEN_STATE]  # 2,966 debts, named 2,966, parcel 2,966
+  ms.desoto.tax_sale_2024: [TAX_LIEN_STATE]  # 1,089 debts, named 1,089, parcel 1,089
+  ms.desoto.tax_sale_2025: [TAX_LIEN_STATE]  # 2,098 debts, named 2,098, parcel 2,098
+  ms.desoto.tax_sale_2026: [TAX_LIEN_STATE]  # 2,196 debts, named 2,196, parcel 2,196
+  ms.lamar.tax_sale_2026: [TAX_LIEN_STATE]  # 2,422 debts, named 2,422, parcel 2,422

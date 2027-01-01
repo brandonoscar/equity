@@ -351,3 +351,154 @@ def test_the_shipped_config_and_its_checks(tmp_path: Path) -> None:
         f.write_text(f"sources:\n  x.y:\n    {body}\n")
         with pytest.raises(ValueError, match=r"x\.y"):
             payoff_links.load_config(f)
+
+
+@pytest.mark.parametrize(
+    ("on_loan", "on_payoff", "tied"),
+    [
+        ("TESTOWNER, SOENCER B", "TESTOWNER, SPENCER B", True),  # one letter
+        ("TESTOWNER, DOANLD D", "TESTOWNER, DONALD D", True),  # two letters swapped
+        ("TESTOWNER, RALPH C", "TESTOWNER, RALPH", True),  # an initial left out
+        ("TESTOWNER, LEE W.", "TESTOWNER, LEE WILLIAM", True),  # an initial spelled out
+        ("TESTOWNER, PAT BY AIF", "TESTOWNER, PAT", True),  # signed by an attorney in fact
+        ("TESTOWNER, JAMES G", "TESTOWNER, JAMES H", False),  # two initials: maybe two people
+        ("TESTOWNER, LEE W.", "TESTOWNER, LEE THOMAS", False),
+        ("TESTOWNER, JANE", "TESTOWNER, JOHN", False),
+        ("TESTOWNER, AMY", "TESTOWNER, AMI", False),  # too short a word to tell
+        ("TESTOWNER, PAT JR", "TESTOWNER, PAT L SR", False),  # father and son
+    ],
+)
+def test_a_borrower_printed_a_letter_or_an_initial_off(
+    con: duckdb.DuckDBPyConnection, on_loan: str, on_payoff: str, tied: bool
+) -> None:
+    loan(con, "m1", "2020-01-02", who=on_loan)
+    payoff(con, "r1", "2022-01-02", who=on_payoff)
+    assert links(con) == ({"m1": ("paid", "r1", "lender")} if tied else {})
+
+
+def test_a_near_name_is_not_used_where_the_exact_borrower_has_a_loan(
+    con: duckdb.DuckDBPyConnection,
+) -> None:
+    loan(con, "m1", "2018-01-02", who="TESTOWNER, RALPH C")
+    loan(con, "m2", "2019-01-02", who="TESTOWNER, RALPH")
+    payoff(con, "r1", "2022-01-02", who="TESTOWNER, RALPH")
+    assert links(con) == {"m2": ("paid", "r1", "lender")}
+
+
+def test_a_near_name_still_needs_the_lender_and_the_parcel(con: duckdb.DuckDBPyConnection) -> None:
+    loan(con, "m1", "2020-01-02", who="TESTOWNER, RALPH C")
+    payoff(con, "r1", "2022-01-02", who="TESTOWNER, RALPH", lender="OTHERLENDER ZETA")
+    payoff(con, "r2", "2022-01-02", who="TESTOWNER, RALPH", lot="42999-2")
+    assert closed(con) == set()
+
+
+def test_a_near_name_fitting_two_loans_names_neither(con: duckdb.DuckDBPyConnection) -> None:
+    loan(con, "m1", "2018-01-02", who="TESTOWNER, RALPH C")
+    loan(con, "m2", "2019-01-02", who="TESTOWNER, RALPH D")
+    payoff(con, "r1", "2022-01-02", who="TESTOWNER, RALPH")
+    assert {k: v[0] for k, v in links(con).items()} == {"m1": "one_of_n", "m2": "one_of_n"}
+    assert closed(con) == set()
+
+
+@pytest.mark.parametrize(
+    ("lender", "paid_by", "on", "tied"),
+    [
+        ("CENTRIC BANK", "FIRST COMMONWEALTH BANK", "2023-03-01", True),
+        ("CENTRIC BANK", "FIRST COMMONWEALTH BANK", "2023-01-30", False),  # the day before
+        ("FIRST COMMONWEALTH BANK", "CENTRIC BANK", "2023-03-01", False),  # never backwards
+        ("GRATZ BANK", "BURKE & HERBERT BANK & TRUST COMPANY", "2026-06-01", True),  # two steps
+        ("GRATZ BANK", "BURKE & HERBERT BANK & TRUST COMPANY", "2026-04-01", False),
+        ("PSECU", "PENNSYLVANIA STATE EMPLOYEES CREDIT UNION", "2021-01-02", True),
+        ("PENNSYLVANIA STATE EMPLOYEES CREDIT UNION", "PSECU", "2021-01-02", True),
+        ("NOAH BANK", "NAOH BANK", "2021-01-02", True),  # two letters swapped
+        ("TESTLENDER, SUSAN M.", "TESTLENDRE, SUSAN M.", "2021-01-02", True),
+        ("TESTLENDER, SUSAN M.", "TESTLENDER, SUSAN K.", "2021-01-02", False),
+        ("TESTNORTH BANK", "TESTSOUTH BANK", "2021-01-02", False),
+    ],
+)
+def test_a_lender_under_another_name(
+    con: duckdb.DuckDBPyConnection, lender: str, paid_by: str, on: str, tied: bool
+) -> None:
+    loan(con, "m1", "2020-01-02", lender=lender)
+    payoff(con, "r1", on, lender=paid_by)
+    assert closed(con) == set()
+    links(con)
+    assert closed(con) == ({("m1", "r1")} if tied else set())
+
+
+def test_a_new_banks_payoff_may_be_its_own_loans(con: duckdb.DuckDBPyConnection) -> None:
+    """After a merger one payoff fits the old bank's loan and the new bank's: neither closes."""
+    loan(con, "m1", "2020-01-02", lender="CENTRIC BANK")
+    loan(con, "m2", "2023-02-02", lender="FIRST COMMONWEALTH BANK")
+    payoff(con, "r1", "2024-01-02", lender="FIRST COMMONWEALTH BANK")
+    assert {k: v[0] for k, v in links(con).items()} == {"m1": "one_of_n", "m2": "one_of_n"}
+
+
+def test_every_bank_taken_over_has_its_day_and_source(tmp_path: Path) -> None:
+    heirs = payoff_links.load_heirs()
+    assert ("RIVERVIEW BANK", "MID PENN BANK", date(2021, 11, 30)) in heirs
+    bad = tmp_path / "s.yaml"
+    bad.write_text("successors: [{was: [A], now: [B], from_day: soon, source: x}]\nsame: []")
+    with pytest.raises(ValueError, match="a date"):
+        payoff_links.load_heirs(bad)
+
+
+@pytest.mark.parametrize(
+    ("a", "b"),
+    [
+        ("TESTOWNER, JOAN", "TESTOWNER, JOHN"),
+        ("TESTOWNER, PAUL R", "TESTOWNER, PAULA R"),
+        ("1141 TESTSTREET LLC", "1142 TESTSTREET LLC"),
+        ("TESTOWNER HOLDINGS 2018 LLC", "TESTOWNER HOLDINGS 2019 LLC"),
+        ("TESTOWNER PROPERTIES 2 LLC", "TESTOWNER PROPERTIES LLC"),
+        ("TESTOWNER PROPERTIES A LLC", "TESTOWNER PROPERTIES LLC"),
+    ],
+)
+def test_names_that_look_near_and_are_not(con: duckdb.DuckDBPyConnection, a: str, b: str) -> None:
+    loan(con, "m1", "2020-01-02", who=a)
+    payoff(con, "r1", "2022-01-02", who=b)
+    assert links(con) == {}
+
+
+@pytest.mark.parametrize(("a", "b"), [("CITY BANK", "CITI BANK"), ("UNITED BANK", "UNITEK BANK"),
+                                      ("M&T BANK", "T BANK")])  # fmt: skip
+def test_lenders_that_share_only_a_common_word(
+    con: duckdb.DuckDBPyConnection, a: str, b: str
+) -> None:
+    loan(con, "m1", "2020-01-02", lender=a)
+    payoff(con, "r1", "2022-01-02", lender=b)
+    links(con)
+    assert closed(con) == set()
+
+
+def test_a_near_payoff_never_closes_a_second_loan_by_counting(
+    con: duckdb.DuckDBPyConnection,
+) -> None:
+    loan(con, "m1", "2018-01-02", who="TESTOWNER, SPENCER")
+    loan(con, "m2", "2020-01-02", who="TESTOWNER, SPENCER")
+    payoff(con, "r1", "2022-01-02", who="TESTOWNER, SPENCER")
+    payoff(con, "r2", "2022-03-02", who="TESTOWNER, SPENCRE")
+    links(con)
+    assert closed(con) == set()
+
+
+def test_one_assignment_that_names_no_loan_closes_at_most_one(
+    con: duckdb.DuckDBPyConnection,
+) -> None:
+    """A lender with many loans on a parcel (a timeshare) assigns one; which one is unknown."""
+    lender = "TESTRESORT CORPORATION"
+    for i in range(4):
+        loan(con, f"m{i}", f"202{i}-01-02", lender=lender)
+        payoff(con, f"r{i}", f"2024-0{i + 5}-02", lender="TESTBANK TWO NA")
+    give = {"assignor": lender + " BY AIF", "assignee": "TESTBANK TWO NA"}
+    add(con, "a1", "ASSIGNMENT", "2024-01-05", give)
+    links(con)
+    assert closed(con) == set()
+
+
+def test_an_assignment_signed_by_an_attorney_in_fact(con: duckdb.DuckDBPyConnection) -> None:
+    loan(con, "m1", "2020-01-02")
+    give = {"assignor": BANK + " BY AIF", "assignee": "TESTBANK TWO NA"}
+    add(con, "a1", "ASSIGNMENT", "2021-01-05", give)
+    payoff(con, "r1", "2022-01-02", lender="TESTBANK TWO NA BY AIF")
+    assert links(con) == {"m1": ("paid", "r1", "assignee")}

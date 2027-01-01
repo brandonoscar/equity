@@ -125,12 +125,18 @@ With street_town (CT only, approved by the project owner 2026-11-22), also:
   person_name_street_town   same person name_key, street line and town         -> auto
   org_name_street_town      same org_name, street line and town                -> auto
 
+A debtor that is really the creditor (a city, county, treasurer or state, or a name that is the
+same debt's own creditor) is refused before matching (.refused).
+
 Owners elsewhere: property in another state whose tax bill is mailed into this one
 (owner_basis 'out_of_state'), or in this state but in a list only another run reads
 ('elsewhere_in_state'), from the national lookup of equity.matching.crossstate. They are
 owners like any other, so every rule meets them. None is added in a county the run's own lists
 cover (another list may hold the same lot under another parcel id). A run without the lookup
 stops.
+
+A parcel number the debt list prints differently from the roll also counts as the roll's, by
+the checked rules of config/parcel_id_rules.yaml (.parcel_crosswalk).
 
 Parcel id history: with link sources whose parcel_link rows say a parcel was renumbered,
 split or merged, a lien or record naming the old id also names today's parcel(s).
@@ -177,6 +183,7 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
                     the debtor parties' kinds (raw inputs of the commercial_judgments search),
                     and judgment_debtor: 'named' when the judgment names every debtor listed,
                     'cant_tell' when any is only a party of its case
+  refused_debtors.parquet  each debtor refused as the creditor itself, with the reason
   mortgage_status.parquet  each mortgage on a matched lot: open, or which release closed it,
                     and a signal (sold_since) that never closes it
   lien_status.parquet      each such mortgage: released, open or unknown (releases not
@@ -580,13 +587,17 @@ def connect(
     _view(con, "d_ref", lake, debtor_sources, "instrument_ref")
     _view(con, "d_lot_raw", lake, debtor_sources, "instrument_parcel")
     _parcel_successors(con, lake, link_sources or [])
-    # A lien that names an old parcel id (renumbered, split, merged) also names today's.
-    con.execute("CREATE TEMP VIEW d_lot AS SELECT instrument_uid, parcel_uid FROM d_lot_raw "
-                "UNION SELECT l.instrument_uid, s.b FROM d_lot_raw l "
-                "JOIN parcel_succ s ON s.a = l.parcel_uid")  # fmt: skip
     _view(con, "o_party", lake, owner_sources, "party")
     _view(con, "o_snap", lake, owner_sources, "owner_snapshot")
     _view(con, "o_parcel", lake, owner_sources, "parcel")
+    from equity.matching import refused
+    from equity.matching.parcel_crosswalk import d_lot_sql
+
+    # A lien that names an old parcel id (renumbered, split, merged) also names today's, and a
+    # number the debt list prints differently from the roll also counts as the roll's
+    # (config/parcel_id_rules.yaml). After o_parcel: a printed number already on the roll keeps
+    # its own parcel only.
+    con.execute(d_lot_sql())
     _view(con, "o_assess", lake, owner_sources, "parcel_assessment")
     from equity.matching.review import street_macro
 
@@ -657,6 +668,8 @@ def connect(
         _court_debtors(con, lake, court_sources)
     if writ_sources:
         _writ_debtors(con, lake, writ_sources)
+    with step(con, "refused debtors"):
+        refused.refuse(con)
     if out_of_state:
         # Property in other states, and in this one but in no list this run reads: it needs every
         # debtor, and the owner name variants need it.
@@ -2341,6 +2354,7 @@ def run(
         holders,
         lien_status,
         payoffs,
+        refused,
         review,
         transfers,
     )
@@ -2373,6 +2387,7 @@ def run(
         "claims",
         "review_queue",
         "value_estimates",
+        "refused_debtors",
     ]
     tables.extend(decisions.TABLES)
     if registry_sources:
@@ -2445,6 +2460,7 @@ def run(
     result = summary(con)
     result["inputs"] = inputs
     result["payoffs_not_checked"] = payoffs.summary(con)
+    result["refused_debtors"] = refused.summary(con)
     result["review"] = review.summary(con)
     result["decisions"] = decisions.append_log(con, out)
     if registry_sources:
@@ -3382,7 +3398,9 @@ STATES: dict[str, dict[str, Any]] = {
                       "ky.kenton.parcels", "ky.pendleton.parcels",
                       "ky.fayette.parcels", "ky.laurel.parcels", "ky.mccracken.parcels",
                       "ky.nelson.parcels", "ky.shelby.parcels", "ky.simpson.parcels",
-                      "ky.warren.parcels"]},
+                      "ky.warren.parcels"],
+           # Louisville's bills name the parcel and often no address of the debtor.
+           "parcel_on_lien": True},
     # The adjudicated list names each parcel by its assessment number: 4,495 of its 4,496
     # parcels are on the roll (measured 2026-12-28).
     "LA-EBR": {"debtors": ["la.ebr.adjudicated_parcels"], "courts": FEDERAL_COURTS,
@@ -3528,7 +3546,10 @@ STATES: dict[str, dict[str, Any]] = {
     # Sheriff sales on the 26 OKCounties.org county sites and Bryan County's own list, and
     # the Oklahoma Tax Commission Top 100 delinquencies (a tax warrant filed on each, with the
     # co-obligors made personally liable).
-    "OK": {"debtors": ["ok.bryan.sheriff_sales", "ok.okcounties.sheriff_sales",
+    # parcel_on_lien: the Oklahoma County tax roll (config/match_sources/debtors/OK.yaml) names
+    # each delinquent parcel; tested 2026-12-28: 19,044 new auto matches, all from that list.
+    "OK": {"parcel_on_lien": True,
+           "debtors": ["ok.bryan.sheriff_sales", "ok.okcounties.sheriff_sales",
                        "ok.otc.top100_delinquencies"],
            "courts": FEDERAL_COURTS,
            "owners": ["ok.canadian.parcels", "ok.cleveland.parcels", "ok.oklahoma.parcels",
