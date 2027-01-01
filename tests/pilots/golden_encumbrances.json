@@ -1,0 +1,54 @@
+{
+ "_about": "Golden open-encumbrance cases for the pilot lead check, driven through the platform's OWN as-of lien logic (equity.schema.temporal.open_encumbrances_as_of) against a tiny in-memory DuckDB, using the real doc-type config (equity.config.doc_types). Each case is modeled on 'what liens are open on this parcel as of a date?'; all values synthetic (parcel:test:*, synthetic instrument ids and dates, no real data). A terminating instrument (release / satisfaction) ends the lien it points to only if it was itself recorded on or before the as-of date; a partial release ends it only for its scope parcel.",
+ "cases": [
+  {"id": "enc-open-mortgage", "parcel_uid": "parcel:test:P1", "as_of": "2025-06-01",
+   "instruments": [{"uid": "M1", "doc_type": "MORTGAGE", "recorded_on": "2020-01-01", "recorded_seq": 1, "principal": 120000}],
+   "on_parcel": ["M1"], "refs": [],
+   "expect_open_uids": ["M1"], "source_note": "one mortgage, never released: open as of 2025"},
+
+  {"id": "enc-released", "parcel_uid": "parcel:test:P2", "as_of": "2025-06-01",
+   "instruments": [
+     {"uid": "M1", "doc_type": "MORTGAGE", "recorded_on": "2020-01-01", "recorded_seq": 1, "principal": 120000},
+     {"uid": "R1", "doc_type": "RELEASE", "recorded_on": "2022-03-01", "recorded_seq": 2, "principal": null}],
+   "on_parcel": ["M1"],
+   "refs": [{"from_uid": "R1", "to_uid": "M1", "ref_type": "releases", "scope_parcel_uid": null}],
+   "expect_open_uids": [], "source_note": "release recorded before the as-of date ends the mortgage"},
+
+  {"id": "enc-release-after-asof", "parcel_uid": "parcel:test:P3", "as_of": "2025-06-01",
+   "instruments": [
+     {"uid": "M1", "doc_type": "MORTGAGE", "recorded_on": "2020-01-01", "recorded_seq": 1, "principal": 120000},
+     {"uid": "R1", "doc_type": "RELEASE", "recorded_on": "2026-02-01", "recorded_seq": 2, "principal": null}],
+   "on_parcel": ["M1"],
+   "refs": [{"from_uid": "R1", "to_uid": "M1", "ref_type": "releases", "scope_parcel_uid": null}],
+   "expect_open_uids": ["M1"], "source_note": "release recorded after the as-of date is not yet effective: mortgage still open"},
+
+  {"id": "enc-judgment-satisfied", "parcel_uid": "parcel:test:P4", "as_of": "2025-06-01",
+   "instruments": [
+     {"uid": "J1", "doc_type": "JUDGMENT_LIEN", "recorded_on": "2021-04-10", "recorded_seq": 1, "principal": 50000},
+     {"uid": "S1", "doc_type": "SATISFACTION", "recorded_on": "2023-05-15", "recorded_seq": 2, "principal": null}],
+   "on_parcel": ["J1"],
+   "refs": [{"from_uid": "S1", "to_uid": "J1", "ref_type": "satisfies_judgment", "scope_parcel_uid": null}],
+   "expect_open_uids": [], "source_note": "a satisfaction of the judgment lien ends it before the as-of date"},
+
+  {"id": "enc-recorded-after-asof", "parcel_uid": "parcel:test:P5", "as_of": "2025-06-01",
+   "instruments": [{"uid": "M1", "doc_type": "MORTGAGE", "recorded_on": "2026-01-10", "recorded_seq": 1, "principal": 120000}],
+   "on_parcel": ["M1"], "refs": [],
+   "expect_open_uids": [], "source_note": "mortgage recorded after the as-of date is not counted yet"},
+
+  {"id": "enc-partial-release-scoped", "parcel_uid": "parcel:test:P6", "as_of": "2025-06-01",
+   "instruments": [
+     {"uid": "M1", "doc_type": "MORTGAGE", "recorded_on": "2020-01-01", "recorded_seq": 1, "principal": 120000},
+     {"uid": "PR1", "doc_type": "PARTIAL_RELEASE", "recorded_on": "2022-06-01", "recorded_seq": 2, "principal": null}],
+   "on_parcel": ["M1"],
+   "refs": [{"from_uid": "PR1", "to_uid": "M1", "ref_type": "partial_release", "scope_parcel_uid": "parcel:test:P6"}],
+   "expect_open_uids": [], "source_note": "a partial release scoped to this parcel ends the lien here"},
+
+  {"id": "enc-partial-release-other-parcel", "parcel_uid": "parcel:test:P7", "as_of": "2025-06-01",
+   "instruments": [
+     {"uid": "M1", "doc_type": "MORTGAGE", "recorded_on": "2020-01-01", "recorded_seq": 1, "principal": 120000},
+     {"uid": "PR1", "doc_type": "PARTIAL_RELEASE", "recorded_on": "2022-06-01", "recorded_seq": 2, "principal": null}],
+   "on_parcel": ["M1"],
+   "refs": [{"from_uid": "PR1", "to_uid": "M1", "ref_type": "partial_release", "scope_parcel_uid": "parcel:test:OTHER"}],
+   "expect_open_uids": ["M1"], "source_note": "a partial release scoped to a different parcel does not end the lien here"}
+ ]
+}
