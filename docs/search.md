@@ -139,6 +139,47 @@ export has none; 2.4M of its 134M addresses are of no record, and lead nowhere; 
 is written in DuckDB's v1.5 storage format so the MCP server, which pins its own DuckDB, can
 open it.
 
+### One county without the 34 GB pull (`equity.county_index`)
+
+```bash
+uv run python -m equity.county_index plan "Butler, PA"    # sources, files and GB; downloads little
+uv run python -m equity.county_index build "Butler, PA"   # or 42019, or pa.butler
+uv run python -m equity.search --db data/county/pa.butler.duckdb "NAME"
+```
+
+The same tables, keys, rules and leads as the shared index, holding the sources registered in the
+county and its cities, and the county's own parts of a statewide source built by county
+(`ny.statewide.parcels`). `--with <source>` adds one whole. No matcher output is loaded.
+
+Its `county_index` table names every source it holds or leaves out, and why. Three notes matter:
+
+| Note | Meaning |
+|---|---|
+| `NOT WHOLE: ...` | storage lists fewer files than the source's build counted, or a statewide source's parts for this county hold another county's parcels, or some of its files are in no county's plan |
+| `an earlier copy: ...` | the rows are from an earlier build: the source could not be read this time |
+| not held | statewide or national, never loaded, unfinished, or without its files |
+
+The build prints the ones it should hold and does not hold whole as `MISSING`, and ends with 1.
+Every search of such a file says that it holds one county, so nothing found there means "not in
+these sources", never "no".
+
+| County (2026-12-30, 4 CPUs) | Sources | Download | Index | Time |
+|---|---|---|---|---|
+| Butler, PA | 9 | 0.43 GB, 26,562 files | 193 MB | 27 min, the bucket busy |
+| Westchester, NY | 5 | 1.03 GB, 33,005 files | 569 MB | 21 min |
+
+The bucket answers 429 and 500 above about 8 to 40 files a second, so the count of files sets the
+time. A build goes on where it stopped, and a second one reads only the sources that changed.
+`--max-gb` (2) refuses a larger one. Build it once and hand the file on (Butler's downloads in 6
+seconds):
+
+```bash
+uv run python -m equity.lake_sync push-dir <a folder holding only that file> derived/pilots/pa-butler
+uv run python -m equity.lake_sync pull-dir derived/pilots/pa-butler data/county
+```
+
+It holds names, so it stays private, and `search_index export` refuses to publish one.
+
 ### Adding sources without rebuilding it
 
 `equity.index_additions` reads only the sources asked for from the lake and publishes them beside
@@ -176,8 +217,9 @@ the parcel, each with its basis, source and year: each source's latest `appraise
 `assessed` value, and the stated price (`sale_price`) of each deed that conveys this parcel
 alone. Per basis it gives the count, low, high, average and spread (high minus low). Bases are
 never mixed, and no value is adjusted, converted or indexed. `acres` is the acreage each
-geometry source states (`parcel_acres`, from `parcel_geometry`; empty until a source with
-parcel geometry is re-indexed).
+geometry source states (`parcel_acres`, from `parcel_geometry`; empty in
+the shared index of 2026-11-28, because a build with several workers did not fetch it: a source
+has it once it is indexed again).
 
 `context` (`equity.parcel_context`, `docs/definitions.md` "Parcel context") is what loaded
 listings and parcel points say around the parcel, never a ranking input: `listings` by kind

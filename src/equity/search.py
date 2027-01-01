@@ -2672,6 +2672,35 @@ def _print_hits(hits: list[Hit]) -> None:
             print("     " + "; ".join(m for m in marks if m))
 
 
+def county_note(con: duckdb.DuckDBPyConnection) -> str:
+    """Which county's index this is (equity.county_index); "" for the shared one."""
+    if not _has(con, "county_index"):
+        return ""
+    from equity.geo import counties
+
+    one = {str(r[0]) for r in con.execute("SELECT DISTINCT fips FROM county_index").fetchall()}
+    named = ", ".join(f"{c.name}, {c.state}" for c in counties() if c.fips5 in one)
+    n = con.execute("SELECT count(*) FROM county_index WHERE held AND "
+                    "(starts_with(note, 'NOT WHOLE') OR starts_with(note, 'an earlier copy'))"
+                    ).fetchone()  # fmt: skip
+    partly = f"; {n[0]} of them not whole or not up to date" if n and n[0] else ""
+    return (f"This index holds only the sources of {named}{partly} (table county_index). What is "
+            "not found here may be elsewhere.") if named else ""  # fmt: skip
+
+
+def coverage_note(con: duckdb.DuckDBPyConnection, name: str, state: str | None,
+                  hits: list[Hit], limit: int) -> str:  # fmt: skip
+    """What a name search with no hits looked in (equity.search_coverage): an empty answer else
+    reads as "no"."""
+    from equity import search_coverage as sc
+
+    if hits:
+        return ""
+    asked = {"name": name} | ({"state": state.upper()} if state else {})
+    r = sc.report(con, "search", asked, hits)
+    return sc.text(r) if r else ""
+
+
 def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     ap = argparse.ArgumentParser(prog="equity.search")
     ap.add_argument("name", nargs="?")
@@ -2740,6 +2769,8 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     ap.add_argument("--bench", type=int, metavar="N", help="recall and latency on N names")
     args = ap.parse_args(argv)
     con = connect(args.db, read_only=True)
+    if said := county_note(con):
+        print(said, file=sys.stderr)
     out: Any
     if args.categories or args.category:
         from equity import opportunities
@@ -2823,6 +2854,8 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
             _print_hits(hits)
             if len(hits) == args.limit:
                 print(f"the best {args.limit}: there may be more, ask with --limit or --state")
+            if said := coverage_note(con, args.name, args.state, hits, args.limit):
+                print(said)
             return 0
         out = [asdict(h) | {"ref": h.ref} for h in hits]
     else:
