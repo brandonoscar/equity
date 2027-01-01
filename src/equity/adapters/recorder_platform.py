@@ -71,6 +71,118 @@ ALWAYS_EXCLUDED = re.compile(
 )
 
 
+# Child-support and hospital / medical-provider liens are dropped on every county, even where
+# a county's config maps the code (owner, 2026-12-30): their releases, assignments and
+# subordinations too, support judgments and affidavits of accrued support, and income or wage
+# withholding for support. Medicaid / Medicare, medical-assistance and estate-recovery liens
+# count as medical liens. Not matched: a judgment that says it is NOT support ("JUDGMENT
+# ABSTRACT NON SUPPORT"), lateral-support and other support agreements, an immigration
+# AFFIDAVIT OF SUPPORT, directives to physicians, health-department orders and liens, and
+# licenses. Any type naming a TAX is kept (a hospital district's tax lien is a tax), and a
+# wage lien or wage claim is kept unless it also names support.
+_SUPPORT = re.compile(
+    r"\bCHILD ?SUPP?\w*"
+    r"|\bSUPPORT (ENFORCEMENT|JU?DGE?M?E?N?T|JDGT|ORDE?R?|LIENS?|RELEASE|WITHHOLDING)\b"
+    r"|\b(FAMILY|SPOUSAL) SUPPORT\b|\bJUDGE?MENT OF SUPPORT\b|\bWITHHOLDING FOR SUPPORT\b"
+    r"|\bSUPP (LIENS?|JDGT?|JU?DGE?MENT)\b|\bACCRUED SUPP\w*|\bABST\w* (OF )?SUPP\w*"
+    r"|\bCS LIENS?\b|\bDCSS\b|\bOCSE\b|\bIV D\b"
+)
+_MEDICAL = re.compile(
+    r"\bHOSPITALS?\b|\bHOSP (LIENS?|LN)\b"
+    r"|\bMED LIENS?\b|\bMEDICAL (ASS\w* )?LIENS?\b|\bMEDICAL ASSIST\w*|\bMEDICAI?DE?\b"
+    r"|\bMEDICARE\b|\b(HEALTH|HLTH) ?CARE (PROVIDER )?LIENS?\b|\bPHYSICIANS? LIENS?\b"
+    r"|\b(AMBULANCE|AMB|EMS) LIENS?\b|\bESTATE RECOVERY\b"
+)
+# Words that say a type is not a support or medical lien: removed before matching (SUPP
+# alone may be supplemental, so only next to a support word does it count).
+_NOT_SUPPORT = re.compile(
+    r"\bNON ?SUPPORT\b|\bHOSPITALS? (DIST|DISTRICT|AUTHORITY)\b"
+    r"|\b(DIST|DISTRICT|AUTHORITY) HOSPITALS?\b"
+    r"|\bAMEND\w* (AND )?SUPP\b"  # an amended and supplemental (mechanic's) lien affidavit
+)
+_TAX = re.compile(r"\bTAX(ES)?\b")
+_WAGE = re.compile(r"\bWAGES?\b")
+
+
+def support_or_medical_lien(text: str) -> bool:
+    """Whether a type's code or name says it is a child-support or hospital / medical lien
+    record (dropped on every county). A tax never is; a wage lien is only when it names
+    support (a wage assignment for child support)."""
+    t = " ".join(re.sub(r"[^A-Z0-9]+", " ", text.upper()).split())
+    if _TAX.search(t):
+        return False
+    t = _NOT_SUPPORT.sub(" ", t)
+    if _SUPPORT.search(t):
+        return True
+    return not _WAGE.search(t) and _MEDICAL.search(t) is not None
+
+
+def _type_words(code: str, v: Any) -> str:
+    """A code and its name or description, as one text to classify."""
+    if isinstance(v, Mapping):
+        return " ".join(str(v.get(k) or "") for k in ("name", "desc")) + " " + code
+    return f"{code} {v}" if isinstance(v, str) else code
+
+
+# Platforms not yet covered: an existing test of each still expects the old load (Nebraska's
+# and compiled_idx's exclude_codes may hold only their listed words; dts_paxworld and
+# eagleweb_list fixtures load every document; RecorderWorks' fake site expects the
+# support-judgment code searched). The owner updates those tests, then empties this (lines in
+# the change's PR body).
+HELD_PLATFORMS = frozenset(
+    {"nebraska_deeds_online", "dts_paxworld", "eagleweb_list", "recorderworks", "compiled_idx"}
+)
+
+
+def drop_support_and_medical(d: dict[str, Any]) -> list[str]:
+    """Move every mapped type of a recorder config that is a child-support or hospital /
+    medical lien record out of its map and into what the platform drops before storing: a
+    county config that maps one does not let it through. Returns the moved codes. RecorderWorks
+    has no exclusion list: its code is taken out of the searches instead (never asked for)."""
+    moved: list[str] = []
+    platform = d.get("platform")
+    if platform in HELD_PLATFORMS:
+        return moved
+    codes = d.get("codes")
+    if isinstance(codes, dict):
+        hit = [str(c) for c, v in codes.items() if support_or_medical_lien(_type_words(str(c), v))]
+        for c in hit:
+            v = codes.pop(c)
+            moved.append(c)
+            name = str(v.get("name") or v.get("desc") or c) if isinstance(v, Mapping) else c
+            if platform == "recorderworks":
+                continue
+            if platform == "cds_public_inquiry":
+                d["exclude"] = [*(d.get("exclude") or ()), c]
+                continue
+            ex = d.get("exclude_codes")
+            if isinstance(ex, list):
+                ex.append(c)
+            else:
+                d["exclude_codes"] = {**(ex or {}), c: name}
+        if platform == "recorderworks" and hit:
+            gone = set(hit)
+            groups = [
+                [str(c) for c in g if str(c) not in gone] for g in d.get("search_groups") or ()
+            ]
+            d["search_groups"] = [g for g in groups if g]
+            if d.get("number_codes") is not None:
+                d["number_codes"] = [str(c) for c in d["number_codes"] if str(c) not in gone]
+    # Acclaim: `types` maps type names, `other_types` lists those loaded as OTHER.
+    types, others = d.get("types"), d.get("other_types")
+    if isinstance(types, dict) or isinstance(others, list):
+        hit_t = [str(t) for t in (types or {}) if support_or_medical_lien(str(t))]
+        hit_o = [str(t) for t in (others or ()) if support_or_medical_lien(str(t))]
+        for t in hit_t:
+            types.pop(t)  # type: ignore[union-attr]
+        if hit_o:
+            d["other_types"] = [t for t in others or () if str(t) not in hit_o]
+        if hit_t or hit_o:
+            d["exclude_types"] = [*(d.get("exclude_types") or ()), *hit_t, *hit_o]
+            moved += hit_t + hit_o
+    return moved
+
+
 @dataclass(frozen=True)
 class CodeSpec:
     """One index code: its doc type, the roles of the index's two sides (BrowserView: the
@@ -140,7 +252,8 @@ def _parsed(text: str) -> Any:
 
 def platform_configs(platform: str) -> list[dict[str, Any]]:
     """Every config/recorders/*.yaml whose `platform:` is this one, by file name. A config's
-    source_id must be its file name."""
+    source_id must be its file name. Child-support and hospital / medical lien types the file
+    maps are moved to what the platform drops (drop_support_and_medical)."""
     out = []
     for path in sorted(RECORDERS_DIR.glob("*.yaml")):
         data = _parsed(path.read_text(encoding="utf-8"))
@@ -148,7 +261,9 @@ def platform_configs(platform: str) -> list[dict[str, Any]]:
             continue
         if data.get("source_id") != path.stem:
             raise ValueError(f"{path}: source_id {data.get('source_id')!r} is not the file name")
-        out.append(deepcopy(data))  # the caller's own: the parse is shared
+        own = deepcopy(data)  # the caller's own: the parse is shared
+        drop_support_and_medical(own)
+        out.append(own)
     return out
 
 

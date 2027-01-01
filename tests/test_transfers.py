@@ -165,3 +165,67 @@ def test_the_petition_lookback_is_unset_until_the_owner_adds_it(tmp_path: Path) 
     assert transfers.petition_lookback_days(tmp_path) is None  # absent counts as unset
     (tmp_path / "rules.yaml").write_text("transfer_flags:\n  petition_lookback_days: 730\n")
     assert transfers.petition_lookback_days(tmp_path) == 730
+
+
+def _rows(table: Path) -> list[dict[str, object]]:
+    cur = duckdb.connect().execute(f"SELECT * FROM '{(table / '0.parquet').as_posix()}'")
+    cols = [c[0] for c in cur.description]
+    return [dict(zip(cols, r, strict=True)) for r in cur.fetchall()]
+
+
+def _sold_before(out: Path) -> dict[str, tuple[object, ...]]:
+    return {r[0]: r[1:] for r in duckdb.connect().execute(
+        "SELECT deed_uid, debtor_party_id, debt_uid, parcel_uid, days_before_debt, "
+        "grantee_same_name, match_rule_id, match_decision "
+        f"FROM '{out.as_posix()}/sold_before_debt.parquet'").fetchall()}  # fmt: skip
+
+
+def test_a_sale_before_the_debt_is_flagged_and_the_match_kept(
+    lake: Path,  # noqa: F811 (the pytest fixture from test_resolve)
+    tmp_path: Path,
+) -> None:
+    """JOHN A SMITH sold p1 (deed k0, 2024-06-01) seven months before his debt i1 (2025-01-01),
+    yet the owner roll still names him, so the run matches him to p1 automatically. The match
+    stays, at its grade; sold_before_debt says the roll predates the sale. His deed k1 after
+    the debt is a transfer flag, not this; k4 is on a parcel he is not matched to."""
+    _add_deeds(lake)
+    out = tmp_path / "out"
+    result = run(lake, out, ["zz.debts"], ["zz.parcels"], deed_sources=["zz.deeds"])
+    got = _sold_before(out)
+    assert list(got) == ["k0"]
+    deed, debt, parcel, days, same_name, rule, decision = got["k0"][:7]
+    assert (deed, debt, parcel, days, same_name, decision) == ("d1", "i1", "p1", 214, False,
+                                                                "auto")  # fmt: skip
+    kept = duckdb.connect().execute(
+        "SELECT DISTINCT rule_id, decision FROM "
+        f"'{out.as_posix()}/matches.parquet' WHERE debtor_party_id = 'd1' AND parcel_uid = 'p1'"
+    ).fetchall()  # fmt: skip
+    assert (rule, decision) in kept and ("auto" in {d for _, d in kept})
+    t = result["transfers"]
+    assert isinstance(t, dict)
+    assert (t["sold_before_debt"], t["debtors_sold_before_debt_auto"]) == (1, 1)
+
+
+def test_a_parcel_bought_back_before_the_debt_is_not_flagged(
+    lake: Path,  # noqa: F811 (the pytest fixture from test_resolve)
+    tmp_path: Path,
+) -> None:
+    """A later deed names the debtor as grantee of p1 again (2024-09-01): he owns it once more
+    when the debt arises, so the earlier sale k0 is no warning."""
+    _add_deeds(lake)
+    deeds = lake / "zz.deeds"
+    rows = [{**r, "recorded_on": str(r["recorded_on"])} for r in _rows(deeds / "instrument")]
+    rows.append({"instrument_uid": "k5", "source_id": "zz.deeds", "doc_type": "DEED",
+                 "recorded_on": "2024-09-01", "consideration": 280000.0})  # fmt: skip
+    _write(deeds / "instrument" / "0.parquet", rows)
+    _write(
+        deeds / "instrument_parcel" / "0.parquet",
+        [*_rows(deeds / "instrument_parcel"), {"instrument_uid": "k5", "parcel_uid": "p1"}],
+    )
+    parties = _rows(deeds / "instrument_party")
+    _write(deeds / "instrument_party" / "0.parquet", [
+        *parties, {"instrument_uid": "k5", "party_id": "g4", "role": "grantor"},
+        {"instrument_uid": "k5", "party_id": "g1", "role": "grantee"}])  # fmt: skip
+    out = tmp_path / "out"
+    run(lake, out, ["zz.debts"], ["zz.parcels"], deed_sources=["zz.deeds"])
+    assert _sold_before(out) == {}

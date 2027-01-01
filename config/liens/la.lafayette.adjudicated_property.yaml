@@ -1,0 +1,45 @@
+source_id: la.lafayette.adjudicated_property
+state: LA
+county_fips: "22055"   # Lafayette Parish
+# Lafayette Parish LA parcels the assessor marks 'Adjudicated Real Property': lots that went to the
+# parish or a city at a tax sale because no one bid (La. R.S. 47:2196), 1,289 on 2026-12-28 (two name no owner and are left out), as
+# the parish-wide layer Lafayette Consolidated Government rebuilds each night. This is the filter
+# of the government's own public 'Lafayette Parish Adjudicated Properties' map. Each has the
+# owners, mailing address, property address and assessed value. NO tax amount is published.
+# OWNERS lists everyone on the lot, separated by ',,': the owners, then who the lot was
+# adjudicated to and when ('PARISH ADJUDICATION 2012') and who bought a year's tax title ('DOE
+# LLC/TAX YEAR 2009'); only the owners are debtors, the rest stays in the record. The layer prints
+# no single adjudication date, so the row date is the day it was read. ASMNTNUM is
+# la.lafayette.parcels' parcel id. A property tax claim, not a judgment. Debt kind:
+# tax_delinquency.
+api: arcgis
+layer_url: https://maps.lafayettela.gov/arcgis/rest/services/BaseLayers/LCG_Parcels_withCAMA_Data/FeatureServer/0
+where: "PROPERTY_TYPE LIKE '%Adjudicated%'"
+single_partition: true
+order_by: [OBJECTID]
+page_size: 1000   # maxRecordCount 1000
+select: [OBJECTID, ASMNTNUM, PROPERTY_TYPE, TAX_DISTRICT, OWNERS, PROPERTY_LOCATION,
+         PROPERTY_DESCRIPTION, TOT_ASSESSED_VALUE, TOT_HOMESTEAD, MAIL_LINE1, MAIL_LINE4,
+         MAIL_CITY, MAIL_STATE, MAIL_ZIP]
+listed_on: listed_on
+date_field: listed_on
+uid: ASMNTNUM
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Lafayette Parish adjudicated property
+parties:
+  - role: debtor
+    name: OWNERS
+    split: ",,"
+    skip_match: "ADJUDICATION|TAX YEAR"
+    address: {line1: MAIL_LINE4, city: MAIL_CITY, state: MAIL_STATE, zip: MAIL_ZIP}
+  - {role: creditor, const: Parish of Lafayette, person_names: false}
+parcel: {kind: pin, field: ASMNTNUM, county_fips: "22055"}
+extra_pii: [PROPERTY_LOCATION, PROPERTY_DESCRIPTION, MAIL_LINE1]
+tax_sale_events:
+  - {stage: adjudicated, date: listed}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2666c71489834dbfa52f7b3bf8389fd0
+  summary: "Lafayette Consolidated Government ArcGIS Server, the layer behind its public 'Lafayette Parish Adjudicated Properties' map and dashboard (item owner lcgdata): no login, token or fee. Item licenseInfo is empty (read 2026-12-28). maps.lafayettela.gov/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

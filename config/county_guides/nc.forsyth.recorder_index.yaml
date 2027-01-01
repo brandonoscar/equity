@@ -1,0 +1,220 @@
+# How Forsyth County, NC (Winston-Salem) prints the land on a recorded document. Format: docs/county_guides.md. The numbers in the examples are made up.
+#   PD:LT 12 MAP OAK HILLS SEC 3            one lot, the name of its map (plat) and the section; often BLK
+#   PD:LS 12 13 SEC 3 MAP OAK HILLS         several lots
+#   PD:1.234AC MILL RD                      acres and a road without a house number: nothing that can be looked up
+#   (nothing)                               on two satisfactions of three; the paper it pays off is in the county's own cross-reference
+# Almost no paper prints a parcel number (1 of 60,295 looked at). The county's list of transfers since January 2021 ends each entry in the deed's book and page, so it ties a deed to its parcels,
+# also a deed that is no longer the parcel's last one. The state's owner list prints the last deed's book and page: those links are stored already.
+# A loan prints the same lot of the same map as such a deed; it takes the deed's parcel (plat_lot, waits for the owner's approval of rules on lots).
+version: 1
+source_id: nc.forsyth.recorder_index
+roll:
+  source_id: nc.statewide.parcels
+  county: "37067"
+  owners_as_of: 2026-01-07
+  owners_as_of_how: the last day the list has the buyer of the county's own deeds (--show list-day). It was read on 22 December 2026
+sides:  # the index stores both sides of these papers as 'other'
+  RELEASE: [other]
+  PARTIAL_RELEASE: [other]
+  ASSIGNMENT: [other]
+  SUBSTITUTE_TRUSTEE: [other]
+ties:
+  - id: sales_list
+    kind: same_paper
+    doc_types: [DEED, AFFIDAVIT, COURT_ORDER]
+    why: the county's list of transfers since January 2021 holds this paper with its parcels, by book and page
+    paper: {source_id: nc.forsyth.property_sales, pattern: '-(?P<book>\d+)-(?P<page>\d+)$'}
+  - id: stored
+    kind: stored
+    methods: [book_page_xref]
+    doc_types: [DEED]
+    why: the owner list prints the book and page of the last deed; the links are stored already
+  - id: plat_lot
+    kind: same_lot
+    doc_types: [DEED, DEED_OF_TRUST, MODIFICATION, ASSIGNMENT, PARTIAL_RELEASE]
+    min_teachers: 1
+    why: one lot, unit or run of lots on one named map, with its section, phase and block wherever they stand. A part of a lot, a second map or a second tract is not read
+    document:
+      skip: '\bPTS?\b(?! SEC\b| \d)|\bPART\b|\bPORTION\b|\bLESS\b|\bEXC\b|\bTCTS?\b|\bMAP\b.*\bMAP\b|\bL[TS]\b.*\bL[TS]\b|&(?! ESMT)'
+      pattern: '\b(?P<kind>L|U)(?:[TS]|NITS?) (?P<lot>\d+[A-Z]?(?:[ -]\d+[A-Z]?)*)\b(?P<pre>(?:(?!\bMAP\b).)*?) ?\bMAP (?P<plat>.+?)(?: & ESMTS?.*| \(.*)?$'
+      steps:
+        lot: [{replace: {pattern: ' ', with: ','}}]
+        plat: [{suffix: {when: '.+', with: ' {pre}'}}, {replace: {pattern: '\b(?:REVD|REVN|REV|REVISED|SUBD|SUB|DEV|THE|PROP)\b', with: ''}}, {replace: {pattern: '\bPHASES?\b', with: 'PH'}}, {replace: {pattern: '\b(SEC|PH|BLK|BLDG) (\w+)', with: '\1\2'}}, words]
+      key: '{plat}|{kind}{lot}'
+citations:
+  - id: stored
+    stored: true
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies, SUBSTITUTE_TRUSTEE: substitutes_trustee, SUBORDINATION: subordinates}
+checks: []
+# Counts below: the tuning half (even files) of the 120 spread files, 11,647 documents.
+not_possible:
+  - what: deeds before January 2021 that are not a parcel's last deed
+    why: the list of transfers begins in January 2021. Of 1,056 older deeds 495 have a stored link, the last deed of a parcel; the rest print no number. Since 2021 it is 1,538 of 1,637
+  - what: loans that print no lot of a map that a deed can teach
+    why: >-
+      838 of 2,618 loans print acres and a road, a part of a lot, or two maps, and no loan prints a parcel number or the page of the owner's deed. Of the 1,780 that print one lot,
+      766 meet a deed among the days loaded here, one day in twenty of the index and all of the last 100 days of the list; the whole index has more teachers
+  - what: a parcel for satisfactions and assignments of their own
+    why: two satisfactions of three print no land. Each names its loan in the county's own cross-reference, already stored (3,140 of 3,176), so it can follow the loan
+  - what: loans made before the index begins (12 December 2016)
+    why: 1,856 of 3,176 satisfactions name one
+  - what: deeds stored under other codes
+    why: >-
+      COMMISSIONER DEED, BENEFICIARY & EXECUTORS DEED, SHERIFF DEED and the two kinds of COMBINATION are stored as OTHER (28 papers, 12 of them on the list of transfers).
+      They are left out: too few to test
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 2971496043
+  half: held
+  files: 59
+  documents: 12462
+  first_day: 2016-12-12
+  last_day: 2026-10-07
+  files_checked: 148
+  owners_as_of: 2026-01-07
+  ties:
+    sales_list:
+      DEED:
+        documents: 2788
+        printed: 2788
+        one_parcel: 1452
+        more_parcels: 61
+        no_single_fit: 0
+        checks:
+          owner: {right: 1484, of: 1484, unknown: 370, chance: 0.0002}
+        verdict: links
+      AFFIDAVIT:
+        documents: 94
+        printed: 94
+        one_parcel: 14
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+    stored:
+      DEED:
+        documents: 2788
+        printed: 1591
+        one_parcel: 1537
+        more_parcels: 54
+        no_single_fit: 0
+        checks:
+          owner: {right: 1458, of: 1458, unknown: 333, chance: 0.0}
+        verdict: links
+    plat_lot:
+      DEED_OF_TRUST:
+        documents: 2983
+        printed: 2125
+        one_parcel: 875
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 641, of: 641, unknown: 82, chance: 0.0}
+        verdict: links
+      DEED:
+        documents: 2788
+        printed: 1772
+        one_parcel: 119
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 62, of: 62, unknown: 51, chance: 0.0}
+          deed: {right: 99, of: 102, unknown: 230, chance: 0.0}
+          sales_list: {right: 221, of: 222, unknown: 110, chance: 0.0}
+          stored: {right: 99, of: 102, unknown: 230, chance: 0.0}
+        verdict: links
+      ASSIGNMENT:
+        documents: 333
+        printed: 26
+        one_parcel: 7
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 1, of: 2, unknown: 2, chance: 0.0}
+        verdict: possible
+      MODIFICATION:
+        documents: 88
+        printed: 60
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 77
+        printed: 37
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+  alone:
+    plat_lot:
+      owner: {right: 641, of: 641}
+  several:
+    sales_list: {right: 60, of: 60, verdict: links}
+    plat_lot: {right: 0, of: 0, verdict: possible}
+  first_rule:
+    RELEASE: {documents: 3651, tied: 0}
+    DEED_OF_TRUST: {documents: 2983, tied: 875, plat_lot: 875}
+    DEED: {documents: 2788, tied: 2121, plat_lot: 39, sales_list: 1513, stored: 569}
+    POWER_OF_ATTORNEY: {documents: 501, tied: 0}
+    ASSIGNMENT: {documents: 333, tied: 7, plat_lot: 7}
+    SUBSTITUTE_TRUSTEE: {documents: 114, tied: 0}
+    EASEMENT: {documents: 92, tied: 0}
+    AFFIDAVIT: {documents: 94, tied: 14, sales_list: 14}
+    MODIFICATION: {documents: 88, tied: 0}
+    PARTIAL_RELEASE: {documents: 77, tied: 2, plat_lot: 2}
+    ASSIGNMENT_OF_RENTS: {documents: 71, tied: 0}
+    SUBORDINATION: {documents: 57, tied: 0}
+    RESTRICTIVE_COVENANT: {documents: 28, tied: 0}
+    MORTGAGE: {documents: 38, tied: 0}
+    LEASE: {documents: 17, tied: 0}
+  citations:
+    stored:
+      RELEASE:
+        documents: 3651
+        printed: 3623
+        found: 149
+        several: 0
+        checks:
+          same_name: {right: 135, of: 135, unknown: 135, chance: 0.0}
+          any_name: {right: 140, of: 140, unknown: 130, chance: 0.0214}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 333
+        printed: 327
+        found: 21
+        several: 0
+        checks:
+          same_name: {right: 30, of: 31, unknown: 18, chance: 0.0112}
+          any_name: {right: 34, of: 34, unknown: 15, chance: 0.0404}
+        verdict: possible
+      SUBSTITUTE_TRUSTEE:
+        documents: 114
+        printed: 114
+        found: 4
+        several: 0
+        checks:
+          same_name: {right: 10, of: 10, unknown: 4, chance: 0.0}
+          any_name: {right: 10, of: 10, unknown: 4, chance: 0.0714}
+        verdict: possible
+      MODIFICATION:
+        documents: 88
+        printed: 85
+        found: 2
+        several: 0
+        checks:
+          same_name: {right: 7, of: 7, chance: 0.0}
+          any_name: {right: 7, of: 7, chance: 0.0}
+        verdict: possible
+      SUBORDINATION:
+        documents: 57
+        printed: 53
+        found: 16
+        several: 0
+        checks:
+          any_name: {right: 20, of: 20, unknown: 2, chance: 0.0508}
+        verdict: possible

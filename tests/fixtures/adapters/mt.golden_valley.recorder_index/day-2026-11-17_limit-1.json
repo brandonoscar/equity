@@ -1,0 +1,85 @@
+{
+ "cap": null,
+ "day": "2026-11-17",
+ "docs": [
+  {
+   "book": null,
+   "code": "LIEN RELEA",
+   "filed": "11/17/2026",
+   "grantees": [
+    "TESTOWNER 403658"
+   ],
+   "grantors": [
+    "TESTOWNER 883E64"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "86773",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "EASEMENT",
+   "filed": "11/17/2026",
+   "grantees": [
+    "TESTOWNER E582B1",
+    "TESTOWNER DA7A86"
+   ],
+   "grantors": [
+    "TESTOWNER B4BC41",
+    "TESTOWNER 747B45"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "86775",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "PA GENERAL",
+   "filed": "11/17/2026",
+   "grantees": [
+    "TESTOWNER 181FA1"
+   ],
+   "grantors": [
+    "TESTOWNER B2DA31"
+   ],
+   "legal": [],
+   "number": "86777",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED",
+   "filed": "11/17/2026",
+   "grantees": [
+    "TESTOWNER A16614",
+    "TESTOWNER 547727"
+   ],
+   "grantors": [
+    "TESTOWNER 74BD56"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "86778",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 8,
+ "total": 8,
+ "unit": "documents"
+}

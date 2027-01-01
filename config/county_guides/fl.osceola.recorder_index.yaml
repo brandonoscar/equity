@@ -1,0 +1,93 @@
+# How Osceola County, FL (Kissimmee, St. Cloud, Celebration) prints the land and the loan. Format: docs/county_guides.md.
+#   PLAT NAME PHASE 9                 the plat alone, no lot, on two papers in three: nothing that can be looked up
+# A release prints nothing about its loan. The clerk's own detail page links it to the paper it ends, and those links are stored with the index (SAT, REL, SAT ORCT).
+# The certified copy of a judgment (JUDG CC) is linked the same way, to the first recording of that judgment.
+version: 1
+source_id: fl.osceola.recorder_index
+roll:
+  source_id: fl.statewide.parcels
+  county: "12097"
+sides:                         # who owes on the papers whose roles differ from a deed
+  RELEASE: [debtor, borrower]
+  PARTIAL_RELEASE: [debtor, borrower]
+  ASSIGNMENT: [borrower]       # none: an assignment names its lenders, and the borrower on their side
+  LIS_PENDENS: [other]
+ties:
+  - id: list_deed
+    kind: list_deed
+    doc_types: [DEED]
+    why: the state's list prints the book and page of a parcel's last sale, for sales since 2025
+citations:
+  - id: stored
+    stored: true
+    why: the clerk's own link from a satisfaction or a release to the mortgage, judgment, tax warrant or lien it ends
+# Counts below: the tuning half (even files) of 200 files spread over the index, 44,059 papers, 2016-12-27 to 2020-11-30.
+not_possible:
+  - what: deeds to a parcel, until the index is loaded further
+    why: the stored days end on 2020-12-11 (books 5,075 to 5,841) and the list prints a last sale from 2025 on only (books 6,700 and later); 0 of 19,392 deeds are on it
+  - what: a loan or judgment recorded before the index begins (12 December 2016)
+    why: 3,996 of the 6,546 links of a release point to one
+  - what: the loan behind an assignment or a change of a loan
+    why: the clerk's link was not read for them, and they print the plat name at most; none of 1,913 assignments and 335 changes of a loan prints a page or a number
+  - what: the loan behind a release without a stored link
+    why: 1,141 of 7,053 releases have none (693 of them time-share releases); one of the 7,053 prints a page or a number
+  - what: mortgages, liens and judgments to a parcel
+    why: the index prints the plat name without a lot (4,687 of 6,743 mortgages), or nothing (5,335 of 5,570 judgments)
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 2187932427
+  half: held
+  files: 106
+  documents: 50655
+  first_day: 2016-12-12
+  last_day: 2020-12-07
+  files_checked: 112
+  owners_as_of: 2026-12-26
+  ties:
+    list_deed:
+      DEED:
+        documents: 21431
+        printed: 21431
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+  alone: {}
+  several: {}
+  first_rule:
+    DEED: {documents: 21431, tied: 0}
+    RELEASE: {documents: 8140, tied: 0}
+    JUDGMENT_LIEN: {documents: 7703, tied: 0}
+    MORTGAGE: {documents: 7454, tied: 0}
+    ASSIGNMENT: {documents: 2382, tied: 0}
+    STATUTORY_LIEN: {documents: 1196, tied: 0}
+    PARTIAL_RELEASE: {documents: 544, tied: 0}
+    LIS_PENDENS: {documents: 550, tied: 0}
+    MODIFICATION: {documents: 387, tied: 0}
+    TAX_LIEN_STATE: {documents: 300, tied: 0}
+    HOA_LIEN: {documents: 238, tied: 0}
+    EASEMENT: {documents: 231, tied: 0}
+    TAX_LIEN_FEDERAL: {documents: 72, tied: 0}
+  citations:
+    stored:
+      RELEASE:
+        documents: 8140
+        printed: 6437
+        found: 493
+        several: 0
+        checks:
+          same_name: {right: 398, of: 417, unknown: 67, chance: 0.0}
+          any_name: {right: 419, of: 426, unknown: 58, chance: 0.0071}
+        verdict: links
+      JUDGMENT_LIEN:
+        documents: 7703
+        printed: 2334
+        found: 521
+        several: 0
+        checks:
+          same_name: {right: 467, of: 468, unknown: 53, chance: 0.0007}
+          any_name: {right: 467, of: 468, unknown: 53, chance: 0.0007}
+        verdict: links

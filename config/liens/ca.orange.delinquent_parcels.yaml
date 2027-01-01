@@ -1,0 +1,36 @@
+source_id: ca.orange.delinquent_parcels
+state: CA
+county_fips: "06059"   # Orange County
+# Orange County Treasurer-Tax Collector's parcel map (service TTC_Final), layer
+# 'Secured_Property_Tax_Information': the lots its map marks Delinquent = Yes (13,210 of 988,643
+# rows on 2026-12-29). The layer prints no tax year or as-of date; its newest lot is from
+# 2026-09-18 and its newest delinquent lot from 2025-09-17, which fits the 2025-26 bills
+# defaulted on June 30, 2026. The lien is dated the day the layer was read. No owner and no
+# amount owed: `ta` is the parcel's yearly secured tax bill, not a balance, so it is kept in the
+# source record only. An assessment number on several lots is one lien.
+# Parcel match (700 sampled 2026-12-29): 459 are in ca.orange.parcels. The rest are nearly all
+# condominium units (books 93x) and books 898-899 (no site address), which that layer does not
+# draw; the assessment number is the County's own either way.
+api: arcgis
+layer_url: https://www.ocgis.com/arcpub/rest/services/Treasurer_Tax_Collector/TTC_Final/MapServer/0
+where: "Delinquent = 1 AND AssessmentNo IS NOT NULL"
+single_partition: true
+page_size: 1000          # maxRecordCount 1000
+order_by: [OBJECTID]
+select: [OBJECTID, AssessmentNo, ta, tav, Delinquent]
+listed_on: listed_on
+date_field: listed_on
+uid: AssessmentNo
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Orange County CA delinquent secured property tax (map flag)
+parties:
+  - {role: creditor, const: Orange County Treasurer-Tax Collector, person_names: false}
+parcel: {kind: pin, field: AssessmentNo, county_fips: "06059"}   # = ca.orange.parcels ASSESSMENT_NO
+tax_sale_events:
+  - {stage: delinquent, date: listed}
+terms:
+  url: https://www.ocgov.com/contact-county/acceptable-use
+  summary: "County of Orange public ArcGIS Server (www.ocgis.com/arcpub), Treasurer_Tax_Collector folder, no login, token or fee; copyright 'OCPW, OC Survey', no licence or use-restriction text on the service (read 2026-12-29). The County's Acceptable Use policy calls website information public domain unless otherwise indicated (read 2026-12-23). www.ocgis.com/robots.txt disallows only /art."
+  checked_on: 2026-12-29
+  robots_checked_on: 2026-12-29
+  cost_model: free

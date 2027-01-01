@@ -218,6 +218,36 @@ def test_intake_writes_every_claim_in_the_template_columns(
     assert lead_export.main(["intake", "--run", "XX", "--derived", str(tmp_path)]) == 1
 
 
+def test_a_lien_whose_court_judgment_was_satisfied_is_not_shown_as_open(
+    lake: Path,  # noqa: F811
+    tmp_path: Path,
+    config: None,  # noqa: F811
+) -> None:
+    _run(lake, tmp_path / "zz")
+    d = lake / "zz.debts"
+    _write(d / "judgment" / "1.parquet", [
+        {"judgment_uid": "jl", "case_uid": "cl", "source_id": "zz.debts", "jurisdiction": "36061",
+         "lien_instrument_uid": "i1", "principal": 1000, "rate": 0.09}])  # fmt: skip
+    _write(d / "court_case" / "1.parquet", [
+        {"case_uid": "cl", "source_id": "zz.debts", "jurisdiction": "36061",
+         "court_id": "ny.testcounty.supreme", "case_number_raw": "1234-19"}])  # fmt: skip
+    _write(d / "judgment_event" / "1.parquet", [
+        {"judgment_uid": "jl", "source_id": "zz.debts", "event": "satisfied",
+         "event_date": "2022-01-01"}])  # fmt: skip
+    out = tmp_path / "intake.csv"
+    kw = {"derived": tmp_path, "lake": lake, "log": tmp_path / "log.jsonl"}
+    assert lead_export.intake("ZZ", out, mortgage_sources=["zz.recorder"], **kw) == 4  # type: ignore[arg-type]
+    i1 = next(r for r in _rows(out) if r["Record ID"] == "i1")
+    assert (i1["County"], i1["Case number"], i1["Post-judgment interest rate (%)"]) == (
+        "New York County", "1234-19", "9")  # fmt: skip
+    # the lien's own release is not on record, so its status stays blank, but it is flagged,
+    # it is not counted as open, and the notes say why
+    assert i1["Satisfaction status"] == ""
+    assert {"court_judgment_satisfied", "release_found"} <= set(i1["Lead flags"].split("; "))
+    assert "no_release_found" not in i1["Notes"]
+    assert "the court shows the judgment this lien records satisfied 2022-01-01" in i1["Notes"]
+
+
 def test_the_intake_template_has_the_buyers_119_columns() -> None:
     cols = lead_export.load_template()
     assert len(cols) == 119

@@ -1,0 +1,112 @@
+# How Crawford County, OH (Bucyrus, Galion) prints the land on a recorded document. Format: docs/county_guides.md. The numbers in the examples are made up.
+# One row of labels for each piece of land, '|' between the labels:
+#   City/Village: GALION INLOTS | Lot: 1234 - 1235 | Desc1: PT LOT                          a town's own lots, numbered through the whole town
+#   Township: TOD TWP | Quarter: NE | Section: 1 | Town - Range: 2 - 3 | Acreage: 4.50      farm land
+#   Desc1: REL BK 1099 PG 123 | Desc2: $45,000.00                                           the loan a release pays off, and its amount
+# No parcel number is printed, and the owner list we store for this county has no owner names and no lots, so nothing can tie a document to a parcel.
+# Releases, partial releases, assignments and amendments print the book and page of the paper they act on: that is all this guide reads.
+version: 1
+source_id: oh.crawford.recorder_index
+roll:
+  source_id: oh.statewide.parcels
+  county: "39033"
+sides:  # the index stores both sides of a release as 'other'
+  RELEASE: [other]
+  PARTIAL_RELEASE: [other]
+ties: []
+citations:
+  - id: printed_page
+    why: the clerk types the book and page of the loan after REL, PTL REL, ASSIGN, MODIFY or AMEND. PLAT BK is the book of a plat
+    document: {pattern: '(?<!PLAT )\bBK (?P<book>\d+) PG (?P<page>\d+)'}
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies}
+    amount: '\$ ?([\d,]+\.\d\d)\b'
+checks: []
+# Counts below: the tuning half (even files) of the whole index, 28,827 documents.
+not_possible:
+  - what: the parcel of any document
+    why: >-
+      the index prints lots (GALION INLOTS, lot 1234) and sections, never a parcel number or a street. The state's list of this county's 33,952 parcels
+      holds a 12 digit number, a street address and a land use: no lot, no legal text and no owner name (the number itself stands where the name should
+      be). The number is a district and a running number that goes far past the highest lot, not the lot. So there is neither a rule to write nor a way
+      to test one
+  - what: releases of loans made before the index begins (December 2016, book 1018)
+    why: >-
+      4,396 of 6,724 releases print a book older than that, and so do 627 of 912 assignments, 98 of 183 amendments and 75 of 163 partial releases. When the
+      book is one the index holds, 14 releases and 3 assignments name a page where no paper begins
+  - what: releases of leases, of assigned rents and of tax certificates, and waivers of priority
+    why: >-
+      they print the book and page in the same way (442 of 448 papers), but are stored as OTHER, and a citation is read by the stored type
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 371151749
+  half: held
+  files: 260
+  documents: 29064
+  first_day: 2016-12-19
+  last_day: 2026-11-25
+  files_checked: 260
+  owners_as_of: 2026-11-25
+  ties: {}
+  alone: {}
+  several: {}
+  first_rule:
+    DEED: {documents: 7552, tied: 0}
+    RELEASE: {documents: 6928, tied: 0}
+    MORTGAGE: {documents: 6412, tied: 0}
+    AFFIDAVIT: {documents: 1188, tied: 0}
+    TRANSFER_ON_DEATH_DEED: {documents: 1030, tied: 0}
+    ASSIGNMENT: {documents: 832, tied: 0}
+    EASEMENT: {documents: 591, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 489, tied: 0}
+    ASSIGNMENT_OF_RENTS: {documents: 243, tied: 0}
+    MODIFICATION: {documents: 191, tied: 0}
+    PARTIAL_RELEASE: {documents: 189, tied: 0}
+    STATUTORY_LIEN: {documents: 174, tied: 0}
+    LAND_CONTRACT: {documents: 126, tied: 0}
+    DEED_OF_TRUST: {documents: 124, tied: 0}
+    LEASE: {documents: 59, tied: 0}
+    MECHANICS_LIEN: {documents: 57, tied: 0}
+    TAX_LIEN_FEDERAL: {documents: 53, tied: 0}
+  citations:
+    printed_page:
+      RELEASE:
+        documents: 6928
+        printed: 6845
+        found: 2357
+        several: 0
+        checks:
+          same_name: {right: 2192, of: 2215, unknown: 85, chance: 0.0009}
+          any_name: {right: 2278, of: 2291, unknown: 9, chance: 0.0103}
+          amount: {right: 956, of: 973, unknown: 1327, chance: 0.0038}
+        verdict: links
+      ASSIGNMENT:
+        documents: 832
+        printed: 819
+        found: 279
+        several: 0
+        checks:
+          any_name: {right: 265, of: 271, unknown: 2, chance: 0.0136}
+          amount: {right: 2, of: 2, unknown: 271, chance: 0.0}
+        verdict: possible
+      MODIFICATION:
+        documents: 191
+        printed: 188
+        found: 97
+        several: 0
+        checks:
+          same_name: {right: 90, of: 95, unknown: 1, chance: 0.0}
+          any_name: {right: 94, of: 96, chance: 0.0035}
+          amount: {right: 0, of: 1, unknown: 95, chance: 0.0}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 189
+        printed: 187
+        found: 98
+        several: 0
+        checks:
+          same_name: {right: 93, of: 94, chance: 0.0}
+          any_name: {right: 94, of: 94, chance: 0.0358}
+          amount: {right: 14, of: 15, unknown: 79, chance: 0.0}
+        verdict: possible

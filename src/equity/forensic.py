@@ -81,6 +81,7 @@ import duckdb
 
 from equity import chain_of_title
 from equity.config import _load
+from equity.matching import lien_order, same_debt
 from equity.matching.holders import holder_of_record
 from equity.search import (
     DEBT_TYPES,
@@ -276,6 +277,40 @@ def _assignment_chains(
 RELEASE_LENDER_ROLES = ("lender", "creditor")
 
 
+def _papers_across_lots(
+    con: duckdb.DuckDBPyConnection,
+    parcel: str,
+    releases: list[dict[str, Any]],
+    as_of: date | None = None,
+) -> list[dict[str, Any]]:
+    """The loans and releases of the other lots these releases cover, then of the lots the
+    releases found there cover, to the end: one of those loans may be what a release pays. A
+    release that cites its loan leads nowhere. With as_of, only papers recorded by then."""
+    cut = "" if as_of is None else "AND i.recorded_on <= ?"
+    day = [] if as_of is None else [as_of]
+    out: list[dict[str, Any]] = []
+    seen, look = {parcel}, {str(r["instrument_uid"]) for r in releases}
+    asked: set[str] = set()
+    while look:
+        asked |= look
+        lots = {str(r["parcel_uid"]) for r in _rows(con, f"""
+            SELECT DISTINCT parcel_uid FROM instrument_parcels
+            WHERE instrument_uid IN {_in(look)} AND instrument_uid NOT IN (
+                SELECT from_uid FROM instrument_refs
+                WHERE ref_type = 'releases' AND from_uid IN {_in(look)})""", [])} - seen  # noqa: S608  # fmt: skip
+        if not lots:
+            break
+        seen |= lots
+        found = _rows(con, f"""
+            SELECT DISTINCT i.source_id, i.instrument_uid, i.doc_type, i.recorded_on, x.parcel_uid
+            FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
+            WHERE i.doc_type IN {_in((*MORTGAGES, "RELEASE"))} AND x.parcel_uid IN {_in(lots)}
+              {cut}""", day)  # noqa: S608  # fmt: skip
+        out += found
+        look = {str(d["instrument_uid"]) for d in found if d["doc_type"] == "RELEASE"} - asked
+    return out
+
+
 def _party_releases(
     con: duckdb.DuckDBPyConnection,
     docs: list[dict[str, Any]],
@@ -287,13 +322,15 @@ def _party_releases(
     gets release_link: None when no such release could pay it, else status released_parties
     (the records leave no other reading; `released` is set) or one_of_n (a release pays one
     of `candidates` mortgages, which one is unknown: it stays unreleased), the release_uid
-    when only one release can pay it, basis (lender, assignee, mers, doubt) and the group's
-    release count. With as_of, only releases recorded on or before it."""
+    when only one release can pay it, basis (lender, assignee, mers, purchase, doubt) and the
+    group's release count. With as_of, only releases recorded on or before it."""
     from equity.matching import release_links
 
     mtgs = [d for d in docs if d["doc_type"] in MORTGAGES]
     for d in mtgs:
         d["release_link"] = None
+    stored = _stored_payoffs(con, mtgs, as_of)
+    mtgs = [d for d in mtgs if d["source_id"] not in stored]
     if not mtgs:
         return
     cut = "" if as_of is None else "AND i.recorded_on <= ?"
@@ -302,9 +339,20 @@ def _party_releases(
         FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
         WHERE x.parcel_uid = ? AND i.doc_type = 'RELEASE' {cut}""",  # noqa: S608
         [parcel] if as_of is None else [parcel, as_of])  # fmt: skip
+    rels = [x for x in rels if x["source_id"] not in stored]
     if not rels:
         return
-    uids = [d["instrument_uid"] for d in mtgs] + [r["instrument_uid"] for r in rels]
+    other = _papers_across_lots(con, parcel, rels, as_of)
+    loans = [d for d in other if d["doc_type"] != "RELEASE"]
+    _assignment_chains(con, loans, as_of)
+    uids = [d["instrument_uid"] for d in [*mtgs, *rels, *other]]
+    lots = [parcel, *{d["parcel_uid"] for d in other}]
+    deeds = _rows(con, f"""
+        SELECT i.source_id, i.instrument_uid, i.recorded_on, p.party_id, p.role, x.parcel_uid
+        FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
+        JOIN {_doc_table(con)} p USING (source_id, instrument_uid)
+        WHERE x.parcel_uid IN {_in(lots)} AND i.doc_type = 'DEED'
+          AND p.role IN ('grantee', 'grantor')""", [])  # noqa: S608  # fmt: skip
     cited = _rows(con, f"""
         SELECT DISTINCT to_uid, from_uid FROM instrument_refs WHERE ref_type = 'releases'
           AND (to_uid IN {_in(uids)} OR from_uid IN {_in(uids)})""", [])  # noqa: S608  # fmt: skip
@@ -312,11 +360,11 @@ def _party_releases(
         SELECT source_id, instrument_uid, party_id, role FROM {_doc_table(con)}
         WHERE role IN {_in(("borrower", *RELEASE_LENDER_ROLES))}
           AND instrument_uid IN {_in(uids)}""", [])  # noqa: S608  # fmt: skip
-    who = names_by_party(con, {(r["source_id"], r["party_id"]) for r in roles})
+    who = names_by_party(con, {(r["source_id"], r["party_id"]) for r in [*roles, *deeds]})
     names = [(r["instrument_uid"], "borrower" if r["role"] == "borrower" else "lender",
               who[(r["source_id"], r["party_id"])])
              for r in roles if (r["source_id"], r["party_id"]) in who]  # fmt: skip
-    assignees = [(d["instrument_uid"], n) for d in mtgs
+    assignees = [(d["instrument_uid"], n) for d in [*mtgs, *loans]
                  for a in d.get("assignments", []) for n in a["assignees"]]  # fmt: skip
     links = release_links.for_lot(
         [(d["instrument_uid"], d["recorded_on"]) for d in mtgs],
@@ -324,7 +372,14 @@ def _party_releases(
         names,
         assignees,
         [(str(c["to_uid"]), str(c["from_uid"])) for c in cited],
-    )
+        [(d["instrument_uid"], d["recorded_on"], d["role"], who[(d["source_id"], d["party_id"])],
+          None if d["parcel_uid"] == parcel else d["parcel_uid"])
+         for d in deeds if (d["source_id"], d["party_id"]) in who],
+        sorted({(d["instrument_uid"], d["source_id"]) for d in [*mtgs, *rels, *other]}),
+        [(d["instrument_uid"], d["parcel_uid"],
+          "RELEASE" if d["doc_type"] == "RELEASE" else "MORTGAGE", d["recorded_on"])
+         for d in other],
+    )  # fmt: skip
     for d in mtgs:
         got = links.get(d["instrument_uid"])
         if got is None:
@@ -333,6 +388,169 @@ def _party_releases(
         d["release_link"] = {"status": status, "release_uid": release, "basis": basis,
                              "candidates": candidates, "releases": releases}  # fmt: skip
         if status == "released_parties":
+            d["released"] = True
+
+
+def _stored_payoffs(
+    con: duckdb.DuckDBPyConnection, mtgs: list[dict[str, Any]], as_of: date | None
+) -> set[str]:
+    """Set release_link from payoff_links on the mortgages of the sources that table covers, and
+    return those sources: release_links' lot rule is not run on them, since it would take a
+    partial release or a refinance's payoff for theirs. 'paid' there reads released_parties;
+    its other statuses (likely_paid, recent_loan, one_of_n) leave the mortgage open.
+    With as_of, a link whose payoffs were all recorded later is left out; a mortgage paid by an
+    unknown one of several payoffs, some recorded by then and some not, reads date_unknown and
+    stays open."""
+    has = con.execute(
+        "SELECT count(*) FROM duckdb_tables() WHERE table_name = 'payoff_links'"
+    ).fetchone()  # fmt: skip
+    if not mtgs or not has or not has[0]:
+        return set()
+    covered = {str(r[0]) for r in con.execute(f"""
+        SELECT DISTINCT source_id FROM payoff_links
+        WHERE source_id IN {_in(d["source_id"] for d in mtgs)}""").fetchall()}  # noqa: S608  # fmt: skip
+    if not covered:
+        return covered
+    rows = {(r["source_id"], r["mortgage_uid"]): r for r in _rows(con, f"""
+        SELECT * FROM payoff_links
+        WHERE mortgage_uid IN {_in(d["instrument_uid"] for d in mtgs)}""", [])}  # noqa: S608  # fmt: skip
+    for d in mtgs:
+        r = rows.get((d["source_id"], d["instrument_uid"]))
+        if r is None:
+            continue
+        status = "released_parties" if r["status"] == "paid" else r["status"]
+        if as_of is not None and r["status"] == "paid":
+            # its row in instrument_refs names no payoff when several fit, which reads undated
+            d["release_without_date"] = False
+            d["release_recorded_on"] = d.get("release_recorded_on") or r["last_on"]
+        if as_of is not None and (r["first_on"] is None or r["first_on"] > as_of):
+            continue
+        if as_of is not None and status == "released_parties" and r["last_on"] > as_of:
+            status = "date_unknown"
+        d["release_link"] = {"status": status, "release_uid": r["release_uid"],
+                             "basis": r["basis"], "candidates": r["candidates"],
+                             "releases": r["releases"], "last_on": r["last_on"]}  # fmt: skip
+        if status == "released_parties":
+            d["released"] = True
+    return covered
+
+
+def _lien_party_releases(
+    con: duckdb.DuckDBPyConnection,
+    docs: list[dict[str, Any]],
+    parcel: str,
+    as_of: date | None = None,
+) -> None:
+    """Releases on the parcel that cite nothing, tied to its association and statutory liens by
+    both names (equity.matching.lien_releases). Such a lien gets release_link as a mortgage does
+    (_party_releases), basis both_names. Needs _party_releases first: a release that pays a
+    mortgage, or may, pays no lien here."""
+    from equity.matching import lien_releases as lr
+
+    liens = [d for d in docs if d["doc_type"] in lr.LIEN_TYPES]
+    for d in liens:
+        d["release_link"] = None
+    if not liens:
+        return
+    cut, params = ("", []) if as_of is None else ("AND i.recorded_on <= ?", [as_of])
+    rels = _rows(con, f"""
+        SELECT i.source_id, i.instrument_uid, i.recorded_on
+        FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
+        WHERE x.parcel_uid = ? AND i.doc_type = 'RELEASE'
+          AND i.source_id IN {_in(d["source_id"] for d in liens)} {cut}""",  # noqa: S608
+        [parcel, *params])  # fmt: skip
+    if not rels:
+        return
+    papers = [*liens, *rels, *(d for d in docs if d["doc_type"] in MORTGAGES)]
+    uids = [d["instrument_uid"] for d in papers]
+    cited = {(r["source_id"], u) for r in _rows(con, f"""
+        SELECT source_id, to_uid, from_uid FROM instrument_refs WHERE ref_type = 'releases'
+          AND (to_uid IN {_in(uids)} OR from_uid IN {_in(uids)})""", [])  # noqa: S608
+        for u in (r["to_uid"], r["from_uid"])}  # fmt: skip
+    roles = _rows(con, f"""
+        SELECT source_id, instrument_uid, party_id, role FROM {_doc_table(con)}
+        WHERE instrument_uid IN {_in(uids)}""", [])  # noqa: S608  # fmt: skip
+    keyed = {(n["source_id"], n["party_id"]): str(n["name_key"]) for n in _named(
+        con, [(r["source_id"], r["party_id"]) for r in roles],
+        "source_id, party_id, name_key, name_flag")
+        if n["name_key"] and n["name_flag"] in (None, "government")}  # fmt: skip
+
+    def names(d: dict[str, Any], *only: str) -> frozenset[str]:
+        return frozenset(
+            keyed[(r["source_id"], r["party_id"])] for r in roles
+            if (r["source_id"], r["instrument_uid"]) == (d["source_id"], d["instrument_uid"])
+            and (not only or r["role"] in only) and (r["source_id"], r["party_id"]) in keyed
+        )  # fmt: skip
+
+    # a release naming a mortgage's two sides may be that mortgage's
+    loans = [(names(d, *MORTGAGOR_ROLES), names(d, "lender"), d["recorded_on"])
+             for d in docs if d["doc_type"] in MORTGAGES]  # fmt: skip
+
+    def of_a_loan(r: dict[str, Any]) -> bool:
+        mine = names(r)
+        return any(b & mine and k & mine and on is not None and r["recorded_on"] is not None
+                   and on <= r["recorded_on"] for b, k, on in loans)  # fmt: skip
+
+    for src in sorted({d["source_id"] for d in liens}):
+        links = lr.link(
+            [lr.Lien(d["instrument_uid"], d["recorded_on"], names(d, *HOLDS), names(d, *OWES))
+             for d in liens if d["source_id"] == src and not d["released"]
+             and (src, d["instrument_uid"]) not in cited],
+            [lr.Release(r["instrument_uid"], r["recorded_on"], names(r)) for r in rels
+             if r["source_id"] == src and (src, r["instrument_uid"]) not in cited
+             and not of_a_loan(r)])  # fmt: skip
+        for d in liens:
+            if d["source_id"] == src and (got := links.get(d["instrument_uid"])) is not None:
+                status, release, n, k = got
+                d["release_link"] = {"status": status, "release_uid": release,
+                                     "basis": "both_names", "candidates": n,
+                                     "releases": k}  # fmt: skip
+                if status == "released_parties":
+                    d["released"] = True
+
+
+def _county_payoffs(
+    con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]], as_of: date | None = None
+) -> None:
+    """Payoffs that print no lot (equity.matching.county_payoffs, the counties of
+    config/county_payoffs.yaml). The rule needs the printed legal text and the whole county, so
+    the stack reads the weekly match's answer (m_mortgage_status, basis county_*) instead of
+    working one out: a mortgage with no release_link gets it, with status released_parties
+    (`released` is set), one_of_n or maybe_older (its payoffs may pay an older loan: it stays
+    unreleased). With as_of, only a payoff recorded on or before it."""
+    from equity.matching import county_payoffs
+
+    use = county_payoffs.rules()
+    mtgs = [d for d in docs if d["doc_type"] in MORTGAGES and d["source_id"] in use
+            and d.get("release_link") is None and not d["released"]]  # fmt: skip
+    have = {str(r[0]) for r in con.execute(
+        "SELECT column_name FROM duckdb_columns() WHERE table_name = 'm_mortgage_status'"
+    ).fetchall()}  # fmt: skip
+    if not mtgs or not {"release_basis", "release_note", "party_release_uid"} <= have:
+        return
+    rows = _rows(con, f"""
+        SELECT DISTINCT s.instrument_uid, s.status, s.release_note, s.release_basis,
+               s.release_candidates, s.release_group_releases, s.party_release_uid, r.recorded_on
+        FROM m_mortgage_status s
+        LEFT JOIN instruments r ON r.instrument_uid = s.party_release_uid
+        WHERE s.release_basis LIKE 'county_%'
+          AND s.instrument_uid IN {_in(d["instrument_uid"] for d in mtgs)}
+        ORDER BY ALL""", [])  # noqa: S608  # fmt: skip
+    for d in mtgs:
+        got = next((r for r in rows if r["instrument_uid"] == d["instrument_uid"]), None)
+        if got is None:
+            continue
+        paid = got["status"] == "released_parties"
+        if as_of is not None and (
+            not paid or got["recorded_on"] is None or got["recorded_on"] > as_of
+        ):
+            continue
+        d["release_link"] = {
+            "status": "released_parties" if paid else got["release_note"],
+            "release_uid": got["party_release_uid"], "basis": got["release_basis"],
+            "candidates": got["release_candidates"], "releases": got["release_group_releases"],
+        }  # fmt: skip
+        if paid:
             d["released"] = True
 
 
@@ -498,7 +716,10 @@ RELEASE_REFS = ("releases", "satisfies_judgment", "partial_release")
 
 
 def _release_and_renewal(
-    con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]], as_of: date | None = None
+    con: duckdb.DuckDBPyConnection,
+    docs: list[dict[str, Any]],
+    as_of: date | None = None,
+    parcel: str | None = None,
 ) -> None:
     """Each document's release status, its partial releases, and its renewal or re-recording
     links, from instrument_refs as recorded (nothing inferred):
@@ -506,24 +727,35 @@ def _release_and_renewal(
       release_status  released                  a release or satisfaction points at it, or
                                                 its raw type reads '(satisfied)'
                       released_by_parties       a release that cites nothing pays it, by
-                                                release_links (_party_releases), or a
+                                                release_links (_party_releases) or
+                                                county_payoffs (_county_payoffs), or a
                                                 satisfaction pays the judgment, by
                                                 judgment_releases (_judgment_party_releases):
                                                 "paid, by matching parties"
-                      partial_release_recorded  only a partial release points at it (it may
-                                                free another parcel than this one)
+                      partial_release_frees_this_parcel  a partial release that is itself
+                                                recorded against `parcel` points at it, so the
+                                                lien is discharged as to this lot (a lien
+                                                released one lot at a time, e.g. NYC ACRIS).
+                                                `released` is set true for this parcel.
+                      partial_release_recorded  only a partial release points at it, and none
+                                                is recorded against this parcel (it frees
+                                                another lot, or no lot is linked)
+                      released_with_its_debt    another recording of the same debt is released
+                                                after this one was recorded (_debts)
                       no_release_linked         none does, and its source links releases to
                                                 the documents they release
                       source_links_no_releases  none does, and its source links no release to
                                                 any document: a release may exist unlinked
-      partial_releases  the partial releases pointing at it
+      partial_releases  the partial releases pointing at it (when one of these is itself
+                        recorded against `parcel`, the status is partial_release_frees_this_parcel
+                        and `released` is set true for this lot)
       renewal_links     extends / re_records refs: the documents that renew or re-record it
                         (direction 'by') and the documents it renews or re-records ('of')
       subordination_links  subordinates refs as recorded: the subordination documents that
-                        point at it (direction 'by': the document named is put behind another
-                        by that record) and, on a subordination document, the documents it
-                        names ('of'). Listed only: the stack's order is not changed, and what
-                        the subordination ranks it behind is in the record, not here
+                        point at it (direction 'by') and, on a subordination document, the
+                        documents it
+                        names ('of'). The document cited may be the lien put behind or the new
+                        loan moved ahead: _lien_order reads which from the two sides' names
 
     With as_of, a partial release or a renewal recorded after the date, or with no recording
     date, is left out (AS_OF_RULE); release_status then reads by the as-of `released`.
@@ -544,6 +776,20 @@ def _release_and_renewal(
         SELECT DISTINCT source_id FROM instrument_refs
         WHERE ref_type IN {_in(RELEASE_REFS)}
           AND source_id IN {_in(d["source_id"] for d in docs)}""").fetchall()}  # noqa: S608  # fmt: skip
+    # The lots each partial-release document is itself recorded against: a partial release
+    # recorded against `parcel` discharges the lien it points at as to this lot. Read from
+    # instrument_parcels (as recorded); nothing is inferred when a partial release names no lot.
+    pr_keys = {(r["source_id"], r["from_uid"]) for r in refs
+               if r["ref_type"] == "partial_release" and r["from_uid"]}  # fmt: skip
+    pr_parcels: dict[tuple[str, str], set[str]] = {}
+    if parcel is not None and pr_keys:
+        pr_rows = _rows(con, f"""
+            SELECT source_id, instrument_uid, parcel_uid FROM instrument_parcels
+            WHERE instrument_uid IN {_in(u for _s, u in pr_keys)}""", [])  # noqa: S608  # fmt: skip
+        for row in pr_rows:
+            key = (row["source_id"], row["instrument_uid"])
+            if key in pr_keys:
+                pr_parcels.setdefault(key, set()).add(str(row["parcel_uid"]))
     for d in docs:
         src, uid = d["source_id"], d["instrument_uid"]
         mine = [r for r in refs if r["source_id"] == src
@@ -569,12 +815,20 @@ def _release_and_renewal(
                 "recorded_on": r["to_on"]}
                for r in mine if r["ref_type"] in SUBORDINATION_REFS and r["from_uid"] == uid
                and r["to_uid"]])  # fmt: skip
+        freed = [pr for pr in d["partial_releases"]
+                 if parcel is not None and parcel in pr_parcels.get((src, pr), set())]  # fmt: skip
         if (d.get("release_link") or {}).get("status") == "released_parties" or (
             d.get("judgment_release_link") or {}
         ).get("status") == "paid_parties":
             d["release_status"] = "released_by_parties"
         elif d["released"]:
             d["release_status"] = "released"
+        elif freed:
+            # A partial release recorded against this lot discharges the lien as to this lot:
+            # the position is freed here, though the lien may stay open on other lots. The
+            # partial releases that free it are in `partial_releases`.
+            d["released"] = True
+            d["release_status"] = "partial_release_frees_this_parcel"
         elif d["partial_releases"]:
             d["release_status"] = "partial_release_recorded"
         elif src in linking:
@@ -648,6 +902,460 @@ def _mortgages_between_recordings(
                     "days_after_recording": (m["recorded_on"] - start).days})  # fmt: skip
 
 
+# Officers who deed land sold under a court's judgment.
+SALE_OFFICERS = frozenset({"CLERK", "SHERIFF"})
+
+
+def _court_sales(con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]], parcel: str,
+                 as_of: date | None = None) -> None:  # fmt: skip
+    """Each recorded judgment's `court_sales_after`: the deeds of the parcel by a clerk of court
+    or sheriff recorded on or after it, with whether the buyer is the judgment's creditor
+    (`to_creditor`). A foreclosure judgment ends in such a deed and no satisfaction is recorded,
+    so it reads as open; the sale used it up as to this land, though a personal balance may be
+    left. A flag only: the judgment stays unreleased."""
+    judg = [d for d in docs if d["doc_type"] in JUDGMENT_RECORDINGS]
+    for d in judg:
+        d["court_sales_after"] = []
+    if not judg:
+        return
+    cut, params = ("", []) if as_of is None else ("AND i.recorded_on <= ?", [as_of])
+    deeds = _rows(con, f"""
+        SELECT i.source_id, i.instrument_uid, i.recorded_on
+        FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
+        WHERE x.parcel_uid = ? AND i.doc_type = 'DEED' AND i.recorded_on IS NOT NULL {cut}
+        ORDER BY i.recorded_on, i.instrument_uid""", [parcel, *params])  # noqa: S608  # fmt: skip
+    if not deeds:
+        return
+    roles = _rows(con, f"""
+        SELECT source_id, instrument_uid, party_id, role FROM {_doc_table(con)}
+        WHERE role IN {_in((*HOLDS, "grantor", "grantee"))}
+          AND instrument_uid IN {_in(d["instrument_uid"] for d in [*judg, *deeds])}""", [])  # noqa: S608  # fmt: skip
+    keyed = {(n["source_id"], n["party_id"]): str(n["name_key"]) for n in _named(
+        con, [(r["source_id"], r["party_id"]) for r in roles],
+        "source_id, party_id, name_key") if n["name_key"]}  # fmt: skip
+
+    def names(d: dict[str, Any], *only: str) -> set[str]:
+        return {keyed[(r["source_id"], r["party_id"])] for r in roles if r["role"] in only
+                and (r["source_id"], r["instrument_uid"]) == (d["source_id"], d["instrument_uid"])
+                and (r["source_id"], r["party_id"]) in keyed}  # fmt: skip
+
+    sales = [(x, names(x, "grantee")) for x in deeds
+             if any(SALE_OFFICERS & set(k.split()) for k in names(x, "grantor"))]  # fmt: skip
+    for d in judg:
+        d["court_sales_after"] = [
+            {"instrument_uid": x["instrument_uid"], "recorded_on": x["recorded_on"],
+             "to_creditor": bool(names(d, *HOLDS) & buyers)}
+            for x, buyers in sales
+            if d["recorded_on"] is not None and x["recorded_on"] >= d["recorded_on"]]  # fmt: skip
+
+
+# Documents that change or renew a debt and are not themselves another one.
+AGREEMENTS = ("MODIFICATION", "EXTENSION")
+# Roles that name who owes a recorded debt and who holds it, on any encumbrance.
+OWES = ("borrower", "debtor", "defendant")
+HOLDS = ("lender", "creditor", "plaintiff")
+# Names that say who holds a lien: a city or a one-word lender holds its own mortgages, though
+# such a name is never a lead (name_flag, search_index.py).
+HOLDER_FLAGS = (None, "government", "one_word")
+
+
+def _debts(con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]], parcel: str,
+           as_of: date | None = None) -> dict[str, Any]:  # fmt: skip
+    """The stack's papers and links for equity.matching.same_debt (which papers record one
+    debt, and the one amount to count): every encumbrance, the consolidation, modification
+    and extension agreements (AGREEMENTS) recorded against the parcel, the renewals of its
+    judgments and liens filed as extensions, and the refs between
+    them, those through an assignment included. Sets each document's `debt`: the debt it
+    belongs to, why, the amount counted for it, and `open`. A document whose debt is paid by
+    the release of another recording of it reads released, release_status
+    'released_with_its_debt'. Needs _release_and_renewal first."""
+    from equity.search import _single_judgment_cases, case_links
+
+    cut, params = ("", []) if as_of is None else ("AND i.recorded_on <= ?", [as_of])
+    signed = "executed_on" in {r[0] for r in con.execute("DESCRIBE instruments").fetchall()}
+    agreements = _rows(con, f"""
+        SELECT i.source_id, i.instrument_uid, i.doc_type, i.doc_type_raw, i.recorded_on, i.amount
+        FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
+        WHERE x.parcel_uid = ? AND i.doc_type IN {_in(AGREEMENTS)} {cut}
+        ORDER BY i.recorded_on NULLS LAST, i.instrument_uid""", [parcel, *params])  # noqa: S608  # fmt: skip
+    # A judgment's or lien's renewal filed as an extension, which often names no parcel.
+    have = {(d["source_id"], d["instrument_uid"]) for d in agreements}
+    debts = {(d["source_id"], d["instrument_uid"]): d for d in docs}
+    owed = {k for k, d in debts.items() if d["doc_type"] not in MORTGAGES}
+    renews = {}
+    if owed:
+        for r in _rows(con, f"""
+            SELECT i.source_id, i.instrument_uid, i.doc_type, i.doc_type_raw, i.recorded_on,
+                   i.amount, r.to_uid
+            FROM instrument_refs r JOIN instruments i
+              ON i.source_id = r.source_id AND i.instrument_uid = r.from_uid
+            WHERE r.ref_type = 'extends' AND i.doc_type = 'EXTENSION' {cut}
+              AND r.to_uid IN {_in(u for _s, u in owed)}
+            ORDER BY i.recorded_on NULLS LAST, i.instrument_uid""", params):  # noqa: S608  # fmt: skip
+            key, to = (r["source_id"], r["instrument_uid"]), (r["source_id"], r.pop("to_uid"))
+            if to not in owed:
+                continue
+            renews[key] = to
+            if key not in have:
+                have.add(key)
+                agreements.append(r)
+    both = debts | {(d["source_id"], d["instrument_uid"]): d for d in agreements}
+    if not both:
+        return {"papers": [], "refs": [], "agreements": [], "others": set()}
+    uids = [u for _s, u in both]
+    links = _rows(con, f"""
+        SELECT r.source_id, r.from_uid, r.to_uid, r.ref_type, i.recorded_on AS from_on
+        FROM instrument_refs r
+        LEFT JOIN instruments i ON i.source_id = r.source_id AND i.instrument_uid = r.from_uid
+        WHERE (r.ref_type IN {_in((*same_debt.REFS, *RELEASE_REFS))} AND r.to_uid IN {_in(uids)})
+           OR (r.ref_type IN {_in(same_debt.REFS)} AND r.from_uid IN {_in(uids)})""", [])  # noqa: S608  # fmt: skip
+    if as_of is not None:
+        links = [r for r in links if r["from_on"] is not None and r["from_on"] <= as_of]
+    paid: dict[tuple[str, str], list[date | None]] = {}
+    for r in links:
+        if r["ref_type"] in ("releases", "satisfies_judgment"):
+            paid.setdefault((r["source_id"], r["to_uid"]), []).append(r["from_on"])
+    lots: dict[tuple[str, str], set[str]] = {}
+    for r in _rows(con, f"""SELECT source_id, instrument_uid, parcel_uid FROM instrument_parcels
+                            WHERE instrument_uid IN {_in(uids)}""", []):  # noqa: S608  # fmt: skip
+        lots.setdefault((r["source_id"], r["instrument_uid"]), set()).add(str(r["parcel_uid"]))
+    roles = _rows(con, f"""
+        SELECT source_id, instrument_uid, party_id, role FROM {_doc_table(con)}
+        WHERE instrument_uid IN {_in(uids)}""", [])  # noqa: S608  # fmt: skip
+    flagged = {(r["source_id"], r["party_id"]): r for r in _named(
+        con, [(r["source_id"], r["party_id"]) for r in roles],
+        "source_id, party_id, name_key, name_flag") if r["name_key"]}  # fmt: skip
+    names: dict[tuple[str, str, bool], set[str]] = {}
+    parties: dict[tuple[str, str], set[str]] = {}
+    for r in roles:
+        key, name = (r["source_id"], r["instrument_uid"]), flagged.get(
+            (r["source_id"], r["party_id"]))  # fmt: skip
+        if name is None or key not in both:
+            continue
+        k, flag = name["name_key"], name["name_flag"]
+        if not flag:
+            parties.setdefault(key, set()).add(str(k))
+        kind = _kind(both[key]["doc_type"])
+        # a mortgage's grantor owes; a land contract's grantor is the vendor, who holds
+        grantor_owes = kind != "land_contract"
+        if r["role"] in OWES or r["role"] == ("grantor" if grantor_owes else "grantee"):
+            if not flag:
+                names.setdefault((*key, True), set()).add(str(k))
+        elif flag in HOLDER_FLAGS and (r["role"] in HOLDS or r["role"] in ("grantor", "grantee")):
+            names.setdefault((*key, False), set()).add(str(k))
+    when: dict[tuple[str, str], date] = {}
+    if signed:
+        when = {(r["source_id"], r["instrument_uid"]): r["executed_on"] for r in _rows(con, f"""
+            SELECT source_id, instrument_uid, executed_on FROM instruments
+            WHERE executed_on IS NOT NULL AND instrument_uid IN {_in(uids)}""", [])}  # noqa: S608  # fmt: skip
+    judged = [k for k, d in both.items() if d["doc_type"] in JUDGMENT_RECORDINGS]
+    tied = {k: {str(c["case_ref"]) for c in v} for k, v in case_links(con, judged).items()
+            } if judged else {}  # fmt: skip
+    single = _single_judgment_cases(con, {c for v in tied.values() for c in v})
+
+    def paper(key: tuple[str, str], d: dict[str, Any]) -> same_debt.Paper:
+        kind = _kind(d["doc_type"])
+        if key in renews:
+            d = d | {"doc_type": debts[renews[key]]["doc_type"]}
+            kind = _kind(d["doc_type"])
+        if d["doc_type"] in AGREEMENTS:
+            kind = "agreement"
+        elif d["doc_type"] in JUDGMENT_RECORDINGS:
+            kind = "judgment"
+        elif kind == "debt":
+            kind = str(d["doc_type"]).lower()  # a tax lien is only ever another tax lien
+        on = paid.get(key, [])
+        link = d.get("release_link") or {}
+        if link.get("status") == "released_parties" and link.get("last_on"):
+            # tied by payoff_links: paid by then, even when which of several payoffs is unknown
+            on = [x for x in on if x] + [link["last_on"]]
+        return same_debt.Paper(
+            uid=":".join(key), kind=kind, on=d["recorded_on"],
+            amount=None if d["amount"] is None else float(d["amount"]), raw=d["doc_type_raw"],
+            released=bool(d.get("released") or on),
+            released_on=max((x for x in on if x), default=None) if None not in on else None,
+            debtors=frozenset(names.get((*key, True), ())),
+            creditors=frozenset(names.get((*key, False), ())),
+            lots=frozenset(lots.get(key, {parcel})), signed_on=when.get(key),
+            cases=frozenset(tied.get(key, set()) & single),
+            parties=frozenset(parties.get(key, ())))  # fmt: skip
+
+    refs = [(f"{r['source_id']}:{r['from_uid']}", f"{r['source_id']}:{r['to_uid']}", r["ref_type"])
+            for r in links if r["from_uid"] and r["to_uid"]
+            and r["ref_type"] in same_debt.REFS]  # fmt: skip
+    # an agreement may cite an assignment, which cites the mortgage: the assignments of the
+    # papers here are in `links` already (their to_uid is one of them)
+    papers = [paper(k, d) for k, d in both.items()]
+    of: dict[str, same_debt.Debt] = {}
+    for debt in same_debt.group(papers, refs):
+        for p in debt.papers:
+            of[p["uid"]] = debt
+    for key, d in both.items():
+        uid = ":".join(key)
+        mine = of.get(uid)
+        if mine is None:
+            d["debt"] = None  # an agreement that names no mortgage loaded here
+            continue
+        why = next(p for p in mine.papers if p["uid"] == uid)
+        d["debt"] = {
+            "debt": mine.uid, "same_as": why["same_as"],
+            "agreement_reason": why["agreement_reason"], "agreement": mine.agreement,
+            "amount_counted": mine.amount, "amount_from": mine.amount_from,
+            "papers": [p["uid"] for p in mine.papers], "note": mine.note,
+            "maybe_same": mine.maybe_same, "open": mine.open,
+        }  # fmt: skip
+        if not mine.open and "released" in d and not d["released"]:
+            d["released"], d["release_status"] = True, "released_with_its_debt"
+    return {"papers": papers, "refs": refs, "agreements": agreements,
+            "others": {f"{s}:{u}" for s, u in both if (s, u) not in debts}}  # fmt: skip
+
+
+def _loans_not_held(con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]],
+                    debts: dict[str, Any], parcel: str, as_of: date | None = None
+                    ) -> list[dict[str, Any]]:  # fmt: skip
+    """Papers recorded against the parcel about a loan the index does not hold: an assignment or
+    agreement that ties itself to no document loaded and that none of the parcel's mortgages
+    explains. Such a loan (most often older than the index) may still be open, at an amount not
+    recorded here, and no total counts it. Left out: an assignment by a lender or holder of a
+    mortgage already recorded, and one recorded the day an agreement counted at its own amount
+    was (the loan it hands over is inside that amount). Needs _debts first."""
+    cut, params = ("", []) if as_of is None else ("AND i.recorded_on <= ?", [as_of])
+    papers = _rows(con, f"""
+        SELECT i.source_id, i.instrument_uid, i.doc_type, i.doc_type_raw, i.recorded_on
+        FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
+        WHERE x.parcel_uid = ? AND i.doc_type IN {_in((*AGREEMENTS, "ASSIGNMENT"))} {cut}
+          AND NOT EXISTS (
+            SELECT 1 FROM instrument_refs r JOIN instruments t
+              ON t.source_id = r.source_id AND t.instrument_uid = r.to_uid
+            WHERE r.source_id = i.source_id AND r.from_uid = i.instrument_uid)
+        ORDER BY i.recorded_on NULLS LAST, i.instrument_uid""", [parcel, *params])  # noqa: S608  # fmt: skip
+    if not papers:
+        return []
+    loans = [d for d in docs if d["doc_type"] in MORTGAGES]
+    roles = _rows(con, f"""
+        SELECT source_id, instrument_uid, party_id, role FROM {_doc_table(con)}
+        WHERE instrument_uid IN {_in(d["instrument_uid"] for d in [*papers, *loans])}""", [])  # noqa: S608  # fmt: skip
+    keyed = {(n["source_id"], n["party_id"]): str(n["name_key"]) for n in _named(
+        con, [(r["source_id"], r["party_id"]) for r in roles],
+        "source_id, party_id, name_key") if n["name_key"]}  # fmt: skip
+    who: dict[tuple[str, str, str], set[str]] = {}
+    for r in roles:
+        if (k := keyed.get((r["source_id"], r["party_id"]))) is not None:
+            who.setdefault((r["source_id"], r["instrument_uid"], r["role"]), set()).add(k)
+    tied = {f"{d['source_id']}:{d['instrument_uid']}": d.get("debt") for d in debts["agreements"]}
+    whole = {d["recorded_on"] for d in debts["agreements"]
+             if (x := d.get("debt")) and x["amount_from"]
+             == f"{d['source_id']}:{d['instrument_uid']}"}  # fmt: skip
+    out = []
+    for p in papers:
+        ref = f"{p['source_id']}:{p['instrument_uid']}"
+        if p["doc_type"] in AGREEMENTS:
+            if tied.get(ref) is not None:
+                continue
+        else:
+            by = who.get((p["source_id"], p["instrument_uid"], "assignor"), set())
+            held = any(d["recorded_on"] is not None and p["recorded_on"] is not None
+                       and d["recorded_on"] <= p["recorded_on"]
+                       and by & who.get((d["source_id"], d["instrument_uid"], "lender"), set())
+                       for d in loans)  # fmt: skip
+            if held or p["recorded_on"] in whole:
+                continue
+        out.append({"ref": ref, "doc_type": p["doc_type"], "doc_type_raw": p["doc_type_raw"],
+                    "recorded_on": p["recorded_on"]})  # fmt: skip
+    return out
+
+
+# A subordination's parties: the lender whose lien goes behind (indexed as the lender, creditor
+# or grantor) against everyone else. An index that gives every party one role gives no sides.
+GIVES_WAY = ("lender", "creditor", "grantor")
+NOT_LIENS = (*TAX_LIENS, "LIS_PENDENS")  # outranks by law; claims no amount
+
+
+def _lien_order(con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]],
+                debts: dict[str, Any], parcel: str, as_of: date | None = None
+                ) -> dict[str, Any]:  # fmt: skip
+    """The parcel's open liens in recording order and as the recorded subordinations state it
+    (equity.matching.lien_order, which says when that is settled). Tax liens and lis pendens
+    are left out. Needs _debts first.
+
+      status            as_recorded, changed or not_settled
+      by_recording      one row per open lien: the amount recorded, the later papers that
+                        change it (`changed_by`, each with its amount) and the amount counted
+      as_subordinated   the same liens in the stated order; None when not settled
+      subordinations    each paper: the liens it puts behind and ahead, its effect, and why
+                        when the record leaves it open"""
+    refs = {(f"{d['source_id']}:{d['instrument_uid']}"): d for d in docs}
+    papers = {p.uid: p for p in debts["papers"]}
+    extra = {f"{d['source_id']}:{d['instrument_uid']}": d for d in debts["agreements"]}
+    # one lien per set of papers that record it again
+    first: dict[str, str] = {}
+    lien_docs: dict[str, list[dict[str, Any]]] = {}
+    for uid, d in refs.items():
+        if d["doc_type"] in NOT_LIENS:
+            continue
+        root = uid
+        seen: set[str] = set()
+        while root not in seen:
+            seen.add(root)
+            ties = [t["uid"] for t in ((refs[root].get("debt") or {}).get("same_as") or [])
+                    if t["uid"] in refs]  # fmt: skip
+            root = ties[0] if ties else root
+        first[uid] = root
+        lien_docs.setdefault(root, []).append(d)
+    cited_by: dict[str, set[str]] = {u: {root} for u, root in first.items()}
+    for uid, d in extra.items():
+        of = (d.get("debt") or {}).get("papers") or []
+        cited_by.setdefault(uid, set()).update(first[u] for u in of if u in first)
+    assigned: dict[str, dict[str, date | None]] = {}
+    for group in lien_docs.values():
+        for one in group:
+            root = first[f"{one['source_id']}:{one['instrument_uid']}"]
+            for a in one.get("assignments") or []:
+                key = f"{one['source_id']}:{a['instrument_uid']}"
+                assigned.setdefault(root, {})[key] = a["recorded_on"]
+                cited_by.setdefault(key, set()).add(root)
+    links = _rows(con, f"""
+        SELECT source_id, from_uid, to_uid FROM instrument_refs
+        WHERE ref_type IN {_in(SUBORDINATION_REFS)} AND from_uid IS NOT NULL
+          AND to_uid IN {_in(u.split(":", 1)[1] for u in cited_by)}""", [])  # noqa: S608  # fmt: skip
+    cites: dict[tuple[str, str], set[str]] = {}
+    for r in links:
+        roots = cited_by.get(f"{r['source_id']}:{r['to_uid']}")
+        if roots:
+            cites.setdefault((r["source_id"], r["from_uid"]), set()).update(roots)
+    cut, params = ("", []) if as_of is None else ("AND i.recorded_on <= ?", [as_of])
+    found = _rows(con, f"""
+        SELECT DISTINCT i.source_id, i.instrument_uid, i.doc_type_raw, i.recorded_on
+        FROM instruments i
+        LEFT JOIN instrument_parcels x ON x.source_id = i.source_id
+          AND x.instrument_uid = i.instrument_uid AND x.parcel_uid = ?
+        WHERE ((x.parcel_uid IS NOT NULL AND i.doc_type = 'SUBORDINATION')
+               OR i.instrument_uid IN {_in(u for _s, u in cites)}) {cut}
+        ORDER BY i.recorded_on NULLS LAST, i.instrument_uid""", [parcel, *params])  # noqa: S608  # fmt: skip
+    here = {(r["source_id"], r["instrument_uid"]) for r in _rows(con, """
+        SELECT source_id, instrument_uid FROM instrument_parcels WHERE parcel_uid = ?""",
+                                                                 [parcel])}  # fmt: skip
+    found = [r for r in found if (k := (r["source_id"], r["instrument_uid"])) in here or k in cites]
+    ask = {(r["source_id"], r["instrument_uid"]) for r in found} | {
+        (u.split(":", 1)[0], u.split(":", 1)[1]) for a in assigned.values() for u in a
+    }
+    roles = _rows(con, f"""
+        SELECT source_id, instrument_uid, party_id, role FROM {_doc_table(con)}
+        WHERE instrument_uid IN {_in(u for _s, u in ask)}""", []) if ask else []  # noqa: S608  # fmt: skip
+    roles = [r for r in roles if (r["source_id"], r["instrument_uid"]) in ask]
+    keyed = {(r["source_id"], r["party_id"]): str(r["name_key"]) for r in _named(
+        con, [(r["source_id"], r["party_id"]) for r in roles],
+        "source_id, party_id, name_key, name_flag")
+        if r["name_key"] and r["name_flag"] in HOLDER_FLAGS} if roles else {}  # fmt: skip
+    who: dict[str, list[tuple[str, str]]] = {}
+    for r in roles:
+        if (name := keyed.get((r["source_id"], r["party_id"]))) is not None:
+            who.setdefault(f"{r['source_id']}:{r['instrument_uid']}", []).append((r["role"], name))
+
+    liens = []
+    for root, mine in lien_docs.items():
+        own = [papers[f"{d['source_id']}:{d['instrument_uid']}"] for d in mine]
+        paid = [p.released_on for p in own if p.released]
+        liens.append(lien_order.Lien(
+            uid=root, on=min((p.on for p in own if p.on), default=None),
+            holders=lien_order.names(k for p in own for k in p.creditors),
+            debt=(mine[0].get("debt") or {}).get("debt") or root,
+            open=any(not d["released"] for d in mine),
+            closed_on=None if None in paid else max((x for x in paid if x), default=None),
+            assignees=tuple((on, name) for a, on in assigned.get(root, {}).items()
+                            for role, name in who.get(a, []) if role == "assignee")))  # fmt: skip
+    subs = []
+    for r in found:
+        uid = f"{r['source_id']}:{r['instrument_uid']}"
+        named = who.get(uid, [])
+        gives = lien_order.names(k for role, k in named if role in GIVES_WAY)
+        rest = lien_order.names(k for role, k in named if role not in GIVES_WAY)
+        sided = any(role in GIVES_WAY for role, _k in named)
+        subs.append(lien_order.Subordination(
+            uid=uid, on=r["recorded_on"], gives=gives, takes=rest if sided else frozenset(),
+            named=frozenset() if sided else rest,
+            cites=frozenset(cites.get((r["source_id"], r["instrument_uid"]), ())),
+            raw=r["doc_type_raw"]))  # fmt: skip
+    out = lien_order.order(liens, subs)
+
+    def row(uid: str) -> dict[str, Any]:
+        mine, debt = lien_docs[uid], refs[uid].get("debt") or {}
+        others = [d for d in mine if d is not refs[uid]]
+        others += [extra[u] for u in debt.get("papers") or [] if u in extra]
+        others.sort(key=lambda d: (d["recorded_on"] or date.max, d["instrument_uid"]))
+        return {
+            "lien": uid, "doc_type": refs[uid]["doc_type"],
+            "recorded_on": refs[uid]["recorded_on"], "amount_recorded": refs[uid]["amount"],
+            "changed_by": [{"uid": f"{d['source_id']}:{d['instrument_uid']}",
+                            "doc_type_raw": d["doc_type_raw"], "recorded_on": d["recorded_on"],
+                            "amount": d["amount"]} for d in others],
+            "debt": debt.get("debt") or uid, "amount_counted": debt.get("amount_counted"),
+            "note": debt.get("note"),
+        }  # fmt: skip
+
+    stated = out["as_subordinated"]
+    return out | {
+        "by_recording": [row(u) for u in out["by_recording"]],
+        "as_subordinated": None if stated is None else [row(u) for u in stated],
+        "note": "recorded subordinations only: an unrecorded agreement is not here. Tax liens "
+                "and lis pendens are left out. not_settled: the record does not say which lien "
+                "gives way to which, or another lien stands between them",
+    }  # fmt: skip
+
+
+def _ahead_as_stated(d: dict[str, Any], docs: list[dict[str, Any]],
+                     order: dict[str, Any]) -> list[dict[str, Any]]:  # fmt: skip
+    """The open documents ahead of `d` in the order the subordinations state: the liens before
+    it, those of its own day whose order nothing settles, and what is no lien in that order
+    (tax liens, lis pendens) as recording order has it."""
+    ref = f"{d['source_id']}:{d['instrument_uid']}"
+    root: dict[str, str] = {}
+    for r in order["by_recording"]:
+        root |= {r["lien"]: r["lien"]} | {c["uid"]: r["lien"] for c in r["changed_by"]}
+    line = [r["lien"] for r in order["as_subordinated"]]
+    day = {r["lien"]: r["recorded_on"] for r in order["by_recording"]}
+    behind = {(b, a) for p in order["subordinations"] if p["effect"] in ("changes", "confirms")
+              for b in p["behind"] for a in p["ahead"]}  # fmt: skip
+    me = root.get(ref)
+    out = []
+    for s in docs:
+        if s["released"] or s is d:
+            continue
+        it = root.get(f"{s['source_id']}:{s['instrument_uid']}")
+        if me is None or it is None:
+            on, mine = s["recorded_on"], d["recorded_on"]
+            ahead = s["doc_type"] in TAX_LIENS or bool(on and mine and on <= mine)
+        elif it == me:
+            ahead = False
+        else:
+            ahead = line.index(it) < line.index(me) or (
+                day[it] is not None and day[it] == day[me] and (it, me) not in behind
+            )
+        if ahead:
+            out.append(s)
+    return out
+
+
+def _count(debts: dict[str, Any] | None, docs: list[dict[str, Any]], by: date | None = None
+           ) -> list[same_debt.Debt]:  # fmt: skip
+    """The open debts these documents record, each once. `by`: only papers recorded on or
+    before it take part (and `docs` whatever their date), so a later agreement does not
+    change what stood ahead of a lien. debts None: each document is its own debt."""
+    refs = [f"{d['source_id']}:{d['instrument_uid']}" for d in docs]
+    if debts is None:
+        papers = [
+            same_debt.Paper(u, "x", amount=None if d["amount"] is None else float(d["amount"]))
+            for u, d in zip(refs, docs, strict=True)
+        ]
+        return same_debt.group(papers)
+    want = set(refs)
+    return [x for x in same_debt.group(
+        [p for p in debts["papers"] if p.uid in want
+         or ((p.uid in debts["others"] or p.released)
+             and (by is None or (p.on is not None and p.on <= by)))], debts["refs"])
+        if x.open and any(p["uid"] in want for p in x.papers)]  # fmt: skip
+
+
 def _holder_of_record(d: dict[str, Any]) -> list[str]:
     """The assignees of the document's latest recorded assignment (equity.matching.holders
     rule): empty when no assignment is loaded or the latest names no assignee. The creditor
@@ -684,13 +1392,13 @@ def values_by_source(
     return rows
 
 
-def equity_by_value(values: list[dict[str, Any]], docs: list[dict[str, Any]]
-                    ) -> list[dict[str, Any]]:  # fmt: skip
+def equity_by_value(values: list[dict[str, Any]], docs: list[dict[str, Any]],
+                    debts: dict[str, Any] | None = None) -> list[dict[str, Any]]:  # fmt: skip
     """Beside each source's value (values_by_source), that value less the principal the open
     mortgages and deeds of trust of the stack state: gross equity by value source, one row per
     source, never combined. Mortgages stating no principal are counted, not guessed, and then
     the figure is an upper bound (`open_mortgages_without_amount` > 0)."""
-    m = _mortgages_open(docs)
+    m = _mortgages_open(docs, debts)
     known = m["principal_known"]
     return [{"source_id": v["source_id"], "tax_year": v["tax_year"], "basis": v["basis"],
              "value": v["value"], "open_mortgage_principal_known": known,
@@ -779,9 +1487,14 @@ def priority_stack(
             d["debtor_side"] = sorted(n for role, n in named if role == "grantee")
     _assignment_chains(con, docs, as_of)
     _party_releases(con, docs, parcel, as_of)
+    _lien_party_releases(con, docs, parcel, as_of)
+    _county_payoffs(con, docs, as_of)
     _judgment_party_releases(con, docs, as_of)
-    _release_and_renewal(con, docs, as_of)
+    _release_and_renewal(con, docs, as_of, parcel)
     _mortgages_between_recordings(con, docs)
+    _court_sales(con, docs, parcel, as_of)
+    debts = _debts(con, docs, parcel, as_of)
+    order = _lien_order(con, docs, debts, parcel, as_of)
     periods = chain_of_title.periods(con, [parcel])
     for d in docs:
         d["holder_of_record"] = _holder_of_record(d)
@@ -819,7 +1532,9 @@ def priority_stack(
         "parcel_uid": parcel, "value": value[0] if value else None,
         "value_tax_year": value[1] if value else None,
         "values_by_source": by_source,
-        "equity_by_value": equity_by_value(by_source, docs), "encumbrances": docs,
+        "equity_by_value": equity_by_value(by_source, docs, debts), "encumbrances": docs,
+        "agreements": debts["agreements"], "mortgage_debts": _mortgages_open(docs, debts),
+        "lien_order": order, "loans_not_held": _loans_not_held(con, docs, debts, parcel, as_of),
         "tax_delinquencies": tax,
         "owners_of_record": n_owners, "owner_share": share,
         "owner_share_basis": "equal_split_assumed" if share is not None else None,
@@ -844,10 +1559,10 @@ def priority_stack(
             "value_basis": v["basis"] if v else None,
             "owners_basis": owners_basis,
             "undated_left_out": int(undated[0]) if undated else 0,
-            "mortgages_open": _mortgages_open(docs),
+            "mortgages_open": _mortgages_open(docs, debts),
             "as_of_rule": AS_OF_RULE,
         }
-    out["positions"] = [_position(d, docs, tax, out["value"], share) for d in docs
+    out["positions"] = [_position(d, docs, tax, out["value"], share, debts, order) for d in docs
                         if not d["released"]]  # fmt: skip
     if lien is None:
         return out
@@ -864,18 +1579,23 @@ def priority_stack(
             "equity_behind_lien": None, "senior": [], "junior": [],
             "note": "a recorded release or satisfaction points at this lien"}  # fmt: skip
         return out
-    pos = _position(mine, docs, tax, out["value"], share)
+    pos = _position(mine, docs, tax, out["value"], share, debts, order)
+    own = set(pos["own_debt_papers"])
     junior = [d for d in docs if not d["released"] and d["instrument_uid"] != lien
-              and d["instrument_uid"] not in pos["senior"]]  # fmt: skip
+              and d["instrument_uid"] not in pos["senior"]
+              and f"{d['source_id']}:{d['instrument_uid']}" not in own]  # fmt: skip
     out["position"] = {
         "lien": lien, "recorded_on": mine["recorded_on"], "rank": pos["rank"],
         "senior": pos["senior"], "junior": [d["instrument_uid"] for d in junior],
         "senior_amount_known": pos["amount_ahead_known"],
+        "senior_papers_amount": pos["papers_amount_ahead"], "senior_debts": pos["debts_ahead"],
+        "own_debt_papers": pos["own_debt_papers"],
         "senior_amount_unknown": pos["amount_ahead_unknown"],
         "senior_land_contracts_amount_unstated": pos["land_contracts_ahead_amount_unstated"],
         "same_day_as_lien": pos["same_day"],
         "equity_behind_lien": pos["equity_behind"],
         "equity_share_behind_lien": pos["equity_share_behind"],
+        "lien_order": pos["lien_order"], "as_subordinated": pos["as_subordinated"],
         "junior_mortgages_after_lien": [d["instrument_uid"] for d in junior
                                         if d["doc_type"] in MORTGAGES],
         "mortgages_between_recordings": mine["mortgages_between_recordings"],
@@ -890,46 +1610,92 @@ def _kind(doc_type: str) -> str:
     return "land_contract" if doc_type in LAND_CONTRACTS else "debt"
 
 
-def _mortgages_open(docs: list[dict[str, Any]]) -> dict[str, Any]:
+def _mortgages_open(docs: list[dict[str, Any]], debts: dict[str, Any] | None = None
+                    ) -> dict[str, Any]:  # fmt: skip
     """The mortgages and deeds of trust in a stack with no release counted: their refs, the
-    principal they state, and how many state none."""
+    principal they state with each debt counted once (_debts; `principal_papers` adds up every
+    paper as recorded), how many debts they record, and how many of those state no amount."""
     open_ = [d for d in docs if d["doc_type"] in MORTGAGES and not d["released"]]
+    total = same_debt.total(_count(debts, open_))
     return {
         "refs": [f"{d['source_id']}:{d['instrument_uid']}" for d in open_],
-        "principal_known": sum(float(d["amount"]) for d in open_ if d["amount"] is not None),
-        "without_amount": sum(d["amount"] is None for d in open_),
-    }
+        "principal_known": total["amount"],
+        "without_amount": total["without_amount"],
+        "debts": total["debts"], "principal_papers": total["papers_amount"],
+    }  # fmt: skip
 
 
 def _position(d: dict[str, Any], docs: list[dict[str, Any]], tax: list[dict[str, Any]],
-              value: Any, share: float | None) -> dict[str, Any]:  # fmt: skip
+              value: Any, share: float | None, debts: dict[str, Any] | None = None,
+              order: dict[str, Any] | None = None) -> dict[str, Any]:  # fmt: skip
     """One encumbrance's place in the stack: the open documents ahead of it (tax liens, and
     anything recorded the same day or before, same-day as senior), delinquent tax listings
     (unknown amounts), the known amount ahead, and the equity behind it when every amount
     ahead is known. A land contract ahead with no stated amount is listed apart
     (land_contracts_ahead_amount_unstated) and leaves the equity as it is: its balance is not
-    in the record, and none is guessed."""
+    in the record, and none is guessed.
+
+    `senior` lists every paper ahead; the amount and the rank count each debt once
+    (`debts_ahead`, one row per debt with its papers, the reason they are one, and the amount
+    counted, from papers recorded by this document's date). `papers_amount_ahead` adds up
+    every paper as recorded. Another recording of this document's own debt is not ahead of it:
+    it is in `own_debt_papers`.
+
+    All of that is by recording date. `lien_order` is the parcel's status from _lien_order, and
+    when recorded subordinations change the order, `as_subordinated` gives this document's rank,
+    what is ahead of it, the amount and the equity behind it in the order they state."""
     when = d["recorded_on"]
+    own = set((d.get("debt") or {}).get("papers") or ()) - {
+        f"{d['source_id']}:{d['instrument_uid']}"
+    }
     senior = [s for s in docs if not s["released"] and s["instrument_uid"] != d["instrument_uid"]
+              and f"{s['source_id']}:{s['instrument_uid']}" not in own
               and (s["doc_type"] in TAX_LIENS
                    or (when and s["recorded_on"] and s["recorded_on"] <= when))]  # fmt: skip
-    known = sum(float(s["amount"]) for s in senior if s["amount"] is not None)
-    unstated = [s["instrument_uid"] for s in senior
-                if s["amount"] is None and s["doc_type"] in LAND_CONTRACTS]  # fmt: skip
-    unknown = [s["instrument_uid"] for s in senior
-               if s["amount"] is None and s["doc_type"] not in LAND_CONTRACTS]  # fmt: skip
+    ahead = _count(debts, senior, when)
+    known = sum(x.amount or 0.0 for x in ahead)
+    at = {f"{s['source_id']}:{s['instrument_uid']}": s for s in senior}
+    blank = [at[u] for x in ahead for u in x.unstated if u in at]
+    unstated = [s["instrument_uid"] for s in blank if s["doc_type"] in LAND_CONTRACTS]
+    unknown = [s["instrument_uid"] for s in blank if s["doc_type"] not in LAND_CONTRACTS]
     unknown += [f"{t['source_id']}:{t['certificate_no'] or 'delinquent'}" for t in tax]
     equity = None
     if value is not None and not unknown:
         equity = round(float(value) - known, 2)
+    status = (order or {}).get("status")
+    stated = None
+    if order is not None and status == "changed":
+        first = [s for s in _ahead_as_stated(d, docs, order)
+                 if f"{s['source_id']}:{s['instrument_uid']}" not in own]  # fmt: skip
+        by = max((x for x in (when, *(s["recorded_on"] for s in first)) if x), default=None)
+        total = _count(debts, first, by)
+        got = {f"{s['source_id']}:{s['instrument_uid']}": s for s in first}
+        blank_ = [got[u] for x in total for u in x.unstated if u in got]
+        no_amount = [s["instrument_uid"] for s in blank_ if s["doc_type"] not in LAND_CONTRACTS]
+        no_amount += [f"{t['source_id']}:{t['certificate_no'] or 'delinquent'}" for t in tax]
+        amount = sum(x.amount or 0.0 for x in total)
+        stated = {
+            "rank": 1 + len(total) + len(tax), "senior": [s["instrument_uid"] for s in first],
+            "amount_ahead_known": amount, "amount_ahead_unknown": no_amount,
+            "equity_behind": round(float(value) - amount, 2)
+            if value is not None and not no_amount else None,
+        }  # fmt: skip
     return {
+        "lien_order": status, "as_subordinated": stated,
+        "rank_as_subordinated": (stated or {}).get("rank"),
+        "amount_ahead_as_subordinated": (stated or {}).get("amount_ahead_known"),
         "instrument_uid": d["instrument_uid"], "doc_type": d["doc_type"],
         "kind": _kind(d["doc_type"]), "recorded_on": when,
-        "amount": d["amount"], "rank": 1 + len(senior) + len(tax),
+        "amount": d["amount"], "rank": 1 + len(ahead) + len(tax),
         "senior": [s["instrument_uid"] for s in senior],
         "same_day": [s["instrument_uid"] for s in senior if s["recorded_on"] == when],
         "amount_ahead_known": known, "amount_ahead_unknown": unknown,
         "land_contracts_ahead_amount_unstated": unstated,
+        "papers_amount_ahead": round(sum(x.papers_amount for x in ahead), 2),
+        "debts_ahead": [{"debt": x.uid, "papers": x.papers, "amount": x.amount,
+                         "amount_from": x.amount_from, "papers_amount": x.papers_amount,
+                         "note": x.note, "maybe_same": x.maybe_same} for x in ahead],
+        "own_debt_papers": sorted(own),
         "equity_behind": equity,
         "equity_share_behind": round(equity * share, 2)
         if equity is not None and share is not None else None,
@@ -949,7 +1715,9 @@ POSITION_COLUMNS = ("rank", "instrument_uid", "doc_type", "recorded_on", "amount
                     "equity_share_behind", "same_day", "senior", "kind",
                     "land_contracts_ahead_amount_unstated", "parties",
                     "holder_of_record", "assignments", "vesting_at_recording",
-                    "release_status", "partial_releases", "renewal_links")  # fmt: skip
+                    "release_status", "partial_releases", "renewal_links",
+                    "papers_amount_ahead", "own_debt_papers", "lien_order",
+                    "rank_as_subordinated", "amount_ahead_as_subordinated")  # fmt: skip
 
 
 def _cell(column: str, value: Any) -> Any:

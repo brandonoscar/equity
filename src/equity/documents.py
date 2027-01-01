@@ -319,8 +319,8 @@ def facts(document_uid: str, *, root: Path = ROOT) -> list[Fact]:
 
 
 # --- Utah district-court judgment papers: prepared, not enabled -------------------------------
-# The reader for these lives on branch claude/parcel-owner-layers-179800963718845
-# (src/equity/adapters/ut_judgment_documents.py, source ut.courts.judgment_documents). It reads
+# The reader for these is src/equity/adapters/ut_judgment_documents.py (source
+# ut.courts.judgment_documents). It reads
 # the daily zips of judgment PDFs the Utah courts post, but stores only case metadata, never the
 # papers. Piece 16 would read those PDFs page by page with pdf_text, scrub them with
 # privacy.strip_private(prose=True) and store the pages here -- but ONLY for civil cases, and ONLY
