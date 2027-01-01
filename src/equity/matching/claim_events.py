@@ -57,7 +57,13 @@ From each table:
                           satisfied: a statement only on the silent line (reason
                           co_debtor_satisfied, from_uid the satisfied line), never a release.
                           A vacated co-debtor line says nothing of this one (a judgment is
-                          often vacated as to one defendant); lines with no amount are not tied
+                          often vacated as to one defendant); lines with no amount are not tied.
+                          Lines are co-debtors only when their debtors (judgment_obligor:
+                          party id or name words) are disjoint; when they share a debtor the
+                          reason is same_debtor_satisfied (the same debtor listed twice). A
+                          garnishee's line (role 'garnishee', or a name ending '- Garnishee')
+                          neither gets nor gives any of them; when either line has no debtor
+                          stored the reason is twin_satisfied_debtor_unknown (twins)
 
 Nothing here says a claim is still owed: a claim with no statement may simply have one that
 is not loaded.
@@ -79,6 +85,10 @@ what the record says (reason), not only its kind:
              case_closed           the judgment's case is marked closed (kind NULL)
              co_debtor_satisfied   a co-debtor's line of the same judgment reads satisfied
                                    (kind NULL); from_uid is that line
+             same_debtor_satisfied  the same debtor's other line of the same judgment reads
+                                   satisfied (kind NULL); from_uid is that line
+             twin_satisfied_debtor_unknown  a line of the same judgment reads satisfied and
+                                   one of the two has no debtor stored (kind NULL)
              assigned, renewed, revived
     amount   the amount the statement prints (a partial satisfaction's), else NULL
     said     the word the record printed, for a disposition_not_read, else NULL
@@ -105,7 +115,7 @@ from equity.config import CONFIG_DIR, _load
 CONFIG = "claim_citations.yaml"
 V = "VARCHAR"
 EVENT_COLS = {"row_id": V, "source_id": V, "judgment_uid": V, "event": V, "event_date": "DATE",
-              "amount": "DECIMAL(14,2)"}  # fmt: skip
+              "amount": "DECIMAL(14,2)", "superseded_at": "TIMESTAMP"}  # fmt: skip
 FILING_COLS = {"row_id": V, "source_id": V, "judgment_uid": V, "venue": V, "filing_kind": V,
                "filed_on": "DATE", "instrument_uid": V}  # fmt: skip
 CLOCK_COLS = {"row_id": V, "source_id": V, "judgment_uid": V, "event": V, "event_date": "DATE"}
@@ -126,6 +136,17 @@ CLOSED_CASE_PLATFORMS = frozenset({"countysuite", "countysuite_portal", "countys
 CLOSED_WORD = "closed"
 HOLDER_COLS = {"claim_uid": V, "holder_party_id": V, "source_id": V,
                "superseded_at": "TIMESTAMP"}  # fmt: skip
+OBLIGOR_COLS = {"judgment_uid": V, "party_id": V, "role": V, "source_id": V,
+                "superseded_at": "TIMESTAMP"}  # fmt: skip
+PARTY_COLS = {"party_id": V, "raw_name": V, "source_id": V, "superseded_at": "TIMESTAMP"}
+CASE_PARTY_COLS = {"case_uid": V, "party_id": V, "role": V, "source_id": V,
+                   "superseded_at": "TIMESTAMP"}  # fmt: skip
+# A garnishee (a bank or employer served with a writ) is listed by CountySuite as a line of the
+# judgment, with the debtor's case, date, amount and creditor; it owes nothing on it. Known by
+# the role 'garnishee' (judgment_obligor or case_party) where an adapter writes one, else by
+# its name: CountySuite prints 'BANK - Garnishee', cut at 50 characters ('- Garnish').
+GARNISHEE_ROLE = "garnishee"
+GARNISHEE_NAME = r"(?i)\bgarnishee\b|[-(]\s*garnish(e|ee)?\)?\s*$"
 INST_COLS = {"row_id": V, "instrument_uid": V, "source_id": V, "doc_type": V, "doc_type_raw": V,
              "recorded_on": "DATE", "instrument_number": V, "book": V, "page": V,
              "legal_desc_raw": V}  # fmt: skip
@@ -331,6 +352,10 @@ def build(
     _view(con, p + "case", lake, closed, "court_case", CASE_COLS)
     _view(con, p + "judg", lake, closed, "judgment", JUDG_COLS)
     _view(con, p + "holder", lake, closed, "claim_holder", HOLDER_COLS)
+    _view(con, p + "oblig", lake, closed, "judgment_obligor", OBLIGOR_COLS)
+    _view(con, p + "party", lake, closed, "party", PARTY_COLS)
+    _view(con, p + "cparty", lake, closed, "case_party", CASE_PARTY_COLS)
+    twins(con, p)
     rules = {s: c for s, c in citations(config_dir).items() if s in srcs}
     con.execute(cite_sql(rules, p + "inst", p + "cite"))
     ev = _pairs(JUDGMENT_EVENTS, EVENT_REASONS)
@@ -390,31 +415,79 @@ def build(
             WHERE c.superseded_at IS NULL AND j.superseded_at IS NULL
               AND lower(trim(c.status)) = {_lit(CLOSED_WORD)}
             UNION ALL
-            SELECT j.judgment_uid, NULL, 'co_debtor_satisfied', 'docket', e.event_date,
-                   'judgment_event', t.judgment_uid, NULL, e.source_id,
-                   'judgment_event:' || e.row_id, NULL
-            FROM {p}judg j
-            JOIN {p}judg t ON t.case_uid = j.case_uid AND t.source_id = j.source_id
-             AND t.judgment_uid <> j.judgment_uid AND t.entered_on = j.entered_on
-             AND t.principal = j.principal AND t.superseded_at IS NULL
-            JOIN (SELECT claim_uid, source_id, list(DISTINCT holder_party_id
-                                                    ORDER BY holder_party_id) AS hs
-                  FROM {p}holder WHERE superseded_at IS NULL AND holder_party_id IS NOT NULL
-                  GROUP BY ALL) hj ON hj.claim_uid = j.judgment_uid AND hj.source_id = j.source_id
-            JOIN (SELECT claim_uid, source_id, list(DISTINCT holder_party_id
-                                                    ORDER BY holder_party_id) AS hs
-                  FROM {p}holder WHERE superseded_at IS NULL AND holder_party_id IS NOT NULL
-                  GROUP BY ALL) ht ON ht.claim_uid = t.judgment_uid AND ht.source_id = t.source_id
-             AND ht.hs = hj.hs
-            JOIN {p}event e ON e.judgment_uid = t.judgment_uid AND e.source_id = t.source_id
-             AND e.event = 'satisfied'
-            WHERE j.superseded_at IS NULL
+            SELECT uid, NULL, reason, 'docket', event_on, 'judgment_event', from_uid, NULL,
+                   source_id, cite, NULL
+            FROM {p}twin
         ) WHERE uid IS NOT NULL
     """)  # noqa: S608
     con.execute(f"""
         CREATE OR REPLACE TEMP TABLE {out} AS
         SELECT DISTINCT uid, kind, basis, event_on, origin, from_uid FROM {p}statement
         WHERE kind IS NOT NULL
+    """)  # noqa: S608
+
+
+def twins(con: duckdb.DuckDBPyConnection, p: str) -> None:
+    """Temp table `p`twin (uid, from_uid, reason, event_on, source_id, cite): lines of one
+    judgment (same case, entry date, amount and creditors; both amounts printed) where the
+    other line, from_uid, reads satisfied (a judgment_event not superseded) and this one is
+    against a known debtor. reason co_debtor_satisfied when the two lines name no debtor in
+    common (party id or name words), same_debtor_satisfied when they share one (the same
+    debtor listed twice: the record does not say whether it is a second listing or a second
+    judgment), twin_satisfied_debtor_unknown when either line has no debtor stored (who the
+    satisfaction was for is not known). None when either line names a garnishee: a
+    garnishee owes nothing on the judgment, and its line is read as before."""
+    con.execute(f"""
+        CREATE OR REPLACE TEMP TABLE {p}debtor AS
+        SELECT o.judgment_uid, o.source_id,
+               list(DISTINCT coalesce(nullif(array_to_string(list_sort(list_distinct(
+                   string_split(trim(regexp_replace(upper(coalesce(n.raw_name, '')),
+                                                    '[^A-Z0-9]+', ' ', 'g')), ' '))), ' '),
+                   ''), 'id:' || o.party_id)) AS ks,
+               bool_or(lower(trim(coalesce(o.role, ''))) = {_lit(GARNISHEE_ROLE)}
+                       OR coalesce(regexp_matches(n.raw_name, {_lit(GARNISHEE_NAME)}), false)
+                       OR cp.party_id IS NOT NULL) AS garnishee
+        FROM {p}oblig o
+        JOIN {p}judg j ON j.judgment_uid = o.judgment_uid AND j.source_id = o.source_id
+         AND j.superseded_at IS NULL
+        LEFT JOIN (SELECT DISTINCT party_id, source_id, raw_name FROM {p}party
+                   WHERE superseded_at IS NULL) n
+          ON n.party_id = o.party_id AND n.source_id = o.source_id
+        LEFT JOIN (SELECT DISTINCT case_uid, party_id, source_id FROM {p}cparty
+                   WHERE superseded_at IS NULL
+                     AND lower(trim(role)) = {_lit(GARNISHEE_ROLE)}) cp
+          ON cp.case_uid = j.case_uid AND cp.party_id = o.party_id
+         AND cp.source_id = o.source_id
+        WHERE o.superseded_at IS NULL AND o.party_id IS NOT NULL
+        GROUP BY ALL
+    """)  # noqa: S608
+    con.execute(f"""
+        CREATE OR REPLACE TEMP TABLE {p}twin AS
+        WITH h AS (
+            SELECT claim_uid, source_id,
+                   list(DISTINCT holder_party_id ORDER BY holder_party_id) AS hs
+            FROM {p}holder WHERE superseded_at IS NULL AND holder_party_id IS NOT NULL
+            GROUP BY ALL)
+        SELECT DISTINCT j.judgment_uid AS uid, t.judgment_uid AS from_uid,
+               CASE WHEN dj.ks IS NULL OR dt.ks IS NULL THEN 'twin_satisfied_debtor_unknown'
+                    WHEN list_has_any(dj.ks, dt.ks) THEN 'same_debtor_satisfied'
+                    ELSE 'co_debtor_satisfied' END AS reason,
+               e.event_date AS event_on, e.source_id, 'judgment_event:' || e.row_id AS cite
+        FROM {p}judg j
+        JOIN {p}judg t ON t.case_uid = j.case_uid AND t.source_id = j.source_id
+         AND t.judgment_uid <> j.judgment_uid AND t.entered_on = j.entered_on
+         AND t.principal = j.principal AND t.superseded_at IS NULL
+        JOIN h hj ON hj.claim_uid = j.judgment_uid AND hj.source_id = j.source_id
+        JOIN h ht ON ht.claim_uid = t.judgment_uid AND ht.source_id = t.source_id
+         AND ht.hs = hj.hs
+        LEFT JOIN {p}debtor dj ON dj.judgment_uid = j.judgment_uid
+         AND dj.source_id = j.source_id
+        LEFT JOIN {p}debtor dt ON dt.judgment_uid = t.judgment_uid
+         AND dt.source_id = t.source_id
+        JOIN {p}event e ON e.judgment_uid = t.judgment_uid AND e.source_id = t.source_id
+         AND e.event = 'satisfied' AND e.superseded_at IS NULL
+        WHERE j.superseded_at IS NULL AND NOT coalesce(dj.garnishee, false)
+          AND NOT coalesce(dt.garnishee, false)
     """)  # noqa: S608
 
 
@@ -439,6 +512,8 @@ SELECT uid,
        count(*) FILTER (WHERE reason = 'disposition_not_read') AS unread_dispositions,
        bool_or(reason = 'case_closed') AS case_closed,
        bool_or(reason = 'co_debtor_satisfied') AS co_debtor_satisfied,
+       bool_or(reason = 'same_debtor_satisfied') AS same_debtor_satisfied,
+       bool_or(reason = 'twin_satisfied_debtor_unknown') AS twin_debtor_unknown,
        list(DISTINCT said ORDER BY said) FILTER (WHERE reason = 'disposition_not_read'
                                                  AND said IS NOT NULL) AS unread_words,
        max(event_on) FILTER (WHERE reason = 'assigned') AS last_assigned_on,
@@ -468,7 +543,9 @@ def endings(con: duckdb.DuckDBPyConnection, out: str = "claim_event") -> None:
     stands); dispositions the court printed and the config does not map counted, with their
     words (unread_dispositions, unread_words: not an ending), and whether the court marks its
     case closed (case_closed: not an ending either), and whether a co-debtor's line of the same
-    judgment reads satisfied (co_debtor_satisfied: not an ending). A claim with no row has no
+    judgment reads satisfied (co_debtor_satisfied: not an ending), or the same debtor's other
+    line (same_debtor_satisfied), or a line whose debtor is not stored (twin_debtor_unknown):
+    none an ending. A claim with no row has no
     statement loaded, which is not proof it is owed."""
     reasons = ending_reasons()
     ends = ", ".join(_lit(r) for r in reasons)

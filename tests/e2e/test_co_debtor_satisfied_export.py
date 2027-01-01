@@ -4,7 +4,7 @@ as an unpaid debt with no release found.
 
 Court zz.court, case c1 (open): j1 and j2, entered the same day for the same amount, one per
 debtor (d1, d2, each owning a parcel), same creditor. j1 satisfied (judgment_event), j2
-nothing.
+nothing. Each line names its own debtor (judgment_obligor).
 Case c3 (open): j3, nothing on it -> no label.
 """
 
@@ -48,6 +48,9 @@ def _lake(lk: Path) -> None:
     _write(c / "judgment_event" / "0.parquet", [
         {"row_id": "e1", "judgment_uid": "j1", "event": "satisfied", "event_date": "2025-06-01",
          "source_id": SRC}])  # fmt: skip
+    _write(c / "judgment_obligor" / "0.parquet", [
+        {"row_id": f"o{u}", "judgment_uid": u, "party_id": d, "role": "principal",
+         "source_id": SRC} for u, d in (("j1", "d1"), ("j2", "d2"), ("j3", "d3"))])  # fmt: skip
     holder = {"claim_kind": "judgment", "holder_party_id": "pl",
               "holder_type": "original_creditor", "source_id": SRC}  # fmt: skip
     _write(c / "claim_holder" / "0.parquet",

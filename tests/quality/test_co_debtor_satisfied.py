@@ -17,6 +17,7 @@ Planted court source (made-up rows only), like a CountySuite prothonotary:
   Case 'casedc' (open): dc1 satisfied, dc2 the same day and amount for another creditor: not
   the same judgment either.
   Every judgment's creditor is 'cr' (claim_holder), but dc2's, which is 'cr2'.
+  Every line is against its own debtor (judgment_obligor, party 'TESTOWNER <UID>').
 """
 
 from __future__ import annotations
@@ -51,7 +52,9 @@ EXTRA = [
 
 def _court(lake: Path) -> None:
     con = duckdb.connect()
-    for t in ("judgment", "judgment_event", "court_case", "claim_holder"):
+    tables = ("judgment", "judgment_event", "court_case", "claim_holder", "judgment_obligor",
+              "party")  # fmt: skip
+    for t in tables:
         (lake / SRC / t).mkdir(parents=True, exist_ok=True)
     con.execute("CREATE TABLE x (uid VARCHAR, case_uid VARCHAR, entered_on DATE, "
                 "principal DECIMAL(14,2), event VARCHAR, status VARCHAR)")  # fmt: skip
@@ -90,6 +93,17 @@ def _court(lake: Path) -> None:
         SELECT 'r-h' || uid, uid, CASE WHEN uid = 'dc2' THEN 'cr2' ELSE 'cr' END, '{SRC}', NULL
         FROM x)
         TO '{(lake / SRC / "claim_holder" / "p.parquet").as_posix()}' (FORMAT PARQUET)""")
+    con.execute(f"""COPY (
+        SELECT 'r-o' || uid AS row_id, uid AS judgment_uid, 'p-' || uid AS party_id,
+               'principal' AS role, '{SRC}' AS source_id, NULL::TIMESTAMP AS superseded_at
+        FROM x)
+        TO '{(lake / SRC / "judgment_obligor" / "p.parquet").as_posix()}' (FORMAT PARQUET)""")
+    con.execute(f"""COPY (
+        SELECT 'r-p' || uid AS row_id, 'p-' || uid AS party_id,
+               'TESTOWNER ' || upper(uid) AS raw_name, '{SRC}' AS source_id,
+               NULL::TIMESTAMP AS superseded_at
+        FROM x)
+        TO '{(lake / SRC / "party" / "p.parquet").as_posix()}' (FORMAT PARQUET)""")
     con.close()
 
 
