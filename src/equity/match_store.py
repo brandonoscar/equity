@@ -641,7 +641,9 @@ def check(bucket: Bucket, sources: Sequence[str]) -> dict[str, Any]:
                 out["counts_differ"][f"{source}/{table}"] = {"_counts.json": says,
                                                              "files": t["rows_source"]}  # fmt: skip
     if not out["missing"]:
-        out["stale"] = sorted(set(held) - listed)
+        # A copied source this check did not read still has its manifest: its objects are not stale.
+        unread = {n[len(MANIFEST) : -len(".json")] for n in names} - set(sources)
+        out["stale"] = sorted(k for k in set(held) - listed if k.split("/")[1] not in unread)
     return out
 
 

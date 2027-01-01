@@ -382,6 +382,8 @@ def test_check_reports_rows_and_what_is_wrong(make: Make) -> None:
     found = ms.check(bucket, BOTH)
     assert found["broken"] == ["xx.big"]
     assert found["stale"] == ["lake/xx.big/party/pack-00007.parquet"]
+    assert ms.check(bucket, ["xx.big"])["stale"] == found["stale"]
+    assert ms.check(bucket, ["xx.small"])["stale"] == []  # nor is a good list this did not read
 
 
 def test_size_adds_up_the_listing_and_downloads_nothing(make: Make, lake: Path) -> None:
