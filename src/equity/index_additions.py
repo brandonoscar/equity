@@ -23,6 +23,8 @@ them all, and starts again with no additions.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import http.client
 import json
 import shutil
 import sys
@@ -199,37 +201,51 @@ def lake_tables() -> set[str]:
 class Fetched:
     """Stored sources whose files are downloaded before they are read, each with the store's
     retries. Read over the network instead, one refused file of thousands ends the whole build.
-    The versions are storage's. A download that stopped goes on where it was."""
+    The versions are storage's as of the listing. A download that stopped goes on where it was."""
 
     def __init__(self, remote: Any, home: Path) -> None:
         self.remote, self.home = remote, home
         self._files: dict[tuple[str, str], list[str]] = {}
         self._have: set[str] = set()
+        self._sizes: dict[tuple[str, str], dict[str, int]] = {}
 
-    def __getattr__(self, name: str) -> Any:  # version, counts, tables, stamp
+    def __getattr__(self, name: str) -> Any:  # version, counts, tables
         return getattr(self.remote, name)
 
     def fetch(self, ids: Iterable[str], in_flight: int = IN_FLIGHT, log: Any = print) -> None:
-        from equity.lake_sync import download_all
+        from equity.lake_sync import _same, download_all
+        from equity.search_index import LAKE_TABLES, RULE_TABLES
 
         for sid in ids:
             try:
-                jobs, files = [], {}
-                for table in sorted(lake_tables()):
-                    listed, _ = self.remote.store.list_dir(f"{sid}/{table}/")
-                    sizes = {n: size for n, size in listed.items() if n.endswith(".parquet")}
+                jobs, files, sized = [], {}, {}
+                read = {*LAKE_TABLES, *RULE_TABLES, *self.remote.tables(sid)}
+                for table in sorted(lake_tables() & read):
+                    listed, _ = self.remote.store.list_files(f"{sid}/{table}/")
+                    sizes = {n: has for n, has in listed.items() if n.endswith(".parquet")}
                     files[sid, table] = [str(self.home / sid / table / n) for n in sorted(sizes)]
-                    for n, size in sizes.items():
+                    sized[sid, table] = {n: size for n, (size, _tag) in sizes.items()}
+                    for n, has in sizes.items():
                         dest = self.home / sid / table / n
-                        if not (dest.exists() and dest.stat().st_size == size):
+                        if not (dest.exists() and _same(dest, dest.stat().st_size, has)):
                             jobs.append((f"{sid}/{table}/{n}", dest))
                 download_all(self.remote.store, jobs, in_flight)
-            except OSError as exc:  # after every retry; the other sources go on
+            # after every retry; the other sources go on
+            except (OSError, http.client.HTTPException) as exc:
                 log(f"{sid}: not downloaded ({exc})")
                 continue
             self._files |= files
+            self._sizes |= sized
             self._have.add(sid)
             log(f"downloaded {sid}: {len(jobs):,} files")
+
+    def stamp(self, source_id: str, table: str, name: str | None = None) -> str:
+        """RemoteSource.stamp of the files downloaded: one rewritten since is read next time."""
+        h = hashlib.sha256()
+        for n, size in sorted(self._sizes.get((source_id, table), {}).items()):
+            if name is None or n == name:
+                h.update(f"{n}:{size};".encode())
+        return h.hexdigest()[:12]
 
     def sources(self, only: Iterable[str] | None = None) -> list[str]:
         return sorted(self._have if only is None else self._have & set(only))
@@ -409,7 +425,8 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI over t
             print("\nLeft for the next run (over --max-files or --max-gb):\n" + report(left))
         if args.cmd == "plan":
             return 0
-        home = args.db.parent / "work" / "additions"
+        args.db.unlink(missing_ok=True)  # a build that stops while downloading leaves none
+        home = args.db.parent / "work" / f"additions-{args.db.stem}"
         local = Fetched(source, home)
         local.fetch([r["source_id"] for r in now], args.in_flight)
         read = build(local, args.db, now, args.workers)

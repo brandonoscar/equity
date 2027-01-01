@@ -1,8 +1,29 @@
 # Loading the missing judgments into the shared index
 
 Plan of 2026-12-30, rewritten 2027-01-01 for loading them as an *addition*
-(`equity.index_additions`): the shared index is not rebuilt, pulled or moved. Nothing here has
-been run on the shared index. **Publishing needs the owner's yes.**
+(`equity.index_additions`): the shared index is not rebuilt, pulled or moved. **Publishing needs
+the owner's yes.** Steps 1 and 2 were published on 2027-01-01 with that yes; steps 3 and 4 were
+not run.
+
+## Published
+
+| Step | Addition | Sources | Judgments | Time to download and read |
+|---|---|---|---|---|
+| 1 | `add-20270101T171450747701Z` | 16 | 766,021 | 6 minutes |
+| 2 | `add-20270101T174545175913Z` | 4 | 274,398 | 52 minutes |
+
+Checked: the rows read match the rows stored, but for Hamilton IN (below); 28 judgments picked at
+random, at least one from each court, were each found by the debtor's name and by reference; and
+the judgments, their ids and their endings, downloaded again from the shared index, equal the file
+published. Not checked: a pull of the whole index with them, which is a 34 GB download.
+
+- `in.hamilton.judgment_dockets` has 55,253 judgments and a stored count of 51,640. The progress
+  files of two yearly folders (small claims 2020 and 2022) count no judgments, while their files
+  hold 3,613. They were indexed.
+- The first try stopped when storage answered HTTP 500 for one file of thousands. A build now
+  downloads each file first and asks again for one that is refused.
+
+## What was missing
 
 70 stored sources with 2,217,965 judgments are not in the shared index (exported 2026-11-28), by
 the counts in `docs/judgment_coverage.md` (2026-12-30), which hold 2,707,606 judgments in all. For
@@ -32,12 +53,13 @@ None of the 70 is in `config/paused_sources.yaml`. Their terms were not read aga
 
 | | Judgments | Of 2,707,606 |
 |---|---|---|
-| In the shared index now (counted in a pulled copy, 2027-01-01) | 489,680 | 18% |
-| After steps 1 and 2 | 1,523,318 | 56% |
+| Before (counted in a pulled copy, 2027-01-01) | 489,680 | 18% |
+| **Now: with steps 1 and 2** | 1,530,099 | 56% |
 | After step 3 | 2,318,110 | 86% |
 | After step 4 | 2,707,645 | all |
 
-The last row includes 1,349 judgments the 62 gained since 2026-12-28. It is 39 over the total: three sources in the index had that many more judgments
+Steps 1 and 2 were planned at 1,523,318; the courts had filed more since, and Hamilton held more
+than it counted. The last row includes 1,349 judgments the 62 gained since 2026-12-28. It is 39 over the total: three sources in the index had that many more judgments
 when it was built than they have now.
 
 ## In what order
