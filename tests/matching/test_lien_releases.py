@@ -144,3 +144,157 @@ def test_a_foreclosure_judgment_shows_the_clerks_deed_to_its_creditor(tmp_path: 
     assert got["released"] is False  # a personal balance may be left
     (none,) = stack(tmp_path / "b", [judgment, later])["encumbrances"]
     assert none["court_sales_after"] == []
+
+
+def _doubts(s: dict[str, Any]) -> list[tuple[str, list[str]]]:
+    return [(d["why"], [r.split(":")[1] for r in d["refs"]]) for d in s["lien_order"]["doubts"]]
+
+
+OWED = {"creditor": "x", "debtor": "o"}
+
+
+def test_a_loan_not_held_leaves_the_order_open(tmp_path: Path) -> None:
+    old = ("s1", "ASSIGNMENT", "2018-01-05", None, {"assignor": "x", "assignee": "c"})
+    loan = ("m1", "MORTGAGE", "2020-01-05", 90000, LOAN)
+    s = stack(tmp_path / "a", [old, loan])
+    assert _doubts(s) == [("loan_not_held", ["s1"])]
+    assert [r["lien"] for r in s["lien_order"]["by_recording"]] == [f"{OR}:m1"]
+    assert _doubts(stack(tmp_path / "b", [loan])) == []
+    assert _doubts(stack(tmp_path / "c", [old])) == []  # no open lien, no order
+
+
+def test_a_judgment_past_the_lien_term_may_have_lapsed(tmp_path: Path) -> None:
+    """New York's confirmed term is 10 years (config/sol.yaml)."""
+    judgment = ("j1", "JUDGMENT_LIEN", "2010-01-05", 5000, OWED)
+    loan = ("m1", "MORTGAGE", "2012-01-05", 90000, LOAN)
+    s = stack(tmp_path / "a", [judgment, loan])
+    assert _doubts(s) == [("judgment_lapsed", ["j1"])]
+    assert s["lien_order"]["doubts"][0]["lien_until"] == D("2020-01-05")
+    con = _index(tmp_path / "a" / "lake", tmp_path / "a2.duckdb")
+    for day, want in (("2020-01-05", []), ("2020-01-06", [("judgment_lapsed", ["j1"])])):
+        assert _doubts(forensic.priority_stack(con, LOT, as_of=D(day))) == want
+    assert _doubts(stack(tmp_path / "b", [judgment])) == []  # the only lien: nothing to order
+    paid = stack(tmp_path / "c", [judgment, loan, ("r1", "RELEASE", "2013-01-05", None, {})],
+                 [("r1", "j1", "releases")])  # fmt: skip
+    assert _doubts(paid) == []
+
+
+def test_a_renewal_starts_the_lien_term_again(tmp_path: Path) -> None:
+    docs: list[Doc] = [("j1", "JUDGMENT_LIEN", "2010-01-05", 5000, OWED),
+                       ("m1", "MORTGAGE", "2012-01-05", 90000, LOAN),
+                       ("j2", "JUDGMENT_LIEN", "2019-06-05", 5000, OWED)]  # fmt: skip
+    stack(tmp_path, docs, [("j2", "j1", "extends")])
+    con = _index(tmp_path / "lake", tmp_path / "x.duckdb")
+    assert _doubts(forensic.priority_stack(con, LOT, as_of=D("2025-01-05"))) == []
+
+
+def test_a_state_with_no_confirmed_term_says_so(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from equity import collect
+
+    monkeypatch.setattr(collect, "_config", lambda *_: {"states": {}})
+    s = stack(tmp_path, [("j1", "JUDGMENT_LIEN", "2010-01-05", 5000, OWED),
+                         ("m1", "MORTGAGE", "2012-01-05", 90000, LOAN)])  # fmt: skip
+    assert _doubts(s) == [("term_unknown", ["j1"])]
+
+
+LATER = {"k2": "THIRDTEST SERVICING COMPANY", "n1": "MERS",
+         "n2": "MORTGAGE ELECTRONIC REGISTRATION SYSTEMS"}  # fmt: skip
+
+
+def _not_held(s: dict[str, Any]) -> list[str]:
+    return [x["ref"].split(":")[1] for x in s["loans_not_held"]]
+
+
+def test_assignments_are_followed_from_holder_to_holder(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("tests.matching.test_lien_releases.NAMES", NAMES | LATER)
+    loan = ("m1", "MORTGAGE", "2020-01-05", 90000, LOAN)
+    one = ("a1", "ASSIGNMENT", "2021-01-05", None, {"assignor": "l", "assignee": "x"})
+    two = ("a2", "ASSIGNMENT", "2021-01-05", None, {"assignor": "x", "assignee": "k2"})
+    assert _not_held(stack(tmp_path / "a", [loan, one, two])) == []
+    assert _not_held(stack(tmp_path / "b", [loan, one, two], [("a1", "m1", "assigns")])) == []
+    assert _not_held(stack(tmp_path / "c", [loan, two])) == ["a2"]  # the first one is missing
+    early = ("a2", "ASSIGNMENT", "2020-06-05", None, {"assignor": "x", "assignee": "k2"})
+    assert _not_held(stack(tmp_path / "d", [loan, one, early])) == ["a2"]
+
+
+def test_mers_is_one_name_and_an_agreement_by_the_loans_lender_is_explained(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("tests.matching.test_lien_releases.NAMES", NAMES | LATER)
+    loan = ("m1", "MORTGAGE", "2020-01-05", 90000, {"borrower": "o", "lender": "n1"})
+    to = ("a1", "ASSIGNMENT", "2021-01-05", None, {"assignor": "n2", "assignee": "x"})
+    changed = ("a2", "MODIFICATION", "2022-01-05", None, {"other": "x"})
+    assert _not_held(stack(tmp_path / "a", [loan, to, changed])) == []
+    assert _not_held(stack(tmp_path / "b", [loan, changed])) == ["a2"]
+
+
+def test_a_loan_not_held_that_was_paid_since_is_not_listed(tmp_path: Path) -> None:
+    old = ("a1", "ASSIGNMENT", "2018-01-05", None, {"assignor": "c", "assignee": "x"})
+    loan = ("m1", "MORTGAGE", "2020-01-05", 90000, LOAN)
+
+    def paid(by: str, on: str) -> Doc:
+        return ("r1", "RELEASE", on, None, {"borrower": "o", "lender": by})
+
+    assert _not_held(stack(tmp_path / "a", [old, loan, paid("x", "2020-02-05")])) == []
+    assert _not_held(stack(tmp_path / "b", [old, loan, paid("x", "2017-02-05")])) == ["a1"]
+    assert _not_held(stack(tmp_path / "c", [old, loan, paid("l", "2020-02-05")])) == ["a1"]
+    cited = stack(tmp_path / "d", [old, loan, paid("x", "2021-02-05")], [("r1", "m1", "releases")])
+    assert _not_held(cited) == ["a1"]
+
+
+def test_a_payoff_that_may_be_a_held_loans_settles_no_other(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("tests.matching.test_lien_releases.NAMES", NAMES | LATER)
+    old = ("a1", "ASSIGNMENT", "2018-01-05", None, {"assignor": "c", "assignee": "x"})
+    theirs = ("m2", "MORTGAGE", "2019-01-05", 9000, {"borrower": "o", "lender": "x"})
+    now = ("m3", "MORTGAGE", "2021-01-05", 90000, LOAN)
+    paid = ("r1", "RELEASE", "2021-02-05", None, {"borrower": "o", "lender": "x"})
+    assert _not_held(stack(tmp_path / "a", [old, theirs, now, paid])) == ["a1"]
+    # one payoff, two missing loans
+    other = ("a2", "ASSIGNMENT", "2018-03-05", None, {"assignor": "k2", "assignee": "x"})
+    assert _not_held(stack(tmp_path / "b", [old, other, now, paid])) == ["a1", "a2"]
+    again = ("r2", "RELEASE", "2021-03-05", None, {"borrower": "o", "lender": "x"})
+    assert _not_held(stack(tmp_path / "c", [old, other, now, paid, again])) == []
+    # two assignments of one missing loan, and one payoff
+    on = ("a2", "ASSIGNMENT", "2018-03-05", None, {"assignor": "x", "assignee": "k2"})
+    by_last = ("r1", "RELEASE", "2021-02-05", None, {"borrower": "o", "lender": "k2"})
+    assert _not_held(stack(tmp_path / "d", [old, on, now, by_last])) == []
+    # MERS pays for many lenders
+    to_mers = ("a1", "ASSIGNMENT", "2018-01-05", None, {"assignor": "c", "assignee": "n1"})
+    mers = ("r1", "RELEASE", "2021-02-05", None, {"borrower": "o", "lender": "n2"})
+    assert _not_held(stack(tmp_path / "e", [to_mers, now, mers])) == ["a1"]
+
+
+def test_a_loan_already_paid_explains_no_later_paper(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("tests.matching.test_lien_releases.NAMES", NAMES | LATER)
+    docs: list[Doc] = [
+        ("m1", "MORTGAGE", "2017-01-05", 90000, LOAN),
+        ("r1", "RELEASE", "2018-01-05", None, LOAN),
+        ("a1", "ASSIGNMENT", "2019-01-05", None, {"assignor": "l", "assignee": "x"}),
+    ]
+    assert _not_held(stack(tmp_path / "a", docs, [("r1", "m1", "releases")])) == ["a1"]
+    # a cited assignment to MERS under one spelling, the next one from MERS under another
+    chain: list[Doc] = [
+        docs[0], ("a1", "ASSIGNMENT", "2018-01-05", None, {"assignor": "l", "assignee": "n2"}),
+        ("a2", "ASSIGNMENT", "2019-01-05", None, {"assignor": "n1", "assignee": "x"})]  # fmt: skip
+    assert _not_held(stack(tmp_path / "b", chain, [("a1", "m1", "assigns")])) == []
+
+
+def test_renewals_of_renewals_and_missing_dates(tmp_path: Path) -> None:
+    loan = ("m1", "MORTGAGE", "2012-01-05", 90000, LOAN)
+    days = {"j1": "2000-01-05", "j2": "2009-06-05", "j3": "2019-06-05"}
+    docs: list[Doc] = [(u, "JUDGMENT_LIEN", on, 5000, OWED) for u, on in days.items()]
+    refs = [("j2", "j1", "extends"), ("j3", "j2", "extends")]
+    stack(tmp_path / "a", [*docs, loan], refs)
+    con = _index(tmp_path / "a" / "lake", tmp_path / "x.duckdb")
+    got = _doubts(forensic.priority_stack(con, LOT, as_of=D("2025-01-05")))
+    assert not [x for x in got if "j1" in x[1]]
+    undated: Any = ("j1", "JUDGMENT_LIEN", None, 5000, OWED)
+    assert _doubts(stack(tmp_path / "b", [undated, loan])) == [("date_unknown", ["j1"])]

@@ -137,6 +137,15 @@ PENDING_RULE = (
     "and no release pointing at it was recorded on or before it (an event dated on the day "
     "itself has happened: the index has no time of day)"
 )
+ORDER_DOUBTS = {  # equity.forensic._order_doubts
+    "loan_not_held": "the lien order is not settled: these papers point to a loan that is not "
+                     "loaded, which may be open and ahead",
+    "judgment_lapsed": "the lien order is not settled: this judgment is past the state's lien "
+                       "term, with no renewal tied to it here",
+    "date_unknown": "can't tell whether this judgment lien lapsed: a recording date is missing",
+    "term_unknown": "can't tell whether these judgment liens lapsed: the state's lien term is "
+                    "not confirmed (config/sol.yaml)",
+}  # fmt: skip
 NOT_LOADED = (
     "registry-of-court deposits: no loaded source lists funds paid into a court registry",
     "surplus claims and their status (lake tables forced_sale and surplus_claim) are not in "
@@ -323,6 +332,11 @@ def report(
                     "indexed by name only, without a parcel id, is not tied to it)")  # fmt: skip
     if not state:
         gaps.append("the parcel's source has no state: judgments by name were not searched")
+    if (lost := stack.get("loans_not_held")) and not stack["lien_order"]["doubts"]:
+        gaps.append("these papers point to a loan that is not loaded, which may be open: "
+                    + ", ".join(x["ref"] for x in lost))  # fmt: skip
+    for x in (stack.get("lien_order") or {}).get("doubts") or []:
+        gaps.append(f"{ORDER_DOUBTS[x['why']]}: {', '.join(x['refs'])}")
     if stack.get("undated_left_out"):
         gaps.append(f"{stack['undated_left_out']} encumbrance(s) on the parcel have no recording "
                     "date loaded: left out of the stack on the date")  # fmt: skip
