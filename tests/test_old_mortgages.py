@@ -168,6 +168,8 @@ def _sale(index: Index, about: str, raw: str = "TRUSTEES REPORT OF SALE", who: s
         ("LT 28 PHASE I", "UNIT 28, PH I, TRUST BK 1502/101"),
         ("LTS 9 & 10 SEC 2", "LTS 8, 9 AND 10, TRUST BK 1502/101"),
         ("PCL CT 5.65 ACS TEST DISTRICT", "TRUST BK 1502/101"),  # described as the first loan is
+        ("LOT 7 COUNTYGREEN", "TH LT 7 COUNTY GREEN SUBD, TRUST BK 1502/101"),
+        ("LOT 7-C BLK 4 TEST HILL", "LT 7C, BLK 4, TRUST BK 1502/101"),
     ],
 )
 def test_a_sale_under_the_borrowers_earlier_loan_ends_the_later_one(
@@ -183,6 +185,56 @@ def test_a_sale_under_the_borrowers_earlier_loan_ends_the_later_one(
     assert rows["m"]["foreclosure_ref"] == "sale"
     assert (rows["first"]["status"], rows["first"]["why"]) == ("foreclosure", "cited")
     assert rows["before"]["status"] == "nothing_on_record"  # an earlier loan outlives the sale
+
+
+@pytest.mark.parametrize(
+    ("first", "later", "status"),
+    [
+        ("PT LOT 9 BLOCK 109 CITY 90000.00", "PT LOTS 8 & 9 BLOCK 88 CITY 100000.00", False),
+        ("LOT 6 TESTWOOD SUBDIVISION 50000.00", "LOT 6 MOCKINGBIRD PLACE 84000.00", False),
+        ("LOT 6-B TESTWOOD 50000.00", "LOT 6 TESTWOOD 84000.00", False),
+        ("16,800 SQ FT TEST CREEK 42900.00", "16800 SQ FT TEST CREEK 20000.00", True),
+        ("TESTWOOD TOWNHOUSES 46000.00", "TESTWOOD TOWNHOUSES 9000.00", True),
+        ("PARCEL 46000.00", "PARCEL 9000.00", False),  # says nothing of where it is
+    ],
+)
+def test_the_two_loans_are_on_one_piece_of_land(
+    books: Index, first: str, later: str, status: bool
+) -> None:
+    books.loan("first", ADA, on="2004-06-01", about=first, book="1402", page="101")
+    books.loan("m", ADA, about=later, book="1502", page="123", lender="TEST BANK 2")
+    _sale(books, "TRUST DEED BOOK 1402 PAGE 101")
+    rows, _ = books.search()
+    assert rows["m"]["why"] == ("earlier_loan" if status else None)
+
+
+@pytest.mark.parametrize("ranked_behind", [True, False])
+def test_a_lender_that_let_the_later_loan_go_first_loses_to_its_sale(
+    books: Index, ranked_behind: bool
+) -> None:
+    books.loan("m", ADA, on="2004-11-04", about="LOT 85 BLOCK 253", book="1972", page="613")
+    books.loan("new", ADA, on="2004-12-16", about="LOT 85 BLOCK 253", book="1980", page="231",
+               lender="TEST BANK 2")  # fmt: skip
+    if ranked_behind:
+        books.add("s", "SUBORDINATION", {"other": ADA}, on="2004-12-21",
+                  about="TRUST DEED BOOK 1972 PAGE 613")  # fmt: skip
+    _sale(books, "TRUST DEED BOOK 1980 PAGE 231")
+    status = ("foreclosure", "earlier_loan") if ranked_behind else ("nothing_on_record", None)
+    assert books.said() == status
+
+
+@pytest.mark.parametrize(
+    ("borrower", "other"),
+    [
+        ("TESTOWNER ADA BY ATTORNEY IN FACT", "TESTOTHER MAE ATTORNEY IN FACT"),
+        ("TEST HILL LLC BY MANAGING MEMBER", "TESTOTHER LLC BY MANAGING MEMBER"),
+        ("TESTOWNER ADA AKA DECEASED", "TESTOTHER MAE AKA DECEASED"),
+    ],
+)
+def test_a_title_is_no_part_of_a_name(books: Index, borrower: str, other: str) -> None:
+    books.loan("m", borrower)
+    books.add("r", "RELEASE", {"debtor": other, "creditor": "TEST BANK 9"}, on="2012-03-01")
+    assert books.said() == ("nothing_on_record", None)
 
 
 def test_the_earlier_loan_may_be_older_than_the_index(books: Index) -> None:
