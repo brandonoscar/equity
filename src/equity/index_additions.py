@@ -23,7 +23,10 @@ them all, and starts again with no additions.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import http.client
 import json
+import shutil
 import sys
 from collections.abc import Iterable, Mapping
 from datetime import UTC, datetime
@@ -42,6 +45,7 @@ MAX_FILES = 200_000
 # Tables whose rows several sources share, and what tells two rows apart. word_edits is worked
 # out from the word alone, so a word the index has brings nothing.
 SHARED = {"addresses": "address_id", "word_sounds": "word", "word_edits": "word"}
+IN_FLIGHT = 8  # downloads at once: the bucket is shared, and answers 429 and 500 when crowded
 BEFORE = "manifest.before.json"  # in an addition's folder: the shared manifest it was added to
 
 
@@ -134,9 +138,9 @@ def plan(source: Any, manifest: Mapping[str, Any], ids: Iterable[str]) -> list[d
     an older version of (longest unread first), with what reading each one takes. A source whose
     supplement tables are behind (a rule's table written again, or a table the shared export is
     too old to have, as the courts' endings) is changed too. Lists files; downloads none."""
-    from equity.search_index import LAKE_TABLES, SUPPLEMENTS, _supplement_versions, versions_stamp
+    from equity.search_index import SUPPLEMENTS, _supplement_versions, versions_stamp
 
-    read = {*LAKE_TABLES, *(lake for lake, _c, _f in SUPPLEMENTS.values())}
+    read = lake_tables()
     have, when = manifest.get("sources") or {}, manifest.get("indexed") or {}
     stamps = manifest.get("supplements") or {}
     lacks = {lake for t, (lake, _c, _f) in SUPPLEMENTS.items()
@@ -187,8 +191,71 @@ def report(todo: list[dict[str, Any]], unread: Iterable[str] = ()) -> str:
     return "\n".join(lines)
 
 
+def lake_tables() -> set[str]:
+    """The lake tables an index is read from."""
+    from equity.search_index import LAKE_TABLES, SUPPLEMENTS
+
+    return {*LAKE_TABLES, *(lake for lake, _c, _f in SUPPLEMENTS.values())}
+
+
+class Fetched:
+    """Stored sources whose files are downloaded before they are read, each with the store's
+    retries. Read over the network instead, one refused file of thousands ends the whole build.
+    The versions are storage's as of the listing. A download that stopped goes on where it was."""
+
+    def __init__(self, remote: Any, home: Path) -> None:
+        self.remote, self.home = remote, home
+        self._files: dict[tuple[str, str], list[str]] = {}
+        self._have: set[str] = set()
+        self._sizes: dict[tuple[str, str], dict[str, int]] = {}
+
+    def __getattr__(self, name: str) -> Any:  # version, counts, tables
+        return getattr(self.remote, name)
+
+    def fetch(self, ids: Iterable[str], in_flight: int = IN_FLIGHT, log: Any = print) -> None:
+        from equity.lake_sync import _same, download_all
+        from equity.search_index import LAKE_TABLES, RULE_TABLES
+
+        for sid in ids:
+            try:
+                jobs, files, sized = [], {}, {}
+                read = {*LAKE_TABLES, *RULE_TABLES, *self.remote.tables(sid)}
+                for table in sorted(lake_tables() & read):
+                    listed, _ = self.remote.store.list_files(f"{sid}/{table}/")
+                    sizes = {n: has for n, has in listed.items() if n.endswith(".parquet")}
+                    files[sid, table] = [str(self.home / sid / table / n) for n in sorted(sizes)]
+                    sized[sid, table] = {n: size for n, (size, _tag) in sizes.items()}
+                    for n, has in sizes.items():
+                        dest = self.home / sid / table / n
+                        if not (dest.exists() and _same(dest, dest.stat().st_size, has)):
+                            jobs.append((f"{sid}/{table}/{n}", dest))
+                download_all(self.remote.store, jobs, in_flight)
+            # after every retry; the other sources go on
+            except (OSError, http.client.HTTPException) as exc:
+                log(f"{sid}: not downloaded ({exc})")
+                continue
+            self._files |= files
+            self._sizes |= sized
+            self._have.add(sid)
+            log(f"downloaded {sid}: {len(jobs):,} files")
+
+    def stamp(self, source_id: str, table: str, name: str | None = None) -> str:
+        """RemoteSource.stamp of the files downloaded: one rewritten since is read next time."""
+        h = hashlib.sha256()
+        for n, size in sorted(self._sizes.get((source_id, table), {}).items()):
+            if name is None or n == name:
+                h.update(f"{n}:{size};".encode())
+        return h.hexdigest()[:12]
+
+    def sources(self, only: Iterable[str] | None = None) -> list[str]:
+        return sorted(self._have if only is None else self._have & set(only))
+
+    def files(self, source_id: str, table: str) -> list[str]:
+        return self._files.get((source_id, table), [])
+
+
 def build(source: Any, db: Path, todo: list[dict[str, Any]], workers: int = 6,
-          remote: bool = False, log: Any = print) -> dict[str, tuple[int, int]]:  # fmt: skip
+          log: Any = print) -> dict[str, tuple[int, int]]:  # fmt: skip
     """Read the planned sources into a new index at db. Returns the judgments in it and stored,
     per source. A source that was not read whole is left out, and said: one with under half its
     stored judgments, or without a table its build wrote (the courts' endings, say, without
@@ -205,11 +272,9 @@ def build(source: Any, db: Path, todo: list[dict[str, Any]], workers: int = 6,
         return {}
     con = search_index.connect(part)
     try:
-        if remote:  # the workers' own connections load what is installed here
-            con.execute("INSTALL httpfs; LOAD httpfs")
-        done = search_index.build(con, source, only=ids, workers=workers, remote=remote, log=log)
-        for _ in range(2):  # a source that could not be read just then is asked for once more
-            search_index.index_supplements(con, source, only=done, log=log)
+        done = search_index.build(con, source, only=ids, workers=workers, log=log,
+                                  scratch=db.parent / "work" / "extract")  # fmt: skip
+        search_index.index_supplements(con, source, only=done, log=log)
         runs = con.execute("SELECT source_id, counts FROM supplement_runs").fetchall()
         every = set(search_index.SUPPLEMENTS)
         whole = {s for s, c in runs if every <= set(json.loads(c).get("_versions", {}))}
@@ -335,7 +400,8 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI over t
         which.add_argument("--only", nargs="+", metavar="SOURCE")
         p.add_argument("--max-gb", type=float, default=MAX_GB)
         p.add_argument("--max-files", type=int, default=MAX_FILES)
-        p.add_argument("--workers", type=int, default=6)
+        p.add_argument("--workers", type=int, default=4)
+        p.add_argument("--in-flight", type=int, default=IN_FLIGHT, help="downloads at once")
     sub.add_parser("publish")
     sub.add_parser("undo")
     args = ap.parse_args(argv)
@@ -359,7 +425,12 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI over t
             print("\nLeft for the next run (over --max-files or --max-gb):\n" + report(left))
         if args.cmd == "plan":
             return 0
-        read = build(source, args.db, now, args.workers, remote=True)
+        args.db.unlink(missing_ok=True)  # a build that stops while downloading leaves none
+        home = args.db.parent / "work" / f"additions-{args.db.stem}"
+        local = Fetched(source, home)
+        local.fetch([r["source_id"] for r in now], args.in_flight)
+        read = build(local, args.db, now, args.workers)
+        shutil.rmtree(home, ignore_errors=True)
         for sid, (n, stored) in read.items():
             print(f"{sid}: {n:,} judgments, {stored:,} stored")
         for sid in sorted({r["source_id"] for r in now} - set(read)):
