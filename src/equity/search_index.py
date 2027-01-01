@@ -561,7 +561,7 @@ FROM (
 WITH covered AS (
     FROM v_mortgage_search
 ), mort AS (
-    SELECT x.parcel_uid, i.source_id, i.instrument_uid, i.amount, i.recorded_on
+    SELECT DISTINCT x.parcel_uid, i.source_id, i.instrument_uid, i.amount, i.recorded_on
     FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
     ANTI JOIN other_interest_lots o ON o.parcel_uid = x.parcel_uid
       AND o.source_id = x.source_id AND o.instrument_uid = x.instrument_uid

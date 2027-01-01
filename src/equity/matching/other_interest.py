@@ -12,7 +12,7 @@ A mortgage or deed of trust is taken for one of these only when the records show
   holders     a lot's holder is who its deeds and its owners of record name: the grantees of the
               last deed recorded by the mortgage's day, else the grantors of the first one after
               it. Mineral, royalty, lease and right-of-way deeds say nothing of who owns the
-              surface and are not read for this
+              surface: they only keep the loan counted on a lot where one names the borrower
   others      at least MIN_OTHERS lots' holders, counted by distinct first word, share no name
               with any of its borrowers
   trade       a borrower's name says energy, oil, gas, a pipeline, mining and the like (TRADE). That
@@ -51,19 +51,25 @@ MAX_OWN = 0.1
 # no two owners are told apart, or taken for one, by these
 COMMON = tuple(
     """ACQUISITION ADVISORS AKA AND APARTMENTS ASSETS ASSOC ASSOCIATES ASSOCIATION AUTHORITY BANK
-    BROS BUILDERS CAPITAL CITY COMPANY CONSTRUCTION CONTRACTING CORP CORPORATION COUNTY DBA
+    BROS BUILDERS CAPITAL CITY CO COMPANY CONSTRUCTION CONTRACTING CORP CORPORATION COUNTY DBA
     DEV DEVELOPERS DEVELOPMENT ENERGY ENTERPRISES ENTERS EQUITIES ESTATE ESTATES ETAL ETUX
     EXPLORATION FAMILY FARM FARMS FINANCIAL FIRST FOR FUND GAS GROUP HOLDING HOLDINGS HOME
     HOMES HOUSING INC INTERNATIONAL INVESTMENT INVESTMENTS INVESTORS LAND LIMITED LIVING LLC
-    LLP LTD MANAGEMENT MIDSTREAM NATIONAL NEW NORTH NORTHERN OIL PARTNERS PARTNERSHIP
+    LLP LP LTD MANAGEMENT MIDSTREAM NATIONAL NEW NORTH NORTHERN OIL PARTNERS PARTNERSHIP
     PENNSYLVANIA PIPELINE PRODUCTION PROP PROPERTIES PROPERTY REAL REALTY RENTALS RES
     RESOURCES REVOCABLE SERVICES SERVS SOUTH STATE THE TOWNSHIP TRS TRUST TRUSTEE USA VENTURES
     WEST""".split()  # noqa: SIM905
 )
 
 NOT_SURFACE = r"MINERAL|ROYALT|\bOIL\b|\bGAS\b|\bO ?& ?G\b|\bLEASE|RIGHT.OF.WAY"
-TRADE = (r"ENERGY|PETROL|PIPE ?LINE|MIDSTREAM|UPSTREAM|GATHERING|MINERAL|ROYALT|DRILLING|MINING"
-         r"|EXPLORATION|TRANSMISSION|\bOIL\b|\bGAS\b|\bCOAL\b")  # fmt: skip
+SURE = (r"ENERGY|PIPE ?LINE|MIDSTREAM|UPSTREAM|\bPETROLEUM\b|\bDRILLING\b|\bEXPLORATION\b"
+        r"|\bGAS TRANSMISSION\b")  # fmt: skip
+# these can be a place's name too, so they say nothing beside a word for homes, a place, a church
+TRADE = (r"\bGATHERING\b|\bMINERALS?\b|\bROYALT(Y|IES)\b|\bMINING\b|\bTRANSMISSION\b"
+         r"|\bOIL\b|\bGAS\b|\bCOAL\b")  # fmt: skip
+NOT_TRADE = (r"\b(HOMES?|HOUSING|APARTMENTS?|APTS?|RENTALS?|VILLAGE|ESTATES?|REALTY|PROPERT(Y|IES)"
+             r"|BUILDERS?|CONDOMINIUMS?|TOWNHOMES?|CHURCH|MINISTR(Y|IES)|SPRINGS?|CREEK|RUN|RIDGE"
+             r"|HILLS?|VALLEY|PARK|LODGE|INN|HOTELS?|STORAGE)\b")  # fmt: skip
 # said of a company only on this many lots or more: others use the word too
 TRADE_MANY, MANY_LOTS = r"\bRESOURCES\b", 100
 
@@ -115,18 +121,22 @@ SELECT source_id, instrument_uid, list_distinct(flatten(list(oi_party.ws))) AS w
 FROM oi_party JOIN oi_loan USING (source_id, instrument_uid)
 WHERE role IN ('borrower', 'grantor') GROUP BY ALL
 HAVING bool_and(coalesce(len(oi_party.ws), 0) > 0)
-   AND bool_or(regexp_matches(raw, '{TRADE}')
+   AND bool_or((regexp_matches(raw, '{TRADE}') AND NOT regexp_matches(raw, '{NOT_TRADE}'))
+               OR regexp_matches(raw, '{SURE}')
                OR (lots >= {MANY_LOTS} AND regexp_matches(raw, '{TRADE_MANY}')));
 CREATE OR REPLACE TEMP TABLE oi_name AS
-SELECT DISTINCT d.parcel_uid, p.ws FROM oi_doc d JOIN oi_party p USING (source_id, instrument_uid)
+SELECT DISTINCT d.parcel_uid, p.ws, d.surface
+FROM oi_doc d JOIN oi_party p USING (source_id, instrument_uid)
 WHERE len(p.ws) > 0
   AND CASE WHEN d.deed THEN p.role IN ('grantee', 'grantor') ELSE p.role = 'borrower' END
 UNION
-SELECT o.parcel_uid, {WORDS}
+SELECT o.parcel_uid, {WORDS}, true
 FROM owners o JOIN oi_at USING (parcel_uid) JOIN names n USING (source_id, party_id)
 WHERE len({WORDS}) > 0;
 CREATE OR REPLACE TEMP TABLE oi_named AS
-SELECT parcel_uid, list_distinct(flatten(list(ws))) AS ws FROM oi_name GROUP BY parcel_uid;
+SELECT parcel_uid, list_distinct(flatten(list(ws))) AS ws,
+       list_distinct(flatten(list(ws) FILTER (WHERE surface))) AS surface
+FROM oi_name GROUP BY parcel_uid;
 -- who held each lot on the mortgage's day, by its deeds
 CREATE OR REPLACE TEMP TABLE oi_holder AS
 WITH near AS (
@@ -144,7 +154,9 @@ FROM near n JOIN oi_party p ON p.source_id = n.d_source AND p.instrument_uid = n
 GROUP BY ALL;
 CREATE OR REPLACE TEMP TABLE oi_seen AS
 SELECT l.source_id, l.instrument_uid, l.parcel_uid, h.first_word,
-       n.ws IS NOT NULL AS known, coalesce(list_has_any(n.ws, b.ws), false) AS own
+       n.surface IS NOT NULL AS known,
+       coalesce(list_has_any(n.surface, b.ws), false) AS own_surface,
+       coalesce(list_has_any(n.ws, b.ws), false) AS own
 FROM oi_lot l LEFT JOIN oi_named n USING (parcel_uid)
 JOIN oi_borrower b USING (source_id, instrument_uid)
 LEFT JOIN oi_holder h USING (source_id, instrument_uid, parcel_uid);
@@ -152,7 +164,8 @@ DELETE FROM other_interest_lots;
 INSERT INTO other_interest_lots
 WITH found AS (
     SELECT source_id, instrument_uid,
-           count(*) FILTER (WHERE known) AS lots_known, count(*) FILTER (WHERE own) AS lots_own,
+           count(*) FILTER (WHERE known) AS lots_known,
+           count(*) FILTER (WHERE own_surface) AS lots_own,
            count(DISTINCT first_word) FILTER (WHERE NOT own) AS others
     FROM oi_seen GROUP BY source_id, instrument_uid
     HAVING others >= {MIN_OTHERS} AND lots_own <= {MAX_OWN} * lots_known)

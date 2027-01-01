@@ -11,7 +11,7 @@ hundreds of millions. Pipeline and utility easements read the same way.
 - the deeds around its date put at least 10 of them with different owners, none sharing a name with
   a borrower;
 - a borrower's name says energy, oil, gas, a pipeline, mining or the like ("resources" only on 100
-  lots or more). Without that, a parent company borrowing on lots its subsidiaries hold, or a
+  lots or more; "coal", "gas" and the like not beside a word such as homes, creek or church). Without that, a parent company borrowing on lots its subsidiaries hold, or a
   landlord whose purchase deeds aren't loaded, would look the same;
 - its borrowers are named in a deed of, or as owner of, at most 1 in 10 of the lots with a known
   owner. So a developer's or landlord's loan on its own lots stays counted.

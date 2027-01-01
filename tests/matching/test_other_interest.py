@@ -105,6 +105,8 @@ CASES: dict[str, Callable[[Path], duckdb.DuckDBPyConnection]] = {
     # a company that says nothing of energy, whatever the lots' owners: its purchase deeds may
     # not be loaded, or its subsidiaries hold the lots
     "trade": lambda tmp: index(tmp, "TESTRENT HOLDCO LLC"),
+    "place": lambda tmp: index(tmp, "COAL CREEK HOMES LLC"),
+    "street": lambda tmp: index(tmp, "ROYALTON APARTMENTS LLC"),
     "own_lots": lambda tmp: index(tmp, own=dict.fromkeys(range(N), GAS)),
     # sold on later: the deeds after the loan name it as the seller
     "deed_after": lambda tmp: index(tmp, bought_on="2021-01-05",
@@ -124,7 +126,7 @@ def test_when_the_records_do_not_show_it(tmp_path: Path, case: str) -> None:
 
 
 def test_lots_the_company_bought_are_its_own_however_the_deed_prints_it(tmp_path: Path) -> None:
-    con = index(tmp_path, "A F E OIL LLC")
+    con = index(tmp_path, "A F E OIL CO")
     assert other_interest.build(con) == N
     con.execute("BEGIN")
     con.execute("INSERT INTO instrument_parties VALUES (?, 'big', 'unnamed', 'borrower')", [OR])
@@ -133,6 +135,18 @@ def test_lots_the_company_bought_are_its_own_however_the_deed_prints_it(tmp_path
     con.execute("DELETE FROM instrument_parties WHERE party_id = 'unnamed'")
     bought(con, "AFE, INC.", "DEED WITH EASEMENTS", "2018-01-09")  # days after the loan
     assert other_interest.build(con) == 0
+
+
+def test_a_mineral_deed_names_no_owner_and_keeps_a_lot_of_its_buyer(tmp_path: Path) -> None:
+    con = index(tmp_path)
+    con.execute("UPDATE instruments SET doc_type_raw = 'MINERAL DEED' "
+                "WHERE instrument_uid IN ('d7', 'd9', 'd11')")  # fmt: skip
+    con.execute("UPDATE instrument_parties SET party_id = (SELECT party_id FROM "
+                "instrument_parties WHERE instrument_uid = 'big' AND role = 'borrower') "
+                "WHERE instrument_uid IN ('d7', 'd11') AND role = 'grantee'")  # fmt: skip
+    assert other_interest.build(con) == N - 2  # 7 and 11: may be its own, and still counted
+    assert con.execute("SELECT parcel_uid FROM other_interest_lots "
+                       "WHERE NOT holder_known").fetchall() == [(lot(9),)]  # fmt: skip
 
 
 def test_the_leads_judgments_and_stack_agree(tmp_path: Path) -> None:
@@ -192,6 +206,8 @@ def test_a_lot_no_paper_names_an_owner_of_reads_unknown(tmp_path: Path) -> None:
     assert v["value_less_open_mortgages"] is None
     # a mortgage on many lots is one mortgage on each, and once it is paid nothing is unknown
     one = "SELECT mortgages, open_mortgages FROM v_parcel_equity WHERE parcel_uid = ?"
+    con.execute("INSERT INTO instrument_parcels (source_id, instrument_uid, parcel_uid, method) "
+                "VALUES (?, 'big', ?, 'again')", [OR, lot(5)])  # fmt: skip
     assert con.execute(one, [lot(5)]).fetchall() == [(1, 1)]
     con.execute("INSERT INTO instruments (source_id, instrument_uid, doc_type, recorded_on) "
                 "VALUES (?, 'r1', 'RELEASE', '2020-01-01')", [OR])  # fmt: skip
