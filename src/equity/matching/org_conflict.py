@@ -388,6 +388,14 @@ def _matched_names(
     return agree[0] if agree else (a_raw, b_raw)
 
 
+def pair_forms_conflict(
+    a_raw: str, b_raw: str, conversions: frozenset[tuple[str, frozenset[str]]] = frozenset()
+) -> bool:
+    """forms_conflict read on the two names that agreed (the alias whose org_name is the other
+    side's), as org_pair_check reads it: what the matcher's company rules use."""
+    return forms_conflict(*_matched_names(a_raw or "", b_raw or "", conversions), conversions)
+
+
 @dataclass(frozen=True)
 class OrgCheck:
     decision: str  # the decision the pair may keep: the rule's own, or 'review'

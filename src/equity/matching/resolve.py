@@ -1826,6 +1826,52 @@ EVIDENCE_KIND = {
 }  # fmt: skip
 
 
+# Company rules compare org_name, the name without its legal form, so SMITH INC meets
+# SMITH LLC. Two forms of different kinds are two registrations: 99.0% of the time in the New
+# York registry (docs/org_conflict.md), and 3 of 3 such review matches in the 2026-12-28 hand
+# check. Such a pair keeps an auto rule only as review, and a rule that is review already (the
+# name and a ZIP, county or town; no address in common) does not match it at all.
+ORG_REVIEW_RULES = tuple(r for r, d, _ in RULES if r.startswith("org_") and d == "review")
+ORG_FORMS_SQL = """
+SELECT DISTINCT d.raw_name, o.raw_name
+FROM candidates c
+JOIN debtors d ON d.party_id = c.debtor_party_id AND d.instrument_uid = c.instrument_uid
+JOIN owners o ON o.party_id = c.owner_party_id AND o.parcel_uid = c.parcel_uid
+WHERE starts_with(c.rule_id, 'org_') AND d.party_kind = 'org' AND o.party_kind = 'org'
+  AND d.raw_name IS NOT NULL AND o.raw_name IS NOT NULL
+"""
+
+
+def org_forms(con: duckdb.DuckDBPyConnection) -> None:
+    """org_forms (debtor_party_id, instrument_uid, owner_party_id, parcel_uid): the pairs a
+    company rule links whose names print legal forms of two kinds (org_conflict.forms_conflict,
+    read on the alias that agreed). Their review-rule candidates are dropped here; the decide
+    step sends their auto ones to review, after the step that raises corroborated pairs."""
+    from equity.matching.org_conflict import pair_forms_conflict
+
+    rows = con.execute(ORG_FORMS_SQL).fetchall()
+    conflicts = [(a, b) for a, b in rows if pair_forms_conflict(a, b)]
+    con.execute("CREATE OR REPLACE TEMP TABLE org_form_names (d VARCHAR, o VARCHAR)")
+    if conflicts:
+        con.executemany("INSERT INTO org_form_names VALUES (?, ?)", conflicts)
+    review = ", ".join(f"'{r}'" for r in ORG_REVIEW_RULES)
+    con.execute(f"""
+        CREATE OR REPLACE TEMP TABLE org_forms AS
+        SELECT DISTINCT c.debtor_party_id, c.instrument_uid, c.owner_party_id, c.parcel_uid
+        FROM candidates c
+        JOIN debtors d ON d.party_id = c.debtor_party_id AND d.instrument_uid = c.instrument_uid
+        JOIN owners o ON o.party_id = c.owner_party_id AND o.parcel_uid = c.parcel_uid
+        JOIN org_form_names f ON f.d = d.raw_name AND f.o = o.raw_name
+        WHERE starts_with(c.rule_id, 'org_') AND d.party_kind = 'org' AND o.party_kind = 'org';
+        DELETE FROM candidates c USING org_forms f
+        WHERE c.rule_id IN ({review}) AND f.debtor_party_id = c.debtor_party_id
+          AND f.instrument_uid = c.instrument_uid
+          AND f.owner_party_id IS NOT DISTINCT FROM c.owner_party_id
+          AND f.parcel_uid = c.parcel_uid;
+        DROP TABLE org_form_names;
+    """)  # noqa: S608 - the rule ids are constants
+
+
 def _table_exists(con: duckdb.DuckDBPyConnection, name: str) -> bool:
     row = con.execute(
         "SELECT count(*) FROM information_schema.tables WHERE table_name = ?", [name]
@@ -1875,6 +1921,8 @@ def match(
     # Read only by the rules above: a big state's would sit in temp space to the end of the run.
     drop_tables(con, "nameless_lots", "nameless_one", "org_mail", "addr_hist", "addr_history",
                 "linked_lot", "deed_grantee")  # fmt: skip
+    with step(con, "org_forms"):
+        org_forms(con)
     ranks = " ".join(f"WHEN '{r}' THEN {n}" for r, _, n in RULES)
     tenancy = tenancy_sql("raw_name")
     decisions = " ".join(f"WHEN '{r}' THEN '{d}'" for r, d, _ in RULES)
@@ -1994,6 +2042,16 @@ def match(
         -- Last, so no evidence lifts them: debts of a list that never says which were paid.
         UPDATE matches SET decision = 'review', corroborated_by = NULL
         WHERE debtor_party_id IN ({review_only_debtors()});
+        -- Company names whose legal forms are of two kinds (org_forms): two registrations, so
+        -- no evidence lifts a company rule's match of them above review.
+        UPDATE matches SET decision = 'review', corroborated_by = NULL
+        FROM org_forms f
+        WHERE f.debtor_party_id = matches.debtor_party_id
+          AND f.instrument_uid = matches.instrument_uid
+          AND f.owner_party_id IS NOT DISTINCT FROM matches.owner_party_id
+          AND f.parcel_uid = matches.parcel_uid AND starts_with(matches.rule_id, 'org_')
+          AND matches.decision = 'auto';
+        DROP TABLE org_forms;
         -- The latest year that gives a value; in that year an appraisal before an assessment
         -- (an assessment can be a fraction of value), a value above 0 before a 0 (a row of
         -- land value only), then the lower of two (never overstated).
