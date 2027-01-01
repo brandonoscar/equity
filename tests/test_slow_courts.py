@@ -10,9 +10,12 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pytest
+import yaml
 
 from equity import extend, refresh
+from equity.config import CONFIG_DIR
 from equity.lake_sync import pull_state, push
+from equity.paused import paused
 
 from .test_extend import RULE as ADD_DAYS
 from .test_extend import SRC, County, Site, day
@@ -157,7 +160,8 @@ def test_sources_that_gain_days_do_not_take_the_places_of_the_lists(
     monkeypatch.setattr(refresh, "registered", lambda: courts + lists)
     refresh.main(["--lake", str(tmp_path), "due", "--mode", "rebuild", "--limit", "6"])
     due = capsys.readouterr().out.split()
-    assert sum(s in lists for s in due) == 6 and sum(s in courts for s in due) == 14
+    assert sum(s in lists for s in due) == 6
+    assert sum(s in courts for s in due) == refresh.places()
 
 
 def test_a_court_with_days_left_gives_the_lists_the_first_places(tmp_path: Path) -> None:
@@ -167,6 +171,57 @@ def test_a_court_with_days_left_gives_the_lists_the_first_places(tmp_path: Path)
         (tmp_path / sid / refresh.REFRESHED).write_text(json.dumps(rec))
     first, retry = refresh.lanes(tmp_path, ["aa.behind.court", "aa.done.court", "aa.new.list"])
     assert (first, retry) == (["aa.done.court", "aa.new.list"], ["aa.behind.court"])
+
+
+def _first(config: Path, **ext: object) -> Path:
+    """A refresh.yaml that adds days, with these changes to what main has."""
+    raw = yaml.safe_load((CONFIG_DIR / "refresh.yaml").read_text())
+    raw[extend.MODE] = {k: v for k, v in raw[extend.MODE].items() if k is not True} | ext
+    (config / "refresh.yaml").write_text(yaml.safe_dump(raw))
+    return config
+
+
+STARTS = ["pa.dauphin.recorder_index", "pa.butler.recorder_index"]
+FIRST = {"per_run": 1, "sources": STARTS}
+
+
+def test_switched_on_for_the_first_counties_it_leaves_every_other_index_alone(
+    tmp_path: Path,
+) -> None:
+    config = _first(tmp_path, on=True, first=FIRST)
+    rules = refresh.rules(config)
+    added = {s for s in refresh.registered()
+             if (r := refresh.rule_for(s, rules)) and r.mode == extend.MODE}  # fmt: skip
+    assert added == set(STARTS) and refresh.places(config) == 1
+    assert refresh.rule_for("pa.chester.recorder_index", rules) is None
+    # By hand, any index can still be tried.
+    by_hand = refresh.rule_for("pa.chester.recorder_index", refresh.rules(config, trial=True))
+    assert by_hand is not None and by_hand.mode == extend.MODE
+    # An empty list means all of them.
+    config = _first(tmp_path, on=True, first={"per_run": 1, "sources": []}, per_run=14)
+    every = refresh.rule_for("pa.chester.recorder_index", refresh.rules(config))
+    assert every is not None and every.mode == extend.MODE and refresh.places(config) == 14
+    # As it is written by hand: a bare `on`, which YAML reads as true.
+    path = tmp_path / "refresh.yaml"
+    path.write_text(path.read_text().replace("'on': true", "on: true"))
+    assert True in refresh._load("refresh.yaml", tmp_path)[extend.MODE]
+    assert refresh.rule_for("pa.chester.recorder_index", refresh.rules(tmp_path)) is not None
+    # Off is off, whatever is listed; and a name it does not cover is a mistake, not a no-op.
+    off = refresh.rules(_first(tmp_path, on=False, first=FIRST))
+    assert refresh.rule_for("pa.dauphin.recorder_index", off) is None
+    wrong = {"per_run": 1, "sources": ["pa.dauphin.parcels"]}
+    with pytest.raises(ValueError, match=r"pa\.dauphin\.parcels"):
+        refresh.rules(_first(tmp_path, on=True, first=wrong))
+
+
+def test_the_first_counties_are_registered_covered_and_read_once_a_week(tmp_path: Path) -> None:
+    first = refresh._load("refresh.yaml")[extend.MODE]["first"]
+    ids, rules = first["sources"], refresh.rules(_first(tmp_path, on=True))
+    assert len(ids) == len(set(ids)) and set(ids) <= set(refresh.registered())
+    assert not set(ids) & (refresh.held() | set(paused()))
+    for sid in ids:
+        assert (r := refresh.rule_for(sid, rules)) is not None and r.mode == extend.MODE, sid
+    assert refresh.places() * 4 * 7 >= len(ids)
 
 
 def test_a_week_of_runs_reaches_every_index() -> None:
