@@ -118,4 +118,5 @@ def test_org_forms_loads_many_conflicts_quickly() -> None:
     org_forms(con)
     took = time.perf_counter() - start
     assert con.execute("SELECT count(*) FROM org_forms").fetchone() == (n,)
-    assert took < 3.0, f"org_forms took {took:.1f} s for {n} conflicting pairs"
+    # Loaded through a CSV: about 1 s here; the row-by-row insert took 9 s. Room for slow CI.
+    assert took < 6.0, f"org_forms took {took:.1f} s for {n} conflicting pairs"

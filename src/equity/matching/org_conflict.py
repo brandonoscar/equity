@@ -310,9 +310,11 @@ _BANK_FORM = re.compile(r"\b(NA|N A|FSB|F S B|NATIONAL ASSOCIATION|OF)\b")
 # In care of: C/O, C/0, C O, %
 _CARE_OF = re.compile(r"\bC\s*/\s*[O0]\b.*$|\bC O (?=[A-Z]).*$|%.*$")
 # An alias: DBA, D/B/A, AKA, FKA, T/A and the words, with or without a colon after.
+# The matcher's own markers (resolve.ALIAS_MARK): NKA and TRADING AS too, read with the
+# periods dropped (A.K.A. is AKA).
 _ALIAS = re.compile(
-    r"\s+\b(?:D\s*/?\s*B\s*/?\s*A|A\s*/?\s*K\s*/?\s*A|F\s*/?\s*K\s*/?\s*A|"
-    r"T\s*/\s*A|DOING BUSINESS AS|ALSO KNOWN AS|FORMERLY KNOWN AS)\b(?:\s*:\s*|\s+)"
+    r"\s+\b(?:D\s*/?\s*B\s*/?\s*A|[AFN]\s*/?\s*K\s*/?\s*A|"
+    r"T\s*/\s*A|DOING BUSINESS AS|(?:ALSO|FORMERLY|NOW) KNOWN AS|TRADING AS)\b(?:\s*:\s*|\s+)"
 )
 
 
@@ -372,8 +374,9 @@ def _matched_names(
     other side's. Of aliases that agree, one that agrees in form too is read first (ZORVAN
     HERON INC AKA ZORVAN HERON LLC against ZORVAN HERON LLC is the LLC). A string is kept
     whole when no alias of it agrees."""
-    a_parts = [p.strip() for p in _ALIAS.split(a_raw.upper()) if p.strip()] or [a_raw]
-    b_parts = [p.strip() for p in _ALIAS.split(b_raw.upper()) if p.strip()] or [b_raw]
+    a_parts = [p.strip() for p in _ALIAS.split(a_raw.upper().replace(".", "")) if p.strip()]
+    b_parts = [p.strip() for p in _ALIAS.split(b_raw.upper().replace(".", "")) if p.strip()]
+    a_parts, b_parts = a_parts or [a_raw], b_parts or [b_raw]
     if len(a_parts) == len(b_parts) == 1:
         return a_raw, b_raw
     agree = [
