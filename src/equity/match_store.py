@@ -17,7 +17,8 @@ one is not finished.
 - Cost: every byte Supabase sends is counted, retries and listings included, and the count is kept
   in the bucket (SPENT), so a copy continued on another machine goes on with it. A request that
   would pass --cap-usd is not made: the copy stops (exit 3).
-- Stopping: run it again. A source whose stored files have not changed is not read twice.
+- Stopping: run it again. A source whose stored files have not changed is not read twice, nor is
+  a finished big table of one that was under way (partial/<source>.json).
 - Rows: each table's packs must have the rows, and the values, of the files they replace, and the
   bucket must hold the bytes sent, before the source counts as copied.
 - Privacy: Social Security numbers and birth dates are cut from the text copied
@@ -61,16 +62,20 @@ USD_PER_GB = 0.09  # Supabase's price for a downloaded GB (10^9 bytes)
 CAP_USD = 19.0
 WHOLE_BYTES = 200_000  # a smaller file is read whole: one request instead of three
 TAIL_BYTES = 65_536  # the first read of a bigger file: its footer, and usually all of it
-GAP_BYTES = 16_384  # unread bytes between two columns that are cheaper read than skipped
+GAP_BYTES = 49_152  # unread bytes between two columns that are cheaper read than skipped
 BATCH_FILES = 1_000
 BATCH_BYTES = 300_000_000  # of stored files in one pack, so a pack stays under R2's 300 MB
-SOURCES_AT_ONCE = 8
-FILES_AT_ONCE = 24  # requests in flight; 64 made the shared bucket answer 500
+SOURCES_AT_ONCE = 12
+# Requests in flight: what the weekly match uses. 64, each on a new connection, made the shared
+# bucket answer 500 once.
+FILES_AT_ONCE = 48
+NOTE_FILES, NOTE_BYTES = 500, 50_000_000  # a table this big is not read again after a stop
 PACKS_AT_ONCE = 3
 MEMORY = "2GB"
 R2_SECONDS = 0.26  # between two requests to R2's REST API, which takes 1,200 in 5 minutes
 LAKE = "lake/"
 MANIFEST = "manifest/"
+PARTIAL = "partial/"  # the finished big tables of a source still being copied
 SPENT = "spent.json"
 
 # Every column a match run reads, by table (tests/test_match_store.py compares this with the
@@ -410,6 +415,7 @@ class Copier:
     bucket: Bucket
     work: Path
     log: Callable[[str], None] = print
+    partial: frozenset[str] = frozenset()  # the notes of sources an earlier run was copying
     _files: ThreadPoolExecutor = field(default_factory=lambda: ThreadPoolExecutor(FILES_AT_ONCE))
     _packing: threading.Semaphore = field(
         default_factory=lambda: threading.Semaphore(PACKS_AT_ONCE)
@@ -445,11 +451,25 @@ class Copier:
             return stored
         sent: dict[str, tuple[int, str]] = {}
         made: dict[str, Any] = {}
+        note = f"{PARTIAL}{source}.json"
+        before = json.loads(self.bucket.download(note)) if note in self.partial else {}
+        under_way: dict[str, Any] = {}
         work = self.work / source
         shutil.rmtree(work, ignore_errors=True)
         try:
             for table, listing in tables.items():
-                made[table] = self._table(source, table, listing, work / table, sent)
+                key = [_digest(COLUMNS), files[table]]
+                here: dict[str, tuple[int, str]] = {}
+                if (old := before.get(table)) and old["key"] == key:
+                    made[table] = old["made"]
+                    here = {k: (int(n), str(md5)) for k, (n, md5) in old["sent"].items()}
+                else:
+                    made[table] = self._table(source, table, listing, work / table, here)
+                sent |= here
+                if len(listing) >= NOTE_FILES or sum(n for n, _ in listing.values()) >= NOTE_BYTES:
+                    under_way[table] = {"key": key, "made": made[table], "sent": here}
+                    if key != (before.get(table) or {}).get("key"):
+                        self.bucket.upload(note, json.dumps(under_way).encode())
             counts = None
             if BUNDLE in top:
                 bundle = json.loads(self.lake.get(f"{source}/{BUNDLE}", *top[BUNDLE]))
@@ -459,9 +479,9 @@ class Copier:
         finally:
             shutil.rmtree(work, ignore_errors=True)
         held = self.bucket.list_all(f"{LAKE}{source}/")
-        for key, (size, md5) in sent.items():
-            if held.get(key) != (size, md5):
-                raise RuntimeError(f"{key}: the bucket holds {held.get(key)}, sent {(size, md5)}")
+        for name, (size, md5) in sent.items():
+            if held.get(name) != (size, md5):
+                raise RuntimeError(f"{name}: the bucket holds {held.get(name)}, sent {(size, md5)}")
         manifest = {"source": source, "columns": _digest(COLUMNS), "state": state, "files": files,
                     "tables": made, "objects": {k: list(v) for k, v in sent.items()},
                     "counts": json.loads(counts) if counts else None}  # fmt: skip
@@ -485,6 +505,7 @@ class Copier:
             try:
                 for job in jobs:
                     job.result()
+                    self.save_spent()
             finally:
                 for job in jobs:
                     job.cancel()
@@ -510,6 +531,7 @@ class Copier:
         """Copy every source. Returns {source: why} for those not copied. Raises OverCapError,
         once what was in flight has ended, when the next download could pass the cap."""
         names = self.bucket.list_all(MANIFEST)
+        self.partial = frozenset(self.bucket.list_all(PARTIAL))
         failed: dict[str, str] = {}
         over: list[OverCapError] = []
         done = [0]

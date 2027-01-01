@@ -199,6 +199,36 @@ def test_a_second_run_downloads_no_file_again_and_a_changed_source_is_copied_aga
     assert json.loads(bucket.held["manifest/xx.small.json"])["tables"]["party"]["rows"] == 35
 
 
+def test_a_stopped_source_does_not_read_its_finished_big_tables_again(
+    make: Make, lake: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(ms, "NOTE_FILES", 3)
+    _parquet(lake / "xx.small/title_vesting/00000.parquet", "SELECT 'x' AS parcel_uid")
+    copier, _, bucket = make()
+    whole = ms.Copier._table
+
+    def stops(self: ms.Copier, source: str, table: str, *rest: Any) -> dict[str, Any]:
+        if table == "title_vesting":
+            raise RuntimeError("stopped here")
+        return whole(self, source, table, *rest)
+
+    with monkeypatch.context() as mp:
+        mp.setattr(ms.Copier, "_table", stops)
+        assert "stopped here" in copier.run(["xx.small"])["xx.small"]
+    again, store, _ = make(bucket=bucket)
+    assert again.run(["xx.small"]) == {}
+    assert [k for k, _ in store.gets if "/party/" in k] == []
+    found = ms.check(bucket, ["xx.small"])
+    assert found["rows"] == {"party": {"source": 30, "copy": 30},
+                             "title_vesting": {"source": 1, "copy": 1}}  # fmt: skip
+    assert found["broken"] == []
+    # the same note is not trusted once the table's stored files have changed
+    _parquet(lake / "xx.small/party/00003.parquet", PARTIES.format(30, 35))
+    more, store, _ = make(bucket=bucket)
+    assert more.run(["xx.small"]) == {}
+    assert ms.check(bucket, ["xx.small"])["rows"]["party"]["copy"] == 35
+
+
 def test_another_list_of_columns_copies_the_source_again(
     make: Make, monkeypatch: pytest.MonkeyPatch
 ) -> None:
