@@ -673,7 +673,8 @@ class Site:
             self._free.put(c)
         # Its workers take questions in the order they came, so none is passed over.
         self._pool = ThreadPoolExecutor(len(cons))
-        list(self._pool.map(sp.ready, cons))
+        for c in cons:  # one at a time: together they want several times the memory
+            sp.ready(c)
 
     def ask(self, find: Callable[..., T], *args: Any) -> T:
         """`find(con, *args)` on the next free reader."""

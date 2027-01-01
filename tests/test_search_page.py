@@ -6,6 +6,7 @@ from __future__ import annotations
 import io
 import json
 from collections.abc import Iterator
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -741,6 +742,18 @@ def test_a_private_case_finds_nobody_even_by_its_list_of_debtors(
     assert sp.find(silent, name)["parties"]["total"] == 0
 
 
+@pytest.mark.parametrize(("kind", "private"), [
+    ("Medical", True), ("COMPLAINT CONTRACT OTHER NURSING HOME PAYMENT", True),
+    ("Domestic Relations Support", True), ("Juvenile Probation Judgment", True),
+    ("FAM-CUSTODY", True), ("FAM-DIV/PFA", True), ("Domestic Violence: Short-Term", True),
+    ("PROFESSIONAL LIABILITY - MEDICAL", False), ("Medical Malpractice", False),
+    ("Domesticated Judgment", False), ("Domestic Judgment", False), ("Municipal Lien", False),
+    ("Debt Collection: Credit Card", False), ("Contract: Employment Dispute", False),
+])  # fmt: skip
+def test_which_kinds_of_case_are_private(kind: str, private: bool) -> None:
+    assert bool(sp._PRIVATE_SUIT.search(kind)) is private
+
+
 def test_courts_that_name_no_county_are_still_counted(silent: duckdb.DuckDBPyConnection) -> None:
     cover = sp.coverage(silent, {})
     assert cover["unplaced"] == 8 and not any(c["judgments"] for c in cover["counties"])
@@ -787,6 +800,11 @@ def test_a_long_list_is_cut_and_says_so(site: web.Site, monkeypatch: pytest.Monk
     assert "properties only" not in _ok(site, who)
     monkeypatch.setattr(sp, "MAX_TIED", 1)
     assert "Read from the first 1 properties only." in _ok(site, who)
+
+
+def test_a_date_after_today_is_said_to_be_one() -> None:
+    assert "a slip in the source" in sp.printed_date(date(5022, 5, 9))
+    assert sp.printed_date(date(2026, 5, 9)) == "2026-05-09"
 
 
 def test_linked_names_say_when_the_cases_were_cut(

@@ -13,7 +13,7 @@ from __future__ import annotations
 import re
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
-from datetime import date
+from datetime import UTC, date, datetime
 from typing import Any
 
 import duckdb
@@ -77,6 +77,8 @@ def printed_date(on: date | None) -> str:
     stored under that day, so it is shown as the year."""
     if on is None:
         return "no date"
+    if on > datetime.now(UTC).date():
+        return f"{on.isoformat()} (still to come, or a slip in the source)"
     return str(on.year) if (on.month, on.day) == (1, 1) else on.isoformat()
 
 
@@ -97,11 +99,13 @@ def kind_of(q: str) -> str:
 
 
 # Printed types the shared rule misses (RELEASE OF JUD CHILD ADV, AFFIDAVIT OF SUPPORT).
-# and the kinds a court files such cases under. Malpractice is a claim against a doctor.
-_PRIVATE_SUIT = re.compile(
-    r"\b(SUPPORT|UIFSA|URESA|PATERNITY|ALIMONY|MEDICAL|HOSPITAL|HEALTH ?CARE)\b(?!.*MALPRACTICE)",
-    re.IGNORECASE)  # fmt: skip
 _SUPPORT = re.compile(r"CHI?LD ?(?:SUP|ADV|S\b)|\bAFFIDAVIT OF SUPPORT\b", re.IGNORECASE)
+# The kinds a court files such cases under, and cases about a child or a protective order.
+# Malpractice is a claim against a doctor, not a bill.
+_PRIVATE_SUIT = re.compile(
+    r"^(?!.*(?:MALPRACTICE|PROFESSIONAL LIABILITY)).*\b(SUPPORT|UIFSA|URESA|PATERNITY|ALIMONY|"
+    r"MEDICAL|HOSPITAL|HEALTH ?CARE|NURSING|JUVENILE|CUSTODY|PFA|PROTECTION FROM ABUSE|"
+    r"DOMESTIC (RELATIONS|VIOLENCE|ABUSE))\b", re.IGNORECASE | re.DOTALL)  # fmt: skip
 
 
 def ready(con: duckdb.DuckDBPyConnection) -> None:
@@ -137,30 +141,34 @@ def ready(con: duckdb.DuckDBPyConnection) -> None:
         WHERE list_has_any(?::VARCHAR[], [case_type, nature_of_suit])""",
         [suits],
     )
+    # First the few names on such a paper or case, then each place they may also stand: read whole,
+    # the owners of a large state do not fit in memory.
+    con.execute("""CREATE OR REPLACE TEMP TABLE _named_there AS
+        SELECT DISTINCT source_id, party_id FROM instrument_parties
+        SEMI JOIN _private_docs USING (source_id, instrument_uid)
+        UNION SELECT DISTINCT source_id, party_id FROM case_parties
+        SEMI JOIN _private_cases USING (source_id, case_uid)
+        UNION SELECT DISTINCT o.source_id, o.party_id FROM judgment_obligors o
+        JOIN judgment_ids j USING (source_id, judgment_uid)
+        SEMI JOIN _private_cases p ON p.source_id = j.source_id AND p.case_uid = j.case_uid""")
     con.execute("""CREATE TEMP TABLE _private_who AS
-        WITH judged AS (SELECT source_id, judgment_uid FROM judgment_ids
-                        SEMI JOIN _private_cases USING (source_id, case_uid)),
-             who AS (SELECT DISTINCT source_id, party_id FROM instrument_parties
-                     SEMI JOIN _private_docs USING (source_id, instrument_uid)
-                     UNION SELECT DISTINCT source_id, party_id FROM case_parties
-                     SEMI JOIN _private_cases USING (source_id, case_uid)
-                     UNION SELECT DISTINCT source_id, party_id FROM judgment_obligors
-                     SEMI JOIN judged USING (source_id, judgment_uid))
-        SELECT * FROM who
-        ANTI JOIN (SELECT source_id, party_id FROM owners
-                   UNION ALL SELECT ip.source_id, ip.party_id FROM instrument_parties ip
-                   SEMI JOIN who USING (source_id, party_id)
-                   ANTI JOIN _private_docs d ON d.source_id = ip.source_id
-                                            AND d.instrument_uid = ip.instrument_uid
-                   UNION ALL SELECT cp.source_id, cp.party_id FROM case_parties cp
-                   SEMI JOIN who USING (source_id, party_id)
-                   ANTI JOIN _private_cases d ON d.source_id = cp.source_id
-                                             AND d.case_uid = cp.case_uid
-                   UNION ALL SELECT o.source_id, o.party_id FROM judgment_obligors o
-                   SEMI JOIN who USING (source_id, party_id)
-                   ANTI JOIN judged d ON d.source_id = o.source_id
-                                     AND d.judgment_uid = o.judgment_uid) elsewhere
-             USING (source_id, party_id)""")
+        WITH elsewhere AS (
+            SELECT source_id, party_id FROM owners
+            SEMI JOIN _named_there USING (source_id, party_id)
+            UNION SELECT source_id, party_id FROM (
+                SELECT source_id, party_id, instrument_uid FROM instrument_parties
+                SEMI JOIN _named_there USING (source_id, party_id))
+            ANTI JOIN _private_docs USING (source_id, instrument_uid)
+            UNION SELECT source_id, party_id FROM (
+                SELECT source_id, party_id, case_uid FROM case_parties
+                SEMI JOIN _named_there USING (source_id, party_id))
+            ANTI JOIN _private_cases USING (source_id, case_uid)
+            UNION SELECT o.source_id, o.party_id FROM (
+                SELECT source_id, party_id, judgment_uid FROM judgment_obligors
+                SEMI JOIN _named_there USING (source_id, party_id)) o
+            LEFT JOIN judgment_ids j USING (source_id, judgment_uid)
+            ANTI JOIN _private_cases p ON p.source_id = j.source_id AND p.case_uid = j.case_uid)
+        SELECT * FROM _named_there ANTI JOIN elsewhere USING (source_id, party_id)""")
 
 
 def open_names(alias: str = "") -> str:
@@ -496,15 +504,6 @@ _COURT = f"""named AS (
             LEFT JOIN said USING (source_id, judgment_uid) GROUP BY 1, 2, 3)"""  # noqa: S608
 
 
-def _refs(alias: str) -> str:
-    """`who` from two lists: party ids, and the same as source_id:party_id. The first is looked
-    up, the second makes it exact."""
-    return f"""WITH who AS (
-            SELECT source_id, party_id, 'me' AS name_key, left(jurisdiction, 5) AS fips
-            FROM names {alias} WHERE list_contains(?, party_id)
-              AND list_contains(?, source_id || ':' || party_id))"""  # noqa: S608
-
-
 def judged(con: duckdb.DuckDBPyConnection, places: Mapping[tuple[str, str], str | None],
            hidden: Hidden) -> tuple[list[dict[str, Any]], dict[str, int]]:  # fmt: skip
     """Court judgments naming these party records, one row each, and their cases with none held:
@@ -512,10 +511,14 @@ def judged(con: duckdb.DuckDBPyConnection, places: Mapping[tuple[str, str], str 
     or "case" with no judgment. `sums`: the amounts printed, more than one when the source stores
     the judgment twice with different ones. `ended`: the court's own word that it is satisfied or
     vacated; a court that prints none leaves it empty, which does not make the judgment open."""
-    if not places:
-        return [], {}
-    params = [[p for _s, p in places], [f"{s}:{p}" for s, p in places]]
-    keep = _rows(con, f"""{_refs("n")}, {_COURT},
+    params = [[s for s, _p in places], [p for _s, p in places]]
+    if not any(con.execute(f"""SELECT 1 FROM {t} WHERE list_contains(?, party_id)
+                               LIMIT 1""", params[1:]).fetchone()  # noqa: S608
+               for t in ("case_parties", "judgment_obligors")):  # fmt: skip
+        return [], {}  # most names are in no court: the long query is for those that are
+    keep = _rows(con, f"""
+        WITH who AS (SELECT unnest(?) AS source_id, unnest(?) AS party_id, 'me' AS name_key),
+        {_COURT},
         picked AS (
             SELECT source_id, case_uid, judgment_uid, side AS "group", ended, ended_on
             FROM sided
@@ -732,6 +735,8 @@ def _drawn(con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]],
     """The papers with every party, the parcels they print and whether a recorded release cites
     them. A restricted source's paper, and a child-support or medical lien, is listed with its
     names withheld."""
+    if not docs:
+        return []
     uids = list({d["instrument_uid"] for d in docs})
     sides: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     seen = set()
@@ -1070,8 +1075,8 @@ def coverage(con: duckdb.DuckDBPyConnection, read: dict[str, dict[str, str]]) ->
                                            "judged_last": None, "sources": set()}
         for c in counties() if c.state in states}  # fmt: skip
     for f, n, at, sids in con.execute("""
-        SELECT left(parcel_uid, 5), count(DISTINCT parcel_uid),
-               count(DISTINCT parcel_uid) FILTER (situs_address_id IS NOT NULL),
+        SELECT left(parcel_uid, 5), count(DISTINCT md5_number_lower(parcel_uid)),
+               count(DISTINCT md5_number_lower(parcel_uid)) FILTER (situs_address_id IS NOT NULL),
                list(DISTINCT source_id)
         FROM parcels GROUP BY 1""").fetchall():  # fmt: skip
         if f in table:
@@ -1083,26 +1088,35 @@ def coverage(con: duckdb.DuckDBPyConnection, read: dict[str, dict[str, str]]) ->
             table[f]["lists"] += int(n)
             table[f]["sources"].add(sid)
     # A paper's county is its parties'; one that prints no name has its parcel's, or that of its
-    # source when the source is of one county.
+    # source when the source is of one county. Sources are told apart by a number and papers by
+    # half of an MD5 (DuckDB's own hash() is not unique enough): the full texts of a large state's
+    # papers do not fit in memory. A date after today is a slip in the source, not how far it goes.
+    paper = "md5_number_lower(s || ' ' || instrument_uid)"
     for f, sid, n, tied, lost, sold, lo, hi, book in con.execute(f"""
-        WITH place AS (SELECT source_id, instrument_uid, min(left(jurisdiction, 5)) AS fips
+        WITH src AS (SELECT source_id, row_number() OVER (ORDER BY source_id) AS s,
+                            source_id IN (SELECT source_id FROM _books) AS book FROM sources),
+             place AS (SELECT s, {paper} AS h, min(left(jurisdiction, 5)) AS fips
                        FROM instrument_parties JOIN names USING (source_id, party_id)
-                       GROUP BY 1, 2),
-             home AS (SELECT source_id, min(fips) AS fips FROM place GROUP BY 1
+                       JOIN src USING (source_id) GROUP BY 1, 2),
+             home AS (SELECT s, min(fips) AS fips FROM place GROUP BY 1
                       HAVING count(DISTINCT fips) = 1),
-             tied AS (SELECT source_id, instrument_uid, min(left(parcel_uid, 5)) AS fips
-                      FROM instrument_parcels GROUP BY 1, 2)
-        SELECT coalesce(p.fips, t.fips, h.fips), i.source_id, count(*), count(t.instrument_uid),
-               count(*) FILTER (p.fips IS NULL AND t.instrument_uid IS NULL),
-               count(*) FILTER (sale), min(i.recorded_on), max(i.recorded_on),
-               i.source_id IN (SELECT source_id FROM _books) AS book
-        FROM (SELECT source_id, instrument_uid, max(recorded_on) AS recorded_on,
-                     bool_or(doc_type IN ('DEED', 'LAND_CONTRACT')) AS sale FROM instruments
-              WHERE source_id IN (SELECT source_id FROM _books) OR doc_type NOT IN {PAYOFFS}
-              GROUP BY 1, 2) i LEFT JOIN place p USING (source_id, instrument_uid)
-        LEFT JOIN home h ON h.source_id = i.source_id
-        LEFT JOIN tied t ON t.source_id = i.source_id AND t.instrument_uid = i.instrument_uid
-        WHERE true {not_restricted("i.source_id")} GROUP BY ALL""").fetchall():  # noqa: S608  # fmt: skip
+             tied AS (SELECT s, {paper} AS h, min(left(parcel_uid, 5)) AS fips,
+                             true AS tie
+                      FROM instrument_parcels JOIN src USING (source_id) GROUP BY 1, 2),
+             paper AS (SELECT s, {paper} AS h, max(recorded_on) AS recorded_on,
+                              bool_or(doc_type IN ('DEED', 'LAND_CONTRACT')) AS sale
+                       FROM instruments JOIN src USING (source_id)
+                       WHERE (book OR doc_type NOT IN {PAYOFFS}) {not_restricted("source_id")}
+                       GROUP BY 1, 2),
+             told AS (SELECT coalesce(p.fips, t.fips, h.fips) AS fips, i.s, count(*) AS n,
+                             count(tie) AS tied,
+                             count(*) FILTER (p.h IS NULL AND tie IS NULL) AS lost,
+                             count(*) FILTER (sale) AS sold, min(recorded_on) AS lo,
+                             max(recorded_on) FILTER (recorded_on <= current_date) AS hi
+                      FROM paper i LEFT JOIN place p USING (s, h) LEFT JOIN home h USING (s)
+                      LEFT JOIN tied t USING (s, h) GROUP BY 1, 2)
+        SELECT fips, source_id, n, tied, lost, sold, lo, hi, book
+        FROM told JOIN src USING (s)""").fetchall():  # noqa: S608  # fmt: skip
         if f not in table:
             continue
         c = table[f]
@@ -1120,8 +1134,9 @@ def coverage(con: duckdb.DuckDBPyConnection, read: dict[str, dict[str, str]]) ->
     for f, n, lo, hi, sids in con.execute(f"""
         WITH place AS (SELECT source_id, case_uid, min(left(jurisdiction, 5)) AS fips
                        FROM case_parties JOIN names USING (source_id, party_id) GROUP BY 1, 2)
-        SELECT fips, count(DISTINCT (j.source_id, j.judgment_uid)), min(j.entered_on),
-               max(j.entered_on), list(DISTINCT j.source_id)
+        SELECT fips, count(DISTINCT md5_number_lower(j.source_id || ' ' || j.judgment_uid)),
+               min(j.entered_on),
+               max(j.entered_on) FILTER (j.entered_on <= current_date), list(DISTINCT j.source_id)
         FROM judgment_ids j LEFT JOIN place USING (source_id, case_uid)
         WHERE true {not_restricted("j.source_id")} GROUP BY 1""").fetchall():  # noqa: S608  # fmt: skip
         if f in table:
