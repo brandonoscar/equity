@@ -390,10 +390,31 @@ held:
 
 # Finished recorder and court indexes, kept up to date by reading only the days since their last
 # read (equity.extend). SWITCHED OFF: nothing here runs until `on` is true, which is the owner's
-# decision, and .github/workflows/refresh.yml asks for this mode. A rule above wins over this one.
+# decision, and .github/workflows/refresh.yml asks for this mode. Once on, it holds for the sources
+# under `first` alone; `sources: all` there means every index matched below, and an empty list means
+# none. A rule above wins over this one.
 # To try one source by hand: `python -m equity.refresh --trial pull|start|finish <id>`.
 extend:
   on: false
+  # The first ten counties with judgments, payoffs, deeds, mortgages and values: their recorder
+  # indexes, and the court's own judgment list where the recorder has none. Four a run, four runs
+  # a day: each is read once a week, and a first run has room to spare.
+  first:
+    per_run: 4
+    sources:
+      - fl.brevard.recorder_index
+      - fl.duval.recorder_index
+      - fl.indian_river.recorder_index
+      - fl.santa_rosa.recorder_index
+      - ny.erie.clerk_index
+      - ny.westchester.civil_judgments
+      - ny.westchester.clerk_index
+      - pa.butler.civil_judgments
+      - pa.butler.recorder_index
+      - pa.dauphin.civil_judgments
+      - pa.dauphin.recorder_index
+      - tx.lubbock.recorder_index
+      - tx.tom_green.recorder_index
   every_hours: 168
   # Partitions added in one run at most (days, or weeks where an index is cut by weeks), oldest
   # first: a county that is months behind catches up over several runs.

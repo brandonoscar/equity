@@ -561,7 +561,7 @@ INTAKE_FIELDS: dict[str, str] = {
     "other_claims": "the run's other claims naming one of the same people: creditor, amount, "
     "date, whether a release was found, and the claim id",
     "paid_another": "true when another claim of the run naming one of the same people has a "
-    "release found",
+    "release found; a judgment the court vacated is not one",
     "claim_class": "commercial when the commercial_judgments search lists the claim; consumer "
     "when the debtor is a person and a creditor is a consumer lender or debt buyer "
     "(config/intake_screens.yaml)",
@@ -767,6 +767,9 @@ def intake_rows(
         con.execute("INSERT INTO ic_claims SELECT unnest(?::VARCHAR[]), unnest(?::VARCHAR[])",
                     [[r[i] for r in data] for i in at])  # fmt: skip
         courts = intake_court.load(con, lake, sources, "ic_claims")
+    vacated: set[tuple[str, str]] = set()  # ended by the court, not paid
+    if lake is not None and sources:
+        vacated = intake_court.vacated_unpaid(con, lake, sources)
     companies = _companies(con)
     homestead = {r[0] for r in con.execute(
         "SELECT DISTINCT subject_id FROM derived_fact "
@@ -809,7 +812,8 @@ def intake_rows(
             f"{', '.join(claims[o]['creditor_names'] or []) or 'creditor not named'} "
             f"{claims[o]['amount'] if claims[o]['amount'] is not None else 'amount not stated'} "
             f"{claims[o]['claim_on'] or 'date not stated'} "
-            + ("release found" if claims[o]["released"]
+            + ("vacated by the court" if (claims[o]["source_id"], o) in vacated
+               else "release found" if claims[o]["released"]
                else claims[o]["payoffs"] or "no release found") + f" [{o}]"
             for o in others])  # fmt: skip
         case = [x for x in (c["case_type"], f"NOS {c['nature_of_suit']}"
@@ -897,7 +901,9 @@ def intake_rows(
             "entity_property": "; ".join(e for p in parties for e in companies[p]["property"]),
             "other_assets": "; ".join(e for p in parties for e in companies[p]["assets"]),
             "other_claims": other_text,
-            "paid_another": True if any(claims[o]["released"] for o in others) else None,
+            "paid_another": True if any(
+                claims[o]["released"] and (claims[o]["source_id"], o) not in vacated
+                for o in others) else None,
             "claim_class": "commercial" if "commercial_judgments" in hits else None,
             "lead_flags": "; ".join(sorted(hits)),
             "notes": "; ".join(notes),

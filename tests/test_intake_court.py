@@ -220,3 +220,14 @@ def test_a_recorded_lien_takes_them_from_the_one_judgment_that_names_it(tmp_path
 )
 def test_court_names_are_known_or_blank(court_id: str | None, name: str | None) -> None:
     assert ic.court_name(court_id, None) == name
+
+
+def test_a_vacated_judgment_is_not_a_paid_one(tmp_path: Path) -> None:
+    _load(tmp_path, {"judgment_event": [
+        _event("j1", "vacated", "2022-01-01"),
+        _event("j2", "satisfied", "2022-01-01"),
+        _event("j3", "satisfied", "2022-01-01"), _event("j3", "vacated", "2022-02-01"),
+        _event("j4", "vacated", "2022-01-01") | {"superseded_at": "2022-03-01"},
+    ]}, "j1")  # fmt: skip
+    assert ic.vacated_unpaid(duckdb.connect(), tmp_path, [SID, SID]) == {(SID, "j1")}
+    assert ic.vacated_unpaid(duckdb.connect(), tmp_path, ["zz.none"]) == set()

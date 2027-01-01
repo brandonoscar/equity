@@ -39,6 +39,7 @@ from typing import Any
 from equity.config import _load
 from equity.health_history import HISTORY, REFUSED_TRIES
 from equity.lake_sync import OVERTAKEN, Store
+from equity.site_lease import BUSY
 
 TITLE = "Data alarms (this issue updates itself)"
 MARK = "equity-alarms"
@@ -152,7 +153,10 @@ def count_work(kind: str, log: str) -> Work:
         elif m := re.match(r"start (\S+) on ", line):
             started.add(m[1])
         elif m := re.match(r"done (\S+) rc=(-?\d+)", line):
-            ended[m[1]] = m[2] == "0"
+            if m[2] == str(BUSY):  # another loader was reading its site: left for the next run
+                started.discard(m[1])
+            else:
+                ended[m[1]] = m[2] == "0"
     if kind != "refresh":
         w.done = sum(ended.values())
         w.failed = len(ended) - w.done

@@ -1,0 +1,3 @@
+# Debt lists read for their debts (docs/tax_debt_lists.md).
+sources:
+  mn.sibley.delinquent_taxes: [TAX_LIEN_STATE]  # 89 debts, named 89

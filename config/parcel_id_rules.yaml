@@ -1,0 +1,330 @@
+# Parcel numbers that a debt list prints differently from its county's owner roll
+# (src/equity/matching/parcel_crosswalk.py; docs/parcel_crosswalk.md). Each rule rewrites the
+# number of the listed debt sources in one county, step by step; the rewritten number is joined
+# beside the printed one, never in its place. Taking a rule out of this file takes it out of
+# the match.
+#
+# A rule goes in only when `python -m equity.matching.parcel_crosswalk check` shows it is
+# one-to-one (no two printed numbers become one roll number) and confirmed (the pairs it joins
+# share a debtor name with the owner, or a street address with the situs, far more often than
+# random pairs). `checked` is that check's result on the stored data.
+#
+# Steps: drop_left N, drop_right N, keep_alnum, strip_zeros, pad_left N, upper,
+# replace {pattern, with}, insert {at, text}.
+rules:
+  - county: "21111"  # Jefferson County KY (Louisville)
+    sources: [ky.jefferson.tax_sale_bills]
+    steps: [{drop_left: 2}]
+    why: >-
+      The tax-sale bills print 14 characters (two leading district digits, then the roll's
+      12-character parcel id: DD + NNNN NNNN NNNN); the county roll and the delinquent tax bills
+      print 12.
+    checked:
+      on: 2026-12-28
+      printed_numbers: 3569
+      joined_as_printed: 0
+      joined_by_rule: 1985
+      roll_numbers_from_two_printed: 0
+      agree_by_rule: 1826 of 1985 (street address equals the situs)
+      agree_as_printed_other_list: 1825 of 1984 (ky.jefferson.delinquent_tax_bills, no rule)
+      agree_random: 0 of 3569
+  - county: "01087"  # Macon County AL
+    sources: [al.macon.tax_lien_auction_2026]
+    steps: [{keep_alnum: true}]
+    why: >-
+      The auction list prints NNNNNNNNNNNNN.NNN; the roll prints the same 16 digits without the
+      point.
+    checked:
+      on: 2026-12-28
+      printed_numbers: 822
+      joined_as_printed: 0
+      joined_by_rule: 817
+      roll_numbers_from_two_printed: 0
+      agree_by_rule: 774 of 817 pairs (debtor name or street address)
+      agree_random: 0 of 822
+  - county: "06017"  # El Dorado County CA
+    sources: [ca.el_dorado.tax_sale]
+    steps: [{keep_alnum: true}, {drop_right: 3}]
+    why: >-
+      The tax sale list prints NNN-NNN-NNN-NNN (the roll's 9-digit APN, then a 3-digit suffix);
+      the roll prints the 9 digits. Numbers in the 500 book (not on this roll) stay unjoined.
+    checked:
+      on: 2026-12-28
+      printed_numbers: 174
+      joined_as_printed: 0
+      joined_by_rule: 42
+      roll_numbers_from_two_printed: 0
+      agree_by_rule: 41 of 42 pairs (debtor name or street address)
+      agree_random: 0 of 174
+  - county: "17005"  # Bond County IL
+    sources: [il.bond.tax_sale_certificates]
+    steps: [{keep_alnum: true}]
+    why: >-
+      The certificates print NN-NN-NNN-NNN; the roll prints the same 10 digits without hyphens.
+    checked:
+      on: 2026-12-28
+      printed_numbers: 795
+      joined_as_printed: 0
+      joined_by_rule: 783
+      roll_numbers_from_two_printed: 0
+      agree_by_rule: 59 of 1162 pairs (debtor name or street address)
+      agree_random: 0 of 1179
+  - county: "17081"  # Jefferson County IL
+    sources: [il.jefferson.tax_sale_certificates]
+    steps: [{keep_alnum: true}]
+    why: >-
+      The certificates print NN-NN-NNN-NNN; the roll prints the same 10 digits without hyphens.
+    checked:
+      on: 2026-12-28
+      printed_numbers: 3004
+      joined_as_printed: 0
+      joined_by_rule: 2722
+      roll_numbers_from_two_printed: 0
+      agree_by_rule: 1952 of 4405 pairs (debtor name or street address)
+      agree_random: 1 of 4740
+  - county: "27015"  # Brown County MN
+    sources: [mn.brown.delinquent_taxes]
+    steps:
+      - {insert: {at: 3, text: "."}}
+      - {insert: {at: 7, text: "."}}
+      - {insert: {at: 11, text: "."}}
+      - {insert: {at: 14, text: "."}}
+    why: >-
+      The delinquent list prints 14 digits with no separators; the roll prints
+      NNN.NNN.NNN.NN.NNN.
+    checked:
+      on: 2026-12-28
+      printed_numbers: 69
+      joined_as_printed: 0
+      joined_by_rule: 69
+      roll_numbers_from_two_printed: 0
+      agree_by_rule: 51 of 69 pairs (debtor name or street address)
+      agree_random: 0 of 69
+  - county: "29195"  # Saline County MO
+    sources: [mo.saline.tax_sale]
+    steps:
+      - {insert: {at: 2, text: "-"}}
+      - {insert: {at: 5, text: "-"}}
+      - {insert: {at: 8, text: "-"}}
+      - {insert: {at: 11, text: "-"}}
+      - {insert: {at: 14, text: "-"}}
+      - {insert: {at: 18, text: "-"}}
+      - {insert: {at: 22, text: "."}}
+    why: >-
+      The tax sale list prints the 19-digit parcel number with no separators; the roll prints it
+      as NN-NN-NN-NN-NN-NNN-NNN.NNN.
+    checked:
+      on: 2026-12-28
+      printed_numbers: 130
+      joined_as_printed: 0
+      joined_by_rule: 129
+      roll_numbers_from_two_printed: 0
+      agree_by_rule: 126 of 129 pairs (debtor name or street address)
+      agree_random: 0 of 130
+  - county: "31007"  # Banner County NE
+    sources: [ne.dor.delinquent_real_property]
+    steps: [{pad_left: 9}]
+    why: >-
+      The state's delinquent list drops the leading zero of the county's 9-digit parcel number.
+    checked:
+      on: 2026-12-28
+      printed_numbers: 85
+      joined_as_printed: 0
+      joined_by_rule: 59
+      roll_numbers_from_two_printed: 0
+      agree_by_rule: 59 of 59 pairs (debtor name or street address)
+      agree_random: 1 of 85
+  - county: "31017"  # Brown County NE
+    sources: [ne.dor.delinquent_real_property]
+    steps: [{pad_left: 9}]
+    why: >-
+      The state's delinquent list drops the leading zero of the county's 9-digit parcel number.
+    checked:
+      on: 2026-12-28
+      printed_numbers: 140
+      joined_as_printed: 0
+      joined_by_rule: 140
+      roll_numbers_from_two_printed: 0
+      agree_by_rule: 128 of 140 pairs (debtor name or street address)
+      agree_random: 0 of 140
+  - county: "31035"  # Clay County NE
+    sources: [ne.dor.delinquent_real_property]
+    steps: [{pad_left: 9}]
+    why: >-
+      The state's delinquent list drops the leading zero of the county's 9-digit parcel number.
+    checked:
+      on: 2026-12-28
+      printed_numbers: 231
+      joined_as_printed: 0
+      joined_by_rule: 226
+      roll_numbers_from_two_printed: 0
+      agree_by_rule: 200 of 226 pairs (debtor name or street address)
+      agree_random: 0 of 231
+  - county: "31037"  # Colfax County NE
+    sources: [ne.dor.delinquent_real_property]
+    steps: [{pad_left: 9}, {insert: {at: 7, text: "."}}]
+    why: >-
+      The state's delinquent list prints the county's NNNNNNN.NN parcel number without the point
+      and without leading zeros.
+    checked:
+      on: 2026-12-28
+      printed_numbers: 122
+      joined_as_printed: 0
+      joined_by_rule: 121
+      roll_numbers_from_two_printed: 0
+      agree_by_rule: 101 of 121 pairs (debtor name or street address)
+      agree_random: 0 of 122
+  - county: "31041"  # Custer County NE
+    sources: [ne.dor.delinquent_real_property]
+    steps: [{pad_left: 9}]
+    why: >-
+      The state's delinquent list drops the leading zero of the county's 9-digit parcel number.
+    checked:
+      on: 2026-12-28
+      printed_numbers: 310
+      joined_as_printed: 0
+      joined_by_rule: 306
+      roll_numbers_from_two_printed: 0
+      agree_by_rule: 258 of 306 pairs (debtor name or street address)
+      agree_random: 0 of 310
+  - county: "31049"  # Deuel County NE
+    sources: [ne.dor.delinquent_real_property]
+    steps: [{pad_left: 9}, {insert: {at: 7, text: "."}}]
+    why: >-
+      The state's delinquent list prints the county's NNNNNNN.NN parcel number without the point
+      and without leading zeros.
+    checked:
+      on: 2026-12-28
+      printed_numbers: 30
+      joined_as_printed: 0
+      joined_by_rule: 30
+      roll_numbers_from_two_printed: 0
+      agree_by_rule: 26 of 30 pairs (debtor name or street address)
+      agree_random: 0 of 30
+  - county: "31061"  # Franklin County NE
+    sources: [ne.dor.delinquent_real_property]
+    steps: [{pad_left: 9}, {insert: {at: 7, text: "."}}]
+    why: >-
+      The state's delinquent list prints the county's NNNNNNN.NN parcel number without the point
+      and without leading zeros.
+    checked:
+      on: 2026-12-28
+      printed_numbers: 178
+      joined_as_printed: 0
+      joined_by_rule: 171
+      roll_numbers_from_two_printed: 0
+      agree_by_rule: 158 of 171 pairs (debtor name or street address)
+      agree_random: 1 of 178
+  - county: "31099"  # Kearney County NE
+    sources: [ne.dor.delinquent_real_property]
+    steps: [{pad_left: 9}, {insert: {at: 7, text: "."}}]
+    why: >-
+      The state's delinquent list prints the county's NNNNNNN.NN parcel number without the point
+      and without leading zeros.
+    checked:
+      on: 2026-12-28
+      printed_numbers: 44
+      joined_as_printed: 0
+      joined_by_rule: 44
+      roll_numbers_from_two_printed: 0
+      agree_by_rule: 38 of 44 pairs (debtor name or street address)
+      agree_random: 0 of 44
+  - county: "31121"  # Merrick County NE
+    sources: [ne.dor.delinquent_real_property]
+    steps: [{pad_left: 9}, {insert: {at: 7, text: "."}}]
+    why: >-
+      The state's delinquent list prints the county's NNNNNNN.NN parcel number without the point
+      and without leading zeros.
+    checked:
+      on: 2026-12-28
+      printed_numbers: 71
+      joined_as_printed: 0
+      joined_by_rule: 71
+      roll_numbers_from_two_printed: 0
+      agree_by_rule: 62 of 71 pairs (debtor name or street address)
+      agree_random: 0 of 71
+  - county: "31129"  # Nuckolls County NE
+    sources: [ne.dor.delinquent_real_property]
+    steps: [{pad_left: 9}, {insert: {at: 7, text: "."}}]
+    why: >-
+      The state's delinquent list prints the county's NNNNNNN.NN parcel number without the point
+      and without leading zeros.
+    checked:
+      on: 2026-12-28
+      printed_numbers: 215
+      joined_as_printed: 0
+      joined_by_rule: 210
+      roll_numbers_from_two_printed: 0
+      agree_by_rule: 181 of 210 pairs (debtor name or street address)
+      agree_random: 0 of 215
+  - county: "31137"  # Phelps County NE
+    sources: [ne.dor.delinquent_real_property]
+    steps: [{pad_left: 9}, {insert: {at: 7, text: "."}}]
+    why: >-
+      The state's delinquent list prints the county's NNNNNNN.NN parcel number without the point
+      and without leading zeros.
+    checked:
+      on: 2026-12-28
+      printed_numbers: 61
+      joined_as_printed: 0
+      joined_by_rule: 61
+      roll_numbers_from_two_printed: 0
+      agree_by_rule: 58 of 61 pairs (debtor name or street address)
+      agree_random: 0 of 61
+  - county: "31153"  # Sarpy County NE
+    sources: [ne.dor.delinquent_real_property]
+    steps: [{pad_left: 9}]
+    why: >-
+      The state's delinquent list drops the leading zero of the county's 9-digit parcel number.
+    checked:
+      on: 2026-12-28
+      printed_numbers: 792
+      joined_as_printed: 0
+      joined_by_rule: 782
+      roll_numbers_from_two_printed: 0
+      agree_by_rule: 704 of 782 pairs (debtor name or street address)
+      agree_random: 0 of 792
+  - county: "31157"  # Scotts Bluff County NE
+    sources: [ne.dor.delinquent_real_property]
+    steps: [{pad_left: 9}]
+    why: >-
+      The state's delinquent list drops the leading zero of the county's 9-digit parcel number.
+    checked:
+      on: 2026-12-28
+      printed_numbers: 620
+      joined_as_printed: 0
+      joined_by_rule: 610
+      roll_numbers_from_two_printed: 0
+      agree_by_rule: 548 of 610 pairs (debtor name or street address)
+      agree_random: 0 of 620
+  - county: "31181"  # Webster County NE
+    sources: [ne.dor.delinquent_real_property]
+    steps: [{pad_left: 9}]
+    why: >-
+      The state's delinquent list drops the leading zero of the county's 9-digit parcel number.
+    checked:
+      on: 2026-12-28
+      printed_numbers: 129
+      joined_as_printed: 0
+      joined_by_rule: 129
+      roll_numbers_from_two_printed: 0
+      agree_by_rule: 117 of 129 pairs (debtor name or street address)
+      agree_random: 0 of 129
+  - county: "45075"  # Orangeburg County SC
+    sources: [sc.orangeburg.delinquent_taxes]
+    steps:
+      - {insert: {at: 4, text: "-"}}
+      - {insert: {at: 7, text: "-"}}
+      - {insert: {at: 10, text: "-"}}
+      - {insert: {at: 14, text: "."}}
+    why: >-
+      The delinquent list prints 14 digits with no separators; the roll prints
+      NNNN-NN-NN-NNN.NNN. Numbers ending in a suffix other than the roll's stay unjoined.
+    checked:
+      on: 2026-12-28
+      printed_numbers: 213
+      joined_as_printed: 0
+      joined_by_rule: 55
+      roll_numbers_from_two_printed: 0
+      agree_by_rule: 37 of 100 pairs (debtor name or street address)
+      agree_random: 0 of 845

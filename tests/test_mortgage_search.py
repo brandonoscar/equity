@@ -11,7 +11,7 @@ import pytest
 
 from equity.claim_package import _open_mortgages_on
 from equity.matching import equity, release_links
-from equity.mortgage_search import county_sql
+from equity.mortgage_search import county_sql, unjoined_sql
 from equity.search_index import connect
 
 # county -> (mortgages, how many are tied to a parcel, deeds tied to a parcel)
@@ -106,8 +106,8 @@ def test_match_claims_equity_only_where_searched(tmp_path: Path) -> None:
     con.execute(
         "CREATE TABLE m_link (from_parcel_uid VARCHAR, to_parcel_uid VARCHAR, "
         "link_type VARCHAR); CREATE TABLE m_inst (source_id VARCHAR, instrument_uid "
-        "VARCHAR, doc_type VARCHAR, recorded_on DATE, principal_amount DOUBLE); "
-        "CREATE TABLE m_lot (instrument_uid VARCHAR, parcel_uid VARCHAR); "
+        "VARCHAR, doc_type VARCHAR, recorded_on DATE, principal_amount DOUBLE, "
+        "doc_type_raw VARCHAR); CREATE TABLE m_lot (instrument_uid VARCHAR, parcel_uid VARCHAR); "
         "CREATE TABLE m_ip (instrument_uid VARCHAR, party_id VARCHAR, role VARCHAR); "
         "CREATE TABLE m_party (party_id VARCHAR, raw_name VARCHAR); "
         "CREATE TABLE m_ref (from_uid VARCHAR, to_uid VARCHAR, ref_type VARCHAR); "
@@ -115,7 +115,7 @@ def test_match_claims_equity_only_where_searched(tmp_path: Path) -> None:
     )
     for src, uid, kind, lot in _docs():
         con.execute(
-            "INSERT INTO m_inst VALUES (?, ?, ?, DATE '2020-01-01', 1000)", [src, uid, kind]
+            "INSERT INTO m_inst VALUES (?, ?, ?, DATE '2020-01-01', 1000, NULL)", [src, uid, kind]
         )
         if lot:
             con.execute("INSERT INTO m_lot VALUES (?, ?)", [uid, lot])
@@ -134,6 +134,8 @@ def test_match_claims_equity_only_where_searched(tmp_path: Path) -> None:
     papers.mkdir(parents=True)
     con.execute(f"COPY m_inst TO '{papers / 'a.parquet'}' (FORMAT parquet)")
     equity.one_debt(con, tmp_path, ["recorder"])
+    equity.lease_loans(con)
+    equity.unjoined(con)
     con.execute(equity.DEBTOR_SQL)
     rows = con.execute(
         "SELECT debtor_party_id, mortgage_search, mortgages_checked, equity_est, "
@@ -160,3 +162,34 @@ def test_an_untied_source_does_not_lower_a_complete_one() -> None:
     assert con.execute(county_sql("i", "x", "instrument_uid")).fetchall() == [
         ("49049", 1, 1, "searched")
     ]
+
+
+def test_a_recorder_that_numbers_parcels_another_way_ties_nothing() -> None:
+    """Under half of its lots on the roll: no row, or partly_searched beside one that joins. A
+    unit lot linked to the roll's lot counts as on it, and a county with no roll is not judged."""
+    con = duckdb.connect()
+    con.execute("CREATE TABLE i (source_id VARCHAR, instrument_uid VARCHAR, doc_type VARCHAR); "
+                "CREATE TABLE x (instrument_uid VARCHAR, parcel_uid VARCHAR); "
+                "CREATE TABLE roll (parcel_uid VARCHAR); "
+                "CREATE TABLE link (from_parcel_uid VARCHAR)")  # fmt: skip
+    lots = [("bad", "42043-1-0"), ("bad", "42043-2-0"), ("bad", "42043-3"),
+            ("good", "42045-1"), ("good", "42045-2"), ("long", "42045-1-0"),
+            ("half", "42047-1"), ("half", "42047-9"), ("noroll", "42049-1-0"),
+            ("unit", "36061-1-1001"),
+            *(("city", f"42069-{n}") for n in range(10)),
+            *(("town", f"42077-{n}-0") for n in range(10))]  # fmt: skip
+    for n, (src, lot) in enumerate(lots):
+        con.execute("INSERT INTO i VALUES (?, ?, 'MORTGAGE')", [src, f"m{n}"])
+        con.execute("INSERT INTO x VALUES (?, ?)", [f"m{n}", lot])
+    con.executemany("INSERT INTO roll VALUES (?)", [
+        ["42043-1"], ["42043-2"], ["42043-3"], ["42045-1"], ["42045-2"],
+        ["42047-1"], ["36061-1-7501"],
+        *([f"{f}-{n}"] for f in ("42069", "42077") for n in range(4))])  # fmt: skip
+    con.execute("INSERT INTO link VALUES ('36061-1-1001')")
+    con.execute("CREATE TABLE u AS " + unjoined_sql("i", "x", "instrument_uid", "roll", "link"))
+    assert con.execute("SELECT * FROM u ORDER BY 1").fetchall() == [
+        ("bad", "42043", 3, 1), ("long", "42045", 1, 0), ("town", "42077", 10, 0)]  # fmt: skip
+    got = con.execute(county_sql("i", "x", "instrument_uid", "u")).fetchall()
+    assert {r[0]: r[3] for r in got} == {
+        "42045": "partly_searched", "42047": "searched", "42049": "searched",
+        "36061": "searched", "42069": "searched"}  # fmt: skip
