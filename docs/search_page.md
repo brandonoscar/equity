@@ -358,7 +358,7 @@ minute.
   was paid, which print no name: each marks its warrant "paid off" on the debtor's page.
 - **Against West Virginia's own roll, live**: 150 properties. Owner, value and year the same on all.
 - **Typed back in**: names, addresses and parcel numbers taken from the records, 585 in West
-  Virginia, 240 in Indiana, 200 in Pennsylvania and 180 in each of the others. All found their own
+  Virginia, 240 in Indiana and in each of the last two files, 200 in Pennsylvania and 180 in each other. All found their own
   record but three: a street name with no house number, a house number with a one-letter street, and
   a four-digit parcel number, which is read as a name.
 - **Mail in Canada**: 25 owners' addresses typed with their province, all found. About 9,700 addresses in
