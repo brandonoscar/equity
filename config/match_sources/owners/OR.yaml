@@ -1,0 +1,10 @@
+# Stored owner lists no run read before (docs/owner_lists.md): owners, share with a mailing
+# address, and the date the source was last read.
+sources:
+  - or.douglas.parcels  # 68,786 owners, mailing 97%, read 2026-12-14
+  - or.coos.parcels  # 42,477 owners, mailing 0%, read 2026-12-14
+  - or.benton.parcels  # 38,716 owners, mailing 100%, read 2026-12-14
+  - or.polk.parcels  # 35,407 owners, mailing 100%, read 2026-12-24
+  - or.wasco.parcels  # 15,407 owners, mailing 100%, read 2026-12-24
+  - or.harney.parcels  # 10,581 owners, mailing 89%, read 2026-12-24
+  - or.wheeler.parcels  # 2,564 owners, mailing 100%, read 2026-12-24

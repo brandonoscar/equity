@@ -1,0 +1,10 @@
+# Stored owner lists no run read before (docs/owner_lists.md): owners, share with a mailing
+# address, and the date the source was last read.
+sources:
+  - mn.todd.parcels  # 23,723 owners, mailing 0%, read 2026-12-14
+  - mn.meeker.parcels  # 17,598 owners, mailing 100%, read 2026-12-14
+  - mn.nicollet.parcels  # 16,507 owners, mailing 100%, read 2026-12-14
+  - mn.sibley.parcels  # 12,031 owners, mailing 0%, read 2026-12-14
+  - mn.mahnomen.parcels  # 5,391 owners, mailing 0%, read 2026-12-15
+  - mn.nobles.parcels  # 5,077 owners, mailing 100%, read 2026-12-23
+  - mn.rock.parcels  # 3,017 owners, mailing 100%, read 2026-12-23

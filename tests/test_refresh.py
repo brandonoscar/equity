@@ -82,11 +82,19 @@ def test_every_match_run_debtor_is_refreshed_or_loaded_once_on_purpose() -> None
     a new source cannot sit at its first download unnoticed."""
     import fnmatch
 
+    import yaml
+
+    from equity import match_wiring
     from equity.matching.resolve import STATES
 
     rules = refresh.rules()
     debtors = sorted({s for spec in STATES.values() for s in spec.get("debtors") or []})
-    stale = [s for s in debtors if refresh.rule_for(s, rules) is None
+    # County judgment indexes wired by equity.match_wiring that config/refresh.yaml lists under
+    # publisher_updates: like every recorder index there, refreshed by hand (its header).
+    config = yaml.safe_load((match_wiring.CONFIG_DIR / "refresh.yaml").read_text())
+    by_hand = set(config.get("publisher_updates") or {})
+    hand = {s for s, v in match_wiring.load_verdicts().items() if v.get("run") and s in by_hand}
+    stale = [s for s in debtors if refresh.rule_for(s, rules) is None and s not in hand
              and not any(fnmatch.fnmatch(s, p) for p in LOADED_ONCE)]  # fmt: skip
     assert stale == []
 
