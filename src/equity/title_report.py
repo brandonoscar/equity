@@ -335,6 +335,14 @@ def report(
     if on := [f for f in stack.get("fixture_filings") or [] if f["status"] != "ended"]:
         gaps.append("financing statements on the parcel, at no stated amount and in no total: "
                     + ", ".join(f"{f['ref']} ({f['status']})" for f in on))  # fmt: skip
+    for x in stack.get("other_interest_loans") or []:
+        if not x["released"]:
+            gaps.append(f"{x['ref']} is not counted as owed on this property: it is on "
+                        f"{x['lots']:,} lots, and nearly all of those with a known owner belong to "
+                        "someone other than its borrower (most often a company's loan on leases, "
+                        "mineral rights or easements)"
+                        + ("" if x["holder_known"] else ". No paper loaded names this lot's owner, "
+                           "so whether it is the borrower can't be told"))  # fmt: skip
     if (lost := stack.get("loans_not_held")) and not stack["lien_order"]["doubts"]:
         gaps.append("these papers point to a loan that is not loaded, which may be open: "
                     + ", ".join(x["ref"] for x in lost))  # fmt: skip

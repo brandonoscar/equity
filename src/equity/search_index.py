@@ -59,7 +59,7 @@ import duckdb
 import yaml
 
 from equity import bankruptcy_facts, chain_of_title, docket_events, legal_lots, parcel_context
-from equity.matching import payoff_links
+from equity.matching import other_interest, payoff_links
 from equity.matching.resolve import DEBT_KINDS, STOP
 from equity.matching.review import WORDS
 from equity.mortgage_search import EQUITY_LABEL, POSSIBLE_VIEWS, address_macros, county_sql
@@ -118,6 +118,12 @@ CREATE TABLE IF NOT EXISTS instrument_refs (
 CREATE TABLE IF NOT EXISTS payoff_links (
     source_id VARCHAR, mortgage_uid VARCHAR, status VARCHAR, release_uid VARCHAR,
     basis VARCHAR, candidates INTEGER, releases INTEGER, first_on DATE, last_on DATE);
+-- Mortgages on lots their borrower does not own: a gas company's or pipeline's blanket loan on its
+-- leases (equity.matching.other_interest, written by compact).
+CREATE TABLE IF NOT EXISTS other_interest_lots (
+    source_id VARCHAR, instrument_uid VARCHAR, parcel_uid VARCHAR, lots INTEGER,
+    lots_with_holder INTEGER, lots_borrower_named INTEGER, other_holders INTEGER,
+    holder_known BOOLEAN);
 CREATE TABLE IF NOT EXISTS instrument_parties (
     source_id VARCHAR, instrument_uid VARCHAR, party_id VARCHAR, role VARCHAR);
 CREATE TABLE IF NOT EXISTS cases (
@@ -535,7 +541,8 @@ LEFT JOIN mm USING (name_key, state);
 -- and has no mortgage on record, never without equity_label (an estimate, and why).
 CREATE OR REPLACE VIEW v_parcel_equity AS
 SELECT *, CASE WHEN mortgage_search = 'partly_searched' AND mortgage_check = 'searched'
-               AND mortgages = 0 THEN value END AS equity_checked_est,
+               AND mortgages = 0 AND other_interest_owner_known IS NOT false
+               THEN value END AS equity_checked_est,
        CASE WHEN equity_checked_est IS NOT NULL THEN '@EQUITY_LABEL@' END AS equity_label
 FROM (
 WITH covered AS (
@@ -543,6 +550,8 @@ WITH covered AS (
 ), mort AS (
     SELECT x.parcel_uid, i.source_id, i.instrument_uid, i.amount, i.recorded_on
     FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
+    ANTI JOIN other_interest_lots o ON o.parcel_uid = x.parcel_uid
+      AND o.source_id = x.source_id AND o.instrument_uid = x.instrument_uid
     WHERE i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST')
 ), released AS (
     SELECT DISTINCT source_id, to_uid FROM instrument_refs
@@ -563,10 +572,15 @@ WITH covered AS (
            min(o.recorded_on) AS oldest_open_on,
            count(*) FILTER (WHERE o.instrument_uid IS NOT NULL AND p.mortgage_uid IS NOT NULL)
              AS maybe_paid
-    FROM mort m LEFT JOIN open o USING (source_id, instrument_uid)
+    FROM mort m LEFT JOIN open o USING (parcel_uid, source_id, instrument_uid)
     LEFT JOIN payoff_links p
       ON p.source_id = m.source_id AND p.mortgage_uid = m.instrument_uid
     GROUP BY m.parcel_uid
+), other AS (
+    SELECT parcel_uid, count(*) AS loans, bool_and(holder_known) AS holder_known
+    FROM other_interest_lots o ANTI JOIN released r
+      ON r.source_id = o.source_id AND r.to_uid = o.instrument_uid
+    GROUP BY parcel_uid
 ), dtax AS (
     SELECT parcel_uid, count(DISTINCT (source_id, certificate_no)) AS listings
     FROM tax_delinquencies GROUP BY parcel_uid
@@ -580,11 +594,13 @@ SELECT v.parcel_uid, v.value, v.tax_year, coalesce(s.mortgages, 0) AS mortgages,
        coalesce(s.open_mortgages, 0) AS open_mortgages, coalesce(s.open_principal, 0)
          AS open_principal, s.oldest_open_on,
        CASE WHEN coalesce(s.open_without_amount, 0) = 0 AND c.status = 'searched'
+                 AND coalesce(h.holder_known, true)
             THEN v.value - coalesce(s.open_principal, 0) END AS equity_est,
        coalesce(s.open_without_amount, 0) > 0 AS principal_unknown,
        coalesce(t.listings, 0) AS tax_delinquency_listings,
        c.status AS mortgage_search,
        CASE WHEN coalesce(s.open_without_amount, 0) = 0 AND c.status = 'partly_searched'
+                 AND coalesce(h.holder_known, true)
             THEN v.value - coalesce(s.open_principal, 0) END AS equity_partial_est,
        CASE WHEN q.parcel_uid IS NOT NULL THEN 'possible_mortgage'
             WHEN w.placeable AND k.parcel_uid IS NOT NULL THEN 'searched'
@@ -592,11 +608,14 @@ SELECT v.parcel_uid, v.value, v.tax_year, coalesce(s.mortgages, 0) AS mortgages,
        coalesce(q.by_address, 0) AS possible_by_address,
        coalesce(q.by_owner, 0) AS possible_by_owner,
        coalesce(q.by_lot, 0) AS possible_by_lot, w.anywhere AS mortgages_anywhere,
-       coalesce(s.maybe_paid, 0) AS open_mortgages_maybe_paid
+       coalesce(s.maybe_paid, 0) AS open_mortgages_maybe_paid,
+       coalesce(h.loans, 0) AS other_interest_loans,
+       h.holder_known AS other_interest_owner_known
 FROM val v JOIN covered c ON c.fips = left(v.parcel_uid, 5)
 JOIN v_mortgage_places w USING (fips)
 LEFT JOIN poss q USING (parcel_uid) LEFT JOIN known k USING (parcel_uid)
-LEFT JOIN mstat s USING (parcel_uid) LEFT JOIN dtax t USING (parcel_uid));
+LEFT JOIN mstat s USING (parcel_uid) LEFT JOIN dtax t USING (parcel_uid)
+LEFT JOIN other h USING (parcel_uid));
 -- Facts per parcel that anyone applying the written definition to the index gets
 -- (docs/definitions.md, "Parcel facts"). No row decides anything: a screen ("absentee owners
 -- who bought before 2010") is a saved search over these columns.
@@ -2233,12 +2252,16 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
                       AND r.ref_type IN ('releases', 'satisfies_judgment'))
       AND coalesce(i.doc_type_raw, '') NOT LIKE '%(satisfied)'  -- marked paid
 ), senior AS (  -- open encumbrances ahead of it: recorded earlier, or a tax lien
-    SELECT ld.lead_id, ld.parcel_uid, ld.instrument_uid, sum(m.amount) AS known,
-           count(*) FILTER (WHERE m.amount IS NULL) AS unknown
+    SELECT ld.lead_id, ld.parcel_uid, ld.instrument_uid,
+           sum(CASE WHEN oi.instrument_uid IS NULL THEN m.amount END) AS known,
+           count(*) FILTER (WHERE m.amount IS NULL OR oi.instrument_uid IS NOT NULL) AS unknown
     FROM lien_docs ld
     JOIN instrument_parcels mx ON mx.parcel_uid = ld.parcel_uid
     JOIN instruments m ON m.source_id = mx.source_id AND m.instrument_uid = mx.instrument_uid
+    LEFT JOIN other_interest_lots oi ON oi.parcel_uid = mx.parcel_uid
+         AND oi.source_id = m.source_id AND oi.instrument_uid = m.instrument_uid
     WHERE m.instrument_uid <> ld.instrument_uid
+      AND oi.holder_known IS NOT true  -- a loan on someone else's lot (other_interest)
       AND ((m.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST', __DEBT__)
             AND m.recorded_on <= ld.recorded_on)  -- same day: order unknown, count it senior
            OR m.doc_type = 'TAX_LIEN_STATE')  -- property and state tax liens: senior by statute
@@ -2534,11 +2557,15 @@ dp AS (
 ), senior_rows AS (  -- open encumbrances ahead of it on that parcel (same rules as leads)
     SELECT p.lead_id, p.instrument_uid, m.source_id || ':' || m.instrument_uid AS ref,
            __SENIOR_KIND__ AS kind, m.doc_type, m.recorded_on,
-           CAST(NULL AS DATE) AS observed_on, CAST(NULL AS VARCHAR) AS status_raw, m.amount
+           CAST(NULL AS DATE) AS observed_on, CAST(NULL AS VARCHAR) AS status_raw,
+           CASE WHEN oi.instrument_uid IS NULL THEN m.amount END AS amount
     FROM on_parcel p JOIN jd USING (lead_id, instrument_uid)
     JOIN instrument_parcels mx ON mx.parcel_uid = p.parcel_uid
     JOIN instruments m ON m.source_id = mx.source_id AND m.instrument_uid = mx.instrument_uid
+    LEFT JOIN other_interest_lots oi ON oi.parcel_uid = mx.parcel_uid
+         AND oi.source_id = m.source_id AND oi.instrument_uid = m.instrument_uid
     WHERE m.instrument_uid <> p.instrument_uid
+      AND oi.holder_known IS NOT true  -- a loan on someone else's lot (other_interest)
       AND ((m.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST', __DEBT__)
             AND m.recorded_on <= jd.recorded_on)
            OR m.doc_type = 'TAX_LIEN_STATE')
@@ -3040,6 +3067,9 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
             if table == "mortgage_lots":
                 legal_lots.store(con, log=print)
                 continue
+            if table == "other_interest_lots":
+                other_interest.build(con, log=print)
+                continue
             if table == "docket_events":
                 docket_events.store(con, log=print)
                 continue
@@ -3067,6 +3097,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     # The leads view, stored: computing it takes seconds, too slow for an MCP client.
     store_view(con, "debtor_owner_candidates")
     legal_lots.store(con)  # parcel_equity reads it
+    other_interest.build(con)  # and this
     store_view(con, "parcel_equity")
     store_view(con, "parcel_facts")
     bankruptcy_facts.store(con)
@@ -3384,6 +3415,7 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
     chain_of_title.sync_subtypes(con)
     steps: list[tuple[str, Any]] = [
         ("legal_lots", partial(legal_lots.store, con, log)),  # parcel_equity reads it
+        ("other_interest", partial(other_interest.build, con, log)),  # and this
         *((t, partial(store_view, con, t, log, resume=True)) for t in STORED_VIEWS),
         ("bankruptcy_facts", partial(bankruptcy_facts.store, con, log)),
         ("docket_events", partial(docket_events.store, con, log)),

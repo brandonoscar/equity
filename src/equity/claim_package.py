@@ -183,15 +183,26 @@ def _open_mortgages_on(con: duckdb.DuckDBPyConnection, uid: str, on: date,
     paid = """AND NOT EXISTS (SELECT 1 FROM payoff_links p WHERE p.source_id = i.source_id
               AND p.mortgage_uid = i.instrument_uid AND p.status = 'paid'
               AND p.last_on <= ?)""" if has and has[0] else ""  # fmt: skip
+    # a company's loan on its leases (equity.matching.other_interest) is not the owner's; where
+    # the lot's owner can't be told it is listed at no amount, so nothing is worked out from it
+    has = con.execute(
+        "SELECT count(*) FROM duckdb_tables() WHERE table_name = 'other_interest_lots'"
+    ).fetchone()
+    amount, lease, own = "i.amount", "", ""
+    if has and has[0]:
+        amount = "CASE WHEN oi.instrument_uid IS NULL THEN i.amount END AS amount"
+        lease = """LEFT JOIN other_interest_lots oi ON oi.parcel_uid = x.parcel_uid
+          AND oi.source_id = i.source_id AND oi.instrument_uid = i.instrument_uid"""
+        own = "AND oi.holder_known IS NOT true"
     rows = _rows(con, f"""
-        SELECT i.source_id || ':' || i.instrument_uid AS ref, i.recorded_on, i.amount
-        FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
+        SELECT i.source_id || ':' || i.instrument_uid AS ref, i.recorded_on, {amount}
+        FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid) {lease}
         WHERE x.parcel_uid = ? AND i.doc_type IN {_in(MORTGAGES)} AND i.recorded_on <= ?
           AND NOT EXISTS (
               SELECT 1 FROM instrument_refs r JOIN instruments ri
                 ON ri.source_id = r.source_id AND ri.instrument_uid = r.from_uid
               WHERE r.source_id = i.source_id AND r.to_uid = i.instrument_uid
-                AND r.ref_type = 'releases' AND ri.recorded_on <= ?) {paid}
+                AND r.ref_type = 'releases' AND ri.recorded_on <= ?) {paid} {own}
         ORDER BY i.recorded_on, ref""", [uid, on, on, *([on] if paid else [])])  # noqa: S608  # fmt: skip
     known = sum(float(r["amount"]) for r in rows if r["amount"] is not None)
     return {"covered": covered, "mortgages": rows, "principal_known": known,

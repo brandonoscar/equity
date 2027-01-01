@@ -72,7 +72,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from datetime import UTC, date, datetime, timedelta
 from itertools import pairwise
 from pathlib import Path
@@ -960,6 +960,33 @@ HOLDS = ("lender", "creditor", "plaintiff")
 HOLDER_FLAGS = (None, "government", "one_word")
 
 
+def _other_interest(con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]], parcel: str
+                    ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:  # fmt: skip
+    """The stack's papers without the mortgages of a borrower who does not own the lot (a gas
+    company's loan on its leases, recorded on every leased lot), and those mortgages, each with
+    `other_interest`: what it states and the count of lots that shows it. Both by the rule of
+    equity.matching.other_interest; an index built before it has none."""
+    has = con.execute(
+        "SELECT count(*) FROM duckdb_tables() WHERE table_name = 'other_interest_lots'"
+    ).fetchone()
+    found = {} if not has or not has[0] else {
+        (r["source_id"], r["instrument_uid"]): r for r in _rows(con, """
+            SELECT * FROM other_interest_lots WHERE parcel_uid = ?""", [parcel])}  # fmt: skip
+    mine, elsewhere = [], []
+    for d in docs:
+        if (r := found.get((d["source_id"], d["instrument_uid"]))) is None:
+            mine.append(d)
+            continue
+        elsewhere.append(d | {"other_interest": {
+            "ref": f"{d['source_id']}:{d['instrument_uid']}", "recorded_on": d["recorded_on"],
+            "doc_type_raw": d["doc_type_raw"], "amount": d["amount"], "parties": d["parties"],
+            "released": bool(d["released"]), "lots": r["lots"],
+            "holder_known": r["holder_known"],
+            "lots_with_holder": r["lots_with_holder"],
+            "lots_borrower_named": r["lots_borrower_named"]}})  # fmt: skip
+    return mine, elsewhere
+
+
 def _debts(con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]], parcel: str,
            as_of: date | None = None) -> dict[str, Any]:  # fmt: skip
     """The stack's papers and links for equity.matching.same_debt (which papers record one
@@ -1681,17 +1708,19 @@ def values_by_source(
 
 
 def equity_by_value(values: list[dict[str, Any]], docs: list[dict[str, Any]],
-                    debts: dict[str, Any] | None = None) -> list[dict[str, Any]]:  # fmt: skip
+                    debts: dict[str, Any] | None = None,
+                    maybe: Sequence[dict[str, Any]] = ()) -> list[dict[str, Any]]:  # fmt: skip
     """Beside each source's value (values_by_source), that value less the principal the open
     mortgages and deeds of trust of the stack state: gross equity by value source, one row per
     source, never combined. Mortgages stating no principal are counted, not guessed, and then
-    the figure is an upper bound (`open_mortgages_without_amount` > 0)."""
+    the figure is an upper bound (`open_mortgages_without_amount` > 0). `maybe`: open loans that
+    may or may not be the lot owner's (_other_interest): with one, the figure is unknown."""
     m = _mortgages_open(docs, debts)
     known = m["principal_known"]
     return [{"source_id": v["source_id"], "tax_year": v["tax_year"], "basis": v["basis"],
              "value": v["value"], "open_mortgage_principal_known": known,
              "open_mortgages_without_amount": m["without_amount"],
-             "value_less_open_mortgages": round(float(v["value"]) - known, 2)}
+             "value_less_open_mortgages": None if maybe else round(float(v["value"]) - known, 2)}
             for v in values]  # fmt: skip
 
 
@@ -1773,6 +1802,9 @@ def priority_stack(
                      and (r["source_id"], r["party_id"]) in who}  # fmt: skip
             d["secured_party"] = sorted(n for role, n in named if role == "grantor")
             d["debtor_side"] = sorted(n for role, n in named if role == "grantee")
+    docs, elsewhere = _other_interest(con, docs, parcel)
+    maybe = [d for d in elsewhere
+             if not d["released"] and not d["other_interest"]["holder_known"]]  # fmt: skip
     _assignment_chains(con, docs, as_of)
     _party_releases(con, docs, parcel, as_of)
     _lien_party_releases(con, docs, parcel, as_of)
@@ -1783,7 +1815,7 @@ def priority_stack(
     _court_sales(con, docs, parcel, as_of)
     debts = _debts(con, docs, parcel, as_of)
     order = _lien_order(con, docs, debts, parcel, as_of)
-    not_held = _loans_not_held(con, docs, debts, parcel, as_of)
+    not_held = _loans_not_held(con, [*docs, *elsewhere], debts, parcel, as_of)
     today = as_of or datetime.now(UTC).date()
     order["doubts"] = _order_doubts(con, docs, not_held, parcel, today, as_of)
     periods = chain_of_title.periods(con, [parcel])
@@ -1823,10 +1855,11 @@ def priority_stack(
         "parcel_uid": parcel, "value": value[0] if value else None,
         "value_tax_year": value[1] if value else None,
         "values_by_source": by_source,
-        "equity_by_value": equity_by_value(by_source, docs, debts), "encumbrances": docs,
+        "equity_by_value": equity_by_value(by_source, docs, debts, maybe), "encumbrances": docs,
         "agreements": debts["agreements"], "mortgage_debts": _mortgages_open(docs, debts),
         "lien_order": order, "loans_not_held": not_held,
         "fixture_filings": _fixture_filings(con, parcel, as_of),
+        "other_interest_loans": [x["other_interest"] for x in elsewhere],
         "tax_delinquencies": tax,
         "owners_of_record": n_owners, "owner_share": share,
         "owner_share_basis": "equal_split_assumed" if share is not None else None,
@@ -1854,8 +1887,9 @@ def priority_stack(
             "mortgages_open": _mortgages_open(docs, debts),
             "as_of_rule": AS_OF_RULE,
         }
-    out["positions"] = [_position(d, docs, tax, out["value"], share, debts, order) for d in docs
-                        if not d["released"]]  # fmt: skip
+    out["positions"] = [
+        _position(d, docs, tax, out["value"], share, debts, order, maybe)
+        for d in docs if not d["released"]]  # fmt: skip
     if lien is None:
         return out
     mine = next((d for d in docs if lien in (d["instrument_uid"],
@@ -1871,7 +1905,7 @@ def priority_stack(
             "equity_behind_lien": None, "senior": [], "junior": [],
             "note": "a recorded release or satisfaction points at this lien"}  # fmt: skip
         return out
-    pos = _position(mine, docs, tax, out["value"], share, debts, order)
+    pos = _position(mine, docs, tax, out["value"], share, debts, order, maybe)
     own = set(pos["own_debt_papers"])
     junior = [d for d in docs if not d["released"] and d["instrument_uid"] != lien
               and d["instrument_uid"] not in pos["senior"]
@@ -1919,7 +1953,8 @@ def _mortgages_open(docs: list[dict[str, Any]], debts: dict[str, Any] | None = N
 
 def _position(d: dict[str, Any], docs: list[dict[str, Any]], tax: list[dict[str, Any]],
               value: Any, share: float | None, debts: dict[str, Any] | None = None,
-              order: dict[str, Any] | None = None) -> dict[str, Any]:  # fmt: skip
+              order: dict[str, Any] | None = None,
+              maybe: Iterable[dict[str, Any]] = ()) -> dict[str, Any]:  # fmt: skip
     """One encumbrance's place in the stack: the open documents ahead of it (tax liens, and
     anything recorded the same day or before, same-day as senior), delinquent tax listings
     (unknown amounts), the known amount ahead, and the equity behind it when every amount
@@ -1937,6 +1972,9 @@ def _position(d: dict[str, Any], docs: list[dict[str, Any]], tax: list[dict[str,
     when recorded subordinations change the order, `as_subordinated` gives this document's rank,
     what is ahead of it, the amount and the equity behind it in the order they state."""
     when = d["recorded_on"]
+    # a company's loan on many lots, which may be this lot's owner's: ahead at no known amount
+    may_be = [x["instrument_uid"] for x in maybe
+              if when and x["recorded_on"] and x["recorded_on"] <= when]  # fmt: skip
     own = set((d.get("debt") or {}).get("papers") or ()) - {
         f"{d['source_id']}:{d['instrument_uid']}"
     }
@@ -1950,7 +1988,7 @@ def _position(d: dict[str, Any], docs: list[dict[str, Any]], tax: list[dict[str,
     blank = [at[u] for x in ahead for u in x.unstated if u in at]
     unstated = [s["instrument_uid"] for s in blank if s["doc_type"] in LAND_CONTRACTS]
     unknown = [s["instrument_uid"] for s in blank if s["doc_type"] not in LAND_CONTRACTS]
-    unknown += [f"{t['source_id']}:{t['certificate_no'] or 'delinquent'}" for t in tax]
+    unknown += [f"{t['source_id']}:{t['certificate_no'] or 'delinquent'}" for t in tax] + may_be
     equity = None
     if value is not None and not unknown:
         equity = round(float(value) - known, 2)
@@ -1965,6 +2003,7 @@ def _position(d: dict[str, Any], docs: list[dict[str, Any]], tax: list[dict[str,
         blank_ = [got[u] for x in total for u in x.unstated if u in got]
         no_amount = [s["instrument_uid"] for s in blank_ if s["doc_type"] not in LAND_CONTRACTS]
         no_amount += [f"{t['source_id']}:{t['certificate_no'] or 'delinquent'}" for t in tax]
+        no_amount += may_be
         amount = sum(x.amount or 0.0 for x in total)
         stated = {
             "rank": 1 + len(total) + len(tax), "senior": [s["instrument_uid"] for s in first],
