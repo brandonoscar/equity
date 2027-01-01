@@ -1,0 +1,6 @@
+# Stored owner lists no run read before (docs/owner_lists.md): owners, share with a mailing
+# address, and the date the source was last read.
+sources:
+  - sc.oconee.parcels  # 63,025 owners, mailing 100%, read 2026-12-14
+  - sc.darlington.parcels  # 41,597 owners, mailing 100%, read 2026-12-14
+  - sc.barnwell.parcels  # 15,532 owners, mailing 99%, read 2026-12-15

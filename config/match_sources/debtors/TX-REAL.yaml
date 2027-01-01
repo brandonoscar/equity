@@ -12,3 +12,16 @@
 sources:
   tx.lubbock.recorder_index: &recorded [ABSTRACT_OF_JUDGMENT, TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
   tx.tom_green.recorder_index: *recorded
+  # Tax debt lists added 2026-12-28 (docs/tax_debt_lists.md):
+  tx.angelina.tax_roll_delinquent: [TAX_LIEN_STATE]  # 7,309 debts, named 7,309, parcel 4,765
+  tx.bell.tax_roll_delinquent: [TAX_LIEN_STATE]  # 18,285 debts, named 18,285, parcel 9,560
+  tx.calhoun.tax_roll_delinquent: [TAX_LIEN_STATE]  # 2,487 debts, named 2,487, parcel 1,438
+  tx.gillespie.tax_roll_delinquent: [TAX_LIEN_STATE]  # 1,269 debts, named 1,269, parcel 656
+  tx.kendall.tax_roll_delinquent: [TAX_LIEN_STATE]  # 1,291 debts, named 1,291, parcel 621
+  tx.kerr.tax_roll_delinquent: [TAX_LIEN_STATE]  # 1,995 debts, named 1,995, parcel 842
+  tx.red_river.tax_roll_delinquent: [TAX_LIEN_STATE]  # 2,420 debts, named 2,420, parcel 1,307
+  tx.san_patricio.tax_roll_delinquent: [TAX_LIEN_STATE]  # 7,849 debts, named 7,849, parcel 4,645
+  tx.trinity.tax_roll_delinquent: [TAX_LIEN_STATE]  # 6,944 debts, named 6,944, parcel 6,532
+  tx.walker.tax_roll_delinquent: [TAX_LIEN_STATE]  # 4,464 debts, named 4,464, parcel 3,389
+  # City of Tyler: names no owner, only the parcel.
+  tx.tyler.delinquent_properties: [TAX_LIEN_STATE]  # 438 debts, named 0

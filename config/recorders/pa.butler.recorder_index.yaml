@@ -10,8 +10,8 @@
 # six days of 2026):
 #  - satisfactions name the lender first (1,242 of 1,288 first sides are companies, 1,247 second
 #    sides people); mortgages the borrower first; assignments run assignor to assignee.
-#  - MTG. RELEASE is mostly a lender freeing one lot of a builder's mortgage: it loads as a RELEASE
-#    without a ref, so it does not end the mortgage it cites.
+#  - MTG. RELEASE is a lender freeing part of the land (one lot of a builder's mortgage): it loads
+#    as a PARTIAL_RELEASE, which ends no mortgage. None of 9,635 cites a loan.
 #  - Consideration is the deed price and the mortgage amount (every sampled mortgage has one).
 #  - FINANCING STATEMENT documents are filings in the land records: FIXTURE_FILING, as in
 #    pa.dauphin.recorder_index.
@@ -142,7 +142,7 @@ codes:
   "MTG. ADD. & MODIFICATION": {doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
   "MTG. ADDENDUM": {doc_type: OTHER, grantors: other, grantees: other}
   "MTG. EXT. & ADD.": {doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
-  "MTG. RELEASE": {doc_type: RELEASE, grantors: lender, grantees: borrower}
+  "MTG. RELEASE": {doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
   "POSTPONEMENT OF MTG.": {doc_type: SUBORDINATION, grantors: other, grantees: other}
   "RE-RECORDED MORTGAGE": {doc_type: MORTGAGE, grantors: borrower, grantees: lender, ref: re_records}
   "RELEASE OF MARITAL CLAIMS": {doc_type: OTHER, grantors: other, grantees: other}

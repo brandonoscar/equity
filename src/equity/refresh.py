@@ -18,6 +18,7 @@ Cadence and mode per source come from config/refresh.yaml. `start` prepares a so
   extend             (switched off) a finished recorder or court index: the days since its last
                      read are added to the plan, finished parts stay, and the newest finished
                      days are read a second time to a version set aside (equity.extend).
+                     Once on, for the sources refresh.yaml lists under `first` alone.
 A source that cannot be prepared is logged and skipped; `finish` does not record it.
 Until `finish` accepts the new build, `lake_sync push` stores nothing of it and storage keeps the
 last good one (lake_sync.UNACCEPTED). `finish` refuses a build that did not complete, whose main
@@ -54,6 +55,7 @@ import json
 import os
 import shutil
 import sys
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -123,8 +125,8 @@ class Rule:
 
 
 def rules(config_dir: Path | None = None, trial: bool = False) -> list[Rule]:
-    """The refresh rules, first match first. Those of `extend` count once it is switched on, or
-    with `trial`, for a run by hand."""
+    """The refresh rules, first match first. Those of `extend` count once it is switched on, for
+    its `first` sources alone, or with `trial`, for a run by hand."""
     out: list[Rule] = []
     for i, r in enumerate(_load("refresh.yaml", config_dir)["rules"]):
         mode = r.get("mode", "rebuild")
@@ -138,10 +140,12 @@ def rules(config_dir: Path | None = None, trial: bool = False) -> list[Rule]:
         out.append(Rule(tuple(r["match"]), tuple(r.get("exclude") or ()),
                         timedelta(hours=hours), mode, r.get("listing_table")))  # fmt: skip
     ext = _load("refresh.yaml", config_dir).get(extend.MODE) or {}
-    if ext.get("on") is True or (trial and ext):
+    # YAML reads a bare `on` as true, so `on: true` arrives as {True: True}: read for the word "on"
+    # alone, the switch did nothing.
+    if ext.get("on", ext.get(True)) is True or (trial and ext):
         out.append(
             Rule(
-                match=tuple(ext["match"]),
+                match=tuple(ext["match"] if trial else _first(ext)),
                 exclude=tuple(ext.get("exclude") or ()),
                 every=timedelta(hours=float(ext["every_hours"])),
                 mode=extend.MODE,
@@ -150,6 +154,31 @@ def rules(config_dir: Path | None = None, trial: bool = False) -> list[Rule]:
             )
         )
     return out
+
+
+ALL = "all"  # extend: `first: {sources: all}` adds days to every index it covers
+
+
+def _first(ext: Mapping[str, Any]) -> list[str]:
+    """The sources `extend` starts with: source ids it covers, or its own patterns for `all`. No
+    list, or an empty one, is no source: a line lost in an edit must not mean every index."""
+    sources = (ext.get("first") or {}).get("sources") or []
+    if sources == ALL:
+        return [str(p) for p in ext["match"]]
+    for sid in (out := [str(s) for s in sources]):
+        covered = any(fnmatch.fnmatchcase(sid, p) for p in ext["match"])
+        if set(sid) & set("*?[") or not covered or sid in (ext.get("exclude") or ()):
+            raise ValueError(f"refresh.yaml extend: first names {sid}: source ids it covers, "
+                             f"or {ALL!r}")  # fmt: skip
+    return out
+
+
+def places(config_dir: Path | None = None) -> int:
+    """How many finished indexes one run of the refresh workflow adds new days to at most."""
+    ext = _load("refresh.yaml", config_dir)[extend.MODE]
+    first = ext.get("first") or {}
+    return int(ext["per_run"] if first.get("sources") == ALL
+               else first.get("per_run") or ext["per_run"])  # fmt: skip
 
 
 FIXED = "fixed"  # publisher_updates value: a closed extract the publisher does not add to
@@ -842,7 +871,7 @@ def main(argv: list[str] | None = None) -> int:
             ids = [s for s in ids if (r := rule_for(s, rule_list)) and r.mode == args.mode]
         ids = ids[: args.limit] if args.limit else ids
         if args.mode == "rebuild":  # the workflow's weekly lists; these have places of their own
-            ids += added[: int(_load("refresh.yaml")[extend.MODE]["per_run"])]
+            ids += added[: places()]
         print(" ".join(ids))
         return 0
     if args.cmd == "gate":

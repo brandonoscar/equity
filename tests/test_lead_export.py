@@ -103,6 +103,25 @@ def test_the_contact_log_only_appends(tmp_path: Path, monkeypatch: pytest.Monkey
     assert lead_export.main(["export", "--run", "XX", "--derived", str(tmp_path)]) == 1
 
 
+def test_a_vacated_judgment_is_not_shown_as_one_the_debtor_paid(
+    lake: Path,  # noqa: F811
+    tmp_path: Path,
+    config: None,  # noqa: F811
+) -> None:
+    for f in (lake / "zz.court" / "judgment_event").glob("*.parquet"):
+        f.unlink()
+    _write(lake / "zz.court" / "judgment_event" / "0.parquet", [
+        {"judgment_uid": "j1", "event": "vacated", "event_date": "2021-03-15",
+         "source_id": "zz.court"}])  # fmt: skip
+    _run(lake, tmp_path / "zz")
+    out = tmp_path / "intake.csv"
+    lead_export.intake("ZZ", out, derived=tmp_path, lake=lake, log=tmp_path / "log.jsonl")
+    i1 = {r["Record ID"]: r for r in _rows(out)}["i1"]
+    assert i1["Debtor paid another judgment"] == ""
+    assert "vacated by the court [j1]" in i1["Other judgments against debtor"]
+    assert "release found" not in i1["Other judgments against debtor"]
+
+
 def test_intake_writes_every_claim_in_the_template_columns(
     lake: Path,  # noqa: F811
     tmp_path: Path,
@@ -186,7 +205,8 @@ def test_intake_writes_every_claim_in_the_template_columns(
     assert j1["Equity estimate basis"] == (
         "value 36061-1 1.00 appraised 2026 source not named; 36061-2 1.00 appraised 2025 "
         "source not named; mortgages not checked in every county of the debtor's parcels "
-        "(no recorder index loaded, or not all its mortgages are tied to parcels): "
+        "(no recorder index loaded, not all its mortgages are tied to parcels, or a company's "
+        "loan on many lots may not be the owner's): "
         "no estimate")  # fmt: skip
     assert (i2["Equity estimate basis"], i3["Equity estimate basis"]) == (
         "no parcel value loaded: no estimate", "")  # fmt: skip
