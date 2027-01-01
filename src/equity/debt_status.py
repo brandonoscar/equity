@@ -9,8 +9,14 @@ printed word means (open, paid, vacated, released, dismissed, written_off). Exac
                                        load stops with the word named instead of guessing.
   MARKS / mark(status)                 the mark the record carries after its printed type
                                        (" (satisfied)" for paid, as the lien lists already do)
-  payment_reading(status, records,     what an open debt may say: 'partly paid, balance not
-                  partly_paid)         checked' when a partial payment is recorded; 'unpaid'
+  payment_reading(status, records,     what an open debt may say: 'court disposition not
+                  partly_paid,         read' when the court printed a disposition on it that
+                  unread_disposition)  the source's config does not map (Settled, Released,
+                                       Vacated...: something happened to it, not read);
+                                       'case closed, payoff not stated' when the court
+                                       closed its case and printed no disposition;
+                                       'partly paid, balance not
+                                       checked' when a partial payment is recorded; 'unpaid'
                                        only when its source records payments for its entry
                                        date (records is True); else
                                        'payoffs not checked' (equity.matching.payoffs's
@@ -62,6 +68,8 @@ ALWAYS_CLOSED = ("paid", "vacated", "released")
 UNPAID = "unpaid"
 NOT_CHECKED = "payoffs not checked"  # equity.matching.payoffs.NOT_CHECKED, the same words
 PARTLY_PAID = "partly paid, balance not checked"
+DISPOSITION_NOT_READ = "court disposition not read"
+CASE_CLOSED = "case closed, payoff not stated"
 
 
 class DebtStatusError(ValueError):
@@ -176,9 +184,15 @@ def status_of(
     return Status("open", ())
 
 
-def payment_reading(status: str, records_payments: bool | None,
-                    partly_paid: bool = False) -> str:  # fmt: skip
+def payment_reading(status: str, records_payments: bool | None, partly_paid: bool = False,
+                    unread_disposition: bool = False,
+                    case_closed: bool = False) -> str:  # fmt: skip
     """The debt's status as it may be shown. A closed or other printed status stands. An open
+    debt whose court printed a disposition the config does not map (unread_disposition:
+    'Settled', 'Discontinued', 'Released', an undated 'Satisfied') reads DISPOSITION_NOT_READ:
+    its own record says something happened to it, so it is not shown as owed. One whose court
+    marks its case closed with no disposition on it (case_closed) reads CASE_CLOSED: how it
+    ended is not stated. An open
     debt with a recorded partial payment reads PARTLY_PAID, never plain UNPAID: what is left
     is not computed. Otherwise an open debt reads UNPAID only when its source records payments
     for it (True, measured from the source's stored endings, for its entry date); when the
@@ -188,6 +202,10 @@ def payment_reading(status: str, records_payments: bool | None,
         raise ValueError(f"unknown status {status!r}")
     if status != "open":
         return status
+    if unread_disposition:
+        return DISPOSITION_NOT_READ
+    if case_closed:
+        return CASE_CLOSED
     if partly_paid:
         return PARTLY_PAID
     return UNPAID if records_payments is True else NOT_CHECKED

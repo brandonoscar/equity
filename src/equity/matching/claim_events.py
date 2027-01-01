@@ -37,6 +37,19 @@ From each table:
                           -> released, no date, when the status closes a debt; dismissed and
                           written off are kept only as statements unless the owner's setting
                           closes them
+    data_issue            in a CountySuite court (closed_case_sources), a disposition the court
+                          printed on the judgment that the source's
+                          config does not map (DISPOSITION_ISSUE: 'Settled', 'Discontinued',
+                          'Released', 'Vacated', or 'Satisfied' with no date): a statement only
+                          (reason disposition_not_read, the printed word in `said`), never a
+                          release. The judgment's own record says something happened to it,
+                          so it cannot read as plainly unpaid (equity.debt_status)
+    court_case            a judgment whose case the court marks closed, in a source whose
+                          platform prints the case's own open or closed flag
+                          (closed_case_sources: CountySuite prothonotaries): a statement only
+                          (reason case_closed, the word in `said`), never a release. The court
+                          closed the case and the judgment carries no disposition: how it ended
+                          is not stated, so it cannot read as plainly unpaid either
 
 Nothing here says a claim is still owed: a claim with no statement may simply have one that
 is not loaded.
@@ -53,25 +66,31 @@ what the record says (reason), not only its kind:
                                    the judgment stands (kind NULL: not in `out`)
              dismissed, written_off  a lien list's printed status (equity.debt_status): not
                                    paid; ends the claim only under the owner's setting
+             disposition_not_read  the court printed a disposition the config does not map
+                                   (kind NULL: not in `out`); the word is in `said`
+             case_closed           the judgment's case is marked closed (kind NULL)
              assigned, renewed, revived
     amount   the amount the statement prints (a partial satisfaction's), else NULL
+    said     the word the record printed, for a disposition_not_read, else NULL
     source_id, cite   the source and the stored row ('table:row_id') it was read from
 
 and endings(con, out) folds them to one row per claim (`out`_ending): whether it ended, by
-what and on what date, what was paid in part, the last assignment and renewal, and every
-statement in date order.
+what and on what date, what was paid in part, the dispositions printed and not read, the last
+assignment and renewal, and every statement in date order.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import cache
 from pathlib import Path
 from typing import Any
 
 import duckdb
+import yaml
 
 from equity import debt_status
-from equity.config import _load
+from equity.config import CONFIG_DIR, _load
 
 CONFIG = "claim_citations.yaml"
 V = "VARCHAR"
@@ -81,6 +100,19 @@ FILING_COLS = {"row_id": V, "source_id": V, "judgment_uid": V, "venue": V, "fili
                "filed_on": "DATE", "instrument_uid": V}  # fmt: skip
 CLOCK_COLS = {"row_id": V, "source_id": V, "judgment_uid": V, "event": V, "event_date": "DATE"}
 REF_COLS = {"row_id": V, "source_id": V, "from_uid": V, "to_uid": V, "ref_type": V}
+ISSUE_COLS = {"row_id": V, "source_id": V, "issue_code": V, "detail": V,
+              "superseded_at": "TIMESTAMP"}  # fmt: skip
+# The data_issue an adapter writes for a judgment disposition its config does not map
+# (equity.adapters.countysuite): detail carries judgment_uid and the printed disposition.
+DISPOSITION_ISSUE = "judgment_disposition_unmapped"
+CASE_COLS = {"row_id": V, "case_uid": V, "source_id": V, "status": V,
+             "superseded_at": "TIMESTAMP"}  # fmt: skip
+JUDG_COLS = {"judgment_uid": V, "case_uid": V, "source_id": V, "superseded_at": "TIMESTAMP"}
+# Platforms whose court_case.status is the court's own open/closed flag for the case
+# (equity.adapters.countysuite writes 'closed' when the portal says the case is not open).
+# The same adapters are the only ones that write DISPOSITION_ISSUE.
+CLOSED_CASE_PLATFORMS = frozenset({"countysuite", "countysuite_portal", "countysuite_listing"})
+CLOSED_WORD = "closed"
 INST_COLS = {"row_id": V, "instrument_uid": V, "source_id": V, "doc_type": V, "doc_type_raw": V,
              "recorded_on": "DATE", "instrument_number": V, "book": V, "page": V,
              "legal_desc_raw": V}  # fmt: skip
@@ -166,6 +198,19 @@ def paper_events(con: duckdb.DuckDBPyConnection, name: str, lake: Path,
         JOIN j ON j.source_id = c.source_id AND j.court_id IS NOT DISTINCT FROM c.court_id
              AND j.case_number_norm = c.case_number_norm AND l.entry_date >= j.entered_on
     """)  # noqa: S608 - names are this module's own
+
+
+@cache
+def closed_case_sources(config_dir: Path | None = None) -> frozenset[str]:
+    """Sources whose court_case.status is the court's own closed flag: the court configs
+    (config/courts_state) of a CLOSED_CASE_PLATFORMS platform."""
+    out = set()
+    for path in sorted(((config_dir or CONFIG_DIR) / "courts_state").glob("*.yaml")):
+        spec = yaml.safe_load(path.read_text())
+        if (isinstance(spec, dict) and spec.get("platform") in CLOSED_CASE_PLATFORMS
+                and spec.get("source_id")):  # fmt: skip
+            out.add(str(spec["source_id"]))
+    return frozenset(out)
 
 
 def citations(config_dir: Path | None = None) -> dict[str, Citation]:
@@ -268,6 +313,10 @@ def build(
     _view(con, p + "clock", lake, srcs, "clock_event", CLOCK_COLS)
     _view(con, p + "ref", lake, srcs, "instrument_ref", REF_COLS)
     _view(con, p + "inst", lake, srcs, "instrument", INST_COLS)
+    closed = sorted(set(srcs) & closed_case_sources())
+    _view(con, p + "issue", lake, closed, "data_issue", ISSUE_COLS)
+    _view(con, p + "case", lake, closed, "court_case", CASE_COLS)
+    _view(con, p + "judg", lake, closed, "judgment", JUDG_COLS)
     rules = {s: c for s, c in citations(config_dir).items() if s in srcs}
     con.execute(cite_sql(rules, p + "inst", p + "cite"))
     ev = _pairs(JUDGMENT_EVENTS, EVENT_REASONS)
@@ -279,38 +328,53 @@ def build(
         SELECT DISTINCT * FROM (
             SELECT e.judgment_uid AS uid, k.kind, k.reason, 'docket' AS basis,
                    e.event_date AS event_on, 'judgment_event' AS origin, NULL::VARCHAR AS from_uid,
-                   e.amount, e.source_id, 'judgment_event:' || e.row_id AS cite
+                   e.amount, e.source_id, 'judgment_event:' || e.row_id AS cite,
+                   NULL::VARCHAR AS said
             FROM {p}event e JOIN (VALUES {ev}) k(v, kind, reason) ON k.v = e.event
             UNION ALL
             SELECT e.judgment_uid, k.kind, k.reason, 'docket', e.event_date, 'docket_entry',
-                   NULL, NULL, NULL, NULL
+                   NULL, NULL, NULL, NULL, NULL
             FROM {p}paper e JOIN (VALUES {ev}) k(v, kind, reason) ON k.v = e.event
             UNION ALL
             SELECT f.judgment_uid, k.kind, k.reason,
                    CASE WHEN f.venue = 'court' THEN 'docket' ELSE 'recorded' END,
                    f.filed_on, 'judgment_lien_filing', f.instrument_uid, NULL, f.source_id,
-                   'judgment_lien_filing:' || f.row_id
+                   'judgment_lien_filing:' || f.row_id, NULL
             FROM {p}filing f JOIN (VALUES {fk}) k(v, kind, reason) ON k.v = f.filing_kind
             UNION ALL
             SELECT c.judgment_uid, k.kind, k.reason, 'docket', c.event_date, 'clock_event', NULL,
-                   NULL, c.source_id, 'clock_event:' || c.row_id
+                   NULL, c.source_id, 'clock_event:' || c.row_id, NULL
             FROM {p}clock c JOIN (VALUES {ck}) k(v, kind, reason) ON k.v = c.event
             UNION ALL
             SELECT r.to_uid, k.kind, k.reason, 'recorded', i.recorded_on, 'instrument_ref',
-                   r.from_uid, NULL, r.source_id, 'instrument_ref:' || r.row_id
+                   r.from_uid, NULL, r.source_id, 'instrument_ref:' || r.row_id, NULL
             FROM {p}ref r JOIN (VALUES {rf}) k(v, kind, reason) ON k.v = r.ref_type
             LEFT JOIN (SELECT instrument_uid, min(recorded_on) AS recorded_on FROM {p}inst
                        GROUP BY 1) i ON i.instrument_uid = r.from_uid
             UNION ALL
             SELECT c.to_uid, k.kind, k.reason, 'recorded', c.from_on, 'citation', c.from_uid,
-                   NULL, NULL, NULL
+                   NULL, NULL, NULL, NULL
             FROM {p}cite c JOIN (VALUES {rf}) k(v, kind, reason) ON k.v = c.ref_type
             UNION ALL
             SELECT DISTINCT instrument_uid,  -- the record's status mark (equity.debt_status)
                    CASE WHEN status_closed(debt_status(doc_type_raw)) THEN 'released' END,
                    replace(debt_status(doc_type_raw), 'paid', 'satisfied'), 'recorded',
-                   NULL::DATE, 'doc_type_raw', NULL, NULL, source_id, 'instrument:' || row_id
+                   NULL::DATE, 'doc_type_raw', NULL, NULL, source_id, 'instrument:' || row_id,
+                   NULL
             FROM {p}inst WHERE debt_status(doc_type_raw) <> 'open'
+            UNION ALL
+            SELECT json_extract_string(i.detail, 'judgment_uid'), NULL, 'disposition_not_read',
+                   'docket', NULL::DATE, 'data_issue', NULL, NULL, i.source_id,
+                   'data_issue:' || i.row_id,
+                   nullif(trim(json_extract_string(i.detail, 'disposition')), '')
+            FROM {p}issue i
+            WHERE i.issue_code = {_lit(DISPOSITION_ISSUE)} AND i.superseded_at IS NULL
+            UNION ALL
+            SELECT j.judgment_uid, NULL, 'case_closed', 'docket', NULL::DATE, 'court_case',
+                   NULL, NULL, c.source_id, 'court_case:' || c.row_id, c.status
+            FROM {p}case c JOIN {p}judg j ON j.case_uid = c.case_uid AND j.source_id = c.source_id
+            WHERE c.superseded_at IS NULL AND j.superseded_at IS NULL
+              AND lower(trim(c.status)) = {_lit(CLOSED_WORD)}
         ) WHERE uid IS NOT NULL
     """)  # noqa: S608
     con.execute(f"""
@@ -338,12 +402,17 @@ SELECT uid,
        count(*) FILTER (WHERE reason = 'partial_satisfaction') AS partial_payments,
        sum(amount) FILTER (WHERE reason = 'partial_satisfaction') AS partly_paid,
        max(event_on) FILTER (WHERE reason = 'partial_satisfaction') AS last_partial_on,
+       count(*) FILTER (WHERE reason = 'disposition_not_read') AS unread_dispositions,
+       bool_or(reason = 'case_closed') AS case_closed,
+       list(DISTINCT said ORDER BY said) FILTER (WHERE reason = 'disposition_not_read'
+                                                 AND said IS NOT NULL) AS unread_words,
        max(event_on) FILTER (WHERE reason = 'assigned') AS last_assigned_on,
        max(event_on) FILTER (WHERE reason IN ('renewed', 'revived')) AS last_renewed_on,
        list(DISTINCT source_id ORDER BY source_id) FILTER (WHERE source_id IS NOT NULL)
          AS sources,
        list({{'reason': reason, 'on': event_on, 'amount': amount, 'basis': basis,
-              'origin': origin, 'cite': cite}} ORDER BY event_on NULLS LAST, reason, cite)
+              'origin': origin, 'cite': cite, 'said': said}}
+         ORDER BY event_on NULLS LAST, reason, cite)
          AS statements
 FROM {out}_statement GROUP BY uid
 """
@@ -361,7 +430,10 @@ def endings(con: duckdb.DuckDBPyConnection, out: str = "claim_event") -> None:
     with a statement. ended: a satisfied, vacated or released statement; ended_by the earliest
     such (on one date, satisfied before vacated before released; an undated '(satisfied)' mark
     last); partial payments counted and summed where they print an amount (the judgment
-    stands). A claim with no row has no statement loaded, which is not proof it is owed."""
+    stands); dispositions the court printed and the config does not map counted, with their
+    words (unread_dispositions, unread_words: not an ending), and whether the court marks its
+    case closed (case_closed: not an ending either). A claim with no row has no
+    statement loaded, which is not proof it is owed."""
     reasons = ending_reasons()
     ends = ", ".join(_lit(r) for r in reasons)
     rank = (
