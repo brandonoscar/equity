@@ -282,16 +282,22 @@ def brief(con: duckdb.DuckDBPyConnection, uids: list[str], hidden: Hidden) -> li
     if not uids:
         return []
     rows = _rows(con, """
-        SELECT p.parcel_uid, arg_max({'line1': a.line1, 'city': a.city, 'zip5': a.zip5},
-                   (regexp_matches(coalesce(a.line1, ''), '^[1-9]')::INT * 8
-                    + (a.line1 IS NOT NULL)::INT * 4 + (a.zip5 IS NOT NULL)::INT * 2
-                    + (a.city IS NOT NULL)::INT, p.source_id, a.address_id)) AS place, arg_max(
-                   {'year': v.tax_year, 'market': v.appraised_total, 'taxed': v.assessed_value},
-                   (coalesce(v.tax_year, 0), v.appraised_total IS NOT NULL, v.source_id)) FILTER (
-                   coalesce(v.appraised_total, v.assessed_value) IS NOT NULL) AS value
-        FROM parcels p LEFT JOIN addresses a ON a.address_id = p.situs_address_id
-        LEFT JOIN parcel_values v ON v.source_id = p.source_id AND v.parcel_uid = p.parcel_uid
-        WHERE list_contains(?, p.parcel_uid) GROUP BY 1""", [uids])  # fmt: skip
+        WITH roll AS (
+            SELECT p.parcel_uid, arg_max({'line1': a.line1, 'city': a.city, 'zip5': a.zip5},
+                       (regexp_matches(coalesce(a.line1, ''), '^[1-9]')::INT * 8
+                        + (a.line1 IS NOT NULL)::INT * 4 + (a.zip5 IS NOT NULL)::INT * 2
+                        + (a.city IS NOT NULL)::INT, p.source_id, a.address_id)) AS place
+            FROM parcels p LEFT JOIN addresses a ON a.address_id = p.situs_address_id
+            WHERE list_contains(?, p.parcel_uid) GROUP BY 1),
+        worth AS (  -- a county can print its values apart from its list of properties
+            SELECT parcel_uid, arg_max(
+                       {'year': tax_year, 'market': appraised_total, 'taxed': assessed_value},
+                       (coalesce(tax_year, 0), appraised_total IS NOT NULL, source_id,
+                        appraised_total, assessed_value)) AS value
+            FROM parcel_values WHERE list_contains(?, parcel_uid)
+              AND coalesce(appraised_total, assessed_value) IS NOT NULL GROUP BY 1)
+        SELECT parcel_uid, place, value FROM roll LEFT JOIN worth USING (parcel_uid)""",
+                 [uids, uids])  # fmt: skip
     owners: dict[str, list[str]] = defaultdict(list)
     for o in owners_of(con, uids):
         name = hidden.shown(o["raw_name"])
