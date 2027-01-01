@@ -34,6 +34,11 @@ matched on the whole instrument_number and `roll_book` on the whole deed_book; t
 capture stand for the book and page above. Another kind of document may carry the same number,
 so only documents of the listed doc_types are looked at. Everything else is as above.
 
+A recorder with `named: true` also needs a name in common: a deed and a parcel whose owner list
+shares no word with any party of the deed are not linked, because the list printed another deed's
+number. A word here has three letters or more, or two with a digit (N5); the NO_NAME words (LLC,
+TRUST) are left out. evidence then holds `names_checked`.
+
 A clerk who names the series in the book ('Deed 1559', Greenwood SC) has `book`: the group it
 captures in the recorder's whole book stands for the book above, and a document of another
 series ('Mortgage 1559') is not at that book.
@@ -81,6 +86,9 @@ NUMBER_RULE_ID = "deed_link.deed_number"
 SALE_RULE_ID = "deed_link.sale_book_page"
 SALE_MONTHS = 3
 RULE_VERSION = "1"
+NO_NAME = ("LLC", "INC", "CORP", "CORPORATION", "COMPANY", "LTD", "LLP", "THE", "AND", "TRUST",
+           "TRUSTEE", "TRUSTEES", "FAMILY", "LIVING", "REVOCABLE", "IRREVOCABLE", "ESTATE",
+           "REALTY", "PROPERTIES", "PROPERTY", "HOLDINGS", "ASSOCIATES")  # fmt: skip
 PROVENANCE = ("source_record_id", "source_id", "jurisdiction", "record_key", "source_uri",
               "retrieved_at", "content_sha256")  # fmt: skip
 
@@ -93,6 +101,7 @@ class RecorderSpec:
     roll_book: str | None = None  # regex on the roll's deed_book: (book group)
     book: str | None = None  # regex on the recorder's book: (the roll's book)
     sales: str | None = None  # a sales source whose instruments carry book, page and parcels
+    named: bool = False  # an owner on the list must share a word with a party of the deed
 
     @property
     def rule_id(self) -> str:
@@ -134,8 +143,11 @@ def parse(data: Mapping[str, Any]) -> dict[str, RecorderSpec]:
         if sales is not None and (not isinstance(sales, str) or not sales or number):
             raise ValueError(f"{CONFIG}: {source_id}: sales must be a sales source_id, and needs "
                              "a recorder with books and pages")  # fmt: skip
+        named = d.get("named", False)
+        if not isinstance(named, bool):
+            raise ValueError(f"{CONFIG}: {source_id}: named must be true or false")
         out[str(source_id)] = RecorderSpec(d["parcels"], tuple(str(t) for t in types), number,
-                                           roll, book, sales)  # fmt: skip
+                                           roll, book, sales, named)  # fmt: skip
     return out
 
 
@@ -234,17 +246,58 @@ def links(lake: Path, source_id: str, spec: RecorderSpec) -> list[dict[str, Any]
             WHERE d.n = 1 AND d.doc_type IN (SELECT unnest(?)) AND d.recorded_on <= r.observed_on
             GROUP BY ALL ORDER BY ALL"""  # noqa: S608
         got = con.execute(sql, [list(spec.doc_types)]).fetchall()
+        if spec.named:
+            strangers = _strangers(con, lake, source_id, spec, [(g[0], g[1]) for g in got])
+            got = [g for g in got if (g[0], g[1]) not in strangers]
         sold = _sales(con, lake, source_id, spec) if spec.sales else []
     finally:
         con.close()
     rows = [{"instrument_uid": uid, "parcel_uid": parcel, "method": METHOD,
              "evidence": {"rule": f"{spec.rule_id}@{RULE_VERSION}", "book": book, "page": page,
                           "parcel_source_id": spec.parcels, "parcel_source_record_id": record,
-                          "parcel_observed_on": seen.isoformat()},
+                          "parcel_observed_on": seen.isoformat(),
+                          **({"names_checked": True} if spec.named else {})},
              **dict(zip(PROVENANCE, own, strict=True))}
             for uid, parcel, book, page, record, seen, *own in got]  # fmt: skip
     tied = {(r["instrument_uid"], r["parcel_uid"]) for r in rows}
     return rows + [r for r in sold if (r["instrument_uid"], r["parcel_uid"]) not in tied]
+
+
+def _strangers(con: duckdb.DuckDBPyConnection, lake: Path, source_id: str, spec: RecorderSpec,
+               pairs: list[tuple[str, str]]) -> set[tuple[str, str]]:  # fmt: skip
+    """The (deed, parcel) pairs whose owner list shares no name word with the deed (docstring).
+    Raises when the names are not here: without them every pair would look like strangers."""
+    need = [(source_id, "instrument_party"), (source_id, "party"), (spec.parcels, "party")]
+    for src, table in need:
+        if not _files(lake, table, [src]) or _absent(lake / src, table):
+            raise RuntimeError(f"{src}: {table} parts are missing in {lake}; pull them first")
+
+    def t(src: str, table: str) -> str:
+        return _current(con, _files(lake, table, [src]))
+
+    con.execute("CREATE TEMP TABLE dl_pair (uid VARCHAR, parcel_uid VARCHAR)")
+    con.execute("INSERT INTO dl_pair SELECT unnest(?), unnest(?)",
+                [[u for u, _ in pairs], [p for _, p in pairs]])  # fmt: skip
+    con.execute("""CREATE MACRO dl_words(n) AS list_filter(string_split_regex(
+        regexp_replace(upper(n), '[''.\u2019]', '', 'g'), '[^A-Z0-9]+'),
+        lambda w: regexp_matches(w, '^(.{3,}|.[0-9]|[0-9].)$')
+            AND NOT list_contains(getvariable('dl_no_name'), w))""")
+    con.execute("SET VARIABLE dl_no_name = ?", [list(NO_NAME)])
+    got = con.execute(f"""
+        WITH deed AS (SELECT DISTINCT ip.instrument_uid AS uid, unnest(dl_words(p.raw_name)) AS w
+            FROM {t(source_id, "instrument_party")} ip
+            JOIN {t(source_id, "party")} p USING (party_id)
+            WHERE ip.instrument_uid IN (SELECT uid FROM dl_pair)),
+        roll AS (SELECT DISTINCT o.parcel_uid, unnest(dl_words(p.raw_name)) AS w
+            FROM {t(spec.parcels, "owner_snapshot")} o
+            JOIN {t(spec.parcels, "party")} p USING (party_id)
+            WHERE o.parcel_uid IN (SELECT parcel_uid FROM dl_pair))
+        SELECT uid, parcel_uid FROM dl_pair
+        ANTI JOIN (SELECT DISTINCT d.uid, r.parcel_uid FROM dl_pair x
+                   JOIN deed d ON d.uid = x.uid
+                   JOIN roll r ON r.parcel_uid = x.parcel_uid AND r.w = d.w) s
+        USING (uid, parcel_uid)""")  # noqa: S608
+    return set(got.fetchall())
 
 
 def _sales(con: duckdb.DuckDBPyConnection, lake: Path, source_id: str,
