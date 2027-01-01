@@ -11,14 +11,17 @@ same shape an ArcGIS layer would return.
 
 from __future__ import annotations
 
+import contextlib
 import json
 import math
+import os
 import re
+import tempfile
 import urllib.parse
 import zipfile
 from collections.abc import Iterator, Mapping
 from pathlib import Path
-from typing import Any, ClassVar
+from typing import IO, Any, ClassVar
 
 from equity.adapters.base import Fetched, FetchRequest, HealthReport
 from equity.adapters.dbf import read_records, record_count
@@ -88,31 +91,44 @@ class TexasStratMapParcels(_Base):  # type: ignore[valid-type,misc]
                        "slice": str(i), "slices": str(slices)}  # fmt: skip
 
     # -- fetching -----------------------------------------------------------------------
-    def _table_zip(self, key: str, size: int) -> tuple[Path, Any]:
+    def _table_zip(self, key: str, size: int) -> tuple[IO[bytes], Any]:
         """A local zip with the county's table (.dbf) and its encoding (.cpg), from the cache
-        when it is there. The map shapes, three quarters of the county's zip, are not read."""
+        when it is there, opened: another run may delete the copy. The map shapes, most of the
+        county's zip, are not read."""
         base, _ = self._bucket_and_prefix()
         cached = self.cache_dir / Path(key).name
         listed = str(size).encode()
-        if cached.exists() and zipfile.is_zipfile(cached):
-            with zipfile.ZipFile(cached) as zf:
-                if zf.comment == listed:
-                    return cached, self.client.now()
+        with contextlib.suppress(FileNotFoundError, zipfile.BadZipFile):
+            kept = cached.open("rb")
+            try:
+                if zipfile.ZipFile(kept).comment == listed:
+                    return kept, self.client.now()
+            except zipfile.BadZipFile:
+                kept.close()
+                raise
+            kept.close()
         retrieved_at = self.client.now()
         remote = RemoteZip(self.client, base + key, size=size)
         wanted = [n for n in remote.members() if n.endswith((".dbf", ".cpg"))]
         if twice := remote.repeated.intersection(wanted):
             raise ValueError(f"{key}: several files named {sorted(twice)}")
         self.cache_dir.mkdir(parents=True, exist_ok=True)
-        tmp = cached.with_suffix(".part")
-        with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zf:
-            zf.comment = listed
-            for name in wanted:
-                with zf.open(remote.member(name).name, "w", force_zip64=True) as out:
-                    for piece in remote.chunks(name):
-                        out.write(piece)
-        tmp.replace(cached)
-        return cached, retrieved_at
+        # A name of its own: two runs that share the folder never write to one file.
+        fd, name = tempfile.mkstemp(suffix=".part", prefix=cached.stem, dir=self.cache_dir)
+        out = os.fdopen(fd, "w+b")
+        try:
+            with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zf:
+                zf.comment = listed
+                for member in wanted:
+                    with zf.open(remote.member(member).name, "w", force_zip64=True) as copy:
+                        for piece in remote.chunks(member):
+                            copy.write(piece)
+            Path(name).replace(cached)
+        except BaseException:
+            out.close()
+            Path(name).unlink(missing_ok=True)
+            raise
+        return out, retrieved_at
 
     def fetch(self, request: FetchRequest) -> Fetched:
         """params: key, size, slice, slices (from partitions); optional limit (fixtures)."""
@@ -120,7 +136,7 @@ class TexasStratMapParcels(_Base):  # type: ignore[valid-type,misc]
         key, size = p["key"], int(p["size"])
         index, slices = int(p.get("slice", "0")), int(p.get("slices", "1"))
         table, retrieved_at = self._table_zip(key, size)
-        with zipfile.ZipFile(table) as zf:
+        with table, zipfile.ZipFile(table) as zf:
             # Large counties ship split files (Harris: -east and -west): read them in name
             # order as one table, so record numbers are stable across slices.
             dbfs = sorted(n for n in zf.namelist() if n.lower().endswith(".dbf"))

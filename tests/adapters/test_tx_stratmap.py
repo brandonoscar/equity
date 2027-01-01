@@ -213,6 +213,37 @@ def test_a_kept_table_of_an_older_file_is_read_again(tmp_path: Path) -> None:
     assert json.loads(got.content)["rows"] == [5, 10]
 
 
+def test_two_runs_that_share_the_cache_do_not_spoil_each_other(tmp_path: Path) -> None:
+    """Another run reads the same county, and deletes its copy, while this one downloads it."""
+    key = PREFIX + "stratmap26-landparcels_48261_lp.zip"
+    blob = make_zip(make_dbf(ROWS))
+    request = FetchRequest({"key": key, "size": str(len(blob))})
+    other, a = adapter({key: blob}, tmp_path), adapter({key: blob}, tmp_path)
+    plain, seen = a.client.get_range, []
+
+    def get_range(url: str, first: int, last: int) -> Response:
+        seen.append(json.loads(other.fetch(request).content)["attributes"])
+        return plain(url, first, last)
+
+    a.client.get_range = get_range
+    got = json.loads(a.fetch(request).content)["attributes"]
+    assert [r["PROP_ID"] for r in got] == [f"P{i}" for i in range(10)]
+    assert len(seen) > 2 and all(rows == got for rows in seen)
+    assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize("status", [200, 403])
+def test_an_answer_that_is_not_a_range_is_an_error(tmp_path: Path, status: int) -> None:
+    """The loader stops a build at 'HTTP 403': the site has refused us."""
+    key = PREFIX + "stratmap26-landparcels_48261_lp.zip"
+    blob = make_zip(make_dbf(ROWS))
+    a = adapter({key: blob}, tmp_path)
+    a.client.get_range = lambda url, first, last: Response(url, status, blob, "", AT)
+    with pytest.raises(RuntimeError, match=f"HTTP {status} for a Range request"):
+        a.fetch(FetchRequest({"key": key, "size": str(len(blob))}))
+    assert not list(tmp_path.iterdir())
+
+
 def test_two_tables_of_one_name_are_refused(tmp_path: Path) -> None:
     key = PREFIX + "stratmap26-landparcels_48201_lp.zip"
     buf = io.BytesIO()
