@@ -14,6 +14,7 @@ import pytest
 
 from equity import index_additions as ia
 from equity import restricted_docs, search, search_index
+from equity.lake_sync import Store
 from equity.search_index import SHARE_PREFIX, FileSource, connect
 from tests.e2e import test_restricted_documents as liens
 from tests.e2e.town import CIV, FCIV, FOWN, REC, town
@@ -425,3 +426,45 @@ def test_an_added_county_keeps_its_hidden_liens_hidden(
         said: list[str] = []
         search_index.pull(store, db, tmp_path / "w", log=said.append)
         assert any("nothing downloaded" in x for x in said)
+
+
+def test_a_refused_download_is_tried_again_and_costs_one_source_at_most(
+    built: tuple[Path, Path, MemStore, bytes], tmp_path: Path
+) -> None:
+    """The shared storage answers 429 and 500 when several sessions read it at once."""
+    lake = built[0]
+    stored = {f"{p.relative_to(lake)}": p.read_bytes() for p in lake.rglob("*") if p.is_file()}
+    for sid in (FCIV, FOWN, REC):
+        stored[f"{sid}/_state.json"] = json.dumps(
+            {"_counts.json": stored[f"{sid}/_counts.json"].decode()}).encode()  # fmt: skip
+    asked: dict[str, int] = {}
+
+    def transport(method: str, url: str, data: Any, _headers: dict[str, str]) -> bytes:
+        if method == "POST":
+            mem = MemStore()
+            mem.objects = stored
+            files, dirs = mem.list_dir(json.loads(data)["prefix"])
+            return json.dumps([{"name": n, "metadata": {"size": s}} for n, s in files.items()]
+                              + [{"name": d} for d in dirs]).encode()  # fmt: skip
+        key = url.split("/object/lake/")[1]
+        asked[key] = asked.get(key, 0) + 1
+        if key.endswith(".parquet") and (asked[key] == 1 or key.startswith(FOWN)):
+            raise OSError("HTTP Error 500: Internal Server Error")
+        return stored[key]
+
+    store = Store(base_url="http://store", transport=transport, sleep=lambda _s: None, log=quiet)
+    remote = search_index.RemoteSource(store)
+    todo = ia.plan(remote, {}, [FCIV, FOWN, REC])
+    said: list[str] = []
+    local = ia.Fetched(remote, tmp_path / "home")
+    local.fetch([r["source_id"] for r in todo], log=said.append)
+    db = tmp_path / "x.duckdb"
+    out = ia.build(local, db, todo, workers=2, log=said.append)
+    assert set(out) == {FCIV, REC} and any(f"{FOWN}: not downloaded" in x for x in said)
+    con = connect(db, read_only=True)
+    versions = dict(con.execute("SELECT source_id, version FROM sources").fetchall())
+    assert versions == {s: remote.version(s) for s in (FCIV, REC)}  # so the next plan skips them
+    con.close()
+    before = sum(asked.values())  # started again, it asks for what is missing only
+    ia.Fetched(remote, tmp_path / "home").fetch([FCIV, REC], log=quiet)
+    assert sum(asked.values()) == before
