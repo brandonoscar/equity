@@ -349,6 +349,64 @@ def restricted_filter() -> str:
     return f" AND i.source_id NOT IN ({', '.join(_q(s) for s in sources)})"
 
 
+def hidden_type_filter(con: duckdb.DuckDBPyConnection, view: str = "d_inst") -> str:
+    """SQL keeping out of a people run the debts whose printed type is a child-support or
+    hospital / medical lien (restricted_docs.hidden_types: a county recorder index with a
+    config in config/recorders/, and Colorado's state lien filings co.sos.ucc, whose
+    "Hospital lien" records are STATUTORY_LIEN debts). restricted_filter hides whole sources;
+    these sit beside a source's other debts. They stay in the lake for a parcel's own lien list.
+    A release, correction or the like that cites only such liens is left out with them, as
+    the index hides it. Fills the temp tables hidden_debt_types (source_id, doc_type_raw) and
+    hidden_debt_docs (source_id, instrument_uid); '' when no type is hidden. Needs d_ref."""
+    from equity import restricted_docs
+
+    printed: dict[str, list[str]] = {}
+    for sid, raw in con.execute(
+        f"SELECT DISTINCT source_id, doc_type_raw FROM {view} "  # noqa: S608 - internal view
+        "WHERE doc_type_raw IS NOT NULL AND source_id IS NOT NULL"
+    ).fetchall():
+        printed.setdefault(str(sid), []).append(str(raw))
+    rows = [(sid, t) for sid in sorted(printed)
+            for t in restricted_docs.hidden_types(sid, printed[sid])]  # fmt: skip
+    con.execute("CREATE OR REPLACE TEMP TABLE hidden_debt_types "
+                "(source_id VARCHAR, doc_type_raw VARCHAR)")  # fmt: skip
+    if not rows:
+        return ""
+    con.executemany("INSERT INTO hidden_debt_types VALUES (?, ?)", rows)
+    # The documents of those types (a number shared with a document of another type is hidden
+    # only when every row of it is), then, as restricted_docs.sync does for the index, the papers
+    # about them (a release, correction, extension ...) that cite nothing else and whose own type
+    # names no other kind of lien, and the papers about those, until none is added.
+    con.execute(f"""
+        CREATE OR REPLACE TEMP TABLE hidden_debt_docs AS
+        SELECT i.source_id, i.instrument_uid FROM {view} i
+        LEFT JOIN hidden_debt_types h
+          ON h.source_id = i.source_id AND h.doc_type_raw = i.doc_type_raw
+        WHERE i.instrument_uid IS NOT NULL
+        GROUP BY ALL HAVING bool_and(h.source_id IS NOT NULL)""")  # noqa: S608 - internal view
+    about = ", ".join(f"'{t}'" for t in restricted_docs.ABOUT)
+    while True:
+        got = con.execute(f"""
+            INSERT INTO hidden_debt_docs
+            WITH cites AS (
+                SELECT r.from_uid, bool_and(d.instrument_uid IS NOT NULL) AS only_hidden
+                FROM d_ref r LEFT JOIN hidden_debt_docs d ON d.instrument_uid = r.to_uid
+                GROUP BY r.from_uid
+            )
+            SELECT i.source_id, i.instrument_uid FROM {view} i
+            JOIN cites c ON c.from_uid = i.instrument_uid AND c.only_hidden
+            WHERE NOT EXISTS (SELECT 1 FROM hidden_debt_docs d
+                              WHERE d.source_id = i.source_id
+                                AND d.instrument_uid = i.instrument_uid)
+            GROUP BY ALL
+            HAVING bool_and(i.doc_type IN ({about}) AND NOT regexp_matches(
+                coalesce(i.doc_type_raw, ''), '{restricted_docs.OTHER_LIEN}', 'i'))""").fetchone()  # noqa: S608
+        if not got or not got[0]:
+            break
+    return (" AND NOT EXISTS (SELECT 1 FROM hidden_debt_docs h WHERE h.source_id = i.source_id"
+            " AND h.instrument_uid = i.instrument_uid)")  # fmt: skip
+
+
 def debt_kinds() -> dict[str, str]:
     """source_id -> kind of debt (court_judgment, tax_lien, ...), from config/debt_kinds.yaml."""
     data = yaml.safe_load(DEBT_KINDS.read_text())
@@ -588,6 +646,7 @@ def connect(
     _view(con, "d_ip", lake, debtor_sources, "instrument_party")
     _view(con, "d_inst", lake, debtor_sources, "instrument")
     _view(con, "d_ref", lake, debtor_sources, "instrument_ref")
+    doc_filter += hidden_type_filter(con)
     _view(con, "d_lot_raw", lake, debtor_sources, "instrument_parcel")
     _parcel_successors(con, lake, link_sources or [])
     _view(con, "o_party", lake, owner_sources, "party")
