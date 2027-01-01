@@ -17,7 +17,7 @@ cannot read it through the browser. What was asked is not logged, and pages are 
 ## The search file
 
 It reads any search file. One file holds one state, or several (`--states AR LA AL`), made on this
-machine from the stored source files, so no one needs the 34 GB index. Twenty-eight places are built
+machine from the stored source files, so no one needs the 34 GB index. Twenty-nine places are built
 and checked; see below:
 
 ```bash
@@ -188,18 +188,26 @@ or housing decisions (FCRA).
 - The recorder indexes of Gallatin, Lake, Liberty, Lincoln, Mineral and Valley in Montana had not
   finished loading, so they are not in the file.
 
+**Mississippi** (0.9 GB, 1 January 2027)
+
+- 2,004,767 properties in all 82 counties; all but 21 have their street address.
+- Recorded papers are held for 5 counties: DeSoto (347,508), Madison (257,740), Lowndes, Marion and
+  Copiah, December 2016 to December 2026. Only 35,394, all DeSoto's, print a parcel number; the rest
+  are found by name only.
+- No court cases are held.
+
 ## Checked
 
 4 processors, one question at a time. Middle, and 19 of 20 within:
 
-| Question | West Virginia | Indiana | Pennsylvania | Eight small states | AL AR DC ID LA MO | MI NH RI VA WI | OK IA KY | NM MT DE |
-|---|---|---|---|---|---|---|---|---|
-| Properties | 1,503,369 | 3,819,915 | 4,891,994 | 4,249,363 | 9,383,955 | 11,040,820 | 3,034,594 | 2,516,987 |
-| Name | 1.1 s, 1.7 s | 1.3 s, 2.3 s | 1.6 s, 3.2 s | 1.0 s, 1.5 s | 1.3 s, 2.3 s | 1.7 s, 3.5 s | 1.1 s, 1.6 s | 1.0 s, 1.6 s |
-| Address | 0.4 s, 0.7 s | 0.9 s, 2.0 s | 1.6 s, 3.6 s | 0.8 s, 1.4 s | 1.4 s, 2.2 s | 2.0 s, 3.2 s | 0.7 s, 1.3 s | 0.4 s, 0.8 s |
-| Parcel number | 0.3 s, 0.3 s | 1.1 s, 1.4 s | 1.2 s, 1.5 s | 0.8 s, 0.9 s | 1.5 s, 1.8 s | 2.0 s, 2.6 s | 0.5 s, 0.6 s | 0.5 s, 0.5 s |
-| Property page | 0.2 s, 0.8 s | 0.3 s, 0.7 s | 1.1 s, 2.3 s | 0.4 s, 0.6 s | 0.5 s, 1.0 s | 0.5 s, 1.2 s | 0.3 s, 0.5 s | 0.2 s, 0.6 s |
-| Name page | 0.5 s, 1.3 s | 0.6 s, 1.4 s | 0.5 s, 1.5 s | 0.5 s, 1.0 s | 0.6 s, 1.3 s | 0.7 s, 1.7 s | 0.3 s, 0.4 s | 0.2 s, 0.7 s |
+| Question | West Virginia | Indiana | Pennsylvania | Eight small states | AL AR DC ID LA MO | MI NH RI VA WI | OK IA KY | NM MT DE | Mississippi |
+|---|---|---|---|---|---|---|---|---|---|
+| Properties | 1,503,369 | 3,819,915 | 4,891,994 | 4,249,363 | 9,383,955 | 11,040,820 | 3,034,594 | 2,516,987 | 2,004,767 |
+| Name | 1.1 s, 1.7 s | 1.3 s, 2.3 s | 1.6 s, 3.2 s | 1.0 s, 1.5 s | 1.3 s, 2.3 s | 1.7 s, 3.5 s | 1.1 s, 1.6 s | 1.0 s, 1.6 s | 0.9 s, 1.5 s |
+| Address | 0.4 s, 0.7 s | 0.9 s, 2.0 s | 1.6 s, 3.6 s | 0.8 s, 1.4 s | 1.4 s, 2.2 s | 2.0 s, 3.2 s | 0.7 s, 1.3 s | 0.4 s, 0.8 s | 0.4 s, 0.7 s |
+| Parcel number | 0.3 s, 0.3 s | 1.1 s, 1.4 s | 1.2 s, 1.5 s | 0.8 s, 0.9 s | 1.5 s, 1.8 s | 2.0 s, 2.6 s | 0.5 s, 0.6 s | 0.5 s, 0.5 s | 0.3 s, 0.3 s |
+| Property page | 0.2 s, 0.8 s | 0.3 s, 0.7 s | 1.1 s, 2.3 s | 0.4 s, 0.6 s | 0.5 s, 1.0 s | 0.5 s, 1.2 s | 0.3 s, 0.5 s | 0.2 s, 0.6 s | 0.2 s, 0.3 s |
+| Name page | 0.5 s, 1.3 s | 0.6 s, 1.4 s | 0.5 s, 1.5 s | 0.5 s, 1.0 s | 0.6 s, 1.3 s | 0.7 s, 1.7 s | 0.3 s, 0.4 s | 0.2 s, 0.7 s | 0.2 s, 0.3 s |
 
 Most of a name search is the index's own name scoring (`equity.search.rank`). Slower than that: a
 post office box in wide use (2 seconds in West Virginia, up to 10 in the larger files), the page of
@@ -220,9 +228,10 @@ minute.
 | MI NH RI VA WI | 200 | 200 | none held |
 | OK IA KY | 200 | 200 | 430 |
 | NM MT DE | 200 | 200 | none held |
+| Mississippi | 200 | 200 | none held |
 
-- **Values alone**: 3,000 more properties in each of the last six files, all the source's own.
-- **Nothing left out**: in the last three files the page's own totals are every property, paper, sale
+- **Values alone**: 3,000 more properties in each of the last seven files, all the source's own.
+- **Nothing left out**: in the last four files the page's own totals are every property, paper, sale
   and judgment in storage, but for 10,536 redemptions on Linn County, Iowa's tax-sale list, which
   are on their property's page and not in the totals.
 - **Against West Virginia's own roll, live**: 150 properties. Owner, value and year the same on all.
