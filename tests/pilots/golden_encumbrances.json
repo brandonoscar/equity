@@ -49,6 +49,27 @@
      {"uid": "PR1", "doc_type": "PARTIAL_RELEASE", "recorded_on": "2022-06-01", "recorded_seq": 2, "principal": null}],
    "on_parcel": ["M1"],
    "refs": [{"from_uid": "PR1", "to_uid": "M1", "ref_type": "partial_release", "scope_parcel_uid": "parcel:test:OTHER"}],
-   "expect_open_uids": ["M1"], "source_note": "a partial release scoped to a different parcel does not end the lien here"}
+   "expect_open_uids": ["M1"], "source_note": "a partial release scoped to a different parcel does not end the lien here"},
+
+  {"id": "enc-two-open", "parcel_uid": "parcel:test:P8", "as_of": "2025-06-01",
+   "instruments": [
+     {"uid": "M1", "doc_type": "MORTGAGE", "recorded_on": "2019-01-01", "recorded_seq": 1, "principal": 100000},
+     {"uid": "L1", "doc_type": "JUDGMENT_LIEN", "recorded_on": "2021-01-01", "recorded_seq": 2, "principal": 40000}],
+   "on_parcel": ["M1", "L1"], "refs": [],
+   "expect_open_uids": ["L1", "M1"], "source_note": "a mortgage and a judgment lien, both open"},
+
+  {"id": "enc-one-of-two-released", "parcel_uid": "parcel:test:P9", "as_of": "2025-06-01",
+   "instruments": [
+     {"uid": "M1", "doc_type": "MORTGAGE", "recorded_on": "2019-01-01", "recorded_seq": 1, "principal": 100000},
+     {"uid": "M2", "doc_type": "MORTGAGE", "recorded_on": "2020-01-01", "recorded_seq": 2, "principal": 80000},
+     {"uid": "R2", "doc_type": "RELEASE", "recorded_on": "2023-01-01", "recorded_seq": 3, "principal": null}],
+   "on_parcel": ["M1", "M2"],
+   "refs": [{"from_uid": "R2", "to_uid": "M2", "ref_type": "releases", "scope_parcel_uid": null}],
+   "expect_open_uids": ["M1"], "source_note": "one mortgage released, the other still open"},
+
+  {"id": "enc-tax-lien-open", "parcel_uid": "parcel:test:P10", "as_of": "2025-06-01",
+   "instruments": [{"uid": "T1", "doc_type": "TAX_LIEN_STATE", "recorded_on": "2022-04-01", "recorded_seq": 1, "principal": 15000}],
+   "on_parcel": ["T1"], "refs": [],
+   "expect_open_uids": ["T1"], "source_note": "a state tax lien is an encumbrance; open with no release"}
  ]
 }

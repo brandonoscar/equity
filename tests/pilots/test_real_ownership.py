@@ -38,11 +38,15 @@ def _con_for(case: dict[str, Any]) -> duckdb.DuckDBPyConnection:
         "valid_from DATE, valid_to DATE, row_id VARCHAR, ingested_at TIMESTAMP, "
         "superseded_at TIMESTAMP)"
     )
+    seen_parties: set[str] = set()
     for i, r in enumerate(case["rows"]):
-        con.execute(
-            "INSERT INTO party VALUES (?, ?, ?, NULL)",
-            [r["party_id"], r["raw_name"], _INGESTED],
-        )
+        # party is a dimension, one row per party_id; a party holding several periods appears once
+        if r["party_id"] not in seen_parties:
+            seen_parties.add(r["party_id"])
+            con.execute(
+                "INSERT INTO party VALUES (?, ?, ?, NULL)",
+                [r["party_id"], r["raw_name"], _INGESTED],
+            )
         con.execute(
             "INSERT INTO ownership_period VALUES (?, ?, ?, ?, ?, ?, ?, NULL)",
             [

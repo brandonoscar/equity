@@ -13,6 +13,12 @@
   {"id": "lien-ny-stale", "state": "NY", "lien_filed_on": "2012-01-01", "as_of": "2025-06-01",
    "expect_in_date": false, "source_note": "NY lien filed 2012, past 10 years: stale"},
   {"id": "lien-ny-boundary", "state": "NY", "lien_filed_on": "2015-06-01", "as_of": "2025-06-01",
-   "expect_in_date": true, "source_note": "NY lien exactly 10 years old on the as-of date: still in date"}
+   "expect_in_date": true, "source_note": "NY lien exactly 10 years old on the as-of date: still in date"},
+  {"id": "lien-pa-just-stale", "state": "PA", "lien_filed_on": "2020-05-31", "as_of": "2025-06-01",
+   "expect_in_date": false, "source_note": "PA lien one day past 5 years on the as-of date: stale"},
+  {"id": "lien-ny-just-stale", "state": "NY", "lien_filed_on": "2015-05-31", "as_of": "2025-06-01",
+   "expect_in_date": false, "source_note": "NY lien one day past 10 years on the as-of date: stale"},
+  {"id": "lien-pa-recent", "state": "PA", "lien_filed_on": "2024-12-01", "as_of": "2025-06-01",
+   "expect_in_date": true, "source_note": "PA lien filed months ago: well within 5 years"}
  ]
 }

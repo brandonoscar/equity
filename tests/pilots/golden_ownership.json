@@ -29,6 +29,40 @@
      {"party_id": "d4", "raw_name": "TESTOWNER DELTA LLC", "owner_seq": 0, "valid_from": "2019-05-01", "valid_to": null},
      {"party_id": "c4", "raw_name": "TESTOWNER ECHO LLC", "owner_seq": 1, "valid_from": "2019-05-01", "valid_to": null}],
    "expect_owner_party_ids": ["c4", "d4"], "expect_debtor_still_owner": true,
-   "source_note": "two open periods covering the as-of date: the debtor is one of the current owners"}
+   "source_note": "two open periods covering the as-of date: the debtor is one of the current owners"},
+
+  {"id": "own-reacquired", "modeled_on": "debtor sold then bought the parcel back", "cause_bucket": "still-owns",
+   "parcel_uid": "parcel:test:P5", "as_of": "2025-01-01", "debtor_party_id": "d5",
+   "rows": [
+     {"party_id": "d5", "raw_name": "TESTOWNER FOXTROT LLC", "owner_seq": 0, "valid_from": "2015-01-01", "valid_to": "2019-01-01"},
+     {"party_id": "x5", "raw_name": "TESTOWNER INTERIM LLC", "owner_seq": 0, "valid_from": "2019-01-01", "valid_to": "2023-01-01"},
+     {"party_id": "d5", "raw_name": "TESTOWNER FOXTROT LLC", "owner_seq": 0, "valid_from": "2023-01-01", "valid_to": null}],
+   "expect_owner_party_ids": ["d5"], "expect_debtor_still_owner": true,
+   "source_note": "debtor's later open period covers the as-of date: owns again despite the gap"},
+
+  {"id": "own-sold-exactly-on-asof", "modeled_on": "conveyance recorded on the as-of date", "cause_bucket": "conveyed-out",
+   "parcel_uid": "parcel:test:P6", "as_of": "2024-06-01", "debtor_party_id": "d6",
+   "rows": [
+     {"party_id": "d6", "raw_name": "TESTOWNER GOLF LLC", "owner_seq": 0, "valid_from": "2017-01-01", "valid_to": "2024-06-01"},
+     {"party_id": "n6", "raw_name": "TESTOWNER HOTEL LLC", "owner_seq": 0, "valid_from": "2024-06-01", "valid_to": null}],
+   "expect_owner_party_ids": ["n6"], "expect_debtor_still_owner": false,
+   "source_note": "period ends (valid_to) on the as-of date and the query is valid_to > on, so the debtor is already out; the new owner holds"},
+
+  {"id": "own-three-coowners", "modeled_on": "three co-owners on the as-of date", "cause_bucket": "still-owns",
+   "parcel_uid": "parcel:test:P7", "as_of": "2025-01-01", "debtor_party_id": "d7",
+   "rows": [
+     {"party_id": "d7", "raw_name": "TESTOWNER INDIA LLC", "owner_seq": 0, "valid_from": "2018-01-01", "valid_to": null},
+     {"party_id": "c7a", "raw_name": "TESTOWNER JULIET LLC", "owner_seq": 1, "valid_from": "2018-01-01", "valid_to": null},
+     {"party_id": "c7b", "raw_name": "TESTOWNER KILO LLC", "owner_seq": 2, "valid_from": "2018-01-01", "valid_to": null}],
+   "expect_owner_party_ids": ["c7a", "c7b", "d7"], "expect_debtor_still_owner": true,
+   "source_note": "three open periods: all are current owners, debtor among them"},
+
+  {"id": "own-future-period-ignored", "modeled_on": "a later owner whose period has not begun", "cause_bucket": "still-owns",
+   "parcel_uid": "parcel:test:P8", "as_of": "2025-01-01", "debtor_party_id": "d8",
+   "rows": [
+     {"party_id": "d8", "raw_name": "TESTOWNER LIMA LLC", "owner_seq": 0, "valid_from": "2019-01-01", "valid_to": null},
+     {"party_id": "f8", "raw_name": "TESTOWNER MIKE LLC", "owner_seq": 1, "valid_from": "2026-01-01", "valid_to": null}],
+   "expect_owner_party_ids": ["d8"], "expect_debtor_still_owner": true,
+   "source_note": "the future period (valid_from after the as-of date) is not yet in effect: only the debtor owns as of then"}
  ]
 }

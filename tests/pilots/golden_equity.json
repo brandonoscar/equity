@@ -41,6 +41,28 @@
    "expect": [
      {"source_id": "appraiser", "value_less": 180000.0, "without_amount": 0},
      {"source_id": "assessor", "value_less": 130000.0, "without_amount": 0}],
-   "source_note": "each value source is netted on its own against the same open mortgage"}
+   "source_note": "each value source is netted on its own against the same open mortgage"},
+
+  {"id": "eq-no-mortgages", "modeled_on": "parcel with no recorded mortgages", "cause_bucket": "equity-present",
+   "values": [{"source_id": "assessor", "tax_year": 2024, "basis": "appraised", "value": 300000}],
+   "docs": [],
+   "expect": [{"source_id": "assessor", "value_less": 300000.0, "without_amount": 0}],
+   "source_note": "no mortgage docs at all: full value stands as gross equity"},
+
+  {"id": "eq-mixed-known-unknown", "modeled_on": "one stated mortgage and one with no amount", "cause_bucket": "equity-upper-bound",
+   "values": [{"source_id": "assessor", "tax_year": 2024, "basis": "appraised", "value": 400000}],
+   "docs": [
+     {"source_id": "rec", "instrument_uid": "M1", "doc_type": "MORTGAGE", "amount": 100000, "released": false},
+     {"source_id": "rec", "instrument_uid": "M2", "doc_type": "MORTGAGE", "amount": null, "released": false}],
+   "expect": [{"source_id": "assessor", "value_less": 300000.0, "without_amount": 1}],
+   "source_note": "only the stated 100000 is subtracted; the no-amount mortgage leaves the figure an upper bound"},
+
+  {"id": "eq-released-and-open", "modeled_on": "one mortgage released, one still open", "cause_bucket": "equity-present",
+   "values": [{"source_id": "assessor", "tax_year": 2024, "basis": "appraised", "value": 300000}],
+   "docs": [
+     {"source_id": "rec", "instrument_uid": "M1", "doc_type": "MORTGAGE", "amount": 100000, "released": false},
+     {"source_id": "rec", "instrument_uid": "M2", "doc_type": "MORTGAGE", "amount": 50000, "released": true}],
+   "expect": [{"source_id": "assessor", "value_less": 200000.0, "without_amount": 0}],
+   "source_note": "only the open 100000 mortgage is subtracted; the released 50000 is ignored"}
  ]
 }
