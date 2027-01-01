@@ -1,0 +1,47 @@
+source_id: ky.bowling_green.code_fines
+state: KY
+county_fips: "21227"   # Warren County (City of Bowling Green)
+# City of Bowling Green Code Enforcement & Nuisance Board "Final Orders"
+# (bgky.org/code-enforcement-nuisance-board/final-orders): every code-enforcement citation
+# issued in the last year or still unpaid. 632 citations on 2026-12-28 (420 Final Order, 174
+# Paid/Fees Waived, 36 Appeal Filed, 2 Pending). A citation that becomes a final order is a
+# fine the city may record as a lien on the cited property (KRS 65.8835; KY HB 422 of 2016) —
+# the same instrument as ky.louisville.code_liens. One row per citation: the listing table
+# gives the date, citation number, cited property address and status; the citation's own page
+# adds the Name of Person Cited and the Total Citation Amount (often 0.00 — a compliance order
+# with no monetary penalty yet). The debtor is the person cited; the creditor is the City of
+# Bowling Green; the address is the cited (situs) property, not a confirmed mailing address.
+# Status is kept as the raw doc type, so a Final Order (a lien) is distinguishable from a
+# Pending citation or one marked Paid/Fees Waived. Debt kind: code_enforcement_lien.
+#
+# PAUSED 2026-12-28 — bars reuse under the site's own terms. bgky.org/web/site-policies
+# (Copyright Statement): "The City of Bowling Green, KY retains the copyright for all web
+# site content ... you may not distribute, mirror, modify or re-use the text, graphics,
+# photos, or videos without the express written permission of the City of Bowling Green, KY.
+# You may print copies of the information for your own personal use." Storing and
+# redistributing this content in the shared index is exactly the distribution/reuse the
+# policy bars without written permission. robots.txt allows crawling, but the Terms of Use
+# govern reuse and they do not. The adapter and config are kept (code, not data) so the
+# source can be revived if the City grants written permission; until then it loads nothing.
+enabled: false
+api: bgky_fines
+url: https://bgky.org/code-enforcement-nuisance-board/final-orders
+single_partition: true
+date_field: date_issued
+uid: citation_number
+doc_type: STATUTORY_LIEN
+doc_type_raw: {field: status}
+amount: amount
+parties:
+  - role: debtor
+    name: name
+    address: {line1: property_address}   # cited property (situs); no mailing address published
+  - role: creditor
+    const: City of Bowling Green
+extra_pii: [property_address]
+terms:
+  url: https://bgky.org/code-enforcement-nuisance-board/final-orders
+  summary: "PAUSED — barred by the site's Terms of Use. bgky.org/web/site-policies (Copyright Statement, read 2026-12-28) says the City retains copyright on all site content and 'you may not distribute, mirror, modify or re-use the text, graphics, photos, or videos without the express written permission of the City of Bowling Green, KY. You may print copies of the information for your own personal use.' robots.txt answers 200 with an empty Disallow (crawling allowed), but the Terms of Use govern reuse and bar storing/redistributing this content in the shared index without the City's written permission. No login, token, CAPTCHA or fee. enabled: false until the City grants permission."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free
