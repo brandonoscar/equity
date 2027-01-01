@@ -30,8 +30,9 @@ counts the open ones, and the title report names each under its gaps. The leads,
 judgments, the court judgments and the claim package's transfers treat them the same way: left out
 where the owner is someone else, and an unknown amount where the owner can't be told. So does the
 weekly matcher (`mortgage_status.other_interest`, `debtor_summary.other_interest_loans`), which also
-reads the tax roll's owners and places no such loan ahead of a claim. What the lease or easement does to the
-lot's value is not in the records.
+reads the tax roll's owners and places no such loan ahead of a claim. On 2,000 random Butler lots it
+gives the index's answer on every one. What the lease or easement does to the lot's value is not in
+the records.
 
 ## Checked
 

@@ -106,8 +106,8 @@ def test_match_claims_equity_only_where_searched(tmp_path: Path) -> None:
     con.execute(
         "CREATE TABLE m_link (from_parcel_uid VARCHAR, to_parcel_uid VARCHAR, "
         "link_type VARCHAR); CREATE TABLE m_inst (source_id VARCHAR, instrument_uid "
-        "VARCHAR, doc_type VARCHAR, recorded_on DATE, principal_amount DOUBLE); "
-        "CREATE TABLE m_lot (instrument_uid VARCHAR, parcel_uid VARCHAR); "
+        "VARCHAR, doc_type VARCHAR, recorded_on DATE, principal_amount DOUBLE, "
+        "doc_type_raw VARCHAR); CREATE TABLE m_lot (instrument_uid VARCHAR, parcel_uid VARCHAR); "
         "CREATE TABLE m_ip (instrument_uid VARCHAR, party_id VARCHAR, role VARCHAR); "
         "CREATE TABLE m_party (party_id VARCHAR, raw_name VARCHAR); "
         "CREATE TABLE m_ref (from_uid VARCHAR, to_uid VARCHAR, ref_type VARCHAR); "
@@ -115,7 +115,7 @@ def test_match_claims_equity_only_where_searched(tmp_path: Path) -> None:
     )
     for src, uid, kind, lot in _docs():
         con.execute(
-            "INSERT INTO m_inst VALUES (?, ?, ?, DATE '2020-01-01', 1000)", [src, uid, kind]
+            "INSERT INTO m_inst VALUES (?, ?, ?, DATE '2020-01-01', 1000, NULL)", [src, uid, kind]
         )
         if lot:
             con.execute("INSERT INTO m_lot VALUES (?, ?)", [uid, lot])
@@ -134,6 +134,7 @@ def test_match_claims_equity_only_where_searched(tmp_path: Path) -> None:
     papers.mkdir(parents=True)
     con.execute(f"COPY m_inst TO '{papers / 'a.parquet'}' (FORMAT parquet)")
     equity.one_debt(con, tmp_path, ["recorder"])
+    equity.lease_loans(con)
     con.execute(equity.DEBTOR_SQL)
     rows = con.execute(
         "SELECT debtor_party_id, mortgage_search, mortgages_checked, equity_est, "
