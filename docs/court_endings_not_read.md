@@ -73,3 +73,49 @@ checked` throughout; its case table wasn't on hand) and Westchester are unchange
 - **Closed is not paid.** A closed case with no disposition reads "not stated", never paid.
   In Dauphin, 22,191 of the 22,978 satisfied judgments are in closed cases, so closing usually
   follows an ending. The index can't say which ending.
+
+## A co-debtor's line satisfied, this one silent
+
+A CountySuite judgment entered against several debtors is listed once per debtor, each line
+with its own judgment id and its own disposition. When the court marks one debtor's line
+`Satisfied` and prints nothing on another line of the same judgment, the silent line reads
+`co-debtor's line satisfied, this one not stated` (`debt_status.CO_DEBTOR_SATISFIED`, reason
+`co_debtor_satisfied` in `claim_events`, `from_uid` the satisfied line). Whether this debtor
+still owes isn't stated: a satisfaction may be of the whole judgment or a release of one
+defendant. It wins over `case closed`, and a disposition printed on the line itself wins over it.
+
+Lines of one judgment are tied only when they share the case, the entry date, the amount and the
+creditors. Lines with no amount aren't tied. A co-debtor line that reads vacated, withdrawn or
+stricken says nothing of this one, because a judgment is often vacated as to one defendant only.
+A satisfaction the source has since superseded ties nothing.
+
+Who each line is against (`judgment_obligor`, then `party`) decides which reading it gets:
+
+| the two lines | reading |
+|---|---|
+| name no debtor in common (party id, or the words of the name in any order) | `co-debtor's line satisfied, this one not stated` |
+| share a debtor (the same debtor listed twice, or a second judgment the record doesn't tell apart) | `same debtor's other line satisfied, this one not stated` (never paid) |
+| either has no debtor stored | `a line of this judgment satisfied, whose not stored` |
+| either names a garnishee or a bank | as before the twin rule (a garnishee owes nothing on the judgment) |
+
+A garnishee is known by the role `garnishee` (`judgment_obligor.role` or `case_party.role`)
+where an adapter writes one. No PA CountySuite source does today (obligor role is `principal`,
+case party role `debtor`), so it is known by its name: `... - Garnishee`, `- Garn`, or
+CountySuite's cut at 50 characters (`- Garnish`, `- Garnishe`). CountySuite also lists a writ's
+bank with no such mark, so a line whose party name has a bank word (`claim_events.BANK_WORDS`:
+BANK, CREDIT UNION, CU, FCU, N A, SAVINGS, TRUST COMPANY, PSECU, FARGO and the like) is read the
+same way, and so is a person whose only satisfied twin is such a line. A bank that really is a
+co-debtor loses the label too, and reads as before.
+
+Names are compared word for word. One debtor typed two ways (one letter apart) reads as two
+debtors, so that line reads co-debtor where "same debtor" is right. No fuzzy match is made.
+
+Measured on stored rows, as of 2026-12-31 (lines moved from PR 523's reading):
+
+| court | unpaid before | unpaid after | co-debtor | same debtor | whose not stored |
+|---|---:|---:|---:|---:|---:|
+| Lancaster | 33,722 | 33,667 | 63 | 5 | 56 |
+| Dauphin | 46,086 | 46,037 | 106 | 215 | 9 |
+| Lebanon | 10,835 | 10,812 | 0 | 0 | 23 (no `judgment_obligor` stored) |
+
+Bradford, Butler and Westchester are unchanged.
