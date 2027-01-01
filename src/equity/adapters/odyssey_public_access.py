@@ -155,6 +155,7 @@ class OdysseyConfig:
     locations: tuple[str, ...]
     result_cap: int
     refused_nodes: frozenset[str]
+    cut_nodes: frozenset[str]
     first_day: date | None
     index_lag_days: int
     case_types: Mapping[str, str]
@@ -207,6 +208,7 @@ def load_config(path: Path) -> OdysseyConfig:
         locations=tuple(d["locations"]),
         result_cap=int(d["result_cap"]),
         refused_nodes=frozenset(str(n) for n in d.get("refused_nodes", ())),
+        cut_nodes=frozenset(str(n) for n in d.get("cut_nodes", ())),
         first_day=date.fromisoformat(str(first)) if first else None,
         index_lag_days=int(d["index_lag_days"]),
         case_types=case_types,
@@ -465,6 +467,10 @@ class OdysseyPublicAccess(Adapter):
         # The search now shown by the session, and the one that listed each case.
         self._shown: tuple[str, str, date] | None = None
         self._listed: dict[str, tuple[str, str, date]] = {}
+        # The day's courts listed only up to the cap, and those of a location at the cap that
+        # the site refuses to list alone.
+        self._cut: dict[str, int] = {}
+        self._unasked: set[str] = set()
 
     def source_row(self) -> Mapping[str, Any]:
         t = self.config.terms
@@ -558,7 +564,11 @@ class OdysseyPublicAccess(Adapter):
                            f"{SESSION_TRIES} tries")  # fmt: skip
 
     def search(self, location: str, day: date) -> list[dict[str, str]]:
-        """Every civil case filed that day at a location; court by court when the list is cut."""
+        """Every civil case filed that day at a location; court by court when the list is cut.
+
+        A court of cut_nodes files no case of a kind that is loaded (Denton's Probate Court, which
+        took in hundreds of old files on 2023-09-05): its own list may be cut too, as long as it
+        shows none."""
         cap = self.config.result_cap
         if not self._nodes:
             self._open()
@@ -567,14 +577,25 @@ class OdysseyPublicAccess(Adapter):
         if len(cases) < cap:
             return cases
         found: dict[str, dict[str, str]] = {}
+        self._unasked |= self.config.refused_nodes & set(nodes.split(","))
+        cut = False
         single = [n for n in nodes.split(",") if n and n not in self.config.refused_nodes]
         for node in single:
             part = self._search(node, location, day) if node != nodes else cases
-            if len(part) >= cap:
+            if len(part) >= cap and node in self.config.cut_nodes:
+                if loaded := sum(self._kind(c["type"]) is not None for c in part):
+                    raise RuntimeError(f"{self.source_id}: {location} {day}: court {node} is cut "
+                                       f"at {cap} cases and lists {loaded} to load")  # fmt: skip
+                self._cut[node] = len(part)
+                cut = True
+            elif len(part) >= cap:
                 raise RuntimeError(f"{self.source_id}: {location} {day}: court {node} lists "
                                    f"{len(part)} cases, the site's cap")  # fmt: skip
             found.update((c["case_id"], c) for c in part)
-        if not {c["case_id"] for c in cases} <= set(found):
+        missed = [c for c in cases if c["case_id"] not in found]
+        if cut:  # the two cut lists need not show the same cases
+            missed = [c for c in missed if self._kind(c["type"]) is not None]
+        if missed:
             raise RuntimeError(f"{self.source_id}: {location} {day}: the courts list fewer cases "
                                "than the location")  # fmt: skip
         return list(found.values())
@@ -614,6 +635,7 @@ class OdysseyPublicAccess(Adapter):
         skipped: Counter[str] = Counter()
         ended: Counter[str] = Counter()
         found: dict[str, dict[str, str]] = {}
+        self._cut, self._unasked = {}, set()
         for location in cfg.locations:
             cases = self.search(location, day)
             listed[location] = len(cases)
@@ -635,6 +657,8 @@ class OdysseyPublicAccess(Adapter):
             "day": day.isoformat(), "listed": listed,
             "skipped_types": dict(sorted(skipped.items())),
             "skipped_statuses": dict(sorted(ended.items())), "kept": len(kept), "cases": kept,
+            **({"cut_courts": dict(sorted(self._cut.items()))} if self._cut else {}),
+            **({"unasked_courts": sorted(self._unasked)} if self._unasked else {}),
         })  # fmt: skip
         return Fetched(self.source_id, f"{self._search_url}#filed={day}", self.client.now(), 200,
                        body, "application/json")  # fmt: skip
@@ -739,7 +763,14 @@ class OdysseyPublicAccess(Adapter):
     def normalize(self, fetched: Fetched) -> Iterator[NormalizedRow]:
         cfg = self.config
         today = fetched.retrieved_at.astimezone(UTC).date()
-        cases = json.loads(fetched.content)["cases"]
+        data = json.loads(fetched.content)
+        cases = data["cases"]
+        if cut := {k: data[k] for k in ("cut_courts", "unasked_courts") if k in data}:
+            detail = {"day": data["day"], **cut}
+            ctx = RecordContext(fetched, cfg.county_fips, f"day-{data['day']}", "day", detail)
+            yield ctx.source_record()
+            yield ctx.fact("data_issue", issue_code="search_capped", target_table="court_case",
+                           detail=detail)  # fmt: skip
         numbers = [re.sub(r"\s+", "", c["number"].upper()) for c in cases]
         used = Counter(numbers)
         for case, number in zip(cases, numbers, strict=True):
