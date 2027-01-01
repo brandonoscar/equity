@@ -15,8 +15,10 @@ last name "_", as the page's own script does. The answer is a grid with ONE ROW 
 An answer holds at most `displayCount` (1,000) rows and states the true number, and most
 business days have more, so a full day is read once per document group (the page's own
 list: conveyances, liens, mortgage papers, miscellaneous, satisfactions). The groups of a
-day add up to the day (2016-12-13: 308+221+489+48+203 = 1,269, the day's own total); a
-group that is itself full is reported (search_capped), not split further.
+day add up to the day (2016-12-13: 308+221+489+48+203 = 1,269, the day's own total). A group
+that is itself full is read once per side with the form's own "1st party / 2nd party" choice,
+which adds up to the group (2020-07-06, mortgage papers: 691+592 = 1,283); a side that is full
+too is reported (search_capped).
 
 The first party is the grantor, mortgagor (borrower) or debtor, the second the grantee,
 lender or creditor. The index has no amounts, no property description beyond the town, and
@@ -48,6 +50,7 @@ NO_TOWN = ("", "Liens", "Miscellaneous")
 SIDES = {"1st": "grantor", "2nd": "grantee"}
 # The page's document groups: conveyances, liens, mortgage papers, miscellaneous, satisfactions.
 GROUPS = ("1", "2", "3", "4", "5")
+PARTY_TYPES = ("0", "1")  # the form's "1st party" and "2nd party"
 # The types that open a liber and page: federal tax lien, notice of common charges, UCC-1s.
 ORIGINALS = ("FTL", "NCC", "U1C", "CUC")
 
@@ -82,11 +85,13 @@ class WestchesterLand(WroSession, DayIndexAdapter):
     def new_session(self) -> None:
         """The site's session is kept from day to day; ask() renews one that was dropped."""
 
-    def ask_day(self, day: date, document: str = ANY, group: str = ANY) -> dict[str, Any]:
+    def ask_day(
+        self, day: date, document: str = ANY, group: str = ANY, side: str = ANY
+    ) -> dict[str, Any]:
         """One search of the page's form: every party of the day's documents."""
         party = json.dumps(
             {"firstName": "", "lastName": ANY_NAME, "isBusiness": ANY, "searchType": ANY,
-             "partyType": ANY}, separators=(",", ":"),
+             "partyType": side}, separators=(",", ":"),
         )  # fmt: skip
         return self.ask({"landSearchByName": {
             "parties": [party], "city": ANY, "document": document, "documentGroup": group,
@@ -95,12 +100,19 @@ class WestchesterLand(WroSession, DayIndexAdapter):
         }})  # fmt: skip
 
     def search(self, day: date, all_pages: bool = True) -> DaySearch:
-        """The day in one answer when it fits, else one answer per document group."""
+        """The day in one answer when it fits, else one answer per document group, else one
+        per side of a group."""
         data = self.ask_day(day)
         total, cap = int(data["totalCount"]), int(data["displayCount"])
         answers = [data]
         if all_pages and total > cap:
-            answers = [self.ask_day(day, group=g) for g in GROUPS]
+            answers = []
+            for g in GROUPS:
+                whole = self.ask_day(day, group=g)
+                if int(whole["totalCount"]) > int(whole["displayCount"]):
+                    answers += [self.ask_day(day, group=g, side=s) for s in PARTY_TYPES]
+                else:
+                    answers.append(whole)
         full = [a for a in answers if int(a["totalCount"]) > int(a["displayCount"])]
         rows = [r for a in answers for r in party_rows(a)]
         # A lien and its release filed on one day share a number, not a type.
@@ -112,7 +124,7 @@ class WestchesterLand(WroSession, DayIndexAdapter):
             first = {r["number"]: r for r in reversed(some)}
             for d in merge_party_rows(some):
                 docs.append({**d, "noted": first[d["number"]]["noted"]})
-        # `cap` marks a day that is still cut: a group of its documents filled an answer.
+        # `cap` marks a day that is still cut: one side of a document group filled an answer.
         return DaySearch(total=total, unit="party rows", read=len(rows),
                          cap=cap if full else None,
                          pages=len(answers), docs=docs)  # fmt: skip

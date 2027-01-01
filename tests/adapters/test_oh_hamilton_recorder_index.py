@@ -292,7 +292,7 @@ def test_fetch_pages_the_grid_and_keeps_documents() -> None:
     grid_posts = [fields for url, fields in t.posts if url == GRID_URL]
     assert [p["page"] for p in grid_posts] == ["1", "2"]
     assert all(p["pageSize"] == "500" and p["sort"] == "InstrumentNumber-asc" for p in grid_posts)
-    assert body["total"] == 505 and body["missing"] == 1  # one row came back twice
+    assert body["total"] == 505 and body["missing"] == 1  # one row came back on a later page
     assert body["excluded"] == 2 and body["released_through"] == "2026-12-09"
     kept = body["rows"]
     assert len(kept) == 502
