@@ -165,7 +165,8 @@ def _county_searched(con: duckdb.DuckDBPyConnection, fips: str, known: dict[str,
     if fips not in known:
         docs = ("(SELECT * FROM instruments WHERE source_id IN (SELECT DISTINCT source_id "
                 "FROM instrument_parcels WHERE left(parcel_uid, 5) = $1))")  # fmt: skip
-        rule = county_sql(docs, "instrument_parcels", "source_id, instrument_uid")
+        bad = "unjoined_recorders" if _has(con, "unjoined_recorders") else None
+        rule = county_sql(docs, "instrument_parcels", "source_id, instrument_uid", bad)
         row = con.execute(f"SELECT status FROM ({rule}) WHERE fips = $1", [fips]).fetchone()  # noqa: S608
         known[fips] = row is not None and row[0] == "searched"
     return known[fips]

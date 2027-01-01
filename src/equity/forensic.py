@@ -1707,6 +1707,18 @@ def values_by_source(
     return rows
 
 
+def _unjoined(con: duckdb.DuckDBPyConnection, parcel: str) -> list[dict[str, Any]]:
+    """The recorder sources whose mortgages name this county's parcels by other numbers than its
+    roll does (equity.mortgage_search.unjoined_sql): source_id, lots, on_roll."""
+    has = con.execute(
+        "SELECT count(*) FROM duckdb_tables() WHERE table_name = 'unjoined_recorders'"
+    ).fetchone()
+    if not has or not has[0]:
+        return []
+    return _rows(con, "SELECT source_id, lots, on_roll FROM unjoined_recorders WHERE fips = ? "
+                      "ORDER BY source_id", [parcel[:5]])  # fmt: skip
+
+
 def equity_by_value(values: list[dict[str, Any]], docs: list[dict[str, Any]],
                     debts: dict[str, Any] | None = None,
                     maybe: Sequence[dict[str, Any]] = ()) -> list[dict[str, Any]]:  # fmt: skip
@@ -1714,7 +1726,8 @@ def equity_by_value(values: list[dict[str, Any]], docs: list[dict[str, Any]],
     mortgages and deeds of trust of the stack state: gross equity by value source, one row per
     source, never combined. Mortgages stating no principal are counted, not guessed, and then
     the figure is an upper bound (`open_mortgages_without_amount` > 0). `maybe`: open loans that
-    may or may not be the lot owner's (_other_interest): with one, the figure is unknown."""
+    may or may not be the lot owner's (_other_interest), or a recorder whose papers can't be found
+    by this parcel's number: with one, the figure is unknown."""
     m = _mortgages_open(docs, debts)
     known = m["principal_known"]
     return [{"source_id": v["source_id"], "tax_year": v["tax_year"], "basis": v["basis"],
@@ -1805,6 +1818,10 @@ def priority_stack(
     docs, elsewhere = _other_interest(con, docs, parcel)
     maybe = [d for d in elsewhere
              if not d["released"] and not d["other_interest"]["holder_known"]]  # fmt: skip
+    # a recorder whose parcel numbers are not the roll's may hold loans on it, of any date
+    unjoined = _unjoined(con, parcel)
+    maybe += [{"instrument_uid": f"{x['source_id']}: parcel numbers not the roll's",
+               "recorded_on": date.min} for x in unjoined]  # fmt: skip
     _assignment_chains(con, docs, as_of)
     _party_releases(con, docs, parcel, as_of)
     _lien_party_releases(con, docs, parcel, as_of)
@@ -1860,6 +1877,7 @@ def priority_stack(
         "lien_order": order, "loans_not_held": not_held,
         "fixture_filings": _fixture_filings(con, parcel, as_of),
         "other_interest_loans": [x["other_interest"] for x in elsewhere],
+        "unjoined_recorders": unjoined,
         "tax_delinquencies": tax,
         "owners_of_record": n_owners, "owner_share": share,
         "owner_share_basis": "equal_split_assumed" if share is not None else None,

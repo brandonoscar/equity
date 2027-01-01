@@ -518,14 +518,16 @@ SELECT r.source_id || ':' || r.case_uid AS judgment_ref,
        coalesce(s.unknown, 0) AS senior_unknown,
        left(r.parcel_uid, 5) IN (SELECT fips FROM recorder_counties) AS mortgages_recorded,
        CASE WHEN r.parcel_uid IS NOT NULL AND coalesce(s.unknown, 0) = 0
-                 AND left(r.parcel_uid, 5) IN (SELECT fips FROM recorder_counties)
+                 AND left(r.parcel_uid, 5) IN (SELECT fips FROM recorder_counties
+                           ANTI JOIN unjoined_recorders USING (fips))
             THEN pv.value - coalesce(s.known, 0) END AS equity_behind_lien,
        sol.years AS enforceable_years,
        round(sol.years - date_diff('day', cj.entered_on, current_date) / 365.25, 2)
          AS years_left,
        CASE WHEN r.parcel_uid IS NOT NULL AND coalesce(s.unknown, 0) = 0
                  AND pv.value IS NOT NULL AND cj.amount IS NOT NULL
-                 AND left(r.parcel_uid, 5) IN (SELECT fips FROM recorder_counties)
+                 AND left(r.parcel_uid, 5) IN (SELECT fips FROM recorder_counties
+                           ANTI JOIN unjoined_recorders USING (fips))
             THEN greatest(least(CAST(cj.amount AS DOUBLE), pv.value - coalesce(s.known, 0)), 0)
        END AS recoverable,
        r.owned_parcels, CAST(NULL AS DOUBLE) AS lead_parcel_value,

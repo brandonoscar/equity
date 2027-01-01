@@ -37,9 +37,10 @@ The check: the roll's owner shares a name word with the buyer on the lot's lates
 50,764 lots (98.0%), against 249 of 51,413 (0.5%) when lots are paired at random. 67,710 of the
 roll's 114,393 properties would gain their loans and payoffs.
 
-Until then the county reads as `searched`: `equity.mortgage_search.county_sql` counts a mortgage as
-tied when it has any lot number, on the roll or not. Dauphin's roll prints no total value, so no
-wrong equity figure is shown there, but in a county with values every property would look debt free.
+Until then the county is not searched: none of the recorder's numbers are on the roll
+(`unjoined_recorders`, [mortgage_search.md](mortgage_search.md)). Before that rule it read as
+`searched`. Dauphin's roll prints no total value, so no
+wrong equity figure is shown there, but in a county with values every property would have looked debt free.
 
 What is still wrong once they are tied (3 of 50 lots with the fixes): the borrower or the lender is
 spelled differently on the loan and on its payoff.
@@ -70,6 +71,10 @@ Every recorder source that stores lot numbers was sampled against the county's r
 | Pickens SC | 87% |
 | Susquehanna and Wayne PA | no roll loaded to compare |
 | the other 13 | 92% to 100% |
+
+The county guides, measured later on more papers, correct two of these. Trumbull prints numbers as
+its roll does: 25,295 of 26,114 (97%) are on it. Nevada County prints a number on deeds and some
+affidavits only, never on a loan, so adding `000` ties no loan there.
 
 ## Butler PA: 25 more
 

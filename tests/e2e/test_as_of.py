@@ -188,7 +188,8 @@ def test_without_a_date_every_output_is_unchanged(con: duckdb.DuckDBPyConnection
     """The stack, the title report and the claim package with no as-of date are exactly what
     the code gave before the as-of cut was added (as_of_today.json was written from it, and
     changed since only where an answer was wrong: a recorded assignment names the holder; or a
-    list was added, empty here: lien-order doubts, financing statements, other-interest loans)."""
+    list was added, empty here: lien-order doubts, financing statements, other-interest loans,
+    recorders whose numbers are not the roll's)."""
     assert _today_outputs(con) == json.loads(SNAPSHOT.read_text())
 
 
