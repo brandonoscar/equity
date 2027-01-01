@@ -127,8 +127,11 @@ jobs:
           if ($result.FailedCount -gt 0 -or $result.PassedCount -eq 0) { exit 1 }
 
   all-green:
-    # The single required status for branch protection on main.
-    if: always()
+    # One summary of every job. It runs when a job failed, but not when the run was cancelled: with
+    # always() a cancelled run waited hours for this job's machine, and the branch's next run
+    # waited behind it. GitHub counts a skipped job as passed, so branch protection on main must
+    # require every job in `needs` as well as this one (docs/phase1.md).
+    if: ${{ !cancelled() }}
     needs: [lint, types, no-ai-guard, secrets, hygiene, workflows, audit, migration-numbers, tests, windows]
     runs-on: ubuntu-24.04
     steps:
