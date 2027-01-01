@@ -183,6 +183,15 @@ def test_a_payoff_that_prints_a_court_case_pays_no_loan() -> None:
         assert bool(build(docs, names, use=use, raw={"R1": "SATISFACTION"})) is paid
 
 
+def test_a_walton_payoff_that_names_another_county_pays_no_loan_here() -> None:
+    use = {SRC: cp.rules()["fl.walton.recorder_index"]}
+    names = [*BUYER, *loan("M1"), *payoff("R1")]
+    for text, paid in (("Legal OKALOOSA COUNTY LOT 1", False), ("Legal", True),
+                       ("Legal BAY COLONY", True)):  # fmt: skip
+        docs: list[Doc] = [BOUGHT, M1, ("R1", "RELEASE", "2025-10-01", text)]
+        assert bool(build(docs, names, use=use, raw={"R1": "SATISFACTION"})) is paid
+
+
 def test_a_payoff_by_a_stranger_or_by_other_borrowers_closes_nothing() -> None:
     docs: list[Doc] = [BOUGHT, M1, ("R1", "RELEASE", "2025-10-01", None)]
     names = [*BUYER, *loan("M1")]

@@ -2,7 +2,7 @@
 
 `equity.matching.county_payoffs` decides which mortgage a payoff (satisfaction) pays when the
 payoff prints no lot and cites nothing. It reads the whole county index, by exact rules. It runs
-only for the sources listed in `config/county_payoffs.yaml`: today, Hernando and Indian River Counties, FL.
+only for the sources listed in `config/county_payoffs.yaml`: today, Hernando, Indian River and Walton Counties, FL.
 
 It adds to [release_links](release_links.md), which needs both papers on one lot. Where that rule
 says anything about a loan, its answer stays.
@@ -128,9 +128,40 @@ What was checked:
   Gadsden is alike in borrowers per loan, purchases and MERS. At Indian River's mix of evidence its
   score is 96.9%.
 
+## Walton
+
+Its index starts on 2016-12-12 and has no citation between papers. Payoffs print no land. Over the
+whole index (read 2027-01-01, 63,811 mortgages):
+
+| | Mortgages |
+|---|---:|
+| Paid | 6,150 |
+| Open, `one_of_n` | 4,240 |
+| Open, `maybe_older` | 21,763 |
+| Open, no payoff could be theirs | 31,658 |
+
+Only `SATISFACTION` closes a loan. `RELEASE` is 41% of the payoffs and seems to follow the lender's
+own wording, so many paid loans stay open: it would close about 2,700 more. A payoff that names
+another county takes no part.
+
+What was checked:
+
+- **80 closings, drawn in a fixed hash order, were read against every other paper of the same
+  borrowers**: 68 supported, 11 consistent only, 0 contradicted, 1 can't tell. That only bounds the
+  error below about 4%.
+- A search for contradictions in all of them found 3 likely wrong: 2 where the same bank recorded a
+  second payoff that fits better (the loan is paid either way), and 1 payoff of a loan in another
+  county, which the setting above now leaves out. A payoff of a loan older than the index by the same
+  lender would leave no trace, so this search would miss it.
+- The 97% is inferred from Gadsden. At Walton's mix of evidence Gadsden's score is 96.9%. Walton has
+  more MERS loans (53% against 46%) and more purchase loans (59% against 49%).
+
+Brevard, Duval and Santa Rosa FL are not listed: their indexes keep one name on each side of a paper.
+With Gadsden cut down to the first name on each side the score is 742 of 770 (96.4%), under the bar.
+
 ## Not checked
 
 - The papers themselves. Both checks read the clerks' indexes.
-- Hernando's and Indian River's own share right: they print no citations, so 97% there is inferred from Putnam,
-  Okeechobee and Gadsden.
+- The listed counties' own share right: they print no citations, so 97% there is inferred from
+  Putnam, Okeechobee and Gadsden.
 - Any county outside Florida and New York City.

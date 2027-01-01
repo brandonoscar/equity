@@ -26,3 +26,9 @@ sources:
     payoff: [SATISFACTION]
     other: "\\b\\d+ ?-? ?(?:CA|CC|CF|CP|CT|DR|IN|MM|SC|TR) ?-? ?\\d+"
     lot: "\\bLOT ([\\w-]+)()"
+  # Walton County Clerk: payoffs print the word "Legal" and nothing else. RELEASE (26,414 papers,
+  # against 37,476 SATISFACTION) closes nothing, as above. A payoff that names another county ends
+  # a loan there.
+  fl.walton.recorder_index:
+    payoff: [SATISFACTION]
+    other: "\\b(?:OKALOOSA|BAY|HOLMES|WASHINGTON|SANTA ROSA|ESCAMBIA) +(?:COUNTY|CO)\\b"
