@@ -374,10 +374,10 @@ would: lots are taught by other documents, and a release needs its loan.
 | Union OH | loans | 2,438 |  |  |  |  |  | 100% |  |
 | Union OH | releases | 2,162 |  |  |  |  |  | 100% |  |
 | Union OH | assignments | 169 |  |  |  |  |  | 100% |  |
-| Canadian OK | deeds | 44,277 |  |  | 72% |  |  | 28% | 993 of 1,003 (owner) |
-| Canadian OK | loans | 42,238 |  |  | 77% |  |  | 23% | 1,286 of 1,300 (owner) |
-| Canadian OK | releases | 44,330 |  |  | 60% |  |  | 40% | 305 of 305 (cited_loan) |
-| Canadian OK | assignments | 4,692 |  |  |  |  | 74% | 26% | no check |
+| Canadian OK | deeds | 44,277 |  |  | 76% |  |  | 24% | 1,036 of 1,043 (owner) |
+| Canadian OK | loans | 42,238 |  |  | 83% |  |  | 17% | 1,355 of 1,366 (owner) |
+| Canadian OK | releases | 44,330 |  |  | 64% |  |  | 36% | 331 of 332 (cited_loan) |
+| Canadian OK | assignments | 4,692 |  |  |  |  | 79% | 21% | no check |
 | Wasco OR | deeds | 204 |  |  |  |  | 49% | 51% | 46 of 46 (owner) |
 | Wasco OR | loans | 151 |  |  |  |  | 51% | 49% | 63 of 64 (owner) |
 | Wasco OR | releases | 78 |  |  |  |  | 10% | 90% | no check |
