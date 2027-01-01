@@ -112,12 +112,15 @@ def test_the_sale_covers_older_liens_on_the_parcel_not_later_ones(tmp_path: Path
             ("i2", SOLD, "2023-09-01", "TESTOWNER ALPHA"),
             ("i3", "Delinquent property tax", "2026-01-01", "TESTOWNER BUYER"),
         ],
-        "TESTOWNER OTHER",
+        # The buyer at the sale owns the lot now and owes the later tax. (A later debtor who is
+        # not on the roll would be review for that alone: resolve's owner check.)
+        "TESTOWNER BUYER",
     )
-    assert [(uid, how) for uid, _, how, _ in got] == [
-        ("i1", "review"),
-        ("i2", "review"),
-        ("i3", "auto"),
+    assert [tuple(r) for r in got] == [
+        ("i1", "lien_names_parcel", "review", "2023-09-01"),
+        ("i2", "lien_names_parcel", "review", "2023-09-01"),
+        ("i3", "lien_names_parcel", "auto", None),  # the sale is not stamped on the later lien
+        ("i3", "person_name_address", "auto", None),  # the buyer, by name at the lot's address
     ]
 
 
