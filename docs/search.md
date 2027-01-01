@@ -229,6 +229,7 @@ same key. Rules, best first:
 
 | Rule | When | Score |
 |---|---|---|
+| `case_number` | what was typed is a court's case number (4 or more digits, punctuation aside; a federal number with or without the judge's initials and the like after it): everyone in that case, who owes first, and no one else. The hit says the role, the court and the case's ref, which `judgment` takes | 1.00 |
 | `exact` | same name_key | 1.00 |
 | `all_words` | every query word is in the name, plus 1–2 more | 0.95 / 0.90 |
 | `typo` | same word count, every query word but one is in the name, and that one is one edit (a letter dropped, added, changed, or two swapped) from a name word; 4+ letters | 0.88 |
