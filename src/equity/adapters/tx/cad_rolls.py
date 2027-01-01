@@ -56,6 +56,7 @@ PIECE = 4 << 20  # bytes inflated at a time: a padded fixed-width member grows 5
 
 BATCH = 4_000  # accounts read from the cache at a time
 TAIL = 1 << 20  # bytes read from a zip's end for its central directory
+LISTED_TAIL = 1 << 16  # the same for a zip of a few members whose size is known
 
 # -- zip members over HTTP Range ----------------------------------------------------------
 
@@ -132,21 +133,48 @@ def _inflated(inflate: zlib._Decompress, data: bytes) -> Iterator[bytes]:
             yield piece
 
 
+def _ends_as_a_zip(tail: bytes) -> bool:
+    """The end record, with its comment, closes the bytes: nothing was cut off or added."""
+    eocd = tail.rfind(b"PK\x05\x06")
+    if eocd == -1 or len(tail) < eocd + 22:
+        return False
+    return len(tail) == eocd + 22 + int(struct.unpack("<H", tail[eocd + 20 : eocd + 22])[0])
+
+
 class RemoteZip:
     """A zip on a server that answers Range requests: its members listed from the central
-    directory, each streamed in CHUNK-sized ranges and inflated in small pieces as it arrives."""
+    directory, each streamed in CHUNK-sized ranges and inflated in small pieces as it arrives.
+    With `size`, the bytes the file was listed with, a file that has changed size is refused."""
 
-    def __init__(self, client: RangeClient, url: str, chunk: int = CHUNK) -> None:
-        self.client, self.url, self.chunk = client, url, chunk
+    def __init__(self, client: RangeClient, url: str, chunk: int = CHUNK,
+                 size: int | None = None) -> None:  # fmt: skip
+        self.client, self.url, self.chunk, self.size = client, url, chunk, size
+        self.repeated: set[str] = set()  # names that several folders of the zip have
         self._members: dict[str, Member] | None = None
+
+    def _tail(self) -> bytes:
+        if self.size is None:
+            resp, n = self.client.get_tail(self.url, TAIL), None
+        else:
+            first = max(0, self.size - LISTED_TAIL)
+            # One byte past the end: a file that grew gives it, and is one too long.
+            resp, n = self.client.get_range(self.url, first, self.size), self.size - first
+        shrank = n is not None and resp.status == 416  # the file ends before the tail begins
+        if resp.status != 206 and not shrank:
+            raise RuntimeError(f"{self.url}: HTTP {resp.status} for a Range request")
+        if n is not None and not (len(resp.content) == n and _ends_as_a_zip(resp.content)):
+            raise ValueError(f"{self.url}: not the file of {self.size} bytes that was listed")
+        return resp.content
 
     def members(self) -> dict[str, Member]:
         if self._members is None:
-            resp = self.client.get_tail(self.url, TAIL)
-            if resp.status != 206:
-                raise RuntimeError(f"{self.url}: HTTP {resp.status} for a Range request")
-            self._members = {m.name.rsplit("/", 1)[-1].lower(): m
-                             for m in central_directory(resp.content)}  # fmt: skip
+            found: dict[str, Member] = {}
+            for m in central_directory(self._tail()):
+                name = m.name.rsplit("/", 1)[-1].lower()
+                if name in found:
+                    self.repeated.add(name)
+                found[name] = m
+            self._members = found
         return self._members
 
     def member(self, name: str) -> Member:
