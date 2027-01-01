@@ -33,7 +33,8 @@ Per judgment (one row per matched parcel, or one row with no parcel):
                 empty: nothing guessed). obligor_count counts them
   grade         against each owner with the debtor's exact name key in the same state:
                 A same_name_same_address (the debtor's address is the owner's mailing address
-                  or the parcel's situs: the same address_id, as search --grade compares)
+                  or the parcel's situs: the same record, or the same street line and ZIP as
+                  the matcher compares them, as search --grade does)
                 B same_name_same_zip; same_business_same_county (an organization's name, on a
                   parcel in the county of the court; county courts only)
                 C same_name_same_state
@@ -264,7 +265,10 @@ SELECT p.source_id, p.case_uid, p.party_id,
        CASE WHEN p.role = 'debtor' OR (p.role = 'defendant' AND NOT p.has_debtor) THEN 'debtor'
             WHEN p.role IN ('creditor', 'plaintiff') THEN 'creditor' END AS side,
        n.raw_name, n.name_key, n.party_kind, n.org_form, n.name_flag, a.street_key, a.zip5,
-       n.address_id, name_suffix(n.raw_name) AS suffix
+       n.address_id, name_suffix(n.raw_name) AS suffix, nullif(street_norm(a.line1), '') AS street,
+       -- a street and a place: a record with none ("UNKNOWN", a city alone) is no address
+       CASE WHEN street IS NOT NULL AND coalesce(a.zip5, nullif(trim(a.city), '')) IS NOT NULL
+            THEN n.address_id END AS at_id
 FROM p JOIN names n ON n.source_id = p.source_id AND n.party_id = p.party_id
 LEFT JOIN addresses a ON a.address_id = n.address_id
 WHERE p.role IN ('debtor', 'defendant', 'creditor', 'plaintiff');
@@ -400,11 +404,12 @@ WITH pc AS (
     SELECT address_id FROM _cj_own WHERE address_id IS NOT NULL
     UNION SELECT situs_address_id FROM pc WHERE situs_address_id IS NOT NULL
 ), ad AS (
-    SELECT a.address_id, a.street_key, a.zip5 FROM addresses a JOIN ids USING (address_id)
+    SELECT a.address_id, nullif(street_norm(a.line1), '') AS street, a.zip5
+    FROM addresses a JOIN ids USING (address_id)
 )
 SELECT o.name_key, o.source_id, o.party_id, o.parcel_uid, sf.state,
-       o.address_id AS m_addr, ma.zip5 AS m_zip, pc.situs_address_id AS s_addr, sa.zip5 AS s_zip,
-       o.suffix
+       o.address_id AS m_addr, ma.zip5 AS m_zip, ma.street AS m_street,
+       pc.situs_address_id AS s_addr, sa.zip5 AS s_zip, sa.street AS s_street, o.suffix
 FROM _cj_own o JOIN _cj_fips sf ON sf.fips = left(o.parcel_uid, 2)
 LEFT JOIN ad ma ON ma.address_id = o.address_id
 LEFT JOIN pc ON pc.source_id = o.source_id AND pc.parcel_uid = o.parcel_uid
@@ -413,13 +418,15 @@ LEFT JOIN ad sa ON sa.address_id = pc.situs_address_id;
 CREATE OR REPLACE TEMP TABLE _cj_match AS
 WITH m AS (
     SELECT d.source_id, d.case_uid, d.party_id, o.parcel_uid,
-           max(CASE WHEN d.address_id IS NOT NULL
-                     AND d.address_id IN (o.m_addr, o.s_addr) THEN 3
+           max(CASE WHEN d.at_id IN (o.m_addr, o.s_addr)
+                     OR (d.street = o.m_street AND d.zip5 = o.m_zip)
+                     OR (d.street = o.s_street AND d.zip5 = o.s_zip) THEN 3
                     WHEN d.zip5 IS NOT NULL AND d.zip5 IN (o.m_zip, o.s_zip) THEN 2
                     WHEN (d.party_kind = 'org' OR d.org_form IS NOT NULL)
                          AND left(o.parcel_uid, 5) = cj.county_fips THEN 1
                     ELSE 0 END) AS level,
-           bool_or(d.address_id IS NOT NULL AND d.address_id = o.s_addr) AS at_situs,
+           coalesce(bool_or(d.at_id = o.s_addr
+                            OR (d.street = o.s_street AND d.zip5 = o.s_zip)), false) AS at_situs,
            list(DISTINCT o.source_id || ':' || o.party_id
                 ORDER BY o.source_id || ':' || o.party_id) AS owner_refs
     FROM _cj_debtors d JOIN _cj cj USING (source_id, case_uid)
