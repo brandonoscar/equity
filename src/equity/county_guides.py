@@ -508,6 +508,7 @@ class Citation:
     finds: frozenset[str] = frozenset()
     book_type: str | None = None
     amount: re.Pattern[str] | None = None  # an amount both papers print, to test the citation
+    tests_ties: bool = False  # a release's own parcel is checked against the paper it cites
 
 
 @dataclass(frozen=True)
@@ -592,7 +593,9 @@ def _rule(where: str, d: Any, tables: Mapping[str, Mapping[str, str]], check: bo
 
 def _citation(where: str, d: Any, tables: Mapping[str, Mapping[str, str]]) -> Citation:
     _keys(where, d, ("id", "stored", "document", "doc_types", "finds", "book_type", "amount",
-                     "why"), ("id",))  # fmt: skip
+                     "tests_ties", "why"), ("id",))  # fmt: skip
+    if d.get("tests_ties") not in (None, True) or (d.get("tests_ties") and not d.get("stored")):
+        raise GuideError(f"{where}.tests_ties: true, on a stored citation only")
     if (d.get("stored") is True) == ("document" in d):
         raise GuideError(f"{where}: give either stored: true or document")
     acts = d.get("doc_types") or {}
@@ -607,7 +610,8 @@ def _citation(where: str, d: Any, tables: Mapping[str, Mapping[str, str]]) -> Ci
     if amount and amount.groups != 1:
         raise GuideError(f"{where}.amount: needs one group")
     return Citation(str(d["id"]), {str(k): str(v) for k, v in acts.items()}, reader,
-                    _types(where, d, "finds"), d.get("book_type"), amount)  # fmt: skip
+                    _types(where, d, "finds"), d.get("book_type"), amount,
+                    d.get("tests_ties") is True)  # fmt: skip
 
 
 def rules_no(data: Mapping[str, Any]) -> int:

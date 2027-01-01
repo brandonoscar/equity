@@ -421,6 +421,75 @@ def test_a_citation_is_tested_by_names_and_by_the_amount(tmp_path: Path) -> None
     assert row["verdict"] == "possible" and row["found"] == 3
 
 
+@pytest.mark.parametrize(
+    ("bad", "loans_off", "tests", "verdict"),
+    [(3, 0, True, "links"), (4, 0, True, "possible"), (0, 9, True, "possible"),
+     (0, 0, False, "possible")],
+)  # fmt: skip
+def test_a_release_s_parcel_is_tested_by_the_loan_it_cites(
+    tmp_path: Path, bad: int, loans_off: int, tests: bool, verdict: str
+) -> None:
+    """The owner check cannot test a release. The loan it cites can, once loans passed their own
+    check (`loans_off`: too many are on a stranger's parcel), and only where the guide asks."""
+    n = 160
+    names = [f"TESTOWNER{'ABCDEFGH'[i // 26]}{chr(65 + i % 26)}, ANNA" for i in range(n)]
+    _roll(tmp_path, [_parcel(str(i), who) for i, who in enumerate(names)])
+    _part(tmp_path, REC, "instrument", [
+        *(_doc(f"m{i}", f"Parcel: {(i + 1) % n if i < loans_off else i}", "MORTGAGE")
+          for i in range(n)),
+        *(_doc(f"r{i}", f"Parcel: {(i + 1) % n if i < bad else i}", "RELEASE", "2026-06-01")
+          for i in range(n)),
+        _doc("two", "Parcel: 1", "RELEASE"),
+        _doc("early", "Parcel: 7", "RELEASE", "2026-04-01")])  # fmt: skip
+    _people(tmp_path, [(f"m{i}", "borrower", names[i]) for i in range(n)])
+    live = {"ref_type": "releases", "superseded_at": None}
+    _part(tmp_path, REC, "instrument_ref", [
+        *({"from_uid": f"r{i}", "to_uid": f"m{i}", **live} for i in range(n)),
+        {"from_uid": "two", "to_uid": "m1", **live},  # two loans: no single answer
+        {"from_uid": "early", "to_uid": "m3", **live},  # a loan recorded after it: a misprint
+        {"from_uid": "two", "to_uid": "m2", **live}])  # fmt: skip
+    cites = [{"id": "its_loan", "stored": True, **({"tests_ties": True} if tests else {})}]
+    # a rule that reads a lot: a release does not pass on the word of other types
+    s = _score(tmp_path, _guide([{**NUMBER, "reads_lot": True}], citations=cites))
+    row = s.report()["ties"]["printed"]["RELEASE"]
+    want = {"right": n - bad, "of": n, "unknown": 2, "chance": 0.0}
+    assert row["checks"] == ({"its_loan": want} if tests and not loans_off else {})
+    assert row["verdict"] == verdict
+    assert ("printed", "RELEASE") not in s.tested  # a release proves no other paper
+
+
+@pytest.mark.parametrize(("bad", "verdict"), [(2, "links"), (3, "possible")])
+def test_loans_that_fall_afterwards_vouch_for_no_release(
+    tmp_path: Path, bad: int, verdict: str
+) -> None:
+    """20 loans are tied by the lot alone. With 3 of them wrong the lot rule falls for loans,
+    though 157 of all 160 are right, and the releases it ties like their loans fall with them."""
+    n = 160
+    names = [f"TESTOWNER{'ABCDEFGH'[i // 26]}{chr(65 + i % 26)}, ANNA" for i in range(n)]
+    lots = [i - bad if i >= n - bad else i for i in range(n)]
+    _roll(tmp_path, [_parcel(str(i), who) for i, who in enumerate(names)])
+    _part(tmp_path, REC, "instrument", [
+        *(_doc(f"m{i}", f"Lot: {lots[i]}" + (f" Parcel: {i}" if i < n - 20 else ""), "MORTGAGE")
+          for i in range(n)),
+        *(_doc(f"r{i}", f"Lot: {lots[i]}", "RELEASE", "2026-06-01")
+          for i in range(n))])  # fmt: skip
+    _people(tmp_path, [(f"m{i}", "borrower", names[i]) for i in range(n)])
+    _part(tmp_path, REC, "instrument_ref", [
+        {"from_uid": f"r{i}", "to_uid": f"m{i}", "ref_type": "releases", "superseded_at": None}
+        for i in range(n)])  # fmt: skip
+    reader = {"pattern": r"LOT: (?P<n>[0-9-]+)", "steps": {"n": ["keep_alnum"]}}
+    lot = {**NUMBER, "id": "lot", "reads_lot": True, "document": reader}
+    cites = [{"id": "its_loan", "stored": True, "tests_ties": True}]
+    rows = _score(tmp_path, _guide([NUMBER, lot], citations=cites)).report()["ties"]["lot"]
+    assert rows["MORTGAGE"]["verdict"] == rows["RELEASE"]["verdict"] == verdict
+    assert ("its_loan" in rows["RELEASE"]["checks"]) is (verdict == "links")
+
+
+def test_only_a_stored_citation_can_test_a_release() -> None:
+    with pytest.raises(cg.GuideError, match="tests_ties"):
+        _guide([NUMBER], citations=[{**CITES["citations"][0], "tests_ties": True}])
+
+
 def test_one_of_a_couple_on_each_paper_says_nothing(tmp_path: Path) -> None:
     """The release names the husband and the loan the wife: neither right nor wrong. A company
     that begins with their surname is somebody else."""

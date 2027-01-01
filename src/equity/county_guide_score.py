@@ -38,6 +38,9 @@ Each check looks at documents one rule tied to exactly one parcel:
                Rules that read the same fact (two spellings of one number) do not test each
                other (Rule.facts, or the rule's own `fact`), and a learned rule does not test
                the rules above it, which taught it
+  <citation>   a stored citation with `tests_ties`, for a release (the owner check cannot test
+               one): right when the rule ties the one paper it cites to the same parcel. Only
+               a paper of a type the rule passed for by another check says anything
 
 A citation (a release that prints the loan's book and page) is checked against the one paper it
 found:
@@ -216,6 +219,7 @@ class Scorer:
         self.owners = owner_list(con, lake, guide)
         self.as_of = list_date(con, lake, guide)
         self._results: dict[tuple[str, str], Result] = {}
+        self.tested: set[tuple[str, str]] = set()  # a rule and a type it passed for by itself
         self._common: set[Name] | None = None
         self.ties: Ties = build(con, lake, guide,
                                 owned=Taught(self.people, self.owners, self.as_of))  # fmt: skip
@@ -330,6 +334,23 @@ class Scorer:
 
         return judge
 
+    def judge_cited(self, rule: Rule, c: Citation) -> Judge:
+        """The parcel printed on a release against the one printed on the paper it pays."""
+        lib = self.ties.library
+
+        def judge(doc: Doc, parcel: str) -> bool | None:
+            cited = lib.cites(c, doc) if doc.doc_type in _NO_OWNER_CHECK else None
+            if cited is None or len(cited.places) != 1 or len(cited.found) != 1:
+                return None
+            paper = lib.docs[cited.found[0]]
+            if paper.recorded_on > doc.recorded_on:  # a misprint: it pays no later loan
+                return None
+            got = self.result(rule, paper).parcels
+            tested = (rule.id, paper.doc_type) in self.tested
+            return got[0] == parcel if tested and len(got) == 1 else None
+
+        return judge
+
     def judge_rule(self, other: Rule) -> Judge:
         def judge(doc: Doc, parcel: str) -> bool | None:
             got = self.result(other, doc).parcels
@@ -343,6 +364,7 @@ class Scorer:
         if "deed" not in rule.facts:
             out.append(("deed", self.judge_deed))
         out += [(c.id, self.judge_key(c)) for c in self.guide.checks]
+        out += [(c.id, self.judge_cited(rule, c)) for c in self.guide.citations if c.tests_ties]
         for i, other in enumerate(self.guide.ties):
             learned_here = other.kind in LEARNED and self.guide.ties.index(rule) < i
             if other.kind != "cited" and not learned_here and rule.facts.isdisjoint(other.facts):
@@ -371,12 +393,17 @@ class Scorer:
         self.wrong: dict[tuple[str, str, str], list[str]] = {}
         self.proven: set[tuple[str, str]] = set()  # a rule above and a type it passed for
         for rule in self.guide.ties:
-            got = {t: row for t, ds in kinds.items() if (row := self._rule_row(rule, t, ds))}
+            got = self._rule_rows(rule, kinds)
             if rule.kind == "number" and rule.facts == {"number"} and not rule.reads_lot:
                 _carry(got)
             alone = self._alone(rule, got, kinds) if rule is not self.guide.ties[0] else {}
             if alone:
                 out["alone"][rule.id] = alone
+            fell = {(rule.id, t) for t, row in got.items() if "fails" in row} & self.tested
+            if fell:  # those papers vouch for no release after all
+                self.tested -= fell
+                got = {t: row for t, ds in kinds.items() if (row := got.get(t) if (
+                    t not in _NO_OWNER_CHECK) else self._rule_row(rule, t, ds))}  # fmt: skip
             _uncarry(got)
             passed = {(rule.id, t) for t, row in got.items() if row["verdict"] == "links"}
             self.proven |= passed
@@ -395,6 +422,17 @@ class Scorer:
             if rows:
                 out["citations"][c.id] = rows
         return out
+
+    def _rule_rows(self, rule: Rule,
+                   kinds: Mapping[str, Sequence[Doc]]) -> dict[str, dict[str, Any]]:  # fmt: skip
+        """A row for each type the rule reads something on. Releases come after the loans that
+        test them."""
+        rows: dict[str, dict[str, Any] | None] = {}
+        for t in sorted(kinds, key=_NO_OWNER_CHECK.__contains__):
+            row = rows[t] = self._rule_row(rule, t, kinds[t])
+            if row and row["verdict"] == "links" and t not in _NO_OWNER_CHECK:
+                self.tested.add((rule.id, t))
+        return {t: row for t in kinds if (row := rows[t])}
 
     def _rule_row(self, rule: Rule, t: str, docs: Sequence[Doc]) -> dict[str, Any] | None:
         got: list[tuple[Doc, Result]] = [(d, self.result(rule, d)) for d in docs]
