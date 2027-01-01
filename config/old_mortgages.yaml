@@ -68,8 +68,17 @@ cites: '[0-9]+[A-Z]? *,? *(AT +)?(PAGES?|PGS?F?|P)[ .:#-]*[0-9]+|\b(BOOK|BK|TRUS
 # A paper of type OTHER about one of these is none of the above.
 not_land_loans: '\bO ?& ?G|\bOIL\b|\bLEASE|\bLEAS\b|\bLSE\b|\bLC\b|\bESM|\bTAX\b|\bTX\b|BWC\b|WORKERS COMP|\bEMP LN|JOB & FAMILY|\bOPTION\b|1ST REF|FINANC|POWER OF ATT|\bRENT|\bUCC|FIXTURE|ESTATE|CLAIM|\bBOND|APPR|COVENANT|EASEMENT|\bROW\b|\bHEIR|DEATH|\bUNIFORM TRANSFER|CHURCH|\bCONTRACT|LAND/C|CANCELLATION( OF TITLE)?$|\bINVENTORY'
 # A payoff that names one of these debts and no mortgage pays another kind of debt.
-other_debts: 'WAIVER (&|AND) RELEASE|JUDG|\bTAX|MECHANIC|LIS PEND|CHILD SUPP|\bDHHR|\bDHR|HOSPITAL|UNEMPLOY|\bUCC|BOND|\bSTL\b|\bJDG'
+other_debts: 'WAIVER (&|AND) RELEASE|JUDG|\bTAX|MECHANIC|LIS PEND|CHILD SUPP|\bDHHR|\bDHR|HOSPITAL|UNEMPLOY|\bUCC|BOND|\bSTL\b|\bJDG|\bLEASES?\b'
 loan_words: 'TRUST|\bT\.?/?D\b|\bD\.?/?O?\.?/?T\b|MORT|\bMTG'
+
+# What a clerk prints on a paper that cites the wrong page: it then cites nothing, and its names tie it.
+wrong_cites: '\b(COULD|CAN) ?NOT (RELEASE|ASSIGN)|\bUNABLE TO (RELEASE|ASSIGN)|\b(INCORRECT|WRONG|NO SUCH) (REF|BOOK|BK|DOC)'
+# ... unless the note says that the loan is in another county's records.
+other_county: '\bC(OU?)?U?NTY\b|\bCO\b'
+# A paper that cites one of these books, and prints no word of a loan, is about no loan here.
+other_books: '\bLIEN *(B|[0-9])|\bDEED *B'
+# A loan recorded a second time, when it does not cite the first.
+again: '\bRE-? ?REC(ORD|\b)'
 
 # The clerks. `lots`: the index ties papers to parcels, so a paper on another lot is another loan's.
 # `owners`: the parcel source whose owner list says who has the lot now. `years`: how old a loan must
