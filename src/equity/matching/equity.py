@@ -77,6 +77,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import tempfile
+from dataclasses import replace
 from pathlib import Path
 
 import duckdb
@@ -483,7 +484,7 @@ def county_links(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str])
 
 def one_debt(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> None:
     """mortgage_status's debt columns: which mortgages are one debt, and the one amount."""
-    from equity.matching import same_debt
+    from equity.matching import recorded_again, same_debt
     from equity.matching.resolve import COLUMNS, _view
 
     con.execute(DEBT_INPUT_SQL)
@@ -532,6 +533,22 @@ def one_debt(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> 
         WHERE ref_type IN ({marks}) AND (
             from_uid IN (SELECT instrument_uid FROM sd_doc)
             OR to_uid IN (SELECT instrument_uid FROM sd_doc))""").fetchall()  # noqa: S608  # fmt: skip
+    again = tuple(f"{s}:" for s in recorded_again.load_sources())
+    if again:
+        # names as equity.matching.recorded_again reads them: a lender may be one word (MERS)
+        said = {u: (lenders, suffix) for u, lenders, suffix in con.execute(f"""
+            SELECT ip.instrument_uid, list(DISTINCT name_key(p.raw_name)) FILTER (
+                       WHERE ip.role = 'lender'
+                         AND {usable_name("name_key(p.raw_name)", "ip.role")}),
+                   list(DISTINCT {suffix_sql("p.raw_name")})
+                       FILTER (WHERE ip.role = 'borrower')
+            FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
+            WHERE ip.instrument_uid IN (SELECT instrument_uid FROM sd_doc) GROUP BY 1
+            """).fetchall()}  # noqa: S608  # fmt: skip
+        refs += same_debt.recorded_again(
+            replace(p, creditors=frozenset(said[p.uid][0] or ()),
+                    suffix=" ".join(sorted(filter(None, said[p.uid][1] or ()))))
+            for p in papers if p.uid.startswith(again) and p.uid in said)  # fmt: skip
     by = {p.uid: p for p in papers}
     rows = []
     for d in same_debt.group(papers, refs):

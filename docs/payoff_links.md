@@ -16,7 +16,9 @@ one loan, and a loan is closed only when every reading needs it paid. On top of 
 
 - Only the codes that pay a loan off count: `SATP`, `DIS`, `DISC`. `REL MTG` (4,809 papers) frees
   part of the land: 63% are recorded within 30 days of a deed by the same borrower somewhere in the
-  county, against 23% of satisfactions. `REL` and `TERM` are not mortgage payoffs.
+  county, against 23% of satisfactions. `TERM` ends a UCC filing. `REL` is any other
+  release: of 33 that fit an open loan, about one reads as a payoff. Most come with a `REL MTG`, a
+  divorce deed or a loan assumption, and free rents, some land or one person.
 - An assignment that names no loan counts when its assignor holds a loan on that parcel. When it
   could be of several loans there, a payoff by the assignee is only a doubt. One timeshare parcel
   has over 700 loans by one lender; read as sure, its assignments closed 701 of them by counting.
@@ -26,7 +28,14 @@ one loan, and a loan is closed only when every reading needs it paid. On top of 
 
 Names printed differently on the two papers:
 
-- **Signed for by someone.** `BY AIF` or `BY POA` after a name (an attorney in fact) is left off.
+- **Signed for by someone.** `BY AIF`, `BY POA` (an attorney in fact) or `BY TR` (a trustee) after a
+  name is left off.
+- **A company's form.** `L.L.C.` and `LIMITED LIABILITY COMPANY` are read as `LLC`, `L.P.` as `LP`.
+  `TESTFIRM REALTY` is near `TESTFIRM REALTY LLC`, and `CORP` near `CORPORATION`, under the same
+  limits as the next line. `LLC` and `LP` or `INC` are never near, and neither are a company and the
+  person it is named for (`PAT SMITH LLC`, `SMITH, PAT`). A name printed with no comma is taken for
+  a person's when it has three words or fewer, a first name among them and no company word. A person
+  printed with no comma under a first name the census lists lack is still read as a company.
 - **A letter or an initial off.** `SOENCER B` is read as `SPENCER B`, `RALPH` as `RALPH C`, `LEE W`
   as `LEE WILLIAM`, `NAOH BANK` as `NOAH BANK`, when the payoff's exact name is on no loan of 90
   days or more there and it fits one loan only. Not near: two different initials, numbers, a
@@ -45,24 +54,28 @@ Names printed differently on the two papers:
 
 A mortgage with no row has no payoff that could be its own in the loaded records.
 
-## Dauphin (2026-12-31, on a private copy of the index)
+## Dauphin (2027-01-01, on a private copy of the index)
 
 | | Mortgages |
 |---|---:|
 | All | 97,839 |
-| `paid` | 32,841 |
-| **Still counted open** | **64,998** |
-| of those: no payoff found | 54,487 |
-| `recent_loan` | 5,439 |
+| `paid` | 32,974 |
+| **Still counted open** | **64,865** |
+| of those: no payoff found | 54,354 |
+| `recent_loan` | 5,451 |
 | `likely_paid` | 2,177 |
-| `one_of_n` | 2,895 |
+| `one_of_n` | 2,883 |
+| open papers that repeat another open one (`docs/same_debt.md`) | 212 |
+| **Loans counted open** | **64,653** |
 
-Before the rules for names printed differently, 30,500 were `paid`.
+Before the rules for names printed differently, 30,500 were `paid`; before `BY TR` and company forms,
+32,841. Those two closed 133 more loans and reopened none. For 30 of them every paper on the parcel was
+read: all 30 look right.
 
 There are 99,506 papers with a payoff code. The records start on 2016-12-12, so a large share pay
 older loans that are not loaded. **An open mortgage here means "no payoff could be tied to it",
-not "unpaid".** `basis` for the paid ones: lender 18,835, MERS 12,741, assignee 883, purchase 382.
-For 8,107 which payoff paid it is unknown: `first_on` and `last_on` bound the day.
+not "unpaid".** `basis` for the paid ones: lender 18,970, MERS 12,745, assignee 887, purchase 372.
+For 8,138 which payoff paid it is unknown: `first_on` and `last_on` bound the day.
 
 ## How often it is right
 
@@ -72,18 +85,18 @@ satisfaction cites that loan. As in Dauphin, one name per side was kept.
 
 | Status | Loans | Right |
 |---|---:|---:|
-| `paid` | 13,540 | 13,364 (98.7%) |
-| `likely_paid` | 4,210 | 3,980 (94.5%) |
-| `recent_loan` | 2,242 | 637 (28.4%) |
-| `one_of_n` | 2,102 | 1,482 (70.5%) |
+| `paid` | 13,552 | 13,375 (98.7%) |
+| `likely_paid` | 4,200 | 3,971 (94.5%) |
+| `recent_loan` | 2,243 | 637 (28.4%) |
+| `one_of_n` | 2,100 | 1,480 (70.5%) |
 
-The payoff named is the one that cites the loan in 98.5% of 11,879. The 90-day rule was checked on
+The payoff named is the one that cites the loan in 98.5% of 11,697. The 90-day rule was checked on
 this same data, not on a county held back.
 
 Butler never prints MERS, and Dauphin does on most loans, so the 98.7% does not carry over as it
 is. Two stand-ins, again on Butler: with half the lenders reprinted as MERS, `paid` is right 98.3%
 (MERS ties alone 97.9%); with every lender reprinted as MERS, 96.3%. Dauphin's own rate has not
-been measured directly. At 96% to 98.5%, 490 to 1,310 of the 32,841 would be closed in error.
+been measured directly. At 96% to 98.5%, 490 to 1,320 of the 32,974 would be closed in error.
 
 **What Butler cannot test: bank takeovers.** Its satisfactions carry the old lender's name. The check
 is the day itself. In Dauphin, payoffs by the new bank that fit an old bank's loan (same parcel and
