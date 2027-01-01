@@ -1,0 +1,6 @@
+# Stored owner lists no run read before (docs/owner_lists.md): owners, share with a mailing
+# address, and the date the source was last read.
+# ar.statewide.parcels, which AR reads, holds Benton's owners with no mailing address (0 of
+# 18,006 sampled), so this county roll, mailing on 100%, is added beside it.
+sources:
+  - ar.benton.parcels  # 174,276 owners, mailing 100%, read 2026-12-23

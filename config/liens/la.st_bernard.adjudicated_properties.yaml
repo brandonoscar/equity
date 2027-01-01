@@ -1,0 +1,34 @@
+source_id: la.st_bernard.adjudicated_properties
+state: LA
+county_fips: "22087"   # St. Bernard Parish (Chalmette)
+# St. Bernard Parish Government 'Adjudicated Properties' (280 parcels on 2026-12-29, every one
+# LTCStatus AJ): property adjudicated to the Parish at a tax sale because no one bid (La. R.S.
+# 47:2196). No amount and no tax-sale date is published: SaleDate, Book and Page are the
+# assessor's last deed, and YearsAdj is only the years since that deed, so the lien is dated the
+# day the list was read. The mailing address is not mapped: 279 of 280 are 'C/O' the Parish,
+# which would tie strangers to one address. A share printed after the name ('1/2', '60%') is cut.
+api: arcgis
+layer_url: https://lucity.sbpg.net/arcgis/rest/services/ComDev/Adjudicated/MapServer/0
+single_partition: true
+order_by: [ESRI_OID]
+select: [ESRI_OID, ParcelNumber, Owner_Name, FullAddress, Subdivision, LTCStatus, Assessed_Value]
+listed_on: listed_on
+date_field: listed_on
+uid: ParcelNumber
+doc_type: TAX_LIEN_STATE
+doc_type_raw: St. Bernard Parish adjudicated property
+parties:
+  - role: debtor
+    name: Owner_Name
+    cut_at: ["  ", " 1/", " 3/", " 60%"]
+  - {role: creditor, const: St. Bernard Parish Government}
+parcel: {kind: pin, field: ParcelNumber, county_fips: "22087"}   # = la.st_bernard.parcels parcel_id
+extra_pii: [FullAddress]
+tax_sale_events:
+  - {stage: adjudicated, date: listed, status: LTCStatus}
+terms:
+  url: https://lucity.sbpg.net/arcgis/rest/services/ComDev/Adjudicated/MapServer
+  summary: "St. Bernard Parish Government public ArcGIS Server map service (description 'Adjudicated Properties'), no login, token or fee; no copyright, licence or use-restriction text (read 2026-12-29). lucity.sbpg.net/robots.txt: 404."
+  checked_on: 2026-12-29
+  robots_checked_on: 2026-12-29
+  cost_model: free

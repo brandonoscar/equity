@@ -91,6 +91,8 @@ def refresh_alerts(lake: Path, now: datetime, drop: float = DROP) -> list[dict[s
             rec = json.loads(f.read_text())
         except ValueError:
             continue  # a record cut short: the next try writes it again
+        if not rec.get("tries"):  # its site was busy: nothing failed (refresh.record_busy)
+            continue
         if (
             rec["reason"] in ("empty", "shrank", "blank", "damaged")
             or rec["tries"] >= REFUSED_TRIES

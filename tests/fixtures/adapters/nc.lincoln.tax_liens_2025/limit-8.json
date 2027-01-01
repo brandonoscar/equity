@@ -1,0 +1,45 @@
+{
+ "rows": [
+  {
+   "amount": "174.99",
+   "owner": "TESTOWNER F4F5F1",
+   "parcel": "90537"
+  },
+  {
+   "amount": "167.36",
+   "owner": "TESTOWNER 0B2903",
+   "parcel": "107906"
+  },
+  {
+   "amount": "614.68",
+   "owner": "TESTOWNER 548594",
+   "parcel": "33526"
+  },
+  {
+   "amount": "767.83",
+   "owner": "TESTOWNER 337526",
+   "parcel": "13789"
+  },
+  {
+   "amount": "343.37",
+   "owner": "TESTOWNER 760D7F",
+   "parcel": "91729"
+  },
+  {
+   "amount": "336.66",
+   "owner": "TESTOWNER FFDAA1",
+   "parcel": "51044"
+  },
+  {
+   "amount": "2314.87",
+   "owner": "TESTOWNER 39276E",
+   "parcel": "18891"
+  },
+  {
+   "amount": "501.32",
+   "owner": "TESTOWNER A74076",
+   "parcel": "72853"
+  }
+ ],
+ "url": "https://www.lincolncountync.gov/DocumentCenter/View/25558/2025-TAXESDelinquentAdvertisementNotice"
+}

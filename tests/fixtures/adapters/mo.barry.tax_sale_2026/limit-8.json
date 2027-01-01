@@ -1,0 +1,85 @@
+{
+ "rows": [
+  {
+   "acres": "2.20",
+   "first_year": "2023",
+   "legal": "TESTOWNER D14F0D",
+   "owner": "TESTOWNER AEFD0A",
+   "parcel_number": "30-6.0-23-0-0-5.051",
+   "sec_twn_rng": "23-21-25",
+   "tax_code": "1-322-37",
+   "total_due": "1484.33"
+  },
+  {
+   "acres": "1.00",
+   "first_year": "2023",
+   "legal": "TESTOWNER 59B64A",
+   "owner": "TESTOWNER DAEA6D",
+   "parcel_number": "29-2.0-4-4-2-1.000",
+   "sec_twn_rng": "4-21-26",
+   "tax_code": "1-434-0",
+   "total_due": "252.44"
+  },
+  {
+   "acres": "3.50",
+   "first_year": "2023",
+   "legal": "TESTOWNER 07A3BA",
+   "owner": "TESTOWNER 16CCEF",
+   "parcel_number": "16-6.0-13-0-0-6.002",
+   "sec_twn_rng": "13-23-29",
+   "tax_code": "1-4654-2",
+   "total_due": "3107.83"
+  },
+  {
+   "acres": "0.50",
+   "first_year": "2023",
+   "legal": "TESTOWNER 599501",
+   "owner": "TESTOWNER 585E05",
+   "parcel_number": "11-9.0-32-0-0-13.000",
+   "sec_twn_rng": "32-24-25",
+   "tax_code": "1-4979-0",
+   "total_due": "156.39"
+  },
+  {
+   "acres": "5.00",
+   "first_year": "2023",
+   "legal": "TESTOWNER 1B3FCE",
+   "owner": "TESTOWNER 40AE3B",
+   "parcel_number": "12-6.0-13-0-0-9.000",
+   "sec_twn_rng": "13-24-26",
+   "tax_code": "1-5078-0",
+   "total_due": "2944.93"
+  },
+  {
+   "acres": "0.00",
+   "first_year": "2023",
+   "legal": "TESTOWNER 9AFDE3",
+   "owner": "TESTOWNER D01127",
+   "parcel_number": "18-9.0-29-1-19-7.000",
+   "sec_twn_rng": "29-23-27",
+   "tax_code": "2-653-0",
+   "total_due": "796.08"
+  },
+  {
+   "acres": "0.00",
+   "first_year": "2023",
+   "legal": "TESTOWNER 509EF3",
+   "owner": "TESTOWNER C19C6D",
+   "parcel_number": "18-4.0-20-4-16-6.000",
+   "sec_twn_rng": "20-23-27",
+   "tax_code": "2-882-0",
+   "total_due": "1303.65"
+  },
+  {
+   "acres": "1.00",
+   "first_year": "2023",
+   "legal": "TESTOWNER E0FADF",
+   "owner": "TESTOWNER 5CFA30",
+   "parcel_number": "18-8.0-33-0-0-63.004",
+   "sec_twn_rng": "33-23-27",
+   "tax_code": "2-1168-6",
+   "total_due": "3892.25"
+  }
+ ],
+ "url": "https://barrycountycollector.com/taxsale.php"
+}

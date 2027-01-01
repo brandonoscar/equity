@@ -1,0 +1,246 @@
+# How Summit County, UT prints the land on a recorded document. Format: docs/county_guides.md.
+#   WGC-1-2AM                               the county's own parcel number, spelled as on the owner list
+#   PCA-1200-4-1-SLE-1 SLE-3-A-AM           several numbers stand side by side with a space between
+#   35-9535                                 a water right; it is on no list of land and ties nothing
+version: 1
+source_id: ut.summit.recorder_index
+roll:
+  source_id: ut.summit.parcels
+  county: "49043"
+ties:
+  - id: parcel_number
+    kind: number
+    document:
+      part: '\b(?:PT|PART|PORTION) OF\b|\bP/O\b'
+      pattern: '(?<!\S)(?P<n>[A-Z0-9&/]+(?:-[A-Z0-9&/]+)+)(?!\S)'
+  - id: cited_paper
+    kind: cited
+    why: the parcel of the loan or lien that the county's own cross-reference names. It tells whether both papers print the same number
+    doc_types: [RELEASE, ASSIGNMENT, MODIFICATION, SUBORDINATION, SUBSTITUTE_TRUSTEE]
+citations:
+  - {id: stored, stored: true}
+# Counts below: the tuning half (even files) of the 120 spread files, 4,984 papers.
+not_possible:
+  - what: a test of the number against the owner on the list, as long as the stored papers end in 2018
+    why: >-
+      the owner list was read in December 2026 and the papers loaded so far run from December 2016 to
+      August 2018; the test needs papers of the six months before the list. More than eight years
+      later the list still has the borrower on the tied parcel for 86 of 113 loans of February to
+      August 2018 (by chance: none); the others can have sold. Score this guide again when 2026 is
+      loaded
+  - what: the loan a reconveyance pays off
+    why: >-
+      the index stores the 847 reconveyances (RECONVEYENCE, SUBSTITUTION OF TRUSTEE AND DEED OF
+      RECONVEYENCE, PARTIAL RECONVEYENCE) as OTHER and without a cross-reference. Their parcel
+      numbers are printed, and 830 of them tie; the loan is not named
+  - what: liens
+    why: the 285 papers the county calls LIEN are stored as OTHER as well; 279 of them tie by the number
+  - what: numbers that are no longer on the list, and water rights
+    why: >-
+      1,083 of 12,610 printed numbers. 47 of 1,574 deeds and 27 of 781 deeds of trust are left
+      without any parcel
+  - what: papers without land
+    why: no text is stored for the 25 federal tax liens and for 23 of 99 releases
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 2986388119
+  half: held
+  files: 61
+  documents: 5718
+  first_day: 2016-12-12
+  last_day: 2018-08-06
+  files_checked: 68
+  owners_as_of: 2026-12-14
+  ties:
+    parcel_number:
+      DEED:
+        documents: 1947
+        printed: 1947
+        one_parcel: 1774
+        more_parcels: 128
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      DEED_OF_TRUST:
+        documents: 894
+        printed: 894
+        one_parcel: 830
+        more_parcels: 43
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      SUBSTITUTE_TRUSTEE:
+        documents: 484
+        printed: 484
+        one_parcel: 455
+        more_parcels: 15
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      RELEASE:
+        documents: 178
+        printed: 134
+        one_parcel: 104
+        more_parcels: 16
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      AFFIDAVIT:
+        documents: 162
+        printed: 159
+        one_parcel: 140
+        more_parcels: 17
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 109
+        printed: 109
+        one_parcel: 79
+        more_parcels: 27
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      NOTICE_OF_DEFAULT:
+        documents: 73
+        printed: 73
+        one_parcel: 63
+        more_parcels: 9
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 36
+        printed: 32
+        one_parcel: 32
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      SUBORDINATION:
+        documents: 29
+        printed: 29
+        one_parcel: 24
+        more_parcels: 5
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MODIFICATION:
+        documents: 27
+        printed: 27
+        one_parcel: 22
+        more_parcels: 2
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 25
+        printed: 25
+        one_parcel: 18
+        more_parcels: 2
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+    cited_paper:
+      SUBSTITUTE_TRUSTEE:
+        documents: 484
+        printed: 419
+        one_parcel: 5
+        more_parcels: 2
+        no_single_fit: 0
+        checks:
+          parcel_number: {right: 5, of: 5, chance: 0.0}
+        verdict: possible
+      RELEASE:
+        documents: 178
+        printed: 167
+        one_parcel: 13
+        more_parcels: 3
+        no_single_fit: 0
+        checks:
+          parcel_number: {right: 13, of: 13, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 109
+        printed: 56
+        one_parcel: 10
+        more_parcels: 3
+        no_single_fit: 0
+        checks:
+          parcel_number: {right: 10, of: 10, chance: 0.0}
+        verdict: possible
+      SUBORDINATION:
+        documents: 29
+        printed: 24
+        one_parcel: 10
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          parcel_number: {right: 10, of: 10, chance: 0.0}
+        verdict: possible
+      MODIFICATION:
+        documents: 27
+        printed: 24
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          parcel_number: {right: 2, of: 2, chance: 0.0}
+        verdict: possible
+  alone: {}
+  several: {}
+  first_rule:
+    DEED: {documents: 1947, tied: 1902, parcel_number: 1902}
+    DEED_OF_TRUST: {documents: 894, tied: 873, parcel_number: 873}
+    SUBSTITUTE_TRUSTEE: {documents: 484, tied: 470, parcel_number: 470}
+    RELEASE: {documents: 178, tied: 120, parcel_number: 120}
+    AFFIDAVIT: {documents: 162, tied: 157, parcel_number: 157}
+    ASSIGNMENT: {documents: 109, tied: 106, parcel_number: 106}
+    NOTICE_OF_DEFAULT: {documents: 73, tied: 72, parcel_number: 72}
+    TAX_LIEN_FEDERAL: {documents: 34, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 36, tied: 32, parcel_number: 32}
+    SUBORDINATION: {documents: 29, tied: 29, parcel_number: 29}
+    MODIFICATION: {documents: 27, tied: 24, parcel_number: 24}
+    PARTIAL_RELEASE: {documents: 25, tied: 20, parcel_number: 20}
+  citations:
+    stored:
+      SUBSTITUTE_TRUSTEE:
+        documents: 484
+        printed: 419
+        found: 8
+        several: 0
+        checks:
+          any_name: {right: 0, of: 1, unknown: 7, chance: 0.0}
+        verdict: possible
+      RELEASE:
+        documents: 178
+        printed: 167
+        found: 21
+        several: 0
+        checks:
+          any_name: {right: 1, of: 1, unknown: 20, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 109
+        printed: 56
+        found: 13
+        several: 0
+        checks:
+          any_name: {right: 3, of: 4, unknown: 7, chance: 0.0909}
+        verdict: possible
+      SUBORDINATION:
+        documents: 29
+        printed: 24
+        found: 11
+        several: 0
+        checks: {}
+        verdict: possible
+      MODIFICATION:
+        documents: 27
+        printed: 24
+        found: 2
+        several: 0
+        checks: {}
+        verdict: possible

@@ -1,0 +1,33 @@
+source_id: ks.wyandotte.tax_sale_eligible
+state: KS
+county_fips: "20209"   # Wyandotte County (Kansas City KS)
+# Unified Government of Wyandotte County / Kansas City KS, layer 'Tax Sale Eligible' of the county's
+# parcel map service: every parcel that carries a delinquency code (2,574 on 2026-12-29). Only the
+# four codes held mostly by private owners are read: P (258), 2 (758), 3 (545) and Y (446); nearly
+# all of the others (S, O, T, H, V, SD, SO, DT, R: 567) belong to the land bank or a government, and
+# so do the P, 2, 3 and Y parcels `where` leaves out. The county does not publish what the codes
+# mean: 75 of the 102 parcels here that are also in its 2026 sale list (ks.wyandotte.tax_sale, 161)
+# are P. Kansas forecloses after about three unpaid years (K.S.A. 79-2801), and the tax is a lien on
+# the parcel (79-1804), senior and not a judgment. No amount is published and the layer has no date,
+# so the date is the day it was read; a parcel paid since the last update may still be here.
+# The owner's name is on the layer and is left out on purpose (K.S.A. 45-230 limits name lists from
+# public records): the owner comes from the parcel. Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://gisweb.wycokck.org/arcgis/rest/services/UGMAPS/UGMAPS_4_V02_Parcels/MapServer/1
+where: "DELQ_CODE IN ('P','2','3','Y') AND OWNER_NAME NOT LIKE '%LANDBANK%' AND OWNER_NAME NOT LIKE '%LAND BANK%' AND OWNER_NAME NOT LIKE 'UNIFIED GOV%' AND OWNER_NAME NOT LIKE 'CITY OF %' AND OWNER_NAME NOT LIKE 'STATE OF %' AND OWNER_NAME NOT LIKE 'HOUSING AUTH%'"
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL, DELQ_CODE, VACANT, LAND_USE, ORIONID]
+listed_on: listed_on
+date_field: listed_on
+uid: PARCEL
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Wyandotte County tax sale eligible parcel
+parties: []
+parcel: {kind: pin, field: PARCEL, county_fips: "20209"}
+terms:
+  url: https://gisweb.wycokck.org/arcgis/rest/services/UGMAPS/UGMAPS_4_V02_Parcels/MapServer
+  summary: "Unified Government of Wyandotte County/KCK public ArcGIS server, free, no login or token. This service and layer carry no licence or use text (read 2026-12-29). The same division's owner layer (ks.wyandotte.parcels) says certain datasets fall under its data agreement, asserts copyright and bars 'unauthorized redistribution', so this list is treated the same way: internal use only, no redistribution, no resale. K.S.A. 45-230 bars using names and addresses from public records to sell or solicit: no names are read. gisweb.wycokck.org/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-29
+  robots_checked_on: 2026-12-29
+  cost_model: free

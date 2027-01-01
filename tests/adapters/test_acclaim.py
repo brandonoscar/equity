@@ -552,6 +552,19 @@ def test_pickens_reads_a_day_the_site_cannot_search_by_type() -> None:
     assert body["total"] == 4 and "unread_types" not in body
 
 
+def test_a_day_read_by_type_counts_the_rows_that_slipped_in_every_search(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Two searches of one day; between the pages of the first, one row moved."""
+    a = _adapter("sc.pickens.recorder_index", page_size=2)
+    grids = iter([(3, [{"item_id": 1}, {"item_id": 2}]), (3, [{"item_id": 2}]),
+                  (1, [{"item_id": 4}])])  # fmt: skip
+    monkeypatch.setattr(a, "_grid", lambda _page, _size: next(grids))
+    day = date(2026, 12, 1)
+    assert [a._grid_rows(day)[0], a._grid_rows(day)[0]] == [3, 1]
+    assert a._slipped == 1  # the second search does not forget it
+
+
 def test_a_day_whose_deeds_the_site_cannot_search_stays_refused() -> None:
     cfg = _cfg("sc.pickens.recorder_index")
     t = BadRecord(cfg, _pickens_rows(cfg), {"DEED"})
@@ -665,6 +678,23 @@ def test_health(sid: str) -> None:
     assert cfg.health_day == _day(sid)
     report = _adapter(sid, FakeAcclaim(cfg, rows[:3])).health()
     assert not report.ok
+
+
+def test_an_entry_listed_twice_is_no_missing_row_but_a_moved_page_is() -> None:
+    sid = "sc.horry.recorder_index"
+    cfg = _cfg(sid)
+    one, two, three = (
+        _raw(cfg, item_id=i, book="D", page=str(i), doc_type="DEED",
+             party1=f"TESTOWNER {i}", party2="TESTOWNER Z")
+        for i in (1, 2, 3)
+    )  # fmt: skip
+    listed = json.loads(_adapter(sid, FakeAcclaim(cfg, [one, one, two]), page_size=3)
+                        .fetch(FetchRequest({"day": "2026-12-01"})).content)  # fmt: skip
+    assert (listed["total"], listed["missing"], listed["repeated"]) == (3, 0, 1)
+    # the second page starts with the first page's last entry: one row slipped between them
+    moved = json.loads(_adapter(sid, FakeAcclaim(cfg, [one, two, two, three]), page_size=2)
+                       .fetch(FetchRequest({"day": "2026-12-01"})).content)  # fmt: skip
+    assert (moved["total"], moved["missing"], moved.get("repeated")) == (4, 1, None)
 
 
 @pytest.mark.parametrize("sid", sorted(COUNTIES))
@@ -1043,6 +1073,88 @@ def test_kendo_2023_captcha_variable_and_one_row_per_party_pair() -> None:
     on = FORM + "<script>var isCaptchaApplicable = true;</script>"
     with pytest.raises(CaptchaRequired):
         _adapter(sid, FakeAcclaim(cfg, rows, form=on)).fetch(FetchRequest({"day": "2026-12-01"}))
+
+
+@pytest.mark.parametrize(
+    ("sid", "substitution", "release", "doc_type"),
+    [
+        ("ca.nevada.recorder_index", "Substitution of Trustee", "Reconveyance", "RELEASE"),
+        ("ca.nevada.recorder_index", "Substitution of Trustee", "Partial Reconveyance",
+         "PARTIAL_RELEASE"),
+        ("wa.chelan.recorder_index", "APPT", "FULLREC", "RELEASE"),
+        ("wa.douglas.recorder_index", "SUBSTITUTION OF TRUSTEE", "FULL RECONVEYANCE", "RELEASE"),
+        ("wa.pend_oreille.recorder_index", "SUBTR", "FR", "RELEASE"),
+        ("wa.pend_oreille.recorder_index", "AP/TE", "PARREC", "PARTIAL_RELEASE"),
+    ],
+)  # fmt: skip
+def test_a_substitution_that_also_reconveys_is_a_payoff(
+    sid: str, substitution: str, release: str, doc_type: str
+) -> None:
+    # One paper, two index entries under one number. Typed by its first entry alone, the loan it
+    # pays off would still read as open.
+    cfg = _cfg(sid)
+
+    def row(n: int, doc: int, code: str, p1: str, p2: str) -> dict[str, Any]:
+        entry: dict[str, Any] = dict.fromkeys(cfg.columns, "")
+        return entry | {"item_id": n, "instrument": f"2026001813{doc}", "doc_type": code,
+                        "recorded": "2026/12/01 09:00:00", "party1": p1, "party2": p2}  # fmt: skip
+
+    substitutes = (substitution, "TESTOWNER BANK NA", "TESTOWNER TITLE CO")
+    pays = (release, "TESTOWNER TITLE CO", "TESTOWNER A")
+    rows = [row(1, 0, *substitutes), row(2, 0, *pays), row(3, 1, *substitutes), row(4, 2, *pays),
+            row(5, 3, *pays), row(6, 3, *substitutes)]  # fmt: skip
+    content = canonical_json({"day": "2026-12-01", "total": 6, "missing": 0, "rows": rows})
+    out = [(r.table, dict(r.row)) for r in _adapter(sid).normalize(
+        Fetched(sid, "https://example.test/", AT, 200, content, ""))]  # fmt: skip
+    assert {r["instrument_number"][-1]: r["doc_type"] for r in _of(out, "instrument")} == {
+        "0": doc_type, "1": "SUBSTITUTE_TRUSTEE", "2": doc_type, "3": doc_type}  # fmt: skip
+    # Each entry's parties keep its own roles: the new trustee is never the borrower.
+    first, paid = cfg.spec(substitution), cfg.spec(release)
+    assert first and paid
+    want: dict[str, set[str]] = {}
+    for spec, (_, p1, p2) in ((first, substitutes), (paid, pays)):
+        want.setdefault(spec.party1, set()).add(p1)
+        want.setdefault(spec.party2, set()).add(p2)
+    for doc in "03":
+        roles = _roles(out, f"{sid}:2026001813{doc}")
+        assert {k: set(v) for k, v in roles.items()} == want
+        assert roles["borrower"] == ["TESTOWNER A"]
+
+
+@pytest.mark.parametrize(
+    ("codes", "doc_type"),
+    [
+        (["SUBTR", "FR", "PARREC"], "PARTIAL_RELEASE"),
+        (["SUBTR", "PARREC", "FR"], "PARTIAL_RELEASE"),
+        # A release of something else says nothing about the loan.
+        (["SUBTR", "REL/WS"], "SUBSTITUTE_TRUSTEE"),
+        (["SUBTR", "PARREC", "REL/WS"], "SUBSTITUTE_TRUSTEE"),
+        (["PARREC", "SUBTR", "REL/WS"], "PARTIAL_RELEASE"),
+        # Nor does a paper that also makes a loan say which one it pays off.
+        (["SUBTR", "FR", "DOT"], "SUBSTITUTE_TRUSTEE"),
+        (["SUBTR", "DOT", "REL/WS"], "SUBSTITUTE_TRUSTEE"),
+        (["DOT", "FR"], "DEED_OF_TRUST"),
+    ],
+)
+def test_a_paper_with_other_entries_never_reads_as_a_full_payoff(
+    codes: list[str], doc_type: str
+) -> None:
+    sid = "wa.pend_oreille.recorder_index"
+    cfg = _cfg(sid)
+    rows = [dict.fromkeys(cfg.columns, "") | {
+                "item_id": n, "instrument": "20260018140", "doc_type": code,
+                "recorded": "2026/12/01 09:00:00", "party1": "TESTOWNER A",
+                "party2": "TESTOWNER B"}
+            for n, code in enumerate(codes)]  # fmt: skip
+    content = canonical_json({"day": "2026-12-01", "total": 9, "missing": 0, "rows": rows})
+    out = [(r.table, dict(r.row)) for r in _adapter(sid).normalize(
+        Fetched(sid, "https://example.test/", AT, 200, content, ""))]  # fmt: skip
+    (paper,) = _of(out, "instrument")
+    assert paper["doc_type"] == doc_type
+    first = cfg.spec(codes[0])
+    assert first
+    if {*codes} & {"REL/WS", "DOT"}:  # left as its first entry has it, parties too
+        assert set(_roles(out, f"{sid}:20260018140")) == {first.party1, first.party2}
 
 
 def test_captcha_switches_and_released_dates() -> None:

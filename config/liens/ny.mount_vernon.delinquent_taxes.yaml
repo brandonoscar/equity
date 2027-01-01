@@ -1,0 +1,63 @@
+source_id: ny.mount_vernon.delinquent_taxes
+state: NY
+county_fips: "36119"   # Westchester County (City of Mount Vernon)
+# City of Mount Vernon NY Comptroller, 'List of delinquent taxes, as of December 18, 2024' (PDF):
+# every property with two or more years of city tax liens, 660 rows numbered 2024-1 to 2024-660,
+# $51,573,774.58 in all. In Westchester each city and town enforces its own taxes, so the county
+# has no such list. THE DATE MATTERS: an owner who has
+# paid since is still on this list. In 2025 the City put some of these liens up for sale (lists of
+# September and December 2025) and in 2026 began foreclosing on others (index no. 2500/2026, last
+# day to redeem August 20, 2026). Those lists print the same liens under the same serial numbers
+# (2024-036 there is 2024-36 here), so they are not read as more debts: check a parcel's serial
+# number against them, and with the Comptroller, before relying on it.
+# The first owner column is cut at 24 letters. The second repeats the whole name, or holds a
+# co-owner, a 'C/O' line or a mortgage company, unmarked. The third finishes a business's or a
+# trust's name ('... PROPERTY', 'DEVELOPMENT LLC') or names a co-owner. The owner is the first
+# column, whole where the others show it. Co-owners are not read, and four names that go on in the
+# second column without repeating the first stay as cut.
+# Map ID is the print key the State's roll uses (ny.local_rolls.parcels).
+api: pdf
+pdf_engine: pdfminer
+url: https://mountvernonny.gov/DocumentCenter/View/10275/List-of-Deliquent-Taxesv2as-of-121624
+min_interval_s: 20.0   # robots.txt asks 10
+header: Owner1
+pdf_blocks:
+  start: '^2024-[0-9]+\b'
+  drop: '^Serial|^Office|^List of|^As of'
+  run_sep: '|'
+  regions: {serial: [40, 87], owner: [170, 305], owner_2: [440, 570], owner_3: [570, 700], due: [835, 1000]}
+  fields:
+    serial: {region: serial, pattern: '^(2024-[0-9]+)\b'}
+    owner_cut: {region: owner, pattern: '^[0-9]+ (.{1,24})'}   # a house number can run on after the 24th letter
+    # Three rows draw the second and third columns as one string: stop before a next LAST, FIRST.
+    owner_2: {region: owner_2, pattern: '^([^,]+, [^,]+(?<!&)(?=\s[A-Z]+, [A-Z])|.*\S)'}
+    owner_3: {region: owner_3, pattern: '^(.*\S)\s*$'}
+    total_due: {region: due, pattern: '^([0-9][0-9,]*(?:\.[0-9]{1,2})?)(?=[ |])'}
+    map_id: {region: due, pattern: '([0-9]{3}\.[0-9]+-[0-9]+-[0-9.]+)\s*$'}
+  doc_fields:
+    listed: 'As of (December 18, 2024)'
+  require: [serial, owner_cut, total_due, map_id, listed]
+whole_names:   # not after a whole LAST, FIRST or a name already ended, which a co-owner follows
+  owner:
+    cut: owner_cut
+    full: owner_2
+    more: owner_3
+    joins: '^(?!.*\b(?:LLC|TRUSTEE|TRUST) \|)(?![A-Z]+, [A-Z]+ \|).* \| .*\b(?:LLC|INC|CORP|COMPANY|ASSOCIATION|AGREEMENT|CHRIST|TRUST(?: [0-9/]+)?|MINISTRIES|GUINEA|CHURCH(?: OF)?)\.?$'
+text_dates: [listed]
+date_field: listed
+uid: [listed, serial]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: City of Mount Vernon NY delinquent property tax lien (two or more years unpaid)
+amount: total_due
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: City of Mount Vernon, person_names: false}
+extra_pii: [owner_cut, owner_2, owner_3]
+parcel:   # the State's roll writes SWIS-print key; 999.0-... is a utility's street equipment, no lot
+  {kind: pin, field: map_id, county_fips: "36119", match: '1[56][0-9]\..+', rewrite: {pattern: '^(1.+)$', replace: '550800-\1'}}
+terms:
+  url: https://mountvernonny.gov/1010/Delinquent-Property-Tax-Information
+  summary: "City of Mount Vernon NY Comptroller, a free PDF linked from the city's Delinquent Property Tax Information page, no login, CAPTCHA or fee. The site's copyright page (read 2026-12-30) says only 'All rights reserved' and its privacy page sets no term on commercial or automated use. robots.txt allows /DocumentCenter/ for every agent but two search engines' and asks a crawl delay of 10 seconds; 20 are kept here."
+  checked_on: 2026-12-30
+  robots_checked_on: 2026-12-30
+  cost_model: free

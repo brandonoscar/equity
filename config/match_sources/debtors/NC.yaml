@@ -1,0 +1,5 @@
+# Tax debt lists read by the NC run for their debt document type only
+# (docs/tax_debt_lists.md). The count is the stored debts; "named" is how many name a debtor.
+sources:
+  nc.davidson.tax_foreclosures: [TAX_LIEN_STATE]  # 20 debts, named 0
+  nc.wilkesboro.tax_liens_2025: [TAX_LIEN_STATE]  # 62 debts, named 62

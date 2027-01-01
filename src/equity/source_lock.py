@@ -10,16 +10,18 @@ deleted to take over a lapsed lock, which is what would let two loaders in.
 
 The holder renews before it lapses (a load longer than HOURS calls renew between parts), and must
 check it still holds the lock before each upload: a machine that slept past the lapse has lost it.
-A loader that dies leaves a lock that lapses by itself.
+A loader that dies leaves a lock that lapses by itself. One left by another run of the same GitHub
+workflow is taken over at once: those workflows never run twice at the same time (`concurrency`).
 
 Used by `equity.lake_sync push` when LAKE_LOCKS=1. A lock covers a source's uploads, from the
 first change to the end of the push (or of the load, with --watch), not a build before its first
-push. How storage answers a refused create comes from its documentation and has not been tried on
-the real bucket: try it on one made-up source before turning LAKE_LOCKS on.
+push. Tried on the real bucket 2026-12-31 with a made-up source: two loaders asked for the same
+number at the same moment 12 times, and exactly one got it each time.
 """
 
 from __future__ import annotations
 
+import http.client
 import json
 import re
 import urllib.error
@@ -33,6 +35,8 @@ from equity.lake_sync import LockedError, Store
 
 HOURS = 3.0
 RECHECK = 600.0  # seconds a push goes on before it checks and renews its lock
+# How a GitHub run names itself: its workflow, then its run and attempt (github_holder).
+RUN = re.compile(r"GitHub (?P<workflow>.+) run (?P<run>\d+\.\d+)")
 SOURCE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]*")
 
 
@@ -88,19 +92,56 @@ def current(store: Store, source: str) -> Lock | None:
     return Lock(**json.loads(store.download(f"_locks/{source}/{max(names)}")))
 
 
+class Unsure(OSError):
+    """Our own lock may have been made, and storage cannot be asked."""
+
+
+def github_holder(workflow: str, run: str, attempt: str) -> str:
+    return f"GitHub {workflow} run {run}.{attempt}"
+
+
+def _run_is_over(last: str, mine: str) -> bool:
+    """Whether last is an earlier run (or attempt) of mine's workflow, which must have ended for
+    mine to have started."""
+    a, b = RUN.fullmatch(last), RUN.fullmatch(mine)
+    return bool(a and b and a["workflow"] == b["workflow"] and a["run"] != b["run"])
+
+
 def take(store: Store, source: str, holder: str, hours: float = HOURS,
-         now: Callable[[], datetime] = _now) -> Lock:  # fmt: skip
-    """Take the lock, or raise LockedError naming the holder."""
+         now: Callable[[], datetime] = _now, *,
+         remember: Callable[[Lock], None] = lambda _: None) -> Lock:  # fmt: skip
+    """Take the lock, or raise LockedError naming the holder. remember is told of the lock before
+    storage is asked for it, so that a loader stopped in between knows its own lock again."""
     last = current(store, source)
     at = now()
-    if last and last.live(at):
+    if last and last.live(at) and not _run_is_over(last.holder, holder):
         raise LockedError(f"{source} is being loaded by {last.holder} since {last.taken_at}, "
                           f"until {last.until}")  # fmt: skip
     lock = Lock(source, last.number + 1 if last else 1, holder, uuid.uuid4().hex,
                 at.isoformat(), (at + timedelta(hours=hours)).isoformat())  # fmt: skip
-    if not create(store, lock.key, lock.dump()):
-        raise LockedError(f"{source} was taken by another loader a moment ago")
-    return lock
+    remember(lock)
+    lost: Exception | None = None
+    for attempt in range(store.retries + 1):
+        try:
+            if create(store, lock.key, lock.dump()):
+                return lock
+            break
+        except (OSError, http.client.HTTPException) as exc:
+            lost = exc
+            if attempt < store.retries:
+                store.sleep(2**attempt)
+    if lost:
+        # The file may have been made and only the answer lost. Left there, our own lock would
+        # keep everybody out, us too, until it lapses.
+        try:
+            newest = current(store, source)
+        except (OSError, http.client.HTTPException) as exc:
+            raise Unsure(f"{source} may be locked: storage did not say") from exc
+        if newest and newest.token == lock.token:
+            return lock
+        if newest is None or newest.number < lock.number:
+            raise lost
+    raise LockedError(f"{source} was taken by another loader a moment ago")
 
 
 def check(store: Store, lock: Lock, now: Callable[[], datetime] = _now) -> None:
@@ -121,7 +162,8 @@ def renew(store: Store, lock: Lock, hours: float = HOURS,
     return new
 
 
-def keep(store: Store, source: str, holder: str, mine: Lock | None) -> Lock:
+def keep(store: Store, source: str, holder: str, mine: Lock | None,
+         remember: Callable[[Lock], None] = lambda _: None) -> Lock:  # fmt: skip
     """The lock a loader needs to go on: its own pushed forward, or a new one when it has none or
     its own lapsed and nobody took the source since."""
     if mine:
@@ -131,7 +173,7 @@ def keep(store: Store, source: str, holder: str, mine: Lock | None) -> Lock:
         if last and last.token != mine.token:  # someone loaded it since: our parts may be stale
             raise LockedError(f"{source} was taken by {last.holder} at {last.taken_at}, after "
                               f"this load's lock lapsed")  # fmt: skip
-    return take(store, source, holder)
+    return take(store, source, holder, remember=remember)
 
 
 def release(store: Store, lock: Lock) -> None:

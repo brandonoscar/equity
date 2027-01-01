@@ -1,0 +1,108 @@
+version: 1
+source_id: wv.pleasants.recorder_index
+roll:
+  source_id: wv.statewide.parcels
+  county: "54073"
+  owners_as_of: 2025-07-01
+  owners_as_of_how: too few deeds of this county around that day to measure it here; the deeds of Cabell, Jefferson, Wood and Ohio show it for the same statewide list, read on 2026-11-25
+names:
+  skip: ['\b(?:AIF|MEMBER|PRESIDENT|OFFICER)$']       # people who sign for somebody else
+sides:                         # who owes or owns on the papers whose roles differ from a deed
+  RELEASE: [debtor, other]
+  PARTIAL_RELEASE: [debtor, other]
+  COURT_ORDER: [debtor, other]
+  MECHANICS_LIEN: [debtor]
+  LIS_PENDENS: [debtor]
+  SUBSTITUTE_TRUSTEE: [debtor, other]
+  ASSIGNMENT: [debtor, other]
+ties:
+  - id: list_deed
+    kind: list_deed
+    doc_types: [DEED]
+    why: the state's list prints the book and page of the parcel's last deed
+citations:
+  - id: trust_deed_book
+    # TRUST DEED IN BOOK 9 AT PAGE 9; TAX LIEN IN TRUST DEED BOOK 9 AT PAGE 9; DEED OF TRUST IN TRUST DEED BOOK 9 AT PAGE 9
+    document: {pattern: '\b(?:(?:DEED OF TRUST|TRUST ?DEE+D|TAX LIEN)(?: IN(?: TRUST ?(?:DEED)?)?)?|TRUST)(?:,? ?(?:SEE|IN|OR|RECORDED(?: IN)?|RELEASE)\b)?[ -]*(?:(?:BOO+KS?|BKS?|BL)(?![A-Z])\.?)?(?: NO\.?)?[ -]*(?P<book>\d+)[ ,]*(?:/|-|@|(?:AT )?(?:PAGES?|AGE|PGS?|P)(?![A-Z])\.?)[ -]*(?P<page>\d+)\b(?![-/]\d)'}
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies, SUBSTITUTE_TRUSTEE: substitutes_trustee}
+    finds: [DEED_OF_TRUST, TAX_LIEN_STATE, TAX_LIEN_FEDERAL, STATUTORY_LIEN]
+  - id: judgment_book
+    # JUDGMENT IN BOOK 9 AT PAGE 9; JUDGEMENT IN BOOK 9 AT PAGE 9; JUDGMENT IN JUDGMENT BOOK 9 AT PAGE 9
+    document: {pattern: '\b(?:JUDGE?MENT(?: IN(?: JUDGMENT)?)?)(?:,? ?(?:SEE|IN|OR|RECORDED(?: IN)?|RELEASE)\b)?[ -]*(?:(?:BOO+KS?|BKS?|BL)(?![A-Z])\.?)?(?: NO\.?)?[ -]*(?P<book>\d+)[ ,]*(?:/|-|@|(?:AT )?(?:PAGES?|AGE|PGS?|P)(?![A-Z])\.?)[ -]*(?P<page>\d+)\b(?![-/]\d)'}
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies, SUBSTITUTE_TRUSTEE: substitutes_trustee}
+    finds: [COURT_ORDER, JUDGMENT_LIEN, EXECUTION, LIS_PENDENS, MECHANICS_LIEN, TAX_LIEN_STATE, TAX_LIEN_FEDERAL, STATUTORY_LIEN]
+not_possible:          # counts are from the even files of the spread sample
+  - what: 'the paper behind releases of older loans and liens'
+    why: '44 of the 73 releases that print a book and page name one from before 2016-12-12, where this index starts'
+  - what: 'releases that print no book and page'
+    why: '5 of 78 releases print neither'
+  - what: 'trust deeds to a parcel'
+    why: '43 of 43 print no map and parcel number, and the list has no property address or lot'
+  - what: 'tax liens and judgments to a parcel'
+    why: '39 of 39 print a name, an amount or a case, and no parcel number'
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 4080692722
+  half: held
+  files: 9
+  documents: 330
+  first_day: 2016-12-19
+  last_day: 2023-08-25
+  files_checked: 127
+  owners_as_of: 2025-07-01
+  ties:
+    list_deed:
+      DEED:
+        documents: 45
+        printed: 45
+        one_parcel: 18
+        more_parcels: 5
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+  alone: {}
+  several: {}
+  first_rule:
+    RELEASE: {documents: 66, tied: 0}
+    DEED: {documents: 45, tied: 23, list_deed: 23}
+    LEASE: {documents: 38, tied: 0}
+    DEED_OF_TRUST: {documents: 24, tied: 0}
+    TAX_LIEN_STATE: {documents: 19, tied: 0}
+    COURT_ORDER: {documents: 26, tied: 0}
+    AFFIDAVIT: {documents: 22, tied: 0}
+    ASSIGNMENT: {documents: 2, tied: 0}
+    EASEMENT: {documents: 1, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 5, tied: 0}
+    TRANSFER_ON_DEATH_DEED: {documents: 4, tied: 0}
+    TAX_LIEN_FEDERAL: {documents: 2, tied: 0}
+    PARTIAL_RELEASE: {documents: 1, tied: 0}
+  citations:
+    trust_deed_book:
+      RELEASE:
+        documents: 66
+        printed: 46
+        found: 13
+        several: 0
+        checks:
+          same_name: {right: 180, of: 181, unknown: 1, chance: 0.0037}
+          any_name: {right: 182, of: 182, chance: 0.0074}
+        verdict: links
+      PARTIAL_RELEASE:
+        documents: 1
+        printed: 0
+        found: 0
+        several: 0
+        checks: {}
+        verdict: possible
+    judgment_book:
+      RELEASE:
+        documents: 66
+        printed: 14
+        found: 2
+        several: 0
+        checks:
+          same_name: {right: 37, of: 37, chance: 0.0182}
+          any_name: {right: 37, of: 37, chance: 0.0182}
+        verdict: possible

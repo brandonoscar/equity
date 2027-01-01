@@ -89,6 +89,8 @@ def test_work_is_counted_from_the_log() -> None:
         ("KeyError('portal')", "our check is broken"),
         ("AccessDenied('robots.txt disallows https://example.org/x')",
          "robots.txt does not allow it"),
+        ("AccessDenied('robots.txt could not be read, so not asked for https://example.org/x')",
+         "robots.txt could not be read"),
         ("status=200 fields=[]", "site answers with no rows"),
         ("status=403 listed=False", "site refuses us (HTTP 401 or 403)"),
         ("RuntimeError('zz.a.b: HTTP 404 from https://example.org')",

@@ -137,6 +137,15 @@ PENDING_RULE = (
     "and no release pointing at it was recorded on or before it (an event dated on the day "
     "itself has happened: the index has no time of day)"
 )
+ORDER_DOUBTS = {  # equity.forensic._order_doubts
+    "loan_not_held": "the lien order is not settled: these papers point to a loan that is not "
+                     "loaded, which may be open and ahead",
+    "judgment_lapsed": "the lien order is not settled: this judgment is past the state's lien "
+                       "term, with no renewal tied to it here",
+    "date_unknown": "can't tell whether this judgment lien lapsed: a recording date is missing",
+    "term_unknown": "can't tell whether these judgment liens lapsed: the state's lien term is "
+                    "not confirmed (config/sol.yaml)",
+}  # fmt: skip
 NOT_LOADED = (
     "registry-of-court deposits: no loaded source lists funds paid into a court registry",
     "surplus claims and their status (lake tables forced_sale and surplus_claim) are not in "
@@ -323,6 +332,26 @@ def report(
                     "indexed by name only, without a parcel id, is not tied to it)")  # fmt: skip
     if not state:
         gaps.append("the parcel's source has no state: judgments by name were not searched")
+    if on := [f for f in stack.get("fixture_filings") or [] if f["status"] != "ended"]:
+        gaps.append("financing statements on the parcel, at no stated amount and in no total: "
+                    + ", ".join(f"{f['ref']} ({f['status']})" for f in on))  # fmt: skip
+    for x in stack.get("unjoined_recorders") or []:
+        gaps.append(f"{x['source_id']} numbers parcels differently from the county's roll "
+                    f"({x['on_roll']:,} of {x['lots']:,} parcel numbers on its mortgages are on "
+                    "the roll), so its mortgages on this property can't be found here")  # fmt: skip
+    for x in stack.get("other_interest_loans") or []:
+        if not x["released"]:
+            gaps.append(f"{x['ref']} is not counted as owed on this property: it is on "
+                        f"{x['lots']:,} lots, and nearly all of those with a known owner belong to "
+                        "someone other than its borrower (most often a company's loan on leases, "
+                        "mineral rights or easements)"
+                        + ("" if x["holder_known"] else ". No paper loaded names this lot's owner, "
+                           "so whether it is the borrower can't be told"))  # fmt: skip
+    if (lost := stack.get("loans_not_held")) and not stack["lien_order"]["doubts"]:
+        gaps.append("these papers point to a loan that is not loaded, which may be open: "
+                    + ", ".join(x["ref"] for x in lost))  # fmt: skip
+    for x in (stack.get("lien_order") or {}).get("doubts") or []:
+        gaps.append(f"{ORDER_DOUBTS[x['why']]}: {', '.join(x['refs'])}")
     if stack.get("undated_left_out"):
         gaps.append(f"{stack['undated_left_out']} encumbrance(s) on the parcel have no recording "
                     "date loaded: left out of the stack on the date")  # fmt: skip
@@ -477,6 +506,7 @@ def markdown(r: dict[str, Any]) -> str:
             )
         release = (_release(e, r) if "as_of_rule" in r
                    else "found" if e["released"] else "none found")  # fmt: skip
+        release += _payoff_note(e)
         lines.append(f"| {e['recorded_on']} | `{e['source_id']}:{e['instrument_uid']}` | "
                      f"{kind} | {_money(e.get('amount'))} | {release} | {assigned} | "
                      f"{held} |")  # fmt: skip
@@ -531,10 +561,28 @@ def _court_land_text(f: dict[str, Any]) -> str:
     return out
 
 
+PAYOFF_NOTES = {
+    "released_parties": "paid, by matching parties",
+    "likely_paid": "still counted open; a payoff by the same borrower probably pays it",
+    "recent_loan": "still counted open; a payoff soon after it more likely pays an older loan",
+    "one_of_n": "still counted open; payoffs pay some of these mortgages, which ones is unknown",
+    "date_unknown": "still counted open; paid by one of several payoffs, some recorded later",
+}
+
+
+def _payoff_note(e: dict[str, Any]) -> str:
+    """' (paid, by matching parties)' or why a payoff that cites nothing leaves it open."""
+    note = PAYOFF_NOTES.get((e.get("release_link") or {}).get("status", ""))
+    return f" ({note})" if note else ""
+
+
 def _release(e: dict[str, Any], r: dict[str, Any]) -> str:
     """The release column of an as-of report: a release counted on the date, one recorded
     after it, one with no recording date (not counted), or none."""
     if e["released"]:
+        link = e.get("release_link") or {}
+        if link.get("release_uid") is None and link.get("last_on"):  # one of several payoffs
+            return f"recorded by {link['last_on']}"
         return f"recorded {e.get('release_recorded_on')}"
     if e.get("release_recorded_on"):
         return f"recorded {e['release_recorded_on']}, after {r['as_of']}"

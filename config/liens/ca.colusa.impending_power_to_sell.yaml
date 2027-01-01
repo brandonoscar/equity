@@ -1,0 +1,47 @@
+source_id: ca.colusa.impending_power_to_sell
+state: CA
+county_fips: "06011"   # Colusa County
+# Colusa County Tax Collector 'Notice of Impending Power to Sell Tax-Defaulted Property' (Rev. & Tax.
+# Code 3361, 3362; PDF, one page, published May 23 and 30 and June 6, 2025): 40 parcels in default for
+# five years or more, which the county could sell from July 1, 2025 unless redeemed: parcel number,
+# assessee and the amount to redeem in June 2025. A redemption since is not marked. No 2026 notice was
+# found on the site on 2026-12-28. Dated by the first publication.
+# Three amounts are misprinted with two points ('12.146.07') and are left blank; the other 37 add up
+# to $172,384.17 (2026-12-28).
+# The line under each name holds its street address, or the acreage and lot, or the rest of a long
+# name, with nothing to tell them apart, so it is not read. Debt kind: tax_delinquency.
+api: pdf
+pdf_engine: pdfminer
+url: https://countyofcolusaca.gov/DocumentCenter/View/19281/25-Impending-Power-to-Sell
+header: (every line)
+pdf_blocks:
+  columns: [45, 400]   # two columns of notice text and parcels
+  start: '^\s*[0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3}'
+  run_sep: " | "
+  line_sep: " // "
+  fields:
+    apn: '^\s*([0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3})'
+    assessee: '^\s*[0-9-]{15}\s*\|\s*([^|/]\S*.*?)\s*(?:$|//|\|)'
+    amount: '\|\s*([0-9][0-9.,]*\.[0-9]{2})\s*(?:$|//|\|)'   # one is printed on the second line
+  require: [apn, assessee, amount]
+listed_on: list_on
+list_date: 2025-05-23
+date_field: list_on
+uid: [apn, list_on]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Colusa County notice of impending power to sell tax-defaulted property
+amount: amount
+parties:
+  - {role: debtor, name: assessee}
+  - {role: creditor, const: Colusa County Treasurer-Tax Collector, person_names: false}
+parcel: {kind: pin, field: apn, county_fips: "06011"}   # = ca.colusa.parcels APN
+tax_sale_events:
+  - {stage: delinquent, date: listed, amount: amount}
+append_polls: true   # one notice a year: earlier ones are kept
+min_interval_s: 10
+terms:
+  url: https://www.countyofcolusaca.gov/268/Pay-Taxes
+  summary: "Colusa County CA Tax Collector's published notice, a free PDF in the county's document center, no login, CAPTCHA or fee; no reuse limit stated in the file. The site's robots.txt does not disallow /DocumentCenter/View and asks for a crawl delay of 10 seconds."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

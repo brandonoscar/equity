@@ -93,3 +93,19 @@ def test_a_grade_nothing_can_have_looks_up_nothing(
     looked = _looked_up(monkeypatch)
     assert search.judgments(court, grades=("B", "C"), collect_grades="A") == []
     assert looked == []
+
+
+def test_a_row_is_ruled_out_only_by_facts_the_list_still_shows(
+    court: Any, monkeypatch: pytest.MonkeyPatch  # noqa: F811
+) -> None:  # fmt: skip
+    """Where a county's recorder numbers its lots another way, the list says "can't tell" of the
+    deeds and the mortgages: a deed after the debt rules out no row there."""
+    for table in ("judgments_ranked", "court_judgments"):
+        court.execute(f"UPDATE {table} SET deeds_after_debt = 2")
+        court.execute("INSERT INTO unjoined_recorders SELECT DISTINCT 'x', left(parcel_uid, 5), 9, "
+                      f"0 FROM {table} WHERE parcel_uid IS NOT NULL")  # fmt: skip
+    wanted = {"A", "B", "C", "D"}
+    shown = search.judgments(court, grades=GRADES, collect_grades=wanted)
+    monkeypatch.setattr(search, "_may_list", lambda _r, _wanted: True)
+    assert any(r["parcel_uid"] for r in shown)
+    assert shown == search.judgments(court, grades=GRADES, collect_grades=wanted)
