@@ -31,7 +31,11 @@ excluded: ["CLERK OF COURTS JUDGMENT"]
 excluded_words: ["DIVORCE", "CUSTODY", "SUPPORT", "PROTECTION FROM ABUSE", "PFA", "ADOPTION", "MARRIAGE", "PATERNITY", "SEXUAL VIOLENCE"]
 # Judgment dispositions -> judgment_event (satisfied, vacated, partial_satisfaction) or ignore.
 # Butler prints the docket step in the disposition (JUDGMENT, WRIT OF EXECUTION, WRIT OF
-# POSSESSION): ignored. 'SATISFIED' was not seen in the samples; listed so that one is read.
+# POSSESSION): ignored. An end is rare: in the 10 years loaded to 2026-12-21, 9 satisfied
+# ('S - Satisfied', 'SATISFACTION'), 2 partly satisfied, 1 vacated and 4 stricken, in 27,799
+# judgments. Those words stay unmapped (data_issue judgment_disposition_unmapped) until
+# equity.matching.lien_status stops reading a source's first ending as proof that it records every
+# later one: mapped today, they would call thousands of Butler judgments unpaid.
 dispositions:
   "JUDGMENT": ignore
   "WRIT OF EXECUTION": ignore
