@@ -1,25 +1,26 @@
 # Weekly match: can it be switched on?
 
-Read 2026-12-30, 11:50 PM ET. The match is off (`match.yml`, switched off Dec 27, 10 PM ET). Its next date would be
+Read 2026-12-31, 10:45 PM ET. The match is off (`match.yml`, switched off Dec 27). Its next date would be
 Monday, Jan 4, 5:13 AM ET.
 
-**Answer today: no. Leave it off on Jan 4.** Four runs were rehearsed on stored data on Dec 30, and only
-Westchester, NY is ready. As the code stands, Pennsylvania and Ohio run out of memory, and too many of the
-new Pennsylvania and Texas matches read by hand were wrong. Four fixes come first (below).
+**Answer today: no. Leave it off on Jan 4.** Switched on now, all 85 runs would stop before matching, because
+`main` needs an owner lookup that has never been built (#400, in `main` since #493). Ohio and the largest Texas
+run passed their second test. Pennsylvania did not: 12 of 50 matches read by hand were wrong.
 
-## What switching on needs
+## What switching on needs, in order
 
 | Step | Where it stands | Whose |
 |---|---|---|
-| 266 more debt lists and 107 more owner lists, each debt read once | #468, open; it contains #392. `main` starts without it, but #353 merged alone would stop every run | Brandon merges |
-| A run with missing data is held, not published | #386, open | session 6, then Brandon |
-| Strangers with one name stay two people | #381, open; it contains #357 | session 6, then Brandon |
-| Four rehearsals on stored data | done Dec 30: 1 of 4 ready | four fixes, then rehearse PA, OH and TX-REAL again |
-| The six held runs below | finish the load, or accept the gap | Brandon accepts a gap |
+| 1. Merge the match lists (#468), then the fixes built on it: #503 memory, #504 sold at tax sale, #505 public bodies | open. #468 brings in #361, #392 and #418 | Brandon |
+| 2. Merge #500, the hold on Ohio's first run | open, on `main` | Brandon |
+| 3. Owner check: a debt that names a property goes to review when today's owner is someone else | being written, no PR yet | the session writing it, then Brandon |
+| 4. Test Pennsylvania again | waits for 3 | |
+| 5. Build the owner lookup once | about 75 GB, $6.80, and it is stored | Brandon |
+| 6. Three runs still held for missing data | below | Brandon accepts a gap, or waits |
 
-Without #386 a run whose source is missing still replaces its last result. The job stays green and names
-the source only in its log. "Held" keeps the last result, but only about 7 of the 85 runs have one (NH, NJ,
-LA-EBR, AZ-PIMA, AZ-COCHISE, PA-ALLEGHENY, OH). For the rest it means there is still no result.
+Done since Dec 30: the hold on a run with missing data (#386), and keeping strangers with one name apart (#381,
+#357), are in `main` through #493. "Held" keeps the last stored result, but only 7 of the 85 runs have one
+(NH, NJ, LA-EBR, AZ-PIMA, AZ-COCHISE, PA-ALLEGHENY, OH). For the rest it means there is still no result.
 
 ## The 85 runs
 
@@ -27,31 +28,39 @@ All 85 pass the made-up cases from start to finish. That proves the rules, not t
 
 | Group | Runs | Which |
 |---|---:|---|
-| Finished on stored data on Dec 28 with an earlier mix of these PRs, and every source is complete | 19 | AK, AZ-COCHISE, AZ-PIMA, CA, DE, LA-EBR, LA-LAFAYETTE, MD-PRINCE-GEORGES, NH, NJ-MONMOUTH, NV-WASHOE, PA-WASHINGTON, PR, RI, TX-BEXAR, TX-COLLIN, TX-REAL, TX-SABINE, VA-RICHMOND |
-| Every source is complete, never finished as a whole with this code | 57 | the rest |
-| Every source is complete, but GitHub's machine ran out of disk in December | 3 | FL, NY, TX-HARRIS |
-| Would be held by #386 for a missing source | 6 | below |
+| Tested on stored data with the fixes, and few or none wrong | 3 | OH, TX-REAL, LA-EBR |
+| Tested with the fixes, too many wrong | 1 | PA |
+| Finished on stored data on Dec 28 with an earlier mix of these PRs | 17 | AK, AZ-COCHISE, AZ-PIMA, CA, DE, LA-LAFAYETTE, MD-PRINCE-GEORGES, NH, NJ-MONMOUTH, NV-WASHOE, PA-WASHINGTON, PR, RI, TX-BEXAR, TX-COLLIN, TX-SABINE, VA-RICHMOND |
+| Ran out of disk on GitHub in December; fixed by #318, not tried there since | 3 | FL, NY, TX-HARRIS |
+| Held for a missing source | 3 | MT, TX-DENTON, UT |
+| Never finished as a whole with this code | 58 | the rest |
 
-The disk problem has a fix on main (#318) that was measured on one session's machine, never on GitHub.
-
-### Held today: 6 runs, down from 11 on Dec 28
+### Held today: 3 runs, down from 6 on Dec 30 and 11 on Dec 28
 
 | Run | Source | What it needs |
 |---|---|---|
-| MT | `co.saguache`, `wy.albany`, `wy.lincoln` (`.delinquent_taxes`) | the loads to finish |
-| NC | `nc.craven.parcels` | not stored; on Dec 28 one range timed out |
-| PA | `pa.york.civil_judgments`; `pa.sullivan.parcels` | York's load to finish; Sullivan's site refuses the plan |
-| SD | `sd.moody.parcels`, `sd.roberts.parcels` | the same service refuses the plan |
-| TX-DENTON | `tx.denton.county_civil_judgments` | the load to finish |
-| UT | `ut.utah.recorder_index` | **never finishes: its site is paused.** Accept the gap, or UT is held every week |
+| MT | `co.saguache.delinquent_taxes` | nothing to load until 2027-06-16, and paused until then. Accept the gap, or MT is held until June |
+| MT | `wy.lincoln.delinquent_taxes` | the load to finish; its reader was fixed on Dec 31 (#487) |
+| TX-DENTON | `tx.denton.county_civil_judgments` | 3,519 of 3,520 days stored. The court's site cuts off the last one. Accept the gap, or it is held every week |
+| UT | `ut.utah.recorder_index` | its site is paused, so it never finishes. Accept the gap, or UT is held every week |
 
-GA, IA, NV-COUNTIES, OH and TX-COUNTIES were held on Dec 28 and are complete now.
+NC, PA and SD were held on Dec 30 and are complete now. A gap is accepted by one line in `config/match_gate.yaml`.
 
-**Six is the least.** #386 also holds a run whose matches fall by more than half. The new rules drop some
-matches on purpose, so the first run of the 7 with a stored result may be held too. Someone then reads
-why and releases it, and `match.yml` has no box for that yet (#386 gives the line).
+**Three is the least.** A run is also held when its matches fall by more than half, and the new rules drop some on
+purpose, so the first run of the 7 with a stored result may be held too. `match.yml` has no box to release one.
 
-## The four rehearsals (nothing was stored)
+## Second test, Dec 31: with #468, #503, #504 and #505
+
+| | PA | OH | TX-REAL | LA-EBR |
+|---|---:|---:|---:|---:|
+| Matches read by hand: right / wrong / can't tell | 36 / 12 / 2 | 28 / 0 / 2 | 30 / 0 / 0 | 50 / 0 / 0 |
+| Confirmed debts where the debtor is not on today's roll | 19,407 of 106,677 | 1,906 of 59,339 | 468 of 26,653 | 5 of 4,496 |
+
+All 12 wrong ones are debts tied to a property whose owner has changed since. Most come from Philadelphia's tax list,
+which is from January 2022. Step 3 is the fix. The second row is an upper estimate: a misspelled name looks like a
+new owner.
+
+## First test, Dec 30, before the fixes (nothing was stored)
 
 Run on Dec 30 by another session on a 15 GB machine; GitHub's have 16. "Before" is `main` (43216de3).
 "After" is #468 (ef8ae9fa) with #386 and #381, the code that would be switched on.
@@ -75,24 +84,11 @@ files, so its two times can't be compared.
 A run is not ready if it doesn't finish, or if more than 2 of 50 new matches are wrong. Westchester had only 16
 new matches, all for review.
 
-### Fix before switching on
-
-1. **Memory (PA, OH).** Court lists are stored as one small file per day. The match opens them all each time it
-   reads a list, and was stopped at about 13 GB. Packing each list into one file after the download let both
-   finish, with no change to the matching.
-2. **Properties already sold (PA).** 3,252 of about 20,000 newly confirmed debts are on properties listed as
-   already sold at a tax sale. All 10 wrong matches were of this kind.
-3. **Public bodies (TX, OH).** County trustees, housing authorities and land banks still get through. They are few
-   debts, but about 40 to 50% of the confirmed match rows.
-4. **The hold (OH).** #386 would hold Ohio's first run for the wrong reason: the old stored result doesn't say
-   which list each match came from.
-
 ### Not tested
 
 - New York City, the local rolls and a few upstate lists. So Westchester's yes is not a yes for the NY run.
 - Download time on GitHub's machines. With a 150-minute limit it is still a risk for PA and OH.
-- The 5 PA and 3 OH lists added to #468 after the rehearsals began.
-- What `main` gained since 43216de3, such as the new name rules (#384), and the other 81 runs.
+- The other 80 runs with today's code, and the owner lookup together with the fixes.
 
 ## Dollars
 
@@ -100,10 +96,11 @@ Storage charges $0.09 a GB once the month's 250 GB are used. What's left of it t
 
 | What | GB | At most |
 |---|---:|---:|
-| The four rehearsals, on one machine | 21 | $1.90 spent |
+| The Dec 30 test | 21 | $1.90 spent |
 | One full run of all 85 | about 270 | about $24 |
 | Every week after that | about 270 | about $24 a week, $97 to $122 a month |
-| The owner lookup, only if #400 is merged | 75, once | $6.80 |
+| The owner lookup, needed once before the first run | 75 | $6.80 |
+| Its upkeep | 5 to 9 | $0.40 to $0.80 a week |
 
 The full run is #350's 255 GB plus about 15 GB for the lists this week's PR adds. The bankruptcy file is
 the largest part: 9.8 GB, downloaded once on each of eight machines. GitHub's machines are free here.
@@ -126,21 +123,20 @@ the largest part: 9.8 GB, downloaded once on each of eight machines. GitHub's ma
   rewrote it. On a 4-core machine with 16 GB, matching alone then took 47 minutes for New York, 16 for
   Florida, 11 for Harris County, TX and under a minute for Alaska. No Monday run on GitHub has used it yet.
 
-## Once the four fixes are in and PA, OH and TX-REAL pass again
+## Once the six steps are done
 
-1. Merge #381, then #386 after pointing it at `main` (it points at #381's branch now), then #468.
-2. On a Tuesday, switch the workflow on and start two small runs by hand: NH and AZ-PIMA (about 22 GB, $2).
+1. On a Tuesday, switch the workflow on and start two small runs by hand: NH and AZ-PIMA (about 22 GB, $2).
    **This publishes: it replaces their stored results and there is no undo.**
-3. Then NY alone (about 39 GB, $3.50), also published, to see whether GitHub's disk is large enough and the
+2. Then NY alone (about 39 GB, $3.50), also published, to see whether GitHub's disk is large enough and the
    download is fast enough.
-4. Then all 85, by leaving the workflow on for Monday (about $24).
+3. Then all 85, by leaving the workflow on for Monday (about $24).
 
 **Switching it on also brings back the Monday schedule.** All 85 start by themselves the next Monday at
-5:13 AM ET, whether or not steps 2 and 3 went well. Switch it off again by Sunday night if they didn't.
+5:13 AM ET, whether or not steps 1 and 2 went well. Switch it off again by Sunday night if they didn't.
 
 ## Not checked
 
-- The rehearsal numbers are the other session's report. They were not run a second time.
-- "Complete" means the load's own finish marker is in storage today. For the lists already on `main` it
-  leans on #386's check of Dec 28, corrected for what finished since.
+- The test numbers are the report of the session that ran them. They were not run a second time.
+- "Complete" means the load's own finish marker is in storage, looked up on Dec 31 for every list the 85 runs
+  read. The hold check also compares row counts, which needs the files.
 - Sizes and file counts for runs that were not rehearsed come from storage's file list.
