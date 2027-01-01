@@ -7,18 +7,18 @@ summary:
     and is flagged for review. Regenerate with: uv run python quality/hidden_types.py --corrections config/type_corrections.yaml'
   clear_codes: 2224
   counties: 241
-  confident: 1119
-  review: 1105
+  confident: 1105
+  review: 1119
   by_type:
     ABSTRACT_OF_JUDGMENT: 10
     HOA_LIEN: 18
-    JUDGMENT_LIEN: 115
-    MECHANICS_LIEN: 43
-    PARTIAL_RELEASE: 91
-    RELEASE: 649
+    JUDGMENT_LIEN: 98
+    MECHANICS_LIEN: 39
+    PARTIAL_RELEASE: 102
+    RELEASE: 668
     STATUTORY_LIEN: 121
-    TAX_LIEN_FEDERAL: 58
-    TAX_LIEN_STATE: 14
+    TAX_LIEN_FEDERAL: 39
+    TAX_LIEN_STATE: 10
 corrections:
 - source_id: or.harney.recorder_index
   code: LIEN RECORD ABSTRACT
@@ -326,18 +326,6 @@ corrections:
   from: OTHER
   to: JUDGMENT_LIEN
   basis: name
-- source_id: mt.lewis_and_clark.recorder_index
-  code: ORDER VACATING JUDGMENT
-  name: ORDER VACATING JUDGMENT
-  from: OTHER
-  to: JUDGMENT_LIEN
-  basis: name
-- source_id: mt.lewis_and_clark.recorder_index
-  code: PARTIAL REL OF JUDGEMENT LIEN
-  name: PARTIAL REL OF JUDGEMENT LIEN
-  from: OTHER
-  to: JUDGMENT_LIEN
-  basis: name
 - source_id: nc.forsyth.recorder_index
   code: CONSENT JUDGMENT
   name: CONSENT JUDGMENT
@@ -495,12 +483,6 @@ corrections:
   to: JUDGMENT_LIEN
   basis: name
 - source_id: or.harney.recorder_index
-  code: ANNULMENT OF JUDGMENT
-  name: ANNULMENT OF JUDGMENT
-  from: OTHER
-  to: JUDGMENT_LIEN
-  basis: name
-- source_id: or.harney.recorder_index
   code: LIMITED JUDGMENT
   name: LIMITED JUDGMENT
   from: OTHER
@@ -545,12 +527,6 @@ corrections:
 - source_id: or.malheur.recorder_index
   code: ORD JUDGMENT
   name: ORD JUDGMENT
-  from: OTHER
-  to: JUDGMENT_LIEN
-  basis: name
-- source_id: or.malheur.recorder_index
-  code: SAT JUDGMENT
-  name: SAT JUDGMENT
   from: OTHER
   to: JUDGMENT_LIEN
   basis: name
@@ -602,18 +578,6 @@ corrections:
   from: OTHER
   to: JUDGMENT_LIEN
   basis: name
-- source_id: or.wasco.recorder_index
-  code: PARTIAL REL OF JUDGMENT
-  name: PARTIAL REL OF JUDGMENT
-  from: OTHER
-  to: JUDGMENT_LIEN
-  basis: name
-- source_id: or.wasco.recorder_index
-  code: PARTIAL SATIS OF JUDGMENT
-  name: PARTIAL SATIS OF JUDGMENT
-  from: OTHER
-  to: JUDGMENT_LIEN
-  basis: name
 - source_id: or.wheeler.recorder_index
   code: JUDGEMENT
   name: JUDGEMENT
@@ -626,27 +590,9 @@ corrections:
   from: OTHER
   to: JUDGMENT_LIEN
   basis: name
-- source_id: tx.falls.recorder_index
-  code: REL ABST JUDGEMENT
-  name: REL ABST JUDGEMENT
-  from: OTHER
-  to: JUDGMENT_LIEN
-  basis: name
 - source_id: tx.fayette.recorder_index
   code: CC JUDGMENT POSSESSION
   name: CC JUDGMENT POSSESSION
-  from: OTHER
-  to: JUDGMENT_LIEN
-  basis: name
-- source_id: tx.fayette.recorder_index
-  code: CC PART REL JUDGMT LIEN
-  name: CC PART REL JUDGMT LIEN
-  from: OTHER
-  to: JUDGMENT_LIEN
-  basis: name
-- source_id: tx.fayette.recorder_index
-  code: CC VOID JUDGMENT
-  name: CC VOID JUDGMENT
   from: OTHER
   to: JUDGMENT_LIEN
   basis: name
@@ -659,18 +605,6 @@ corrections:
 - source_id: tx.fayette.recorder_index
   code: NOTICE JUDGMENT ETC
   name: NOTICE JUDGMENT ETC
-  from: OTHER
-  to: JUDGMENT_LIEN
-  basis: name
-- source_id: tx.fayette.recorder_index
-  code: REL DEFAULT JUDGMENT
-  name: REL DEFAULT JUDGMENT
-  from: OTHER
-  to: JUDGMENT_LIEN
-  basis: name
-- source_id: tx.fayette.recorder_index
-  code: TRANS & REL JUDGMENT
-  name: TRANS & REL JUDGMENT
   from: OTHER
   to: JUDGMENT_LIEN
   basis: name
@@ -734,18 +668,6 @@ corrections:
   from: OTHER
   to: JUDGMENT_LIEN
   basis: learned
-- source_id: wa.clallam.recorder_index
-  code: SAT JUDGEMENT
-  name: SAT JUDGEMENT
-  from: OTHER
-  to: JUDGMENT_LIEN
-  basis: name
-- source_id: wa.grant.recorder_index
-  code: SAT JUDGMENT
-  name: SAT JUDGMENT
-  from: OTHER
-  to: JUDGMENT_LIEN
-  basis: name
 - source_id: wa.island.recorder_index
   code: JUDGEMENT
   name: JUDGEMENT
@@ -758,12 +680,6 @@ corrections:
   from: OTHER
   to: JUDGMENT_LIEN
   basis: learned
-- source_id: wa.kitsap.recorder_index
-  code: PARTIAL SAT JUDGMENT
-  name: PARTIAL SAT JUDGMENT
-  from: OTHER
-  to: JUDGMENT_LIEN
-  basis: name
 - source_id: wa.lewis.recorder_index
   code: JUDGEMENT
   name: JUDGEMENT
@@ -782,12 +698,6 @@ corrections:
   from: OTHER
   to: JUDGMENT_LIEN
   basis: learned
-- source_id: wa.whitman.recorder_index
-  code: PT REL JUDGMENT
-  name: PT REL JUDGMENT
-  from: OTHER
-  to: JUDGMENT_LIEN
-  basis: name
 - source_id: wv.brooke.recorder_index
   code: JUDGEMENT-PROSECUTING ATT
   name: JUDGEMENT-PROSECUTING ATT
@@ -797,12 +707,6 @@ corrections:
 - source_id: wv.gilmer.recorder_index
   code: JUDGEMENT-PROSECUTING ATT
   name: JUDGEMENT-PROSECUTING ATT
-  from: OTHER
-  to: JUDGMENT_LIEN
-  basis: name
-- source_id: wv.jefferson.recorder_index
-  code: ORDER VACATING JUDGMENT
-  name: ORDER VACATING JUDGMENT
   from: OTHER
   to: JUDGMENT_LIEN
   basis: name
@@ -872,12 +776,6 @@ corrections:
   from: OTHER
   to: JUDGMENT_LIEN
   basis: name
-- source_id: wy.fremont.recorder_index
-  code: REL JUDGMENT **HISTORICAL CODE**
-  name: REL JUDGMENT **HISTORICAL CODE**
-  from: OTHER
-  to: JUDGMENT_LIEN
-  basis: name
 - source_id: ca.lassen.recorder_index
   code: MECHANICS LIEN BOND
   name: MECHANICS LIEN BOND
@@ -911,12 +809,6 @@ corrections:
 - source_id: ne.hitchcock.recorder_index
   code: CONTLN
   name: CONTRACTORS LIEN
-  from: OTHER
-  to: MECHANICS_LIEN
-  basis: name
-- source_id: ne.keith.recorder_index
-  code: TCL
-  name: TERM. OF CONSTRUCTION LIEN
   from: OTHER
   to: MECHANICS_LIEN
   basis: name
@@ -975,12 +867,6 @@ corrections:
   to: MECHANICS_LIEN
   basis: name
 - source_id: or.benton.recorder_index
-  code: CONSTRUCTION - LIEN WAVIER OF CONSTRUCTION LIEN
-  name: CONSTRUCTION - LIEN WAVIER OF CONSTRUCTION LIEN
-  from: OTHER
-  to: MECHANICS_LIEN
-  basis: name
-- source_id: or.benton.recorder_index
   code: CONSTRUCTION LIEN - BOND AFFIDAVIT
   name: CONSTRUCTION LIEN - BOND AFFIDAVIT
   from: OTHER
@@ -999,12 +885,6 @@ corrections:
   to: MECHANICS_LIEN
   basis: name
 - source_id: or.umatilla.recorder_index
-  code: CLERKS LIEN - OREGON CONST CONTRACTOR BD SAT
-  name: CLERKS LIEN - OREGON CONST CONTRACTOR BD SAT
-  from: OTHER
-  to: MECHANICS_LIEN
-  basis: name
-- source_id: or.umatilla.recorder_index
   code: CLERKS LIEN-OR CONSTRUCTION LANDSCAPE BOARD
   name: CLERKS LIEN-OR CONSTRUCTION LANDSCAPE BOARD
   from: OTHER
@@ -1019,12 +899,6 @@ corrections:
 - source_id: or.umatilla.recorder_index
   code: CONSTRUCTION - LIEN BOND
   name: CONSTRUCTION - LIEN BOND
-  from: OTHER
-  to: MECHANICS_LIEN
-  basis: name
-- source_id: or.umatilla.recorder_index
-  code: CONSTRUCTION - LIEN WAVIER OF CONSTRUCTION LIEN
-  name: CONSTRUCTION - LIEN WAVIER OF CONSTRUCTION LIEN
   from: OTHER
   to: MECHANICS_LIEN
   basis: name
@@ -1173,6 +1047,12 @@ corrections:
   to: PARTIAL_RELEASE
   basis: learned
 - source_id: mt.lewis_and_clark.recorder_index
+  code: PARTIAL REL OF JUDGEMENT LIEN
+  name: PARTIAL REL OF JUDGEMENT LIEN
+  from: OTHER
+  to: PARTIAL_RELEASE
+  basis: name
+- source_id: mt.lewis_and_clark.recorder_index
   code: PARTIAL RELEASE OF JUDGEMENT (REC)
   name: PARTIAL RELEASE OF JUDGEMENT (REC)
   from: OTHER
@@ -1214,6 +1094,12 @@ corrections:
   from: OTHER
   to: PARTIAL_RELEASE
   basis: name
+- source_id: ne.clay.recorder_index
+  code: PRSTL
+  name: PARTIAL RLSE STATE TAX LIEN
+  from: OTHER
+  to: PARTIAL_RELEASE
+  basis: name
 - source_id: ne.garfield.recorder_index
   code: DOPRE
   name: DEED OF PARTIAL RECONVEYANCE
@@ -1241,6 +1127,12 @@ corrections:
 - source_id: nm.grant.recorder_index
   code: PARTIAL RELEASE TRANSCRIPT OF JUDGEMENT
   name: PARTIAL RELEASE TRANSCRIPT OF JUDGEMENT
+  from: OTHER
+  to: PARTIAL_RELEASE
+  basis: name
+- source_id: ny.westchester.clerk_index
+  code: PWF
+  name: Partial Withdrawal Of Federal Tax Lien
   from: OTHER
   to: PARTIAL_RELEASE
   basis: name
@@ -1550,12 +1442,36 @@ corrections:
   from: OTHER
   to: PARTIAL_RELEASE
   basis: name
+- source_id: or.wasco.recorder_index
+  code: PARTIAL REL OF JUDGMENT
+  name: PARTIAL REL OF JUDGMENT
+  from: OTHER
+  to: PARTIAL_RELEASE
+  basis: name
+- source_id: or.wasco.recorder_index
+  code: PARTIAL SATIS OF JUDGMENT
+  name: PARTIAL SATIS OF JUDGMENT
+  from: OTHER
+  to: PARTIAL_RELEASE
+  basis: name
 - source_id: or.yamhill.recorder_index
   code: PARTIAL RELEASE LIEN
   name: PARTIAL RELEASE LIEN
   from: OTHER
   to: PARTIAL_RELEASE
   basis: learned
+- source_id: tx.fayette.recorder_index
+  code: CC PART REL JUDGMT LIEN
+  name: CC PART REL JUDGMT LIEN
+  from: OTHER
+  to: PARTIAL_RELEASE
+  basis: name
+- source_id: tx.fayette.recorder_index
+  code: PART REL STATE TAX LIEN
+  name: PART REL STATE TAX LIEN
+  from: OTHER
+  to: PARTIAL_RELEASE
+  basis: name
 - source_id: tx.llano.recorder_index
   code: PARTIAL RELEASE OF CHILD-SUPPORT LIEN
   name: PARTIAL RELEASE OF CHILD-SUPPORT LIEN
@@ -1617,6 +1533,12 @@ corrections:
   to: PARTIAL_RELEASE
   basis: learned
 - source_id: ut.summit.recorder_index
+  code: PARTIAL WITHDRAWAL OF FEDERAL TAX LIEN
+  name: PARTIAL WITHDRAWAL OF FEDERAL TAX LIEN
+  from: OTHER
+  to: PARTIAL_RELEASE
+  basis: name
+- source_id: ut.summit.recorder_index
   code: REQUEST FOR PARTIAL RECONVEYENCE
   name: REQUEST FOR PARTIAL RECONVEYENCE
   from: OTHER
@@ -1647,11 +1569,23 @@ corrections:
   to: PARTIAL_RELEASE
   basis: name
 - source_id: wa.kitsap.recorder_index
+  code: PARTIAL SAT JUDGMENT
+  name: PARTIAL SAT JUDGMENT
+  from: OTHER
+  to: PARTIAL_RELEASE
+  basis: name
+- source_id: wa.kitsap.recorder_index
   code: PARTIAL SATISFACTION
   name: PARTIAL SATISFACTION
   from: OTHER
   to: PARTIAL_RELEASE
   basis: learned
+- source_id: wa.thurston.recorder_index
+  code: PARTIAL WITHDRAWL OF FEDERAL TAX LIEN
+  name: PARTIAL WITHDRAWL OF FEDERAL TAX LIEN
+  from: OTHER
+  to: PARTIAL_RELEASE
+  basis: name
 - source_id: wa.walla_walla.archive_land_records
   code: Partial Release of Tax Lien
   name: Partial Release of Tax Lien
@@ -1670,6 +1604,12 @@ corrections:
   from: OTHER
   to: PARTIAL_RELEASE
   basis: learned
+- source_id: wa.whitman.recorder_index
+  code: PT REL JUDGMENT
+  name: PT REL JUDGMENT
+  from: OTHER
+  to: PARTIAL_RELEASE
+  basis: name
 - source_id: wv.brooke.recorder_index
   code: RELEASE STATE TAX LIEN PARTIAL
   name: RELEASE STATE TAX LIEN PARTIAL
@@ -1751,6 +1691,12 @@ corrections:
 - source_id: ca.mendocino.recorder_index
   code: SATISFACTION JUDGMT (11.00) (R)
   name: SATISFACTION JUDGMT (11.00) (R)
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: ca.mendocino.recorder_index
+  code: WITHDRAWAL OF NOTICE OF FEDERAL TAX LIEN (R) (10.00)
+  name: WITHDRAWAL OF NOTICE OF FEDERAL TAX LIEN (R) (10.00)
   from: OTHER
   to: RELEASE
   basis: name
@@ -2063,6 +2009,12 @@ corrections:
 - source_id: ne.box_butte.recorder_index
   code: FTLESR
   name: FEDERAL ESTATE TAX LIEN RELEAS
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: ne.box_butte.recorder_index
+  code: FTLWIT
+  name: FEDERAL TAX LIEN WITHDRAWL
   from: OTHER
   to: RELEASE
   basis: name
@@ -2739,6 +2691,12 @@ corrections:
   to: RELEASE
   basis: name
 - source_id: ne.keith.recorder_index
+  code: COD
+  name: CERT OF DISCHG OF FED TAX LIEN
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: ne.keith.recorder_index
   code: DETL
   name: DISCHARGE ESTATE TAX LIEN
   from: OTHER
@@ -2747,6 +2705,12 @@ corrections:
 - source_id: ne.keith.recorder_index
   code: RDOR
   name: REQUEST FOR DEED OF RECONVEYAN
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: ne.keith.recorder_index
+  code: TCL
+  name: TERM. OF CONSTRUCTION LIEN
   from: OTHER
   to: RELEASE
   basis: name
@@ -2789,6 +2753,12 @@ corrections:
 - source_id: ne.lancaster.recorder_index
   code: REQUEST FOR RECONVEYANCE
   name: REQUEST FOR RECONVEYANCE
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: ne.madison.recorder_index
+  code: FTXLW
+  name: FEDERAL TAX LIEN WITHDRAWL
   from: OTHER
   to: RELEASE
   basis: name
@@ -3255,6 +3225,12 @@ corrections:
   to: RELEASE
   basis: name
 - source_id: ne.washington.recorder_index
+  code: FEDWD
+  name: WITHDRAWAL OF FED TAX LIEN NOT
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: ne.washington.recorder_index
   code: RDOR
   name: REQUEST FOR DEED OF RECONVEYAN
   from: OTHER
@@ -3329,6 +3305,12 @@ corrections:
 - source_id: nj.burlington.recorder_index
   code: DAL
   name: DISCHARGE OF AIRCRAFT LIEN
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: nj.burlington.recorder_index
+  code: FTLW
+  name: FEDERAL TAX LIEN - WITHDRAWAL
   from: OTHER
   to: RELEASE
   basis: name
@@ -3938,6 +3920,12 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: learned
+- source_id: or.malheur.recorder_index
+  code: SAT JUDGMENT
+  name: SAT JUDGMENT
+  from: OTHER
+  to: RELEASE
+  basis: name
 - source_id: or.polk.recorder_index
   code: CDR
   name: CORRECTION OF DEED OF RECONVEYANCE
@@ -4550,6 +4538,12 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: name
+- source_id: or.umatilla.recorder_index
+  code: US TAX LIEN - IRS WITHDRAWAL OF FILED NOTICE
+  name: US TAX LIEN - IRS WITHDRAWAL OF FILED NOTICE
+  from: OTHER
+  to: RELEASE
+  basis: name
 - source_id: or.wasco.recorder_index
   code: COUNTY LIEN RELEASE
   name: COUNTY LIEN RELEASE
@@ -4634,6 +4628,12 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: learned
+- source_id: tx.falls.recorder_index
+  code: REL ABST JUDGEMENT
+  name: REL ABST JUDGEMENT
+  from: OTHER
+  to: RELEASE
+  basis: name
 - source_id: tx.fayette.recorder_index
   code: CANCEL JUDGMENT
   name: CANCEL JUDGMENT
@@ -4688,6 +4688,12 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: learned
+- source_id: tx.fayette.recorder_index
+  code: REL DEFAULT JUDGMENT
+  name: REL DEFAULT JUDGMENT
+  from: OTHER
+  to: RELEASE
+  basis: name
 - source_id: tx.fayette.recorder_index
   code: RELEASE & RECONVEYANCE
   name: RELEASE & RECONVEYANCE
@@ -4755,6 +4761,12 @@ corrections:
   to: RELEASE
   basis: name
 - source_id: tx.tom_green.recorder_index
+  code: WITHDRA FEDERAL TAX LIEN
+  name: WITHDRA FEDERAL TAX LIEN
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: tx.tom_green.recorder_index
   code: WITHDRAW FEDERAL TAX LIEN AFTER RELEASE
   name: WITHDRAW FEDERAL TAX LIEN AFTER RELEASE
   from: OTHER
@@ -4802,6 +4814,12 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: learned
+- source_id: ut.iron.recorder_index
+  code: REL OF FEDERAL TAX LIEN
+  name: REL OF FEDERAL TAX LIEN
+  from: OTHER
+  to: RELEASE
+  basis: name
 - source_id: ut.iron.recorder_index
   code: RELEASE OF ASSIGN OF MORTGAGE
   name: RELEASE OF ASSIGN OF MORTGAGE
@@ -5061,6 +5079,12 @@ corrections:
   to: RELEASE
   basis: name
 - source_id: wa.clallam.recorder_index
+  code: SAT JUDGEMENT
+  name: SAT JUDGEMENT
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: wa.clallam.recorder_index
   code: SAT OF LIEN
   name: SAT OF LIEN
   from: OTHER
@@ -5099,6 +5123,12 @@ corrections:
 - source_id: wa.grant.recorder_index
   code: REQUEST FOR RECONVEYANCE
   name: REQUEST FOR RECONVEYANCE
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: wa.grant.recorder_index
+  code: SAT JUDGMENT
+  name: SAT JUDGMENT
   from: OTHER
   to: RELEASE
   basis: name
@@ -5384,6 +5414,12 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: name
+- source_id: wa.thurston.recorder_index
+  code: WITHDRAWL OF FEDERAL TAX LIEN
+  name: WITHDRAWL OF FEDERAL TAX LIEN
+  from: OTHER
+  to: RELEASE
+  basis: name
 - source_id: wa.walla_walla.archive_land_records
   code: Release Of Tax Lien
   name: Release Of Tax Lien
@@ -5567,6 +5603,24 @@ corrections:
 - source_id: wv.summers.recorder_index
   code: WEST VIRGINIA TAX LIEN RELEASE
   name: WEST VIRGINIA TAX LIEN RELEASE
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: wv.wood.recorder_index
+  code: FEDERAL TAX LIEN WITHDRAWN
+  name: FEDERAL TAX LIEN WITHDRAWN
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: wy.fremont.recorder_index
+  code: REL FED TAX LIEN **HISTORICAL CODE**
+  name: REL FED TAX LIEN **HISTORICAL CODE**
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: wy.fremont.recorder_index
+  code: REL JUDGMENT **HISTORICAL CODE**
+  name: REL JUDGMENT **HISTORICAL CODE**
   from: OTHER
   to: RELEASE
   basis: name
@@ -6302,12 +6356,6 @@ corrections:
   from: OTHER
   to: STATUTORY_LIEN
   basis: learned
-- source_id: ca.mendocino.recorder_index
-  code: WITHDRAWAL OF NOTICE OF FEDERAL TAX LIEN (R) (10.00)
-  name: WITHDRAWAL OF NOTICE OF FEDERAL TAX LIEN (R) (10.00)
-  from: OTHER
-  to: TAX_LIEN_FEDERAL
-  basis: name
 - source_id: co.garfield.recorder_index
   code: FEDERAL ESTATE TAX LIEN
   name: FEDERAL ESTATE TAX LIEN
@@ -6329,24 +6377,6 @@ corrections:
 - source_id: ms.lowndes.recorder_index
   code: FEDERAL TAX LIEN SEARCH
   name: FEDERAL TAX LIEN SEARCH
-  from: OTHER
-  to: TAX_LIEN_FEDERAL
-  basis: name
-- source_id: ne.antelope.recorder_index
-  code: FEDNON
-  name: FEDERAL TAX LIEN NONATTACHMENT
-  from: OTHER
-  to: TAX_LIEN_FEDERAL
-  basis: name
-- source_id: ne.box_butte.recorder_index
-  code: FTLWIT
-  name: FEDERAL TAX LIEN WITHDRAWL
-  from: OTHER
-  to: TAX_LIEN_FEDERAL
-  basis: name
-- source_id: ne.colfax.recorder_index
-  code: DFTL
-  name: DIS/FED TAX LIEN
   from: OTHER
   to: TAX_LIEN_FEDERAL
   basis: name
@@ -6380,21 +6410,9 @@ corrections:
   from: OTHER
   to: TAX_LIEN_FEDERAL
   basis: name
-- source_id: ne.keith.recorder_index
-  code: COD
-  name: CERT OF DISCHG OF FED TAX LIEN
-  from: OTHER
-  to: TAX_LIEN_FEDERAL
-  basis: name
 - source_id: ne.lancaster.recorder_index
   code: REFILE FEDERAL TAX LIEN
   name: REFILE FEDERAL TAX LIEN
-  from: OTHER
-  to: TAX_LIEN_FEDERAL
-  basis: name
-- source_id: ne.madison.recorder_index
-  code: FTXLW
-  name: FEDERAL TAX LIEN WITHDRAWL
   from: OTHER
   to: TAX_LIEN_FEDERAL
   basis: name
@@ -6428,36 +6446,12 @@ corrections:
   from: OTHER
   to: TAX_LIEN_FEDERAL
   basis: name
-- source_id: ne.washington.recorder_index
-  code: FEDWD
-  name: WITHDRAWAL OF FED TAX LIEN NOT
-  from: OTHER
-  to: TAX_LIEN_FEDERAL
-  basis: name
-- source_id: nj.burlington.recorder_index
-  code: FTLW
-  name: FEDERAL TAX LIEN - WITHDRAWAL
-  from: OTHER
-  to: TAX_LIEN_FEDERAL
-  basis: name
 - source_id: nm.hidalgo.recorder_index
   code: FEDERAL TAX LIEN
   name: FEDERAL TAX LIEN
   from: OTHER
   to: TAX_LIEN_FEDERAL
   basis: learned
-- source_id: ny.westchester.clerk_index
-  code: PWF
-  name: Partial Withdrawal Of Federal Tax Lien
-  from: OTHER
-  to: TAX_LIEN_FEDERAL
-  basis: name
-- source_id: or.benton.recorder_index
-  code: US - CERTIFICATE OF NONATTACHMENT OF FEDERAL TAX LIEN
-  name: US - CERTIFICATE OF NONATTACHMENT OF FEDERAL TAX LIEN
-  from: OTHER
-  to: TAX_LIEN_FEDERAL
-  basis: name
 - source_id: or.clatsop.recorder_index
   code: Notice of Federal Tax Lien Under Internal Revenue Laws
   name: Notice of Federal Tax Lien Under Internal Revenue Laws
@@ -6500,12 +6494,6 @@ corrections:
   from: OTHER
   to: TAX_LIEN_FEDERAL
   basis: name
-- source_id: or.umatilla.recorder_index
-  code: US TAX LIEN - IRS WITHDRAWAL OF FILED NOTICE
-  name: US TAX LIEN - IRS WITHDRAWAL OF FILED NOTICE
-  from: OTHER
-  to: TAX_LIEN_FEDERAL
-  basis: name
 - source_id: tx.fayette.recorder_index
   code: CORR FED TAX LIEN
   name: CORR FED TAX LIEN
@@ -6536,39 +6524,15 @@ corrections:
   from: OTHER
   to: TAX_LIEN_FEDERAL
   basis: name
-- source_id: tx.tom_green.recorder_index
-  code: WITHDRA FEDERAL TAX LIEN
-  name: WITHDRA FEDERAL TAX LIEN
-  from: OTHER
-  to: TAX_LIEN_FEDERAL
-  basis: name
 - source_id: ut.box_elder.recorder_index
   code: SUB OF FED TAX LIEN
   name: SUB OF FED TAX LIEN
   from: OTHER
   to: TAX_LIEN_FEDERAL
   basis: name
-- source_id: ut.iron.recorder_index
-  code: REL OF FEDERAL TAX LIEN
-  name: REL OF FEDERAL TAX LIEN
-  from: OTHER
-  to: TAX_LIEN_FEDERAL
-  basis: name
 - source_id: ut.sanpete.recorder_index
   code: REFILED NOTICE FEDERAL TAX LIEN
   name: REFILED NOTICE FEDERAL TAX LIEN
-  from: OTHER
-  to: TAX_LIEN_FEDERAL
-  basis: name
-- source_id: ut.sevier.recorder_index
-  code: CERTIFICATE OF NONATTACHMENT FEDERAL TAX LIEN
-  name: CERTIFICATE OF NONATTACHMENT FEDERAL TAX LIEN
-  from: OTHER
-  to: TAX_LIEN_FEDERAL
-  basis: name
-- source_id: ut.summit.recorder_index
-  code: PARTIAL WITHDRAWAL OF FEDERAL TAX LIEN
-  name: PARTIAL WITHDRAWAL OF FEDERAL TAX LIEN
   from: OTHER
   to: TAX_LIEN_FEDERAL
   basis: name
@@ -6590,18 +6554,6 @@ corrections:
   from: OTHER
   to: TAX_LIEN_FEDERAL
   basis: learned
-- source_id: wa.thurston.recorder_index
-  code: PARTIAL WITHDRAWL OF FEDERAL TAX LIEN
-  name: PARTIAL WITHDRAWL OF FEDERAL TAX LIEN
-  from: OTHER
-  to: TAX_LIEN_FEDERAL
-  basis: name
-- source_id: wa.thurston.recorder_index
-  code: WITHDRAWL OF FEDERAL TAX LIEN
-  name: WITHDRAWL OF FEDERAL TAX LIEN
-  from: OTHER
-  to: TAX_LIEN_FEDERAL
-  basis: name
 - source_id: wa.walla_walla.recorder_index
   code: FEDERAL LIEN
   name: FEDERAL LIEN
@@ -6638,30 +6590,6 @@ corrections:
   from: OTHER
   to: TAX_LIEN_FEDERAL
   basis: name
-- source_id: wv.wood.recorder_index
-  code: FEDERAL TAX LIEN WITHDRAWN
-  name: FEDERAL TAX LIEN WITHDRAWN
-  from: OTHER
-  to: TAX_LIEN_FEDERAL
-  basis: name
-- source_id: wy.fremont.recorder_index
-  code: REL FED TAX LIEN **HISTORICAL CODE**
-  name: REL FED TAX LIEN **HISTORICAL CODE**
-  from: OTHER
-  to: TAX_LIEN_FEDERAL
-  basis: name
-- source_id: ne.burt.recorder_index
-  code: STT
-  name: STATE TAX LIEN TERMS
-  from: OTHER
-  to: TAX_LIEN_STATE
-  basis: name
-- source_id: ne.clay.recorder_index
-  code: PRSTL
-  name: PARTIAL RLSE STATE TAX LIEN
-  from: OTHER
-  to: TAX_LIEN_STATE
-  basis: name
 - source_id: ne.hall.recorder_index
   code: STAXNO
   name: STATE TAX LIEN-NOTIC
@@ -6675,20 +6603,8 @@ corrections:
   to: TAX_LIEN_STATE
   basis: learned
 - source_id: ok.canadian.recorder_index
-  code: ESTL
-  name: Expiration Of State Tax Lien
-  from: OTHER
-  to: TAX_LIEN_STATE
-  basis: name
-- source_id: ok.canadian.recorder_index
   code: STR
   name: State Tax Lien Refile
-  from: OTHER
-  to: TAX_LIEN_STATE
-  basis: name
-- source_id: tx.fayette.recorder_index
-  code: PART REL STATE TAX LIEN
-  name: PART REL STATE TAX LIEN
   from: OTHER
   to: TAX_LIEN_STATE
   basis: name
@@ -7046,6 +6962,11 @@ review:
   says: lien
   reason: exact type not stated by the name
 - source_id: mt.lewis_and_clark.recorder_index
+  code: ORDER VACATING JUDGMENT
+  name: ORDER VACATING JUDGMENT
+  says: lien
+  reason: exact type not stated by the name
+- source_id: mt.lewis_and_clark.recorder_index
   code: PARTIAL REL LIEN
   name: PARTIAL REL LIEN
   says: lien
@@ -7073,6 +6994,11 @@ review:
 - source_id: ne.adams.recorder_index
   code: CERTLN
   name: CERTIFICATE LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: ne.antelope.recorder_index
+  code: FEDNON
+  name: FEDERAL TAX LIEN NONATTACHMENT
   says: lien
   reason: exact type not stated by the name
 - source_id: ne.antelope.recorder_index
@@ -7136,6 +7062,11 @@ review:
   says: lien
   reason: exact type not stated by the name
 - source_id: ne.burt.recorder_index
+  code: STT
+  name: STATE TAX LIEN TERMS
+  says: lien
+  reason: exact type not stated by the name
+- source_id: ne.burt.recorder_index
   code: ULR
   name: UTILITY LIEN REL
   says: lien
@@ -7193,6 +7124,11 @@ review:
 - source_id: ne.clay.recorder_index
   code: NOLL
   name: NOTICE OF LIEN LIABILITY
+  says: lien
+  reason: exact type not stated by the name
+- source_id: ne.colfax.recorder_index
+  code: DFTL
+  name: DIS/FED TAX LIEN
   says: lien
   reason: exact type not stated by the name
 - source_id: ne.colfax.recorder_index
@@ -8106,6 +8042,11 @@ review:
   says: lien
   reason: exact type not stated by the name
 - source_id: ok.canadian.recorder_index
+  code: ESTL
+  name: Expiration Of State Tax Lien
+  says: lien
+  reason: exact type not stated by the name
+- source_id: ok.canadian.recorder_index
   code: RNJ
   name: Renewal of Judgement
   says: lien
@@ -8166,6 +8107,11 @@ review:
   says: lien
   reason: exact type not stated by the name
 - source_id: or.benton.recorder_index
+  code: CONSTRUCTION - LIEN WAVIER OF CONSTRUCTION LIEN
+  name: CONSTRUCTION - LIEN WAVIER OF CONSTRUCTION LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: or.benton.recorder_index
   code: LONG TERM CARE NOTICE OF LIEN
   name: LONG TERM CARE NOTICE OF LIEN
   says: lien
@@ -8173,6 +8119,11 @@ review:
 - source_id: or.benton.recorder_index
   code: MORTGAGE-MUNICIPAL LIEN
   name: MORTGAGE-MUNICIPAL LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: or.benton.recorder_index
+  code: US - CERTIFICATE OF NONATTACHMENT OF FEDERAL TAX LIEN
+  name: US - CERTIFICATE OF NONATTACHMENT OF FEDERAL TAX LIEN
   says: lien
   reason: exact type not stated by the name
 - source_id: or.benton.recorder_index
@@ -8188,6 +8139,11 @@ review:
 - source_id: or.benton.recorder_index
   code: US TAX LIEN
   name: US TAX LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: or.harney.recorder_index
+  code: ANNULMENT OF JUDGMENT
+  name: ANNULMENT OF JUDGMENT
   says: lien
   reason: exact type not stated by the name
 - source_id: or.harney.recorder_index
@@ -8746,6 +8702,11 @@ review:
   says: lien
   reason: exact type not stated by the name
 - source_id: or.umatilla.recorder_index
+  code: CLERKS LIEN - OREGON CONST CONTRACTOR BD SAT
+  name: CLERKS LIEN - OREGON CONST CONTRACTOR BD SAT
+  says: lien
+  reason: exact type not stated by the name
+- source_id: or.umatilla.recorder_index
   code: CLERKS LIEN - PERSONAL PROPERTY DUPLICATE
   name: CLERKS LIEN - PERSONAL PROPERTY DUPLICATE
   says: lien
@@ -8818,6 +8779,11 @@ review:
 - source_id: or.umatilla.recorder_index
   code: CLERKS-ST OF OREGON LIEN CERTIFICATE
   name: CLERKS-ST OF OREGON LIEN CERTIFICATE
+  says: lien
+  reason: exact type not stated by the name
+- source_id: or.umatilla.recorder_index
+  code: CONSTRUCTION - LIEN WAVIER OF CONSTRUCTION LIEN
+  name: CONSTRUCTION - LIEN WAVIER OF CONSTRUCTION LIEN
   says: lien
   reason: exact type not stated by the name
 - source_id: or.umatilla.recorder_index
@@ -9081,6 +9047,11 @@ review:
   says: lien
   reason: exact type not stated by the name
 - source_id: tx.fayette.recorder_index
+  code: CC VOID JUDGMENT
+  name: CC VOID JUDGMENT
+  says: lien
+  reason: exact type not stated by the name
+- source_id: tx.fayette.recorder_index
   code: CONSENT OF LIEN
   name: CONSENT OF LIEN
   says: lien
@@ -9276,6 +9247,11 @@ review:
   says: lien
   reason: exact type not stated by the name
 - source_id: tx.fayette.recorder_index
+  code: TRANS & REL JUDGMENT
+  name: TRANS & REL JUDGMENT
+  says: lien
+  reason: exact type not stated by the name
+- source_id: tx.fayette.recorder_index
   code: TRANSFER MECH/MATL LIEN
   name: TRANSFER MECH/MATL LIEN
   says: lien
@@ -9448,6 +9424,11 @@ review:
 - source_id: ut.sevier.recorder_index
   code: ASSESSOR ROLLBACK TAX LIEN
   name: ASSESSOR ROLLBACK TAX LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: ut.sevier.recorder_index
+  code: CERTIFICATE OF NONATTACHMENT FEDERAL TAX LIEN
+  name: CERTIFICATE OF NONATTACHMENT FEDERAL TAX LIEN
   says: lien
   reason: exact type not stated by the name
 - source_id: ut.sevier.recorder_index
@@ -9793,6 +9774,11 @@ review:
 - source_id: wv.grant.recorder_index
   code: WV UNEMPLOYMENT COMP LIEN
   name: WV UNEMPLOYMENT COMP LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: wv.jefferson.recorder_index
+  code: ORDER VACATING JUDGMENT
+  name: ORDER VACATING JUDGMENT
   says: lien
   reason: exact type not stated by the name
 - source_id: wv.jefferson.recorder_index
