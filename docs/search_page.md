@@ -72,8 +72,9 @@ says that it does not know.
   property without their names. In West Virginia, 204 papers. They are told apart by the type the
   county prints (`recorder_platform.support_or_medical_lien`, and two types it misses).
 - **Court cases about support, medical or hospital bills, children (juvenile, custody) and
-  protective orders** are left out of names, tallies and addresses the same way: 226 in
-  Pennsylvania. A malpractice claim is not a medical bill and stays.
+  protective orders** are left out of names, tallies and addresses the same way: 68 in
+  Pennsylvania. A malpractice claim is not a medical bill and stays. Every name's page says that
+  these kinds are held and never shown by name.
 
 It is for recovering debts the business holds or may buy: never for credit, insurance, employment
 or housing decisions (FCRA).
@@ -98,19 +99,21 @@ or housing decisions (FCRA).
   state or a county lists stand in for deeds.
 - Court judgments are held for one county of 92: Hamilton, 55,203 judgments, September 2005 to
   December 2026. Its dockets do not say which are paid.
-- 17,397 listed papers have neither a name nor a parcel number. Some sales carry a date in the
+- 19,132 listed papers have neither a name nor a parcel number. Some sales carry a date in the
   future (to 2091), shown as the state prints it.
 
 **Pennsylvania** (6.3 GB, 1 January 2027)
 
 - 4,891,994 properties in 53 of the 67 counties; 3,386,336 have their street address.
 - Recorded papers are held for 7 counties: Philadelphia most of them, then Chester, Dauphin and
-  Butler, and lists from legal journals for Carbon, Susquehanna and Wayne. 1,433,311 print no
-  parcel number, and 41,970 have neither that nor a name.
+  Butler, and lists from legal journals for Carbon, Susquehanna and Wayne. 1,475,234 print no
+  parcel number, and 41,970 listed papers have neither that nor a name.
 - Court judgments are held for 16 counties (York 186,557, Dauphin 84,879, Cumberland 70,647, and
   others). Tax or code lists are held for all 67.
 - The recorder indexes of Beaver, Cambria, Lackawanna and Lancaster had not finished loading, so
   they are not in the file.
+- Allegheny County lists its values apart from its roll. 848 of those numbers are on no roll: the
+  page gives the value and says that the owner is not known.
 - Seven judgments carry impossible dates (to the year 5022), shown as printed and marked.
 
 **Alaska, Hawaii, Kansas, Maine, North Dakota, South Dakota, Vermont and Wyoming**, one file
@@ -118,6 +121,8 @@ or housing decisions (FCRA).
 
 - 4,249,363 properties in 174 of 312 counties; 1,889,888 of them have no street address.
 - No county's recorded papers or court judgments are held. 157 counties have tax or code lists.
+- 32,772 listed sales have neither a name nor a parcel number, and 33,475 sales and lines on lists
+  give the state and no county, so no county's count has them. The page says both.
 
 **Alabama, Arkansas, D.C., Idaho, Louisiana and Missouri**, one file (4.2 GB, 1 January 2027)
 
