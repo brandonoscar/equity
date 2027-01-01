@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import contextlib
 import json
+import re
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
@@ -197,8 +198,8 @@ def test_switched_on_for_the_first_counties_it_leaves_every_other_index_alone(
     # By hand, any index can still be tried.
     by_hand = refresh.rule_for("pa.chester.recorder_index", refresh.rules(config, trial=True))
     assert by_hand is not None and by_hand.mode == extend.MODE
-    # An empty list means all of them.
-    config = _first(tmp_path, on=True, first={"per_run": 1, "sources": []}, per_run=14)
+    # All of them only when it says so; a list that is missing or empty adds to none.
+    config = _first(tmp_path, on=True, first={"per_run": 1, "sources": "all"}, per_run=14)
     every = refresh.rule_for("pa.chester.recorder_index", refresh.rules(config))
     assert every is not None and every.mode == extend.MODE and refresh.places(config) == 14
     # As it is written by hand: a bare `on`, which YAML reads as true.
@@ -209,9 +210,17 @@ def test_switched_on_for_the_first_counties_it_leaves_every_other_index_alone(
     # Off is off, whatever is listed; and a name it does not cover is a mistake, not a no-op.
     off = refresh.rules(_first(tmp_path, on=False, first=FIRST))
     assert refresh.rule_for("pa.dauphin.recorder_index", off) is None
-    wrong = {"per_run": 1, "sources": ["pa.dauphin.parcels"]}
-    with pytest.raises(ValueError, match=r"pa\.dauphin\.parcels"):
-        refresh.rules(_first(tmp_path, on=True, first=wrong))
+    for wrong in ("pa.dauphin.parcels", "*.recorder_index", "nv.humboldt.recorder_index"):
+        config = _first(tmp_path, on=True, first={"per_run": 1, "sources": [wrong]})
+        with pytest.raises(ValueError, match=re.escape(wrong)):
+            refresh.rules(config)
+
+
+@pytest.mark.parametrize("first", [None, {}, {"per_run": 4}, {"sources": None}, {"sources": []}])
+def test_a_lost_list_switches_nothing_on(tmp_path: Path, first: object) -> None:
+    config = _first(tmp_path, on=True, first=first)
+    assert not any(r.match for r in refresh.rules(config) if r.mode == extend.MODE)
+    assert refresh.places(config) > 0
 
 
 def test_the_first_counties_are_registered_covered_and_read_once_a_week(tmp_path: Path) -> None:

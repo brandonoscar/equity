@@ -126,7 +126,7 @@ class Rule:
 
 def rules(config_dir: Path | None = None, trial: bool = False) -> list[Rule]:
     """The refresh rules, first match first. Those of `extend` count once it is switched on, for
-    its `first` sources alone while it lists any, or with `trial`, for a run by hand."""
+    its `first` sources alone, or with `trial`, for a run by hand."""
     out: list[Rule] = []
     for i, r in enumerate(_load("refresh.yaml", config_dir)["rules"]):
         mode = r.get("mode", "rebuild")
@@ -143,10 +143,9 @@ def rules(config_dir: Path | None = None, trial: bool = False) -> list[Rule]:
     # YAML reads a bare `on` as true, so `on: true` arrives as {True: True}: read for the word "on"
     # alone, the switch did nothing.
     if ext.get("on", ext.get(True)) is True or (trial and ext):
-        first = [] if trial else _first(ext)
         out.append(
             Rule(
-                match=tuple(first or ext["match"]),
+                match=tuple(ext["match"] if trial else _first(ext)),
                 exclude=tuple(ext.get("exclude") or ()),
                 every=timedelta(hours=float(ext["every_hours"])),
                 mode=extend.MODE,
@@ -157,19 +156,29 @@ def rules(config_dir: Path | None = None, trial: bool = False) -> list[Rule]:
     return out
 
 
+ALL = "all"  # extend: `first: {sources: all}` adds days to every index it covers
+
+
 def _first(ext: Mapping[str, Any]) -> list[str]:
-    """The sources `extend` starts with: source ids, no patterns, each one it covers anyway."""
-    out = [str(s) for s in (ext.get("first") or {}).get("sources") or ()]
-    for sid in out:
-        if not any(fnmatch.fnmatchcase(sid, p) for p in ext["match"]):
-            raise ValueError(f"refresh.yaml extend: first names {sid}, which match does not")
+    """The sources `extend` starts with: source ids it covers, or its own patterns for `all`. No
+    list, or an empty one, is no source: a line lost in an edit must not mean every index."""
+    sources = (ext.get("first") or {}).get("sources") or []
+    if sources == ALL:
+        return [str(p) for p in ext["match"]]
+    for sid in (out := [str(s) for s in sources]):
+        covered = any(fnmatch.fnmatchcase(sid, p) for p in ext["match"])
+        if set(sid) & set("*?[") or not covered or sid in (ext.get("exclude") or ()):
+            raise ValueError(f"refresh.yaml extend: first names {sid}: source ids it covers, "
+                             f"or {ALL!r}")  # fmt: skip
     return out
 
 
 def places(config_dir: Path | None = None) -> int:
     """How many finished indexes one run of the refresh workflow adds new days to at most."""
     ext = _load("refresh.yaml", config_dir)[extend.MODE]
-    return int((ext["first"] if _first(ext) else ext)["per_run"])
+    first = ext.get("first") or {}
+    return int(ext["per_run"] if first.get("sources") == ALL
+               else first.get("per_run") or ext["per_run"])  # fmt: skip
 
 
 FIXED = "fixed"  # publisher_updates value: a closed extract the publisher does not add to

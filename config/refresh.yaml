@@ -391,7 +391,8 @@ held:
 # Finished recorder and court indexes, kept up to date by reading only the days since their last
 # read (equity.extend). SWITCHED OFF: nothing here runs until `on` is true, which is the owner's
 # decision, and .github/workflows/refresh.yml asks for this mode. Once on, it holds for the sources
-# under `first` alone; the rest wait until that list is emptied. A rule above wins over this one.
+# under `first` alone; `sources: all` there means every index matched below, and an empty list means
+# none. A rule above wins over this one.
 # To try one source by hand: `python -m equity.refresh --trial pull|start|finish <id>`.
 extend:
   on: false
