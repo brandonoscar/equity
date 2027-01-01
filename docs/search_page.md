@@ -17,8 +17,8 @@ cannot read it through the browser. What was asked is not logged, and pages are 
 ## The search file
 
 It reads any search file. One file holds one state, or several (`--states AR LA AL`), made on this
-machine from the stored source files, so no one needs the 34 GB index. Twenty-nine places are built
-and checked; see below:
+machine from the stored source files, so no one needs the 34 GB index. Thirty-four places are
+built and checked; see below:
 
 ```bash
 uv run python -m equity.search_index --db data/wv.duckdb build --remote --states WV --workers 8
@@ -196,6 +196,68 @@ or housing decisions (FCRA).
   are found by name only.
 - No court cases are held.
 
+**Arizona and Connecticut**, one file (3.6 GB, 1 January 2027)
+
+| | Counties with property | Properties | With a street address | Counties with recorded papers |
+|---|---|---|---|---|
+| Arizona | 15 of 15 | 3,485,099 | 2,977,562 | 0 |
+| Connecticut | 8 of 8 | 1,283,177 | 290,000 | 0 |
+
+- No court judgments are held. 3,761,474 sales the states and counties list stand in for deeds, and
+  610,972 lien filings at Connecticut's Secretary of the State are found by name.
+- Only New Haven County's properties have a street address in Connecticut, and none of Cochise
+  County's do in Arizona: see *Addresses the stored rolls lack*.
+- 131,529 listed papers have neither a name nor a parcel number: 47,283 of them are Pima County's
+  eviction cases, which print neither.
+- The recorder indexes of Cochise, Gila, Graham and Greenlee had not finished loading, so they are
+  not in the file.
+
+**Minnesota** (1.8 GB, 1 January 2027)
+
+- 3,036,501 properties in 75 of the 87 counties; 1,341,122 have their street address. The state's
+  roll is read without one; the Twin Cities' and the counties' own have it.
+- No recorded papers or court judgments are held. 2,844,671 listed sales stand in for deeds, and 25
+  counties have tax or code lists.
+- The recorder index of Mille Lacs had not finished loading, so it is not in the file.
+
+**Maryland and Massachusetts**, one file (4.1 GB, 1 January 2027)
+
+| | Counties with property | Properties | With a street address | Counties with recorded papers |
+|---|---|---|---|---|
+| Maryland | 24 of 24 | 3,746,744 | 1,652,602 | 0 |
+| Massachusetts | 14 of 14 | 2,547,639 | 2,150,333 | 1 (Bristol) |
+
+- No court judgments are held. 9,438,458 listed sales stand in for deeds.
+- Bristol's 23,100 papers print no parcel number the page can use, so they are found by name only.
+- Maryland's state roll has no street address here: see *Addresses the stored rolls lack*.
+- 31,252 listed papers have neither a name nor a parcel number.
+
+## Addresses the stored rolls lack
+
+Some rolls were stored before their configs named the address field, as West Virginia's was. On
+1 January 2027 the ends of the stored files of all 1,126 rolls were read (up to 60 of each), and
+each roll with whole files that hold no address was asked for one count: how many of its rows have a
+street address today. Twenty-three give about 13.6 million that the stored copies lack:
+
+| Roll | Addresses stored | Addresses at the source |
+|---|---|---|
+| North Carolina | 2,293,846 | 5,132,800 |
+| Los Angeles County, California | 0 | 2,304,480 |
+| Maryland | 0 | 2,205,890 |
+| Colorado | 0 | 1,902,025 |
+| Washington | 1,590,586 | 2,823,731 |
+| Nebraska | 0 | 800,067 |
+| Connecticut | 290,111 | 1,069,509 |
+| Wisconsin | 1,754,146 | 2,495,752 |
+| Wayne, Michigan | 0 | 377,909 |
+| 14 more counties | 0 | 413,554 |
+
+The 14: Calcasieu LA, Cochise AZ, Pike PA, St. Clair AL, Leavenworth, Harvey, Ford and Geary KS,
+Louisa, Dinwiddie and Lunenburg VA, Fulton and Schuyler IL, Sumter GA. Where 60 files were read of
+more, the stored count is an estimate. Texas has the same gap and its own change
+(brandonoscar/equity#535). Filling them in means reading the rolls again and replacing stored rows,
+which is the owner's decision. Until then those properties are found by owner or parcel number.
+
 ## Checked
 
 4 processors, one question at a time. Middle, and 19 of 20 within:
@@ -208,6 +270,15 @@ or housing decisions (FCRA).
 | Parcel number | 0.3 s, 0.3 s | 1.1 s, 1.4 s | 1.2 s, 1.5 s | 0.8 s, 0.9 s | 1.5 s, 1.8 s | 2.0 s, 2.6 s | 0.5 s, 0.6 s | 0.5 s, 0.5 s | 0.3 s, 0.3 s |
 | Property page | 0.2 s, 0.8 s | 0.3 s, 0.7 s | 1.1 s, 2.3 s | 0.4 s, 0.6 s | 0.5 s, 1.0 s | 0.5 s, 1.2 s | 0.3 s, 0.5 s | 0.2 s, 0.6 s | 0.2 s, 0.3 s |
 | Name page | 0.5 s, 1.3 s | 0.6 s, 1.4 s | 0.5 s, 1.5 s | 0.5 s, 1.0 s | 0.6 s, 1.3 s | 0.7 s, 1.7 s | 0.3 s, 0.4 s | 0.2 s, 0.7 s | 0.2 s, 0.3 s |
+
+| Question | AZ CT | Minnesota | MD MA |
+|---|---|---|---|
+| Properties | 4,768,276 | 3,036,501 | 6,294,383 |
+| Name | 1.8 s, 3.0 s | 0.9 s, 1.6 s | 1.3 s, 2.5 s |
+| Address | 1.5 s, 2.5 s | 0.6 s, 0.9 s | 1.5 s, 2.5 s |
+| Parcel number | 1.1 s, 1.4 s | 0.7 s, 0.7 s | 1.6 s, 1.9 s |
+| Property page | 0.7 s, 1.2 s | 0.3 s, 0.6 s | 1.1 s, 1.5 s |
+| Name page | 0.4 s, 0.9 s | 0.3 s, 0.6 s | 0.7 s, 1.4 s |
 
 Most of a name search is the index's own name scoring (`equity.search.rank`). Slower than that: a
 post office box in wide use (2 seconds in West Virginia, up to 10 in the larger files), the page of
@@ -229,9 +300,12 @@ minute.
 | OK IA KY | 200 | 200 | 430 |
 | NM MT DE | 200 | 200 | none held |
 | Mississippi | 200 | 200 | none held |
+| AZ CT | 200 | 200 | none held |
+| Minnesota | 200 | 200 | none held |
+| MD MA | 200 | 200 | none held |
 
-- **Values alone**: 3,000 more properties in each of the last seven files, all the source's own.
-- **Nothing left out**: in the last four files the page's own totals are every property, paper, sale
+- **Values alone**: 3,000 more properties in each of the last ten files, all the source's own.
+- **Nothing left out**: in the last seven files the page's own totals are every property, paper, sale
   and judgment in storage, but for 10,536 redemptions on Linn County, Iowa's tax-sale list, which
   are on their property's page and not in the totals.
 - **Against West Virginia's own roll, live**: 150 properties. Owner, value and year the same on all.
@@ -239,3 +313,5 @@ minute.
   Virginia, 240 in Indiana, 200 in Pennsylvania and 180 in each of the others. All found their own
   record but three: a street name with no house number, a house number with a one-letter street, and
   a four-digit parcel number, which is read as a name.
+- **Mail in Canada**: 25 owners' addresses typed with their province, all found. About 9,700 addresses in
+  the Arizona and Connecticut file are in Canada.
