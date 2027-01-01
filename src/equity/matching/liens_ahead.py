@@ -7,7 +7,8 @@ derived_fact. For a claim and each parcel an auto match links it to:
 
   liens ahead     every open claim of the run auto-matched to the same parcel (is_claim, no
                   release found, kind not restricted), and every open mortgage on the parcel's
-                  own lot (mortgage_status 'open'; a condominium unit's mortgage on its billing
+                  own lot (mortgage_status 'open'; not a company's loan on lots it only
+                  leases, other_interest; a condominium unit's mortgage on its billing
                   lot is left out: the run does not keep which unit is the debtor's), dated on
                   or before the claim. A claim's date is claims.claim_on: a recorded lien's
                   recording date, a court judgment's entry date. The same day counts as ahead,
@@ -275,7 +276,9 @@ def build(
     cols = {r[0] for r in con.execute("DESCRIBE debtor_summary").fetchall()}
     checked = "SELECT NULL::VARCHAR AS debtor_party_id, NULL::BOOLEAN AS checked"
     if "mortgages_checked" in cols:
-        checked = "SELECT debtor_party_id, mortgages_checked AS checked FROM debtor_summary"
+        # a company's loan that may be the lot owner's own: ahead or not can't be told
+        sure = " AND other_interest_unclear = 0" if "other_interest_unclear" in cols else ""
+        checked = f"SELECT debtor_party_id, mortgages_checked{sure} AS checked FROM debtor_summary"  # noqa: S608
     claim_cols = {r[0] for r in con.execute("DESCRIBE claims").fetchall()}
     source = "c.source_id" if "source_id" in claim_cols else "NULL::VARCHAR"
     _attrs, restricted = kind_attributes()
@@ -290,6 +293,8 @@ def build(
         con.executemany("INSERT INTO la_assigned VALUES (?)", [[u] for u in sorted(assigned)])
     have = {r[0] for r in con.execute("DESCRIBE mortgage_status").fetchall()}
     new = "SELECT * FROM mortgage_status" if "debt_uid" in have else OLD_MORTGAGES
+    if "other_interest" in have:  # not loans to a company on lots it only leases
+        new = f"SELECT * FROM ({new}) WHERE other_interest IS DISTINCT FROM 'not_owner'"  # noqa: S608
     con.execute(f"CREATE OR REPLACE TEMP VIEW la_mortgage AS {new}")
     con.execute(PAIR_SQL.format(source=source))
     _claim_debts(con)

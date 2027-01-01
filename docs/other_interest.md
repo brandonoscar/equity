@@ -28,7 +28,9 @@ as naming the borrower. A loan with a borrower whose name isn't loaded stays cou
 `compact` and `pull` write the table `other_interest_lots`. `parcel_equity.other_interest_loans`
 counts the open ones, and the title report names each under its gaps. The leads, the ranked
 judgments, the court judgments and the claim package's transfers treat them the same way: left out
-where the owner is someone else, and an unknown amount where the owner can't be told. What the lease or easement does to the
+where the owner is someone else, and an unknown amount where the owner can't be told. So does the
+weekly matcher (`mortgage_status.other_interest`, `debtor_summary.other_interest_loans`), which also
+reads the tax roll's owners and places no such loan ahead of a claim. What the lease or easement does to the
 lot's value is not in the records.
 
 ## Checked
@@ -54,4 +56,3 @@ once per lot on each of them. One loan on 14 lots read as 14 loans. It now count
 - A paper that says "other interest" is read by its borrower's name, not its text: the loan papers
   themselves are not read.
 - A stack as of a past date uses today's list, which reads deeds recorded since.
-- The weekly matcher's own equity figure (`equity.matching.equity`) does not use the rule yet.

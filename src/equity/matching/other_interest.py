@@ -40,7 +40,8 @@ counts them. What the lease or easement itself does to the lot's value is not in
 
 from __future__ import annotations
 
-from collections.abc import Callable
+import re
+from collections.abc import Callable, Mapping
 
 import duckdb
 
@@ -178,12 +179,16 @@ WHERE NOT s.own ORDER BY s.parcel_uid, s.source_id, s.instrument_uid
 TEMPS = ("loan", "lot", "at", "doc", "party", "borrower", "name", "named", "holder", "seen")
 
 
-def build(con: duckdb.DuckDBPyConnection, log: Callable[[str], None] = lambda _m: None) -> int:
-    """Write other_interest_lots again from the whole index. Returns its rows."""
+def build(con: duckdb.DuckDBPyConnection, log: Callable[[str], None] = lambda _m: None,
+          tables: Mapping[str, str] | None = None) -> int:  # fmt: skip
+    """Write other_interest_lots again from the whole index. Returns its rows. `tables`: other
+    names for the index tables it reads (equity.matching.equity has the lake's)."""
+    sql = re.sub(r"\b(FROM|JOIN) (instrument(?:s|_parcels|_parties)|names|owners)\b",
+                 lambda m: f"{m[1]} {(tables or {}).get(m[2], m[2])}", SQL)  # fmt: skip
     con.execute("BEGIN TRANSACTION")
     try:
-        for sql in SQL.split(";\n"):
-            con.execute(sql)
+        for part in sql.split(";\n"):
+            con.execute(part)
         for t in TEMPS:
             con.execute(f"DROP TABLE oi_{t}")
         con.execute("COMMIT")
