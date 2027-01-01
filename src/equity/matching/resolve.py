@@ -1216,9 +1216,14 @@ ROLL_GENERIC = (*STOP, "TRUST", "TRUSTS", "TRUSTEES", "TTEES", "TRS", "REVOCABLE
 #          one such word (a company's, or a person's with an initial), the owner shares it, and
 #          an initial on one side is the first letter of a word on the other, or both are a
 #          surname and initials and an initial is the same ("TESTOWNER A M" / "TESTOWNER A")
-#   false  no owner name does, or a person owner's JR / SR differs from the debtor's
+#   false  every owner name is told apart from the debtor's: it shares too few words, a person
+#          owner's JR / SR differs, or it is a company's name with no word to compare against a
+#          person's name of two words or more (or the reverse). A surname one letter off is told
+#          apart too: without a list of given names, a sibling one letter off (FRANCIS /
+#          FRANCES) could not be.
 #   NULL   the owner-of: stand-in, a debtor with no word to compare, a bare surname (no
-#          initial) the owner shares, or a parcel with no owner names
+#          initial) the owner shares, a parcel with no owner names, or an owner name that
+#          can't be told apart and none that matches
 # Words are of two letters or more and not ROLL_GENERIC (THE, TRUST, ESTATE, LLC, ...).
 # false makes the match review, not auto: the property has likely changed hands since the
 # list was made, and a tax debt can still sit on it.
@@ -1261,10 +1266,16 @@ WHERE o.parcel_uid IN (SELECT parcel_uid FROM onroll_lot)
       AND x.name_variant = 'joint'));
 UPDATE matches SET debtor_on_roll = r.on_roll
 FROM (
-    SELECT debtor_party_id, instrument_uid, parcel_uid, bool_or(v) AS on_roll
+    SELECT debtor_party_id, instrument_uid, parcel_uid,
+           -- an owner name that can't be told apart leaves it undecided, not false
+           CASE WHEN bool_or(v) THEN true WHEN bool_or(v IS NULL) THEN NULL ELSE false END
+               AS on_roll
     FROM (
         SELECT d.debtor_party_id, d.instrument_uid, d.parcel_uid,
-               CASE WHEN len(d.w) = 0 OR len(o.w) = 0 THEN NULL
+               CASE WHEN len(d.w) = 0 OR len(o.w) = 0 THEN
+                        -- a person's name (two words or more) is not a company's with none
+                        CASE WHEN o.org AND NOT d.org AND len(d.w) >= 2 THEN false
+                             WHEN d.org AND NOT o.org AND len(o.w) >= 2 THEN false END
                     WHEN NOT d.org AND NOT o.org AND suffix_conflict(d.sfx, o.sfx) THEN false
                     WHEN len(list_intersect(d.w, o.w)) >= 2 THEN true
                     WHEN len(list_intersect(d.w, o.w)) = 0 THEN false

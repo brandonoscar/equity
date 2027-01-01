@@ -3017,7 +3017,11 @@ def test_a_debt_on_a_parcel_whose_owner_now_is_someone_else_is_only_review(
         "t5": (None, None, "p5"),  # names no debtor: the owner-of: stand-in, as before
         "t6": ("d6", "TESTOWNER A M & TESTOWNER M", "p6"),  # the same couple, by initials
         "t7": ("d7", "TESTOWNER K", "p7"),  # another initial: not on the roll
+        "t8": ("d8", "TESTOWNER INDIA", "p8"),  # surname one letter off: told apart, review
+        "t9": ("d9", "TESTOWNER JULIET", "p9"),  # a company of initials owns it now: not
     }
+    orgs = {"TESTCO DELTA LLC": "TESTCO DELTA", "TESTCO DELTA, LLC": "TESTCO DELTA",
+            "T & K INVESTMENT LLC": "T & K INVESTMENT"}  # fmt: skip
     _write(d / "instrument" / "0.parquet", [
         {"instrument_uid": i, "source_id": "zz.liens", "doc_type": "TAX_LIEN_STATE",
          "recorded_on": "2022-01-01", "principal_amount": 100.0} for i in debts])  # fmt: skip
@@ -3026,8 +3030,8 @@ def test_a_debt_on_a_parcel_whose_owner_now_is_someone_else_is_only_review(
         [{"instrument_uid": i, "parcel_uid": p} for i, (_, _, p) in debts.items()],
     )
     _write(d / "party" / "0.parquet", [
-        {"party_id": k, "raw_name": n, "party_kind": "org" if "LLC" in n else "person",
-         "org_name_norm": "TESTCO DELTA" if "LLC" in n else None, "address_id": None}
+        {"party_id": k, "raw_name": n, "party_kind": "org" if n in orgs else "person",
+         "org_name_norm": orgs.get(n), "address_id": None}
         for k, n, _ in debts.values() if k])  # fmt: skip
     _write(d / "instrument_party" / "0.parquet", [
         {"instrument_uid": i, "party_id": k, "role": "debtor"}
@@ -3035,17 +3039,18 @@ def test_a_debt_on_a_parcel_whose_owner_now_is_someone_else_is_only_review(
     owners = [("o1", "ALPHA TESTOWNER", "p1"), ("o2", "TESTBUYER CHARLIE", "p2"),
               ("o3a", "TESTOWNER FOXTROT", "p3"), ("o3b", "TESTCO DELTA, LLC", "p3"),
               ("o4", "TESTOWNER GOLF", "p4"), ("o5", "TESTOWNER HOTEL", "p5"),
-              ("o6", "TESTOWNER A M & TESTOWNER M", "p6"), ("o7", "TESTOWNER J", "p7")]  # fmt: skip
+              ("o6", "TESTOWNER A M & TESTOWNER M", "p6"), ("o7", "TESTOWNER J", "p7"),
+              ("o8", "TESTOWNNER INDIA", "p8"), ("o9", "T & K INVESTMENT LLC", "p9")]  # fmt: skip
     _write(o / "party" / "0.parquet", [
-        {"party_id": k, "raw_name": n, "party_kind": "org" if "LLC" in n else "person",
-         "org_name_norm": "TESTCO DELTA" if "LLC" in n else None, "address_id": None}
+        {"party_id": k, "raw_name": n, "party_kind": "org" if n in orgs else "person",
+         "org_name_norm": orgs.get(n), "address_id": None}
         for k, n, _ in owners])  # fmt: skip
     _write(
         o / "owner_snapshot" / "0.parquet", [{"parcel_uid": p, "party_id": k} for k, _, p in owners]
     )
     _write(
         o / "parcel" / "0.parquet",
-        [{"parcel_uid": f"p{n}", "situs_address_id": None} for n in range(1, 8)],
+        [{"parcel_uid": f"p{n}", "situs_address_id": None} for n in range(1, 10)],
     )
     out = tmp_path / "out"
     run(lk, out, ["zz.liens"], ["zz.parcels"], parcel_on_lien=True)
@@ -3060,6 +3065,8 @@ def test_a_debt_on_a_parcel_whose_owner_now_is_someone_else_is_only_review(
         "t5": ("lien_names_parcel", "auto", None),
         "t6": ("lien_names_parcel", "auto", True),
         "t7": ("lien_names_parcel", "review", False),
+        "t8": ("lien_names_parcel", "review", False),
+        "t9": ("lien_names_parcel", "review", False),
     }
 
 
