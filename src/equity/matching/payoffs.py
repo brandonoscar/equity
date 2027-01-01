@@ -9,6 +9,19 @@ unreleased debt of a configured state (by its source's prefix, 'fl.') unless
   - its source states a release of some claim on or before this debt's date (the coverage rule
     equity.matching.lien_status uses for judgments): payoffs were loaded, this one has none.
 
+In a court whose platform prints the case's own closed flag and writes the dispositions its
+config leaves unmapped (equity.matching.claim_events.closed_case_sources: CountySuite), an
+unreleased judgment that has not ended reads
+
+  - "court disposition not read" (equity.debt_status.DISPOSITION_NOT_READ) when the court printed
+    a disposition the config does not map (Settled, Discontinued, Released, an undated
+    Satisfied): its own record says something happened to it; or else
+  - "case closed, payoff not stated" (equity.debt_status.CASE_CLOSED) when the court marks its
+    case closed and printed no disposition.
+
+These words replace "payoffs not checked": the record says more than that nobody looked. Neither
+is "unpaid", and neither is "no release found".
+
 payoffs is NULL otherwise. Nothing is dropped and no amount changes. A debt with no date is
 labelled unless its source is an owed list.
 """
@@ -20,10 +33,13 @@ from typing import Any
 
 import duckdb
 
+from equity import debt_status
 from equity.config import _load
 
 CONFIG = "payoffs.yaml"
 NOT_CHECKED = "payoffs not checked"
+DISPOSITION_NOT_READ = debt_status.DISPOSITION_NOT_READ
+CASE_CLOSED = debt_status.CASE_CLOSED
 
 
 def states(config_dir: Path | None = None) -> dict[str, dict[str, str]]:
@@ -34,7 +50,8 @@ def states(config_dir: Path | None = None) -> dict[str, dict[str, str]]:
 
 def label(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str],
           config_dir: Path | None = None) -> None:  # fmt: skip
-    """Fill claims.payoffs (a column of the run's claims table) for the configured states."""
+    """Fill claims.payoffs (a column of the run's claims table) for the configured states, then
+    the court endings not read (module docstring; last, so they win)."""
     from equity.matching import claim_events
 
     for state, owed in sorted(states(config_dir).items()):
@@ -63,6 +80,31 @@ def label(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str],
             {"words": NOT_CHECKED, "mine": mine},
         )
         con.execute("DROP TABLE po_ce; DROP TABLE po_first")
+    unread(con, lake, sources)
+
+
+def unread(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> None:
+    """claims.payoffs of the court endings not read (module docstring), for the sources of the
+    run that claim_events reads them for."""
+    from equity.matching import claim_events
+
+    mine = sorted(set(sources) & claim_events.closed_case_sources())
+    if not mine:
+        return
+    claim_events.build(con, lake, mine, "po_cd")
+    claim_events.endings(con, "po_cd")
+    con.execute(
+        """
+        UPDATE claims SET payoffs = CASE WHEN e.unread_dispositions > 0 THEN $unread
+                                         ELSE $closed END
+        FROM po_cd_ending e
+        WHERE claims.claim_uid = e.uid AND list_contains($mine, claims.source_id)
+          AND NOT claims.released AND NOT coalesce(e.ended, false)
+          AND (e.unread_dispositions > 0 OR coalesce(e.case_closed, false))
+        """,
+        {"unread": DISPOSITION_NOT_READ, "closed": CASE_CLOSED, "mine": mine},
+    )
+    con.execute("DROP TABLE po_cd; DROP TABLE po_cd_ending")
 
 
 def summary(con: duckdb.DuckDBPyConnection) -> dict[str, int]:

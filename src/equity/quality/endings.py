@@ -164,9 +164,14 @@ def reading(m: SourceEndings | None, status: str, entered_on: dt.date | None = N
                                        case_closed)  # fmt: skip
 
 
+# claim_events ended_by -> the status word it is shown as (equity.debt_status.STATUSES): a
+# vacated, stricken or opened judgment reads 'vacated', never 'paid'.
+ENDED_STATUS = {"satisfied": "paid", "vacated": "vacated", "released": "released",
+                "dismissed": "dismissed", "written_off": "written_off"}  # fmt: skip
+
 READINGS_SQL = """
 WITH j AS ({judgments})
-SELECT j.uid, any_value(j.y), bool_or(coalesce(e.ended, false)),
+SELECT j.uid, any_value(j.y), any_value(e.ended_by) FILTER (WHERE e.ended),
        bool_or(coalesce(e.partial_payments, 0) > 0),
        bool_or(coalesce(e.unread_dispositions, 0) > 0 AND NOT coalesce(e.ended, false)),
        bool_or(coalesce(e.case_closed, false) AND NOT coalesce(e.ended, false))
@@ -190,9 +195,19 @@ def readings(lake: Path, source: str, as_of: dt.date | None = None,
     claim_events.endings(con)
     rows = con.execute(READINGS_SQL.format(judgments=sql)).fetchall()
     con.close()
-    return {str(uid): reading(m, "paid" if ended else "open", on, bool(partly), as_of,
-                              bool(unread), bool(closed))
-            for uid, on, ended, partly, unread, closed in rows}  # fmt: skip
+    return {str(uid): reading(m, _status(by), on, bool(partly), as_of, bool(unread),
+                              bool(closed))
+            for uid, on, by, partly, unread, closed in rows}  # fmt: skip
+
+
+def _status(ended_by: str | None) -> str:
+    """The status an ending is shown as: 'open' when none. An ending reason with no status word
+    here is a bug, not a guess."""
+    if ended_by is None:
+        return "open"
+    if ended_by not in ENDED_STATUS:
+        raise ValueError(f"no status for ending {ended_by!r}")
+    return ENDED_STATUS[ended_by]
 
 
 def _files(lake: Path, source: str, table: str) -> list[str]:

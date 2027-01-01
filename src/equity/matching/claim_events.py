@@ -100,7 +100,8 @@ FILING_COLS = {"row_id": V, "source_id": V, "judgment_uid": V, "venue": V, "fili
                "filed_on": "DATE", "instrument_uid": V}  # fmt: skip
 CLOCK_COLS = {"row_id": V, "source_id": V, "judgment_uid": V, "event": V, "event_date": "DATE"}
 REF_COLS = {"row_id": V, "source_id": V, "from_uid": V, "to_uid": V, "ref_type": V}
-ISSUE_COLS = {"row_id": V, "source_id": V, "issue_code": V, "detail": V}
+ISSUE_COLS = {"row_id": V, "source_id": V, "issue_code": V, "detail": V,
+              "superseded_at": "TIMESTAMP"}  # fmt: skip
 # The data_issue an adapter writes for a judgment disposition its config does not map
 # (equity.adapters.countysuite): detail carries judgment_uid and the printed disposition.
 DISPOSITION_ISSUE = "judgment_disposition_unmapped"
@@ -366,7 +367,8 @@ def build(
                    'docket', NULL::DATE, 'data_issue', NULL, NULL, i.source_id,
                    'data_issue:' || i.row_id,
                    nullif(trim(json_extract_string(i.detail, 'disposition')), '')
-            FROM {p}issue i WHERE i.issue_code = {_lit(DISPOSITION_ISSUE)}
+            FROM {p}issue i
+            WHERE i.issue_code = {_lit(DISPOSITION_ISSUE)} AND i.superseded_at IS NULL
             UNION ALL
             SELECT j.judgment_uid, NULL, 'case_closed', 'docket', NULL::DATE, 'court_case',
                    NULL, NULL, c.source_id, 'court_case:' || c.row_id, c.status
