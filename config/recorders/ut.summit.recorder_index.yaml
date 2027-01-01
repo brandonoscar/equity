@@ -155,7 +155,7 @@ codes:
   "PARTIAL ASSIGNMENT": {name: "PARTIAL ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
   "PARTIAL CANCELLATION": {name: "PARTIAL CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
   "PARTIAL REASSIGNMENT OF ASSIGN": {name: "PARTIAL REASSIGNMENT OF ASSIGN", doc_type: OTHER, grantors: other, grantees: other}
-  "PARTIAL RECONVEYENCE": {name: "PARTIAL RECONVEYENCE", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL RECONVEYENCE": {name: "PARTIAL RECONVEYENCE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "PARTIAL RELEASE OF FEDERAL TAX LIEN": {name: "PARTIAL RELEASE OF FEDERAL TAX LIEN", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor, creditor_side: us_government}
   "PARTIAL RELEASE": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "PARTIAL REVOCATION OF FEDERAL TAX LIEN": {name: "PARTIAL REVOCATION OF FEDERAL TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
@@ -185,7 +185,7 @@ codes:
   "QUIT CLAIM DEED": {name: "QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "RATIFICATION": {name: "RATIFICATION", doc_type: OTHER, grantors: other, grantees: other}
   "REASSIGNMENT": {name: "REASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "RECONVEYENCE": {name: "RECONVEYENCE", doc_type: OTHER, grantors: other, grantees: other}
+  "RECONVEYENCE": {name: "RECONVEYENCE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RECORDER'S NOTE": {name: "RECORDER'S NOTE", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE AND REASSIGNMENT": {name: "RELEASE AND REASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE OF FEDERAL TAX LIEN": {name: "RELEASE OF FEDERAL TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
@@ -216,7 +216,7 @@ codes:
   "STIPULATION": {name: "STIPULATION", doc_type: OTHER, grantors: other, grantees: other}
   "SUBORDINATION AGREEMENT": {name: "SUBORDINATION AGREEMENT", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
   "SUBSTITUTION AND ASSIGNEMENT": {name: "SUBSTITUTION AND ASSIGNEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "SUBSTITUTION OF TRUSTEE AND DEED OF RECONVEYENCE": {name: "SUBSTITUTION OF TRUSTEE AND DEED OF RECONVEYENCE", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBSTITUTION OF TRUSTEE AND DEED OF RECONVEYENCE": {name: "SUBSTITUTION OF TRUSTEE AND DEED OF RECONVEYENCE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "SUBSTITUTION OF TRUSTEE": {name: "SUBSTITUTION OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
   "SUPPLEMENT": {name: "SUPPLEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SURVEY": {name: "SURVEY", doc_type: OTHER, grantors: other, grantees: other}

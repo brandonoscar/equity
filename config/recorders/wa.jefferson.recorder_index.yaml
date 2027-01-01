@@ -105,8 +105,8 @@ codes:
   "PURCHASER AGR/ASN": {name: "PURCHASER AGR/ASN", doc_type: OTHER, grantors: other, grantees: other}
   "QUIT CLAIM DEED": {name: "QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "REAL ESTATE CONTRACT": {name: "REAL ESTATE CONTRACT", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
-  "RECONVEYANCE - FULL": {name: "RECONVEYANCE - FULL", doc_type: OTHER, grantors: other, grantees: other}
-  "RECONVEYANCE - PARTIAL": {name: "RECONVEYANCE - PARTIAL", doc_type: OTHER, grantors: other, grantees: other}
+  "RECONVEYANCE - FULL": {name: "RECONVEYANCE - FULL", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RECONVEYANCE - PARTIAL": {name: "RECONVEYANCE - PARTIAL", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "RELEASE - LIEN PARTIAL": {name: "RELEASE - LIEN PARTIAL", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE LIEN - FEDERAL": {name: "RELEASE LIEN - FEDERAL", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE LIEN": {name: "RELEASE LIEN", doc_type: OTHER, grantors: other, grantees: other}

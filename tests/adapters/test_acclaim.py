@@ -552,6 +552,19 @@ def test_pickens_reads_a_day_the_site_cannot_search_by_type() -> None:
     assert body["total"] == 4 and "unread_types" not in body
 
 
+def test_a_day_read_by_type_counts_the_rows_that_slipped_in_every_search(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Two searches of one day; between the pages of the first, one row moved."""
+    a = _adapter("sc.pickens.recorder_index", page_size=2)
+    grids = iter([(3, [{"item_id": 1}, {"item_id": 2}]), (3, [{"item_id": 2}]),
+                  (1, [{"item_id": 4}])])  # fmt: skip
+    monkeypatch.setattr(a, "_grid", lambda _page, _size: next(grids))
+    day = date(2026, 12, 1)
+    assert [a._grid_rows(day)[0], a._grid_rows(day)[0]] == [3, 1]
+    assert a._slipped == 1  # the second search does not forget it
+
+
 def test_a_day_whose_deeds_the_site_cannot_search_stays_refused() -> None:
     cfg = _cfg("sc.pickens.recorder_index")
     t = BadRecord(cfg, _pickens_rows(cfg), {"DEED"})
@@ -665,6 +678,23 @@ def test_health(sid: str) -> None:
     assert cfg.health_day == _day(sid)
     report = _adapter(sid, FakeAcclaim(cfg, rows[:3])).health()
     assert not report.ok
+
+
+def test_an_entry_listed_twice_is_no_missing_row_but_a_moved_page_is() -> None:
+    sid = "sc.horry.recorder_index"
+    cfg = _cfg(sid)
+    one, two, three = (
+        _raw(cfg, item_id=i, book="D", page=str(i), doc_type="DEED",
+             party1=f"TESTOWNER {i}", party2="TESTOWNER Z")
+        for i in (1, 2, 3)
+    )  # fmt: skip
+    listed = json.loads(_adapter(sid, FakeAcclaim(cfg, [one, one, two]), page_size=3)
+                        .fetch(FetchRequest({"day": "2026-12-01"})).content)  # fmt: skip
+    assert (listed["total"], listed["missing"], listed["repeated"]) == (3, 0, 1)
+    # the second page starts with the first page's last entry: one row slipped between them
+    moved = json.loads(_adapter(sid, FakeAcclaim(cfg, [one, two, two, three]), page_size=2)
+                       .fetch(FetchRequest({"day": "2026-12-01"})).content)  # fmt: skip
+    assert (moved["total"], moved["missing"], moved.get("repeated")) == (4, 1, None)
 
 
 @pytest.mark.parametrize("sid", sorted(COUNTIES))
