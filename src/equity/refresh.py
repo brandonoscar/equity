@@ -63,7 +63,7 @@ from typing import Any
 
 import duckdb
 
-from equity import change_gate, extend, poll_index, tax_balances
+from equity import change_gate, extend, poll_index, site_lease, tax_balances
 from equity.config import _load
 from equity.lake_sync import (
     ADDS,
@@ -221,12 +221,29 @@ def last_refresh(src: Path) -> datetime | None:
 
 def failed_try(src: Path) -> dict[str, Any] | None:
     """The record of tries since the last good build. An unreadable one counts as none: it only
-    sets when to try again, and must not stop the other sources."""
+    sets when to try again, and must not stop the other sources. One that only says when the
+    site was busy (record_busy) is no failed try."""
     try:
         rec: dict[str, Any] = json.loads((src / FAILED).read_text())
     except (FileNotFoundError, ValueError):
         return None
-    return rec
+    return rec if rec.get("tries") else None
+
+
+def record_busy(src: Path, now: datetime) -> None:
+    """Another loader was reading the site: nothing failed, but the sources that did not have
+    their turn yet go first in the next run (due)."""
+    if not src.is_dir():  # a feed that was never polled: it has no record to keep
+        return
+    at = now.astimezone(UTC).isoformat(timespec="seconds")
+    write_whole(src / FAILED, json.dumps({**(failed_try(src) or {}), "busy_at": at}))
+
+
+def _busy_at(src: Path) -> datetime | None:
+    try:
+        return datetime.fromisoformat(json.loads((src / FAILED).read_text())["busy_at"])
+    except (FileNotFoundError, ValueError, KeyError):
+        return None
 
 
 def record_failure(
@@ -374,6 +391,7 @@ def due(
                 if now < retry_at(rec, rule):
                     continue
                 last = max(last or floor, datetime.fromisoformat(rec["at"]))
+            last = max(last or floor, _busy_at(src) or floor)
             found.append((last or floor, sid))
     return [sid for _, sid in sorted(found)]
 
@@ -529,6 +547,9 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
     if (src / START_FAILED).exists():
         record_failure(src, now, "not started", (src / START_FAILED).read_text().strip())
         return None
+    note = site_lease.busy_note(lake, source_id)
+    busy = note.exists()
+    note.unlink(missing_ok=True)  # it says how this run went, not the next one on this machine
     reread: dict[str, Any] | None = None
     settled: extend.Settled | None = None
     if (
@@ -536,7 +557,11 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
         and (settled := extend.settle(src, extend.today_in(source_id, now))) is not None
     ):
         if settled.refused is not None:
-            if settled.began:  # else it had no turn, and has the first one in the next run
+            # Another loader has the site: days that were not read say nothing about it. Days that
+            # were read and have no document do.
+            if busy and settled.refused[0] == "build not finished":
+                record_busy(src, now)
+            elif settled.began:  # else it had no turn, and has the first one in the next run
                 record_failure(src, now, *settled.refused, settled.tried, settled.room)
             (src / BEFORE).unlink(missing_ok=True)  # the source is as it was: nothing to compare
             return None
@@ -547,6 +572,9 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
             and not (src / UNACCEPTED).exists() and not idle.exists()):  # fmt: skip
         return None  # `finish` run a second time: what it found the first time stands
     if not counts_path.exists():
+        if busy:
+            record_busy(src, now)  # due again in the next run, after those that had no turn
+            return None
         if (src / UNACCEPTED).exists():
             done = len(list((src / "_parts").glob("*.json")))
             planned = len(json.loads((src / "_plan.json").read_text()))
@@ -894,7 +922,7 @@ def main(argv: list[str] | None = None) -> int:
         pull(store, args.lake, [s for s in args.source_ids if s not in extended])
         pull_tails(store, args.lake, sorted(extended), rule_list)
         return 0
-    refreshed = 0
+    refreshed = busy = 0
     tail = StoredTail(Store(base_url=os.environ.get("SUPABASE_STORAGE_URL", DEFAULT_URL),
                             key=os.environ.get("SUPABASE_SECRET_KEY") or None))  # fmt: skip
     for sid in args.source_ids:
@@ -915,10 +943,16 @@ def main(argv: list[str] | None = None) -> int:
                     pull_tails(tail.store, args.lake, [sid], rule_list)
                 print(f"{sid}: {start(sid, args.lake, now, rule, tail)}")
             else:
+                met = site_lease.busy_note(args.lake, sid).exists() and not failed.exists()
                 rec = finish(sid, args.lake, now, rule)
                 refreshed += rec is not None
                 why = failed_try(args.lake / sid) if rec is None else None
-                if why:
+                counted = why is not None and why["at"] == now.astimezone(UTC).isoformat(
+                    timespec="seconds")  # fmt: skip
+                if rec is None and met and not counted:
+                    busy += 1
+                    print(f"{sid}: another loader is reading its site, left for the next run")
+                elif why:
                     print(f"::warning::{sid}: refresh not accepted, last good build kept: "
                           f"{why['reason']}: {why['detail']} (try {why['tries']})")  # fmt: skip
                 else:
@@ -930,7 +964,7 @@ def main(argv: list[str] | None = None) -> int:
                 record_failure(failed.parent, now, "not recorded", str(exc))
             print(f"::warning::{sid}: {args.cmd} failed: {exc}")
     # Skipping one source is fine; a run that refreshed none of them must show as failed.
-    return 1 if args.cmd == "finish" and not refreshed else 0
+    return 1 if args.cmd == "finish" and not refreshed and not busy else 0
 
 
 if __name__ == "__main__":
