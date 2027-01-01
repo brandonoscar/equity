@@ -1,0 +1,61 @@
+name: judgment-index
+
+# Keeps court judgments in the shared search index current without rebuilding it
+# (equity.index_additions): reads the judgment sources that are new or changed from storage and
+# publishes them as an addition beside the export. Three runs a week, each reading at most
+# 200,000 files and 6 GB; a run goes on with what the one before left, and a source that has not
+# changed is not read again.
+#
+# OFF until the owner sets the repository variable INDEX_ADDITIONS to "on": reading storage is
+# billed (about 5 GB, $0.44, when every source changed) and publishing changes what everyone
+# pulls. By hand it only prints the plan unless `publish` is ticked. To take the last addition
+# back: `python -m equity.index_additions undo`.
+# Needs the secret SUPABASE_SECRET_KEY. The log holds source names and counts only.
+
+on:
+  schedule:
+    - cron: "23 2 * * 2,4,6"   # Tuesday, Thursday and Saturday 02:23 UTC
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Read and publish (otherwise: print the plan only)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: judgment-index
+  cancel-in-progress: false
+
+env:
+  UV_VERSION: "0.11.32"
+
+jobs:
+  add:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.INDEX_ADDITIONS == 'on')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
+    steps:
+      - name: check inputs
+        run: |
+          if [ -z "$SUPABASE_SECRET_KEY" ]; then
+            echo "::error::SUPABASE_SECRET_KEY is not set"; exit 1
+          fi
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        with: { version: "${{ env.UV_VERSION }}" }
+      - run: make sync
+      - name: plan
+        if: env.PUBLISH != 'true'
+        run: uv run --locked python -m equity.index_additions plan --judgments
+      - name: read what is new
+        if: env.PUBLISH == 'true'
+        run: uv run --locked python -m equity.index_additions build --judgments
+      - name: publish it
+        if: env.PUBLISH == 'true'
+        run: uv run --locked python -m equity.index_additions publish

@@ -109,6 +109,9 @@ that names a parcel but no debtor gets the stand-in debtor "owner-of:<parcel_uid
                             that parcel is in the owner source; no name match needed -> auto,
                             unless no owner on the roll now shares the debtor's name
                             (matches.debtor_on_roll false)                        -> review
+                            (review too once a tax sale list says the parcel was sold on the
+                            lien's date or later: matches.sold_at_tax_sale_on. A lien that
+                            names no debtor either: no stand-in, today's owner is the buyer)
 Any debtor whose lien or judgment names a county (and every run uses this rule):
   org_name_county           same org_name, and the debtor's county is the parcel's county
                             -> review (no address to confirm it is the same business)
@@ -684,10 +687,12 @@ def connect(
     if parcel_on_lien:
         with step(con, "lots"):
             con.execute(LOTS_SQL)
+            con.execute(SOLD_LOTS_SQL)
         # A lien that names a parcel but no debtor (Allegheny tax liens, foreclosures) is owed
         # by whoever owns that parcel: one stand-in debtor per parcel, "owner-of:<parcel_uid>".
         # debtor_doc_types limits these too: a recorder index's deeds and trust deeds name a
-        # parcel and no debtor, and are not debts.
+        # parcel and no debtor, and are not debts. Nor is a parcel sold at a tax sale since: its
+        # owner now is the buyer, who owed nothing (sold_lots).
         con.execute(f"""
             INSERT INTO debtors
             SELECT DISTINCT 'owner-of:' || l.parcel_uid, NULL, 'unknown', NULL,
@@ -700,7 +705,11 @@ def connect(
             FROM d_inst i JOIN lots l ON l.instrument_uid = i.instrument_uid
             WHERE i.doc_type <> 'RELEASE' AND NOT EXISTS (
                 SELECT 1 FROM d_ip ip WHERE ip.instrument_uid = i.instrument_uid
-                  AND ip.role = 'debtor') {doc_filter};
+                  AND ip.role = 'debtor')
+              AND NOT EXISTS (
+                SELECT 1 FROM sold_lots s WHERE s.parcel_uid = l.parcel_uid
+                  AND (s.instrument_uid = i.instrument_uid OR i.recorded_on <= s.sold_on))
+              {doc_filter};
         """)  # noqa: S608 - doc types come from STATES (repo config), quoted
     with step(con, "debtor name variants"):
         _debtor_name_variants(con)
@@ -1192,6 +1201,33 @@ SELECT DISTINCT 'writ:' || cp.case_uid, p.party_id, p.raw_name, nullif(p.org_nam
 FROM w_cp cp JOIN w_party p ON p.party_id = cp.party_id
 WHERE cp.role IN ('creditor', 'plaintiff')
   AND 'writ:' || cp.case_uid IN (SELECT instrument_uid FROM debtors);
+"""
+# A tax sale result list prints what happened to each parcel. These two took it from the owner
+# who owed the tax: "Upset tax sale, sold", "Judicial tax sale, taken by a land bank". Not
+# "no bid", "not sold", "removed", "continued" or "sale fell through".
+SOLD_AT_TAX_SALE = r"(?i)\btax sale, (sold|taken by a land bank)$"
+SOLD_LOTS_SQL = f"""
+CREATE TEMP TABLE sold_lots AS
+SELECT l.parcel_uid, i.instrument_uid, i.recorded_on AS sold_on
+FROM d_inst i JOIN lots l ON l.instrument_uid = i.instrument_uid
+WHERE regexp_matches(coalesce(i.doc_type_raw, ''), '{SOLD_AT_TAX_SALE}');
+"""  # noqa: S608 - fixed text
+# After such a sale the lien's own parcel says who owed the tax, not who owns it: the sold debt's
+# matches to that parcel, and those of older liens that only name the parcel, are for a person
+# to check. A debtor who bought the parcel back is still found, as a review match.
+SOLD_LOTS_REVIEW_SQL = """
+ALTER TABLE matches ADD COLUMN sold_at_tax_sale_on DATE;
+UPDATE matches SET sold_at_tax_sale_on = s.sold_on, decision = 'review', corroborated_by = NULL
+FROM (
+    SELECT m.debtor_party_id, m.instrument_uid, m.parcel_uid, max(s.sold_on) AS sold_on
+    FROM matches m JOIN sold_lots s ON s.parcel_uid = m.parcel_uid
+    LEFT JOIN d_inst i ON i.instrument_uid = m.instrument_uid
+    WHERE s.instrument_uid = m.instrument_uid
+       OR (m.rule_id = 'lien_names_parcel' AND i.recorded_on <= s.sold_on)
+    GROUP BY ALL
+) s
+WHERE s.debtor_party_id = matches.debtor_party_id AND s.instrument_uid = matches.instrument_uid
+  AND s.parcel_uid = matches.parcel_uid;
 """
 PARCEL_ON_LIEN_SQL = """
 INSERT INTO candidates
@@ -2217,6 +2253,7 @@ def match(
         -- Last, so no evidence lifts them: debts of a list that never says which were paid.
         UPDATE matches SET decision = 'review', corroborated_by = NULL
         WHERE debtor_party_id IN ({review_only_debtors()});
+        {SOLD_LOTS_REVIEW_SQL if _table_exists(con, "sold_lots") else ""}
         -- Company names whose legal forms are of two kinds (org_forms): two registrations, so
         -- no evidence lifts a company rule's match of them above review.
         UPDATE matches SET decision = 'review', corroborated_by = NULL
