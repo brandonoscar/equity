@@ -139,6 +139,24 @@ export has none; 2.4M of its 134M addresses are of no record, and lead nowhere; 
 is written in DuckDB's v1.5 storage format so the MCP server, which pins its own DuckDB, can
 open it.
 
+### Adding sources without rebuilding it
+
+`equity.index_additions` reads only the sources asked for from the lake and publishes them beside
+the shared export as an *addition*. It needs a few GB of disk, and no pull. A `pull` loads the
+export, then the additions: a source read again replaces the one from before. The leads and other
+stored tables are worked out by the pull, so they cover the added sources; the matcher's output is
+not in an addition.
+
+```
+uv run python -m equity.index_additions plan --judgments    # what is new or changed, size, cost
+uv run python -m equity.index_additions build --judgments   # into data/index_additions.duckdb
+uv run python -m equity.index_additions publish             # needs the owner's yes
+uv run python -m equity.index_additions undo                # take the last one back (same)
+```
+
+Name other sources with `--only`. `judgment-index.yml` does this three times a week once the owner
+switches it on ([the load plan](judgment_load_plan.md)).
+
 ## Search
 
 ```bash

@@ -1,15 +1,24 @@
 # Loading the missing judgments into the shared index
 
-Plan of 2026-12-30. Nothing here has been run on the shared index. **Publishing it needs the
-owner's yes.**
+Plan of 2026-12-30, rewritten 2027-01-01 for loading them as an *addition*
+(`equity.index_additions`): the shared index is not rebuilt, pulled or moved. Nothing here has
+been run on the shared index. **Publishing needs the owner's yes.**
 
 62 stored sources with 1,828,430 judgments are not in the shared index (exported 2026-11-28).
 Counts are from `docs/judgment_coverage.md` (2026-12-28). File counts and sizes were listed from
 storage on 2026-12-30 for the tables the index reads. Sources loaded since (a sheriff's writ list in
-Polk County, Iowa, Las Vegas justice court and others) are not counted: list them again on the day.
+Polk County, Iowa, Las Vegas justice court and others) are not counted: `plan` lists them.
 
 None of the 62 is in `config/paused_sources.yaml`. Their terms were not read again for this plan.
 `ca.dir.labor_judgments` stays out: its paid status is not read.
+
+## How many are searchable
+
+| | Judgments | Of 2.37 million |
+|---|---|---|
+| In the shared index now (counted in a pulled copy, 2027-01-01) | 489,680 | 21% |
+| After steps 1 and 2 | 1,523,318 | 64% |
+| After step 3 | 2,318,110 | 98% |
 
 ## In what order
 
@@ -24,56 +33,54 @@ The time goes on the number of files, not their size: 1,000 to 1,570 files a min
 builds on 2026-12-30. Step 3 would take minutes if its small files were merged in storage first.
 Merging rewrites stored data, so it needs its own yes.
 
-## What the whole job takes
+## What it takes
 
-| Part | Time | Cost |
+| | As an addition | As a full rebuild (the plan of 2026-12-30) |
 |---|---|---|
-| Pull the shared index (33.6 GB) and work out its stored tables | about 2.5 hours (`docs/search.md`; the download is 19 minutes of it) | $3.02 past the plan's 250 GB a month |
-| Fetch and index the 62 sources (4.05 GB) | 6.5 to 10 hours; steps 1 and 2 alone, 1 to 1.5 hours | $0.36; steps 1 and 2 alone, $0.11 |
-| Work out the stored tables again (`compact`) | 2.5 to 4 hours (estimate: not timed whole) | none |
-| Publish beside the old copy | not measured; uploads are not billed | $0.72 a month while both are kept |
-| Pull once more, to check what was published | about 2.5 hours | $3.02 |
+| Download | 4.05 GB, $0.36 | 71 GB, $6.41 |
+| Time | 6.5 to 10 hours; steps 1 and 2 alone, 1 to 1.5 | 14 to 19 hours |
+| Disk | a few GB: any machine, a GitHub one too | about 200 GB |
+| Kept in storage | the addition, under 2 GB (estimate): about $0.04 a month | a second copy: $0.72 a month |
+| To take it back | one command | one upload by hand |
 
-- **Steps 1 and 2 only:** about 9 to 11 hours of machine time and $6.16 once, then $0.72 a month.
-- **All three:** about 14 to 19 hours and $6.41 once, then $0.72 a month.
-- **Disk:** about 200 GB (estimate). The index is 57 GB before the load and about 2 GB more after,
-  sorting its largest table takes a second copy of that table, the parts kept for reuse are 34 GB,
-  and the check at the end is a second index. A cloud session has about 60 GB, so it cannot do this.
-- The machine itself is not priced. Costs are list prices past the monthly allowance: inside it the
-  downloads cost nothing.
+Costs are list prices past the monthly allowance: inside it the downloads cost nothing. Each later
+pull of the index downloads the additions too. Checking what was published with a pull of the whole
+index is $3.02 and about 2.5 hours; the next session that needs the index does the same work.
 
 ## Steps
 
-0. Merge PR 415 first: without it the build does not read the courts' endings, and paid judgments
-   are listed as open. The fix that gives each debtor of a group filing their own judgment should be
-   in too. Otherwise `compact` has to be run and published again.
-1. `uv run python -m equity.search_index pull --cache data/search_index_parts`
-2. `cp data/search_index.manifest.json <somewhere safe>`: the list the load is undone with. The
-   export writes over the first one.
-3. `uv run python -m equity.search_index build --remote --workers 6 --only <the sources of a step>`.
-   Never plain `build` or `refresh`: they would load all 3,007 missing sources. Until 2026-12-30
-   `--only` did not hold for supplements either, and one 2.6 MB source started a download of
-   everything; `tests/test_index_only.py` now covers it.
-4. `uv run python -m equity.search_index compact`. It has run out of disk with 11 GB free
-   (`bankruptcy_facts`).
-5. Check, before anything is shared:
-   - each source's judgments, cases and names equal the stored counts;
-   - ten judgments picked at random from each of ten sources are found by name, with the right
-     amount and date;
-   - no table has lost rows.
-6. **Stop. Ask the owner.** Then `export`. It writes a folder of its own and switches the manifest last.
-7. `uv run python -m equity.search_index --db data/check.duckdb pull` and repeat the ten lookups.
-   Without `--db` it would replace the index just built.
+0. Merge PR 415 first (done 2026-12-31): without it the courts' endings are not read, and paid
+   judgments are listed as open.
+1. `uv run python -m equity.index_additions plan --judgments`: what is new or changed, its size
+   and cost. It lists files and downloads none.
+2. `uv run python -m equity.index_additions build --only <the sources of a step>`: reads them into
+   `data/index_additions.duckdb` and stops if a source with judgments brought none. It prints the
+   judgments read beside those stored.
+3. Look up ten judgments picked at random in that file (`equity.search --db`).
+4. **Stop. Ask the owner.** Then `uv run python -m equity.index_additions publish`. The shared
+   manifest is switched last: until then a pull gets the index as it was.
+5. Repeat the lookups in the next pulled copy.
+
+Every session's code must have this change before it pulls: older code still works, and loads the
+index without the additions.
+
+## Keeping it current
+
+`.github/workflows/judgment-index.yml` does steps 1, 2 and 4 by itself on Tuesdays, Thursdays and
+Saturdays: new sources first, then the ones longest unread, at most 300,000 files and 6 GB a run.
+It is **off** until the owner sets the repository variable `INDEX_ADDITIONS` to `on`. If every
+source changed each week that is about 4 GB, $0.36 a week past the allowance. Step 3 alone is more
+files than one run reads, so it would take two runs.
+
+An addition whose every source was read again later is skipped by a pull; one that is partly
+replaced is still downloaded whole. A full `refresh` folds them all into a new export.
 
 ## How to undo it
 
-- **Before the export:** nothing shared has changed. Delete the local file.
-- **After it:** put the manifest saved in step 2 back. The old parts are never overwritten or
-  deleted, so the next `pull` gets the old index whole. No command does this yet: it is one upload,
-  `store.upload("_search_index/manifest.json", <the saved file>)` on the store that
-  `config/index_store.yaml` names. It needs the owner's yes, and it has not been rehearsed.
-- Delete neither copy until the new one has been in use for a while: that is what the $0.72 a month
-  buys.
+`uv run python -m equity.index_additions undo` takes back the last addition and puts the manifest
+from before it in place. Nothing stored is deleted. It needs the owner's yes. It is refused when
+something else was published since. Rehearsed in `tests/e2e/test_index_additions.py`, not on the
+shared store.
 
 ## Tried on a few sources
 
@@ -90,9 +97,12 @@ Westchester and 41 of 50 in Butler were in the first 200 hits; the others are na
 records than that, such as banks.
 
 A fourth trial (`ut.courts.weekly_judgments`) was stopped because of the `--only` fault above, and
-its counts were not compared. No trial used the full index, so the `compact` time and the final size
-are estimates.
+its counts were not compared.
 
+The addition itself was tried on 2027-01-01 with real rows from a local copy of the index: two
+court sources (Citrus County FL and Harris County TX, 51,196 judgments) added to an index of three
+others. The pulled result was compared with a full export of all five: 82 tables and 3,582,992
+rows, no difference.
 ## What a load changes for the reader
 
 - With the court's endings read (PR 415), 17,709 Westchester, 14,364 Dauphin and 9,297 Lancaster
