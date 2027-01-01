@@ -325,6 +325,15 @@ SELECT m.*, CASE WHEN o.holder_known THEN 'not_owner'
                  WHEN o.instrument_uid IS NOT NULL THEN 'owner_unknown' END AS other_interest
 FROM mortgage_status m LEFT JOIN other_interest_lots o
   ON o.instrument_uid = m.instrument_uid AND o.parcel_uid = m.lot_uid;
+-- A debtor matched to the lot (or to a unit's billing lot) under the borrower's own name: its loan.
+UPDATE mortgage_status SET other_interest = NULL
+WHERE other_interest IS NOT NULL AND (instrument_uid, parcel_uid) IN (
+    SELECT (ip.instrument_uid, mp.parcel_uid)
+    FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
+    JOIN debtors d ON d.name_key = name_key(p.raw_name) AND d.name_key <> ''
+    JOIN matches mp ON mp.debtor_party_id = d.party_id
+    WHERE ip.role = 'borrower'
+      AND ip.instrument_uid IN (SELECT instrument_uid FROM other_interest_lots));
 """
 
 DEBTOR_SQL = """

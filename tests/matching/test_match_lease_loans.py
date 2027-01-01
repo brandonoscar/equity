@@ -20,10 +20,11 @@ def lot(i: int) -> str:
 
 
 def match(tmp: Path, company: str = "GASTEST ENERGY LLC", deeds: int = N,
-          roll: dict[int, str] | None = None) -> duckdb.DuckDBPyConnection:  # fmt: skip
+          roll: dict[int, str] | None = None, bill: int | None = None) -> duckdb.DuckDBPyConnection:  # fmt: skip
     """equity.compute for the owner of lot 3, worth 100,000. Each of N lots was deeded to its own
     owner (the first `deeds` of them) in 2010; `company` put a 300 million mortgage on all of
-    them in 2018, and lot 3's owner a 90,000 one in 2012. `roll`: the tax roll's owners."""
+    them in 2018, and lot 3's owner a 90,000 one in 2012. `roll`: the tax roll's owners. `bill`:
+    a unit whose billing lot the company owns, as debtor dg."""
     con = release_links.connect()
 
     def part(src: str, table: str, cols: str, rows: list[tuple[Any, ...]]) -> None:
@@ -66,7 +67,15 @@ def match(tmp: Path, company: str = "GASTEST ENERGY LLC", deeds: int = N,
                 "t(party_id, name_key)")  # fmt: skip
     con.execute("CREATE TEMP TABLE debtor_summary AS SELECT debtor_party_id, 1e5 AS parcel_value "
                 "FROM matches")  # fmt: skip
-    equity.compute(con, tmp, [SRC], [])
+    links: list[str] = []
+    if bill is not None:
+        links = ["links"]
+        part("links", "parcel_link", "from_parcel_uid VARCHAR, to_parcel_uid VARCHAR, "
+             "link_type VARCHAR", [(lot(bill), f"{FIPS}-BILL", "condo_unit_of")])  # fmt: skip
+        con.execute(f"INSERT INTO matches VALUES ('dg', '{FIPS}-BILL', 'cg', 'auto')")
+        con.execute(f"INSERT INTO debtors VALUES ('dg', name_key('{company}'))")
+        con.execute("INSERT INTO debtor_summary VALUES ('dg', 1e5)")
+    equity.compute(con, tmp, [SRC], links)
     return con
 
 
@@ -91,6 +100,12 @@ def test_an_owner_no_record_names_leaves_equity_unknown(tmp_path: Path) -> None:
     assert totals(con)["d13"] == (0, 100000.0, 1, 0)
     con = match(tmp_path / "c", deeds=12, roll={13: "GASTEST ENERGY"})  # the company's own lot
     assert totals(con)["d13"] == (1, -299900000.0, 0, 0)
+
+
+def test_the_company_as_debtor_keeps_its_own_loan(tmp_path: Path) -> None:
+    con = match(tmp_path, deeds=12, bill=12)
+    assert totals(con)["dg"] == (1, -299900000.0, 0, 0)
+    assert totals(con)["d3"] == (1, 10000.0, 1, 0)
 
 
 def test_any_other_borrower_on_many_lots_still_counts(tmp_path: Path) -> None:

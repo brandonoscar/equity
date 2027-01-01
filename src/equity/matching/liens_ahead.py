@@ -379,7 +379,8 @@ def basis(e: dict[str, Any]) -> str:
         return "no parcel value loaded: no estimate"
     if not e.get("mortgages_checked"):
         return (f"value {vals}; mortgages not checked in every county of the debtor's parcels "
-                "(no recorder index loaded, or not all its mortgages are tied to parcels): "
+                "(no recorder index loaded, not all its mortgages are tied to parcels, or a "
+                "company's loan on many lots may not be the owner's): "
                 "no estimate")  # fmt: skip
     text = (f"value {vals}; less {e['liens_ahead']} liens ahead in recorded order at their "
             f"stated amounts ({money(e['amount_ahead'])}; no interest added)")  # fmt: skip
