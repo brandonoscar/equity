@@ -247,6 +247,12 @@ def test_the_cap_stops_the_copy_before_it_is_passed_and_a_later_run_finishes(
 ) -> None:
     small = sum(p.stat().st_size for p in (lake / "xx.small").rglob("*.parquet"))
     cap = 1_000_000 + small + 20_000  # a listing reserves 1 MB
+    # the columns copied from this file are more than the cap by themselves, so the copy cannot
+    # finish however its threads are timed
+    _parquet(
+        lake / "xx.big/party/00000.parquet", PARTIES.format(0, 120_000), ", ROW_GROUP_SIZE 10000"
+    )
+    _state(lake, "xx.big", {"party": 120_001})
     copier, _, bucket = make(cap=cap)
     with pytest.raises(ms.OverCapError):
         copier.run(["xx.small", "xx.big"])
@@ -256,6 +262,7 @@ def test_the_cap_stops_the_copy_before_it_is_passed_and_a_later_run_finishes(
     assert ms.check(bucket, ["xx.big"])["missing"] == ["xx.big"]
     later, _, _ = make(bucket=bucket)
     assert later.run(["xx.small", "xx.big"]) == {}
+    assert later.lake.meter.spent > cap
     assert ms.check(bucket, BOTH)["missing"] == []
 
 
