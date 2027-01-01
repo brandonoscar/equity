@@ -1,0 +1,37 @@
+source_id: nc.thomasville.city_liens
+state: NC
+county_fips: "37057"   # Davidson County; City of Thomasville only
+# City of Thomasville NC 'Liens Geocoded' (the city GIS office's public layer): what the city spent
+# clearing lots and demolishing buildings and charged to the property. 232 rows on 2026-12-28; the
+# 193 of type LN are kept, the rest (LC, DM, FN, MS) are bills the city marks or implies
+# never became a lien. Each has the owner, the property, the work and the amount. A SNAPSHOT: the
+# layer was last edited 2025-09-25, which is the row date; the lien's own date (1998 on, blank on
+# some) stays in the record as original_D, and many are over ten years old. Such a charge is a
+# lien on the land collected like a tax (G.S. 160D-1203, 160A-193): not a judgment. The city's
+# smaller Geocoded_Liens layer (October 2025, 66 rows, no owner) repeats these and is not loaded.
+# The printed address is the owner's (original_P); original_S is the property. No parcel number.
+# Debt kind: code_enforcement_lien.
+api: arcgis
+layer_url: https://services9.arcgis.com/DzTAcI2UW96gNQCk/arcgis/rest/services/Liens_Geocoded/FeatureServer/0
+where: "original_T = 'LN'"
+single_partition: true
+order_by: [FID]
+select: [FID, original_C, original_T, original_, original_P, original_S, original_D, original_R]
+listed_on: listed_on
+list_date: 2025-09-25
+date_field: listed_on
+uid: FID
+doc_type: STATUTORY_LIEN
+doc_type_raw: City of Thomasville NC lot cleaning or demolition lien
+amount: original_
+parties:
+  - {role: debtor, name: original_C}
+  - {role: creditor, const: City of Thomasville, person_names: false}
+property_address: {line1: original_S, city_const: Thomasville, state_const: NC}
+extra_pii: [original_P]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4a2127c62f9241a4862721dd115e54bb
+  summary: "City of Thomasville NC GIS (item owner kmdavidson2), public hosted feature service, no login, token or fee. Item licenseInfo, accessInformation and description are empty (read 2026-12-28). services9.arcgis.com/robots.txt answers HTTP 403 for every non-service path (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

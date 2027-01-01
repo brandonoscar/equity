@@ -39,6 +39,9 @@ jobs:
       EQUITY_NOTIFY_URL: ${{ secrets.EQUITY_NOTIFY_URL }}
       EQUITY_NOTIFY_TOKEN: ${{ secrets.EQUITY_NOTIFY_TOKEN }}
       EQUITY_HEALTHCHECK_URL: ${{ secrets.EQUITY_HEALTHCHECK_URL }}
+      # One upload of a source at a time (equity.source_lock): a source that another loader holds is
+      # left as it is, and the push says who has it.
+      LAKE_LOCKS: "1"
     steps:
       - id: key
         run: |

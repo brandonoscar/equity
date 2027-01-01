@@ -1,0 +1,77 @@
+{
+ "rows": [
+  {
+   "balance": "$419.27",
+   "case_number": "20CF001380",
+   "debtor": "TESTOWNER 44558A",
+   "updated": "2026-10-29"
+  },
+  {
+   "balance": "$1,344.61",
+   "case_number": "22CF001500",
+   "debtor": "TESTOWNER 5350AC",
+   "updated": "2026-10-29"
+  },
+  {
+   "balance": "$1,267.58",
+   "case_number": "23CF000198",
+   "debtor": "TESTOWNER 7D1CBF",
+   "updated": "2026-10-29"
+  },
+  {
+   "balance": "$12,990.16",
+   "case_number": "23CF000366",
+   "debtor": "TESTOWNER A5445F",
+   "updated": "2026-10-29"
+  },
+  {
+   "balance": "$140.73",
+   "case_number": "23CF000366",
+   "debtor": "TESTOWNER A5445F",
+   "updated": "2026-10-29"
+  },
+  {
+   "balance": "$1,434.46",
+   "case_number": "23CF000832",
+   "debtor": "TESTOWNER 2F7A13",
+   "updated": "2026-10-29"
+  },
+  {
+   "balance": "$14,915.89",
+   "case_number": "25CF001093",
+   "debtor": "TESTOWNER 475697",
+   "updated": "2026-10-29"
+  },
+  {
+   "balance": "$43,262.40",
+   "case_number": "25CF000659",
+   "debtor": "TESTOWNER 182AB9",
+   "updated": "2026-10-29"
+  },
+  {
+   "balance": "$81,278.81",
+   "case_number": "25CF001528",
+   "debtor": "TESTOWNER 347619",
+   "updated": "2026-10-29"
+  },
+  {
+   "balance": "$67,598.00",
+   "case_number": "25CF000051",
+   "debtor": "TESTOWNER 37E1D3",
+   "updated": "2026-10-29"
+  },
+  {
+   "balance": "$2,408.08",
+   "case_number": "25CF000199",
+   "debtor": "TESTOWNER B51069",
+   "updated": "2026-10-29"
+  },
+  {
+   "balance": "$77,525.86",
+   "case_number": "25CF000483",
+   "debtor": "TESTOWNER 49FFCF",
+   "updated": "2026-10-29"
+  }
+ ],
+ "url": "https://wpassets.lakecountyohio.gov/wp-content/uploads/sites/58/2026/11/03104131/WEBSITE-LEGAL-NOTICE-3.6.pdf"
+}

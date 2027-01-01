@@ -63,6 +63,7 @@ import duckdb
 
 from equity import address_lines as al
 from equity import name_spellings as ns
+from equity import restricted_docs
 from equity.matching import orgs
 from equity.matching.names import BUSINESS_WORDS, trust_facts
 from equity.matching.resolve import STOP
@@ -1242,9 +1243,9 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
         d["linked_cases"] = links.get((source_id, d["instrument_uid"]), [])
     case_refs = [f"{source_id}:{c['case_uid']}" for c in e.cases]
     docs, land = case_documents(con, case_refs), court_land_facts(con, case_refs)
-    for c, ref in zip(e.cases, case_refs, strict=True):
-        c["recorded_documents"] = docs.get(ref, [])
-        c["court_land"] = land.get(ref, [])
+    for c, case_ref in zip(e.cases, case_refs, strict=True):  # ref stays the party's
+        c["recorded_documents"] = docs.get(case_ref, [])
+        c["court_land"] = land.get(case_ref, [])
     e.businesses = _rows(con, f"""
         SELECT b.sos_id, b.name, b.org_form, b.status, r.role, r.title, {_role_to(con)}
         FROM business_roles r JOIN businesses b USING (source_id, sos_id)
@@ -1402,6 +1403,7 @@ def case_documents(con: duckdb.DuckDBPyConnection,
     refs = {r for r in case_refs if r and ":" in r}
     if not refs or not _has(con, "instrument_cases"):
         return {}
+    hide = restricted_docs.not_hidden(con, "i")  # child-support and medical liens
     rows = _rows(con, f"""
         SELECT DISTINCT v.case_ref, v.instrument_source_id, v.instrument_uid, i.doc_type,
                i.doc_type_raw, coalesce(i.recorded_on, v.recorded_on) AS recorded_on,
@@ -1409,7 +1411,7 @@ def case_documents(con: duckdb.DuckDBPyConnection,
         FROM v_instrument_case v
         LEFT JOIN instruments i ON i.instrument_uid = v.instrument_uid
              AND (v.instrument_source_id IS NULL OR i.source_id = v.instrument_source_id)
-        WHERE v.case_uid IN {_in(r.split(":", 1)[1] for r in refs)}
+        WHERE v.case_uid IN {_in(r.split(":", 1)[1] for r in refs)}{hide}
         ORDER BY v.case_ref, recorded_on, v.instrument_uid, v.link""", [])  # noqa: S608  # fmt: skip
     out: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for r in rows:
@@ -1720,12 +1722,15 @@ def show_parcel(
             )
     docs = []
     classes = judgment_classes(con, inst)
-    hidden = restricted_sources()  # restricted debt kinds: listed, flagged, parties withheld
+    # restricted debt kinds, and child-support and medical liens among a county's recorded
+    # documents: listed, flagged, parties withheld
+    hidden, hidden_docs = restricted_sources(), restricted_docs.hidden(con, iids)
     for x in links:
         d = inst.get((x["source_id"], x["instrument_uid"]))
         if d is None:
             continue
         key = (d["source_id"], d["instrument_uid"])
+        withheld = d["source_id"] in hidden or key in hidden_docs
         docs.append(
             {
                 "parcel_uid": x["parcel_uid"],
@@ -1733,8 +1738,8 @@ def show_parcel(
                 # a recorded release, or the record itself marked paid ("... (satisfied)")
                 "released": key in released
                 or str(d.get("doc_type_raw") or "").endswith("(satisfied)"),
-                "parties": [] if d["source_id"] in hidden else parties.get(key, []),
-                "restricted": d["source_id"] in hidden,
+                "parties": [] if withheld else parties.get(key, []),
+                "restricted": withheld,
                 # as the source gives them; a declared outstanding mortgage is shown, never
                 # netted from equity (only recorded open mortgages are)
                 "facts": facts.get(key, {}),
@@ -2380,12 +2385,35 @@ def label_amounts(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return rows
 
 
+def _claims_listed(rows: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """One row per claim, by judgment_ref. The debtors of a case filed for several (court rows:
+    judgment_uids, the judgments that name the row's debtor) are one claim only when they share
+    a judgment; further claims under one ref are keyed ref#judgment_uid. A debtor who owes the
+    judgments of several listed claims adds none: their judgments are counted already."""
+    groups: dict[str, list[tuple[set[str], dict[str, Any]]]] = defaultdict(list)
+    for r in sorted(rows, key=lambda r: (len(r.get("judgment_uids") or []),
+                                         sorted(map(str, r.get("judgment_uids") or [])),
+                                         -float(r["amount"] or 0))):  # fmt: skip
+        uids, claims = {str(u) for u in r.get("judgment_uids") or []}, groups[r["judgment_ref"]]
+        held = [n for n, (had, _row) in enumerate(claims) if not uids or not had or uids & had]
+        if not held:
+            claims.append((uids, r))
+        elif len(held) == 1:
+            had, row = claims[held[0]]
+            claims[held[0]] = (had | uids, max(row, r, key=lambda m: float(m["amount"] or 0)))
+    return {(ref if len(found) == 1 else f"{ref}#{min(uids)}"): row
+            for ref, found in groups.items() for uids, row in found}  # fmt: skip
+
+
 def judgment_totals(con: duckdb.DuckDBPyConnection,
                     rows: list[dict[str, Any]]) -> dict[str, Any]:  # fmt: skip
     """Headline totals over judgment rows (as judgments() returns them, so over the rows
     shown), each claim counted once. Rows with one judgment_ref are one claim (a judgment
-    listed for several leads or parcels), and a recorded judgment that corrects or re-records
-    another listed one (instrument_refs SAME_CLAIM_REFS, same source) joins its claim. A
+    listed for several leads or parcels), unless its debtors owe separate judgments filed under
+    one case number (judgment_uids), which are a claim each (a debtor who owes several of them
+    counts at the largest, so the total is a floor). A recorded judgment that corrects
+    or re-records another listed one (instrument_refs SAME_CLAIM_REFS, same source) joins its
+    claim. A
     claim's amount is that of its latest-recorded member that states one; a claim no member
     of which states an amount is counted in claims_amount_unknown and never valued. A
     recorded judgment tied to a court case (case_links: the case number its index prints, or
@@ -2394,7 +2422,7 @@ def judgment_totals(con: duckdb.DuckDBPyConnection,
     has exactly one judgment in the index (judgment_ids), so an abstract and the judgment it
     abstracts count once. merge_basis says, per merged row, which rule joined it."""
     label_amounts(rows)
-    by_ref = {r["judgment_ref"]: r for r in rows}
+    by_ref = _claims_listed(rows)
     parent = {ref: ref for ref in by_ref}
 
     def root(ref: str) -> str:
@@ -2430,11 +2458,17 @@ def judgment_totals(con: duckdb.DuckDBPyConnection,
         for c in cases:
             by_case[c["case_ref"]].append((uid[key], c["link"]))
     single = _single_judgment_cases(con, by_case)
+    court: dict[str, list[str]] = defaultdict(list)
+    for listed, row in by_ref.items():
+        court[row["judgment_ref"]].append(listed)
     for case_ref, linked in sorted(by_case.items()):
         first = min(ref for ref, _link in linked)
         for ref, link in sorted(linked):
-            if case_ref in by_ref:  # the case's own court judgment row is listed
-                join(ref, case_ref, link)
+            if mine := court.get(case_ref):  # the case's own court judgment rows are listed
+                # of several, the one nearest in amount: never one more claim beside them
+                owed = float(by_ref[ref]["amount"] or 0)
+                join(ref, min(mine, key=lambda k: (abs(float(by_ref[k]["amount"] or 0) - owed), k)),
+                     link)  # fmt: skip
             elif case_ref in single and ref != first:
                 join(ref, first, link)
     claims: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -2555,6 +2589,8 @@ def _print_judgments(rows: list[dict[str, Any]], totals: dict[str, Any] | None =
         if r.get("partial_satisfied_on"):
             print(f"     partly satisfied {r['partial_satisfied_on']}: "
                   f"{r.get('partial_satisfaction_text') or ''}")  # fmt: skip
+        elif r.get("partial_satisfaction_text"):  # an ending that does not count, and why
+            print(f"     still standing: {r['partial_satisfaction_text']}")
         print(
             f"     parcel {r['parcel_uid'] or '-'}: {_money(r['parcel_value']) or '?'} "
             f"{r['value_basis'] or ''} {r['value_tax_year'] or ''}; {seniors} senior "

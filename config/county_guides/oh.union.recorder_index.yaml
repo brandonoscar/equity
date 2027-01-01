@@ -1,0 +1,98 @@
+# How Union County, OH (Marysville) prints the land on a recorded document. Format: docs/county_guides.md. The numbers in the examples are made up.
+#   Acr:1.234 VMS:1234 Town:RICHWOOD Twnshp:CLAIBOURNE                                                 acres, a survey of the Virginia Military District, town
+#   VMS:1234 Lt/Unit:567 Sub:WOODS AT MILL VALLEY PHASE 2 PART 5 Town:MARYSVILLE Twnshp:PARIS          a lot
+# Neither can be put on a parcel (see not_possible). A release, an assignment and a modification have the number of the loan in a field of its own. The
+# loader has stored it as a reference already, so this guide adds no link: it says how often those references are right.
+version: 1
+source_id: oh.union.recorder_index
+roll:
+  source_id: oh.union.parcels
+  county: "39159"
+ties: []
+citations:
+  - {id: stored, stored: true}
+checks: []
+# Counts below: the tuning half (228 even files) of 400 of the 2,486 files stored, 10,570 papers of 29 December 2016 to 3 November 2026.
+not_possible:
+  - what: the parcel of a deed or a mortgage
+    why: >-
+      none of 10,570 papers prints a parcel number, and one has a street. 1,566 of 2,317 deeds and 2,190 of 3,147 mortgages print a lot, but the
+      auditor's number does not hold it: it is the town, the map page and a running place on it. In 30 papers whose buyer or borrower owns one parcel the lot
+      was never in the number. Nothing else ties a first paper that could teach the lots
+  - what: deeds by the auditor's list of sales
+    why: >-
+      the list has the parcel, the day, the price and the buyer of 67,905 sales, and its number is made of the first three, not the recorder's. No rule of
+      the format reads a day and a name. Such a rule would find a sale to the same buyer within ten days for 1,680 of 2,381 deeds, on one parcel for 1,454;
+      the town printed on the deed is that of the parcel on 1,323 of 1,351
+  - what: releases that name no loan, or one made before the index begins (12 December 2016)
+    why: 870 of 2,817 releases name none, and 645 of the other 1,947 name an older one
+  - what: partial releases
+    why: none of 202 has a reference stored. 197 print the land they free
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 1021204053
+  half: held
+  files: 172
+  documents: 8340
+  first_day: 2016-12-12
+  last_day: 2026-12-02
+  files_checked: 249
+  owners_as_of: 2026-11-26
+  ties: {}
+  alone: {}
+  several: {}
+  first_rule:
+    MORTGAGE: {documents: 2438, tied: 0}
+    RELEASE: {documents: 2162, tied: 0}
+    DEED: {documents: 1906, tied: 0}
+    TRANSFER_ON_DEATH_DEED: {documents: 343, tied: 0}
+    AFFIDAVIT: {documents: 198, tied: 0}
+    ASSIGNMENT: {documents: 169, tied: 0}
+    PARTIAL_RELEASE: {documents: 149, tied: 0}
+    EASEMENT: {documents: 111, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 82, tied: 0}
+    STATUTORY_LIEN: {documents: 65, tied: 0}
+    ASSIGNMENT_OF_RENTS: {documents: 55, tied: 0}
+    FIXTURE_FILING: {documents: 54, tied: 0}
+    MODIFICATION: {documents: 42, tied: 0}
+    SUBORDINATION: {documents: 36, tied: 0}
+    RESTRICTIVE_COVENANT: {documents: 21, tied: 0}
+    LEASE: {documents: 17, tied: 0}
+  citations:
+    stored:
+      MORTGAGE:
+        documents: 2438
+        printed: 12
+        found: 1
+        several: 0
+        checks:
+          same_name: {right: 1, of: 1, chance: 0.0}
+          any_name: {right: 1, of: 1, chance: 0.0}
+        verdict: possible
+      RELEASE:
+        documents: 2162
+        printed: 1510
+        found: 222
+        several: 0
+        checks:
+          same_name: {right: 297, of: 299, unknown: 11, chance: 0.0034}
+          any_name: {right: 310, of: 310, chance: 0.0076}
+        verdict: links
+      ASSIGNMENT:
+        documents: 169
+        printed: 77
+        found: 13
+        several: 0
+        checks:
+          any_name: {right: 18, of: 18, chance: 0.0385}
+        verdict: possible
+      MODIFICATION:
+        documents: 42
+        printed: 30
+        found: 4
+        several: 0
+        checks:
+          any_name: {right: 5, of: 5, chance: 0.0}
+        verdict: possible

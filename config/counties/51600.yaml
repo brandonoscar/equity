@@ -1,0 +1,38 @@
+source_id: va.fairfax_city.parcels
+state: VA
+# City of Fairfax (independent city, not Fairfax County), VA 'Property Owners', the city's GIS
+# layer, edited daily: 9,743 parcels with the tax map number, first owner, mailing address and
+# current values. The owner list for va.fairfax_city.delinquent_real_estate. A second and third
+# owner have their own columns, last and first name apart; only the first two are kept.
+layer_url: https://services2.arcgis.com/DANcyjLcCCpGk8Ri/arcgis/rest/services/Property_Owners/FeatureServer/0
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000
+min_interval_s: 1.0
+county: {constant: "600"}
+fields:
+  parcel_id: PIN            # '57 4 29    022 A', the tax map number; spaces leave the key
+  owner1: {join: [CU01Last, CUO1FirstName]}   # 'SMITH' + 'JOHN A'; a business is in the last name
+  owner2: {join: [CUO2LastName, CUO2FirstName]}
+  mail_line1: CUOStreet1
+  mail_line2: CUOStreet2
+  mail_city: CUOCity
+  mail_state: CUOState
+  mail_zip: CUOPostal
+  situs_line1: {join: [StreetNumber, Description]}
+  situs_city: {const: FAIRFAX}
+  situs_state: {const: VA}
+  situs_zip: SitusZip
+  land_value: CurrentLandValue
+  bldg_value: CurrentBuildingValue
+  total_value: CurrentTotal
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  year_built: YearBuilt
+extra_pii: [CUO3LastName, CUO3FirstName]
+value_basis: "CurrentLandValue / CurrentBuildingValue / CurrentTotal = the city's current assessed values (Virginia assesses at 100% of fair market value); the layer names no tax year, so they are recorded as observed on the retrieval date."
+terms:
+  url: https://services2.arcgis.com/DANcyjLcCCpGk8Ri/arcgis/rest/services/Property_Owners/FeatureServer
+  summary: "City of Fairfax VA GIS (ArcGIS Online owner mrioux) item 'Property Owners', shared with everyone; no licence text or use restriction on the item or the service (read 2026-12-28). services2.arcgis.com/robots.txt answers 403 (RFC 9309: no rules). Free, no login."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

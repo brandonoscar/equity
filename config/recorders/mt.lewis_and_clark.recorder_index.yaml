@@ -156,7 +156,7 @@ codes:
   "PROOF OF SERVICE": {name: "PROOF OF SERVICE", doc_type: OTHER, grantors: other, grantees: other}
   "RANCH REGISTATION": {name: "RANCH REGISTATION", doc_type: OTHER, grantors: other, grantees: other}
   "RATIFICATION OF OIL AND GAS LEASE": {name: "RATIFICATION OF OIL AND GAS LEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "RECONVEYANCE OF MORTGAGE": {name: "RECONVEYANCE OF MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "RECONVEYANCE OF MORTGAGE": {name: "RECONVEYANCE OF MORTGAGE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RECORD OF SURVEY": {name: "RECORD OF SURVEY", doc_type: OTHER, grantors: other, grantees: other}
   "REDEMPTION OF TAX ASSIGNMENT": {name: "REDEMPTION OF TAX ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE OF A BANKRUPTCY": {name: "RELEASE OF A BANKRUPTCY", doc_type: OTHER, grantors: other, grantees: other}

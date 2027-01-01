@@ -1,0 +1,37 @@
+source_id: oh.washington_twp_montgomery.delinquent_taxes
+state: OH
+county_fips: "39113"
+# Washington Township (Montgomery County, OH) 'All parcels with delinquent property taxes as of
+# August 31, 2026': the county treasurer's bill per parcel, published by the township. 340 rows on
+# 2026-12-28; the 151 with an amount still due (FULLYRAMTDUE above 0, $926,414.67 in all) are
+# read, the paid ones left out. The amount is the full year's balance after the bill's due date
+# (DUEDATE, 17-Jul-26), of which NETDELQ was already delinquent from earlier years (126 rows).
+# A table dated in its name (08_26): a newer one would be a new service, found by
+# equity.discovery. TAXPINNO is the county parcel number, the key of oh.montgomery.parcels.
+api: arcgis
+layer_url: https://services3.arcgis.com/zfU4OP7x8VRbXrlu/arcgis/rest/services/Twp_Tax_Delinquencies_08_26_WFL1/FeatureServer/2
+where: "FULLYRAMTDUE > 0"
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, TAXPINNO, FULLYRAMTDUE, NETDELQ, HLF2AMTDUE, DUEDATE, CERTDLQYR,
+         PARCELLOCATION, OWNERNAME1, OWNERNAME2]
+listed_on: listed_on
+date_field: listed_on
+uid: TAXPINNO
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Washington Township (Montgomery County) OH delinquent property tax
+amount: FULLYRAMTDUE
+parties:
+  - {role: debtor, name: OWNERNAME1}
+  - {role: debtor, name: OWNERNAME2}
+  - {role: creditor, const: Montgomery County Treasurer}
+parcel: {kind: pin, field: TAXPINNO, county_fips: "39113"}   # = oh.montgomery.parcels parcelid
+extra_pii: [PARCELLOCATION]
+tax_sale_events:
+  - {stage: delinquent, date: listed, amount: FULLYRAMTDUE}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b96c867804754321b0edd65b22cf9a69
+  summary: "Washington Township (Montgomery County, OH) ArcGIS Online organization, item 'Twp Tax Delinquencies 08_26_WFL1', shared with everyone; no licence text or use restriction on the item (read 2026-12-28). services3.arcgis.com/robots.txt answers 403 (RFC 9309: no rules). Free, no login."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

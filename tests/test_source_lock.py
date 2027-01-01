@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import io
 import json
+import runpy
+import sys
 import threading
 import urllib.error
 from concurrent.futures import ThreadPoolExecutor
@@ -181,3 +183,180 @@ def test_the_command_locks_only_when_asked(
     monkeypatch.delenv("LAKE_LOCKS")
     assert lake_sync.main(args) == 0
     assert json.loads(store.download(f"_locks/{SRC}/00000001.json"))["holder"] == "loader b"
+
+
+def test_a_run_takes_over_what_an_ended_run_of_its_workflow_left(store: Store) -> None:
+    name = source_lock.github_holder
+    source_lock.take(store, SRC, name("lake", "812", "1"))
+    for other in (name("refresh", "813", "1"), name("lake", "812", "1"), "a load on x"):
+        with pytest.raises(LockedError, match=r"being loaded by GitHub lake run 812\.1"):
+            source_lock.take(store, SRC, other)
+    assert source_lock.take(store, SRC, name("lake", "812", "2")).number == 2
+    assert source_lock.take(store, SRC, name("lake", "813", "1")).number == 3
+
+
+@pytest.mark.parametrize("arrived", [False, True])
+def test_a_passing_error_while_taking_the_lock_is_tried_again(store: Store, arrived: bool) -> None:
+    real = store.transport
+    failed: list[str] = []
+
+    def flaky(method: str, url: str, data: lake_sync.Body, headers: dict[str, str]) -> bytes:
+        if headers.get("x-upsert") == "false" and not failed:
+            failed.append(url)
+            if arrived:  # the lock was stored and only the answer was lost
+                real(method, url, data, headers)
+            raise ConnectionResetError
+        return real(method, url, data, headers)
+
+    store.transport = flaky
+    lock = source_lock.take(store, SRC, "loader a")
+    assert failed and lock.number == 1
+    source_lock.check(store, lock)
+
+
+@pytest.mark.parametrize("reached_storage", [False, True])
+def test_a_push_killed_while_taking_the_lock_goes_on_in_the_next(
+    store: Store, tmp_path: Path, reached_storage: bool, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    build(tmp_path, b"x")
+    real = source_lock.create
+
+    def killed(store: Store, key: str, data: bytes) -> bool:
+        if reached_storage:
+            real(store, key, data)
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(source_lock, "create", killed)
+    with pytest.raises(KeyboardInterrupt):
+        push(store, tmp_path, holder="run")
+    monkeypatch.setattr(source_lock, "create", real)
+    assert push(store, tmp_path, holder="run").locked == [] and stored(store) == b"x"
+    last = source_lock.current(store, SRC)
+    assert last and last.released
+
+
+def test_a_lapsed_loader_refused_at_the_last_moment_stays_refused(
+    store: Store, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Its parts may be older than what the other loader stored, also once that one is done."""
+    src = build(tmp_path, b"stale")
+    old = source_lock.take(store, SRC, "loader a", hours=-1)
+    (src / lake_sync.LOCK).write_text(old.dump().decode())
+    real = source_lock.create
+    theirs: list[source_lock.Lock] = []
+
+    def beaten(store: Store, key: str, data: bytes) -> bool:
+        if not theirs:
+            lock = source_lock.Lock(**{**json.loads(data), "holder": "loader b", "token": "b"})
+            theirs.append(lock)
+            assert real(store, key, lock.dump())
+        return real(store, key, data)
+
+    monkeypatch.setattr(source_lock, "create", beaten)
+    assert "a moment ago" in push(store, tmp_path, holder="loader a").locked[0]
+    source_lock.release(store, theirs[0])
+    assert "was taken by loader b" in push(store, tmp_path, holder="loader a").locked[0]
+
+
+def test_a_lock_asked_for_and_never_got_does_not_shut_its_loader_out(
+    store: Store, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def killed(*_: object) -> bool:
+        raise KeyboardInterrupt
+
+    build(tmp_path, b"x")
+    monkeypatch.setattr(source_lock, "create", killed)
+    with pytest.raises(KeyboardInterrupt):
+        push(store, tmp_path, holder="loader a")
+    monkeypatch.undo()
+    source_lock.release(store, source_lock.take(store, SRC, "loader b"))
+    assert push(store, tmp_path, holder="loader a").locked == [] and stored(store) == b"x"
+    assert not (tmp_path / SRC / lake_sync.ASKED).exists()
+    assert not any(lake_sync.ASKED in k for k in store.transport.objects)  # type: ignore[attr-defined]
+
+
+def test_the_last_push_waits_for_a_loader_that_is_nearly_done(
+    store: Store, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    build(tmp_path, b"x")
+    lock = source_lock.take(store, SRC, "loader b")
+    waited: list[float] = []
+
+    def sleep(seconds: float) -> None:
+        waited.append(seconds)
+        source_lock.release(store, lock)
+
+    store.sleep = sleep
+    monkeypatch.setattr(lake_sync, "Store", lambda **_: store)
+    monkeypatch.setenv("LAKE_LOCKS", "1")
+    assert lake_sync.main(["--lake", str(tmp_path), "push", "--only", SRC]) == 0
+    assert waited == [lake_sync.LOCK_WAITS[0]] and stored(store) == b"x"
+
+
+def test_the_command_itself_reports_a_held_source_and_stores_the_others(
+    store: Store,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """As the workflows run it, `python -m equity.lake_sync`: a refusal must not end the command."""
+    source_lock.take(store, SRC, "loader b")
+    build(tmp_path, b"y").rename(tmp_path / "xx.other.liens")
+    build(tmp_path, b"x")
+    monkeypatch.setattr(lake_sync, "Store", lambda **_: store)
+    monkeypatch.setenv("LAKE_LOCKS", "1")
+    monkeypatch.setattr(sys, "argv", ["lake_sync", "--lake", str(tmp_path), "push"])
+    with pytest.raises(SystemExit) as end:
+        runpy.run_module("equity.lake_sync", run_name="__main__")
+    assert end.value.code == 1
+    assert f"not stored: {SRC} is being loaded by loader b" in capsys.readouterr().out
+    assert store.download("xx.other.liens/party/00000.parquet") == b"y"
+
+
+def test_a_refresh_that_waited_still_judges_all_its_sources(
+    store: Store,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """One source behind and one held for a moment: the first is skipped with a warning, the second
+    stored. A source that stays held is not counted among the stored ones."""
+
+    def source(lake: Path, name: str, parts: int) -> None:
+        src = lake / name
+        (src / "party").mkdir(parents=True)
+        (src / "_parts").mkdir()
+        (src / "_plan.json").write_text(json.dumps([{"day": str(i)} for i in range(3)]))
+        for i in range(parts):
+            (src / "party" / f"{i:05d}.parquet").write_text(f"{lake.name} {i}")
+            done = {"params": {"day": str(i)}, "counts": {"party": 1}, "build": lake.name}
+            (src / "_parts" / f"{i:05d}.json").write_text(json.dumps(done))
+        if parts == 3:
+            (src / "_counts.json").write_text(json.dumps({"party": 3}))
+
+    counted: list[tuple[set[str], set[str]]] = []
+    monkeypatch.setattr(
+        lake_sync,
+        "count_overtaken",
+        lambda _, stored, skipped: counted.append((set(stored), set(skipped))),
+    )
+    theirs, ours = tmp_path / "theirs", tmp_path / "ours"
+    source(theirs, "aa.behind", 3)
+    push(store, theirs)
+    for name, parts in (("aa.behind", 1), ("bb.held", 3), ("cc.free", 3)):
+        source(ours, name, parts)
+    lock = source_lock.take(store, "bb.held", "loader b")
+    store.sleep = lambda _: source_lock.release(store, lock)
+    monkeypatch.setattr(lake_sync, "Store", lambda **_: store)
+    monkeypatch.setenv("LAKE_LOCKS", "1")
+    args = ["--lake", str(ours), "push", "--mirror", "--only", "aa.behind", "bb.held", "cc.free"]
+    assert lake_sync.main(args) == 0
+    out = capsys.readouterr().out
+    assert "waiting: bb.held" in out and "not stored: " not in out
+    assert "::warning::aa.behind: skipped" in out
+    assert counted.pop() == ({"bb.held", "cc.free"}, {"aa.behind"})
+    source_lock.take(store, "bb.held", "loader c")
+    store.sleep = lambda _: None
+    assert lake_sync.main(args) == 1
+    assert "not stored: bb.held" in capsys.readouterr().out
+    assert counted.pop() == ({"cc.free"}, {"aa.behind"})

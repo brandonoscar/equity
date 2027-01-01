@@ -668,6 +668,7 @@ class AcclaimRecorderIndex(Adapter):
             )
         self.client = client
         self._form: str | None = None
+        self._slipped = 0  # entries of the last day read that came back on a later page
         # The types the last day read by type could not be read for; None: it was not read so.
         self._unread_types: list[str] | None = None
 
@@ -798,6 +799,7 @@ class AcclaimRecorderIndex(Adapter):
 
     def _read_day(self, day: date) -> tuple[int, list[dict[str, Any]]]:
         self._unread_types = None
+        self._slipped = 0  # of the whole day, however many searches it takes
         try:
             found = self._search(day)
         except SearchFailed:
@@ -869,6 +871,8 @@ class AcclaimRecorderIndex(Adapter):
             again, more = self._grid(page_no, size)
             if again != total:
                 raise DayRefused(f"{self.source_id}: {day} total changed while paging")
+            seen = {row_id(r) for r in rows}
+            self._slipped += len({row_id(r) for r in more} & seen)
             rows.extend(more)
         return total, rows
 
@@ -899,10 +903,15 @@ class AcclaimRecorderIndex(Adapter):
             "day": day.isoformat(),
             "released_through": None if released is None else released.isoformat(),
             "total": total,
-            "missing": max(total - len(unique), 0),
+            # Rows the site counted and did not send. An entry it lists twice on one page is no
+            # missing row (`repeated` counts those); one that comes back on a later page is: the
+            # pages moved while they were read, and another row may have slipped between them.
+            "missing": max(total - len(rows) + self._slipped, 0),
             "excluded": excluded,
             "rows": [r for d in kept for r in d],
         }
+        if (repeated := len(rows) - len(unique) - self._slipped) > 0:
+            body["repeated"] = repeated
         if other_days:
             body["other_days"] = other_days
         if self._unread_types is not None:

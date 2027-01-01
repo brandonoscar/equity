@@ -1,20 +1,74 @@
-# Weekly search for new government sale and debt layers (equity.discovery): ArcGIS Online
-# and the Socrata catalog, by title. Results already configured in config/ are dropped; the
-# rest are candidates for a person to check (licence, owner, fields) before any config.
-schema_version: 1
-terms:
-  - tax sale
-  - tax deed
-  - tax lien
-  - sheriff sale
-  - foreclosure sale
-  - forfeited land
-  - delinquent tax
-  - land bank
-  - surplus funds
-  - excess proceeds
-  - code lien
-  - judgment
+# Weekly search for new government layers and tables (equity.discovery): ArcGIS Online, the
+# Socrata catalog and data.gov, by title, for each record type below. Results already
+# configured in config/ are dropped; the rest are candidates for a person to check (licence,
+# publisher, robots.txt, fields) before any config.
+#
+# record_types.<type>:
+#   group     the county coverage group the type fills (equity.county_coverage GROUPS): a
+#             candidate in a county without that group is ranked first
+#   terms     words searched for in titles; the title must carry the term
+#   columns   how the type is recognised in a layer's own field names: a regex per kind of
+#             column, all of which must match some field (names are compared in upper case).
+#             A type found this way counts whatever the title says.
+schema_version: 2
+record_types:
+  owner:
+    group: parcels
+    terms: [parcel owner, property owner, land owner, landowner, surface owner, tax parcel,
+            parcel data, assessment parcel, tax roll, assessment roll, cama]
+    columns:
+      owner: '^(CUR(RENT)?_?|PRI?M?_?)?(OWN(ER)?S?)(_?(NAME|NM|NME|LINE|FULL))?_?[0-9A-D]?$|^(OWNER|OWN)_?NAME|^NAM_?OWN|^OWNERNME'
+      parcel: 'PARCEL|PARID|^PIN|_PIN$|TAXLOT|MAP_?(NO|NUM|ID)|FOLIO|ACCOUNT|^APN|TAX_?ID|SCHEDULE|GEO_?ID'
+  deed:
+    group: sales
+    terms: [deed, property transfer, land transfer, property sale, parcel sale, real estate sale]
+    columns:
+      party: 'GRANTOR|GRANTEE|^SELLER|^BUYER'
+      event: 'DATE|_DT$|BOOK|PAGE|INSTR|DOC_?(NO|NUM|ID)|PRICE|CONSID'
+  mortgage:
+    group: recorder
+    terms: [mortgage, deed of trust, deeds of trust]
+    columns:
+      party: 'MORTGAG(OR|EE)|LENDER|BORROWER|TRUSTOR'
+      event: 'DATE|BOOK|PAGE|INSTR|AMOUNT|AMT|LOAN'
+  lien:
+    group: liens
+    terms: [lien, municipal claim, special assessment, code lien, demolition cost, unpaid utility]
+    columns:
+      lien: 'LIEN|ASSESS(MENT)?_?(BAL|DUE)|(ABATE|DEMO)\w*_?(COST|AMT|AMOUNT)'
+      amount: 'AMOUNT|AMT|BALANCE|_BAL$|_DUE$|TOTAL|COST'
+  judgment:
+    group: court
+    terms: [judgment, judgement, civil case, court filing, eviction, foreclosure case, lis pendens]
+    columns:
+      party: 'PLAINTIFF|DEFENDANT|DEBTOR|CREDITOR|RESPONDENT'
+      event: 'CASE|DOCKET|JUDG|FILED|FILING'
+  release:
+    group: recorder
+    terms: [lien release, release of lien, satisfaction of, reconveyance, released lien]
+    columns:
+      release: 'RELEASE(D)?_?(DATE|DT|BOOK|INSTR)|SATISF|RECONVEY'
+  tax_sale:
+    group: tax
+    terms: [tax sale, tax deed, tax certificate, sheriff sale, foreclosure sale, forfeited land,
+            land bank, surplus funds, excess proceeds, tax foreclosure, repository]
+    columns:
+      sale: 'SALE|AUCTION|CERTIF|BID|SURPLUS|EXCESS'
+      amount: 'AMOUNT|AMT|BID|PRICE|BALANCE|_DUE$|TAXES|JUDG'
+  tax_debt:
+    group: tax
+    terms: [tax lien, delinquent tax, tax delinquen, tax delinquent, unpaid tax, delinquent parcel,
+            tax claim]
+    columns:
+      debt: 'DELINQ|UNPAID|PAST_?DUE|TAX(ES)?_?(DUE|OWED|OWING)|BACK_?TAX|ARREAR'
 max_age_days: 365        # only items modified within this many days
 per_term: 100            # results read per term and catalog
-exclude_title_words: [training, test, demo, sample, copy, scratch]
+probe_top: 60            # new ArcGIS candidates whose layers are read, best ranked first
+exclude_title_words: [training, test, demo, sample, copy, scratch, example, tutorial, survey123]
+# A layer about somewhere else, or about something the words above also mean.
+exclude_title_phrases: [land bank of, dirty deeds, conservation easement, clean water, food bank,
+                        water conservation,
+                        # counts and maps with no debtor or parcel behind them (first run, 2026-12-28)
+                        eviction, evictions, deed restricted, deed restriction, deed restrictions,
+                        easement, easements, drawings repository, address repository, median,
+                        percent, cost burden, mortgage status, mortgage interest]
