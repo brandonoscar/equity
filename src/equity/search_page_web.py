@@ -502,6 +502,8 @@ class Page:
                     or sum(p["court_counts"].values()) > len(p["court"])
                 )
                 only = "Read from the papers and cases shown above only. " if cut else ""
+                if g == "owner" and p["properties"]["total"] > sp.MAX_TIED:
+                    only = f"Read from the first {sp.MAX_TIED:,} properties only. "
                 out.append(f"<h2>{title} ({counted(p['linked'][g])})</h2>"
                            f"<p class='soft small'>{only}"
                            "A lead to follow, not proof of a tie.</p>")  # fmt: skip
@@ -594,7 +596,8 @@ class Page:
         return self.shell(place(p) or p["uid"], "".join(out))
 
     def on_parcel(self, p: dict[str, Any]) -> str:
-        out = [f"<h2>Recorded on this property ({len(p['papers'])})</h2>"]
+        newest = f", the newest {len(p['papers'])} shown" if p["on_it"] > len(p["papers"]) else ""
+        out = [f"<h2>Recorded on this property ({p['on_it']:,}{newest})</h2>"]
         if p["papers"]:
             out.append(table(["Date", "Paper", "Amount", "Names on it"], [
                 [e(sp.printed_date(d["recorded_on"])), paper_name(d)

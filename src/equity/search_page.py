@@ -34,6 +34,8 @@ MAX_PAPERS = 60  # papers of each kind on a name's page, newest first
 MAX_GRADED = 150  # same-name debts graded on a parcel's page, newest first
 MAX_SHOWN = 40  # of those, listed: the best grades first
 MAX_LINKED = 30  # linked names of each kind
+MAX_TIED = 2000  # properties read for who owns one with a name: more is a state or a bank
+MAX_ON_LOT = 200  # papers listed on one property, newest first
 MAX_QUERY = 200  # characters read of a question
 GRADES = {
     "A": "Tied by the records",
@@ -863,10 +865,11 @@ def linked(
 ) -> dict[str, dict[str, Any]]:  # fmt: skip
     """Names tied to this one: owning a property with it, on the same paper or court case (lenders,
     creditors and trustees left out: they are on everybody's), and at the same mailing address.
-    `total` counts them all, `rows` the first MAX_LINKED."""
+    `total` counts them all, `rows` the first MAX_LINKED. Co-owners are read from the first
+    MAX_TIED properties."""
     found: dict[str, list[dict[str, Any]]] = {"owner": [], "paper": [], "address": []}
     with_it: dict[str, dict[str, Any]] = {}
-    for o in owners_of(con, uids) if uids else []:
+    for o in owners_of(con, uids[:MAX_TIED]) if uids else []:
         if o["name_key"] not in (None, "", key) and not o["name_flag"]:
             r = with_it.setdefault(o["name_key"], {**o, "lots": set()})  # owners_of is by name
             r["lots"].add(o["parcel_uid"])
@@ -900,11 +903,13 @@ def parcel(con: duckdb.DuckDBPyConnection, uid: str) -> dict[str, Any] | None:
     number only a paper or a tax list prints is answered too (`on_roll` false)."""
     ready(con)
     hidden = Hidden()
-    papers = _drawn(con, _rows(con, f"""
+    docs = _rows(con, f"""
         SELECT DISTINCT {PAPER} FROM instruments
         WHERE (source_id, instrument_uid) IN (
             SELECT (source_id, instrument_uid) FROM instrument_parcels WHERE parcel_uid = ?)
-        ORDER BY recorded_on DESC NULLS LAST, instrument_uid""", [uid]), hidden)  # noqa: S608  # fmt: skip
+        ORDER BY recorded_on DESC NULLS LAST, instrument_uid""", [uid])  # noqa: S608  # fmt: skip
+    on_it = {(d["source_id"], d["instrument_uid"]) for d in docs}
+    papers = _drawn(con, docs[:MAX_ON_LOT], hidden)
     lists = _rows(con, """SELECT DISTINCT source_id, certificate_no, status_raw, times_listed,
                                  observed_on
                           FROM tax_delinquencies WHERE parcel_uid = ?
@@ -925,9 +930,8 @@ def parcel(con: duckdb.DuckDBPyConnection, uid: str) -> dict[str, Any] | None:
         **top, "uid": uid, "land_use": use[0]["land_use_desc"] if use else None,
         "acres": acres[0]["acres"], "sources": sorted({r["source_id"] for r in use}),
         "owners": seen, "kept_back": len(owners) - len(seen),
-        "papers": papers, "tax_lists": lists,
-        "same_name": same_name_debts(
-            con, seen, {(d["source_id"], d["instrument_uid"]) for d in papers}),
+        "papers": papers, "on_it": len(docs), "tax_lists": lists,
+        "same_name": same_name_debts(con, seen, on_it),
     }  # fmt: skip
 
 

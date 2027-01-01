@@ -780,6 +780,15 @@ def test_a_file_of_two_states_names_each_countys_state(con: duckdb.DuckDBPyConne
     assert "Search OH, WV property" in page.home()
 
 
+def test_a_long_list_is_cut_and_says_so(site: web.Site, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(sp, "MAX_ON_LOT", 0)
+    assert "Recorded on this property (1, the newest 0 shown)" in _ok(site, f"/parcel?id={LOT}")
+    who = f"/name?key=ALDER+JOAN+{T}"
+    assert "properties only" not in _ok(site, who)
+    monkeypatch.setattr(sp, "MAX_TIED", 1)
+    assert "Read from the first 1 properties only." in _ok(site, who)
+
+
 def test_linked_names_say_when_the_cases_were_cut(
     site: web.Site, monkeypatch: pytest.MonkeyPatch
 ) -> None:
