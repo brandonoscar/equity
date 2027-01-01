@@ -21,6 +21,10 @@ at the same bytes a judgment, and `plan` gives the real one.
 | `ga.dougherty.magistrate_judgments` | 3,346 |
 | `oh.sandusky.county_civil_judgments` | 2,857 |
 
+The export of 2026-11-28 is also too old to have a table of court endings, so judgments already in
+it can look open when they were paid. `plan` lists the courts in it that have endings in storage,
+to be read again; they are not in the counts and sizes here.
+
 None of the 70 is in `config/paused_sources.yaml`. Their terms were not read again for this plan.
 `ca.dir.labor_judgments` stays out: it is not loaded and its paid status is not read.
 
@@ -118,8 +122,9 @@ its counts were not compared.
 
 The addition itself was tried on 2027-01-01 with real rows from a local copy of the index: two
 court sources (Citrus County FL and Harris County TX, 51,196 judgments) added to an index of three
-others. The pulled result was compared with a full export of all five: 82 tables and 3,582,992
+others. The pulled result was compared with a full export of all five: 83 tables and 3,582,992
 rows, no difference.
+
 ## What a load changes for the reader
 
 - With the court's endings read (PR 415), 17,709 Westchester, 14,364 Dauphin and 9,297 Lancaster
