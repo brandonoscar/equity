@@ -745,7 +745,7 @@ def test_court_judgments_match_businesses_by_county_for_review(tmp_path: Path) -
          "entered_on": "2020-01-01", "principal": 9.0, "jurisdiction": "06037"}])  # fmt: skip
     _write(c / "judgment_event" / "0.parquet", [{"judgment_uid": "none", "event": "satisfied"}])
     _write(o / "party" / "0.parquet", [
-        {"party_id": "o1", "raw_name": "ACME HOLDINGS INC", "party_kind": "org",
+        {"party_id": "o1", "raw_name": "ACME HOLDINGS L.L.C.", "party_kind": "org",
          "org_name_norm": "ACME HOLDINGS", "address_id": None}])  # fmt: skip
     _write(o / "owner_snapshot" / "0.parquet", [{"parcel_uid": "36061-1", "party_id": "o1"}])
     _write(o / "parcel" / "0.parquet", [{"parcel_uid": "36061-1", "situs_address_id": None}])
@@ -2192,7 +2192,7 @@ def test_po_boxes_numbered_streets_company_and_and_no_zip_addresses(tmp_path: Pa
         ],
     )
     owners = [("o1", "LEE ANN", "unknown", None), ("o2", "RAY BO", "unknown", None),
-              ("o3", "SMITH & SONS LLC", "org", "SMITH & SONS"),
+              ("o3", "SMITH & SONS INC", "org", "SMITH & SONS"),
               ("o4", "DOE CY", "unknown", None)]  # fmt: skip
     _write(o / "party" / "0.parquet", [
         {"party_id": k, "raw_name": n, "party_kind": kind, "org_name_norm": norm,
@@ -3060,4 +3060,86 @@ def test_a_debt_on_a_parcel_whose_owner_now_is_someone_else_is_only_review(
         "t5": ("lien_names_parcel", "auto", None),
         "t6": ("lien_names_parcel", "auto", True),
         "t7": ("lien_names_parcel", "review", False),
+    }
+
+
+def test_company_names_of_two_legal_forms_are_two_companies(tmp_path: Path) -> None:
+    """TESTCO ALPHA INC and TESTCO ALPHA LLC are two registrations: at one address the pair is
+    only review, by county alone it is no match. One form spelled two ways (LLC, L.L.C.), INC
+    against CORP, and CO (no kind of its own) still match as before."""
+    lk = tmp_path / "lake"
+    d, c, o = lk / "zz.debts", lk / "zz.courts", lk / "zz.parcels"
+    liens = {
+        "d1": ("TESTCO ALPHA INC", "a1"),  # LLC owner at the same address: review
+        "d4": ("TESTCO DELTA INC", "a4"),  # CORP owner at the same address: auto
+        "d5": ("TESTCO ECHO CO", "a5"),
+    }  # LLC owner at the same address: auto
+    _write(d / "address" / "0.parquet", [
+        _addr("a1", "1 TEST ST", "10001"), _addr("a4", "4 TEST ST", "10001"),
+        _addr("a5", "5 TEST ST", "10001")])  # fmt: skip
+    _write(d / "party" / "0.parquet", [
+        {"party_id": k, "raw_name": n, "party_kind": "org",
+         "org_name_norm": n.rsplit(" ", 1)[0], "address_id": a}
+        for k, (n, a) in liens.items()])  # fmt: skip
+    _write(
+        d / "instrument_party" / "0.parquet",
+        [{"instrument_uid": f"i{k}", "party_id": k, "role": "debtor"} for k in liens],
+    )
+    _write(d / "instrument" / "0.parquet", [
+        {"instrument_uid": f"i{k}", "source_id": "zz.debts", "doc_type": "TAX_LIEN_STATE",
+         "recorded_on": "2026-01-01", "principal_amount": 10.0} for k in liens])  # fmt: skip
+    # Judgments in the parcels' county, with no debtor address: org_name_county only.
+    judged = {
+        "k2": "TESTCO BRAVO, INC",  # LLC owner: no match
+        "k3": "TESTCO CHARLIE LLC",  # L.L.C. owner: review, as before
+        "k6": "TESTCO FOXTROT INC",
+    }  # LP owner: no match
+    _write(c / "party" / "0.parquet", [
+        {"party_id": k, "raw_name": n, "party_kind": "org",
+         "org_name_norm": n.replace(",", "").rsplit(" ", 1)[0], "address_id": None}
+        for k, n in judged.items()])  # fmt: skip
+    _write(
+        c / "case_party" / "0.parquet",
+        [{"case_uid": f"c{k}", "party_id": k, "role": "debtor"} for k in judged],
+    )
+    _write(c / "judgment" / "0.parquet", [
+        {"judgment_uid": f"j{k}", "case_uid": f"c{k}", "source_id": "zz.courts",
+         "entered_on": "2020-01-01", "principal": 7000.0, "jurisdiction": "36061"}
+        for k in judged])  # fmt: skip
+    _write(c / "judgment_event" / "0.parquet", [{"judgment_uid": "none", "event": "satisfied"}])
+    owners = [("o1", "TESTCO ALPHA LLC", "m1"), ("o2", "TESTCO BRAVO LLC", None),
+              ("o3", "TESTCO CHARLIE L.L.C.", None), ("o4", "TESTCO DELTA CORP", "m4"),
+              ("o5", "TESTCO ECHO LLC", "m5"), ("o6", "TESTCO FOXTROT LP", None)]  # fmt: skip
+    _write(o / "address" / "0.parquet", [
+        _addr("m1", "1 TEST ST", "10001"), _addr("m4", "4 TEST ST", "10001"),
+        _addr("m5", "5 TEST ST", "10001")])  # fmt: skip
+    _write(
+        o / "party" / "0.parquet",
+        [
+            {
+                "party_id": k,
+                "raw_name": n,
+                "party_kind": "org",
+                "org_name_norm": n.rsplit(" ", 1)[0],
+                "address_id": a,
+            }
+            for k, n, a in owners
+        ],
+    )
+    _write(
+        o / "parcel" / "0.parquet",
+        [{"parcel_uid": f"36061-{k}", "situs_address_id": None} for k, *_ in owners],
+    )
+    _write(o / "owner_snapshot" / "0.parquet",
+           [{"parcel_uid": f"36061-{k}", "party_id": k} for k, *_ in owners])  # fmt: skip
+    out = tmp_path / "out"
+    run(lk, out, ["zz.debts"], ["zz.parcels"], court_sources=["zz.courts"])
+    m = {r[0]: r[1:] for r in duckdb.connect().execute(
+        f"SELECT debtor_party_id, owner_party_id, rule_id, decision "
+        f"FROM '{out.as_posix()}/matches.parquet'").fetchall()}  # fmt: skip
+    assert m == {
+        "d1": ("o1", "org_name_address", "review"),
+        "k3": ("o3", "org_name_county", "review"),
+        "d4": ("o4", "org_name_address", "auto"),
+        "d5": ("o5", "org_name_address", "auto"),
     }
