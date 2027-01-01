@@ -171,6 +171,22 @@ def test_a_transcript_names_its_court() -> None:
 @pytest.mark.parametrize(("what", "event"), [
     ("SATISFACTION PIECE", "satisfied"), ("SATISFACTION EXECUTION", "satisfied"),
     ("PARTIAL SAT EXECUTION", "partial_satisfaction"), ("VACATED", "vacated"),
+    ("PART SAT EXECUTION", "partial_satisfaction"), ("PART SAT PIECE", "partial_satisfaction"),
+    ("PAT SAT EXECUTION", "partial_satisfaction"), ("PARTSAT EXECUTION", "partial_satisfaction"),
+    ("CORRECTED: PART SAT EXECUTION", "partial_satisfaction"),
+    ("PART SAT PIECE-$10.00 REMAINS UNPAID", "partial_satisfaction"),
+    ("SAT PIECE VS TESTOWNER BOB", "partial_satisfaction"),
+    ("SAT PIECE VS. TESTOWNER BOB", "partial_satisfaction"),
+    ("JUDGT DELETED-ENTERED IN ERROR", "vacated"), ("DELETED- DUPLICATE ENTRY", "vacated"),
+    ("JUDGMENT DELETED-DUPLICATE ENTRY", "vacated"),
+    ("CLERICAL ERROR: JUDGMENT DELETED", "vacated"),
+    ("REVERSED BY APPELLATE DIVISION ORDER", "vacated"),
+    ("RELEASE", "satisfied"), ("RELEASED", "satisfied"),
+    ("RELEASE OF JUDGMENT LIEN", "satisfied"),
+    ("FULLY SATISFIED PER NY COUNTY ORDER", "satisfied"),
+    ("PART SATEXECUTION", "partial_satisfaction"),
+    ("JUDGMENT VACATED BY ORDER", "vacated"), ("TRANSCRIPT OF JUDGMENT VACATED", "vacated"),
+    ("JUDGMENT DEEMED NULL & VOID", "vacated"),
 ])  # fmt: skip
 def test_amendment_wordings(what: str, event: str) -> None:
     site = Site([grid_row("1-25", "TESTOWNER ANN", "TESTOWNER LLC", "2025/02/04")],
@@ -179,9 +195,19 @@ def test_amendment_wordings(what: str, event: str) -> None:
     assert (e["event"], str(e["amount"])) == (event, "100.00")
 
 
-def test_unknown_amendment_is_an_issue_not_an_event() -> None:
+@pytest.mark.parametrize("what", [
+    "SOMETHING NEW",
+    # Not a payment: a discharge, a release of one property or one defendant, an undone
+    # satisfaction, an unsatisfied execution, a corrected amount.
+    "BY BANKRUPTCY COURT ORDER", "RELEASED AS TO CERTAIN PREMISES", "RELEASE VS TESTOWNER BOB",
+    "SATISFACTION DELETED- ENTERED IN ERROR", "SATISFACTION VACATED BY ORDER",
+    "UNSATISFIED EXECUTION", "ERROR: AMOUNT CORRECTED",
+    "DELETED SATISFACTION", "DELETED: SAT PIECE ENTERED IN ERROR", "REVERSED IN PART",
+    "REVERSED AS TO TESTOWNER BOB", "FULLY SATISFIED AS TO TESTOWNER BOB",
+])  # fmt: skip
+def test_unknown_amendment_is_an_issue_not_an_event(what: str) -> None:
     site = Site([grid_row("1-25", "TESTOWNER ANN", "TESTOWNER LLC", "2025/02/04")],
-                {"t": detail(5, amended("SOMETHING NEW"))})  # fmt: skip
+                {"t": detail(5, amended(what))})  # fmt: skip
     rows = rows_of(site.adapter())
     assert not table(rows, "judgment_event")
     assert [i["issue_code"] for i in table(rows, "data_issue")] == ["judgment_amendment_unmapped"]

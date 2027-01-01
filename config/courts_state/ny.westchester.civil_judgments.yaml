@@ -28,6 +28,22 @@ excluded_courts:
 # 'judgment_amendment_unmapped'.
 amendments:
   '\bPARTIAL\s+SAT|\bSATISF.*\bPARTIAL': partial_satisfaction
+  # "PART SAT EXECUTION", "PART SAT PIECE" and their typos (PAT SAT, PARTSAT), also after
+  # "CORRECTED:". Owner-approved 2027-01-01.
+  '^(CORRECTED:\s*)?PAR?T\s*SAT(\b|EXEC)': partial_satisfaction
+  # A satisfaction piece against one named defendant: the others may still owe.
+  '^SAT\s+PIE\w*\s+VS\b': partial_satisfaction
+  # The judgment itself deleted (entered in error, duplicate entry) or reversed on appeal. A
+  # deleted or vacated *satisfaction* ("SATISFACTION DELETED-...") is not matched and stays an
+  # unmapped issue.
+  '^(CLERICAL\s+ERROR:\s*)?(JUDG\w*\s+)?DELETED\b(?!.*\bSAT)': vacated
+  '^(TRANSCRIPT\s+OF\s+)?JUDG\w*\s+(VACATED|DEEMED\s+NULL)': vacated
+  '^REVERSED\b(?!\s+(IN\s+PART|AS\s+TO))': vacated
+  # A bare release of the judgment, or "FULLY SATISFIED". "RELEASED AS TO CERTAIN PREMISES"
+  # (one property) and "RELEASE VS <one defendant>" are not matched.
+  '^RELEASED?$|^RELEASE\s+OF\s+JUDGMENT(\s+LIEN)?$': satisfied
+  '^FULLY\s+SATISFIED\b(?!\s+AS\s+TO)': satisfied
+  # "BY BANKRUPTCY COURT ORDER" is left unmapped on purpose: a discharge is not a payment.
   '^SATISFACTION\s+PIECE': satisfied
   # An execution returned satisfied (CPLR 5021); one returned in part reads PARTIAL SAT EXECUTION.
   '^SATISFACTION\s+EXECUTION': satisfied
