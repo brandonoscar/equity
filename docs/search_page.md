@@ -17,7 +17,7 @@ cannot read it through the browser. What was asked is not logged, and pages are 
 ## The search file
 
 It reads any search file. One file holds one state, or several (`--states AR LA AL`), made on this
-machine from the stored source files, so no one needs the 34 GB index. Twenty-five places are built
+machine from the stored source files, so no one needs the 34 GB index. Twenty-eight places are built
 and checked; see below:
 
 ```bash
@@ -173,18 +173,33 @@ or housing decisions (FCRA).
 - The recorder indexes of Oklahoma County in Oklahoma (stopped for good) and of Cerro Gordo and
   Hamilton in Iowa had not finished loading, so they are not in the file.
 
+**New Mexico, Montana and Delaware**, one file (1.6 GB, 1 January 2027)
+
+| | Counties with property | Properties | With a street address | Counties with recorded papers |
+|---|---|---|---|---|
+| New Mexico | 20 of 33 | 1,173,407 | 636,807 | 3 (Grant, Hidalgo and Rio Arriba) |
+| Montana | 56 of 56 | 887,716 | 520,853 | 4 (Glacier, Golden Valley, Lewis and Clark, Missoula) |
+| Delaware | 3 of 3 | 455,864 | 286,776 | 2 (New Castle and Sussex) |
+
+- No court cases are held in any of the three.
+- New Mexico's and Montana's papers print no parcel number the page can use, so they are found by
+  name only. In Delaware half of them (600,089 of 1,207,437) print one. 10,696 of New Castle's
+  118,334 numbers and 6,037 of Sussex's 108,461 are not on the roll, and the page says so.
+- The recorder indexes of Gallatin, Lake, Liberty, Lincoln, Mineral and Valley in Montana had not
+  finished loading, so they are not in the file.
+
 ## Checked
 
 4 processors, one question at a time. Middle, and 19 of 20 within:
 
-| Question | West Virginia | Indiana | Pennsylvania | Eight small states | AL AR DC ID LA MO | MI NH RI VA WI | OK IA KY |
-|---|---|---|---|---|---|---|---|
-| Properties | 1,503,369 | 3,819,915 | 4,891,994 | 4,249,363 | 9,383,955 | 11,040,820 | 3,034,594 |
-| Name | 1.1 s, 1.7 s | 1.3 s, 2.3 s | 1.6 s, 3.2 s | 1.0 s, 1.5 s | 1.3 s, 2.3 s | 1.7 s, 3.5 s | 1.1 s, 1.6 s |
-| Address | 0.4 s, 0.7 s | 0.9 s, 2.0 s | 1.6 s, 3.6 s | 0.8 s, 1.4 s | 1.4 s, 2.2 s | 2.0 s, 3.2 s | 0.7 s, 1.3 s |
-| Parcel number | 0.3 s, 0.3 s | 1.1 s, 1.4 s | 1.2 s, 1.5 s | 0.8 s, 0.9 s | 1.5 s, 1.8 s | 2.0 s, 2.6 s | 0.5 s, 0.6 s |
-| Property page | 0.2 s, 0.8 s | 0.3 s, 0.7 s | 1.1 s, 2.3 s | 0.4 s, 0.6 s | 0.5 s, 1.0 s | 0.5 s, 1.2 s | 0.3 s, 0.5 s |
-| Name page | 0.5 s, 1.3 s | 0.6 s, 1.4 s | 0.5 s, 1.5 s | 0.5 s, 1.0 s | 0.6 s, 1.3 s | 0.7 s, 1.7 s | 0.3 s, 0.4 s |
+| Question | West Virginia | Indiana | Pennsylvania | Eight small states | AL AR DC ID LA MO | MI NH RI VA WI | OK IA KY | NM MT DE |
+|---|---|---|---|---|---|---|---|---|
+| Properties | 1,503,369 | 3,819,915 | 4,891,994 | 4,249,363 | 9,383,955 | 11,040,820 | 3,034,594 | 2,516,987 |
+| Name | 1.1 s, 1.7 s | 1.3 s, 2.3 s | 1.6 s, 3.2 s | 1.0 s, 1.5 s | 1.3 s, 2.3 s | 1.7 s, 3.5 s | 1.1 s, 1.6 s | 1.0 s, 1.6 s |
+| Address | 0.4 s, 0.7 s | 0.9 s, 2.0 s | 1.6 s, 3.6 s | 0.8 s, 1.4 s | 1.4 s, 2.2 s | 2.0 s, 3.2 s | 0.7 s, 1.3 s | 0.4 s, 0.8 s |
+| Parcel number | 0.3 s, 0.3 s | 1.1 s, 1.4 s | 1.2 s, 1.5 s | 0.8 s, 0.9 s | 1.5 s, 1.8 s | 2.0 s, 2.6 s | 0.5 s, 0.6 s | 0.5 s, 0.5 s |
+| Property page | 0.2 s, 0.8 s | 0.3 s, 0.7 s | 1.1 s, 2.3 s | 0.4 s, 0.6 s | 0.5 s, 1.0 s | 0.5 s, 1.2 s | 0.3 s, 0.5 s | 0.2 s, 0.6 s |
+| Name page | 0.5 s, 1.3 s | 0.6 s, 1.4 s | 0.5 s, 1.5 s | 0.5 s, 1.0 s | 0.6 s, 1.3 s | 0.7 s, 1.7 s | 0.3 s, 0.4 s | 0.2 s, 0.7 s |
 
 Most of a name search is the index's own name scoring (`equity.search.rank`). Slower than that: a
 post office box in wide use (2 seconds in West Virginia, up to 10 in the larger files), the page of
@@ -204,9 +219,10 @@ minute.
 | AL AR DC ID LA MO | 200 | 200 | none held |
 | MI NH RI VA WI | 200 | 200 | none held |
 | OK IA KY | 200 | 200 | 430 |
+| NM MT DE | 200 | 200 | none held |
 
-- **Values alone**: 3,000 more properties in each of the last five files, all the source's own.
-- **Nothing left out**: in the last two files the page's own totals are every property, paper, sale
+- **Values alone**: 3,000 more properties in each of the last six files, all the source's own.
+- **Nothing left out**: in the last three files the page's own totals are every property, paper, sale
   and judgment in storage, but for 10,536 redemptions on Linn County, Iowa's tax-sale list, which
   are on their property's page and not in the totals.
 - **Against West Virginia's own roll, live**: 150 properties. Owner, value and year the same on all.
