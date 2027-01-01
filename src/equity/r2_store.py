@@ -4,10 +4,11 @@ R2 charges nothing for downloads, so the index export (about 34 GB, pulled by ev
 that needs it) lives here instead of the Supabase lake bucket, whose egress is billed. The
 lake itself stays in Supabase.
 
-Where the index lives is set in config/index_store.yaml. The API token (permission "Workers
-R2 Storage Bucket Item Write", or Read for a machine that only pulls) comes from
-CLOUDFLARE_API_TOKEN. When it is unset, requests go out with a placeholder that a proxy which
-injects the token, as in the cloud session, replaces.
+Where the index lives is set in config/index_store.yaml. The API token (account permission
+"Workers R2 Storage Write", or Read for a machine that only pulls: a token for one bucket's
+objects works only with R2's S3 API, not this one) comes from CLOUDFLARE_API_TOKEN.
+When it is unset, requests go out with a placeholder that a proxy which injects the token, as in
+the cloud session, replaces.
 
 API (developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/objects):
 GET and PUT /accounts/{account}/r2/buckets/{bucket}/objects/{key} (PUT takes at most 300 MB;
@@ -44,6 +45,7 @@ class R2Store:
     retries: int = 5
     sleep: Callable[[float], None] = time.sleep
     log: Callable[[str], None] = field(default=print)
+    pace: Callable[[], None] = field(default=lambda: None)  # called before every request
 
     def _url(self, key: str = "") -> str:
         base = f"{API}/accounts/{self.account}/r2/buckets/{self.bucket}/objects"
@@ -52,6 +54,7 @@ class R2Store:
     def _call(self, method: str, url: str, data: Body, headers: dict[str, str]) -> bytes:
         auth = {"Authorization": f"Bearer {self.token or 'proxy-injected'}", **headers}
         for attempt in range(self.retries + 1):
+            self.pace()
             try:
                 return self.transport(method, url, data, auth)
             except urllib.error.HTTPError as exc:
@@ -73,6 +76,22 @@ class R2Store:
 
     def download(self, key: str) -> bytes:
         return self._call("GET", self._url(key), None, {})
+
+    def list_all(self, prefix: str) -> dict[str, tuple[int, str]]:
+        """{key: (size, eTag)} of every object whose key starts with prefix. The eTag is the MD5
+        of what was uploaded."""
+        found: dict[str, tuple[int, str]] = {}
+        cursor = ""
+        while True:
+            q = {"prefix": prefix, "per_page": "1000"} | ({"cursor": cursor} if cursor else {})
+            body = json.loads(self._call("GET", f"{self._url()}?{urllib.parse.urlencode(q)}",
+                                         None, {}))  # fmt: skip
+            for obj in body.get("result") or []:
+                found[obj["key"]] = (int(obj.get("size") or 0), str(obj.get("etag") or ""))
+            info = body.get("result_info") or {}
+            cursor = info.get("cursor") or ""
+            if not info.get("is_truncated") or not cursor:
+                return found
 
     def list_dir(self, prefix: str) -> tuple[dict[str, int], list[str]]:
         """({file name: size}, [sub-folder names]) directly under prefix, as Store.list_dir."""
