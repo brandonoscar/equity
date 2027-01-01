@@ -150,6 +150,8 @@ def paper_name(d: dict[str, Any]) -> str:
 
 
 def amount_of(d: dict[str, Any]) -> str:
+    if len(d.get("amounts") or []) > 1:
+        return " or ".join(money(x) for x in d["amounts"])
     if d.get("amount") is not None:
         return money(d["amount"])
     if d.get("consideration") is not None:
@@ -166,8 +168,10 @@ def debts_of(x: dict[str, Any]) -> str:
 
 
 def judgments_of(x: dict[str, Any]) -> str:
-    over = f"<div class=ref>{x['ended']:,} satisfied or vacated</div>" if x["ended"] else ""
-    return f"{x['judged']:,}{over}"
+    """Court judgments against a name, and those that name it and do not say who owes."""
+    said = (("ended", "satisfied or vacated"), ("unsaid", "more, court does not say who owes"))
+    more = [f"{x[k]:,} {t}" for k, t in said if x[k]]
+    return f"{x['judged']:,}" + "".join(f"<div class=ref>{e(m)}</div>" for m in more)
 
 
 def case_name(d: dict[str, Any]) -> str:
@@ -188,13 +192,14 @@ def sum_of(d: dict[str, Any]) -> str:
     """A judgment's amount as its court prints it, interest and costs apart."""
     if d["judgment_uid"] is None:
         return "<span class=soft>no judgment held</span>"
-    if d["group"] == "case":
-        return (
-            f"{money(d['principal'])}<div class=ref>the court names another party as owing it</div>"
-        )
-    more = [f"{money(d[k])} {k}" for k in ("interest", "costs") if d[k]]
-    return (money(d["principal"]) if d["principal"] else "none printed") + "".join(
-        f"<div class=ref>plus {e(x)}</div>" for x in more)  # fmt: skip
+    out = []
+    for x in d["sums"] or [{}]:
+        said = money(x["principal"]) if x.get("principal") else "none printed"
+        more = [f"plus {money(x[k])} {k}" for k in ("interest", "costs") if x.get(k)]
+        out.append(f"<div>{e(said)}</div>" + "".join(f"<div class=ref>{e(m)}</div>" for m in more))
+    if len(d["sums"]) > 1:
+        out.append("<div class=ref>stored more than once, with different amounts</div>")
+    return "".join(out)
 
 
 def ends(found: list[str]) -> str:
@@ -290,6 +295,9 @@ class Page:
         if court := [x["county"].removesuffix(" County") for x in c["counties"] if x["judgments"]]:
             say.append(f"Court judgments are held for {len(court)} of {len(c['counties'])} "
                        f"counties: {', '.join(court)}.")  # fmt: skip
+        if c["unplaced"]:
+            say.append(f"{c['unplaced']:,} court judgments are held whose court does not give a "
+                       "county.")  # fmt: skip
         bare = sum(x["properties"] - x["addressed"] for x in c["counties"])
         if bare:
             say.append(f"{bare:,} of {sum(x['properties'] for x in c['counties']):,} properties "
@@ -313,7 +321,20 @@ class Page:
             " ".join(say)) + "</p>"  # fmt: skip
 
     def courts(self) -> bool:
-        return any(c["judgments"] for c in self.cover["counties"])
+        return bool(self.cover["unplaced"]) or any(
+            c["judgments"] for c in self.cover["counties"])  # fmt: skip
+
+    def courts_held(self, fips: str | None) -> str:
+        """What a page's court judgments were looked for in, for the county it is about or all."""
+        held = [c for c in self.cover["counties"] if c["judgments"]]
+        if not self.courts():
+            return "No court judgments are in this file, so none can show here."
+        where = self.by_fips.get(fips or "")
+        if where and not where["judgments"]:
+            return (f"No court judgments are held for {where['county']}, so its own courts' "
+                    "judgments cannot show here.")  # fmt: skip
+        return (f"Court judgments are held for {len(held)} of {len(self.cover['counties'])} "
+                "counties only.")  # fmt: skip
 
     def coverage(self) -> str:
         rows = []
@@ -431,7 +452,7 @@ class Page:
         own = p["properties"]
         out.append(f"<h2>Properties owned under this name ({counted(own)})</h2>")
         out.append(parcel_table(own["rows"]) if own["total"] else "<p>None held.</p>")
-        out.append(self.court(p))
+        out.append(self.court(p, county))
         for g, title in (("owes", "Debts and court orders recorded against this name"),
                          ("unsided", "Debt papers that do not say which side this name is on"),
                          ("loan", "Mortgages and loan papers"),
@@ -455,8 +476,11 @@ class Page:
                                ("paper", "Named on the same paper or court case", "papers"),
                                ("address", "Same mailing address", "sources")):  # fmt: skip
             if rows := p["linked"][g]["rows"]:
-                cut = g == "paper" and sum(p["counts"].values()) > len(p["papers"])
-                only = "Read from the papers shown above only. " if cut else ""
+                cut = g == "paper" and (
+                    sum(p["counts"].values()) > len(p["papers"])
+                    or sum(p["court_counts"].values()) > len(p["court"])
+                )
+                only = "Read from the papers and cases shown above only. " if cut else ""
                 out.append(f"<h2>{title} ({counted(p['linked'][g])})</h2>"
                            f"<p class='soft small'>{only}"
                            "A lead to follow, not proof of a tie.</p>")  # fmt: skip
@@ -471,18 +495,25 @@ class Page:
         out.append(f"<p class='soft small'>Answered in {took:.2f} seconds.</p>")
         return self.shell(p["name"], "".join(out), "", "auto", county)
 
-    def court(self, p: dict[str, Any]) -> str:
+    def court(self, p: dict[str, Any], county: str | None) -> str:
         """The court judgments and cases that name this name, when the file holds any courts."""
         out = []
         for g, title in (("against", "Court judgments against this name"),
+                         ("unsaid", "Court judgments that do not say who owes"),
                          ("won", "Court judgments this name won"),
-                         ("case", "Court cases, no judgment held against this name")):  # fmt: skip
+                         ("other", "Court judgments another party owes"),
+                         ("case", "Court cases with no judgment held")):  # fmt: skip
             rows = [d for d in p["court"] if d["group"] == g]
             if not rows and not (g == "against" and self.courts()):
                 continue
             n = p["court_counts"].get(g, 0)
             newest = f", the newest {len(rows)} shown" if n > len(rows) else ""
             out.append(f"<h2>{title} ({n:,}{newest})</h2>")
+            if g == "against":
+                out.append(f"<p class='soft small'>{e(self.courts_held(county))}</p>")
+            if g == "unsaid":
+                out.append("<p class='soft small'>The court lists this name as a party, not "
+                           "who won or who owes. Read the case to tell.</p>")  # fmt: skip
             out.append(table(["Date", "Case", "Amount", "Names on it", "County"], [
                 [e(sp.printed_date(d["entered_on"] or d["filed_on"]))
                  + ("" if d["entered_on"] else "<div class=ref>filed</div>"),
@@ -563,13 +594,15 @@ class Page:
 
     def under_name(self, p: dict[str, Any], county: dict[str, Any] | None) -> str:
         s = p["same_name"]
-        out = ["<h2>Debts, mortgages and court judgments under an owner's name "
+        court = " and court judgments" if self.courts() else ""
+        out = [f"<h2>Debts{',' if court else ' and'} mortgages{court} under an owner's name "
                f"({s['total']:,})</h2>"
                "<p class=note>These papers do not print this parcel. They share a name with an "
                "owner, which is a lead, not proof that this owner owes them.</p>"]  # fmt: skip
         if county and not county["papers"]:
             out.append(f"<p class=note>No recorded papers are held for {e(county['county'])}, so "
                        "its own mortgages and liens cannot show here.</p>")  # fmt: skip
+        out.append(f"<p class=note>{e(self.courts_held(p['uid'][:5]))}</p>")
         if s["skipped"]:
             out.append("<p class=note>Not looked up, because the name is one word or is marked as "
                        "no person who owes: " + ", ".join(names_link(x) for x in s["skipped"])

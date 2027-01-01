@@ -438,7 +438,7 @@ def test_each_kind_of_paper_is_counted_before_it_is_cut(
     monkeypatch.setattr(sp, "MAX_PAPERS", 1)
     body = _ok(site, "/name?key=ALDER+JOAN+TESTOWNER")
     assert "Debts and court orders recorded against this name (2, the newest 1 shown)" in body
-    assert "Read from the papers shown above only." in body
+    assert "Read from the papers and cases shown above only." in body
     here = _ok(site, "/name?key=ALDER+JOAN+TESTOWNER&county=54107")
     assert "Only Wood County, WV is shown here" in here
 
@@ -625,9 +625,9 @@ def test_a_court_judgment_is_under_the_name_that_owes_it(
     p = sp.person(con, f"LARCH MO {T}")
     assert p is not None
     got = {(d["group"], d["judgment_uid"], d["ended"]) for d in p["court"]}
-    assert got == {("against", "j1", "satisfied"), ("against", "j2", None), ("case", "j3", None),
+    assert got == {("against", "j1", "satisfied"), ("against", "j2", None), ("other", "j3", None),
                    ("case", None, None), ("won", "j6", None)}  # fmt: skip
-    assert p["court_counts"] == {"against": 2, "case": 2, "won": 1}
+    assert p["court_counts"] == {"against": 2, "other": 1, "case": 1, "won": 1}
     # the court prints who owes j3, and it is the other debtor of the case
     sue = sp.person(con, f"MAPLE SUE {T}")
     assert sue is not None and [d["group"] for d in sue["court"]] == ["against"]
@@ -638,7 +638,7 @@ def test_a_court_judgment_is_under_the_name_that_owes_it(
     assert [(x["judged"], x["ended"]) for x in t.values()] == [(2, 1), (1, 0)]
     html = _ok(site, f"/name?key=LARCH+MO+{T}")
     for said in ("Court judgments against this name (2)", "satisfied, 2025-09-09", "$1,500.25",
-                 "plus $90 costs", "54-CC-1", "Decided", "none printed", "names another party",
+                 "plus $90 costs", "54-CC-1", "Decided", "none printed", "another party owes (1)",
                  "no judgment held",
                  "Court judgments this name won (1)", "One with no mark may be paid"):  # fmt: skip
         assert said in html
@@ -662,13 +662,127 @@ def test_a_support_case_finds_nobody(con: duckdb.DuckDBPyConnection, site: web.S
     assert "Nothing found" in _ok(site, "/search?q=pine+rob")
 
 
+SILENT = "wv.statewide.silent_judgments"
+
+
+@pytest.fixture(scope="module")
+def silent(tmp_path_factory: pytest.TempPathFactory) -> Iterator[duckdb.DuckDBPyConnection]:
+    """A court that gives a state and no county, and in most cases not who owes."""
+    root = tmp_path_factory.mktemp("silent")
+    write_sources(root / "lake", {SILENT: {
+        # c1: an eviction. c2: a garnishee, no list. c3: satisfied, then revived. c4: stored twice
+        # with two amounts. c5: child support, the debtor named only as owing it. c6: medical.
+        # c7: the court's list has the name under another record. j8: its case is not stored.
+        "party": [_who(f"s{n}", name, "54") for n, name in enumerate(
+            ("ASH IVY", "BIG LANDLORD", "BEN OAK", "FIR GUS", "DOT ELM", "PAT YEW", "BOX KAY",
+             "IVY JO", "IVY JO", "LEE TEAK"))],
+        "court_case": [_case(1, "eviction"), _case(2), _case(3), _case(4), _case(4, status="Open"),
+                       _case(5, "domestic relations support"), _case(6, "medical debt"), _case(7)],
+        "case_party": [_party(1, "s0", "defendant"), _party(1, "s1", "plaintiff"),
+                       _party(2, "s2", "garnishee"), _party(3, "s3"), _party(4, "s4"),
+                       _party(4, "s1", "creditor"), _party(6, "s6"), _party(7, "s7", "defendant")],
+        "judgment": [_won(1, "j1", "2024-01-02", judgment_type="other"),
+                     _won(2, "j2", "2024-01-02"),
+                     _won(3, "j3", "2024-01-02", 300), _won(4, "j4", "2024-01-02", 400, costs=4),
+                     _won(4, "j4", "2024-01-02", 450), _won(5, "j5", "2024-01-02", 500),
+                     _won(6, "j6", "2024-01-02", 600), _won(7, "j7", "2024-01-02", 700),
+                     _won(8, "j8", "2024-01-02", 800)],
+        "judgment_event": [{"judgment_uid": "j3", "event": "satisfied", "event_date": "2024-02-02"},
+                           {"judgment_uid": "j3", "event": "revived", "event_date": "2025-02-02"}],
+        "judgment_obligor": [{"judgment_uid": "j5", "party_id": "s5", "role": "debtor"},
+                             {"judgment_uid": "j7", "party_id": "s8", "role": "debtor"},
+                             {"judgment_uid": "j8", "party_id": "s9", "role": "debtor"}],
+    }})  # fmt: skip
+    con = _index(root / "lake", root / "s.duckdb")
+    sp.ready(con)
+    yield con
+    con.close()
+
+
+@pytest.mark.parametrize(("name", "group", "owes", "unsaid"), [
+    ("ASH IVY", "unsaid", 0, 1),  # a defendant, and the court does not say who owes
+    ("BIG LANDLORD", "unsaid", 0, 1), ("BEN OAK", "unsaid", 0, 1), ("FIR GUS", "against", 1, 0),
+    ("DOT ELM", "against", 1, 0), ("IVY JO", "against", 1, 0), ("LEE TEAK", "against", 1, 0),
+])  # fmt: skip
+def test_every_page_agrees_on_who_owes(
+    silent: duckdb.DuckDBPyConnection, name: str, group: str, owes: int, unsaid: int
+) -> None:
+    key = f"{name} {T}"
+    p = sp.person(silent, key)
+    assert p is not None and group in {d["group"] for d in p["court"]}
+    t = sp.tally(silent, [key])[key]
+    assert (p["court_counts"].get("against", 0), p["court_counts"].get("unsaid", 0)) == (
+        owes,
+        unsaid,
+    )
+    assert (t["judged"], t["unsaid"], t["ended"]) == (owes, unsaid, 0)
+    assert len({d["instrument_uid"] for d in sp._judged_names(silent, [key])}) == owes
+
+
+def test_a_judgment_stored_twice_is_one_with_both_amounts(
+    silent: duckdb.DuckDBPyConnection,
+) -> None:
+    p = sp.person(silent, f"DOT ELM {T}")
+    assert p is not None
+    (d,) = p["court"]
+    said = web.sum_of(d)
+    assert (
+        "$400" in said and "$450" in said and "plus $4 costs" in said and "more than once" in said
+    )
+    (h,) = sp._judged_names(silent, [f"DOT ELM {T}"])
+    assert web.amount_of(h) == "$400 or $450"
+
+
+@pytest.mark.parametrize("name", ["PAT YEW", "BOX KAY"])
+def test_a_private_case_finds_nobody_even_by_its_list_of_debtors(
+    silent: duckdb.DuckDBPyConnection, name: str
+) -> None:
+    assert sp.person(silent, f"{name} {T}") is None
+    assert sp.find(silent, name)["parties"]["total"] == 0
+
+
+def test_courts_that_name_no_county_are_still_counted(silent: duckdb.DuckDBPyConnection) -> None:
+    cover = sp.coverage(silent, {})
+    assert cover["unplaced"] == 8 and not any(c["judgments"] for c in cover["counties"])
+    page = web.Site(silent, web.Page(cover))
+    assert "8 court judgments are held whose court does not give a county" in _ok(page, "/")
+    found = _ok(page, "/search?q=ash+ivy")
+    assert "Court judgments against" in found and "court does not say who owes" in found
+    assert "do not say who owes (1)" in _ok(page, f"/name?key=ASH+IVY+{T}")
+
+
+def test_a_zero_says_which_courts_were_looked_in(
+    con: duckdb.DuckDBPyConnection, site: web.Site
+) -> None:
+    assert "held for 2 of 55 counties only" in _ok(site, f"/parcel?id={LOT}")
+    cover = sp.coverage(con, {})
+    some = [c | {"judgments": c["judgments"] * (c["fips"] != "54107")} for c in cover["counties"]]
+    lot = _ok(web.Site(con, web.Page(cover | {"counties": some})), f"/parcel?id={LOT}")
+    assert "No court judgments are held for Wood County" in lot
+    bare = cover | {"counties": [c | {"judgments": 0} for c in cover["counties"]]}
+    lot = _ok(web.Site(con, web.Page(bare)), f"/parcel?id={LOT}")
+    assert "Debts and mortgages under an owner's name" in lot
+    assert "No court judgments are in this file" in lot
+
+
+def test_linked_names_say_when_the_cases_were_cut(
+    site: web.Site, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(sp, "MAX_PAPERS", 1)
+    assert "cases shown above only" in _ok(site, f"/name?key=LARCH+MO+{T}")
+
+
 def test_two_rolls_of_one_parcel_are_not_pieced_together() -> None:
     con = duckdb.connect()
     con.execute("""CREATE TABLE parcels AS FROM (VALUES ('in.state.parcels', '18057-1', 'a1'),
-        ('in.county.parcels', '18057-1', 'a2'), ('in.county.parcels', '18057-2', NULL))
+        ('in.county.parcels', '18057-1', 'a2'), ('in.county.parcels', '18057-2', NULL),
+        ('in.state.parcels', '18057-3', 'a3'), ('in.county.parcels', '18057-3', 'a4'),
+        ('in.state.parcels', '18057-3', 'a5'))
         t(source_id, parcel_uid, situs_address_id)""")
     con.execute("""CREATE TABLE addresses AS FROM (VALUES ('a1', '5 ALPHA TEST ST', NULL, NULL),
-        ('a2', '7 BETA TEST ST', 'TESTVILLE', '46000')) t(address_id, line1, city, zip5)""")
+        ('a2', '7 BETA TEST ST', 'TESTVILLE', '46000'), ('a3', '0 CEDAR TEST ST', 'TESTVILLE',
+        '46000'), ('a4', '8 CEDAR TEST ST', NULL, NULL), ('a5', '0 DOGWOOD TEST ST', 'TESTVILLE',
+        '46000')) t(address_id, line1, city, zip5)""")
     con.execute("""CREATE TABLE parcel_values AS FROM (VALUES
         ('in.state.parcels', '18057-1', 2025, 100.0, 100.0),
         ('in.county.parcels', '18057-1', 2026, NULL, NULL),
@@ -679,7 +793,8 @@ def test_two_rolls_of_one_parcel_are_not_pieced_together() -> None:
                 "observed_on DATE)")  # fmt: skip
     con.execute("CREATE TABLE names (source_id TEXT, party_id TEXT, raw_name TEXT, "
                 "name_key TEXT, name_flag TEXT, address_id TEXT)")  # fmt: skip
-    one, two = sp.brief(con, ["18057-1", "18057-2"], sp.Hidden())
+    one, two, six = sp.brief(con, ["18057-1", "18057-2", "18057-3"], sp.Hidden())
+    assert six["line1"] == "8 CEDAR TEST ST"  # 0 is no house number
     assert (one["line1"], one["city"], one["zip5"]) == ("7 BETA TEST ST", "TESTVILLE", "46000")
     assert web.value_of(one) == "$100 appraised, 2025"  # the 2026 roll prints no value
     assert web.value_of(two) == "$85 assessed, 2026" and two["line1"] is None

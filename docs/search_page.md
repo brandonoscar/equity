@@ -38,7 +38,7 @@ says that it does not know.
 |---|---|
 | Results | properties with their value and owner; names, one line per set of name words (JR and SR share a line, and it says so), with the properties, debt papers (how many are paid off, how many do not print the side), mortgages and papers under it. The county is applied before a list is cut, and a cut list says how many there are |
 | Property | value as printed (appraised or assessed, and the year), owners, papers and tax lists that print this parcel number, and apart from those, debts, mortgages and court judgments under an owner's name. Where a state and a county each have a roll, the address is one roll's and the value is the newest year's that prints one. A number only a paper or a tax list prints has a page too, which says it is not on the roll |
-| Name | properties, court judgments and cases (the judgments the name owes, those it won, and the cases with none held against it), debts, mortgages, payoffs, deeds and other papers by the side the name is on; linked names; addresses |
+| Name | properties, court judgments and cases (the judgments the name owes, those that do not say who owes, those it won, those another party owes, and cases with none held), debts, mortgages, payoffs, deeds and other papers by the side the name is on; linked names; addresses |
 | What it covers | per county: properties, recorded papers and their dates, papers held with no name and no parcel number, tax lists, and the first and last day its sources were read |
 
 ## What it never says
@@ -54,7 +54,11 @@ says that it does not know.
 - **No debt is called open.** A payoff often does not say which paper it pays. "Paid off" is shown
   only where a recorded release cites the paper, or the record itself says satisfied.
 - **Who owes a judgment** is the court's own list of debtors where the source prints one, else the
-  debtor side of the case. Satisfied or vacated is shown only where the court's record says so.
+  party it files as the debtor. A court that files only a plaintiff and a defendant does not say
+  who owes, so its judgment is listed apart and not counted against either. Satisfied or vacated is
+  shown only where that is the last word in the court's record: a later revival undoes it.
+- **A judgment stored twice** is one judgment, with every amount printed for it.
+- **No court judgment found** says which counties' courts are held.
 - **No total, equity or score** is worked out. Amounts and values are as printed.
 - Names on the private do-not-show list (`equity.suppression`) are withheld wherever they would show, joint records
   and care-of lines too, and
@@ -101,14 +105,14 @@ or housing decisions (FCRA).
 | Address | 0.4 s, 0.7 s | 0.9 s, 2.0 s |
 | Parcel number | 0.3 s, 0.3 s | 1.1 s, 1.4 s |
 | Property page | 0.2 s, 0.8 s | 0.3 s, 0.7 s |
-| Name page | 0.3 s, 1.0 s | 0.4 s, 1.0 s |
+| Name page | 0.5 s, 1.3 s | 0.6 s, 1.4 s |
 
 Most of a name search is the index's own name scoring (`equity.search.rank`). A post office box in
 wide use takes 2 seconds in West Virginia and up to 7 in Indiana.
 
 - **Against the stored source files**, read apart from the index: West Virginia, 300 name pages and
   250 property pages; Indiana, 400 name pages, 200 of them of court debtors with 239 judgments,
-  and 150 property pages. No difference in the last run of either.
+  and 150 property pages. No difference left in either.
 - **Against West Virginia's own roll, live**: 150 properties. Owner, value and year the same on all.
 - **Typed back in**: West Virginia, 138 names, 387 addresses and 60 parcel numbers; Indiana, 60
   names, 120 addresses and 60 parcel numbers, all taken from the records. Each found its own
