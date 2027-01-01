@@ -13,7 +13,7 @@ import duckdb
 import pytest
 
 from equity import claim_package as cp
-from equity import collect, forensic, search_index, title_report
+from equity import collect, forensic, search, search_index, title_report
 from equity import intake_court as ic
 from equity.court_judgments import store_court_judgments
 from tests.e2e.test_judgments import CIV, LIENS, WORLD, _index
@@ -304,6 +304,25 @@ def test_land_records_numbered_another_way_say_cant_tell(tmp_path: Path) -> None
     assert con.execute("SELECT count(net_equity_known) FROM leads").fetchall() == [(0,)]
     for table in ("leads", "judgments_ranked"):
         assert con.execute(f"SELECT count(equity_behind_lien) FROM {table}").fetchall() == [(0,)]
+    ranked = [r for r in search.judgments(con, state="OH", grades=("A", "B", "C"))
+              if str(r["parcel_uid"]).startswith("39001-")]  # fmt: skip
+    assert {(r.get("land_why"), r["senior_known"], r["deeds_after_debt"]) for r in ranked} == {
+        (collect.NUMBERS_DIFFER, None, None)}  # fmt: skip
+    con.execute("DELETE FROM unjoined_recorders")  # an index built before the rule
+    search_index.compact(con, only=["parcel_equity"])
+    assert con.execute("SELECT count(*) FROM unjoined_recorders").fetchall() == [(1,)]
+    assert con.execute("SELECT count(equity_est) FROM parcel_equity").fetchall() == [(0,)]
+    # beside a recorder that does join, no property reads as searched
+    con.execute("INSERT INTO instruments (source_id, instrument_uid, doc_type) "
+                "VALUES ('oh.testcounty.other', 'z1', 'MORTGAGE')")  # fmt: skip
+    con.execute("INSERT INTO instrument_parcels (source_id, instrument_uid, parcel_uid) "
+                "VALUES ('oh.testcounty.other', 'z1', '39001-0001')")  # fmt: skip
+    search_index.store_unjoined(con)
+    assert con.execute("SELECT DISTINCT mortgage_search, mortgage_check = 'searched', "
+                       "equity_checked_est FROM v_parcel_equity WHERE parcel_uid LIKE '39001-%'"
+                       ).fetchall() == [("partly_searched", False, None)]  # fmt: skip
+    con.execute("DELETE FROM instrument_parcels WHERE source_id = 'oh.testcounty.other'")
+    con.execute("DELETE FROM instruments WHERE source_id = 'oh.testcounty.other'")
     s = forensic.priority_stack(con, parcel, "i1")
     assert s["position"]["equity_behind_lien"] is None
     assert all(v["value_less_open_mortgages"] is None for v in s["equity_by_value"])

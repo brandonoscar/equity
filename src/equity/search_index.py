@@ -626,7 +626,8 @@ SELECT v.parcel_uid, v.value, v.tax_year, coalesce(s.mortgages, 0) AS mortgages,
                  AND coalesce(h.holder_known, true)
             THEN v.value - coalesce(s.open_principal, 0) END AS equity_partial_est,
        CASE WHEN q.parcel_uid IS NOT NULL THEN 'possible_mortgage'
-            WHEN w.placeable AND k.parcel_uid IS NOT NULL THEN 'searched'
+            WHEN w.placeable AND k.parcel_uid IS NOT NULL
+                 AND c.fips NOT IN (SELECT fips FROM unjoined_recorders) THEN 'searched'
             ELSE 'unknown' END AS mortgage_check,
        coalesce(q.by_address, 0) AS possible_by_address,
        coalesce(q.by_owner, 0) AS possible_by_owner,
@@ -2988,16 +2989,16 @@ def _store_court_judgments(con: duckdb.DuckDBPyConnection) -> int:
 
 
 def store_unjoined(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None) -> int:
-    """unjoined_recorders (equity.mortgage_search.unjoined_sql). The rolls are the sources with
-    parcel values: without one there is no equity to be wrong, and a list of delinquent lots is
-    no roll."""
+    """unjoined_recorders (equity.mortgage_search.unjoined_sql). The roll is every
+    parcel the county's sources list, but for a recorder's own list with no values."""
     con.execute("BEGIN TRANSACTION")
     try:
         con.execute("DELETE FROM unjoined_recorders")
         rows_sql = unjoined_sql(
             "instruments", "instrument_parcels", "source_id, instrument_uid",
-            "(SELECT parcel_uid FROM parcels WHERE source_id IN "
-            "(SELECT DISTINCT source_id FROM parcel_values))", "parcel_links")  # fmt: skip
+            "(SELECT parcel_uid FROM parcels WHERE source_id NOT IN (SELECT source_id FROM "
+            "instruments WHERE doc_type IN ('MORTGAGE', 'DEED_OF_TRUST')) "
+            "OR source_id IN (SELECT source_id FROM parcel_values))", "parcel_links")  # fmt: skip
         con.execute(f"INSERT INTO unjoined_recorders {rows_sql}")
         con.execute("COMMIT")
     except Exception:
@@ -3142,16 +3143,19 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
                 continue
             if table == "leads":
                 store_recorder_coverage(con)
+                store_unjoined(con, log=print)
                 store_leads(con, log=print)
                 continue
             if table == "judgments_ranked":
                 store_recorder_coverage(con)
+                store_unjoined(con, log=print)
                 store_judgments(con, log=print)
                 continue
             if table == "court_judgments":
                 from equity.court_judgments import store_court_judgments
 
                 store_recorder_coverage(con)
+                store_unjoined(con, log=print)
                 store_court_judgments(con, log=print)
                 continue
             if table == "doc_parties":
@@ -3182,6 +3186,8 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
                 parcel_context.store(con, log=print)
                 continue
             if table in STORED_VIEWS:
+                if table == "parcel_equity":
+                    store_unjoined(con, log=print)
                 store_view(con, table, log=print)
                 continue
             sort_table(con, table, keys[table], _sort_work(con))

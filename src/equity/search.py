@@ -2120,6 +2120,8 @@ def judgments(
     LookupError when the index has no judgments table (compact builds it). min_amount and
     min_value (parcel value) are search settings: a row whose amount or value is not in the
     source is left out by them, never assumed to meet them."""
+    from equity.collect import without_unjoined
+
     src = judgments_from(con)
     conds, params = [f"grade IN {_in(str(g).upper() for g in grades)}"], list[Any]()
     if state:
@@ -2159,6 +2161,7 @@ def judgments(
                            if not suppressed(r["debtor_name"], keys)], as_of)  # fmt: skip
         batch = [r for r in batch if not hide_expired or (r.get("enforce_days_left") or 0) >= 0]
         flag_creditor_is_debtor(con, batch)
+        batch = without_unjoined(con, batch)
         out += [r for r in add_collect_grade(con, batch)
                 if (r["collect_grade"] in wanted if wanted else not _not_live(r))]  # fmt: skip
     return add_case_links(con, label_amounts(out[:limit]))
@@ -2406,10 +2409,15 @@ def _print_judgments(rows: list[dict[str, Any]], totals: dict[str, Any] | None =
             print(f"     still standing: {r['partial_satisfaction_text']}")
         print(
             f"     parcel {r['parcel_uid'] or '-'}: {_money(r['parcel_value']) or '?'} "
-            f"{r['value_basis'] or ''} {r['value_tax_year'] or ''}; {seniors} senior "
-            f"({_money(r['senior_known']) or '$0'}"
-            f"{', ' + str(r['senior_unknown']) + ' unknown' if r['senior_unknown'] else ''}); "
-            f"homestead {r['homestead']}; deeds after {r['deeds_after_debt']}; "
+            f"{r['value_basis'] or ''} {r['value_tax_year'] or ''}; "
+            + (
+                f"can't tell what is ahead: {r['land_why']}; "
+                if r.get("land_why")
+                else f"{seniors} senior ({_money(r['senior_known']) or '$0'}"
+                f"{', ' + str(r['senior_unknown']) + ' unknown' if r['senior_unknown'] else ''}); "
+                f"deeds after {r['deeds_after_debt']}; "
+            )
+            + f"homestead {r['homestead']}; "
             f"name records {r['name_records_in_state']}"
         )
         if r.get("collect_grade"):

@@ -11,7 +11,10 @@ first decides whether equity is claimed.
    searched in that county. Equity is then unknown in the equity table, lien stack, leads, ranked
    and court judgments and the weekly match, as the claim package already said. Dauphin PA is one:
    none of its 82,057 recorded lots are on the roll, and it used to read `searched`. Under half,
-   and not 95%, because lots split or merged since are off the roll in every county.
+   and not 95%, because lots split or merged since are off the roll in every county. So a county
+   with 50% to 95% of them on the roll still reads `searched`, and a mortgage under a number that
+   is not on the roll is missed there. A roll of one city is judged by its own parcels: the
+   recorder's numbers match if at least 10% of them are found.
 2. **The property** (`v_parcel_equity.mortgage_check`): could any mortgage that names no parcel be
    on this one?
 

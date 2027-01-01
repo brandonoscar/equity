@@ -67,6 +67,9 @@ from equity.matching.review import WORDS, pub28_words
 SEARCHED_SHARE = 0.95
 MORTGAGES = "('MORTGAGE', 'DEED_OF_TRUST')"
 JOINED_SHARE = 0.5  # of the parcel numbers a source's mortgages name, how many must be on the roll
+PART_ROLL = (
+    0.1  # a roll with fewer parcels than the recorder names: the share of it that must match
+)
 SMALL_SHARE = 0.05  # a source with less of the county's than this is not judged alone
 # Printed beside every equity_checked_est, wherever the figure goes.
 EQUITY_LABEL = "ESTIMATE: no mortgage found; a missed one would make this too high"
@@ -75,8 +78,9 @@ EQUITY_LABEL = "ESTIMATE: no mortgage found; a missed one would make this too hi
 def unjoined_sql(instruments: str, lots: str, key: str, roll: str, links: str) -> str:
     """SELECT of (source_id, fips, lots, on_roll): the recorder sources whose mortgages name
     parcels their county's roll numbers another way. `roll` has the parcel_uid of every parcel of
-    the rolls, `links` the from_parcel_uid of lots known to stand for one (condominium units). A
-    county with no roll is not judged."""
+    the rolls (one city's, maybe: then it is enough that its own parcels are found), `links` the
+    from_parcel_uid of lots known to stand for one (condominium units). A county with no roll is
+    not judged."""
     return f"""
         WITH lot AS (
             SELECT DISTINCT i.source_id, x.parcel_uid
@@ -91,10 +95,13 @@ def unjoined_sql(instruments: str, lots: str, key: str, roll: str, links: str) -
             SELECT lot.source_id, left(lot.parcel_uid, 5) AS fips, count(*) AS lots,
                    count(good.parcel_uid) AS on_roll
             FROM lot LEFT JOIN good USING (parcel_uid) GROUP BY ALL
+        ), size AS (
+            SELECT left(r.parcel_uid, 5) AS fips, count(DISTINCT r.parcel_uid) AS parcels
+            FROM {roll} r GROUP BY 1
         )
-        SELECT source_id, fips, lots, on_roll FROM n
-        WHERE fips IN (SELECT DISTINCT left(parcel_uid, 5) FROM {roll})
+        SELECT source_id, fips, lots, on_roll FROM n JOIN size USING (fips)
         QUALIFY on_roll < {JOINED_SHARE} * lots
+            AND (parcels >= lots OR on_roll < {PART_ROLL} * parcels)
             AND lots >= {SMALL_SHARE} * sum(lots) OVER (PARTITION BY fips)"""  # noqa: S608
 
 

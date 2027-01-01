@@ -175,18 +175,21 @@ def test_a_recorder_that_numbers_parcels_another_way_ties_nothing() -> None:
     lots = [("bad", "42043-1-0"), ("bad", "42043-2-0"), ("bad", "42043-3"),
             ("good", "42045-1"), ("good", "42045-2"), ("long", "42045-1-0"),
             ("half", "42047-1"), ("half", "42047-9"), ("noroll", "42049-1-0"),
-            ("unit", "36061-1-1001")]  # fmt: skip
+            ("unit", "36061-1-1001"),
+            *(("city", f"42069-{n}") for n in range(10)),
+            *(("town", f"42077-{n}-0") for n in range(10))]  # fmt: skip
     for n, (src, lot) in enumerate(lots):
         con.execute("INSERT INTO i VALUES (?, ?, 'MORTGAGE')", [src, f"m{n}"])
         con.execute("INSERT INTO x VALUES (?, ?)", [f"m{n}", lot])
     con.executemany("INSERT INTO roll VALUES (?)", [
-        ["42043-1"], ["42043-2"], ["42043-3"], ["42045-1"], ["42045-2"], ["42047-1"],
-        ["36061-1-7501"]])  # fmt: skip
+        ["42043-1"], ["42043-2"], ["42043-3"], ["42045-1"], ["42045-2"],
+        ["42047-1"], ["36061-1-7501"],
+        *([f"{f}-{n}"] for f in ("42069", "42077") for n in range(4))])  # fmt: skip
     con.execute("INSERT INTO link VALUES ('36061-1-1001')")
     con.execute("CREATE TABLE u AS " + unjoined_sql("i", "x", "instrument_uid", "roll", "link"))
     assert con.execute("SELECT * FROM u ORDER BY 1").fetchall() == [
-        ("bad", "42043", 3, 1), ("long", "42045", 1, 0)]  # fmt: skip
+        ("bad", "42043", 3, 1), ("long", "42045", 1, 0), ("town", "42077", 10, 0)]  # fmt: skip
     got = con.execute(county_sql("i", "x", "instrument_uid", "u")).fetchall()
     assert {r[0]: r[3] for r in got} == {
         "42045": "partly_searched", "42047": "searched", "42049": "searched",
-        "36061": "searched"}  # fmt: skip
+        "36061": "searched", "42069": "searched"}  # fmt: skip
