@@ -77,6 +77,7 @@ from pathlib import Path
 
 import duckdb
 
+from equity.matching.release_links import suffix_sql, usable_name
 from equity.mortgage_search import county_sql
 
 RELEASE_RULES = ("released_ref", "released_parties")
@@ -95,7 +96,8 @@ def attach(
     _view(con, "m_ref", lake, sources, "instrument_ref")
 
 
-SQL = """
+SQL = (
+    """
 CREATE TEMP TABLE unit_of AS
 SELECT from_parcel_uid, any_value(to_parcel_uid) AS to_parcel_uid
 FROM m_link WHERE link_type = 'condo_unit_of' GROUP BY from_parcel_uid;
@@ -131,6 +133,28 @@ CREATE TEMP TABLE rl_docs AS
 SELECT DISTINCT instrument_uid, lot_uid, doc_type, recorded_on FROM m_docs
 WHERE doc_type IN ('MORTGAGE', 'RELEASE');
 CREATE TEMP TABLE rl_cited AS SELECT mortgage_uid, release_uid FROM cited;
+-- The other lots those releases are recorded on, matched or not, then the lots of the releases
+-- found there, to the end: a release of two lots may pay the loan on the other one, unless
+-- another release pays that. So the answer for a lot does not depend on which lots are matched.
+CREATE TEMP TABLE rl_span AS
+SELECT DISTINCT l.instrument_uid, l.parcel_uid AS lot_uid
+FROM m_lot l JOIN m_inst i USING (instrument_uid)
+WHERE i.doc_type = 'RELEASE' AND l.instrument_uid NOT IN (SELECT release_uid FROM rl_cited)
+QUALIFY count(*) OVER (PARTITION BY l.instrument_uid) > 1;
+CREATE TEMP TABLE rl_reach AS
+WITH RECURSIVE reach(lot_uid) AS (
+    SELECT DISTINCT lot_uid FROM rl_docs WHERE doc_type = 'MORTGAGE'
+    UNION
+    SELECT b.lot_uid FROM reach r JOIN rl_span a ON a.lot_uid = r.lot_uid
+    JOIN rl_span b ON b.instrument_uid = a.instrument_uid)
+SELECT lot_uid FROM reach;
+INSERT INTO rl_docs
+SELECT DISTINCT l.instrument_uid, l.parcel_uid,
+       CASE WHEN i.doc_type = 'RELEASE' THEN 'RELEASE' ELSE 'MORTGAGE' END, i.recorded_on
+FROM m_lot l JOIN m_inst i USING (instrument_uid)
+WHERE i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST', 'RELEASE')
+  AND l.parcel_uid IN (SELECT lot_uid FROM rl_reach)
+  AND l.parcel_uid NOT IN (SELECT lot_uid FROM rl_docs);
 CREATE TEMP TABLE rl_names AS
 SELECT DISTINCT ip.instrument_uid,
        CASE WHEN ip.role = 'borrower' THEN 'borrower' ELSE 'lender' END AS role,
@@ -138,7 +162,22 @@ SELECT DISTINCT ip.instrument_uid,
 FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
 WHERE ip.role IN ('borrower', 'lender', 'creditor')
   AND ip.instrument_uid IN (SELECT instrument_uid FROM rl_docs)
-  AND name_words(name_key(p.raw_name)) >= 2;
+  AND USABLE_BY_ROLE;
+CREATE TEMP TABLE rl_deed_lots AS
+SELECT DISTINCT l.instrument_uid, l.parcel_uid AS lot_uid, i.recorded_on
+FROM m_lot l JOIN m_inst i USING (instrument_uid)
+WHERE i.doc_type = 'DEED'
+  AND l.parcel_uid IN (SELECT lot_uid FROM rl_docs WHERE doc_type = 'RELEASE');
+CREATE TEMP TABLE rl_suffix AS
+SELECT DISTINCT ip.instrument_uid, name_key(p.raw_name) AS k, SUFFIX_OF_NAME AS sfx
+FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
+WHERE name_words(name_key(p.raw_name)) >= 2
+  AND ((ip.role = 'borrower' AND ip.instrument_uid IN (SELECT instrument_uid FROM rl_docs))
+       OR (ip.role = 'grantee'
+           AND ip.instrument_uid IN (SELECT instrument_uid FROM rl_deed_lots)));
+CREATE TEMP TABLE rl_source AS
+SELECT DISTINCT instrument_uid, source_id AS source FROM m_inst
+WHERE instrument_uid IN (SELECT instrument_uid FROM rl_docs);
 CREATE TEMP TABLE rl_assignee AS
 WITH a AS (
     SELECT DISTINCT from_uid, to_uid FROM m_ref WHERE ref_type = 'assigns'
@@ -146,16 +185,18 @@ WITH a AS (
 SELECT DISTINCT a.to_uid AS mortgage_uid, name_key(p.raw_name) AS k
 FROM a JOIN m_ip ip ON ip.instrument_uid = a.from_uid AND ip.role = 'assignee'
 JOIN m_party p ON p.party_id = ip.party_id
-WHERE name_words(name_key(p.raw_name)) >= 2;
+WHERE USABLE_LENDER;
 CREATE TEMP TABLE rl_deeds AS
 SELECT DISTINCT d.instrument_uid, d.lot_uid, d.recorded_on, ip.role AS side,
        name_key(p.raw_name) AS k
-FROM m_docs d JOIN m_ip ip ON ip.instrument_uid = d.instrument_uid
-                          AND ip.role IN ('grantee', 'grantor')
+FROM rl_deed_lots d JOIN m_ip ip ON ip.instrument_uid = d.instrument_uid
+                                AND ip.role IN ('grantee', 'grantor')
 JOIN m_party p ON p.party_id = ip.party_id
-WHERE d.doc_type = 'DEED' AND name_words(name_key(p.raw_name)) >= 2
-  AND d.lot_uid IN (SELECT lot_uid FROM rl_docs WHERE doc_type = 'RELEASE');
-"""
+WHERE name_words(name_key(p.raw_name)) >= 2;
+""".replace("SUFFIX_OF_NAME", suffix_sql("p.raw_name"))
+    .replace("USABLE_BY_ROLE", usable_name("name_key(p.raw_name)", "ip.role"))
+    .replace("USABLE_LENDER", usable_name("name_key(p.raw_name)"))
+)
 
 STATUS_SQL = """
 -- The releases release_links names as paying one mortgage (lien_status reads this table).
@@ -362,7 +403,8 @@ def county_links(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str])
           AND mortgage_uid NOT IN (SELECT mortgage_uid FROM rl_link)""")
     for v in ("cp_inst", "cp_ip", "cp_party", "cp_ref"):
         con.execute(f"DROP VIEW {v}")
-    for v in ("cp_docs", "cp_names", "cp_lots", "cp_cited", "cp_assigns", "cp_pair", "cp_link"):
+    for v in ("cp_docs", "cp_names", "cp_lots", "cp_cited", "cp_assigns", "cp_pair", "cp_link",
+              "cp_suffix"):  # fmt: skip
         con.execute(f"DROP TABLE {v}")
 
 
@@ -470,6 +512,8 @@ def compute(
         "DROP TABLE IF EXISTS rl_names; DROP TABLE IF EXISTS rl_assignee; "
         "DROP TABLE IF EXISTS rl_pair; DROP TABLE IF EXISTS rl_docs; "
         "DROP TABLE IF EXISTS rl_deeds; DROP TABLE IF EXISTS rl_bought; "
+        "DROP TABLE IF EXISTS rl_suffix; DROP TABLE IF EXISTS rl_source; "
+        "DROP TABLE IF EXISTS rl_copy; "
         "DROP TABLE IF EXISTS rl_soon; DROP TABLE IF EXISTS rl_age; "
         "DROP TABLE IF EXISTS rl_new; DROP TABLE IF EXISTS rl_link; DROP TABLE IF EXISTS rl_cited"
     )

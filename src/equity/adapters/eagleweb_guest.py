@@ -1,7 +1,8 @@
 """Tyler EagleWeb's public login (a disclaimer, then guest=true: no user id, no password, no
 CAPTCHA) and day search, for a county whose result list prints every party of a side as one
-", "-joined text. eagleweb_liber.py builds on it. eagleweb_list.py is another reader of the same
-product, for sites that open on a guest button.
+", "-joined text. eagleweb_liber.py builds on it, and the counties with
+platform: eagleweb_guest (Garfield CO, Washington UT) use it as it is. eagleweb_list.py is
+another reader of the same product, for sites that open on a guest button.
 
 name_style says how a county writes a person:
 
@@ -20,11 +21,13 @@ from datetime import date
 from typing import Any, ClassVar
 
 from equity.adapters.base import Fetched, NormalizedRow
-from equity.adapters.day_index import DayIndexAdapter, DaySearch, SearchRefused
+from equity.adapters.day_index import DayIndexAdapter, DaySearch, SearchRefused, load_config
+from equity.adapters.recorder_platform import platform_configs
 from equity.adapters.rows import RecordContext
 from equity.adapters.tyler_eagleweb import ORG_TAILS, PERSON_TAILS
 from equity.matching.orgs import classify, clean
 
+PLATFORM = "eagleweb_guest"
 NAME_STYLES = ("last_comma_first", "plain")
 MAX_PAGES = 100
 
@@ -144,7 +147,7 @@ def parse_rows(page: str, style: str) -> list[dict[str, Any]]:
 class EagleWebGuest(DayIndexAdapter):
     """Base class: a platform module makes one subclass per county config."""
 
-    source_id: ClassVar[str] = "eagleweb_guest"
+    source_id: ClassVar[str] = PLATFORM
     date_field: ClassVar[str] = "RecordingDateID"
     name_style: ClassVar[str] = "plain"
 
@@ -215,3 +218,18 @@ class EagleWebGuest(DayIndexAdapter):
             yield ctx.fact("data_issue", issue_code="party_list_split_ambiguous",
                            target_table="instrument_party",
                            detail={"number": number})  # fmt: skip
+
+
+def eagleweb_guest_adapters() -> tuple[type[DayIndexAdapter], ...]:
+    """One adapter class per config/recorders/*.yaml with platform: eagleweb_guest."""
+    out: list[type[DayIndexAdapter]] = []
+    for d in platform_configs(PLATFORM):
+        cfg = load_config(d)
+        style, field = str(d["name_style"]), str(d["date_field"])
+        if style not in NAME_STYLES:
+            raise ValueError(f"config/recorders/{cfg.source_id}.yaml: name_style {style} is not "
+                             f"one of {NAME_STYLES}")  # fmt: skip
+        out.append(type("EagleWebGuest_" + cfg.source_id.replace(".", "_"), (EagleWebGuest,),
+                        {"source_id": cfg.source_id, "config": cfg, "date_field": field,
+                         "name_style": style}))  # fmt: skip
+    return tuple(out)

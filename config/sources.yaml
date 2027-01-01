@@ -636,6 +636,9 @@ wa.courts.superior_judgments:
 # two latest weeks only; read at least every two weeks.
 ut.courts.weekly_judgments:
   min_interval_s: 3.0
+# Utah district court judgment papers: zips of up to 230 MB, a few a day.
+ut.courts.judgment_documents:
+  min_interval_s: 3
 # Williamson County TX justice courts, Odyssey Public Access (src/equity/adapters/tx/
 # williamson_jp.py): civil cases by filing day, one page per case.
 tx.williamson.jp_civil_judgments:
@@ -1200,3 +1203,33 @@ co.gunnison.tax_lien_sale:
 
 co.park.county_held_tax_liens:
   min_interval_s: 2.5
+
+ca.lassen.recorder_index:
+  min_interval_s: 3.0
+
+co.garfield.recorder_index:
+  min_interval_s: 2.0
+
+ms.madison.recorder_index:
+  min_interval_s: 10.0
+
+ms.marion.recorder_index:
+  min_interval_s: 2.0
+
+mt.glacier.recorder_index:
+  min_interval_s: 3.0
+
+mt.golden_valley.recorder_index:
+  min_interval_s: 3.0
+
+nc.orange.recorder_index:
+  min_interval_s: 2.0
+
+nv.lyon.recorder_index:
+  min_interval_s: 3.0
+
+oh.knox.recorder_index:
+  min_interval_s: 2.5
+
+ut.washington.recorder_index:
+  min_interval_s: 2.0

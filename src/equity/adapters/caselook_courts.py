@@ -8,7 +8,8 @@ stops if one appears. Three pages are read:
 
     GET search/<court>          the notice; its "Continue" link opens the form (session cookie)
     GET records/<court>?...     cases filed on a day, of the case types asked for; one row per
-                                matching party, so a case is opened once, by its number
+                                matching party, so a case is opened once, by its number; 250
+                                rows a page, and a busier day's other pages are &page=2...
     GET record/<court>/<token>  one case: each party's name, address and how the judgment went
                                 for them ("J-FOR", "AGAINST", "DISMISSED"), the judgment's date
                                 and amount, interest and the date it was satisfied
@@ -332,7 +333,7 @@ class CaseLook(Adapter):
     # scrub_fixture() also replaces the city and every docket word that is not a plain court word.
     pii_fields: ClassVar[tuple[str, ...]] = ("name", "address")
     config: ClassVar[CaseLookConfig]
-    max_rows: ClassVar[int | None] = PER_PAGE  # rows a day's list can show; None: all
+    max_rows: ClassVar[int | None] = None  # rows a day's list can show; None: all
     plain_words: ClassVar[re.Pattern[str]] = _PLAIN  # kept in a fixture's docket lines
 
     def __init__(self, client: PoliteClient | None = None) -> None:
@@ -347,6 +348,11 @@ class CaseLook(Adapter):
             )  # fmt: skip
         self.client = client
         self._form: list[tuple[str, str]] | None = None
+        self._where: dict[str, tuple[int, str]] = {}  # case link -> its result page, its number
+        self._shown = 0  # the result page the site showed last, and the case links on it
+        self._links: dict[str, str] = {}
+        self._pages: dict[int, str] = {}  # result page -> its address
+        self._lists: set[tuple[str, ...]] = set()  # the case numbers of each page of the day
 
     def source_row(self) -> Mapping[str, Any]:
         t = self.config.terms
@@ -403,21 +409,62 @@ class CaseLook(Adapter):
         if self._form is None:
             self._form = self._open()
         query = [(k, day.isoformat() if k == "fileDate" else v) for k, v in self._form]
-        page = self._get(
-            urljoin(self.config.base_url, f"records/{self.config.court}?{urlencode(query)}")
-        )
-        total = _MATCHES.search(text(page))
-        if total is None:
-            raise SessionLost("not a result page")
-        hits = [(text(number), link) for number, link in _HIT.findall(page)]
-        if len(hits) < min(int(total.group(1)), PER_PAGE):
-            raise RuntimeError(
-                f"{self.source_id}: {len(hits)} rows read of {total.group(1)} on {day}"
-            )
+        url = urljoin(self.config.base_url, f"records/{self.config.court}?{urlencode(query)}")
         cases: dict[str, str] = {}
-        for number, link in hits:
-            cases.setdefault(number, link)
-        return int(total.group(1)), cases
+        self._where, self._pages, self._lists = {}, {}, set()
+        total, n, hits = None, 0, 0
+        while total is None or hits < total:
+            n += 1
+            self._pages[n] = url if n == 1 else f"{url}&page={n}"
+            page = self._get(self._pages[n])
+            said = _MATCHES.search(text(page))
+            if said is None:
+                raise SessionLost("not a result page")
+            if total is not None and int(said.group(1)) != total:
+                raise SessionLost(f"the count of {day} changed while paging")
+            total = int(said.group(1))
+            more = self._shows(n, page, cases)
+            hits += more
+            if more < PER_PAGE:
+                break
+        if hits != total:
+            raise RuntimeError(f"{self.source_id}: {hits} rows read of {total} on {day}")
+        return total, cases
+
+    def _hits(self, page: str) -> list[tuple[str, str]]:
+        """(case number, link) of each row of a result page."""
+        return [(text(number), link) for number, link in _HIT.findall(page)]
+
+    def _shows(self, n: int, page: str, cases: dict[str, str] | None = None) -> int:
+        """Take `page` as result page n, the one the site now shows; add its new cases to
+        `cases`. Returns how many rows it has. A page the day already gave is no new one: the site
+        did not take the page number."""
+        found = self._hits(page)
+        if cases is not None:
+            numbers = tuple(number for number, _ in found)
+            if numbers in self._lists:
+                raise SessionLost(f"result page {n} repeats an earlier one")
+            self._lists.add(numbers)
+        self._shown, self._links = n, {}
+        for number, link in found:
+            self._links.setdefault(number, link)
+            if cases is not None and number not in cases:
+                cases[number] = link
+                self._where[link] = (n, number)
+        return len(found)
+
+    def _live(self, link: str) -> str:
+        """The link that opens this case now. A case's link works only while the result page it
+        was on is the last one shown (Sandusky and Butler, 2026-12-28): that page is shown
+        again, with new links, when another one was shown since."""
+        n, number = self._where.get(link, (self._shown, ""))
+        if n != self._shown:
+            if n not in self._pages:
+                raise SessionLost(f"no address of result page {n}")
+            self._shows(n, self._get(self._pages[n]))
+        if number and number not in self._links:
+            raise SessionLost("a case is no longer on its result page")
+        return self._links[number] if number else link
 
     def opens_near(self, day: date) -> bool:
         """Whether the site opens a case filed in the days before (at most two tried a day)."""
@@ -442,7 +489,7 @@ class CaseLook(Adapter):
         return self.case(link)
 
     def case(self, link: str) -> dict[str, Any]:
-        page = self._get(link)
+        page = self._get(self._live(link))
         found = case_page(page)
         found["docket"] = []
         if self.config.kind == "liens" or found["judged"]:
@@ -465,6 +512,7 @@ class CaseLook(Adapter):
         gone: list[str] = []
         again = False
         numbers = [n for n in sorted(links) if self.wanted(n)]
+        numbers.sort(key=lambda n: self._where.get(links[n], (0, ""))[0])  # one page at a time
         for number in numbers:
             if limit and len(kept) >= limit:
                 break

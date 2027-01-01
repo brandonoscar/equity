@@ -1,0 +1,93 @@
+{
+ "rows": [
+  {
+   "balance": "610.10",
+   "bid": "2,000.00",
+   "map_column": "073A-022",
+   "map_in_name": "",
+   "map_parcel": "073A-022",
+   "overage": "610.10",
+   "owner": "TESTOWNER 3F4345",
+   "sale_date": "2016-08-02",
+   "taxes_due": "1,389.90"
+  },
+  {
+   "balance": "2,025.47",
+   "bid": "2,700.00",
+   "map_column": "022B-019",
+   "map_in_name": "",
+   "map_parcel": "022B-019",
+   "overage": "2,025.47",
+   "owner": "TESTOWNER 9992AD",
+   "sale_date": "2016-08-02",
+   "taxes_due": "674.53"
+  },
+  {
+   "balance": "945.64",
+   "bid": "8,450.00",
+   "map_column": "042-010",
+   "map_in_name": "",
+   "map_parcel": "042-010",
+   "overage": "945.64",
+   "owner": "TESTOWNER AAAC94",
+   "sale_date": "2016-08-02",
+   "taxes_due": "7,504.36"
+  },
+  {
+   "balance": "4,477.37",
+   "bid": "7,000.00",
+   "map_column": "125n-039",
+   "map_in_name": "",
+   "map_parcel": "125n-039",
+   "overage": "4,477.37",
+   "owner": "TESTOWNER 8FB65A",
+   "sale_date": "2016-08-02",
+   "taxes_due": "2,522.63"
+  },
+  {
+   "balance": "89.83",
+   "bid": "1,200.00",
+   "map_column": "111-075F",
+   "map_in_name": "",
+   "map_parcel": "111-075F",
+   "overage": "89.83",
+   "owner": "TESTOWNER AA9143",
+   "sale_date": "2016-08-02",
+   "taxes_due": "1,110.17"
+  },
+  {
+   "balance": "864.90",
+   "bid": "1,900.00",
+   "map_column": "014-013A",
+   "map_in_name": "",
+   "map_parcel": "014-013A",
+   "overage": "864.90",
+   "owner": "TESTOWNER 596B5A",
+   "sale_date": "2016-08-02",
+   "taxes_due": "1,035.10"
+  },
+  {
+   "balance": "205.55",
+   "bid": "1,700.00",
+   "map_column": "085-041",
+   "map_in_name": "",
+   "map_parcel": "085-041",
+   "overage": "205.55",
+   "owner": "TESTOWNER 8F3A87",
+   "sale_date": "2016-08-02",
+   "taxes_due": "1,494.45"
+  },
+  {
+   "balance": "1,948.48",
+   "bid": "3,500.00",
+   "map_column": "083-009Q",
+   "map_in_name": "",
+   "map_parcel": "083-009Q",
+   "overage": "1,948.48",
+   "owner": "TESTOWNER 0ACC0B",
+   "sale_date": "2016-08-02",
+   "taxes_due": "1,551.52"
+  }
+ ],
+ "url": "https://www.camdencountyga.gov/DocumentCenter/View/11718/Excess-Funds-List"
+}

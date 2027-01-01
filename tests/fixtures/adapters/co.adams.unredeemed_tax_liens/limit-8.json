@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "PARCELNB": "0157336300002",
+   "account": "R0173567",
+   "balance": "10,464.66",
+   "tax_year": "2009"
+  },
+  {
+   "PARCELNB": "0157113101030",
+   "account": "R0165250",
+   "balance": "11,123.69",
+   "tax_year": "2009"
+  },
+  {
+   "PARCELNB": "0171905111054",
+   "account": "R0032148",
+   "balance": "362.53",
+   "tax_year": "2009"
+  },
+  {
+   "PARCELNB": "0156906405032",
+   "account": "R0002976",
+   "balance": "240.93",
+   "tax_year": "2009"
+  },
+  {
+   "PARCELNB": "0172307302009",
+   "account": "R0124641",
+   "balance": "84.93",
+   "tax_year": "2010"
+  },
+  {
+   "PARCELNB": "0171932100015",
+   "account": "R0065455",
+   "balance": "49.32",
+   "tax_year": "2010"
+  },
+  {
+   "PARCELNB": "0172307302006",
+   "account": "R0124638",
+   "balance": "84.93",
+   "tax_year": "2010"
+  },
+  {
+   "PARCELNB": "0156906405032",
+   "account": "R0002976",
+   "balance": "242.00",
+   "tax_year": "2010"
+  }
+ ],
+ "url": "https://adamscountyco.gov/wp-content/uploads/2026/07/TPT-07.23.2026_UNREDEEMED-TAX-LIEN-LIST-072426.pdf"
+}

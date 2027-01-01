@@ -247,3 +247,49 @@ def test_a_lookup_lot_keeps_its_value_when_the_latest_year_gives_none(
     run(lake, out, ["tx.t.debts"], ["tx.one.parcels"], out_of_state=(lookup, "TX"))
     people = duckdb.sql(f"SELECT parcels, parcel_value FROM '{out.as_posix()}/people.parquet'")
     assert people.fetchall() == [(4, 360000.0)]
+
+
+def test_the_command_builds_a_run_and_names_the_sources_it_could_not_build(
+    lake: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:  # fmt: skip
+    out = tmp_path / "lookup"
+    args = ["build", "--run", "TX-TWO", "--lake", str(lake), "--out", str(out)]
+    assert crossstate.main(args) == 0
+    said = capsys.readouterr().out
+    assert said.startswith("TX-TWO: ") and " owner records from 1 sources" in said
+    assert "not built" not in said
+    # A source whose build fails is named, and the rest of the run still builds.
+    real = crossstate.build
+
+    def failing(*a: Any, **k: Any) -> dict[str, dict[str, Any]]:
+        done = real(*a, **k)
+        return {**done, "zz.broken": {"rows": {}, "not_built": "no files"}}
+
+    monkeypatch.setattr(crossstate, "build", failing)
+    assert crossstate.main(args) == 0
+    assert "  not built: zz.broken: no files" in capsys.readouterr().out
+
+
+def test_the_command_will_not_build_from_storage_into_a_full_lake(lake: Path) -> None:
+    with pytest.raises(SystemExit) as stop:
+        crossstate.main(["build", "--run", "TX-ONE", "--lake", str(lake), "--from-storage"])
+    assert stop.value.code == 2  # --from-storage deletes what it reads
+
+
+def test_the_command_pulls_a_runs_lookup_or_says_what_is_missing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(resolve, "STATES", {"TX-ONE": {"debtors": [], "owners": []}})
+    monkeypatch.setattr(crossstate, "Store", lambda **_: object())
+    monkeypatch.setattr(crossstate, "pull", lambda store, run, out: 7)
+    args = ["pull", "--run", "TX-ONE", "--out", str(tmp_path / "lookup")]
+    assert crossstate.main(args) == 0
+    assert capsys.readouterr().out == "TX-ONE: 7 files of the owner lookup\n"
+
+    def missing(store: object, run: str, out: Path) -> int:
+        raise FileNotFoundError("no owner lookup stored yet")
+
+    monkeypatch.setattr(crossstate, "pull", missing)
+    assert crossstate.main(args) == 1
+    assert "no owner lookup stored yet" in capsys.readouterr().err

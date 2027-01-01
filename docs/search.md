@@ -657,8 +657,12 @@ the case ended: the source's own `judgment_event` rows first (satisfied or vacat
 judgment of the case has ended; `satisfaction_text` then reads `judgment_event: satisfied`;
 a partial payment, or a case where only some judgments ended, is a partial satisfaction with
 the amount paid where the source prints it), else the first docket entry mentioning a
-satisfaction or vacatur. The index reads the events from `judgment_events`; until it loads
-that table, only the docket text counts. `debt_status` and `debt_status_reason` give one
+satisfaction or vacatur. The index reads the events from `judgment_events`, loaded from the
+lake's `judgment_event` table; a source with no such events falls back to the docket text.
+An ending does not count when the judgment was renewed or revived after it, when the docket sets
+that satisfaction aside or gives it as one defendant's, or when its date is in the future or
+before the judgment was entered: the case stays open and `partial_satisfaction_text` says why.
+`debt_status` and `debt_status_reason` give one
 status per case (`equity.debt_status`): paid or vacated from a dated ending, else the case's
 printed status word as `config/debt_status.yaml` maps it (open, paid, dismissed, ...); a word
 the config does not list stops the build. A partial satisfaction (the entry
@@ -668,7 +672,13 @@ list. `obligors` lists every party the source prints as owing the case's judgmen
 (`judgment_obligors`: ref, name, role, liability), or, for a source that writes none yet, the
 debtor side with an empty role; `released_on` marks the obligor whose name key equals the name
 a partial satisfaction gives after "AS TO" (exact key, else nothing is marked). The text output
-prints them as "owed by ..."; the claim package carries each one's printed role, liability and
+prints them as "owed by ...". Where one case number holds several debtors' separate judgments
+(Westchester files up to 95 under one) and the source names who owes each, every debtor's row
+carries only the judgments that name them (`judgment_uids`): their amount, date, ending and
+co-debtors, and a claim each in the totals. Where it does not, the case stands as one, at its
+largest amount. The amount and date are those of the judgments still standing, where any is: not
+of one already paid or vacated. A debtor who owes several judgments shows the largest, so the
+totals are a floor. The claim package carries each one's printed role, liability and
 release under question 3. `--grades ABC` widens the default
 `A`; `--court-only` keeps only court judgments. Every row carries the statute dates
 (`enforce_until`, `lien_until`, days left to each, the statute). Leads are flagged, never
@@ -786,7 +796,9 @@ kinds, doc types, judgment types, docket text, bankruptcy cases, gate blocks, de
 transfer flags, leads columns, parcel land use, owner names and types, delinquency listings,
 assessment ratios); each row names the rule that put it there and carries its refs
 (`ref` = source_id:party_id, `parcel_uid`, `instrument_uid`, `case_uid`), date, amount and
-what the record says. `--limit` applies per rule. A rule whose owner parameter is null (how
+what the record says. A court judgment shows what that party owes and, in `debt_status` and the
+detail, whether it is open, paid or vacated, as the judgment list has it (several awards in one
+case: the largest). `--limit` applies per rule. A rule whose owner parameter is null (how
 many years make a mortgage dormant; how far above the town ratio counts as over-assessed) is
 not run and is listed under `skipped` as "parameter not set". Creditor roles and government
 names are never tagged, and restricted debt kinds never come back.

@@ -1,0 +1,107 @@
+# Reading guide, Lucas County OH (Toledo). Draft of 2026-12-29. Patterns and settings only.
+# Every "measured" number is from the held-out half unless it says otherwise.
+source_id: oh.lucas.recorder_index
+roll: oh.lucas.parcels              # 204,295 parcels, 7 digits: 2 district + 5 running; no legal text, no plat, no value on the roll
+sales_list: oh.lucas.parcel_sales   # NOT IN THE DRAFT FORMAT. 62,368 sale-parcel rows, 53,470 sale numbers, 2021-01-01 to 2026-12-18
+sample: {files: 120, documents: 25751, first_day: 2016-12-12, last_day: 2026-11-09, held_out: "every 2nd file: 60 files, 13,199 documents",
+         extra: "400 more days since 2021, instrument table only, used only to learn plats; never a held-out day"}
+
+names:                              # NOT IN THE DRAFT FORMAT
+  split: '/\s*'                     # the index joins two parties as "A/ B"; the loader only splits " / ", so 44% of stored lender rows hold two parties
+  skip: ['^IN RE TO$']              # a filler, not a party
+  person: '^(?P<last>[^,]+),\s*(?P<first>[^ ,]+)'   # no comma = company
+  same_person: every surname word and the whole first name are both in the other name; middle initials ignored
+  same_company: same set of words after dropping LLC, INC, CO, CORP, LTD, LP, TRUST, TRUSTEE, BANK-form words and the like
+
+steps: [parcel_number, lot_key.learn, same_day_deed, lot_key.apply, citation]     # NOT IN THE DRAFT FORMAT: order matters
+
+parcel_number:                      # the text prints no parcel number; it prints the Auditor's transfer number, which the stored sales list turns into one
+  pattern: 'TransNo:\s*(\d{8})\b'   # digits 1-2 year, 3-4 series, 5-8 running
+  to_roll: "sales_list.instrument_number is '<transfer number>-<parcel id>': split at '-', first part = the printed number; take every parcel_uid listed under it"
+  applies_to: [DEED]
+  series: {"10": sale with a price, "11": sale with a price (late 2021), "20": no price and never on the list, "other": rare}
+  measured:
+    deed: {n: 4470, printed: 4199, on_the_list: 1387, matched_one_parcel: 1271, matched_a_set_of_parcels: 116,
+           right: "1207 of 1271 (95.0%) buyer on the list = buyer on the deed; 1254 (98.7%) buyer or seller",
+           by_chance: "0.4% shuffled, 0.5% the next transfer number", second_check: "printed plat fits the parcel 1059 of 1139 (93.0%), shuffled 0.7%",
+           how_checked: names and plat; the rule uses neither}
+    deed_since_2021_series_10_11: {n: 1390, on_the_list: 1369}     # 98.5%; since 2021 the series are 10: 54%, 20: 38%, none printed: 6%
+    mortgage: {n: 3476, printed: 22, matched_one_parcel: 0}
+
+lot_key:                            # plat name only: no lot, no block, no section is printed
+  patterns: {plat: '^Sub:\s*(?P<plat>.*?)\s*(?:TransNo:.*)?$'}
+  clean:                            # applied in this order to both sides, upper case
+    - ["[.,'\"()-]", ' ']
+    - ['\bET ?AL\b', ' ']
+    - ['^\s*LOTT?S? \d+ ', '']
+    - ['\b(OF|THE|TO)\b', ' ']
+    - ['\bCOMPAN(Y|IES)\b|\bCOS\b', CO]
+    - ['\bCONDOMINIUMS?\b|\bCONDOS?\b', CONDO]
+    - ['\bSUBDIVISIONS?\b|\bSUBD?\b', SUB]
+    - ['\bADD(ITIONS?|N)?\b', ADDITION]
+    - ['^\s*PLAT (?!\d)', '']
+  aliases: "a plat never learned takes the one learned plat exactly one letter away (same digits, differing word of 4+ letters); none if two fit"
+  ties_through: tied_deed           # the roll has no plats, but its numbers run plat by plat
+  learn: "each deed tied to one parcel by transfer number labels that parcel with its plat; a roll parcel lies in plat X when it, or the nearest labelled parcel just below or above it with the same first two digits, is labelled X"
+  pick: "the debtor-side name held exactly one parcel in the printed plat that day"
+  held_that_day: "roll owner (unless the list shows that person buying it over 60 days later), listed buyer (sale no later than 60 days after), listed seller (sale no earlier than 60 days before)"
+  same_day_deed: "a mortgage takes the parcel of the only deed recorded that day whose buyer is the borrower, if both print the same plat or one prints none"
+  # on town names the plat rule was right 54 of 56 times, on true plats 835 of 844
+  loose_plats: [TOLEDO, OREGON, SYLVANIA, MAUMEE, MONCLOVA, WATERVILLE, SPRINGFIELD, PROVIDENCE, JERUSALEM, SWANTON, SPENCER, RICHFIELD, HARDING]   # unplatted land: the "plat" is a whole town
+  measured:
+    deed: {n: 4470, printed: 4415, plat_learned: 3950, matched_one_parcel: 2285, one_of_several: 425,
+           right: "889 of 900 (98.8%)", by_chance: "1.0% find a parcel with a shuffled plat", how_checked: parcel from the transfer number, that sale hidden from the rule}
+    deed_before_2021: {n: 1817, printed: 1770, plat_learned: 1587, matched_one_parcel: 776,
+           right: "about 97 to 98% (implied, n=511): listed as sold by someone else later 0.6%, a lot nearby 24.1%", how_checked: roll owner alone, sales list hidden}
+    mortgage: {n: 3476, printed: 3326, plat_learned: 2935, matched_one_parcel: 2275, one_of_several: 212,
+           right: "560 of 566 (98.9%)", by_chance: "0.6% with a shuffled plat", how_checked: transfer number of the same-day deed, that sale hidden}
+    mortgage_same_day_deed: {n: 3476, one_deed: 1424, right: "same plat on 1323 of 1411 (93.8%)", by_chance: "2.1%", how_checked: printed plat, before it is used as a test}
+    lien: {n: 153, printed: 80, plat_learned: 62, matched_one_parcel: 24, by_chance: "1 of 62 with a shuffled plat", right: not scored, how_checked: 3 looked at by eye}
+    court_entry: {n: 104, printed: 82, plat_learned: 79, matched_one_parcel: 20, by_chance: "1 of 79 with a shuffled plat",
+           right: "both halves, 28 tied since 2020-12: 26 sold within 18 months, 21 to a buyer named on the entry; a lot nearby 1 and 0", how_checked: next sale on the list}
+    land_contract: {n: 37, printed: 32, matched_one_parcel: 4}
+
+citation:                           # nothing in the text; the county's cross-reference is already stored
+  stored_in: instrument_ref         # NOT IN THE DRAFT FORMAT: from_uid, to_uid, ref_type
+  patterns: {number: '^(?P<y>\d{4})(?P<m>\d\d)(?P<d>\d\d)(?P<seq>\d{7})$'}
+  doc_types: [RELEASE, ASSIGNMENT]
+  target_series: instrument_number of a MORTGAGE (140 of 143), FEDERAL TAX LIEN or LIEN
+  measured:
+    release: {n: 3367, printed: 2642, inside_the_load: 999, found: "143 of 143 whose day was at hand", right: "borrower 49 of 50, lender 50 of 50", next_page_control: "0 of 50"}
+    assignment: {n: 621, printed: 398, inside_the_load: 153, found: "41 of 41", right: "borrower 45 of 46 that name one (both halves)", next_page_control: "0 of 52"}
+  to_parcel: "through the cited mortgage: 32 of 49 cited mortgages at hand are tied"
+
+sides:
+  DEED: grantee                     # checked: equals the listed buyer 95.0%
+  MORTGAGE: borrower                # checked: equals the same-day buyer, same plat 93.8%
+  RELEASE: borrower                 # checked: 49 of 50 against the cited mortgage
+  ASSIGNMENT: other                 # the "3rd Party" is the borrower: 45 of 46
+  STATUTORY_LIEN:                   # raw code LIEN only
+    rule: "the side that held land in the printed plat owes; none if both or neither"
+    why: "stored role 'debtor' is right on only 36 of 80: the owner sits on the stored 'creditor' side on 44 (both halves), in every year"
+  COURT_ORDER: "raw JUDGEMENT: every party is stored as 'other'; use only private names (with a comma) seen under 4 times as lender, creditor or court party"
+
+codes:                              # raw codes now under OTHER whose wording is plain (count in 120 days, both halves)
+  RENEWAL OF BWC: continuation of a workers' compensation lien      # 44
+  TERMINATION UCC: release of a fixture filing                      # 77
+  CONTINUATION UCC: continuation of a fixture filing                # 35
+  ASSIGNED FINANCE UCC: assignment of a fixture filing              # 9
+  PARTIAL RELEASE UCC: partial release of a fixture filing          # 2
+  REFILE FTL: federal tax lien refiled                              # 1
+
+amount: {field: principal_amount, measured: {mortgage: "91.5%", federal_tax_lien: "87.8%", lien: "1.4%", court_entry: "0%"}, deed_price: "from the sales list: all 1,387 deeds on it have one above 0"}
+
+name_pair:
+  measured: "both halves. Names fit the cited loan 84 of 90. But for private borrowers the same search also met 73 other loans of the same borrower and lender in the 120 days, and 63% of cited loans are older than the load"
+  use: false                        # a lone hit would be the right loan little more than half the time
+
+not_possible:
+  - {what: parcel number on any document, why: never printed}
+  - {what: "lot or block", why: only the plat name is printed}
+  - {what: transfer number before 2021, why: the stored sales list starts 2021-01-01}
+  - {what: "transfer number on transfers with no price (series 20: 987 of 2,564 deeds since 2021)", why: the stored sales list holds priced sales only; those deeds fall to the plat and name step}
+  - {what: "federal tax liens, workers' compensation and job-service liens, transfer-on-death affidavits", why: "no land text, no address; the name alone is a lead (when it fits one parcel in the county it is in the printed plat 85 to 90% of the time on deeds and mortgages)"}
+  - {what: case_number, why: none printed}
+  - {what: address, why: none printed and no address rows stored}
+  - {what: "citation on court entries, partial releases, subordinations", why: "0 of 213 stored. The settings say the county page shows one on 62 of 63 court entries; storing it needs a reload"}
+  - {what: "releases of loans recorded before 2016-12-12", why: "63% of cited loans are older than the load"}

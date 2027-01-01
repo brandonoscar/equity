@@ -1,0 +1,31 @@
+source_id: pa.schuylkill.repository_parcels
+state: PA
+county_fips: "42107"   # Schuylkill County
+# Schuylkill County Tax Claim Bureau 'Repository Status Parcels' 2025 (343 parcels on
+# 2026-12-29): property that sold at neither the upset nor the judicial tax sale and is held for
+# offers (72 P.S. 5860.625-627). pa.schuylkill.delinquent_taxes leaves the repository status out,
+# so nothing is counted twice. openingbid is the Bureau's asking price, not the tax owed: it is
+# kept as the amount of the 'offered' stage, not of the lien. No owner is printed. The 40
+# leased-ground rows (buildings on another's land, layer 0) are not read.
+api: arcgis
+layer_url: https://services.co.schuylkill.pa.us/arcgis/rest/services/Hosted/Repository_Status_2025/FeatureServer/1
+where: "status_name = 'Repository'"
+single_partition: true
+order_by: [objectid]
+select: [objectid, tax_id_number, muni, status_name, openingbid, prop_code]
+listed_on: listed_on
+date_field: listed_on
+uid: tax_id_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Schuylkill County tax claim repository parcel
+parties:
+  - {role: creditor, const: Schuylkill County Tax Claim Bureau, person_names: false}
+parcel: {kind: pin, field: tax_id_number, county_fips: "42107"}   # = pa.schuylkill.parcels parcel_id
+tax_sale_events:
+  - {stage: offered, date: listed, amount: openingbid, status: status_name}
+terms:
+  url: https://services.co.schuylkill.pa.us/arcgis/rest/services/Hosted/Repository_Status_2025/FeatureServer
+  summary: "Schuylkill County's own ArcGIS Enterprise server, public hosted feature service, answers anonymously, no login, token or fee; no copyright, licence or use-restriction text (read 2026-12-29). robots.txt allows the path."
+  checked_on: 2026-12-29
+  robots_checked_on: 2026-12-29
+  cost_model: free
