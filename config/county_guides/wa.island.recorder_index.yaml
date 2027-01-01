@@ -1,0 +1,305 @@
+# How Island County, WA prints the parcel on a recorded document. Format: docs/county_guides.md.
+# Deeds and deeds of trust print the county's own parcel number after the plat, lot and block, or after the
+# section, township and range:
+#   Subdivision <PLAT NAME> Lot 4 Block 2 Parcel: S6250-02-02004-0
+#   Section: 11 Township: 31 Range: 1E Parcel: R13111-298-2390
+# The number holds the block and lot (S....-..-BBLLL-.) or the range, township and section (RrTTSS-...-....).
+# No parcel link was stored for this county before this guide.
+version: 1
+source_id: wa.island.recorder_index
+roll:
+  source_id: wa.island.parcels
+  county: "53029"
+ties:
+  - id: printed_number
+    kind: number
+    why: the county's own parcel number; compared without dashes, because some are typed with a dash missing
+    document:
+      pattern: '(?<![A-Z0-9])(?P<n>[A-Z]\d{4}-?\d\d-?[0-9A-Z]{5}-[0-9A-Z]{1,2}|[A-Z]\d{5}-\d{3}-\d{4}|M\d{9,12}(?:-\d)?)(?![0-9A-Z])'
+      steps: {n: [keep_alnum]}
+    roll:
+      fields:
+        n: {from: parid_raw, steps: [keep_alnum]}
+      key: '{n}'
+  - id: cited_loan
+    kind: cited
+    why: these print no land, but the county's own cross-reference names the earlier paper
+    doc_types: [RELEASE, ASSIGNMENT, SUBSTITUTE_TRUSTEE, SUBORDINATION]
+citations:
+  - {id: stored, stored: true}
+checks:
+  - id: printed_block_lot
+    kind: number
+    why: >-
+      the block and lot typed next to the plat's name, against the five digits of the number that hold them.
+      It does not test the plat's own six digits
+    document:
+      split: 'PARCEL:'
+      skip: '^(?!.*\bSUBDIVISION )'
+      pattern: '(?:\bLOTS? |(?<=\d) |, ?|& ?|(?<=\d)-)(?P<lot>\d{1,3})(?=(?:(?: ?[,&-] ?| )\d{1,3})*(?: BLOCK (?P<block>\d{1,2}))?(?![0-9A-Z/]))'
+      steps: {lot: [strip_zeros], block: [strip_zeros, {replace: {pattern: '^0$', with: ''}}]}
+      key: '{block?}|{lot}'
+    roll:
+      fields:
+        block: {from: parid_raw, pattern: '^S\d{4}-\d\d-(\d\d)\d{3}-', steps: [strip_zeros, {replace: {pattern: '^0$', with: ''}}]}
+        lot: {from: parid_raw, pattern: '^S\d{4}-\d\d-\d\d(\d{3})-', steps: [strip_zeros]}
+      key: '{block?}|{lot}'
+  - id: printed_section
+    kind: number
+    why: the section, township and range typed for land outside a plat, against the first five digits of the number. It does not test the last seven
+    document:
+      pattern: '\bSECTION: (?P<sec>\d{1,2}) TOWNSHIP: (?P<twp>\d\d) RANGE: (?P<rng>\d)E'
+      steps: {sec: [{pad_left: 2}]}
+      key: '{rng}{twp}{sec}'
+    roll:
+      fields:
+        n: {from: parid_raw, pattern: '^R(\d{5})-'}
+      key: '{n}'
+# Counts below: the even files of a sample of 153 of the 972 days stored, 18 January 2017 to 13 October 2020.
+not_possible:
+  - what: a check of the printed number by the owner's name
+    why: >-
+      the index stored so far ends on 20 October 2020 and the owner list is of 26 November 2026, so no document falls in the six
+      months before the list. The block and lot, or the section, stand in for it: each tests part of the number only
+  - what: the parcel of a release, an assignment or a change of trustee, from its own text
+    why: text on 11 of 1,185, 5 of 118 and 3 of 970. Seven in ten name an earlier paper, and most of those are older than the first stored day
+  - what: liens, and part of the loan payoffs
+    why: >-
+      847 SUB OF TRUSTEE & FULL RECON papers (all files of the sample), which pay off a deed of trust, are stored as type OTHER
+      without the paper they name; 4 print a parcel. LIEN is type OTHER too; 50 of 286 print a parcel
+  - what: a number typed short, wrong or in words
+    why: 129 of 3,584 documents with text have no whole number, 47 of them deeds and deeds of trust
+  - what: parcels split, joined or retired since the document
+    why: 183 of 3,899 printed numbers are not on the list
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 3119764136
+  half: held
+  files: 61
+  documents: 4803
+  first_day: 2016-12-12
+  last_day: 2020-10-12
+  files_checked: 80
+  owners_as_of: 2026-11-26
+  ties:
+    printed_number:
+      DEED_OF_TRUST:
+        documents: 1200
+        printed: 1187
+        one_parcel: 1119
+        more_parcels: 38
+        no_single_fit: 0
+        checks:
+          printed_block_lot: {right: 956, of: 973, unknown: 586, chance: 0.0099}
+          printed_section: {right: 437, of: 447, unknown: 1112, chance: 0.0052}
+        verdict: links
+      DEED:
+        documents: 1020
+        printed: 1008
+        one_parcel: 929
+        more_parcels: 53
+        no_single_fit: 0
+        checks:
+          printed_block_lot: {right: 767, of: 777, unknown: 492, chance: 0.0064}
+          printed_section: {right: 361, of: 369, unknown: 900, chance: 0.0072}
+        verdict: links
+      RELEASE:
+        documents: 718
+        printed: 10
+        one_parcel: 9
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          printed_block_lot: {right: 8, of: 8, unknown: 7, chance: 0.0}
+          printed_section: {right: 4, of: 5, unknown: 10, chance: 0.0}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      SUBSTITUTE_TRUSTEE:
+        documents: 567
+        printed: 1
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_block_lot: {right: 1, of: 1, unknown: 3, chance: 0.0}
+          printed_section: {right: 1, of: 2, unknown: 2, chance: 0.0}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      ASSIGNMENT:
+        documents: 90
+        printed: 3
+        one_parcel: 3
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_block_lot: {right: 1, of: 1, unknown: 2, chance: 0.0}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      POWER_OF_ATTORNEY:
+        documents: 72
+        printed: 54
+        one_parcel: 50
+        more_parcels: 2
+        no_single_fit: 0
+        checks:
+          printed_block_lot: {right: 50, of: 52, unknown: 20, chance: 0.0066}
+          printed_section: {right: 19, of: 19, unknown: 53, chance: 0.0}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      EASEMENT:
+        documents: 77
+        printed: 76
+        one_parcel: 48
+        more_parcels: 23
+        no_single_fit: 0
+        checks:
+          printed_block_lot: {right: 14, of: 14, unknown: 55, chance: 0.0}
+          printed_section: {right: 47, of: 48, unknown: 21, chance: 0.0}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      AFFIDAVIT:
+        documents: 61
+        printed: 50
+        one_parcel: 47
+        more_parcels: 3
+        no_single_fit: 0
+        checks:
+          printed_block_lot: {right: 40, of: 40, unknown: 26, chance: 0.0}
+          printed_section: {right: 21, of: 21, unknown: 45, chance: 0.0323}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      SUBORDINATION:
+        documents: 31
+        printed: 17
+        one_parcel: 13
+        more_parcels: 4
+        no_single_fit: 0
+        checks:
+          printed_block_lot: {right: 2, of: 2, unknown: 11, chance: 0.0}
+          printed_section: {right: 7, of: 7, unknown: 6, chance: 0.1579}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      RESTRICTIVE_COVENANT:
+        documents: 28
+        printed: 25
+        one_parcel: 23
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          printed_block_lot: {right: 12, of: 12, unknown: 14, chance: 0.0}
+          printed_section: {right: 9, of: 9, unknown: 17, chance: 0.0}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      TRANSFER_ON_DEATH_DEED:
+        documents: 18
+        printed: 18
+        one_parcel: 17
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          printed_block_lot: {right: 17, of: 17, unknown: 10, chance: 0.0196}
+          printed_section: {right: 8, of: 8, unknown: 19, chance: 0.0}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      NOTICE_OF_SALE:
+        documents: 19
+        printed: 17
+        one_parcel: 15
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          printed_block_lot: {right: 12, of: 12, unknown: 5, chance: 0.0}
+          printed_section: {right: 3, of: 3, unknown: 14, chance: 0.0}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+    cited_loan:
+      RELEASE:
+        documents: 718
+        printed: 717
+        one_parcel: 29
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_block_lot: {right: 1, of: 1, unknown: 31, chance: 0.0}
+          printed_number: {right: 1, of: 1, unknown: 31, chance: 0.0}
+        verdict: possible
+      SUBSTITUTE_TRUSTEE:
+        documents: 567
+        printed: 567
+        one_parcel: 18
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 90
+        printed: 90
+        one_parcel: 5
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 2, of: 2, unknown: 3, chance: 0.0}
+        verdict: possible
+      SUBORDINATION:
+        documents: 31
+        printed: 29
+        one_parcel: 12
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          printed_block_lot: {right: 1, of: 1, unknown: 12, chance: 0.0}
+          printed_number: {right: 3, of: 3, unknown: 10, chance: 0.0}
+        verdict: possible
+  alone: {}
+  several:
+    printed_number: {right: 0, of: 0, verdict: links}
+  first_rule:
+    DEED_OF_TRUST: {documents: 1200, tied: 1157, printed_number: 1157}
+    DEED: {documents: 1020, tied: 982, printed_number: 982}
+    RELEASE: {documents: 718, tied: 38, cited_loan: 28, printed_number: 10}
+    SUBSTITUTE_TRUSTEE: {documents: 567, tied: 19, cited_loan: 18, printed_number: 1}
+    ASSIGNMENT: {documents: 90, tied: 7, cited_loan: 4, printed_number: 3}
+    POWER_OF_ATTORNEY: {documents: 72, tied: 52, printed_number: 52}
+    EASEMENT: {documents: 77, tied: 71, printed_number: 71}
+    AFFIDAVIT: {documents: 61, tied: 50, printed_number: 50}
+    SUBORDINATION: {documents: 31, tied: 26, cited_loan: 9, printed_number: 17}
+    RESTRICTIVE_COVENANT: {documents: 28, tied: 24, printed_number: 24}
+    TRANSFER_ON_DEATH_DEED: {documents: 18, tied: 18, printed_number: 18}
+    NOTICE_OF_SALE: {documents: 19, tied: 16, printed_number: 16}
+  citations:
+    stored:
+      RELEASE:
+        documents: 718
+        printed: 717
+        found: 31
+        several: 0
+        checks:
+          same_name: {right: 29, of: 29, unknown: 5, chance: 0.0}
+          any_name: {right: 31, of: 31, unknown: 3, chance: 0.0}
+        verdict: possible
+      SUBSTITUTE_TRUSTEE:
+        documents: 567
+        printed: 567
+        found: 18
+        several: 0
+        checks:
+          any_name: {right: 15, of: 18, unknown: 3, chance: 0.0385}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 90
+        printed: 90
+        found: 6
+        several: 0
+        checks:
+          any_name: {right: 6, of: 6, chance: 0.0}
+        verdict: possible
+      SUBORDINATION:
+        documents: 31
+        printed: 29
+        found: 13
+        several: 0
+        checks:
+          any_name: {right: 11, of: 12, unknown: 1, chance: 0.0}
+        verdict: possible

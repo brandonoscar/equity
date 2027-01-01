@@ -15,7 +15,8 @@ assigned ones are opened. The past-due balance is the sum of the halves whose du
 as-of date; the payoff total also counts the half that is not due yet, and is not used.
 
 The account page can say more than the list: 'Delinquent, Assignment Taken' is a tax lien someone
-has paid the county for. Its payoff page gives no breakdown, so the amount is left blank.
+has paid the county for. Its payoff page names no account and gives no breakdown (Lincoln County, WY
+prints a total and sends people to the treasurer for the current one), so the amount is left blank.
 
 The list is read in slices of its pages, so a long county can be resumed. The site updates each
 evening: an account that moves between slices is read twice or, rarely, missed until the next load.
@@ -245,9 +246,11 @@ def export_delinquent(client: Client, url: str, params: Mapping[str, str]) -> Ex
             closed += 1  # the site shows the search page instead
             continue
         payoff = _page(client.get(f"{base}/payoff.aspx"))
-        # Once a tax lien is assigned the page names no account and gives no breakdown.
+        # Once a tax lien is assigned the page names no account and gives no breakdown. Each
+        # county words the notice its own way, under the same label.
         shown = _span(payoff, "lblTaxID")
-        if _text(shown or "") != acct and not (shown is None and ASSIGNED in payoff):
+        notice = _text(_span(payoff, "lblAssignmentMessage") or "") or ASSIGNED in payoff
+        if _text(shown or "") != acct and not (shown is None and notice):
             # One line each: a public log repeats the line that raised, not the message
             # (equity.build_report).
             if _text(shown or ""):

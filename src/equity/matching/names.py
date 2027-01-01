@@ -35,15 +35,24 @@ Debtor names (debtor_name_variants) also print aliases, each the same debtor:
 
 from __future__ import annotations
 
+import os
 import re
+from collections.abc import Iterator, Sequence
+from concurrent.futures import ProcessPoolExecutor
 from datetime import date
 from decimal import Decimal
-from functools import cache
+from functools import cache, lru_cache
+from multiprocessing import get_context
 from pathlib import Path
 from typing import Any
 
 from equity.matching.name_order import PARTICLES, Order, surname
 from equity.matching.orgs import _ORG_WORDS, classify, company_form
+
+# How many recent strings the steps below remember. Reading one name asks for the same cleaned
+# string several times (is it a company, is it an estate, who is in it), so a few are enough:
+# this is about not repeating a step within a name, not about keeping every name.
+REMEMBER = 256
 
 TAGS = re.compile(
     r"\b(ET\s*UX|ETUX|ET\s*VIR|ETVIR|ET\s*AL|ETAL|JTWROS|JT\s*TEN|JTRS|TEN\s*COM|TEN\s*ENT|"
@@ -215,10 +224,11 @@ ROLE_MARK = (r"\bHEIRS?\b|\bDEC\b|\bTOD\b|\bAIF\b|\bPOA\b|\bINDIVIDUALLY\b|\bSUC
 _OFFICE = re.compile(r"\s*ADMINISTRATOR\b")
 
 
-def _role_spans(s: str) -> list[re.Match[str]]:
+@lru_cache(maxsize=REMEMBER)
+def _role_spans(s: str) -> tuple[re.Match[str], ...]:
     """The ROLES in s, except an ADMINISTRATOR opening it ("ADMINISTRATOR OF VETERANS AFFAIRS"
     is the office itself; "EXEC OF ESTATE MARY SMITH" opens with a role)."""
-    return [m for m in ROLES.finditer(s) if not (m.start() == 0 and _OFFICE.match(m.group(0)))]
+    return tuple(m for m in ROLES.finditer(s) if not (m.start() == 0 and _OFFICE.match(m.group(0))))
 
 
 def _roles(s: str) -> str:
@@ -428,6 +438,7 @@ def _name_key(s: str) -> str:
     return " ".join(sorted({w for w in words if w not in STOP}))
 
 
+@lru_cache(maxsize=REMEMBER)
 def _undouble(raw: str) -> str:
     """One copy of a name that a site printed twice: its sort form and its display form in
     one cell ("SMITH, JOHN A JOHN A SMITH", "SMITH JOHN TRUST SMITH JOHN TRUST"). Words are
@@ -445,6 +456,7 @@ def _undouble(raw: str) -> str:
     return raw
 
 
+@lru_cache(maxsize=REMEMBER)
 def _clean(raw: str) -> str:
     s = TAGS.sub(" ", raw.upper())
     s = re.sub(r"\bU\s*/\s*[ADT](\s*/\s*[ADT]){0,2}\b", " ", s)  # U/A, U/D/T, U/T/A, U/A/D
@@ -703,6 +715,7 @@ def _business(name: str) -> bool:
     return c.org_form is not None or bool(set(name.split()) & BUSINESS_WORDS)
 
 
+@lru_cache(maxsize=REMEMBER)
 def is_company(raw: str) -> bool:
     """_business, also reading the company forms load time misses (orgs.company_form):
     'SMITH L L C', 'SMITH L.L.C.', 'SMITH LTD LIABILITY CO', 'SMITH LLC A TEXAS LLC'. For
@@ -761,6 +774,41 @@ def debtor_name_variants(raw: str | None, order: Order | None = None) -> list[tu
             seen.add(key)
             out.append((n, kind))
     return out
+
+
+def variant_rows(raws: Sequence[str]) -> list[tuple[str, str, str, str, str]]:
+    """(raw name, variant, kind, party_kind, org_name_norm) for each name inside each raw
+    string (debtor_name_variants), in the order given. A business alias keeps its org name
+    (orgs.classify); every other name is a person's."""
+    out = []
+    for raw in raws:
+        for variant, kind in debtor_name_variants(raw):
+            c = classify(variant) if kind == "alias" else None
+            org = c.org_name_norm if c is not None and c.party_kind == "org" else None
+            out.append((raw, variant, kind, "org" if org else "person", org or ""))
+    return out
+
+
+# variant_rows_all: a list shorter than SHARE_FROM is read here, because starting the other
+# processes takes about as long as reading it; a longer one is cut into pieces of SHARE.
+SHARE_FROM = 20_000
+SHARE = 5_000
+
+
+def variant_rows_all(
+    raws: Sequence[str], workers: int | None = None
+) -> Iterator[tuple[str, str, str, str, str]]:
+    """variant_rows for a long list, shared among the machine's cores (workers: how many). The
+    rows and their order do not depend on how many there are. The other processes are started
+    fresh, not forked: a fork of a process with DuckDB's threads running can hang."""
+    n = workers if workers is not None else (os.cpu_count() or 1)
+    if n < 2 or len(raws) < SHARE_FROM:
+        yield from variant_rows(raws)
+        return
+    pieces = [raws[i : i + SHARE] for i in range(0, len(raws), SHARE)]
+    with ProcessPoolExecutor(min(n, len(pieces)), mp_context=get_context("spawn")) as pool:
+        for rows in pool.map(variant_rows, pieces):
+            yield from rows
 
 
 # Trust facts an owner string prints (docs/definitions.md "Trust facts"): what the string says

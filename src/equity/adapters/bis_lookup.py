@@ -13,8 +13,8 @@ with no clause on automated access. One partition is one recording day:
                                    per party searched, and `var totalRecords = N`
 
 An answer holds at most 1000 rows (a month in a small county stops at 1000), so a day whose
-count reaches 1000 is flagged search_capped (to split by type category before calling it
-complete). A row gives the document id (2025002629), the recording date, the book type, book
+count reaches 1000 is flagged search_capped and is not whole: this loader does not ask for such a
+day in parts. A row gives the document id (2025002629), the recording date, the book type, book
 and page (RB 1378 589), the county's short type code (D/T, SAT, D, ASGMT...), the property
 description lines (PD:, LT:), whether the searched party is the grantor or the grantee, the
 searched and the reverse party, and a cross-reference to the document it acts on (its id and

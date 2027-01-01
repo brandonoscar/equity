@@ -1,0 +1,305 @@
+version: 1
+source_id: wv.grant.recorder_index
+roll:
+  source_id: wv.statewide.parcels
+  county: "54023"
+  owners_as_of: 2025-07-01
+  owners_as_of_how: too few deeds of this county around that day to measure it here; the deeds of Cabell, Jefferson, Wood and Ohio show it for the same statewide list, read on 2026-11-25
+names:
+  skip: ['\b(?:AIF|MEMBER|PRESIDENT|OFFICER)$']       # people who sign for somebody else
+sides:                         # who owes or owns on the papers whose roles differ from a deed
+  RELEASE: [debtor, other]
+  PARTIAL_RELEASE: [debtor, other]
+  COURT_ORDER: [debtor, other]
+  MECHANICS_LIEN: [debtor]
+  LIS_PENDENS: [debtor]
+  SUBSTITUTE_TRUSTEE: [debtor, other]
+  ASSIGNMENT: [debtor, other]
+tables:
+  # learned by counting: deeds whose book and page, map and parcel are one and the same parcel of the list (68 deeds of the even files)
+  district: {TOWN OF BAYARD: "01", GRANT: "02", MILROY: "03", TOWN OF PETERSBURG: "04", UNION: "05"}
+ties:
+  - id: list_deed
+    kind: list_deed
+    doc_types: [DEED]
+    why: the state's list prints the book and page of the parcel's last deed
+  - id: printed_number
+    kind: number
+    why: 'DISTRICT MILROY MAP 428 PARCEL 25 is 03 0428 0025 on the list: district 2, map 4, parcel 4, then the sub-parcel'
+    document:
+      # not read: a text the site cut (Additional...), two maps or districts, and a new survey, which will get a new number
+      skip: '(?:(?:PLATS?|MAPS?|SURVEYS?|SURV|DESCRIPTION|DESC)(?:[ &,]+(?:AND|PLATS?|MAPS?|SURVEYS?|DESCRIPTION))* (?:IS |ARE )?ATT(?:ACHED|CHD|CH|D)?\b|ATT(?:ACHED|CHD)? (?:PLAT|MAP|SURVEY|SURV)|(?:SEE|W/|WITH) (?:PLAT|SURVEY|SURV)\b(?! (?:IN|BOOK|BK|CAB)))|ADDITIONAL\.\.\.|\bMAP\b.*\bMAP\b|\bDISTRICT ([A-Z.]+) DISTRICT\b.*\bDISTRICT (?!\1)[A-Z.]+ DISTRICT\b'
+      carry: {district: '\b(TOWN OF PETERSBURG|TOWN OF BAYARD|MILROY|GRANT|UNION)\b(?! ADD| SUB)', map: '\b(?:MAP|TM) (\d{1,4} ?[A-Z]?)(?= PARCEL)'}
+      pattern: '\bPARCEL (?P<p>\d{1,4})(?= PARCEL(?! SUFFIX)| DISTRICT| CONSID| DESC| MAP|$)'
+      steps:
+        district: [{table: district}]
+        map: [{replace: {pattern: ' ?MAP SUFFIX ', with: ''}}, keep_alnum, {keep: '\d{1,4}[A-Z]?'}, strip_zeros, {pad_left: 4}]
+        p: [{pad_left: 4}]
+      key: '{district}{map}{p}'
+    roll: {fields: {n: {from: parid_raw, pattern: '^(\d\d[0-9A-Z]{8})'}}}
+  - id: printed_sub
+    kind: number
+    why: 'PARCEL 25.1 is parcel 0025 0001 on the list'
+    document:
+      # not read: a text the site cut (Additional...), two maps or districts, and a new survey, which will get a new number
+      skip: '(?:(?:PLATS?|MAPS?|SURVEYS?|SURV|DESCRIPTION|DESC)(?:[ &,]+(?:AND|PLATS?|MAPS?|SURVEYS?|DESCRIPTION))* (?:IS |ARE )?ATT(?:ACHED|CHD|CH|D)?\b|ATT(?:ACHED|CHD)? (?:PLAT|MAP|SURVEY|SURV)|(?:SEE|W/|WITH) (?:PLAT|SURVEY|SURV)\b(?! (?:IN|BOOK|BK|CAB)))|ADDITIONAL\.\.\.|\bMAP\b.*\bMAP\b|\bDISTRICT ([A-Z.]+) DISTRICT\b.*\bDISTRICT (?!\1)[A-Z.]+ DISTRICT\b'
+      carry: {district: '\b(TOWN OF PETERSBURG|TOWN OF BAYARD|MILROY|GRANT|UNION)\b(?! ADD| SUB)', map: '\b(?:MAP|TM) (\d{1,4} ?[A-Z]?)(?= PARCEL)'}
+      pattern: '\bPARCEL (?P<p>\d{1,4})(?:\.| PARCEL SUFFIX \.?)(?P<s>\d{1,4})(?= PARCEL(?! SUFFIX)| DISTRICT| CONSID| DESC| MAP|$)'
+      steps:
+        district: [{table: district}]
+        map: [{replace: {pattern: ' ?MAP SUFFIX ', with: ''}}, keep_alnum, {keep: '\d{1,4}[A-Z]?'}, strip_zeros, {pad_left: 4}]
+        p: [{pad_left: 4}]
+        s: [{pad_left: 4}]
+      key: '{district}{map}{p}{s}'
+    roll: {fields: {n: {from: parid_raw, pattern: '^(\d\d[0-9A-Z]{8}(?!0000)\d{4})0000$'}}}
+citations:
+  - id: trust_deed_book
+    # TD BK 9 PG 9; TD BK 9/9; TRUST DEED BK 9/9
+    document: {pattern: '\b(?:DEEDS? OF TRUST|TRUST ?DEEDS?|TRUST|T/?D|D/?T|DOT|TR)(?:,? ?(?:SEE|IN|OR|RECORDED(?: IN)?|RELEASE)\b)?[ -]*(?:(?:BOO+KS?|BKS?|BL)(?![A-Z])\.?)?(?: NO\.?)?[ -]*(?P<book>\d+)[ ,]*(?:/|-|@|(?:AT )?(?:PAGES?|AGE|PGS?|P)(?![A-Z])\.?)[ -]*(?P<page>\d+)\b(?![-/]\d)'}
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies, SUBSTITUTE_TRUSTEE: substitutes_trustee}
+    finds: [DEED_OF_TRUST, ASSIGNMENT]
+  - id: tax_lien_book
+    # STL BK 9 PG 9; STL BK 9/9; TAX LIEN BK 9 PG 9
+    document: {pattern: '\b(?:TAX LIENS?|S/?TL|FTL)(?:,? ?(?:SEE|IN|OR|RECORDED(?: IN)?|RELEASE)\b)?[ -]*(?:(?:BOO+KS?|BKS?|BL)(?![A-Z])\.?)?(?: NO\.?)?[ -]*(?P<book>\d+)[ ,]*(?:/|-|@|(?:AT )?(?:PAGES?|AGE|PGS?|P)(?![A-Z])\.?)[ -]*(?P<page>\d+)\b(?![-/]\d)'}
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies, SUBSTITUTE_TRUSTEE: substitutes_trustee}
+    finds: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL, STATUTORY_LIEN]
+  - id: judgment_book
+    # JDG BK 9 PG 9; JDG BK 9/9; JUDGMENT BK 9/9
+    document: {pattern: '\b(?:JUDGE?MENTS?(?: LIENS?)?|JUDGE?|JUD|JDG)(?:,? ?(?:SEE|IN|OR|RECORDED(?: IN)?|RELEASE)\b)?[ -]*(?:(?:BOO+KS?|BKS?|BL)(?![A-Z])\.?)?(?: NO\.?)?[ -]*(?P<book>\d+)[ ,]*(?:/|-|@|(?:AT )?(?:PAGES?|AGE|PGS?|P)(?![A-Z])\.?)[ -]*(?P<page>\d+)\b(?![-/]\d)'}
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies, SUBSTITUTE_TRUSTEE: substitutes_trustee}
+    finds: [COURT_ORDER, JUDGMENT_LIEN, EXECUTION, LIS_PENDENS, MECHANICS_LIEN]
+  - id: execution_book
+    # EXECUTION BK 9 PG 9; EXECUTION BOOK 9/9; EXECUTION BK 9/9
+    document: {pattern: '\b(?:EXECUTION)(?:,? ?(?:SEE|IN|OR|RECORDED(?: IN)?|RELEASE)\b)?[ -]*(?:(?:BOO+KS?|BKS?|BL)(?![A-Z])\.?)?(?: NO\.?)?[ -]*(?P<book>\d+)[ ,]*(?:/|-|@|(?:AT )?(?:PAGES?|AGE|PGS?|P)(?![A-Z])\.?)[ -]*(?P<page>\d+)\b(?![-/]\d)'}
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies, SUBSTITUTE_TRUSTEE: substitutes_trustee}
+    finds: [EXECUTION]
+not_possible:          # counts are from the even files of the spread sample
+  - what: 'the paper behind releases of older loans and liens'
+    why: '77 of the 172 releases that print a book and page name one from before 2016-12-12, where this index starts'
+  - what: 'releases that print no book and page'
+    why: '2 of 174 releases print neither'
+  - what: 'trust deeds to a parcel'
+    why: '60 of 68 print no map and parcel number that can be read, and the list has no property address or lot'
+  - what: 'tax liens and judgments to a parcel'
+    why: '137 of 137 print a name, an amount or a case, and no parcel number'
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 2924030172
+  half: held
+  files: 9
+  documents: 492
+  first_day: 2016-12-19
+  last_day: 2023-08-25
+  files_checked: 137
+  owners_as_of: 2025-07-01
+  ties:
+    list_deed:
+      DEED:
+        documents: 92
+        printed: 92
+        one_parcel: 48
+        more_parcels: 17
+        no_single_fit: 1
+        checks:
+          owner: {right: 14, of: 14, unknown: 8, chance: 0.1026}
+          printed_number: {right: 212, of: 214, unknown: 397, chance: 0.0}
+          printed_sub: {right: 170, of: 184, unknown: 427, chance: 0.0}
+        verdict: possible
+    printed_number:
+      DEED:
+        documents: 92
+        printed: 40
+        one_parcel: 28
+        more_parcels: 1
+        no_single_fit: 11
+        checks:
+          owner: {right: 2, of: 2, unknown: 3, chance: 0.0}
+          deed: {right: 221, of: 225, unknown: 150, chance: 0.0}
+          list_deed: {right: 212, of: 214, unknown: 161, chance: 0.0}
+        verdict: links
+      DEED_OF_TRUST:
+        documents: 44
+        printed: 1
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 1
+        checks: {}
+        verdict: links
+        tested_on: [DEED]
+      EASEMENT:
+        documents: 15
+        printed: 3
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED]
+      ASSIGNMENT:
+        documents: 6
+        printed: 1
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED]
+      FIXTURE_FILING:
+        documents: 2
+        printed: 1
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 1
+        checks: {}
+        verdict: links
+        tested_on: [DEED]
+      SUBSTITUTE_TRUSTEE:
+        documents: 4
+        printed: 1
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED]
+    printed_sub:
+      DEED:
+        documents: 92
+        printed: 21
+        one_parcel: 21
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 2, of: 2, unknown: 1, chance: 0.0}
+          deed: {right: 186, of: 200, unknown: 115, chance: 0.0}
+          list_deed: {right: 170, of: 184, unknown: 131, chance: 0.0}
+        verdict: possible
+      DEED_OF_TRUST:
+        documents: 44
+        printed: 1
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      EASEMENT:
+        documents: 15
+        printed: 4
+        one_parcel: 4
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      ASSIGNMENT_OF_RENTS:
+        documents: 3
+        printed: 1
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+  alone: {}
+  several:
+    printed_number: {right: 1, of: 1, verdict: links}
+  first_rule:
+    RELEASE: {documents: 128, tied: 0}
+    DEED: {documents: 92, tied: 82, list_deed: 65, printed_number: 10, printed_sub: 7}
+    COURT_ORDER: {documents: 62, tied: 0}
+    DEED_OF_TRUST: {documents: 44, tied: 1, printed_sub: 1}
+    TAX_LIEN_STATE: {documents: 7, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 21, tied: 0}
+    EASEMENT: {documents: 15, tied: 6, printed_number: 2, printed_sub: 4}
+    ASSIGNMENT: {documents: 6, tied: 1, printed_number: 1}
+    EXECUTION: {documents: 14, tied: 0}
+    PARTIAL_RELEASE: {documents: 10, tied: 0}
+    AFFIDAVIT: {documents: 8, tied: 0}
+    FIXTURE_FILING: {documents: 2, tied: 0}
+    SUBSTITUTE_TRUSTEE: {documents: 4, tied: 1, printed_number: 1}
+    SUBORDINATION: {documents: 1, tied: 0}
+    ASSIGNMENT_OF_RENTS: {documents: 3, tied: 1, printed_sub: 1}
+  citations:
+    trust_deed_book:
+      RELEASE:
+        documents: 128
+        printed: 63
+        found: 8
+        several: 0
+        checks:
+          same_name: {right: 167, of: 168, unknown: 1, chance: 0.002}
+          any_name: {right: 168, of: 169, chance: 0.002}
+        verdict: links
+      ASSIGNMENT:
+        documents: 6
+        printed: 6
+        found: 0
+        several: 0
+        checks:
+          any_name: {right: 15, of: 15, chance: 0.0}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 10
+        printed: 9
+        found: 2
+        several: 0
+        checks:
+          same_name: {right: 6, of: 6, chance: 0.0625}
+          any_name: {right: 6, of: 6, chance: 0.0625}
+        verdict: possible
+      SUBSTITUTE_TRUSTEE:
+        documents: 4
+        printed: 4
+        found: 0
+        several: 0
+        checks:
+          same_name: {right: 1, of: 1, chance: 0.0}
+          any_name: {right: 1, of: 1, chance: 0.0}
+        verdict: possible
+    tax_lien_book:
+      RELEASE:
+        documents: 128
+        printed: 20
+        found: 6
+        several: 0
+        checks:
+          same_name: {right: 168, of: 172, unknown: 2, chance: 0.0019}
+          any_name: {right: 169, of: 173, unknown: 1, chance: 0.0019}
+        verdict: possible
+    judgment_book:
+      RELEASE:
+        documents: 128
+        printed: 44
+        found: 11
+        several: 0
+        checks:
+          same_name: {right: 221, of: 222, unknown: 3, chance: 0.0}
+          any_name: {right: 223, of: 224, unknown: 1, chance: 0.0015}
+        verdict: links
+      ASSIGNMENT:
+        documents: 6
+        printed: 0
+        found: 0
+        several: 0
+        checks:
+          any_name: {right: 1, of: 1, chance: 0.0}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 10
+        printed: 0
+        found: 0
+        several: 0
+        checks:
+          same_name: {right: 1, of: 1, chance: 0.0}
+          any_name: {right: 1, of: 1, chance: 0.0}
+        verdict: possible
+    execution_book:
+      RELEASE:
+        documents: 128
+        printed: 0
+        found: 0
+        several: 0
+        checks:
+          same_name: {right: 1, of: 1, chance: 0.0}
+          any_name: {right: 1, of: 1, chance: 0.0}
+        verdict: possible
