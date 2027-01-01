@@ -118,6 +118,15 @@ def test_a_new_lot_with_no_owner_does_not_take_the_owner_above() -> None:
     ]
 
 
+def test_an_owner_is_named_without_the_address_printed_under_it() -> None:
+    cell = "TESTOWNER A; TESTOWNER B  ET AL\n100 EXAMPLE ST\nBARABOO WI 53913"
+    rows = _rows(Site(_book(
+        _heading("City Of Baraboo"), ["0011-00000", cell, "", "", "101", "2024", "10.00", "0"]
+    )))  # fmt: skip
+    names = [r["raw_name"] for t, r in rows if t == "party" and "TESTOWNER" in r["raw_name"]]
+    assert names == ["TESTOWNER A", "TESTOWNER B ET AL"]
+
+
 PINS = {
     "ga.cobb.excess_funds": r"13067-[0-9]{11}",  # ga.cobb.parcels '20001504160'
     "ca.santa_cruz.excess_proceeds": r"06087-[0-9]{3}-[0-9]{3}-[0-9]{2}",
