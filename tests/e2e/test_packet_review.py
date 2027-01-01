@@ -298,9 +298,10 @@ def test_land_records_numbered_another_way_say_cant_tell(tmp_path: Path) -> None
     parcel = "39001-0001"
     assert con.execute("SELECT fips, lots, on_roll FROM unjoined_recorders").fetchall() == [
         ("39001", 3, 0)]  # fmt: skip
-    equity = "SELECT mortgage_search, equity_est, equity_partial_est FROM parcel_equity"
-    assert con.execute(f"{equity} WHERE parcel_uid = '{parcel}'").fetchall() == [
-        ("not_searched", None, None)]  # fmt: skip
+    # no row: as in any county whose mortgages are not searched
+    assert con.execute("SELECT * FROM parcel_equity WHERE parcel_uid LIKE '39001-%'").fetchall(
+        ) == []  # fmt: skip
+    assert con.execute("SELECT count(net_equity_known) FROM leads").fetchall() == [(0,)]
     for table in ("leads", "judgments_ranked"):
         assert con.execute(f"SELECT count(equity_behind_lien) FROM {table}").fetchall() == [(0,)]
     s = forensic.priority_stack(con, parcel, "i1")
