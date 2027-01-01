@@ -477,7 +477,7 @@ def county_links(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str])
     for v in ("cp_inst", "cp_ip", "cp_party", "cp_ref"):
         con.execute(f"DROP VIEW {v}")
     for v in ("cp_docs", "cp_names", "cp_lots", "cp_cited", "cp_assigns", "cp_pair", "cp_link",
-              "cp_suffix"):  # fmt: skip
+              "cp_suffix", "cp_weak"):  # fmt: skip
         con.execute(f"DROP TABLE {v}")
 
 

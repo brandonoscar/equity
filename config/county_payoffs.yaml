@@ -9,7 +9,26 @@
 #   lot    regex over the printed legal description; group 1 the lot list ("4", "8-11", "4,5"),
 #          group 2 the block (may be empty). Used only to rule a pair out when both papers
 #          print lots and share none.
+#   payoff raw codes (instrument.doc_type_raw) that may close a loan; left out, every RELEASE may.
+#          The others still count as possible payoffs, so they can leave a loan open
+#   other  regex over a payoff's legal description that says it ends something else
 sources:
   # Hernando County Clerk: "L8 Blk99 Un3 Sub... S T R", several lots joined by " | "
   fl.hernando.or:
     lot: "(?:^|\\| )L(\\S+) Blk(\\S*)"
+  # Indian River County Clerk: "SEBASTIAN HIGHLANDS UNIT 10 LOT 7 BLK 273". Only a lot printed on
+  # its own ("LOT 7") is compared, by number alone: the block is misspelled or left out too often
+  # ("BLK I" and "BLK 1", "BKL O") to rule a pair out.
+  # RELEASE (23,209 papers, against 53,735 SATISFACTION) closes nothing: it also ends a lis pendens
+  # or an assignment of rents, and no county with citations shows how often it pays a loan. A paper
+  # that prints only a court case ("2019 CA 000123") ends that case or its judgment.
+  fl.indian_river.recorder_index:
+    payoff: [SATISFACTION]
+    other: "\\b\\d+ ?-? ?(?:CA|CC|CF|CP|CT|DR|IN|MM|SC|TR) ?-? ?\\d+"
+    lot: "\\bLOT ([\\w-]+)()"
+  # Walton County Clerk: payoffs print the word "Legal" and nothing else. RELEASE (26,414 papers,
+  # against 37,476 SATISFACTION) closes nothing, as above. A payoff that names another county ends
+  # a loan there.
+  fl.walton.recorder_index:
+    payoff: [SATISFACTION]
+    other: "\\b(?:OKALOOSA|BAY|HOLMES|WASHINGTON|SANTA ROSA|ESCAMBIA) +(?:COUNTY|CO)\\b"

@@ -77,10 +77,10 @@ loan_words: 'TRUST|\bT\.?/?D\b|\bD\.?/?O?\.?/?T\b|MORT|\bMTG'
 # false`: no loan there is a deed of trust, so a paper filed as one is a family trust's.
 sources:
   wa.wahkiakum.recorder_index: {state: WA, lots: true, owners: wa.wahkiakum.parcels}
-  wv.cabell.recorder_index: {state: WV, lots: false, years: 9}
+  wv.cabell.recorder_index: {state: WV, lots: false}
   wv.grant.recorder_index: {state: WV, lots: false, years: 9}
   wv.greenbrier.recorder_index: {state: WV, lots: false, years: 9}
-  wv.jefferson.recorder_index: {state: WV, lots: false, years: 9}
+  wv.jefferson.recorder_index: {state: WV, lots: false}
   wv.pendleton.recorder_index: {state: WV, lots: false, years: 9}
   wv.pleasants.recorder_index: {state: WV, lots: false, years: 9}
   wv.tucker.recorder_index: {state: WV, lots: false, years: 9}

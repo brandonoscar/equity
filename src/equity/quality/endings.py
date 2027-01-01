@@ -25,11 +25,16 @@ to be paid) and years after as_of (typed wrong in the source). None when no year
 then the source as a whole is False (MIN_JUDGMENTS or more judgments and no ending) or None
 (can't tell: too few, or only sparse endings), and one stray ending never makes it "yes".
 
-reading(measure, status, entered_on, partly_paid) is equity.debt_status.payment_reading on it:
-an open judgment reads `unpaid` only when it was entered in or after that year; one entered
-before, or with no date, reads `payoffs not checked` (the words equity.matching.payoffs
-already writes); one with a recorded partial payment reads `partly paid, balance not checked`,
-never plain `unpaid`. Unknown is never "no".
+reading(measure, status, entered_on, partly_paid, unread_disposition) is
+equity.debt_status.payment_reading on it: an open judgment reads `unpaid` only when it was
+entered in or after that year; one entered before, or with no date, reads `payoffs not checked`
+(the words equity.matching.payoffs already writes); one with a recorded partial payment reads
+`partly paid, balance not checked`, never plain `unpaid`; one whose court printed a disposition
+the config does not map (claim_events reason disposition_not_read: Settled, Discontinued,
+Released, Vacated, an undated Satisfied) reads `court disposition not read`; one whose court
+marks its case closed, with no disposition on it (claim_events reason case_closed, CountySuite
+courts), reads `case closed, payoff not stated`. Unknown is never "no". readings(lake, source)
+applies it to every judgment of a source from its stored rows.
 
 index profiles a recorder or clerk index (instrument, instrument_ref): its records and
 judgments, the ending documents it prints (doc_type RELEASE, PARTIAL_RELEASE) by type, their
@@ -83,6 +88,8 @@ class Year:
     assigned: int = 0
     renewed: int = 0
     ended_in: int = 0  # judgments (any entry year) whose ending is dated in this year
+    disposition_not_read: int = 0  # open judgments whose court printed a disposition not mapped
+    case_closed: int = 0  # open judgments, no disposition, whose case the court marks closed
 
 
 @dataclass
@@ -142,16 +149,74 @@ def records_payments(m: SourceEndings, as_of: dt.date | None = None) -> bool | N
 
 
 def reading(m: SourceEndings | None, status: str, entered_on: dt.date | None = None,
-            partly_paid: bool = False, as_of: dt.date | None = None) -> str:  # fmt: skip
+            partly_paid: bool = False, as_of: dt.date | None = None,
+            unread_disposition: bool = False, case_closed: bool = False,
+            co_debtor_satisfied: bool = False,
+            same_debtor_satisfied: bool = False,
+            twin_debtor_unknown: bool = False) -> str:  # fmt: skip
     """What a judgment of this source, entered on entered_on, may say
     (equity.debt_status.payment_reading): `unpaid` only when the source records payments from
-    a year on or before its entry. No measure, no entry date or one after as_of (typed wrong)
-    is can't tell."""
+    a year on or before its entry, its court printed no disposition the config leaves unread,
+    did not satisfy the same judgment for a co-debtor only (or on the same debtor's other
+    line) and did not close its case. No
+    measure, no entry date or one after as_of (typed wrong) is can't tell."""
     since = None if m is None else records_payments_since(m, as_of)
     today = as_of or dt.datetime.now(dt.UTC).date()
     covered = (since is not None and entered_on is not None
                and since <= entered_on.year and entered_on <= today)  # fmt: skip
-    return debt_status.payment_reading(status, covered, partly_paid)
+    return debt_status.payment_reading(status, covered, partly_paid, unread_disposition,
+                                       case_closed, co_debtor_satisfied,
+                                       same_debtor_satisfied, twin_debtor_unknown)  # fmt: skip
+
+
+# claim_events ended_by -> the status word it is shown as (equity.debt_status.STATUSES): a
+# vacated, stricken or opened judgment reads 'vacated', never 'paid'.
+ENDED_STATUS = {"satisfied": "paid", "vacated": "vacated", "released": "released",
+                "dismissed": "dismissed", "written_off": "written_off"}  # fmt: skip
+
+READINGS_SQL = """
+WITH j AS ({judgments})
+SELECT j.uid, any_value(j.y), any_value(e.ended_by) FILTER (WHERE e.ended),
+       bool_or(coalesce(e.partial_payments, 0) > 0),
+       bool_or(coalesce(e.unread_dispositions, 0) > 0 AND NOT coalesce(e.ended, false)),
+       bool_or(coalesce(e.case_closed, false) AND NOT coalesce(e.ended, false)),
+       bool_or(coalesce(e.co_debtor_satisfied, false) AND NOT coalesce(e.ended, false)),
+       bool_or(coalesce(e.same_debtor_satisfied, false) AND NOT coalesce(e.ended, false)),
+       bool_or(coalesce(e.twin_debtor_unknown, false) AND NOT coalesce(e.ended, false))
+FROM j LEFT JOIN claim_event_ending e ON e.uid = j.uid GROUP BY 1 ORDER BY 1
+"""
+
+
+def readings(lake: Path, source: str, as_of: dt.date | None = None,
+             m: SourceEndings | None = None) -> dict[str, str]:  # fmt: skip
+    """{judgment uid: reading} for every judgment of the source, from its stored rows: its
+    ending (claim_events), partial payments, unread dispositions, a co-debtor's satisfied line
+    and closed case, against the
+    source's own
+    measure (measured here unless given)."""
+    m = m if m is not None else measure(lake, [source])[0]
+    con = duckdb.connect()
+    sql = _judgments_sql(con, lake, source, dates=True)
+    if sql is None:
+        con.close()
+        return {}
+    claim_events.build(con, lake, [source])
+    claim_events.endings(con)
+    rows = con.execute(READINGS_SQL.format(judgments=sql)).fetchall()
+    con.close()
+    return {str(uid): reading(m, _status(by), on, bool(partly), as_of, bool(unread),
+                              bool(closed), bool(co), bool(same), bool(unk))
+            for uid, on, by, partly, unread, closed, co, same, unk in rows}  # fmt: skip
+
+
+def _status(ended_by: str | None) -> str:
+    """The status an ending is shown as: 'open' when none. An ending reason with no status word
+    here is a bug, not a guess."""
+    if ended_by is None:
+        return "open"
+    if ended_by not in ENDED_STATUS:
+        raise ValueError(f"no status for ending {ended_by!r}")
+    return ENDED_STATUS[ended_by]
 
 
 def _files(lake: Path, source: str, table: str) -> list[str]:
@@ -168,17 +233,19 @@ def _current(con: duckdb.DuckDBPyConnection, files: list[str]) -> str:
     return "(SELECT * FROM " + src + where + ")"  # noqa: S608
 
 
-def _judgments_sql(con: duckdb.DuckDBPyConnection, lake: Path, source: str) -> str | None:
-    """uid, entry year of the source's judgments: its judgment rows, else its judgment
-    instruments (a lien list or a recorder index)."""
+def _judgments_sql(con: duckdb.DuckDBPyConnection, lake: Path, source: str,
+                   dates: bool = False) -> str | None:  # fmt: skip
+    """uid, entry year (the entry date with dates) of the source's judgments: its judgment
+    rows, else its judgment instruments (a lien list or a recorder index)."""
+    y = "%s" if dates else "year(%s)"
     j = _files(lake, source, "judgment")
     if j:
-        return ("SELECT DISTINCT judgment_uid AS uid, year(TRY_CAST(entered_on AS DATE)) AS y "
-                "FROM " + _current(con, j))  # fmt: skip
+        cols = "DISTINCT judgment_uid AS uid, " + y % "TRY_CAST(entered_on AS DATE)" + " AS y"
+        return "SELECT " + cols + " FROM " + _current(con, j)  # noqa: S608
     i = _files(lake, source, "instrument")
     if i:
         kinds = ", ".join(f"'{k}'" for k in JUDGMENT_DOC_TYPES)
-        cols = "DISTINCT instrument_uid AS uid, year(TRY_CAST(recorded_on AS DATE)) AS y"
+        cols = "DISTINCT instrument_uid AS uid, " + y % "TRY_CAST(recorded_on AS DATE)" + " AS y"
         rows = _current(con, i) + " WHERE doc_type IN (" + kinds + ")"
         return "SELECT " + cols + " FROM " + rows  # noqa: S608
     return None
@@ -199,11 +266,14 @@ def measure(lake: Path, sources: Iterable[str]) -> list[SourceEndings]:
                        count(*) FILTER (WHERE e.ended), e.ended_by,
                        count(*) FILTER (WHERE e.partial_payments > 0),
                        count(*) FILTER (WHERE list_has_any(e.reasons, ['assigned'])),
-                       count(*) FILTER (WHERE list_has_any(e.reasons, ['renewed', 'revived']))
+                       count(*) FILTER (WHERE list_has_any(e.reasons, ['renewed', 'revived'])),
+                       count(*) FILTER (WHERE e.unread_dispositions > 0 AND NOT e.ended),
+                       count(*) FILTER (WHERE e.case_closed AND NOT e.ended
+                                        AND e.unread_dispositions = 0)
                 FROM j LEFT JOIN (SELECT *, [s.reason FOR s IN statements] AS reasons
                                   FROM claim_event_ending) e ON e.uid = j.uid
                 GROUP BY ALL""").fetchall()  # noqa: S608
-            for y, n, ended, by, partly, assigned, renewed in rows:
+            for y, n, ended, by, partly, assigned, renewed, unread, closed in rows:
                 yr = years.setdefault(str(y), Year())
                 yr.judgments += int(n)
                 yr.ended += int(ended)
@@ -212,6 +282,8 @@ def measure(lake: Path, sources: Iterable[str]) -> list[SourceEndings]:
                 yr.partly_paid += int(partly)
                 yr.assigned += int(assigned)
                 yr.renewed += int(renewed)
+                yr.disposition_not_read += int(unread)
+                yr.case_closed += int(closed)
             dated = con.execute(f"""
                 WITH j AS ({sql})
                 SELECT CAST(year(e.ended_on) AS VARCHAR), count(*)

@@ -852,7 +852,8 @@ the same on its others, unless
 they have a check of their own: 150 or more documents, or 20 or more under 95. The figures carry the
 number of the rules they were measured with, and a guide whose rules changed since writes nothing. A
 county with a stored file missing on the machine is not run. A rule that reads a lot out
-of legal text (`same_lot`, `lot_in_number`, and a `number` rule marked `reads_lot`, whose key holds a
+of legal text (`same_lot`, `lot_in_number`, and a `number` rule marked `reads_lot`, as every one that reads
+`parcel.legal_desc_raw`, the land as the assessment roll prints it (V0067), must be; its key holds a
 printed lot or block) is legal-description matching, which needs an approved rule: it is measured,
 and written (`method` `legal_desc_rule`) only while `config/lot_rule.yaml` holds the day the owner
 approved it. It holds none yet. (Hernando FL's `legal_desc_rule` rows are another rule's,

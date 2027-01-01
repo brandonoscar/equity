@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import http.client
 import json
 from pathlib import Path
 from typing import Any
@@ -14,6 +15,7 @@ import pytest
 
 from equity import index_additions as ia
 from equity import restricted_docs, search, search_index
+from equity.lake_sync import Store
 from equity.search_index import SHARE_PREFIX, FileSource, connect
 from tests.e2e import test_restricted_documents as liens
 from tests.e2e.town import CIV, FCIV, FOWN, REC, town
@@ -425,3 +427,152 @@ def test_an_added_county_keeps_its_hidden_liens_hidden(
         said: list[str] = []
         search_index.pull(store, db, tmp_path / "w", log=said.append)
         assert any("nothing downloaded" in x for x in said)
+
+
+class Bucket:
+    """The lake as storage serves it: `hook(method, key)` can refuse a request."""
+
+    def __init__(self, lake: Path) -> None:
+        self.lake = lake
+        self.hook: Any = lambda _method, _key: None
+        self.got: list[str] = []
+        for d in lake.iterdir():
+            bundle = {"_counts.json": (d / "_counts.json").read_text()}
+            (d / "_state.json").write_text(json.dumps(bundle))
+        self.store = Store(base_url="http://store", transport=self, sleep=quiet, log=quiet)
+
+    def __call__(self, method: str, url: str, data: Any, _headers: dict[str, str]) -> bytes:
+        if method == "POST":
+            prefix = json.loads(data)["prefix"]
+            self.hook("LIST", prefix)
+            return json.dumps([self._entry(p) for p in sorted((self.lake / prefix).glob("*"))]
+                              ).encode()  # fmt: skip
+        key = url.split("/object/lake/")[1]
+        self.hook("GET", key)
+        self.got.append(key)
+        return (self.lake / key).read_bytes()
+
+    @staticmethod
+    def _entry(p: Path) -> dict[str, Any]:
+        if p.is_dir():
+            return {"name": p.name}
+        md5 = hashlib.md5(p.read_bytes(), usedforsecurity=False).hexdigest()
+        return {"name": p.name, "metadata": {"size": p.stat().st_size, "eTag": md5}}
+
+    def fetched(self, home: Path, *ids: str, log: Any = quiet) -> tuple[Any, list[dict[str, Any]]]:
+        remote = search_index.RemoteSource(self.store)
+        todo = ia.plan(remote, {}, ids)
+        local = ia.Fetched(remote, home)
+        local.fetch(ids, log=log)
+        return local, todo
+
+    def write(self, sid: str, table: str, sql: str) -> None:
+        folder = self.lake / sid / table
+        folder.mkdir(exist_ok=True)
+        duckdb.connect().execute(f"COPY ({sql}) TO '{folder / '00000.parquet'}' (FORMAT parquet)")
+
+
+@pytest.fixture
+def bucket(tmp_path: Path) -> Bucket:
+    write_sources(tmp_path / "bucket", town())
+    return Bucket(tmp_path / "bucket")
+
+
+@pytest.mark.parametrize("why", [OSError("HTTP Error 500"), http.client.IncompleteRead(b"x", 9)])
+def test_a_refused_download_is_tried_again_and_costs_one_source_at_most(
+    bucket: Bucket, tmp_path: Path, why: Exception
+) -> None:
+    """The shared storage answers 429 and 500 when several sessions read it at once."""
+    asked: set[str] = set()
+
+    def crowded(_method: str, key: str) -> None:
+        if key.endswith(".parquet") and (key not in asked or key.startswith(FOWN)):
+            asked.add(key)
+            raise why
+
+    bucket.hook = crowded
+    said: list[str] = []
+    local, todo = bucket.fetched(tmp_path / "home", FCIV, FOWN, REC, log=said.append)
+    db = tmp_path / "x.duckdb"
+    assert set(ia.build(local, db, todo, workers=2, log=quiet)) == {FCIV, REC}
+    assert any(f"{FOWN}: not downloaded" in line for line in said)
+    con = connect(db, read_only=True)
+    versions = dict(con.execute("SELECT source_id, version FROM sources").fetchall())
+    con.close()
+    assert versions == {s: local.version(s) for s in (FCIV, REC)}  # so the next plan skips them
+
+
+def test_a_download_started_again_takes_what_is_missing_or_has_changed(
+    bucket: Bucket, tmp_path: Path
+) -> None:
+    bucket.fetched(tmp_path / "home", FCIV)
+    bucket.got.clear()
+    bucket.fetched(tmp_path / "home", FCIV)
+    assert not [k for k in bucket.got if k.endswith(".parquet")]
+    stored = next((bucket.lake / FCIV / "judgment").glob("*.parquet"))
+    data = bytearray(stored.read_bytes())
+    data[10] ^= 1  # as long as it was
+    stored.write_bytes(data)
+    bucket.fetched(tmp_path / "home", FCIV)
+    assert (tmp_path / "home" / FCIV / "judgment" / stored.name).read_bytes() == data
+
+
+def test_the_build_needs_no_network_after_the_downloads(bucket: Bucket, tmp_path: Path) -> None:
+    local, todo = bucket.fetched(tmp_path / "home", FCIV, REC)
+
+    def down(_method: str, _key: str) -> None:
+        raise OSError("HTTP Error 500")
+
+    bucket.hook = down
+    assert set(ia.build(local, tmp_path / "x.duckdb", todo, log=quiet)) == {FCIV, REC}
+
+
+def test_a_rule_that_ran_again_while_others_downloaded_is_read_next_time(
+    bucket: Bucket, tmp_path: Path
+) -> None:
+    def ran(said: str) -> None:
+        bucket.write(REC, "judgment_lien_filing", f"SELECT '{REC}' AS source_id, 'x' AS "
+                     f"instrument_uid, '{said}' AS judgment_class")  # fmt: skip
+
+    ran("OLD")
+    local, todo = bucket.fetched(tmp_path / "home", REC)
+    db = tmp_path / "x.duckdb"
+    ia.build(local, db, todo, log=quiet)
+    con = connect(db, read_only=True)
+    about = {**search_index.source_words(con), "tables": dict.fromkeys(search_index.TABLES)}
+    con.close()
+    assert ia.plan(search_index.RemoteSource(bucket.store), about, [REC]) == []
+    ran("A LATER CLASS")
+    assert ia.plan(search_index.RemoteSource(bucket.store), about, [REC])
+    ran("OLD")
+    local, todo = bucket.fetched(tmp_path / "home2", REC)
+    ran("A LATER CLASS")  # between the download and the read
+    ia.build(local, db, todo, log=quiet)
+    con = connect(db, read_only=True)
+    about |= search_index.source_words(con)
+    con.close()
+    assert ia.plan(search_index.RemoteSource(bucket.store), about, [REC])
+
+
+def test_it_downloads_what_the_plan_counted(bucket: Bucket, tmp_path: Path) -> None:
+    bucket.write(FCIV, "docket_entry", "SELECT 1 AS x")  # in no count of the source's
+    _, todo = bucket.fetched(tmp_path / "home", FCIV)
+    assert len([k for k in bucket.got if k.endswith(".parquet")]) == todo[0]["files"]
+
+
+def test_a_build_stopped_while_downloading_leaves_no_older_file_to_publish(
+    bucket: Bucket, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(search_index, "_store", lambda: bucket.store)
+    monkeypatch.setattr(search_index, "_index_store", MemStore)
+    db = tmp_path / "data" / "x.duckdb"
+    assert ia.main(["--db", str(db), "build", "--only", REC]) == 0 and db.exists()
+
+    def stop(method: str, _key: str) -> None:
+        if method == "GET" and _key.endswith(".parquet"):
+            raise KeyboardInterrupt
+
+    bucket.hook = stop
+    with pytest.raises(KeyboardInterrupt):
+        ia.main(["--db", str(db), "build", "--only", FCIV])
+    assert not db.exists()

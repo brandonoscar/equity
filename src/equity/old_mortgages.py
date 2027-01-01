@@ -31,13 +31,17 @@ How a later paper is tied to a loan (kinds in config/old_mortgages.yaml):
               indexed on the wrong one of a borrower's lots.
   through_loan  it is tied to the borrower's other mortgage, where one of the two cites the other:
               recorded again, corrected or renewed.
+  earlier_loan  the borrower's land was sold under an earlier loan: a report of a sale, or the deed
+              it gave, names the borrower and cites a loan recorded before this one, or one that
+              this loan's lender let go first, on the same land (by the index, or by what the two
+              descriptions print). Such a sale normally ends a later loan's hold on the land.
 Every tie but `cited` is only a doubt, and a doubt is enough to keep a loan off the list.
 
 What is said of each old loan, first that fits:
   paid             a payoff cites it and names somebody of the loan
   maybe_paid       a payoff is tied to it in another way, or its lender later deeds to its borrower
   foreclosure      a notice of sale, a suit, or a trustee's, sheriff's, court's or tax deed is tied
-                   to it
+                   to it, or to an earlier loan on the same lot
   lender_took_land a later deed goes from its borrower to its lender
   extended         an extension, modification, amendment or assumption recorded after the loan's day
                    is tied to it, or an agreement that cites it
@@ -263,14 +267,20 @@ def kind_sql(cfg: Settings, trust_deeds: bool = True) -> str:
 
 
 # Names are compared by keys, so that papers are joined on equal keys and never name by name. A
-# name's keys: every two of its words of two letters or more that are not common in lenders' names
+# name's keys: every two of its words of two letters or more that are neither common in lenders'
+# names nor a title
 # (sorted, `A B`); a company's whole name run together (`=AB`), for one made of initials; a
 # person's surname with the initial of the next word (`A|B`). Two names are alike when they share a
 # key. Indexes print the surname first. Two
 # looser comparisons are for narrower questions: the first word alone (om_first), only between
 # papers on one lot; and a lender company's own words (om_lender), only beside another match.
+# what someone is or signs as, printed inside the name: no part of it
+TITLES = ("MEMBER", "MEMBERS", "MANAGER", "MANAGING", "PRESIDENT", "VICE", "SECRETARY", "PARTNER",
+          "AGENT", "ATTORNEY", "ATTY", "FACT", "AIF", "AUTHORIZED", "SIGNER", "TRUSTEE", "TRUSTEES",
+          "SUBSTITUTE", "GUARDIAN", "EXECUTOR", "EXECUTRIX", "ADMINISTRATOR", "ADMINISTRATRIX",
+          "HEIR", "DECEASED", "DELINQUENT", "AKA", "FKA", "NKA", "DBA")  # fmt: skip
 ENDINGS = ("LLC", "INC", "CORP", "CORPORATION", "CO", "COMPANY", "LTD", "LP", "LLP", "LLLP",
-           "THE", "BY", "MEMBER", "MANAGER", "PRESIDENT", "AGENT", "NOMINEE")  # fmt: skip
+           "THE", "BY", "NOMINEE", *TITLES)  # fmt: skip
 # two of these alike do not make two companies one
 TRADES = ("PROPERTY", "PROPERTIES", "MANAGEMENT", "INVESTMENT", "INVESTMENTS", "HOLDING",
           "HOLDINGS", "ENTERPRISE", "ENTERPRISES", "DEVELOPMENT", "DEVELOPERS", "CONSTRUCTION",
@@ -289,7 +299,7 @@ CREATE MACRO om_near(a, b) AS a = b OR (length(a) >= 5 AND levenshtein(a, b) = 1
 CREATE MACRO om_given(a, b) AS a IS NULL OR b IS NULL OR starts_with(a, b) OR starts_with(b, a)
     OR levenshtein(a, b) <= CASE WHEN length(a) >= 6 THEN 2 ELSE 1 END;
 CREATE MACRO om_own(x) AS list_sort(list_distinct(
-    list_filter(x, lambda y: length(y) >= 2 AND y NOT IN {(*GENERIC, *SUFFIXES)})));
+    list_filter(x, lambda y: length(y) >= 2 AND y NOT IN {(*GENERIC, *SUFFIXES, *TITLES)})));
 CREATE MACRO om_keys(x, org) AS list_distinct(list_concat(
     flatten(list_transform(om_own(x), lambda a: list_transform(
         list_filter(om_own(x), lambda b: b > a AND NOT (a IN {TRADES} AND b IN {TRADES})),
@@ -432,6 +442,89 @@ off AS (SELECT u, abs(epoch(d) - middle) > {MISDATED_DAYS} * 86400 AS off FROM n
 SELECT u FROM off WHERE off AND (SELECT count(*) FILTER (WHERE off) * {MISDATED_SHARE} <= count(*)
                                  FROM off);
 """  # noqa: S608
+
+# a foreclosure paper that shows a sale was held, by its printed type: a notice or a suit does not
+SOLD = (r"(doc_type IN ('TRUSTEE_REPORT', 'DEED') OR regexp_matches(raw, 'SALE|REPORT|RPT|DEED')) "
+        r"AND NOT regexp_matches(raw, 'NOTICE|\bLIS PEND')")  # fmt: skip
+# The borrower's land, as two descriptions print it: the same lot, unit or measured area, or the
+# same words. Every subdivision has a lot 6, so two that print different blocks, or names and none
+# alike, are different land. FORMS are no names. Nor does a name settle it that stands in more than
+# one description of COMMON, as a district or the county seat does: two of those may be one place.
+COMMON = 50
+FORMS = ("LOT", "LOTS", "LTS", "UNIT", "UNITS", "PART", "BLOCK", "BLK", "SEC", "SECTION", "PHASE",
+         "PARCEL", "PARCELS", "PCL", "TRACT", "ACRE", "ACRES", "ACS", "FEET", "SUBDIVISION", "SUB",
+         "SUBD", "ADDITION", "ADDN", "PLAT", "MAP", "DISTRICT", "DIST", "CITY", "CORP", "TRUST",
+         "DEED", "BOOK", "BOOKS", "BKS", "PAGE", "PAGES", "AND", "THE", "ONE", "TWO", "THREE",
+         "III", "LESS", "RESIDUE", "ADDITIONAL", "AMOUNT", "CONSIDERATION")  # fmt: skip
+EARLIER_SQL = r"""
+CREATE MACRO om_bare(said) AS regexp_replace(regexp_replace(regexp_replace(
+    array_to_string(string_split(said, ' | ')[2:], ' '), '[0-9][0-9,]*\.[0-9]{{2}}$', ''),
+    '([0-9]),([0-9]{{3}})', '\1\2', 'g'), '([0-9])-([A-Z])\b', '\1\2', 'g');
+CREATE MACRO om_lot_numbers(text) AS list_distinct(list_concat(flatten(list_transform(
+    regexp_extract_all(text, '\b(LO?TS?|UNITS?) *#? *[0-9]+[A-Z]?\b'
+                          || '(( *,| *&| +AND)+ *[0-9]+[A-Z]?\b)*'),
+    lambda y: regexp_extract_all(y, '[0-9]+[A-Z]?'))),
+    regexp_extract_all(text, '([0-9.]*[0-9][0-9.][0-9][0-9.]*) *(SQ|AC)', 1)));
+CREATE MACRO om_blocks(text) AS regexp_extract_all(text, '\bBL(OC)?KS? *#? *([0-9]+|[A-Z]\b)', 2);
+CREATE MACRO om_place(b, p, num) AS coalesce(
+    try_cast(b AS HUGEINT) * 1000000 + try_cast(p AS HUGEINT), try_cast(num AS HUGEINT));
+CREATE TEMP TABLE om_sale AS WITH sale AS (
+    SELECT u, d, said FROM om_paper WHERE kind = 'foreclosure' AND {sold})
+-- the loan it was held under, stored or only cited by book and page
+SELECT s.u, s.d, s.said, x.u AS loan, x.d AS loan_d, om_place(x.b, x.p, x.num) AS place,
+       x.said AS loan_said
+FROM sale s JOIN om_cited c ON c.u = s.u JOIN om_paper x ON x.u = c.loan AND x.kind = 'loan'
+UNION ALL SELECT u, d, said, NULL, NULL, om_place(x[1], x[2], NULL), NULL FROM (
+    SELECT u, d, said,
+           list_transform(regexp_extract_all(y, '[0-9]+'), lambda z: ltrim(z, '0')) AS x
+    FROM (SELECT s.*, unnest(regexp_extract_all(t.text, {cites})) AS y
+          FROM om_text t JOIN sale s USING (u) WHERE NOT EXISTS (SELECT 1 FROM om_ref)))
+WHERE len(x) = 2 AND (x[1], x[2]) NOT IN (SELECT (b, p) FROM om_paper);
+-- the borrower's later loans, and the earlier ones whose lender let that one go first
+CREATE TEMP TABLE om_later AS
+SELECT DISTINCT m.u AS loan, m.d AS loan_d, m.said, m.lot, s.u, s.d, s.loan AS first,
+       s.loan_d AS first_d, s.said AS sale_said, s.loan_said AS first_said
+FROM om_sale s JOIN om_key z ON z.u = s.u
+JOIN om_key y ON y.k = z.k AND y.role = 'borrower' AND om_given(y.given, z.given)
+JOIN om_loan m ON m.u = y.u AND m.d <= s.d
+LEFT JOIN om_link b ON b.loan = m.u AND b.kind = 'subordination' AND starts_with(b.how, 'cited')
+     AND b.d BETWEEN s.loan_d - 90 AND s.d
+WHERE m.u NOT IN (SELECT u FROM om_misdated) AND s.loan IS DISTINCT FROM m.u
+  AND (b.u IS NOT NULL OR CASE
+       WHEN s.loan_d IS DISTINCT FROM m.d AND s.loan_d IS NOT NULL THEN s.loan_d < m.d
+       WHEN s.loan IS NULL AND m.b = '' THEN false
+       ELSE s.place < om_place(m.b, m.p, m.num) END);
+CREATE TEMP TABLE om_common AS SELECT coalesce(list(w), []) AS common FROM (
+    SELECT w FROM (SELECT unnest(list_distinct(regexp_extract_all(om_bare(said), '[A-Z]{{3,}}')))
+                       AS w FROM om_loan)
+    GROUP BY 1 HAVING count(*) > 20 AND count(*) * {common} > (SELECT count(*) FROM om_loan));
+CREATE MACRO om_places(text) AS list_filter(regexp_extract_all(text, '[A-Z]{{3,}}'),
+    lambda w: w NOT IN {forms});
+-- two lists of names with none alike; an empty one says nothing
+CREATE MACRO om_differ(a, b) AS len(a) > 0 AND len(b) > 0 AND len(list_filter(a, lambda x:
+    len(list_filter(b, lambda y: om_near(x, y))) > 0)) = 0;
+INSERT INTO om_link
+WITH land AS (
+    SELECT loan, u, d, loan_d = first_d AS one_day, om_bare(said) AS a, om_bare(x) AS b FROM (
+        SELECT *, unnest([sale_said, first_said]) AS x FROM om_later
+        WHERE NOT (lot AND u IN (SELECT u FROM om_lot))) WHERE x IS NOT NULL),
+words AS (
+    SELECT *, om_places(a) AS pa, om_places(b) AS pb, om_blocks(a) AS ba, om_blocks(b) AS bb,
+           list_filter(om_places(a), lambda w: NOT list_contains(common, w)) AS ra,
+           list_filter(om_places(b), lambda w: NOT list_contains(common, w)) AS rb
+    FROM land, om_common),
+same AS (
+    SELECT loan, u, d FROM words WHERE a = b AND (length(a) >= 12 OR (one_day AND a <> ''))
+    UNION SELECT loan, u, d FROM words
+    WHERE list_has_any(om_lot_numbers(a), om_lot_numbers(b))
+      AND (len(ba) = 0 OR len(bb) = 0 OR list_has_any(ba, bb))
+      AND (replace(a, ' ', '') = replace(b, ' ', '') OR NOT om_differ(ra, rb)
+           AND (list_has_any(ba, bb) OR NOT om_differ(pa, pb)))
+    UNION SELECT r.loan, r.u, r.d FROM om_later r JOIN om_lot f ON f.u = r.loan
+    JOIN om_lot g ON g.u = r.u AND g.l = f.l)
+SELECT DISTINCT loan, u, 'foreclosure', d, 'earlier_loan' FROM same
+WHERE (loan, u) NOT IN (SELECT (loan, u) FROM om_link);
+"""
 
 LINK_SQL = """
 -- a paper that cites a stored loan is that loan's alone
@@ -626,6 +719,7 @@ def search(con: duckdb.DuckDBPyConnection, lake: Path, source_id: str, cfg: Sett
         con.execute("DELETE FROM om_lot")
     con.execute(DATES_SQL)
     con.execute(LINK_SQL)
+    con.execute(EARLIER_SQL.format(sold=SOLD, cites=_q(cfg.cites), common=COMMON, forms=FORMS))
     owners = _owners(con, lake, spec.owners)
     row = con.execute("SELECT min(d), max(d) FROM om_paper").fetchone()
     assert row is not None
@@ -705,7 +799,8 @@ def search(con: duckdb.DuckDBPyConnection, lake: Path, source_id: str, cfg: Sett
         "listed_lender_is_only_a_trustee": sum(r["lender_is_only_a_trustee"] for r in listed),
         "listed_later_loan_from_same_lender": sum(bool(r["later_loan_ref"]) for r in listed),
         "listed_other_paper_with_lender": sum(bool(r["other_ref"]) for r in listed),
-        "listed_borrower_sold_since": sum(bool(r["borrower_deeded_on"]) for r in listed),
+        "listed_borrower_sold_since": None if not spec.lots else  # a deed is tied by its lot
+            sum(bool(r["borrower_deeded_on"]) for r in listed),
         "listed_owner_now_shares_name": None if not owners else
             sum(bool(r["owner_now_shares_borrower_name"]) for r in listed),
         "listed_past_date_if_no_due_date": sum(

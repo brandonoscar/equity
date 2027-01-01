@@ -81,6 +81,17 @@ borrowers' names. Each has a test in `tests/test_old_mortgages.py`.
 17. **Clerks print a book and page in many shapes** (`BK-12 PG-34`, `912/34`, `912@34`). A paper that
     cites a book and page not held here is about another loan, and its names alone are no doubt.
 18. **An affidavit or a financing statement filed as a trust deed lends nothing.**
+19. **A sale under the borrower's earlier loan closes the later one too.** Many homes bought from 2005 to
+    2008 carry two loans of one day; the lender of the first sold the home, and the report of that sale
+    cites the first only. In West Virginia such a sale normally ends what was recorded after it, so the
+    second loan is `foreclosure` (`earlier_loan`). It needs the borrower's name, a completed sale (a
+    notice is not enough) and an earlier loan in the citation. A loan recorded before the one sold under
+    stays on the list, unless its lender had let that one go first (a subordination).
+20. **It also needs the same land.** Every subdivision has a lot 6. The two descriptions must share a lot,
+    a unit or a measured area, or be the same words, and must not print different blocks or place names.
+21. **A title is no part of a name.** Cabell prints what a person signs as inside the name, so two
+    strangers "BY ATTORNEY IN FACT" shared two words. That gave 344 of Cabell's loans the wrong status and
+    kept 151 of them off the list.
 
 Shown beside a listed loan, without taking it off the list: a later mortgage between the same borrower and
 lender (often the one that replaced it), any other later paper naming both, and a notice that cites the
@@ -88,44 +99,50 @@ loan and changes nothing.
 
 ## Counts
 
-Run on 1 January 2027 on the stored records. Only Wahkiakum is stored from before 12 December 2016, so
-elsewhere the loans are seven to ten years old and no older.
+Run on 1 January 2027 on the stored records. Wahkiakum goes back furthest, Cabell to 1 January 1995
+and Jefferson to 31 October 2004. The others start on 12 December 2016 or later, so their loans are seven
+to ten years old and no older.
 
 | County | Loans at least | Old mortgages | Paid | Maybe paid | Foreclosure | Lender took the land | Extended | Transferred | Can't tell | **Nothing on record** |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Wahkiakum WA | 12 years old | 4,270 | 0 | 3,796 | 158 | 9 | 8 | 50 | 193 | **56** |
-| Cabell WV | 9 years old | 2,373 | 1,514 | 101 | 82 | 18 | 30 | 87 | 3 | **538** |
-| Jefferson WV | 9 years old | 2,200 | 1,600 | 20 | 21 | 1 | 33 | 27 | 4 | **494** |
-| Greenbrier WV | 9 years old | 1,142 | 670 | 275 | 16 | 1 | 10 | 14 | 1 | **155** |
+| Wahkiakum WA | 12 years old | 4,270 | 0 | 3,794 | 159 | 9 | 8 | 50 | 194 | **56** |
+| Cabell WV | 12 years old | 85,239 | 73,158 | 2,485 | 3,798 | 461 | 287 | 1,294 | 105 | **3,651** |
+| Jefferson WV | 12 years old | 35,161 | 28,595 | 267 | 2,832 | 1 | 310 | 654 | 70 | **2,432** |
+| Greenbrier WV | 9 years old | 1,142 | 670 | 274 | 16 | 0 | 10 | 14 | 1 | **157** |
 | Grant WV | 9 years old | 311 | 179 | 11 | 1 | 0 | 1 | 5 | 1 | **113** |
 | Tucker WV | 9 years old | 248 | 136 | 18 | 6 | 1 | 1 | 2 | 0 | **84** |
 | Pendleton WV | 9 years old | 206 | 118 | 5 | 8 | 0 | 2 | 0 | 4 | **69** |
-| Pleasants WV | 9 years old | 185 | 114 | 3 | 6 | 0 | 2 | 2 | 2 | **56** |
+| Pleasants WV | 9 years old | 185 | 114 | 3 | 6 | 0 | 1 | 2 | 2 | **57** |
 | Wirt WV | 9 years old | 131 | 60 | 24 | 2 | 0 | 2 | 2 | 1 | **40** |
 | Dougherty GA | 7 years old | 4,927 | 2,428 | 288 | 235 | 18 | 6 | 408 | 0 | **1,544** |
-| Newton GA | 7 years old | 12,887 | 8,174 | 579 | 287 | 26 | 6 | 859 | 0 | **2,956** |
-| Crawford OH | 9 years old | 1,082 | 684 | 18 | 9 | 0 | 13 | 18 | 0 | **340** |
+| Newton GA | 7 years old | 12,887 | 8,174 | 577 | 289 | 22 | 6 | 859 | 0 | **2,960** |
+| Crawford OH | 9 years old | 1,082 | 684 | 19 | 8 | 0 | 13 | 18 | 0 | **340** |
 | Meigs OH | 9 years old | 490 | 326 | 28 | 6 | 0 | 5 | 6 | 0 | **119** |
 | Noble OH | 9 years old | 373 | 246 | 8 | 0 | 1 | 4 | 1 | 0 | **113** |
-| Pickens SC | 9 years old | 3,383 | 2,291 | 100 | 9 | 3 | 48 | 57 | 0 | **875** |
+| Pickens SC | 9 years old | 3,383 | 2,291 | 99 | 9 | 3 | 48 | 57 | 0 | **876** |
 | Gadsden FL | 9 years old | 781 | 427 | 36 | 59 | 3 | 14 | 27 | 2 | **213** |
 | Wakulla FL | 9 years old | 1,002 | 0 | 868 | 11 | 3 | 13 | 20 | 0 | **87** |
-| All seventeen | | 35,991 | 18,967 | 6,178 | 916 | 84 | 198 | 1,585 | 211 | **7,852** |
+| All seventeen | | 151,818 | 117,606 | 8,804 | 7,445 | 522 | 731 | 3,419 | 380 | **12,911** |
 
 What the list means in each state, with its period beside it:
 
 - **Wahkiakum**: payoffs are steady from 1997 and cite nothing, so none can be called `paid`. All 56 on
   the list were read by hand against the index; none has a payoff that the search missed. On 40 the owner
   today still shares the borrower's surname. On 17 the borrower has since deeded the land.
-- **West Virginia**: none of the 1,549 listed has reached the 35-year date. A short loan may have reached
-  the other one: a loan from 2017 that fell due in 2018 would have ended in 2023. On 227 the index names
-  only a trustee and not the lender, nearly all in Greenbrier (127) and Grant (97).
-- **Georgia**: all 4,500 listed are past seven years from the day they were recorded. That is the whole
+- **West Virginia**: none of the 6,603 listed has reached the 35-year date; Cabell's oldest, from 1995,
+  reach it in 2030. A short loan may have reached the other one: a loan from 2017 that fell due in 2018
+  would have ended in 2023. On 230 the index names only a trustee and not the lender, nearly all in
+  Greenbrier (128) and Grant (97).
+- **What the longer records changed in Cabell and Jefferson**: on ten years the lists held 538 and
+  494 loans, all from 2016 and 2017 and most of them likely still being paid. Now they hold 2,580 and 1,280
+  from before 2012. In Cabell 433 are from before 1 July 1998, where the older half of West Virginia's rule
+  applies. Between 2% and 8% of the loans of each year to 2011 are listed, and 12% to 18% of those after.
+- **Georgia**: all 4,504 listed are past seven years from the day they were recorded. That is the whole
   period only when the deed states no due date, and most home loans state one, so which ones ended is
-  "can't tell" until the deeds are read. 760 have a later loan between the same borrower and lender.
+  "can't tell" until the deeds are read. 759 have a later loan between the same borrower and lender.
 - **Ohio and South Carolina**: the periods are 21 and 20 years, so nothing stored is old enough. These
-  1,447 are loans to watch, or to ask about when the land sells. In Pickens the owner today still shares
-  the borrower's name on 570, and the borrower has sold since on 128.
+  1,448 are loans to watch, or to ask about when the land sells. In Pickens the owner today still shares
+  the borrower's name on 571, and the borrower has sold since on 128.
 - **Florida**: 5 years after the due date, or 20 with none on record. Same question as West Virginia.
   Wakulla's payoffs cite nothing, so none can be called `paid`.
 
@@ -137,7 +154,10 @@ What the list means in each state, with its period beside it:
 - 36 listed loans from seven counties, before the five newest West Virginia counties: all 36 stood.
 - 56 listed loans from those five and Cabell: 55 stood. The other was an affidavit filed as a trust deed;
   such papers are now left out.
-- More than 200 others while the rules above were being fixed.
+- 50 listed loans from Cabell and Jefferson on the longer records, after the last three rules above: 49
+  stood. The other prints that it belongs in Berkeley County's records.
+- 30 loans that Jefferson's list lost to the earlier-loan rule: all 30 homes had been sold that way.
+- More than 250 others while the rules above were being fixed.
 
 ## West Virginia's rule (draft, not approved)
 
@@ -259,6 +279,9 @@ So that year, not the oldest trust deed, is the earliest one worth loading.
   own pace: 11 to 15 seconds a week of records, measured in Greenbrier and Nicholas. All 33 come to
   about 127 hours. Each clerk has a separate site, so four can run at once, and the
   longest takes about 9 hours.
+- **Loaded since**: Cabell back to 1 January 1995 (497,806 documents, 164 MB) and Jefferson back to
+  31 October 2004 (211,576 documents, 69 MB), both on 1 January 2027. Asking for four weeks at a time
+  took Cabell 1 hour 20 minutes, not 3 hours, and half the download of single weeks.
 - **Doddridge** is stored but its site did not answer on either day, so its depth is unknown.
 - Older payoffs often print no book and page (Greenbrier's of 2007 say only "RELEASE OF DEED OF
   TRUST"), so more of them will read `maybe_paid`.
