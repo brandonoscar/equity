@@ -67,7 +67,7 @@ from equity import (
     parcel_context,
     restricted_docs,
 )
-from equity.matching import other_interest, payoff_links
+from equity.matching import other_interest, parcel_crosswalk, payoff_links
 from equity.matching.resolve import DEBT_KINDS, STOP
 from equity.matching.review import WORDS
 from equity.mortgage_search import (
@@ -2021,6 +2021,7 @@ def build(
     if workers <= 1 or not todo:
         for sid, version in todo:
             index(sid, version, source)
+        parcel_crosswalk.apply_to_index(con)  # before anything reads the documents by parcel
         payoff_links.apply_to_index(con)
         return done
     tmp = scratch or Path("data/work/search_index")
@@ -2042,6 +2043,7 @@ def build(
             index(sid, version, fetched)
             shutil.rmtree(tmp / sid, ignore_errors=True)
     done.sort()
+    parcel_crosswalk.apply_to_index(con)
     payoff_links.apply_to_index(con)
     return done
 
@@ -3219,6 +3221,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
             build_locators(con, log=print)
         return
     drop_locators(con)
+    parcel_crosswalk.apply_to_index(con)  # an index built before the rule
     payoff_links.apply_to_index(con)  # an index built before the rule
     _withhold_restricted_docs(con, log=print)
     for table, key in SORT_KEYS:
