@@ -121,7 +121,8 @@ debtors of the judgment whose case has the same court_id and case_number_norm in
 court source ('cant_tell').
 With writ_sources (e.g. Hillsborough garnishment), defendants of cases whose docket shows an
 enforcement writ join the debtors as judgment debtors (amount unpublished).
-With street_town (CT only, approved by the project owner 2026-11-22), also:
+With street_town (CT, approved by the project owner 2026-11-22; AZ-PIMA, 2027-01-01; others
+as their STATES entry says), also:
   person_name_street_town   same person name_key, street line and town         -> auto
   org_name_street_town      same org_name, street line and town                -> auto
 
@@ -2876,8 +2877,12 @@ STATES: dict[str, dict[str, Any]] = {
                     "parcel_on_lien": True, "courts": FEDERAL_COURTS},
     "MS-HINDS": {"debtors": ["ms.hinds.tax_sale_2026"], "owners": ["ms.statewide.parcels"],
                  "parcel_on_lien": True, "courts": FEDERAL_COURTS},
+    # street_town: the Pima roll's property addresses carry no ZIP, so a code lien at the
+    # owner's own street and town was only review (person_name_street_city); 29 of 30 such
+    # matches read by hand on 2026-12-28 were the owner. Approved by the project owner
+    # 2027-01-01.
     "AZ-PIMA": {"debtors": ["az.tucson.code_liens"], "owners": ["az.pima.parcels"],
-                "courts": FEDERAL_COURTS},
+                "courts": FEDERAL_COURTS, "street_town": True},
     "PA-WASHINGTON": {"debtors": ["pa.washington.sheriff_sales"],
                       "owners": ["pa.washington.parcels"], "parcel_on_lien": True,
                       "courts": ["pa.washington.civil_judgments"]},

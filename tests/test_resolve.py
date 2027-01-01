@@ -2995,3 +2995,11 @@ def test_two_records_with_no_known_address_share_no_address(tmp_path: Path) -> N
         f"SELECT debtor_party_id, rule_id, decision "
         f"FROM '{(tmp_path / 'out').as_posix()}/matches.parquet'").fetchall()}  # fmt: skip
     assert got == {"d1": ("person_name_zip", "review"), "d2": ("person_name_address", "auto")}
+
+
+def test_pima_matches_on_street_and_town_because_its_roll_has_no_zip() -> None:
+    """The Pima roll's property addresses carry no ZIP: the owner's own street and town is an
+    automatic match there, as in CT (approved 2027-01-01). Cochise, the other Arizona run, is
+    left as it was."""
+    assert resolve.STATES["AZ-PIMA"]["street_town"] is True
+    assert not resolve.STATES["AZ-COCHISE"].get("street_town")
