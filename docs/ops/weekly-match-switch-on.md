@@ -1,19 +1,20 @@
 # Weekly match: can it be switched on?
 
-Read 2027-01-01, 12:41 PM ET. The match is off (`match.yml`, switched off Dec 27). Its next date would be
+Read 2027-01-01, 1:33 PM ET. The match is off (`match.yml`, switched off Dec 27). Its next date would be
 Monday, Jan 4, 5:13 AM ET.
 
-**Answer today: no. Leave it off on Jan 4.** Switched on now, all 85 runs would download their lists, up to
-$24 each Monday, then stop with nothing stored: `main` needs an owner lookup that has never been built (#400, in
-`main` since #493). In the second test nobody found a wrong match in Ohio, one Texas run (TX-REAL) or Baton Rouge
-(LA-EBR). Pennsylvania failed: 12 of the 50 matches read by hand were wrong. It is being tested again now.
+**Answer today: no. Leave it off on Jan 4.** Switched on now, all 85 runs would download their lists, up to $24
+each Monday, then stop with nothing stored: `main` needs an owner lookup that has never been built (#400, in
+`main` since #493). In the second test nobody found a wrong match in Ohio, one Texas run (TX-REAL) or Baton
+Rouge (LA-EBR). Pennsylvania failed: 12 of the 50 matches read by hand were wrong. The fix for those did well in
+its own test on Jan 1, but the whole Pennsylvania run has not been tried with it.
 
 ## What switching on needs, in order
 
 | Step | Where it stands | Whose |
 |---|---|---|
-| 1. Test Pennsylvania again with the owner check (#531): a debt that names a property goes to review when today's owner is someone else | running on stored data since Jan 1; no numbers yet. Not checked here: whether it runs with #503, #504 and #505, which #531's own branch doesn't have | |
-| 2. Merge #531 if Pennsylvania passes: at most 2 wrong of 50 read by hand | waits for 1. It conflicts with `main` in `resolve.py` and its tests, which has to be fixed first | approved on Jan 1, once 1 passes |
+| 1. Merge the owner check (#531): a debt that names a property goes to review when today's owner is someone else | tested on Jan 1, below; GitHub's checks are running | owner's yes, asked Jan 1 |
+| 2. Test the whole Pennsylvania run with it, and read 50 new matches: at most 2 wrong | not started. The Jan 1 test left out the 20 court lists, and most likely the 23 debt lists #468 added | owner's yes to the download, $0.78 last time |
 | 3. Build the owner lookup once, for every run | 75 to 90 GB, $6.80 to $8.10, and it is stored | owner's yes |
 | 4. Three runs still held for missing data | below | owner accepts a gap, or waits (UT never finishes) |
 
@@ -31,7 +32,7 @@ All 85 pass the made-up cases from start to finish. That proves the rules, not t
 | Group | Runs | Which |
 |---|---:|---|
 | Tested on stored data with the fixes, no wrong match found | 3 | OH, TX-REAL, LA-EBR |
-| Tested with the fixes, too many wrong; second try running | 1 | PA |
+| Tested with the fixes, too many wrong; the fix for that is tested on part of it | 1 | PA |
 | Finished on stored data on Dec 28 with an earlier mix of these PRs | 17 | AK, AZ-COCHISE, AZ-PIMA, CA, DE, LA-LAFAYETTE, MD-PRINCE-GEORGES, NH, NJ-MONMOUTH, NV-WASHOE, PA-WASHINGTON, PR, RI, TX-BEXAR, TX-COLLIN, TX-SABINE, VA-RICHMOND |
 | Hit the matcher's 30 GB temp disk limit in December; fixed by #318, not tried on GitHub since | 3 | FL, NY, TX-HARRIS |
 | Held for a missing source | 3 | MT, TX-DENTON, UT |
@@ -61,14 +62,34 @@ read that list itself is held. Accepting a gap in `config/match_gate.yaml` doesn
 | Matches read by hand: right / wrong / can't tell | 36 / 12 / 2 | 28 / 0 / 2 | 30 / 0 / 0 | 50 / 0 / 0 |
 | Confirmed debts where the debtor is not on today's roll | 19,407 of 106,677 | 1,906 of 59,339 | 468 of 26,653 | 5 of 4,496 |
 
-**Pennsylvania with the owner check (#531): waiting.** The test started on Jan 1 and has no numbers yet.
-
 All 12 wrong ones are debts tied to a property whose owner has changed since. Most come from Philadelphia's tax
-list, which is from January 2022. The owner check (step 1) is meant to fix this, and the retest will show
-whether it does. No wrong match in 30 still leaves room for about 1 in 10. These were drawn from all confirmed
-matches, so they can't be compared with the first test's new matches. The second row is an upper estimate: a
-misspelled name looks like a new owner. The owner check would move about as many debts to review as that row
-shows, including some that are right, such as a debt in a spouse's name.
+list, which is from January 2022. The owner check (step 1) is meant to fix this. No wrong match in 30 still
+leaves room for about 1 in 10. These were drawn from all confirmed matches, so they can't be compared with the
+first test's new matches. The second row is an upper estimate: a misspelled name looks like a new owner.
+
+## The owner check on Pennsylvania, Jan 1 (#531 at 39d44720 against `main` at dbbda3a3)
+
+| | `main` | With the owner check |
+|---|---:|---:|
+| Matches in all | 279,730 | 279,730, none added or dropped |
+| Debtors with an automatic match | 92,165 | 75,353 |
+| Matches moved from automatic to review | | 18,396, for 17,903 debts; 16,356 are from Philadelphia's January 2022 tax list |
+
+The same 90 matches were read by hand before and after:
+
+| | Matches | Read by hand |
+|---|---:|---|
+| Sent to review | 51 | 45 rightly. In 6 the debtor still owns the property: a manual look each, nothing lost |
+| Still automatic | 39 | 34 right, none wrong, 5 can't tell (4 on parcels with no owner name, 1 named only "LLC") |
+
+**What it shows:** the check catches this kind of mistake and added no wrong automatic match.
+
+**What it doesn't show:** that the Pennsylvania run is ready.
+
+- The test read 2.0 GB: debt lists and owner lists. It left out the 20 court lists and the deeds.
+- It found no "tax sale, sold" label, so #504 moved nothing. Those labels come with the 23 debt lists #468 added, so
+  those were most likely left out too. On them, #504 moved 5,383 debts on Dec 31.
+- The 90 matches are not a new sample. The check was changed after they were first read.
 
 ## First test, Dec 30, before the fixes (nothing was stored)
 
@@ -99,9 +120,9 @@ new matches and nobody could tell on any of them, so nothing was proven wrong an
 - New York City, the local rolls and a few upstate lists. So Westchester says little about the NY run.
 - Download time on GitHub's machines. With a 150-minute limit it is still a risk for PA and OH.
 - Any run on today's `main`. The tests came before #518, which keeps an INC and an LLC of one name apart.
-- 80 of the 85 runs, with or without the fixes. NY was tried for Westchester only, and before them.
+- 80 of the 85 runs, read by hand, with or without the fixes. NY was tried for Westchester only, and before them.
 - The 39 lists #468 took in last.
-- The owner lookup, the owner check and the fixes all together, on any run.
+- The owner lookup, the owner check and the fixes all together, on any whole run.
 
 ## Dollars
 
@@ -115,9 +136,8 @@ Storage charges $0.09 a GB once the month's 250 GB are used. What's left of it t
 | The owner lookup, needed once before the first run | 75 to 90 | $6.80 to $8.10 |
 | Its upkeep | 5 to 9 | $0.40 to $0.80 a week |
 
-**From today to the end of the first full run: about $36 to $38**, plus the Pennsylvania retest and the packed
-copy below (up to $20). That is the lookup,
-the two small runs, NY, and all 85 once.
+**From today to the end of the first full run: about $36 to $38**, plus the whole Pennsylvania test and the
+packed copy below (up to $20). That is the lookup, the two small runs, NY, and all 85 once.
 
 The full run is #350's 255 GB plus about 15 GB for the lists #468 adds. The lookup measured 75 GB before #468, so
 90 is the most it should be now. The weekly upkeep comes on top of the monthly figure. The bankruptcy file is
@@ -162,5 +182,6 @@ copy is done and the runs can read it, the dollars, the download minutes and the
 
 - The test numbers are the report of the session that ran them. They were not run a second time.
 - "Complete" means the load's own finish marker is in storage, looked up on Dec 31 for all 2,632 lists
-  the runs read with #468 in, and again on Jan 1 for the ones still missing. The hold check also compares row counts, which needs the files.
+  the runs read with #468 in, and again on Jan 1 for the ones still missing. The hold check also compares
+  row counts, which needs the files.
 - Sizes and file counts for runs that were not rehearsed come from storage's file list.
