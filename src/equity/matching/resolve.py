@@ -106,7 +106,9 @@ With parcel_on_lien (liens recorded against a parcel id, e.g. Allegheny PINs), f
 that names a parcel but no debtor gets the stand-in debtor "owner-of:<parcel_uid>":
   lien_names_parcel         the lien itself names the parcel (instrument_parcel, or the one
                             parcel at its CITED PROPERTY address, see LOTS_SQL), and
-                            that parcel is in the owner source; no name match needed -> auto
+                            that parcel is in the owner source; no name match needed -> auto,
+                            unless no owner on the roll now shares the debtor's name
+                            (matches.debtor_on_roll false)                        -> review
 Any debtor whose lien or judgment names a county (and every run uses this rule):
   org_name_county           same org_name, and the debtor's county is the parcel's county
                             -> review (no address to confirm it is the same business)
@@ -1982,6 +1984,44 @@ def match(
         -- Last, so no evidence lifts them: debts of a list that never says which were paid.
         UPDATE matches SET decision = 'review', corroborated_by = NULL
         WHERE debtor_party_id IN ({review_only_debtors()});
+        -- A debt that names its parcel is matched to it with no name check. Is its debtor one
+        -- of the parcel's owners on the roll now? Yes when some owner's name holds two of the
+        -- debtor's words (all of them, for a one-word name): words of two letters or more, in
+        -- any order. NULL when the debtor is the stand-in owner-of:, has no such words, or
+        -- the parcel has no owner rows. No: the property has likely changed hands since the
+        -- list was made, so the match is review, not auto (a tax debt can still sit on it).
+        ALTER TABLE matches ADD COLUMN debtor_on_roll BOOLEAN;
+        UPDATE matches SET debtor_on_roll = r.on_roll
+        FROM (
+            WITH lot AS (
+                SELECT DISTINCT debtor_party_id, instrument_uid, parcel_uid FROM matches
+                WHERE rule_id = 'lien_names_parcel'
+                  AND NOT starts_with(debtor_party_id, 'owner-of:')
+            ), dw AS (
+                SELECT l.debtor_party_id, l.instrument_uid, l.parcel_uid,
+                       list_distinct(list_filter(string_split(
+                           coalesce(nullif(d.org_name_norm, ''), d.name_key), ' '),
+                           lambda w: length(w) >= 2)) AS w
+                FROM lot l JOIN debtors d ON d.party_id = l.debtor_party_id
+                 AND d.instrument_uid = l.instrument_uid
+            ), ow AS (
+                SELECT DISTINCT parcel_uid, list_distinct(list_filter(string_split(
+                           coalesce(nullif(org_name_norm, ''), name_key), ' '),
+                           lambda w: length(w) >= 2)) AS w
+                FROM owners WHERE parcel_uid IN (SELECT parcel_uid FROM lot)
+            )
+            SELECT dw.debtor_party_id, dw.instrument_uid, dw.parcel_uid,
+                   bool_or(length(list_intersect(dw.w, ow.w)) >= least(2, length(dw.w)))
+                       AS on_roll
+            FROM dw JOIN ow ON ow.parcel_uid = dw.parcel_uid
+            WHERE length(dw.w) > 0 AND length(ow.w) > 0
+            GROUP BY ALL
+        ) r
+        WHERE r.debtor_party_id = matches.debtor_party_id
+          AND r.instrument_uid = matches.instrument_uid AND r.parcel_uid = matches.parcel_uid
+          AND matches.rule_id = 'lien_names_parcel';
+        UPDATE matches SET decision = 'review', corroborated_by = NULL
+        WHERE rule_id = 'lien_names_parcel' AND decision = 'auto' AND NOT debtor_on_roll;
         -- The latest year that gives a value; in that year an appraisal before an assessment
         -- (an assessment can be a fraction of value), a value above 0 before a 0 (a row of
         -- land value only), then the lower of two (never overstated).
