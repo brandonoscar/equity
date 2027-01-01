@@ -107,11 +107,13 @@ def place(p: dict[str, Any]) -> str:
 
 def value_of(p: dict[str, Any]) -> str:
     """The value as the source prints it, saying appraised or assessed, and its year."""
-    year = f", {p['tax_year']}" if p.get("tax_year") else ""
-    if p.get("appraised_total") is not None:
-        return f"{money(p['appraised_total'])} appraised{year}"
-    if p.get("assessed_value") is not None:
-        return f"{money(p['assessed_value'])} assessed{year}"
+    for kind, word in (("appraised_total", "appraised"), ("assessed_value", "assessed")):
+        if p.get(kind) is not None:
+            said = money(p[kind])
+            others = dict.fromkeys(money(v) for v in p.get("other_values", ()))
+            others.pop(said, None)
+            return (f"{said} {word}" + (f", {p['tax_year']}" if p.get("tax_year") else "")
+                    + "".join(f" (another list says {v})" for v in others))  # fmt: skip
     return "No value, or $0, printed"
 
 

@@ -278,7 +278,8 @@ def brief(con: duckdb.DuckDBPyConnection, uids: list[str], hidden: Hidden) -> li
     roll lists it (`on_roll`). A state and a county can each have a roll, a
     year apart, so neither is pieced together from two: the address is the fullest one roll prints
     (one with a house number first),
-    the value one row's own, of the newest year that prints any."""
+    the value one row's own, of the newest year that prints any. `other_values`: what another list
+    gives for that same year."""
     if not uids:
         return []
     rows = _rows(con, """
@@ -290,12 +291,15 @@ def brief(con: duckdb.DuckDBPyConnection, uids: list[str], hidden: Hidden) -> li
             FROM parcels p LEFT JOIN addresses a ON a.address_id = p.situs_address_id
             WHERE list_contains(?, p.parcel_uid) GROUP BY 1),
         worth AS (  -- a county can print its values apart from its list of properties
-            SELECT parcel_uid, arg_max(
-                       {'year': tax_year, 'market': appraised_total, 'taxed': assessed_value},
-                       (coalesce(tax_year, 0), appraised_total IS NOT NULL, source_id,
-                        appraised_total, assessed_value)) AS value
-            FROM parcel_values WHERE list_contains(?, parcel_uid)
-              AND coalesce(appraised_total, assessed_value) IS NOT NULL GROUP BY 1)
+            SELECT parcel_uid, list({'market': appraised_total, 'taxed': assessed_value,
+                                     'year': tax_year}
+                       ORDER BY appraised_total IS NULL, source_id DESC,
+                                appraised_total DESC NULLS LAST, assessed_value DESC) AS value
+            FROM (SELECT * FROM parcel_values WHERE list_contains(?, parcel_uid)
+                    AND coalesce(appraised_total, assessed_value) IS NOT NULL
+                  QUALIFY coalesce(tax_year, 0)
+                          = max(coalesce(tax_year, 0)) OVER (PARTITION BY parcel_uid))
+            GROUP BY 1)
         SELECT parcel_uid, place, value FROM roll LEFT JOIN worth USING (parcel_uid)""",
                  [uids, uids])  # fmt: skip
     owners: dict[str, list[str]] = defaultdict(list)
@@ -304,10 +308,12 @@ def brief(con: duckdb.DuckDBPyConnection, uids: list[str], hidden: Hidden) -> li
         if name not in owners[o["parcel_uid"]]:
             owners[o["parcel_uid"]].append(name)
     for r in rows:
-        v = r.pop("value") or {}
+        v, *more = r.pop("value") or [{}]
+        kind = "taxed" if v.get("market") is None else "market"
         r.update(r.pop("place") or dict.fromkeys(("line1", "city", "zip5")))
         r.update(tax_year=v.get("year"), appraised_total=v.get("market"),
-                 assessed_value=v.get("taxed"))  # fmt: skip
+                 assessed_value=v.get("taxed"),
+                 other_values=[x[kind] for x in more if x[kind] is not None])  # fmt: skip
     known = {r["parcel_uid"]: r for r in rows}
     return [{**known.get(u, {"parcel_uid": u}), "on_roll": u in known,
              "owners": owners.get(u, [])} for u in uids]  # fmt: skip

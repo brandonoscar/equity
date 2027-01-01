@@ -829,6 +829,8 @@ def test_two_rolls_of_one_parcel_are_not_pieced_together() -> None:
         ('in.state.parcels', '18057-1', 2025, 100.0, 100.0),
         ('in.county.parcels', '18057-1', 2026, NULL, NULL),
         ('in.county.assessments', '18057-3', 2026, 70.0, 60.0),
+        ('in.another.assessments', '18057-3', 2026, 71.0, 60.0),
+        ('in.another.assessments', '18057-3', 2025, 50.0, 50.0),
         ('in.county.parcels', '18057-2', 2025, 90.0, 80.0),
         ('in.county.parcels', '18057-2', 2026, NULL, 85.0))
         t(source_id, parcel_uid, tax_year, appraised_total, assessed_value)""")
@@ -838,7 +840,8 @@ def test_two_rolls_of_one_parcel_are_not_pieced_together() -> None:
                 "name_key TEXT, name_flag TEXT, address_id TEXT)")  # fmt: skip
     one, two, six = sp.brief(con, ["18057-1", "18057-2", "18057-3"], sp.Hidden())
     assert six["line1"] == "8 CEDAR TEST ST"  # 0 is no house number
-    assert web.value_of(six) == "$70 appraised, 2026"  # from the county's own list of values
+    # from the county's own list of values; two lists that disagree on a year are both shown
+    assert web.value_of(six) == "$70 appraised, 2026 (another list says $71)"
     assert (one["line1"], one["city"], one["zip5"]) == ("7 BETA TEST ST", "TESTVILLE", "46000")
     assert web.value_of(one) == "$100 appraised, 2025"  # the 2026 roll prints no value
     assert web.value_of(two) == "$85 assessed, 2026" and two["line1"] is None
