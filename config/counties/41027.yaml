@@ -7,7 +7,7 @@ state: OR
 # address, property class, real market and assessed values. A taxlot row per account; an account
 # on several rows keeps its lowest OBJECTID row.
 # SITUS is not mapped: 1,283 rows hold the placeholder 'Data Not Available' and the rest mix the
-# street line and city in one string ('1530 WASCO ST  300, HOOD RIVER'). AGENT (agent / care-of)
+# street line and city in one string ('100 TEST ST  300, HOOD RIVER'). AGENT (agent / care-of)
 # is not mapped. Building fields (YEAR_BUILT, SQ_FT, BEDS, BATH) are '0' on unimproved and many
 # improved rows and are not mapped.
 layer_url: https://services7.arcgis.com/xtfQPw7zwSRPkcfN/arcgis/rest/services/Tax_Lot_Parcels_Public/FeatureServer/54

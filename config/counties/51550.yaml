@@ -13,7 +13,7 @@ county: {constant: "550"}
 use_restrictions: [attribution_required, no_redistribution, no_resale]
 fields:
   parcel_id: MAP_PARCEL  # '0618003002660'; CNTRL_NO is the same number as a double
-  owner1: OWNER          # 'ALLEN WILLIAM R & ELIZABETH M TRUSTEES'
+  owner1: OWNER          # 'TESTOWNER BOB R & ANN M TRUSTEES'
   mail_line1: MADDRESS
   mail_city: MCITY
   mail_state: MSTATE

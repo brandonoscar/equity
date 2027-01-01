@@ -146,7 +146,7 @@ codes:
   "MODIFI": {name: "MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "MTGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
   "NO FEE": {name: "NO FEE DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "NOAMDE": {name: "NOTICE AMEND DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "NOAMDE": {name: "NOTICE AMEND DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NOSACL": {name: "NO SALE CLAUSE", doc_type: OTHER, grantors: other, grantees: other}
   "NOTAGT": {name: "NOTICE OF AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "NOTCOM": {name: "NOTICE OF COMMENCEMENT", doc_type: OTHER, grantors: other, grantees: other}

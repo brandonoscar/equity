@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Claim oh.testcounty.liens:i1</title><style>
+@page { size: letter; margin: 0.6in; }
+body { font: 9.5pt/1.25 Georgia, "Times New Roman", serif; color: #111; max-width: 7.3in;
+       margin: 0 auto; }
+h1 { font-size: 15pt; margin: 0 0 2pt; }
+h2 { font-size: 10.5pt; margin: 8pt 0 2pt; border-bottom: 1px solid #999; }
+.sub { color: #444; margin: 0 0 8pt; }
+.warn { border: 1.5px solid #000; padding: 4pt 6pt; margin: 6pt 0; font-weight: bold; }
+table { border-collapse: collapse; width: 100%; font-size: 9pt; }
+td, th { border-top: 1px solid #ccc; padding: 1pt 4pt; vertical-align: top; text-align: left; }
+th { width: 22%; font-weight: normal; color: #333; }
+code { font: 8.5pt Menlo, Consolas, monospace; }
+.d { color: #555; font-size: 8.5pt; white-space: nowrap; }
+ul { margin: 2pt 0 0 14pt; padding: 0; }
+.box { font-family: monospace; }
+footer { margin-top: 12pt; font-size: 8.5pt; color: #444; }
+@media print { a { color: inherit; text-decoration: none; } }
+</style></head><body>
+<h1>Claim oh.testcounty.liens:i1</h1>
+<p class="sub">As of 2026-01-15. From the loaded public records only; each fact gives its ref and the date its source was last read.</p>
+<div class="warn">debt source oh.testcounty.liens was last read 2025-11-01 (75 days before 2026-01-15, over 30): a release, satisfaction or assignment recorded since would not show; re-read it before acting</div>
+<table>
+<tr><th>Claim</th><td>JUDGMENT_LIEN, dated 2024-01-15, $25,000 (the amount the source states as owed at its last extract) <code>oh.testcounty.liens:i1</code> <span class="d">read 2025-11-01</span></td></tr>
+<tr><th>Case</th><td>no court case loaded <code>oh.testcounty.liens:i1</code> <span class="d">read 2025-11-01</span></td></tr>
+<tr><th>Creditor of record</th><td>TESTOWNER CREDIT LLC <code>oh.testcounty.liens:i1</code> <span class="d">read 2025-11-01</span></td></tr>
+<tr><th>Holder the record shows</th><td>TESTOWNER BUYER LLC <code>oh.testcounty.liens:a9</code> <span class="d">read 2025-11-01</span></td></tr>
+<tr><th>Chain of assignments</th><td>1 gaps: oh.testcounty.liens:a9 2025-02-01: the assignor (TESTOWNER OTHER FUND) is not the holder before it (TESTOWNER CREDIT LLC); an assignment between them is not loaded <code>oh.testcounty.liens:i1</code> <span class="d">read 2025-11-01</span></td></tr>
+<tr><th>Against</th><td>TESTOWNER ALPHA SMITH (debtor) <code>oh.testcounty.liens:d1</code> <span class="d">read 2025-11-01</span></td></tr>
+<tr><th>Identity grade</th><td>A (lien_names_parcel) <code>oh.testcounty.liens:d1</code> <span class="d">read 2025-11-01</span></td></tr>
+<tr><th>Release or satisfaction</th><td>none recorded in the loaded records <code>oh.testcounty.liens:i1</code> <span class="d">read 2025-11-01</span></td></tr>
+<tr><th>Enforce until</th><td>2029-01-15; lien until not known <code>oh.testcounty.liens:i1</code> <span class="d">read 2025-11-01</span></td></tr>
+<tr><th>Service of process</th><td>not checked (no docket loaded) <code>oh.testcounty.liens:i1</code> <span class="d">read 2025-11-01</span></td></tr>
+<tr><th>Payoff today</th><td>not calculated (no approved interest rate) <code>oh.testcounty.liens:i1</code> <span class="d">read 2025-11-01</span></td></tr>
+<tr><th>Parcel 39001-0001</th><td>value $200,000 appraised (tax year 2025), senior $50,000, equity behind the lien $150,000 <code>39001-0001</code> <span class="d">read on or before 2026-12-27 (indexed)</span></td></tr>
+<tr><th>Flags</th><td>homestead not known; deeds after the debt 0; deceased no; bankruptcy by the matcher not known <code>oh.testcounty.liens:d1</code> <span class="d">read 2025-11-01</span></td></tr>
+</table>
+<h2>Rules applied and their approval</h2><table>
+<tr><th>enforcement and lien clock</th><td>ORC 2329.07, 2325.18 (dormancy, revival); 2329.02 (certificate of judgment); approved: yes, Brandon: accepted unverified research (config/sol_proposed.yaml, 2026-11-23) on 2026-11-28; check against the statute; yes: the clock dates in 4 come from it</td></tr>
+<tr><th>homestead exemption</th><td>ORC § 2329.66(A)(1); approved: no; no: flagged, never subtracted</td></tr>
+</table><p class="d">16 drafted rules for the state are not approved and not applied (listed in the full package).</p>
+<h2>Documents to order</h2><ul>
+<li><span class="box">[ ]</span> certified copy of the judgment as recorded <code>oh.testcounty.liens:i1</code>: the index holds the index entry, not the document</li>
+<li><span class="box">[ ]</span> abstract or transcript of judgment, if one was filed <code>oh.testcounty.liens:i1</code>: the lien&#x27;s reach and dates as the document gives them</li>
+<li><span class="box">[ ]</span> recorded assignment <code>oh.testcounty.liens:a9</code>: the assignment&#x27;s own terms and signatures</li>
+<li><span class="box">[ ]</span> any unrecorded assignment from the seller <code>oh.testcounty.liens:i1</code>: the chain of assignments has a gap (2)</li>
+<li><span class="box">[ ]</span> the court case file behind the lien <code>oh.testcounty.liens:i1</code>: the case is not loaded</li>
+<li><span class="box">[ ]</span> proof of service (return of service) <code>oh.testcounty.liens:i1</code>: service of process is not checked</li>
+<li><span class="box">[ ]</span> title search or owner&#x27;s report <code>39001-0001</code>: liens and mortgages not in the index</li>
+</ul><h2>Not shown by the records</h2><ul>
+<li>lien length for OH not confirmed (config/sol.yaml lien_years)</li>
+<li>homestead exemption is proposed research, not verified</li>
+<li>action gate (licensing, identifiers) not run</li>
+<li>bankruptcy check by the matcher not run (same-name count only)</li>
+<li>payment or vacatur after the source&#x27;s last extract (re-pull before acting)</li>
+<li>no bankruptcy case found with this name, but the state&#x27;s courts are not all checked (no history loaded for ohnb, ohsb)</li>
+<li>the documents themselves (images) are not in the index: pull the judgment, any assignment and the abstract before acting</li>
+<li>service of process: not checked (no docket loaded)</li>
+<li>chain of assignments: oh.testcounty.liens:a9 2025-02-01: the assignor (TESTOWNER OTHER FUND) is not the holder before it (TESTOWNER CREDIT LLC); an assignment between them is not loaded</li>
+</ul>
+<footer>Package version 1. Facts, not advice; identity grades are rules on names and addresses, not proof. The full package (.md, .json) lists every ref.</footer>
+</body></html>

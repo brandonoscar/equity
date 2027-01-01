@@ -63,7 +63,8 @@ class Site:
                 return self._resp(url, "<p>search</p>")
             return self._resp(
                 url,
-                _span("lblTaxID", acct)
+                ("" if self.odd.get("unlinked") else '<a href="payoff.aspx">Pay Taxes</a>')
+                + _span("lblTaxID", acct)
                 + _span("lblStatus", self._page_status(acct))
                 + _span("lblOwners", "TESTOWNER A<br>TESTOWNER B &amp; C<br>")
                 + _span("lblMailing", "C/O TESTOWNER D<br>9 TEST ST<br> HELENA, MT 596241420")
@@ -76,7 +77,7 @@ class Site:
                 return self._resp(
                     url,
                     _span("lblUnpaidheader", "Total payoff amount as of 12/22/2026:")
-                    + f"{self.odd.get('sold', 'An assignment')} has been taken on this property.",
+                    + _span("lblAssignmentMessage", self.odd["sold"]),
                 )
             return self._resp(url, _payoff(self.odd.get("payoff", self.opened[-1])))
         name = self.odd.get("box", "txtOwnerName")
@@ -163,7 +164,19 @@ def test_an_account_is_its_past_due_halves() -> None:
     assert mobile["Geocodes"] == ""  # the land under a mobile home is someone else's
 
 
-@pytest.mark.parametrize("sold", ["An assignment", "A Certificate of Purchase"])
+@pytest.mark.parametrize(
+    "sold",
+    [
+        "An assignment has been taken on this property.",
+        "A Certificate of Purchase has been taken on this property.",
+        # Lincoln and Albany County, WY, 2026-12-31. Lincoln prints a total beside this, and says
+        # it is not current.
+        "An active Certificate of Purchase exists for this property. For current payoff "
+        "information, please contact the Lincoln County Treasurer at (555) 555-0100.",
+        '<div align="center"><b>There is a tax lien attached to this parcel.</b><br>  Please call '
+        "(555) 555-0100 for details and payoff information.</div>",
+    ],
+)
 def test_an_assigned_tax_lien_has_no_amount(sold: str) -> None:
     (row,) = _export(Site(60, {8: "RE"}, assigned=("8",), sold=sold))
     assert (row["Status"], row["Past Due"]) == ("Delinquent, Assignment Taken", "")
@@ -199,7 +212,10 @@ def test_nothing_due_yet_leaves_the_amount_blank() -> None:
         ({"box": "txtLot"}, "no owner or street search form"),
         ({"short": 1}, "49 rows on a page"),
         ({"status": "Assigned"}, "status \\['Assigned'\\]"),
-        ({"payoff": "8"}, "not account 7's"),
+        ({"payoff": "8"}, "names another account, not account 7's"),
+        ({"payoff": ""}, "names no account, not account 7's"),
+        ({"assigned": ("7",), "sold": ""}, "names no account, not account 7's"),
+        ({"payoff": "", "unlinked": True}, "account 7's own page links to no payoff page"),
         ({"closed": ("7", "8", "9")}, "3 of 3 delinquent accounts did not open"),
     ],
 )

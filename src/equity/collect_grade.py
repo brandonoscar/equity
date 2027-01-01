@@ -34,7 +34,12 @@ names the fact it read; unknown means the fact is not collected yet, never that 
                   (equity.bankruptcy_facts, bankruptcy_coverage) and the debtor's record holds
                   one plain name; else unknown, with the date the courts were checked to
   deceased        no death record matched
-  licensing       the action gate (config/action_gate.yaml) allows the action
+  licensing       the action gate (config/action_gate.yaml, equity.matching.gate) allows the
+                  action. A fail only on something known that bars it (GATE_BARS: a licence
+                  required and not held, a protected person), whatever else the gate says.
+                  Any other reason the gate holds a row is a question not answered yet (a
+                  licensing decision not made, a check not run) or is about one of the debtor's
+                  debts, not surely this one: unknown, with each reason named
 
 Grade: F when any counted check fails; otherwise the worse of the identity cap and the grade
 the number of unknown checks allows (max_unknown).
@@ -57,6 +62,15 @@ from equity.matching.names import debtor_name_variants
 
 CONFIG = Path(__file__).resolve().parents[2] / "config" / "collect_grade.yaml"
 ORDER = "ABCDF"
+# The gate's blocks (equity.matching.gate BLOCKS) that are known facts barring any action on the
+# debtor. The rest are unanswered questions, or facts of one of the debtor's debts or parcels
+# (the index keeps the blocks per debtor), which this checklist's own checks read for the
+# judgment itself.
+GATE_BARS = frozenset({"licensing_required", "protected_person"})
+# What a gate block that needs an answer is missing, in words; others are shown by name.
+GATE_MISSING = {
+    "licensing_unknown": "licensing not decided for the state (config/action_gate.yaml)",
+}
 
 
 @cache
@@ -70,14 +84,14 @@ def rubric(path: Path | None = None) -> dict[str, Any]:
 
 def _co_owners(con: duckdb.DuckDBPyConnection, rows: list[dict[str, Any]]) -> dict[str, int]:
     """Owners of record per parcel: parcel_uid -> number of owner parties."""
-    uids = sorted({str(r["parcel_uid"]) for r in rows if r.get("parcel_uid")})
+    from equity.search_index import by_key
+
+    uids = {str(r["parcel_uid"]) for r in rows if r.get("parcel_uid")}
     if not uids:
         return {}
-    marks = ", ".join("?" for _ in uids)
     got = con.execute(
-        f"SELECT parcel_uid, count(DISTINCT source_id || ':' || party_id) FROM owners "  # noqa: S608
-        f"WHERE parcel_uid IN ({marks}) GROUP BY parcel_uid",
-        uids,
+        "SELECT parcel_uid, count(DISTINCT source_id || ':' || party_id) FROM owners "  # noqa: S608
+        f"WHERE {by_key(con, 'owners', 'parcel_uid', uids)} GROUP BY parcel_uid"
     ).fetchall()
     return {str(u): int(n) for u, n in got}
 
@@ -89,8 +103,9 @@ def _assignments(con: duckdb.DuckDBPyConnection, rows: list[dict[str, Any]]
     was loaded, or from runs that predate it)."""
     have = con.execute("SELECT count(*) FROM duckdb_tables() "
                        "WHERE table_name = 'm_claim_assignment'").fetchone()  # fmt: skip
+    recorded = _recorded_assignments(con, rows)
     if not (have and have[0]):
-        return None
+        return recorded or None
     keys = sorted({_claim_key(r)[1].removeprefix("case:") for r in rows
                    if r.get("judgment_ref")})  # fmt: skip
     if not keys:
@@ -108,6 +123,53 @@ def _assignments(con: duckdb.DuckDBPyConnection, rows: list[dict[str, Any]]
         out.setdefault((str(a["state"]), str(a["uid"])), []).append(a)
         if a.get("case_uid"):
             out.setdefault((str(a["state"]), "case:" + str(a["case_uid"])), []).append(a)
+    for k, found in recorded.items():  # holders.chain merges the same document read twice
+        out.setdefault(k, []).extend(found)
+    return out
+
+
+def _recorded_assignments(con: duckdb.DuckDBPyConnection, rows: list[dict[str, Any]]
+                          ) -> dict[tuple[str, str], list[dict[str, Any]]]:  # fmt: skip
+    """The recorded assignments that cite each recorded judgment (instrument_refs), so a sale
+    on record is seen for a state no match run has covered. Same shape as m_claim_assignment.
+    Read step by step by literal ids: a join would scan the party tables."""
+    from equity.search import _doc_table, _has, _in, _rows, names_by_party
+    from equity.search_index import by_key
+
+    at = {(str(r.get("source_id")), _claim_key(r)[1]): str(r.get("state") or "") for r in rows
+          if r.get("judgment_ref") and r.get("doc_type") != "COURT_JUDGMENT"}  # fmt: skip
+    if not at or not _has(con, "instrument_refs"):
+        return {}
+    sql = ("SELECT DISTINCT source_id, to_uid, from_uid FROM instrument_refs "  # noqa: S608
+           "WHERE ref_type = 'assigns' AND from_uid IS NOT NULL "
+           f"AND to_uid IN {_in(uid for _src, uid in at)}")  # fmt: skip
+    refs = [r for r in _rows(con, sql, []) if (r["source_id"], r["to_uid"]) in at]
+    if not refs:
+        return {}
+    docs = {str(r["from_uid"]) for r in refs}
+    dated = {(r["source_id"], r["instrument_uid"]): r["recorded_on"] for r in _rows(con, f"""
+        SELECT source_id, instrument_uid, recorded_on FROM instruments
+        WHERE instrument_uid IN {_in(docs)}""", [])}  # noqa: S608  # fmt: skip
+    table = _doc_table(con)
+    parties = _rows(con, f"""
+        SELECT source_id, instrument_uid, party_id, role FROM {table}
+        WHERE role IN ('assignor', 'assignee')
+          AND {by_key(con, table, "instrument_uid", docs)}""", [])  # noqa: S608  # fmt: skip
+    who = names_by_party(con, {(r["source_id"], r["party_id"]) for r in parties})
+
+    def named(src: str, doc: str, role: str) -> list[str]:
+        return sorted({who[(p["source_id"], p["party_id"])] for p in parties
+                       if (p["source_id"], p["instrument_uid"], p["role"]) == (src, doc, role)
+                       and (p["source_id"], p["party_id"]) in who})  # fmt: skip
+
+    out: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for r in refs:
+        src, uid, doc = str(r["source_id"]), str(r["to_uid"]), str(r["from_uid"])
+        out.setdefault((at[(src, uid)], uid), []).append({
+            "state": at[(src, uid)], "uid": uid, "assigned_on": dated.get((src, doc)),
+            "basis": "recorded", "origin": "instrument_ref", "from_uid": doc,
+            "assignors": named(src, doc, "assignor"), "assignees": named(src, doc, "assignee"),
+            "case_uid": None})  # fmt: skip
     return out
 
 
@@ -134,6 +196,22 @@ def _holder(assigned: list[dict[str, Any]] | None) -> dict[str, str]:
 
 def _check(name: str, status: str, fact: str) -> dict[str, str]:
     return {"check": name, "status": status, "fact": fact}
+
+
+def _gate(r: dict[str, Any]) -> dict[str, str]:
+    """The action gate's answer: pass when it allows the action, fail on a known bar
+    (GATE_BARS), else unknown with every reason it gives. An unanswered question never fails."""
+    eligible, blocks = r.get("gate_eligible"), list(r.get("gate_blocks") or [])
+    bars = [b for b in blocks if b in GATE_BARS]  # first: one record of the debtor may be clear
+    if bars:
+        return _check("licensing", "fail", f"the action gate bars it: {', '.join(bars)}")
+    if eligible is None:
+        return _check("licensing", "unknown", "licensing not set (config/action_gate.yaml)")
+    if eligible:
+        return _check("licensing", "pass", "gate allows")
+    why = "; ".join(GATE_MISSING.get(b, b) for b in sorted(blocks, key=lambda b: (
+        b not in GATE_MISSING, b)))  # fmt: skip
+    return _check("licensing", "unknown", why or "the action gate holds it and gives no reason")
 
 
 def _no_bankruptcy(r: dict[str, Any], cfg: dict[str, Any], today: date,
@@ -199,13 +277,21 @@ def checks(
     basis = r.get("amount_basis") or "source"
     out.append(_check("amount", "unknown", "amount not in the source") if amt is None else
                _check("amount", "pass", f"{amt:,.2f} ({basis})"))  # fmt: skip
-    if r.get("satisfied_on"):
+    if r.get("ending_note"):  # an ending is on record that may not end this one
+        out.append(_check("standing", "unknown", str(r["ending_note"])))
+    elif r.get("satisfied_on"):
         out.append(_check("standing", "fail", f"satisfaction on {r['satisfied_on']}"))
+    elif r.get("ended_undated"):
+        out.append(_check("standing", "fail", f"the court shows it {r['ended_undated']}, with no "
+                          "date"))  # fmt: skip
     elif r.get("vacated_on"):
         out.append(_check("standing", "fail", f"vacated on {r['vacated_on']}"))
     elif status and re.search(f"{cfg['dismissed_status']}|{cfg['bankruptcy_status']}",
                               status, re.I):  # fmt: skip
         out.append(_check("standing", "fail", f"case status {status}"))
+    elif not court and "released" in (r.get("gate_blocks") or []):
+        out.append(_check("standing", "unknown", f"recorded {r.get('doc_type')}: the match run "
+                          "found a release of one of this debtor's debts; see which"))  # fmt: skip
     elif not court:
         out.append(_check("standing", "pass", f"recorded {r.get('doc_type')}, no release found"))
     elif status and re.search(cfg["disposed_status"], status, re.I):
@@ -226,7 +312,13 @@ def checks(
     out.append(_holder(assigned))
     eq = r.get("equity_behind_lien")
     why = "the county's mortgages are not loaded"
-    if eq is None and r.get("mortgages_recorded") and r.get("senior_unknown"):
+    if not r.get("parcel_uid"):
+        why = "no parcel"
+    elif r.get("land_why"):
+        why = str(r["land_why"])
+    elif r.get("mortgages_recorded") and r.get("parcel_value") is None:
+        why = "the county gives no value for the parcel"
+    elif eq is None and r.get("mortgages_recorded") and r.get("senior_unknown"):
         kinds = sorted({str(s.get("kind")) for s in r.get("senior_items") or []
                         if s.get("amount") is None})  # fmt: skip
         why = f"{r['senior_unknown']} items ahead with no amount ({', '.join(kinds)})"
@@ -257,7 +349,8 @@ def checks(
     elif deeds == 0 and r.get("mortgages_recorded"):  # the county's deeds are loaded
         out.append(_check("transfers", "pass", "no deed after the debt"))
     else:
-        out.append(_check("transfers", "unknown", "the county's deeds are not loaded"))
+        out.append(_check("transfers", "unknown",
+                          r.get("land_why") or "the county's deeds are not loaded"))  # fmt: skip
     bk = r.get("same_name_bankruptcies")
     if r.get("matcher_bankruptcy"):
         out.append(_check("bankruptcy", "fail", "bankruptcy linked by the matcher"))
@@ -271,10 +364,7 @@ def checks(
     out.append(_check("deceased", "unknown" if dec or dec is None else "pass",
                       "death record matched" if dec else
                       "no death record matched" if dec is False else "not checked"))  # fmt: skip
-    gate = r.get("gate_eligible")
-    out.append(_check("licensing", "unknown", "licensing not set (config/action_gate.yaml)")
-               if gate is None else _check("licensing", "pass" if gate else "fail",
-                                           str(r.get("gate_blocks") or "gate allows")))  # fmt: skip
+    out.append(_gate(r))
     return out
 
 
@@ -289,12 +379,17 @@ def grade(cl: list[dict[str, str]], identity: str | None, cfg: dict[str, Any]) -
 
 
 def add_collect_grade(con: duckdb.DuckDBPyConnection, rows: list[dict[str, Any]],
-                      path: Path | None = None) -> list[dict[str, Any]]:  # fmt: skip
+                      path: Path | None = None, as_of: date | None = None
+                      ) -> list[dict[str, Any]]:  # fmt: skip
     """Adds collect_grade, collect_checks and collect_missing (the unknown checks) to each
-    row, and collect_rubric (draft or approved)."""
+    row, and collect_rubric (draft or approved). With as_of, only the assignments dated on or
+    before it name a holder."""
     cfg = rubric(path)
     owners = _co_owners(con, rows)
     assigned = _assignments(con, rows)
+    if as_of is not None and assigned is not None:
+        assigned = {k: [a for a in found if a["assigned_on"] and a["assigned_on"] <= as_of]
+                    for k, found in assigned.items()}  # fmt: skip
     covered = bankruptcy_facts.checked_through(con)
     for r in rows:
         cl = checks(

@@ -75,6 +75,9 @@ jobs:
       SOURCES: ${{ matrix.group.sources }}
       PARALLEL: ${{ matrix.group.parallel }}
       PUSH_EVERY: ${{ matrix.group.push_every }}
+      # One upload of a source at a time (equity.source_lock): a source that another loader holds is
+      # left as it is, and the push says who has it.
+      LAKE_LOCKS: "1"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
@@ -96,7 +99,7 @@ jobs:
         run: |
           # shellcheck disable=SC2086
           timeout 300m uv run --locked python -m equity.lake run --max-parallel "$PARALLEL" \
-            --min-free-gb 4 --only $SOURCES || true
+            --min-free-gb 4 --only $SOURCES || [ $? -eq 124 ]
       - name: stop builds and push what finished
         if: always()
         run: |
@@ -106,3 +109,13 @@ jobs:
           # shellcheck disable=SC2086
           uv run --locked python -m equity.lake_sync push --prune-finished --only $SOURCES
           uv run --locked python -m equity.lake status | tail -3
+      # Last, so what did load is stored first. Each line is a source, the error's type and the
+      # line of our code that raised it (equity.build_report): no record, as this log is public.
+      - name: fail when a source failed to build
+        if: always()
+        run: |
+          if [ -s data/logs/failed_builds.txt ]; then
+            while IFS= read -r line; do echo "::error title=build failed::$line"; done \
+              < data/logs/failed_builds.txt
+            exit 1
+          fi

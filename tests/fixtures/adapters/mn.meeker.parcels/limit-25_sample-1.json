@@ -1,0 +1,231 @@
+{
+ "attributes": [
+  {
+   "FID": 21631,
+   "MAILING": "TESTOWNER 9774B8",
+   "MAIL_CITY": "GROVE CITY",
+   "NAME": "TESTOWNER 0B5924",
+   "PID": "14-0096000",
+   "STATE": "MN",
+   "ZIP": 0
+  },
+  {
+   "FID": 21632,
+   "MAILING": "TESTOWNER 29E7C3",
+   "MAIL_CITY": "LITCHFIELD",
+   "NAME": "TESTOWNER DE73D7",
+   "PID": "14-0097000",
+   "STATE": "MN",
+   "ZIP": 0
+  },
+  {
+   "FID": 21633,
+   "MAILING": "TESTOWNER AB655B",
+   "MAIL_CITY": "GROVE CITY",
+   "NAME": "TESTOWNER 9F1C6E",
+   "PID": "14-0098000",
+   "STATE": "MN",
+   "ZIP": 562430000
+  },
+  {
+   "FID": 21634,
+   "MAILING": "TESTOWNER 29E7C3",
+   "MAIL_CITY": "LITCHFIELD",
+   "NAME": "TESTOWNER DE73D7",
+   "PID": "14-0089000",
+   "STATE": "MN",
+   "ZIP": 0
+  },
+  {
+   "FID": 21635,
+   "MAILING": "TESTOWNER D2D14B",
+   "MAIL_CITY": "LITCHFIELD",
+   "NAME": "TESTOWNER FFD2A7",
+   "PID": "14-0095000",
+   "STATE": "MN",
+   "ZIP": 0
+  },
+  {
+   "FID": 21636,
+   "MAILING": "TESTOWNER 29E7C3",
+   "MAIL_CITY": "LITCHFIELD",
+   "NAME": "TESTOWNER DE73D7",
+   "PID": "14-0093000",
+   "STATE": "MN",
+   "ZIP": 0
+  },
+  {
+   "FID": 21637,
+   "MAILING": "TESTOWNER 29E7C3",
+   "MAIL_CITY": "LITCHFIELD",
+   "NAME": "TESTOWNER DE73D7",
+   "PID": "14-0094000",
+   "STATE": "MN",
+   "ZIP": 0
+  },
+  {
+   "FID": 21638,
+   "MAILING": "TESTOWNER A08191",
+   "MAIL_CITY": "CHARLOTTE",
+   "NAME": "TESTOWNER EEE388",
+   "PID": "14-0092000",
+   "STATE": "NC",
+   "ZIP": 0
+  },
+  {
+   "FID": 21639,
+   "MAILING": "TESTOWNER 967ED1",
+   "MAIL_CITY": "GROVE CITY",
+   "NAME": "TESTOWNER F424A2",
+   "PID": "14-0090000",
+   "STATE": "MN",
+   "ZIP": 562430000
+  },
+  {
+   "FID": 21640,
+   "MAILING": "TESTOWNER 3E62DD",
+   "MAIL_CITY": "GROVE CITY",
+   "NAME": "TESTOWNER 1DDDCC",
+   "PID": "14-0087010",
+   "STATE": "MN",
+   "ZIP": 0
+  },
+  {
+   "FID": 21641,
+   "MAILING": "TESTOWNER 780A3E",
+   "MAIL_CITY": "LITCHFIELD",
+   "NAME": "TESTOWNER 2C0F2B",
+   "PID": "14-0087000",
+   "STATE": "MN",
+   "ZIP": 553550000
+  },
+  {
+   "FID": 21642,
+   "MAILING": "TESTOWNER 8A3534",
+   "MAIL_CITY": "GROVE CITY",
+   "NAME": "TESTOWNER 725283",
+   "PID": "14-0081000",
+   "STATE": "MN",
+   "ZIP": 0
+  },
+  {
+   "FID": 21643,
+   "MAILING": "TESTOWNER EE16CB",
+   "MAIL_CITY": "LITCHFIELD",
+   "NAME": "TESTOWNER 3466AF",
+   "PID": "14-0084001",
+   "STATE": "MN",
+   "ZIP": 0
+  },
+  {
+   "FID": 21644,
+   "MAILING": "TESTOWNER 157B49",
+   "MAIL_CITY": "DASSEL",
+   "NAME": "TESTOWNER 6D8494",
+   "PID": "14-0085000",
+   "STATE": "MN",
+   "ZIP": 0
+  },
+  {
+   "FID": 21645,
+   "MAILING": "TESTOWNER 157B49",
+   "MAIL_CITY": "DASSEL",
+   "NAME": "TESTOWNER 6D8494",
+   "PID": "14-0083000",
+   "STATE": "MN",
+   "ZIP": 0
+  },
+  {
+   "FID": 21646,
+   "MAILING": "TESTOWNER 060575",
+   "MAIL_CITY": "GROVE CITY",
+   "NAME": "TESTOWNER F361F3",
+   "PID": "14-0078000",
+   "STATE": "MN",
+   "ZIP": 562430000
+  },
+  {
+   "FID": 21647,
+   "MAILING": "TESTOWNER 060575",
+   "MAIL_CITY": "GROVE CITY",
+   "NAME": "TESTOWNER 1DA1D1",
+   "PID": "14-0078001",
+   "STATE": "MN",
+   "ZIP": 562430000
+  },
+  {
+   "FID": 21648,
+   "MAILING": "TESTOWNER 23B08A",
+   "MAIL_CITY": "LITCHFIELD",
+   "NAME": "TESTOWNER 765990",
+   "PID": "14-0064000",
+   "STATE": "MN",
+   "ZIP": 553550000
+  },
+  {
+   "FID": 21649,
+   "MAILING": "TESTOWNER 2A9843",
+   "MAIL_CITY": "LITCHFIELD",
+   "NAME": "TESTOWNER 0307DE",
+   "PID": "14-0066001",
+   "STATE": "MN",
+   "ZIP": 0
+  },
+  {
+   "FID": 21650,
+   "MAILING": "TESTOWNER 76BFC9",
+   "MAIL_CITY": "LITCHFIELD",
+   "NAME": "TESTOWNER 67F7C7",
+   "PID": "14-0068000",
+   "STATE": "MN",
+   "ZIP": 553550000
+  },
+  {
+   "FID": 21651,
+   "MAILING": "TESTOWNER 699D5D",
+   "MAIL_CITY": "LITCHFIELD",
+   "NAME": "TESTOWNER 24ECF3",
+   "PID": "14-0067003",
+   "STATE": "MN",
+   "ZIP": 553550000
+  },
+  {
+   "FID": 21652,
+   "MAILING": "TESTOWNER 75282E",
+   "MAIL_CITY": "LITCHFIELD",
+   "NAME": "TESTOWNER AE3169",
+   "PID": "14-0067002",
+   "STATE": "MN",
+   "ZIP": 553550000
+  },
+  {
+   "FID": 21653,
+   "MAILING": "TESTOWNER B65D6D",
+   "MAIL_CITY": "LITCHFIELD",
+   "NAME": "TESTOWNER F9B2C7",
+   "PID": "14-0067000",
+   "STATE": "MN",
+   "ZIP": 553550000
+  },
+  {
+   "FID": 21654,
+   "MAILING": "TESTOWNER 2A9843",
+   "MAIL_CITY": "LITCHFIELD",
+   "NAME": "TESTOWNER 0307DE",
+   "PID": "14-0066000",
+   "STATE": "MN",
+   "ZIP": 0
+  },
+  {
+   "FID": 21655,
+   "MAILING": "TESTOWNER 1BF83D",
+   "MAIL_CITY": "ST PAUL",
+   "NAME": "TESTOWNER 89559D",
+   "PID": "14-0065000",
+   "STATE": "MN",
+   "ZIP": 0
+  }
+ ],
+ "layer": "https://services2.arcgis.com/pHb2Lre5eSy5plfE/arcgis/rest/services/Parcels_hub/FeatureServer/0",
+ "where": "(NAME IS NOT NULL AND NAME <> '') AND (1=1)"
+}

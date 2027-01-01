@@ -1,5 +1,5 @@
 """RecorderWorks recorder index (ca.san_mateo, ca.orange, ca.contra_costa, ca.modoc,
-ca.siskiyou): ASP.NET Ajax search. Offline."""
+ca.siskiyou, ca.stanislaus): ASP.NET Ajax search. Offline."""
 
 from __future__ import annotations
 
@@ -9,13 +9,14 @@ import re
 from collections.abc import Mapping
 from datetime import UTC, date, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, ClassVar
 from urllib.parse import parse_qs
 
 import duckdb
 import pytest
 import yaml
 
+from equity.adapters import recorderworks
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.recorder_platform import ChallengeError
 from equity.adapters.recorderworks import (
@@ -39,6 +40,7 @@ SM = "ca.san_mateo.recorder_index"
 OC = "ca.orange.recorder_index"
 CC = "ca.contra_costa.recorder_index"
 MO = "ca.modoc.recorder_index"
+ST = "ca.stanislaus.recorder_index"
 SK = "ca.siskiyou.recorder_index"
 AT = datetime(2026, 12, 11, 12, tzinfo=UTC)
 FIX = Path(__file__).parents[1] / "fixtures" / "adapters"
@@ -189,10 +191,10 @@ def _of(out: list[tuple[str, dict[str, Any]]], table: str) -> list[dict[str, Any
 
 
 @pytest.mark.parametrize(
-    ("sid", "fips"), [(SM, "06081"), (OC, "06059"), (MO, "06049"), (SK, "06093")]
+    ("sid", "fips"), [(SM, "06081"), (OC, "06059"), (MO, "06049"), (ST, "06099"), (SK, "06093")]
 )
 def test_configs_and_registration(sid: str, fips: str) -> None:
-    assert {c.source_id for c in recorderworks_adapters()} == {SM, OC, MO, SK}
+    assert {c.source_id for c in recorderworks_adapters()} == {SM, OC, MO, SK, ST}
     cls = by_source_id(sid)
     assert issubclass(cls, RecorderWorks)
     cfg = cls.config  # type: ignore[attr-defined]
@@ -494,6 +496,81 @@ def test_the_commonest_codes_are_read_by_walking_the_days_numbers() -> None:
     assert json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)["rows"] == []
 
 
+def test_a_code_the_search_cuts_is_read_by_number_where_the_county_walks_its_numbers() -> None:
+    class CutSite(NumberSite):
+        def post(
+            self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+        ) -> tuple[int, bytes, str]:
+            got = super().post(url, headers, body, timeout)
+            if b"DocumentTypes=" in body and b"1003" in got[1]:
+                return 200, f"CustomeMessage:{CAPPED}".encode() + got[1], ""
+            return got
+
+    cfg = {"search_groups": (("SX",), ("DT",)), "number_codes": frozenset({"DT"})}
+    a, _ = _adapter(CutSite(), **cfg)
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert [s["status"] for s in body["searches"]] == ["by_number", "ok"]
+    assert body["searches"][-1]["codes"] == ["DT", "SX"]
+    out = _norm(body)
+    assert len(_of(out, "instrument")) == 125 and not _of(out, "data_issue")
+
+
+def test_a_substitution_that_is_also_a_reconveyance_keeps_the_release() -> None:
+    day, title = "12/01/2026", "SUBSTITUTION OF TRUSTEE"
+    walked = [_row(n, str(n), title, ["TEST BANK NA"], ["TEST TRUSTEE CO"]) for n in (1005, 1006)]
+    release = _row(1005, "1005", "RECONVEYANCE", [], ["DOE JANE"], day)
+    lien = _row(1003, "1003", "NOTICE OF STATE TAX LIEN", ["ROE RICHARD"], ["TEST TAX AGENCY"])
+
+    class TwoTitles(FakeSite):
+        shown: ClassVar[list[str]] = [release, walked[1]]
+
+        def post(
+            self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+        ) -> tuple[int, bytes, str]:
+            f = {k: v[0] for k, v in parse_qs(body.decode()).items()}
+            if "setOptions" in f:
+                return 200, b"", "text/html"
+            if "DocumentTypes" in f:
+                got = [lien] if "SX" in f["DocumentTypes"] else self.shown
+                return 200, _answer(len(got), got).encode(), "text/html"
+            got = [lien, *walked] if int(f["FromDocNum"]) <= 1005 <= int(f["ToDocNum"]) else []
+            return 200, (_answer(len(got), got) if got else EMPTY).encode(), "text/html"
+
+    codes = dict(_adapter()[0].config.codes)
+    name = next(c for c, spec in codes.items() if spec.doc_type == "RELEASE" and spec.name)
+    codes = {**codes, name: dataclasses.replace(codes[name], name="RECONVEYANCE")}
+    cfg = {"search_groups": (("SX",), ("ST",)), "number_codes": frozenset({"ST"}), "codes": codes}
+    site = TwoTitles()
+    a, _ = _adapter(site, **cfg)
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    out = _norm(body)
+    kinds = {i["instrument_uid"].split(":")[1]: i["doc_type"] for i in _of(out, "instrument")}
+    assert kinds == {"1003": "TAX_LIEN_STATE", "1005": "RELEASE", "1006": "SUBSTITUTE_TRUSTEE"}
+    assert "DOE JANE" in {p["raw_name"] for p in _of(out, "party")}
+    row = next(r for r in body["rows"] if r["number"] == "1005")
+    assert row["also"]["types"] == [title] and row["also"]["grantors"] == ["TEST BANK NA"]
+    scrubbed = json.loads(type(a).scrub_fixture(json.dumps(body).encode()))
+    assert "TEST BANK" not in json.dumps(scrubbed)
+    assert not _of(out, "data_issue")
+    # a search that reaches only some of them: the day is marked
+    site.shown = [release]
+    a, _ = _adapter(site, **cfg)
+    issues = _of(
+        _norm(json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)), "data_issue"
+    )
+    assert [i["issue_code"] for i in issues] == ["search_capped"]
+
+
+def test_a_day_of_bulk_recording_is_walked_to_its_end(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Orange recorded 22,837 documents on 2019-11-19 (231 blocks); the limit then was 200."""
+    assert recorderworks.MAX_BLOCKS >= 2 * 231
+    monkeypatch.setattr(recorderworks, "MAX_BLOCKS", 2)  # a day that never ends still stops
+    cfg = {"search_groups": (("SX",), ("DT",)), "number_codes": frozenset({"DT"})}
+    a, _ = _adapter(NumberSite(), **cfg)
+    with pytest.raises(RuntimeError, match="does not end in 3 blocks"):
+        a.fetch(FetchRequest({"day": "2026-12-01"}))
+
+
 def test_normalize_roles_and_types() -> None:
     a, _ = _adapter()
     out = _norm(json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content))
@@ -604,3 +681,72 @@ def test_fixture_is_pseudonymized_and_loads(
     ).fetchone()
     assert debtors is not None and debtors[0] > 0
     assert provenance_violations(empty_db) == []
+
+
+class CutSite(FakeSite):
+    """Documents 1001..1010 of the day. The lien search answers `lien`; 1005 is a lien too, and
+    the walk shows it, as it shows 1003, under `title`."""
+
+    lien: ClassVar[str] = EMPTY
+    title: ClassVar[str] = "NOTICE OF STATE TAX LIEN"
+
+    def post(
+        self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+    ) -> tuple[int, bytes, str]:
+        f = {k: v[0] for k, v in parse_qs(body.decode()).items()}
+        if "setOptions" in f:
+            return 200, b"", "text/html"
+        if "DocumentTypes" in f:
+            return 200, (self.lien if f["DocumentTypes"] == "SX," else EMPTY).encode(), ""
+        rows = [_row(n, str(n), self.title if n in (1003, 1005) else "DEED OF TRUST",
+                     ["DOE JANE"], ["TEST BANK NA"])
+                for n in range(int(f["FromDocNum"]), int(f["ToDocNum"]) + 1)
+                if 1001 <= n <= 1010]  # fmt: skip
+        return 200, (_answer(len(rows), rows) if rows else EMPTY).encode(), "text/html"
+
+
+def _cut(title: str, lien: str) -> tuple[set[str], list[str]]:
+    """(document numbers, search warnings) of a day whose lien search was cut."""
+    site = type("Site", (CutSite,), {"title": title, "lien": lien})()
+    cfg = {"search_groups": (("SX",), ("DT",)), "number_codes": frozenset({"DT"})}
+    a, _ = _adapter(site, **cfg)
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    codes = [i["issue_code"] for i in _of(_norm(body), "data_issue")]
+    return {r["number"] for r in body["rows"]}, [c for c in codes if c.startswith("search_")]
+
+
+def test_a_cut_search_stays_cut_when_the_walk_cannot_tell_its_documents() -> None:
+    def shown(title: str) -> str:
+        row = _row(1003, "1003", title, ["DOE JANE"], ["TEST TAX AGENCY"])
+        return f"CustomeMessage:{CAPPED}" + _answer(1, [row])
+
+    own, other = "NOTICE OF STATE TAX LIEN", "AGREEMENT"
+    numbers, warned = _cut(own, shown(own))
+    assert "1005" in numbers and warned == []
+    numbers, warned = _cut(other, shown(other))  # 1005 is passed by, as any such document
+    assert "1005" not in numbers and warned == ["search_capped"]
+    # Refused whole: nothing tells whether some have another title, nor where to start from.
+    assert _cut(own, TOO_LARGE) == (set(), ["search_too_large"])
+
+
+def test_a_second_title_the_county_file_does_not_list_leaves_the_substitution() -> None:
+    title = "SUBSTITUTION OF TRUSTEE"
+
+    class Unlisted(FakeSite):
+        def post(
+            self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+        ) -> tuple[int, bytes, str]:
+            f = {k: v[0] for k, v in parse_qs(body.decode()).items()}
+            if "setOptions" in f:
+                return 200, b"", "text/html"
+            if "FromDocNum" in f and not int(f["FromDocNum"]) <= 1005 <= int(f["ToDocNum"]):
+                return 200, EMPTY.encode(), "text/html"
+            kind = "AGREEMENT" if "DocumentTypes" in f else title
+            row = _row(1005, "1005", kind, ["DOE JANE"], ["TEST TRUSTEE CO"])
+            return 200, _answer(1, [row]).encode(), "text/html"
+
+    cfg = {"search_groups": (("ST",),), "number_codes": frozenset({"ST"})}
+    a, _ = _adapter(Unlisted(), **cfg)
+    out = _norm(json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content))
+    assert [i["doc_type"] for i in _of(out, "instrument")] == ["SUBSTITUTE_TRUSTEE"]
+    assert not _of(out, "data_issue")

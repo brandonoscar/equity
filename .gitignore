@@ -24,3 +24,14 @@ config/private/*
 
 # DuckDB spill files from large match runs
 /.tmp/
+
+# Coverage pages: built from the configs after each merge (`make pages`; .github/workflows/
+# pages.yml keeps the current ones on the branch coverage-pages). Not committed, because every
+# branch that adds a source would change the same lines.
+/docs/coverage.md
+/docs/coverage_by_county.md
+/docs/gaps.md
+/docs/categories.md
+# The same for the judgment page, but it needs the lake's row counts:
+# `python -m equity.judgment_coverage --counts-only` writes it.
+/docs/judgment_coverage.md

@@ -12,7 +12,7 @@ county: {constant: "017"}
 fields:
   parcel_id: Parcel_Number
   owner1: Parcel_Owner       # 'LAST, FIRST M & FIRST'
-  situs_full: Property_Address__Not_mailing_   # '12 SOME ROAD, SANDPOINT, ID 83864'; blank on 10,848
+  situs_full: Property_Address__Not_mailing_   # '100 TEST ROAD, SANDPOINT, ID 83864'; blank on 10,848
   total_value: Net_Market_Value
   tax_year: TaxYear
 value_basis: "Net_Market_Value = the county's 2026 net market value, whole parcel; the layer has no land / improvement split and no mailing address. Tax_Amount (the tax charged) and Deed1-Deed5 (instrument numbers with no date or type) are not mapped."

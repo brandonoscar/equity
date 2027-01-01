@@ -275,3 +275,15 @@ def test_co_owner_in_bankruptcy_needs_another_owner_by_name(
     assert one["case_filed_on"] == date(2020, 1, 10)
     got = facts_for(built, ["39001-P1"])
     assert got is not None and {r["fact"] for r in got} == {"co_owner_in_bankruptcy"}
+
+
+def test_state_by_state_build_equals_one_national_pass(idx: duckdb.DuckDBPyConnection) -> None:
+    from equity.bankruptcy_facts import _steps
+
+    sync_courts(idx)
+    assert idx.execute("SELECT count(DISTINCT state) FROM bankruptcy_courts").fetchone()[0] > 1  # type: ignore[index]
+    for sql in _steps():  # the national pass, all in one
+        idx.execute(sql)
+    one = idx.execute("SELECT * FROM _bkf_facts ORDER BY ALL").fetchall()
+    store(idx)
+    assert one and idx.execute("SELECT * FROM bankruptcy_facts ORDER BY ALL").fetchall() == one

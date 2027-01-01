@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 from datetime import UTC, date, datetime
 from pathlib import Path
 
@@ -237,13 +238,116 @@ def test_fetch_pulls_only_judgment_tables_and_the_state_bundle(tmp_path: Path) -
     assert got == ["fl.test.civil/judgment/00000.parquet", "ny.test.or/instrument/00000.parquet"]
 
 
-def test_docs_report_lists_every_judgment_source_in_config() -> None:
-    """The report itself needs the lake, so CI only checks that it names exactly the judgment
-    sources config/debt_kinds.yaml has today."""
+def test_the_page_builds_from_todays_config_and_is_not_committed(tmp_path: Path) -> None:
+    """The page is built from storage, never read from git: a committed copy put every branch
+    that adds a judgment source in conflict with the next one."""
+    from tests.test_lake_sync import FakeBucket, make_store
+
     kinds, _ = jc.load_kinds()
-    text = jc.REPORT.read_text(encoding="utf-8")
-    listed = text.split("## Every judgment source\n\n")[1].strip()
-    assert listed == ", ".join(jc.judgment_sources(kinds)), (
-        "run: uv run python -m equity.judgment_coverage"
-    )
-    assert "TESTOWNER" not in text
+    sources = jc.judgment_sources(kinds)
+    bucket = FakeBucket()
+    bucket.objects = {f"{sources[0]}/_counts.json": b'{"judgment": 3}'}
+    counts = jc.fetch_counts(make_store(bucket), sources)
+    endings, detail = jc.keep_measured(jc.MEASURED)
+    page = jc.render_counts(counts, kinds, date(2026, 12, 30), endings, detail)
+    listed = page.split("## Every judgment source\n\n")[1].strip()
+    assert listed == ", ".join(sources)
+    assert page.count(jc.ENDINGS) == 1
+    text = jc.MEASURED.read_text(encoding="utf-8")
+    assert "## By state" not in text and "## Every judgment source" not in text
+    assert jc.unpack(jc.pack(detail)) == detail
+    assert "### State and local sources by county" in page
+
+    names = "docs/judgment_coverage.md"
+    tracked = subprocess.run(["git", "ls-files", "--", names], cwd=jc.ROOT,  # noqa: S603, S607
+                             capture_output=True, text=True, check=True).stdout  # fmt: skip
+    assert tracked == "", "git rm --cached it; equity.judgment_coverage --counts-only writes it"
+    assert f"/{names}" in (jc.ROOT / ".gitignore").read_text().split()
+    assert "TESTOWNER" not in jc.MEASURED.read_text(encoding="utf-8")
+
+
+def test_measured_sections_are_kept_until_measured_again(tmp_path: Path) -> None:
+    kept = tmp_path / "measured.md"
+    assert jc.keep_measured(kept) == ("", "")
+    assert not kept.exists()
+    e1, e2 = f"{jc.ENDINGS} (1 source)\n\n| a |", f"{jc.ENDINGS} (2 sources)\n\n| b |"
+    d1 = f"{jc.DETAIL}2026-12-09\n\n### Federal courts by district\n\n| x |"
+    assert jc.keep_measured(kept, endings=e1 + "\n") == (e1, "")
+    assert jc.keep_measured(kept, detail=d1) == (e1, d1)
+    assert jc.keep_measured(kept, endings=e2) == (e2, d1)
+    before = kept.read_text(encoding="utf-8")
+    assert before.startswith("# Judgment coverage: measured sections\n")
+    assert jc.keep_measured(kept) == (e2, d1)
+    assert kept.read_text(encoding="utf-8") == before
+    assert jc.keep_measured(kept, endings=e1, save=False) == (e1, d1)
+    assert kept.read_text(encoding="utf-8") == before
+
+
+def test_an_endings_file_is_one_section(tmp_path: Path) -> None:
+    file = tmp_path / "e.md"
+    file.write_text(f"\ufeff\n{jc.ENDINGS} (1 source)\n\n| a |\n", encoding="utf-8")
+    assert jc.read_endings(file) == f"{jc.ENDINGS} (1 source)\n\n| a |"
+    for bad in ("", "| no heading |", f"{jc.ENDINGS}\n\n{jc.DETAIL}2026-12-09"):
+        file.write_text(bad, encoding="utf-8")
+        with pytest.raises(ValueError, match="Endings measured"):
+            jc.read_endings(file)
+
+
+def test_a_full_run_keeps_what_it_measured_and_an_empty_one_nothing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    lake = synthetic_lake(tmp_path)
+    monkeypatch.setattr(jc, "load_kinds", lambda: (KINDS, CLASSES))
+    monkeypatch.setattr(jc, "fetch", lambda *a: {})
+    kept = tmp_path / "measured.txt"
+    endings = f"{jc.ENDINGS} (1 source)\n\n| a | b |"
+    jc.keep_measured(kept, endings=endings)
+    args = ["--report", str(tmp_path / "r.md"), "--db", str(tmp_path / "c.duckdb"),
+            "--parquet", str(tmp_path / "c.parquet")]  # fmt: skip
+    assert jc.main([*args, "--lake", str(tmp_path / "none"), "--measured", str(kept)]) == 1
+    assert jc.keep_measured(kept) == (endings, "")
+    assert jc.main([*args, "--lake", str(lake)]) == 0  # another --report: a trial
+    assert jc.keep_measured(kept) == (endings, "")
+    assert jc.main([*args, "--lake", str(lake), "--measured", str(kept)]) == 0
+    now, detail = jc.keep_measured(kept)
+    assert now == endings
+    assert "### State and local sources by county" in detail
+    capsys.readouterr()
+
+
+def test_counts_only_page_from_row_counts(tmp_path: Path) -> None:
+    """--counts-only: the by-state table and the states with no source come from each
+    source's _counts.json alone; the older run's per-county detail is kept under its date."""
+    from tests.test_lake_sync import FakeBucket, make_store
+
+    bucket = FakeBucket()
+    bucket.objects = {
+        "pa.test.civil_judgments/_counts.json": json.dumps(
+            {"judgment": 10, "judgment_event": 4, "court_case": 10}).encode(),
+        "pa.test.civil_judgments/judgment/00000.parquet": b"J",
+        "ny.test.recorder_index/_counts.json": json.dumps({"instrument": 500}).encode(),
+        "us.fjc.idb.civil_judgments/_counts.json": json.dumps({"judgment": 7}).encode(),
+    }  # fmt: skip
+    srcs = ["ny.test.recorder_index", "pa.test.civil_judgments", "tx.none.judgments",
+            "us.fjc.idb.civil_judgments"]  # fmt: skip
+    counts = jc.fetch_counts(make_store(bucket), srcs)
+    assert counts["tx.none.judgments"] is None and counts["pa.test.civil_judgments"] == {
+        "judgment": 10, "judgment_event": 4, "court_case": 10}  # fmt: skip
+    old = ("# Judgment coverage\n\nfrom the lake (latest refresh 2026-12-09).\n\n## By state\n\n"
+           "## Federal courts by district\n\n| x |\n\n## State and local sources by county\n\n"
+           "| y |\n\n## Judgment sources with nothing in the lake\n\n- z\n\n"
+           "## Every judgment source\n\nz\n")  # fmt: skip
+    page = jc.render_counts(counts, {}, date(2026, 12, 28), "## Endings\n\n| e |",
+                            jc.older_detail(old))  # fmt: skip
+    assert "| PA | 1 | 10 | 4 | 0 | 0 | 0 |" in page
+    assert "| NY | 0 | 0 | 0 | 0 | 1 | 500 |" in page
+    states = page.split("## States with no state or local judgment source loaded (")[1]
+    from equity.coverage import STATES
+
+    assert states.startswith(f"{len(STATES) - 2})") and "TX" in states.split("##")[0]
+    assert "PA" not in states.split("##")[0].split("\n\n", 2)[2]
+    assert "## Judgment sources with nothing in the lake (1)\n" in page
+    assert "# Detail from the full run of 2026-12-09" in page
+    assert "### Federal courts by district" in page and "### State and local" in page
+    assert page.count("## Every judgment source\n") == 1
+    assert page.split("## Every judgment source\n\n")[1].strip() == ", ".join(sorted(srcs))

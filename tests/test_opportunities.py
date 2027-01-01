@@ -8,6 +8,7 @@ from __future__ import annotations
 import dataclasses
 import json
 from datetime import date
+from fnmatch import fnmatchcase
 from pathlib import Path
 from typing import Any
 
@@ -196,7 +197,10 @@ def idx(tmp_path: Path, kinds: Path) -> duckdb.DuckDBPyConnection:
     con.execute("""CREATE TABLE leads AS SELECT 1 AS lead_id, 'OH' AS state,
         'TESTOWNER ALPHA SMITH' AS debtor_name, 'ALPHA SMITH TESTOWNER' AS name_key,
         ['oh.testcounty.recorder:d1'] AS debtor_refs, 2 AS deeds_after_debt,
-        DATE '2024-03-01' AS first_debt_on, 25000.0 AS debt_amount""")
+        DATE '2024-03-01' AS first_debt_on, 25000.0 AS debt_amount, 'B' AS grade
+        UNION ALL SELECT 2, 'OH', 'TESTOWNER BETA SMITH JR', 'BETA SMITH TESTOWNER',
+        ['oh.testcounty.recorder:d2'], 1, DATE '2024-03-01', 9000.0, 'reject'  -- the wrong SMITH
+        """)
     con.execute("""CREATE OR REPLACE TABLE m_transfer_flags AS SELECT 'OH' AS state,
         'd1' AS debtor_party_id, 'j1' AS debt_uid, DATE '2024-03-01' AS debt_on,
         'dd1' AS deed_uid, DATE '2025-01-01' AS deed_on, 10.0 AS consideration,
@@ -410,9 +414,255 @@ def test_coverage_counts_sources_states_and_gaps() -> None:
     assert "every parcel and owner roll" in text
 
 
-def test_docs_categories_is_up_to_date(capsys: pytest.CaptureFixture[str]) -> None:
-    assert opportunities.main(["--coverage"]) == 0
-    committed = (Path(__file__).parents[1] / "docs" / "categories.md").read_text()
-    assert capsys.readouterr().out == committed, (
-        "run: uv run python -m equity.opportunities --coverage > docs/categories.md"
-    )
+def test_scoped_tables_give_the_same_tags(
+    idx: duckdb.DuckDBPyConnection, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A party's or parcel's tags read only the rows they can need (_scope): the same tags as
+    the rules over the whole tables, with and without row locators; a party on too many records
+    reads the whole tables."""
+    from equity.search_index import build_locators, drop_locators
+
+    refs = [f"{s}:{p}" for s, p in idx.execute(
+        "SELECT source_id, party_id FROM names UNION "
+        "SELECT source_id, 'business:' || sos_id FROM businesses ORDER BY ALL"
+    ).fetchall()]  # fmt: skip
+    uids = [str(r[0]) for r in idx.execute(
+        "SELECT parcel_uid FROM parcels UNION SELECT parcel_uid FROM owners ORDER BY 1"
+    ).fetchall()]  # fmt: skip
+
+    def tags() -> list[Any]:
+        got: list[Any] = [entity_categories(idx, r) for r in refs]
+        return got + [parcel_categories(idx, [u]) for u in uids] + [parcel_categories(idx, uids)]
+
+    drop_locators(idx)
+    scoped = tags()
+    assert sum(bool(t) for t in scoped) > 5
+    build_locators(idx)
+    assert tags() == scoped
+    with monkeypatch.context() as m:
+        m.setattr(opportunities, "SCOPE_MAX", 0)
+        assert opportunities._scope(idx, None, ["39001-P1"]) == ""
+    monkeypatch.setattr(opportunities, "_scope", lambda *_a: "")
+    assert tags() == scoped
+
+
+def test_every_surplus_list_is_in_the_surplus_funds_category() -> None:
+    """A config with a `surplus:` block is money held for former owners: a list named another way
+    (tax_sale_surplus, resale_excess) was left out of the category without an error."""
+    config = Path(__file__).parents[1] / "config"
+    cats = yaml.safe_load((config / "opportunity_categories.yaml").read_text())["categories"]
+    rule = next(c for c in cats if c["id"] == "surplus_funds")["selectors"][0]
+    lists = [p.stem for p in sorted((config / "liens").glob("*.yaml"))
+             if (yaml.safe_load(p.read_text()) or {}).get("surplus")]  # fmt: skip
+    assert len(lists) > 50
+    assert [s for s in lists if not any(fnmatchcase(s, g) for g in rule["sources"])] == []
+
+
+def _whole(
+    con: duckdb.DuckDBPyConnection, category: str, state: str | None, name: str | None, limit: int
+) -> list[tuple[str, dict[str, Any]]]:
+    """category_rows the plain way: each rule's whole SELECT, then the first rows."""
+    ctx = opportunities._prepare(con, load(), date(2026, 12, 1))
+    where, params = "", []
+    if state:
+        where, params = where + " AND state = ?", [*params, state]
+    if name:
+        where, params = where + " AND name_key = name_key(?)", [*params, name]
+    out = []
+    for sel in load().category(category).selectors:
+        sql = opportunities.build_sql(sel, ctx)
+        if sql is not None:
+            out += [(sel.rule, r) for r in opportunities._run(con, sql, where, params, limit)]
+    return out
+
+
+@pytest.mark.parametrize(("pages", "few"), [((1, 2), 0), ((2, 40), 1_000), ((3, 9), 0),
+                                            ((500, 5000), 0)])  # fmt: skip
+def test_reading_the_newest_records_first_gives_the_whole_tables_answer(
+    idx: duckdb.DuckDBPyConnection,
+    monkeypatch: pytest.MonkeyPatch,
+    pages: tuple[int, int],
+    few: int,
+) -> None:
+    """Liens and cases by the hundred: shared dates, a list of one day, undated ones, some naming
+    nobody, two parcels and two debtors on one, a national source whose state is the debtor's
+    address. Every page size, state, name and limit gives what reading everything gives."""
+    monkeypatch.setattr(opportunities, "PAGES", pages)
+    monkeypatch.setattr(opportunities, "FEW", few)
+    if pages == (3, 9):  # more national addresses than are looked up one by one
+        monkeypatch.setattr(opportunities, "LITERALS", 0)
+    for src, kind in ((REC, "MECHANICS_LIEN"), (FED, "JUDGMENT_LIEN")):
+        idx.execute(f"""
+            INSERT INTO instruments (source_id, instrument_uid, doc_type, recorded_on, amount)
+            SELECT '{src}', 'z' || i, '{kind}', CASE WHEN i % 11 = 0 THEN NULL
+                   WHEN i BETWEEN 90 AND 170 THEN DATE '2020-03-01'
+                   ELSE DATE '2020-01-01' + (i // 4)::INTEGER END, i FROM range(200) t(i)""")
+        idx.execute(f"""
+            INSERT INTO names SELECT '{src}', 'z' || i, 'TESTOWNER Z' || (i % 9), 'person', NULL,
+                   name_key('TESTOWNER Z' || (i % 9)), NULL, CASE WHEN i % 3 = 0 THEN 'a2'
+                   ELSE 'a1' END, CASE WHEN i % 5 = 0 THEN 'government' END
+            FROM range(200) t(i)""")
+        idx.execute(f"""
+            INSERT INTO instrument_parties SELECT '{src}', 'z' || i, 'z' || (i * 7 + k) % 200,
+                   CASE WHEN i % 13 < 2 THEN 'creditor' ELSE 'debtor' END
+            FROM range(200) t(i), range(2) u(k) WHERE i % 7 <> 0""")
+        idx.execute(f"""
+            INSERT INTO instrument_parcels (source_id, instrument_uid, parcel_uid) SELECT
+                   '{src}', 'z' || i, '39001-P' || (i % 3 + k)
+            FROM range(200) t(i), range(2) u(k) WHERE i % 5 <> 0""")
+    idx.execute("INSERT INTO cases (source_id, case_uid, case_number, filed_on) SELECT "
+                f"'{COURT}', 'c' || i, 'C' || i, DATE '2021-01-01' + (i // 3)::INTEGER "
+                "FROM range(90) t(i)")  # fmt: skip
+    idx.execute("INSERT INTO judgments (source_id, case_uid, entered_on, principal, judgment_type) "
+                f"SELECT '{COURT}', 'c' || i, DATE '2025-01-01' - (i // 2)::INTEGER, i, 'default' "
+                "FROM range(0, 90, 2) t(i)")  # fmt: skip
+    # estates among the owners of four sources, each read on two days or none
+    monkeypatch.setattr(opportunities, "FIRST_OWNERS", few // 8 + 1)
+    for j, src in enumerate((PAR, COURT, REC, FED)):
+        idx.execute(f"""
+            INSERT INTO names SELECT '{src}', 'e' || i, CASE WHEN i % 4 = 0 THEN 'TESTOWNER Z4'
+                   ELSE 'ESTATE OF TESTOWNER ' || (i % 6) END, 'person', NULL,
+                   name_key('TESTOWNER Z4'), NULL, 'a1', NULL FROM range(60) t(i)""")
+        idx.execute(f"""
+            INSERT INTO owners (source_id, party_id, parcel_uid, observed_on) SELECT
+                   '{src}', 'e' || (i * 11) % 60, '39001-E' || (i % 40 + k),
+                   CASE i % 3 WHEN 0 THEN NULL
+                        ELSE DATE '2026-01-01' + ({j} % 3 + i % 3)::INTEGER END
+            FROM range(60) t(i), range(2) u(k)""")
+        idx.execute(f"""
+            INSERT INTO owner_types (source_id, party_id, parcel_uid, owner_type) SELECT
+                   '{src}', 'e' || (i * 7) % 60, '39001-E' || (i % 40),
+                   CASE WHEN i % 5 = 0 THEN 'Individual' ELSE 'Estate' END FROM range(60) t(i)""")
+    idx.execute(f"""
+        INSERT INTO tax_delinquencies (source_id, parcel_uid, observed_on) SELECT '{PAR}',
+               '39001-E' || i, CASE WHEN i < 30 THEN DATE '2026-02-01' END FROM range(60) t(i)""")
+    # New York parcels assessed over their town's ratio, some owned in Ohio's records too
+    ny = "ny.testtown.parcels"
+    idx.execute("INSERT INTO sources (source_id, state, version, indexed_at) "
+                f"VALUES ('{ny}', 'NY', 'v', now())")  # fmt: skip
+    idx.execute("INSERT INTO addresses (address_id, city, state) VALUES ('ny', 'Testtown', 'NY')")
+    idx.execute("INSERT INTO parcels (source_id, parcel_uid, situs_address_id) "
+                f"SELECT '{ny}', '39001-E' || i, 'ny' FROM range(41) t(i)")  # fmt: skip
+    idx.execute(f"""
+        INSERT INTO parcel_values (source_id, parcel_uid, tax_year, assessed_value,
+            appraised_total) SELECT '{ny}', '39001-E' || i, 2025, i, 40 FROM range(41) t(i)""")
+    idx.execute("INSERT INTO assessment_ratios (source_id, geo_name, year, ratio_kind, "
+                "property_class, ratio_pct) VALUES ('ny.testratios', 'TESTTOWN', 2025, "
+                "'equalized_ratio', 'all', 30)")  # fmt: skip
+    assert category_rows(idx, "overpaid_property_taxes", "OH")["rows"]
+    for cat in ("money_judgments", "mechanics_liens", "tax_liens", "charged_off_business_loans",
+                "dormant_mortgages", "bankruptcy_claims", "inherited_property",
+                "abandoned_property", "overpaid_property_taxes"):  # fmt: skip
+        for state, name in ((None, None), ("OH", None), ("PA", None), ("FL", None),
+                            (None, "Testowner Z4"), ("OH", "Testowner Z4")):  # fmt: skip
+            for limit in (1, 7, 60):
+                out = category_rows(idx, cat, state, name, limit, as_of=date(2026, 12, 1))
+                all_ = [{"rule": k, **r} for k, r in _whole(idx, cat, state, name, limit + 1)]
+                want, more = [], []
+                for rule in dict.fromkeys(r["rule"] for r in all_):
+                    mine = [r for r in all_ if r["rule"] == rule]
+                    want += mine[:limit]
+                    more += [rule] if len(mine) > limit else []
+                assert out["rows"] == want, (cat, state, name, limit)
+                assert out["cut"] == more, (cat, state, name, limit)
+
+
+def test_a_list_that_is_cut_says_so(
+    idx: duckdb.DuckDBPyConnection, capsys: pytest.CaptureFixture[str]
+) -> None:
+    out = category_rows(idx, "money_judgments", limit=1)
+    assert out["cut"] and out["limit"] == 1
+    opportunities.print_rows(out)
+    said = capsys.readouterr().out
+    assert f"[{out['cut'][0]}] cut: the first 1 are shown, newest first; there are more" in said
+    assert category_rows(idx, "money_judgments", limit=500)["cut"] == []
+
+
+def test_mortgages_of_one_day_on_parcels_with_and_without_an_owner(tmp_path: Path) -> None:
+    """More records of one day than a page holds, half on parcels no owner is held for: those
+    have no source or party and come last, with the default limit and the shipped config."""
+    con = connect(tmp_path / "x.duckdb")
+    con.execute("INSERT INTO sources (source_id, state, version, indexed_at) VALUES "
+                "('oh.testcounty.recorder', 'OH', '1', now()), "
+                "('oh.testcounty.parcels', 'OH', '1', now())")  # fmt: skip
+    con.execute("CREATE OR REPLACE TABLE parcel_equity AS SELECT '39001-' || lpad(i::VARCHAR, 3, "
+                "'0') AS parcel_uid, 1 AS open_mortgages, 1000.0 AS open_principal, "
+                "DATE '2010-05-03' AS oldest_open_on FROM range(80) t(i)")  # fmt: skip
+    con.execute("INSERT INTO owners (source_id, party_id, parcel_uid) SELECT "
+                "'oh.testcounty.parcels', 'p' || i, '39001-' || lpad(i::VARCHAR, 3, '0') "
+                "FROM range(40) t(i)")  # fmt: skip
+    con.execute("INSERT INTO names (source_id, party_id, raw_name, name_key) SELECT "
+                "'oh.testcounty.parcels', 'p' || i, 'TESTOWNER ' || i, 'TESTOWNER' "
+                "FROM range(40) t(i)")  # fmt: skip
+    rows = category_rows(con, "dormant_mortgages", as_of=date(2026, 12, 1))["rows"]
+    assert len(rows) == 25 and all(r["name"] for r in rows)
+    everything = category_rows(con, "dormant_mortgages", as_of=date(2026, 12, 1), limit=80)["rows"]
+    assert len(everything) == 80 and everything[:25] == rows
+    assert not any(r["name"] for r in everything[40:])
+
+
+def _judgment_list(con: duckdb.DuckDBPyConnection, **facts: Any) -> None:
+    """The judgment list's rows for the case's debtor, one per parcel they own."""
+    v = {"amount": 1000.0, "debt_status": "open", "satisfied_on": None, "vacated_on": None,
+         "partial_satisfied_on": None, "amount_basis": "judgment"} | facts  # fmt: skip
+    con.execute(f"""CREATE OR REPLACE TABLE court_judgments AS
+        SELECT '{COURT}:k1' AS judgment_ref, '{COURT}:k1' AS debtor_ref, p AS parcel_uid,
+               ?::DOUBLE AS amount, ?::VARCHAR AS debt_status, ?::DATE AS satisfied_on,
+               ?::DATE AS vacated_on, ?::DATE AS partial_satisfied_on, ?::VARCHAR AS amount_basis
+        FROM unnest(['39001-P1', '39001-P2']) t(p)""", list(v.values()))  # fmt: skip
+
+
+@pytest.mark.parametrize(("facts", "says"), [
+    ({}, ""), ({"debt_status": "paid", "satisfied_on": "2025-02-03"}, "; paid 2025-02-03"),
+    ({"debt_status": "vacated", "vacated_on": "2025-02-04"}, "; vacated 2025-02-04"),
+    ({"debt_status": "paid"}, "; paid"), ({"amount": None, "debt_status": "paid"}, "; paid"),
+    ({"partial_satisfied_on": "2025-02-05"},
+     "; partly paid, or paid for one debtor, 2025-02-05"),
+    ({"amount_basis": "docket_text"}, "; amount from docket text"),
+    ({"debt_status": None}, ""),
+])  # fmt: skip
+def test_a_court_judgment_shows_its_own_amount_and_whether_it_is_paid(
+    idx: duckdb.DuckDBPyConnection, facts: dict[str, Any], says: str
+) -> None:
+    _judgment_list(idx, **facts)
+    want = (facts.get("amount", 1000.0), facts.get("debt_status", "open"))
+    rows = [r for r in category_rows(idx, "money_judgments", state="FL")["rows"]
+            if r["case_uid"] == "k1"]  # fmt: skip
+    assert {(r["rule"], r["amount"], r["debt_status"]) for r in rows} == {
+        (rule, *want) for rule in ("judgment_source", "judgment_entered")}  # fmt: skip
+    assert all(r["detail"].endswith("judgment deficiency" + says) for r in rows)
+    entity = search.show(idx, f"{COURT}:k1")
+    assert entity is not None
+    shown = [r for c in entity.categories for rule in c["rules"]
+             if rule["rule"] == "judgment_entered" for r in rule["records"]]  # fmt: skip
+    assert [(r["amount"], r["debt_status"]) for r in shown] == [want]
+
+
+def test_an_older_judgment_list_is_not_read(idx: duckdb.DuckDBPyConnection) -> None:
+    _judgment_list(idx)
+    idx.execute("ALTER TABLE court_judgments DROP COLUMN vacated_on")
+    rows = category_rows(idx, "money_judgments", state="FL")["rows"]
+    assert {r["amount"] for r in rows if r["case_uid"] == "k1"} == {61000.0}
+
+
+def test_a_party_the_judgment_list_leaves_out_shows_the_whole_case(
+    idx: duckdb.DuckDBPyConnection,
+) -> None:
+    rows = [r for r in category_rows(idx, "money_judgments", state="FL")["rows"]
+            if r["case_uid"] == "k1"]  # fmt: skip
+    assert {(r["amount"], r["debt_status"]) for r in rows} == {(61000.0, None)}
+    assert all("the amount is the whole case's, and paid or not is not known" in r["detail"]
+               for r in rows)  # fmt: skip
+
+
+def test_a_defendant_beside_a_named_debtor_is_not_listed(idx: duckdb.DuckDBPyConnection) -> None:
+    """Some courts print each person as defendant and as debtor, on two records."""
+    _insert(idx, "case_parties", [
+        {"source_id": COURT, "case_uid": "k1", "party_id": "d9", "role": "debtor"}])  # fmt: skip
+    idx.execute("INSERT INTO names SELECT * REPLACE ('d9' AS party_id) FROM names "
+                "WHERE source_id = ? AND party_id = 'k1'", [COURT])  # fmt: skip
+    rows = category_rows(idx, "money_judgments", state="FL")["rows"]
+    assert {r["ref"] for r in rows if r["case_uid"] == "k1"} == {f"{COURT}:d9"}
+    tagged = {(c["category"], r["case_uid"]) for c in entity_categories(idx, f"{COURT}:k1")
+              for rule in c["rules"] for r in rule["records"]}  # fmt: skip
+    assert ("money_judgments", "k1") not in tagged

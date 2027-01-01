@@ -54,7 +54,8 @@ COLUMNS: dict[str, dict[str, str]] = {
     "instrument": {"source_id": "VARCHAR", "instrument_uid": "VARCHAR", "doc_type": "VARCHAR",
                    "doc_type_raw": "VARCHAR", "recorded_on": "DATE",
                    "principal_amount": "DECIMAL(14,2)", "max_secured_amount": "DECIMAL(14,2)",
-                   "consideration": "DECIMAL(14,2)", "superseded_at": "TIMESTAMPTZ"},
+                   "consideration": "DECIMAL(14,2)", "executed_on": "DATE",
+                   "superseded_at": "TIMESTAMPTZ"},
     "instrument_party": {"source_id": "VARCHAR", "instrument_uid": "VARCHAR",
                          "party_id": "VARCHAR", "role": "VARCHAR",
                          "superseded_at": "TIMESTAMPTZ"},
@@ -114,7 +115,7 @@ COLUMNS: dict[str, dict[str, str]] = {
                        "superseded_at": "TIMESTAMPTZ"},
     # court events and the rule-written links equity.court_land reads (rules: [court_land])
     "judgment_event": {"row_id": "VARCHAR", "source_id": "VARCHAR", "judgment_uid": "VARCHAR",
-                       "event": "VARCHAR", "event_date": "DATE",
+                       "event": "VARCHAR", "event_date": "DATE", "amount": "DECIMAL(14,2)",
                        "superseded_at": "TIMESTAMPTZ"},
     "clock_event": {"row_id": "VARCHAR", "source_id": "VARCHAR", "judgment_uid": "VARCHAR",
                     "event": "VARCHAR", "event_date": "DATE", "superseded_at": "TIMESTAMPTZ"},

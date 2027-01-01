@@ -1480,10 +1480,20 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         **{
             name: "over the search index (equity.rules.searches --index)"
             for name in (
+                "co_borrower_not_on_debt",
+                "debtor_companies_share_address",
+                "debtor_company_sponsors_plan",
                 "debtor_holds_mortgage_or_contract",
+                "debtor_on_permit_for_others_land",
                 "debtor_plaintiff_pending",
+                "debtors_repeatedly_together",
+                "garnishee_in_other_cases",
+                "grantee_at_debtor_company_address",
                 "lender_sued_mortgagor",
+                "open_mortgage_same_lender_prior",
                 "tax_lien_vs_value",
+                "two_debtors_co_own_parcel",
+                "ucc_co_debtor_not_on_debt",
                 "upcoming_sale_with_junior",
             )
         },

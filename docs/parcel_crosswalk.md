@@ -55,7 +55,7 @@ print 12. Rule: `drop_left: 2`.
 | Same, random pairs | 0 of 3,569 |
 
 KY run on the stored data (`resolve --state KY`). The rule needs the two lines below, so these
-counts come from a local, uncommitted copy of `resolve.py` with them applied:
+counts were taken before the matcher used the rule, from a local copy with it applied:
 
 | Run | Matches | Auto | `lien_names_parcel` |
 |---|---:|---:|---:|
@@ -109,44 +109,94 @@ number on them; the total says nothing of what that parcel's owner owes.
 
 The weekly match does not read this recorder index, so the rule adds nothing to it yet.
 
-## Lines for the owner (`src/equity/matching/resolve.py`, cross-linking session)
+## In the matcher
 
-1. In `connect()`, replace the `d_lot` view with the crosswalk's, which is the same view plus
-   one `UNION` branch per rule:
+`resolve.connect` builds its `d_lot` view with `d_lot_sql()`, and the KY run reads the parcel a
+lien names (`parcel_on_lien`), without which it reads no `instrument_parcel` and the rule does
+nothing.
 
-   ```python
-   from equity.matching.parcel_crosswalk import d_lot_sql
+## The worst-joining lists after Louisville (21 rules accepted)
 
-   con.execute(d_lot_sql())
-   ```
+The debt list and county pairs were measured on the full stored lists and the county's whole
+owner roll: 136 pairs. 31 of them, after Louisville, joined 0% as printed; all 31 were worked,
+largest first, and 21 rules were accepted. Each rule was found from the numbers themselves and checked with `check`:
+one-to-one, and confirmed by debtor name or street address against random pairs. Its effect was
+then measured with the committed file (`join_rates` with `load_rules()`).
 
-   in place of
+| County | Debt list | Steps | Numbers | Joined before | After | Agree by rule | Agree random |
+|---|---|---|---:|---:|---:|---|---|
+| Macon AL (01087) | `al.macon.tax_lien_auction_2026` | keep_alnum | 822 | 0 | 817 | 774 of 817 | 0 of 822 |
+| El Dorado CA (06017) | `ca.el_dorado.tax_sale` | keep_alnum, drop_right 3 | 174 | 0 | 42 | 41 of 42 | 0 of 174 |
+| Bond IL (17005) | `il.bond.tax_sale_certificates` | keep_alnum | 795 | 0 | 783 | 59 of 1162 | 0 of 1179 |
+| Jefferson IL (17081) | `il.jefferson.tax_sale_certificates` | keep_alnum | 3,004 | 0 | 2,722 | 1952 of 4405 | 1 of 4740 |
+| Brown MN (27015) | `mn.brown.delinquent_taxes` | insert "." at 3, insert "." at 7, insert "." at 11, insert "." at 14 | 69 | 0 | 69 | 51 of 69 | 0 of 69 |
+| Saline MO (29195) | `mo.saline.tax_sale` | insert "-" at 2, insert "-" at 5, insert "-" at 8, insert "-" at 11, insert "-" at 14, insert "-" at 18, insert "." at 22 | 130 | 0 | 129 | 126 of 129 | 0 of 130 |
+| Banner NE (31007) | `ne.dor.delinquent_real_property` | pad_left 9 | 85 | 0 | 59 | 59 of 59 | 1 of 85 |
+| Brown NE (31017) | `ne.dor.delinquent_real_property` | pad_left 9 | 140 | 0 | 140 | 128 of 140 | 0 of 140 |
+| Clay NE (31035) | `ne.dor.delinquent_real_property` | pad_left 9 | 231 | 0 | 226 | 200 of 226 | 0 of 231 |
+| Colfax NE (31037) | `ne.dor.delinquent_real_property` | pad_left 9, insert "." at 7 | 122 | 0 | 121 | 101 of 121 | 0 of 122 |
+| Custer NE (31041) | `ne.dor.delinquent_real_property` | pad_left 9 | 310 | 0 | 306 | 258 of 306 | 0 of 310 |
+| Deuel NE (31049) | `ne.dor.delinquent_real_property` | pad_left 9, insert "." at 7 | 30 | 0 | 30 | 26 of 30 | 0 of 30 |
+| Franklin NE (31061) | `ne.dor.delinquent_real_property` | pad_left 9, insert "." at 7 | 178 | 0 | 171 | 158 of 171 | 1 of 178 |
+| Kearney NE (31099) | `ne.dor.delinquent_real_property` | pad_left 9, insert "." at 7 | 44 | 0 | 44 | 38 of 44 | 0 of 44 |
+| Merrick NE (31121) | `ne.dor.delinquent_real_property` | pad_left 9, insert "." at 7 | 71 | 0 | 71 | 62 of 71 | 0 of 71 |
+| Nuckolls NE (31129) | `ne.dor.delinquent_real_property` | pad_left 9, insert "." at 7 | 215 | 0 | 210 | 181 of 210 | 0 of 215 |
+| Phelps NE (31137) | `ne.dor.delinquent_real_property` | pad_left 9, insert "." at 7 | 61 | 0 | 61 | 58 of 61 | 0 of 61 |
+| Sarpy NE (31153) | `ne.dor.delinquent_real_property` | pad_left 9 | 792 | 0 | 782 | 704 of 782 | 0 of 792 |
+| Scotts Bluff NE (31157) | `ne.dor.delinquent_real_property` | pad_left 9 | 620 | 0 | 610 | 548 of 610 | 0 of 620 |
+| Webster NE (31181) | `ne.dor.delinquent_real_property` | pad_left 9 | 129 | 0 | 129 | 117 of 129 | 0 of 129 |
+| Orangeburg SC (45075) | `sc.orangeburg.delinquent_taxes` | insert "-" at 4, insert "-" at 7, insert "-" at 10, insert "." at 14 | 213 | 0 | 55 | 37 of 100 | 0 of 845 |
 
-   ```python
-   con.execute("CREATE TEMP VIEW d_lot AS SELECT instrument_uid, parcel_uid FROM d_lot_raw "
-               "UNION SELECT l.instrument_uid, s.b FROM d_lot_raw l "
-               "JOIN parcel_succ s ON s.a = l.parcel_uid")  # fmt: skip
-   ```
+In all: **7,577 more parcel numbers join their county roll** (from 0), and no join is lost. A
+rule only adds the rewritten number beside the printed one.
 
-2. In `STATES["KY"]`, add `"parcel_on_lien": True`. Without it KY reads no `instrument_parcel`
-   at all, and the rule has nothing to act on. On its own this adds the 7,925 matches above.
-   PR 361 left it off because it adds matches only to lists KY already read.
+Two Nebraska families, one per format of the county's roll:
 
-## Candidates found but not confirmed
+- 7 counties print a 9-digit roll number; the state's list drops its leading zero (`pad_left: 9`).
+- 7 counties print `NNNNNNN.NN`; the list prints it without the point and without leading zeros
+  (`pad_left: 9`, then a `.` before the last two digits).
 
-These were found on one stored part of each list (`search`). Confirming one needs the list's
-party and address tables and the roll's owners. Those were not downloaded: this work's 2 GB
-download budget was used up (see the PR). None of them is in `config/parcel_id_rules.yaml`.
+Weakest: Bond IL's pairs agree on name or address 59 times in 1,162 (5%, against 0 of 1,179
+random). The list stores few debtor addresses, so most pairs can't agree either way.
 
-| Debt list | County | Printed | Roll | Rule found | Joins in the sample |
-|---|---|---|---|---|---|
-| `pa.adams.sheriff_sales` | 42001 | `99-999-9999-999`, `99999-9999-999` | `99999-9999---999` | 4 `replace` steps to the roll's fixed layout (below) | 509 of 618, against 295 as printed; 0 collisions |
-| `al.macon.tax_lien_auction_2026` | 01087 | `9999999999999.999` | `9999999999999999` | `keep_alnum` | 817 of 822 |
-| `il.bond.tax_sale_certificates` | 17005 | `99-99-99-999-999` | `999999999999` | `keep_alnum` | 183 of 183 |
-| `il.boone.tax_sale_certificates` | 17007 | `99-99-999-999` | `9999999999` | `keep_alnum` | 271 of 278 |
-| `il.jefferson.tax_sale_certificates` | 17081 | `99-99-999-999` | `9999999999` | `keep_alnum` | 600 of 643 |
-| `pa.bradford.sheriff_sales` | 42015 | `99-999.99-999-999-999` | `9999999999999999` | `keep_alnum` | 83 of 165 |
-| `ne.dor.delinquent_real_property` | 31153 and 6 more | `99999999` | `999999999` | `pad_left: 9` | 418 of 792 (31153) |
+Partial on purpose: El Dorado CA joins 42 of 174 (the list's `500` book is not on the roll), and
+Orangeburg SC joins 55 of 213 (numbers whose suffix differs from the roll's stay unjoined: folding
+them to `.000` would make two numbers one).
+
+Every committed rule has a made-up example in `tests/test_parcel_crosswalk.py`. The test checks
+that the example doesn't match the roll format as printed, and that the rule turns it into that
+format in Python and in SQL. A new rule without an example fails the build.
+
+All these lists are read by runs that already have `parcel_on_lien` (AL, CA, IL-COUNTIES, MN,
+MO, NE-COUNTIES, SC). The rules take effect once `resolve.py` uses `d_lot_sql()` (the line
+above).
+
+### Tried and not accepted
+
+| County | Debt list | What was found | Why not |
+|---|---|---|---|
+| Sonoma CA (06097) | `ca.sonoma.defaulted_tax` | 12 digits = the roll's `NNN-NNN-NNN` + `000`; a `replace` joins 5,251 of 5,274, one-to-one | the list stores no debtor names or addresses, so nothing confirms it |
+| Boone IL (17007) | `il.boone.tax_sale_certificates` | `keep_alnum` joins 271 of 278 | the list stores no parties |
+| Fairbanks North Star AK (02090) | `ak.fairbanks_north_star.tax_foreclosures` | `strip_zeros` joins 58 of 61 | the list stores no parties |
+| Wadena MN (27159) | `mn.wadena.delinquent_taxes` | `R` + the digits joins 186 of 186 | only 9 of 186 pairs share a name or address (under 5%) |
+| Cuming NE (31039) | `ne.dor.delinquent_real_property` | the `.NN` family joins 28 of 32 | 28 pairs, under the 30 needed to confirm |
+
+No rule found (different numbering systems, not a format): `ar.cosl.unsold_tax_parcels` (05051),
+`ri.east_providence.tax_sale` and `ri.pawtucket.tax_sale` (44007, plat-lot numbers against map
+numbers).
+
+Low but not a format problem:
+
+- `ga.gwinnett.delinquent_taxes` joins 20%. The unjoined numbers start with `B` (bills that aren't
+  on the real-property roll).
+- `nv.clark.*` lists join 37 to 43%. The numbers have the roll's format, and the stored Clark roll
+  holds about 302,000 parcels: the roll looks incomplete, so the fix is a fuller roll, not a rule.
+
+### Still unconfirmed
+
+- `pa.bradford.sheriff_sales` (42015) joins 0 of 165; `keep_alnum` joins 83. Its parties were
+  not downloaded, so the rule is unchecked.
+- `pa.adams.sheriff_sales` (42001): its county roll is not held whole here.
 
 Adams PA steps (the form with no extension, `NNNNN-NNNN`, is left alone, because assuming `---000`
 for it is a guess):
@@ -159,30 +209,9 @@ steps:
   - {replace: {pattern: '^([0-9A-Z]{5}-\d{4}[A-Z]{2})-+(\d{3})$', with: '\1-\2'}}
 ```
 
-## Lists whose numbers share no pattern with their roll
+## Not checked
 
-The scan read one stored part of every debt list that names parcels, and one part of each owner
-roll. It found 32 debt list and county pairs whose sampled number shapes (a digit as 9, a letter
-as A) match none of the roll's. The table above has those where a rule was found. No plain rule
-was found for:
-
-- `ar.cosl.unsold_tax_parcels` (05051)
-- `ca.el_dorado.tax_sale` (06017)
-- `ca.nevada.recorder_index` (06057)
-- `ca.sonoma.defaulted_tax` (06097)
-- `mn.brown.delinquent_taxes` (27015)
-- `mn.wadena.delinquent_taxes` (27159)
-- `mo.saline.tax_sale` (29195)
-- `nd.grand_forks.delinquent_taxes` (38035)
-- `ri.east_providence.tax_sale` (44007)
-- `ri.pawtucket.tax_sale` (44007)
-- `sc.orangeburg.delinquent_taxes` (45075)
-- `ne.dor.delinquent_real_property` in 31037, 31039, 31049, 31061, 31007, 31099, 31121, 31129
-  and 31137. The roll prints `9999999.99` (a decimal suffix) and the list prints 6 to 9 digits.
-
-Not checked:
-
-- The one-part sample. A statewide roll's part holds only some counties, and for 619 list and
-  county pairs it held none of the list's county.
-- Counties outside the four runs held whole (OK, KY, MT, AK). There `rates` and the alarm were
-  run on the full data.
+- Lists whose county roll is part of a statewide roll larger than 80 MB (the TX, FL, OH, NC, NY,
+  IN, NJ, WI, MA, MN and CO statewide rolls, among others): 475 of 754 list and county pairs
+  were not measured.
+- The rules were not run through the full weekly match: they need the `resolve.py` line first.

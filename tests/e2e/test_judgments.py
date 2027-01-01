@@ -7,6 +7,7 @@ record of the same name) with equity unknown."""
 
 from __future__ import annotations
 
+from collections import defaultdict
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -223,14 +224,17 @@ def test_leads_in_buckets_match_whole_states(con: Any, monkeypatch: pytest.Monke
     and a rerun resumes from the chunks already done."""
     import equity.search_index as si
 
-    whole = con.execute("SELECT * FROM leads ORDER BY lead_id").fetchall()
+    # the debt ages count days to today: a build either side of midnight differs by one
+    sql = ("SELECT * EXCLUDE (first_debt_age_days, last_debt_age_days) FROM leads "
+           "ORDER BY lead_id")  # fmt: skip
+    whole = con.execute(sql).fetchall()
     monkeypatch.setattr(si, "LEADS_BUCKET", 1)  # every candidate its own bucket
     si.store_leads(con)
-    assert con.execute("SELECT * FROM leads ORDER BY lead_id").fetchall() == whole
+    assert con.execute(sql).fetchall() == whole
     # a failed run leaves _leads_new and _leads_done: the rerun skips the finished chunks
     calls: list[str] = []
     si.store_leads(con, log=calls.append, resume=True)
-    assert con.execute("SELECT * FROM leads ORDER BY lead_id").fetchall() == whole
+    assert con.execute(sql).fetchall() == whole
 
 
 def test_judgments_in_buckets_match(con: Any, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -448,6 +452,274 @@ def test_court_judgments(court: Any) -> None:
     jr = court.execute("SELECT grade, grade_rule FROM court_judgments WHERE judgment_ref = ?",
                        [f"{CIV}:c6"]).fetchall()  # fmt: skip
     assert jr == [(None, "no_owner_match")]
+
+
+def test_court_judgments_read_the_sources_own_endings(tmp_path: Path) -> None:
+    """A judgment the source marks satisfied, and one it marks vacated (judgment_event, no
+    docket text), are not listed as open; a partial payment leaves its judgment standing with
+    the amount paid. The index loads judgment_event as judgment_events (the lines for
+    search_index in the PR); here the table is made as that load would make it."""
+    import copy
+
+    from equity.court_judgments import store_court_judgments
+
+    world = copy.deepcopy(COURT)
+    world[CIV]["judgment_event"] = [
+        {"judgment_uid": "j1", "event": "satisfied", "event_date": "2025-03-01"},
+        {"judgment_uid": "j6", "event": "vacated", "event_date": "2025-04-01"},
+        {"judgment_uid": "j3", "event": "partial_satisfaction", "event_date": "2025-05-01",
+         "amount": 1000}]  # fmt: skip
+    write_sources(tmp_path / "lake", world)
+    con = _index(tmp_path / "lake", tmp_path / "c.duckdb")
+    lake = (tmp_path / "lake" / CIV / "judgment_event").as_posix()
+    con.execute(f"""CREATE OR REPLACE TABLE judgment_events AS
+        SELECT source_id, judgment_uid, event, CAST(event_date AS DATE) AS event_date,
+               CAST(amount AS DECIMAL(14, 2)) AS amount
+        FROM read_parquet('{lake}/*.parquet', union_by_name = true)""")
+    store_court_judgments(con)
+    got = {r[0]: r[1:] for r in con.execute("""
+        SELECT DISTINCT judgment_ref, CAST(satisfied_on AS VARCHAR), satisfaction_text,
+               CAST(vacated_on AS VARCHAR), CAST(partial_satisfied_on AS VARCHAR),
+               partial_satisfaction_text
+        FROM court_judgments""").fetchall()}  # fmt: skip
+    assert got[f"{CIV}:c1"][:3] == ("2025-03-01", "judgment_event: satisfied", None)
+    assert got[f"{CIV}:c6"][:3] == (None, None, "2025-04-01")
+    assert got[f"{CIV}:c3"] == (
+        None,
+        None,
+        None,
+        "2025-05-01",
+        "judgment_event: partial_satisfaction, 1000.00 paid",
+    )
+    assert got[f"{CIV}:c5"][0] == "2025-01-10"  # the docket text still counts
+    open_refs = {r["judgment_ref"] for r in search.judgments(
+        con, "FL", grades=("A", "B", "C"), collect_grades="ABCDF")}  # fmt: skip
+    assert f"{CIV}:c1" not in open_refs and f"{CIV}:c3" in open_refs
+
+
+def test_the_build_loads_judgment_events_from_the_lake(tmp_path: Path) -> None:
+    """The real index build (not a hand-made table) loads the lake's judgment_event into
+    judgment_events, so court_judgments reads the source's own endings. Without the loader the
+    table stays empty and a satisfied judgment is listed as open."""
+    import copy
+
+    world = copy.deepcopy(COURT)
+    world[CIV]["judgment_event"] = [
+        {"judgment_uid": "j1", "event": "satisfied", "event_date": "2025-03-01"},
+        {"judgment_uid": "j6", "event": "vacated", "event_date": "2025-04-01"},
+        {"judgment_uid": "j3", "event": "partial_satisfaction", "event_date": "2025-05-01",
+         "amount": 1000}]  # fmt: skip
+    write_sources(tmp_path / "lake", world)
+    con = _index(tmp_path / "lake", tmp_path / "c.duckdb")
+    # the build loaded the events; no CREATE/store by hand
+    loaded = con.execute("SELECT count(*) FROM judgment_events").fetchone()
+    assert loaded and loaded[0] == 3
+    got = {r[0]: r[1:] for r in con.execute("""
+        SELECT DISTINCT judgment_ref, CAST(satisfied_on AS VARCHAR), satisfaction_text,
+               CAST(vacated_on AS VARCHAR), CAST(partial_satisfied_on AS VARCHAR)
+        FROM court_judgments""").fetchall()}  # fmt: skip
+    assert got[f"{CIV}:c1"][:3] == ("2025-03-01", "judgment_event: satisfied", None)
+    assert got[f"{CIV}:c6"][:3] == (None, None, "2025-04-01")
+    assert got[f"{CIV}:c3"][3] == "2025-05-01"
+    open_refs = {r["judgment_ref"] for r in search.judgments(
+        con, "FL", grades=("A", "B", "C"), collect_grades="ABCDF")}  # fmt: skip
+    assert f"{CIV}:c1" not in open_refs  # satisfied, no longer an open lead
+    assert f"{CIV}:c3" in open_refs  # only partly satisfied, still open
+
+
+ENDED = "2015-01-10"  # the day every judgment below was entered
+# case: (judgments, events (judgment, event, date[, amount]), docket lines, what is expected:
+# (satisfied_on, vacated_on, partial_satisfied_on, words of partial_satisfaction_text))
+ENDINGS: dict[str, tuple[int, list[tuple[Any, ...]], list[tuple[str, str]], tuple[Any, ...]]] = {
+    "plain": (1, [(0, "satisfied", "2016-01-01")], [], ("2016-01-01", None, None, None)),
+    "both ended": (2, [(0, "satisfied", "2016-01-01"), (1, "vacated", "2020-01-01")], [],
+                   ("2016-01-01", None, None, None)),
+    "one of two paid": (2, [(0, "satisfied", "2016-01-01")], [],
+                        (None, None, "2016-01-01", "1 of 2 judgments satisfied")),
+    # the docket's line of that same satisfaction must not end the whole case
+    "one of two, docket": (2, [(0, "satisfied", "2016-01-01")],
+                           [("2016-01-01", "SATISFACTION OF JUDGMENT")],
+                           (None, None, "2016-01-01", "1 of 2 judgments satisfied")),
+    "one of two vacated": (2, [(0, "vacated", "2016-01-01")], [],
+                           (None, None, None, "1 of 2 judgments vacated")),
+    "revived": (1, [(0, "satisfied", "2016-01-01"), (0, "revived", "2018-01-01")], [],
+                (None, None, None, "then renewed or revived 2018-01-01")),
+    "renewed": (1, [(0, "vacated", "2016-01-01"), (0, "renewed", "2024-01-01")], [],
+                (None, None, None, "then renewed or revived 2024-01-01")),
+    "before entry": (1, [(0, "satisfied", "2010-01-01")], [],
+                     (None, None, None, "before the judgment was entered")),
+    "year 3021": (1, [(0, "satisfied", "3021-03-01")], [],
+                  (None, None, None, "a date still to come")),
+    "printed twice": (1, [(0, "partial_satisfaction", "2016-01-01", 400)] * 2, [],
+                      (None, None, "2016-01-01", "partial_satisfaction, 400.00 paid")),
+    # an adapter that writes the line as "satisfied" does not free the other defendant
+    "as to one": (1, [(0, "satisfied", "2016-01-01")],
+                  [("2016-01-01", "SATISFACTION OF JUDGMENT AS TO TESTOWNER GONE QUILL ONLY")],
+                  (None, None, "2016-01-01", "AS TO TESTOWNER GONE QUILL")),
+    "set aside": (1, [(0, "satisfied", "2016-01-01")],
+                  [("2016-01-01", "SATISFACTION OF JUDGMENT"),
+                   ("2016-06-01", "ORDER VACATING SATISFACTION OF JUDGMENT")],
+                  (None, None, None, None)),
+}  # fmt: skip
+
+
+def test_only_an_ending_that_holds_ends_a_case(tmp_path: Path) -> None:
+    """A judgment another debtor still owes, one revived after its satisfaction, one whose
+    satisfaction the court set aside, and one whose ending has a date that cannot be right, all
+    stay open, and the row says why. A payment stored twice counts once."""
+    civ: dict[str, list[dict[str, Any]]] = {k: [] for k in (
+        "party", "court_case", "case_party", "judgment", "judgment_event",
+        "docket_entry")}  # fmt: skip
+    refs = {name: f"c{i}" for i, name in enumerate(ENDINGS)}
+    for name, (judgments, events, docket, _want) in ENDINGS.items():
+        c = refs[name]
+        civ["court_case"].append({"case_uid": c, "court_id": CIV})
+        civ["party"].append({"party_id": f"{c}d", "raw_name": f"TESTOWNER {c} QUILL"})
+        civ["case_party"].append({"case_uid": c, "party_id": f"{c}d", "role": "defendant"})
+        for i in range(judgments):
+            civ["judgment"].append({"judgment_uid": f"{c}j{i}", "case_uid": c, "principal": 1000,
+                                    "entered_on": ENDED, "judgment_type": "money"})  # fmt: skip
+        for k, (i, event, on, *amount) in enumerate(events):
+            civ["judgment_event"].append({"row_id": f"{c}e{k}", "judgment_uid": f"{c}j{i}",
+                                          "event": event, "event_date": on,
+                                          "amount": amount[0] if amount else None})  # fmt: skip
+        for k, (on, text) in enumerate(docket):
+            civ["docket_entry"].append({"case_uid": c, "entry_no": k, "entry_date": on,
+                                        "text": text})  # fmt: skip
+    write_sources(tmp_path / "lake", {CIV: civ})
+    con = _index(tmp_path / "lake", tmp_path / "c.duckdb")
+    got = {str(r[0]).split(":")[1]: r[1:] for r in con.execute("""
+        SELECT DISTINCT judgment_ref, CAST(satisfied_on AS VARCHAR), CAST(vacated_on AS VARCHAR),
+               CAST(partial_satisfied_on AS VARCHAR), partial_satisfaction_text
+        FROM court_judgments""").fetchall()}  # fmt: skip
+    for name, (*_, want) in ENDINGS.items():
+        row = got[refs[name]]
+        assert row[:3] == want[:3], name
+        assert (row[3] is None) if want[3] is None else want[3] in row[3], name
+
+
+def test_a_debtor_in_a_group_filing_owes_their_own_judgment(tmp_path: Path) -> None:
+    """A creditor files three debtors' judgments under one number. Each debtor shows their own
+    amount, date, ending and co-debtors, not the largest amount of the group. Where the source
+    does not say whose each judgment is, the case stands as one."""
+    people = {"a": "TESTOWNER ALPHA QUILL", "b": "TESTOWNER BRAVO QUILL",
+              "c": "TESTOWNER CEDAR QUILL", "d": "TESTOWNER DELTA QUILL"}  # fmt: skip
+    judgments = [("j1", 500, "2025-01-10"), ("j2", 90000, "2025-02-10"),
+                 ("j3", 700, "2025-03-10")]  # fmt: skip
+    owes = [("j1", "a"), ("j2", "b"), ("j3", "c"), ("j3", "d")]
+    civ: dict[str, list[dict[str, Any]]] = {
+        "party": [{"party_id": k + n, "raw_name": people[k]} for n in "12" for k in people],
+        "court_case": [{"case_uid": f"g{n}", "court_id": CIV} for n in "12"],
+        "case_party": [{"case_uid": f"g{n}", "party_id": k + n, "role": "debtor"}
+                       for n in "12" for k in people],
+        "judgment": [{"judgment_uid": j + n, "case_uid": f"g{n}", "entered_on": on,
+                      "judgment_type": "money", "principal": amount}
+                     for n in "12" for j, amount, on in judgments],
+        # of the second group, nobody is named for j2
+        "judgment_obligor": [{"judgment_uid": j + n, "party_id": k + n, "role": "debtor",
+                              "liability": "unknown"}
+                             for n in "12" for j, k in owes if (n, j) != ("2", "j2")],
+        "judgment_event": [{"judgment_uid": "j1" + n, "event": "satisfied",
+                            "event_date": "2026-01-05"} for n in "12"],
+    }  # fmt: skip
+    write_sources(tmp_path / "lake", {CIV: civ})
+    con = _index(tmp_path / "lake", tmp_path / "c.duckdb")
+    got = {
+        str(r[0]).split(":")[1]: r[1:]
+        for r in con.execute("""
+        SELECT debtor_ref, amount, CAST(recorded_on AS VARCHAR), debt_status, obligor_count,
+               judgment_uids, partial_satisfaction_text FROM court_judgments""").fetchall()
+    }
+    assert got["a1"] == (500, "2025-01-10", "paid", 1, ["j11"], None)
+    assert got["b1"] == (90000, "2025-02-10", "open", 1, ["j21"], None)
+    assert got["c1"] == got["d1"] == (700, "2025-03-10", "open", 2, ["j31"], None)
+    # (dated by the judgments that still stand: j12 was paid)
+    whole = (90000, "2025-02-10", "open", 3, ["j12", "j22", "j32"],
+             "judgment_event: 1 of 3 judgments satisfied")  # fmt: skip
+    assert [got[k + "2"] for k in people] == [whole] * 4
+    # the totals count what is owed: three judgments in the first group, one case in the second
+    rows = [{"judgment_ref": ref, "judgment_uids": uids, "amount": amount, "source_id": CIV,
+             "debt_kind": "court_judgment", "amount_basis": "judgment"} for ref, uids, amount
+            in con.execute("SELECT judgment_ref, judgment_uids, amount FROM court_judgments")
+            .fetchall()]  # fmt: skip
+    totals = search.judgment_totals(con, rows)
+    assert (totals["claims"], totals["amount_total"]) == (4, 500 + 90000 + 700 + 90000)
+
+
+A, B, C, D = (f"TESTOWNER {w} QUILL" for w in ("ALPHA", "BRAVO", "CEDAR", "DELTA"))
+TWO = {"1": (500, "2020-01-10"), "2": (900, "2020-02-10")}
+# a group filing: judgments (amount, entered on), who owes each, the court's events, its docket;
+# what each debtor should then show (amount, entered on, status), and the total owed
+GROUPS: dict[str, tuple[Any, ...]] = {
+    "one paid, one vacated": (TWO, ["1a", "2b"], [("1", "satisfied", "2021-01-01"),
+        ("2", "vacated", "2021-05-05")], [],
+        {"a": (500, "2020-01-10", "paid"), "b": (900, "2020-02-10", "vacated")}, 1400),
+    "satisfied as to one of two who owe it": (TWO, ["1a", "1b", "2c"],
+        [("1", "satisfied", "2021-01-01")],
+        [("2021-01-01", f"SATISFACTION OF JUDGMENT AS TO {A} ONLY")],
+        {"a": (500, "2020-01-10", "paid"), "b": (500, "2020-01-10", "open"),
+         "c": (900, "2020-02-10", "open")}, 1400),
+    "one debtor owes both": (TWO, ["1a", "2b", "1c", "2c"], [], [],
+        {"a": (500, "2020-01-10", "open"), "b": (900, "2020-02-10", "open"),
+         "c": (900, "2020-01-10", "open")}, 1400),
+    "a debtor no judgment names": (TWO, ["1a", "2b"], [], [],
+        {"a": (500, "2020-01-10", "open"), "b": (900, "2020-02-10", "open"),
+         "c": (900, "2020-01-10", "open")}, 1400),
+    "the large one was paid": ({"1": (90000, "2010-01-10"), "2": (700, "2020-02-10"),
+        "3": (50, "2021-01-01")}, ["1a", "2a", "3b"], [("1", "satisfied", "2012-01-01")], [],
+        {"a": (700, "2020-02-10", "open"), "b": (50, "2021-01-01", "open")}, 750),
+    "the docket satisfies the whole case": (TWO, ["1a", "2b"],
+        [("1", "satisfied", "2021-01-01")], [("2021-01-04", "SATISFACTION OF JUDGMENT")],
+        {"a": (500, "2020-01-10", "paid"), "b": (900, "2020-02-10", "paid")}, 1400),
+    "paid, then revived": (TWO, ["1a", "2b"], [("1", "satisfied", "2021-01-01"),
+        ("1", "revived", "2022-01-01"), ("2", "satisfied", "2021-02-01")], [],
+        {"a": (500, "2020-01-10", "open"), "b": (900, "2020-02-10", "paid")}, 1400),
+    "no amount, no date": ({"1": (None, "2020-01-10"), "2": (900, None)}, ["1a", "2b"], [], [],
+        {"a": (None, "2020-01-10", "open"), "b": (900, None, "open")}, 900),
+}  # fmt: skip
+
+
+def test_each_debtor_of_a_group_filing_shows_what_they_owe(tmp_path: Path) -> None:
+    names = {"a": A, "b": B, "c": C, "d": D}
+    civ: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for n, (judgments, owes, events, docket, want, _total) in enumerate(GROUPS.values()):
+        civ["court_case"].append({"case_uid": f"g{n}", "court_id": CIV})
+        for k in want:
+            civ["party"].append({"party_id": f"{k}{n}", "raw_name": names[k]})
+            civ["case_party"].append({"case_uid": f"g{n}", "party_id": f"{k}{n}",
+                                      "role": "debtor"})  # fmt: skip
+        for j, (amount, on) in judgments.items():
+            civ["judgment"].append({"judgment_uid": f"g{n}j{j}", "case_uid": f"g{n}",
+                                    "entered_on": on, "judgment_type": "money",
+                                    "principal": amount})  # fmt: skip
+        for j, k in owes:
+            civ["judgment_obligor"].append({"judgment_uid": f"g{n}j{j}", "party_id": f"{k}{n}",
+                                            "role": "debtor", "liability": "unknown"})  # fmt: skip
+        for i, (j, event, on) in enumerate(events):
+            civ["judgment_event"].append({"row_id": f"{n}-{i}", "judgment_uid": f"g{n}j{j}",
+                                          "event": event, "event_date": on})  # fmt: skip
+        for i, (on, text) in enumerate(docket):
+            civ["docket_entry"].append({"case_uid": f"g{n}", "entry_no": i, "entry_date": on,
+                                        "text": text})  # fmt: skip
+    write_sources(tmp_path / "lake", {CIV: civ})
+    con = _index(tmp_path / "lake", tmp_path / "c.duckdb")
+    rows = search._rows(con, "SELECT * FROM court_judgments", [])
+    for n, (case, (*_, want, total)) in enumerate(GROUPS.items()):
+        mine = [r for r in rows if r["judgment_ref"] == f"{CIV}:g{n}"]
+        got = {r["debtor_ref"].split(":")[1][0]: (
+            r["amount"], str(r["recorded_on"]) if r["recorded_on"] else None, r["debt_status"])
+            for r in mine}  # fmt: skip
+        assert got == want, case
+        assert search.judgment_totals(con, mine)["amount_total"] == total, case
+    # the recorded abstract of one of them is that claim, not one more
+    first = [r for r in rows if r["judgment_ref"] == f"{CIV}:g0"]
+    lien = {"judgment_ref": f"{LIENS}:i1", "source_id": LIENS, "debt_kind": "judgment_lien",
+            "amount": 900.0, "recorded_on": date(2025, 3, 1),
+            "linked_cases": [{"case_ref": f"{CIV}:g0", "link": "instrument_case"}]}  # fmt: skip
+    totals = search.judgment_totals(con, [*first, lien])
+    assert (totals["claims"], totals["amount_total"]) == (2, 1400)
+    # and a debt whose date the source does not give is listed with the date unknown
+    search.add_clock([dict(r) for r in rows])
 
 
 def test_court_judgment_lists_delinquent_tax_ahead(tmp_path: Path) -> None:
@@ -736,3 +1008,42 @@ def test_amount_labels_and_totals_count_each_claim_once(tmp_path: Path) -> None:
         tmp_path / "i.duckdb",
     )
     assert out["totals"]["claims"] == 4 and len(out["rows"]) == 5
+
+
+def test_court_judgments_carry_one_status_and_its_reason(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A dated ending gives the status; else the case's printed status word, as
+    config/debt_status.yaml maps it; a word it does not list stops the build."""
+    import yaml
+
+    from equity import debt_status
+    from equity.court_judgments import store_court_judgments
+
+    data = yaml.safe_load(debt_status.CONFIG.read_text())
+    data["sources"][CIV] = {
+        "fields": [
+            {
+                "field": "status",
+                "table": "court_case",
+                "blank": "open",
+                "words": {STATUS[1]: "open", STATUS[3]: "dismissed"},
+            }
+        ]
+    }
+    config = tmp_path / "debt_status.yaml"
+    config.write_text(yaml.safe_dump(data))
+    monkeypatch.setattr(debt_status, "CONFIG", config)
+    write_sources(tmp_path / "lake", COURT)
+    con = _index(tmp_path / "lake", tmp_path / "c.duckdb")
+    store_court_judgments(con)
+    got = dict((r[0], (r[1], r[2])) for r in con.execute(
+        "SELECT DISTINCT judgment_ref, debt_status, debt_status_reason FROM court_judgments"
+    ).fetchall())  # fmt: skip
+    assert got[f"{CIV}:c1"] == ("open", f"status={STATUS[1]}")
+    assert got[f"{CIV}:c3"] == ("dismissed", f"status={STATUS[3]}")
+    assert got[f"{CIV}:c5"][0] == "paid"  # its docket text: satisfied
+    del data["sources"][CIV]["fields"][0]["words"][STATUS[3]]
+    config.write_text(yaml.safe_dump(data))
+    with pytest.raises(debt_status.UnknownStatusWord, match="DISMISSED AFTER HEARING"):
+        store_court_judgments(con)

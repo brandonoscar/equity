@@ -11,6 +11,11 @@
 #  - Judgments, municipal liens and mechanic's liens are filed with the Prothonotary, not
 #    the Recorder of Deeds, so none of them are in this table.
 #  - RTT records no mortgage principal: total_consideration is read only for deeds.
+#  - Left OTHER on purpose (rtt_summary counts on 2026-12-27): NOTARY COMMISSION 14,934 and
+#    RAILROAD POLICE COMMISSION 363 (not about land), condominium and planned community
+#    declarations and amendments 61,697, CERTIFICATE OF STOCK TRANSFER 2,464, AMENDMENT 1,544,
+#    AFFIDAVIT OF STREET OPENING 337, ALL OTHER MISCELLANEOUS INSTRUMENTS 312, and RELEASE 84
+#    (it does not say what it releases); 2,909 rows print no document type.
 consideration_doc_types: [DEED]
 types:
   DEED: {doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -24,6 +29,9 @@ types:
   DEED OF CONDEMNATION: {doc_type: DEED, grantors: grantor, grantees: grantee}
   DEED - DECEASED: {doc_type: DEED, grantors: grantor, grantees: grantee}
   DEED - ADVERSE POSSESSION: {doc_type: DEED, grantors: grantor, grantees: grantee}
+  # A deed to or from the Philadelphia Land Bank (rtt_summary on 2026-12-27: 5,355 rows; the
+  # Land Bank is a grantee on 3,615, a grantor on 349). Title passes as on any deed.
+  DEED LAND BANK: {doc_type: DEED, grantors: grantor, grantees: grantee}
   MORTGAGE: {doc_type: MORTGAGE, grantors: borrower, grantees: lender}
   ASSIGNMENT OF MORTGAGE: {doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
   ASSIGNMENT: {doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}

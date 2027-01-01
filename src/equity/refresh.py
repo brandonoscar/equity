@@ -14,7 +14,11 @@ Cadence and mode per source come from config/refresh.yaml. `start` prepares a so
                      finished part is cleared;
   append             a new poll partition is added to the plan; finished parts stay, and the
                      build drops rows already stored (equity.lake.drop_known), read from the
-                     small key files `pull` downloads (equity.poll_index), not every old part.
+                     small key files `pull` downloads (equity.poll_index), not every old part;
+  extend             (switched off) a finished recorder or court index: the days since its last
+                     read are added to the plan, finished parts stay, and the newest finished
+                     days are read a second time to a version set aside (equity.extend).
+                     Once on, for the sources refresh.yaml lists under `first` alone.
 A source that cannot be prepared is logged and skipped; `finish` does not record it.
 Until `finish` accepts the new build, `lake_sync push` stores nothing of it and storage keeps the
 last good one (lake_sync.UNACCEPTED). `finish` refuses a build that did not complete, whose main
@@ -51,6 +55,7 @@ import json
 import os
 import shutil
 import sys
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -58,26 +63,31 @@ from typing import Any
 
 import duckdb
 
-from equity import change_gate, poll_index, tax_balances
+from equity import change_gate, extend, poll_index, tax_balances
 from equity.config import _load
 from equity.lake_sync import (
     ADDS,
+    BASE,
     DEFAULT_URL,
     FAILED,
     PULLED,
     START_FAILED,
+    STOPPED,
     UNACCEPTED,
     Store,
     pull_parts,
     write_whole,
 )
+from equity.paused import paused
 from equity.quality import fill
 from equity.quality.footers import StoredTail, Tail
 from equity.schema.catalog import FACT_TABLES
 
 LAKE = Path("data") / "lake"
 DERIVED = Path("data") / "derived"
-MODES = ("rebuild", "listing", "append")
+MODES = ("rebuild", "listing", "append", extend.MODE)
+CATCH_UP = timedelta(hours=24)  # until a source that still has days to add is due again
+ONLY_ADD = ("append", extend.MODE)  # the finished parts stay as they are
 REFRESHED = "_refreshed.json"
 BEFORE = "_before_refresh.json"  # counts as they stood when the refresh started
 SNAPSHOTS = "_snapshots"
@@ -90,6 +100,11 @@ MIN_ROWS = 50
 # row over at least this long; its dated copies are kept whatever happens.
 EMPTY_TRIES = 3
 EMPTY_FOR = timedelta(hours=48)
+# A part read from one named file (or one year of a list) that had this many rows must not come
+# back with none: the totals of a many-file list hide it. Parts cut by site, date window or row
+# range can truly empty, so they are not checked.
+FILE_KEYS = ("file", "url", "year")
+FILE_ROWS = 5
 FIRST_RETRY = timedelta(hours=5)  # then doubled each time, up to the source's own cadence
 
 
@@ -100,6 +115,8 @@ class Rule:
     every: timedelta
     mode: str
     listing_table: str | None = None
+    max_new: int = 0  # extend: partitions added in one run at most
+    reread_days: int = 0  # extend: how far back the finished days are read a second time
 
     def covers(self, source_id: str) -> bool:
         return any(fnmatch.fnmatchcase(source_id, p) for p in self.match) and not any(
@@ -107,7 +124,9 @@ class Rule:
         )
 
 
-def rules(config_dir: Path | None = None) -> list[Rule]:
+def rules(config_dir: Path | None = None, trial: bool = False) -> list[Rule]:
+    """The refresh rules, first match first. Those of `extend` count once it is switched on, for
+    its `first` sources alone, or with `trial`, for a run by hand."""
     out: list[Rule] = []
     for i, r in enumerate(_load("refresh.yaml", config_dir)["rules"]):
         mode = r.get("mode", "rebuild")
@@ -120,7 +139,46 @@ def rules(config_dir: Path | None = None) -> list[Rule]:
             raise ValueError(f"refresh.yaml rule {i}: every_hours must be positive")
         out.append(Rule(tuple(r["match"]), tuple(r.get("exclude") or ()),
                         timedelta(hours=hours), mode, r.get("listing_table")))  # fmt: skip
+    ext = _load("refresh.yaml", config_dir).get(extend.MODE) or {}
+    # YAML reads a bare `on` as true, so `on: true` arrives as {True: True}: read for the word "on"
+    # alone, the switch did nothing.
+    if ext.get("on", ext.get(True)) is True or (trial and ext):
+        out.append(
+            Rule(
+                match=tuple(ext["match"] if trial else _first(ext)),
+                exclude=tuple(ext.get("exclude") or ()),
+                every=timedelta(hours=float(ext["every_hours"])),
+                mode=extend.MODE,
+                max_new=int(ext["max_new"]),
+                reread_days=int(ext["reread_days"]),
+            )
+        )
     return out
+
+
+ALL = "all"  # extend: `first: {sources: all}` adds days to every index it covers
+
+
+def _first(ext: Mapping[str, Any]) -> list[str]:
+    """The sources `extend` starts with: source ids it covers, or its own patterns for `all`. No
+    list, or an empty one, is no source: a line lost in an edit must not mean every index."""
+    sources = (ext.get("first") or {}).get("sources") or []
+    if sources == ALL:
+        return [str(p) for p in ext["match"]]
+    for sid in (out := [str(s) for s in sources]):
+        covered = any(fnmatch.fnmatchcase(sid, p) for p in ext["match"])
+        if set(sid) & set("*?[") or not covered or sid in (ext.get("exclude") or ()):
+            raise ValueError(f"refresh.yaml extend: first names {sid}: source ids it covers, "
+                             f"or {ALL!r}")  # fmt: skip
+    return out
+
+
+def places(config_dir: Path | None = None) -> int:
+    """How many finished indexes one run of the refresh workflow adds new days to at most."""
+    ext = _load("refresh.yaml", config_dir)[extend.MODE]
+    first = ext.get("first") or {}
+    return int(ext["per_run"] if first.get("sources") == ALL
+               else first.get("per_run") or ext["per_run"])  # fmt: skip
 
 
 FIXED = "fixed"  # publisher_updates value: a closed extract the publisher does not add to
@@ -171,7 +229,10 @@ def failed_try(src: Path) -> dict[str, Any] | None:
     return rec
 
 
-def record_failure(src: Path, now: datetime, reason: str, detail: str) -> dict[str, Any]:
+def record_failure(
+    src: Path, now: datetime, reason: str, detail: str,
+    tried: list[dict[str, str]] | None = None, room: int | None = None,
+) -> dict[str, Any]:  # fmt: skip
     """Count a refresh that was not accepted. `since` is when this same reason was first seen
     in a row and `same` how often; `tries` counts every failure since the last good build."""
     at = now.astimezone(UTC).isoformat(timespec="seconds")
@@ -180,6 +241,11 @@ def record_failure(src: Path, now: datetime, reason: str, detail: str) -> dict[s
     rec = {"at": at, "reason": reason, "detail": detail, "tries": old.get("tries", 0) + 1,
            "since": old["since"] if again else at,
            "same": old["same"] + 1 if again else 1}  # fmt: skip
+    # For equity.extend: days asked for in vain, and how many days to ask for at most.
+    if tried := old.get("tried") if tried is None else tried:
+        rec["tried"] = tried
+    if room:
+        rec["room"] = room
     write_whole(src / FAILED, json.dumps(rec, sort_keys=True))
     return rec
 
@@ -187,6 +253,11 @@ def record_failure(src: Path, now: datetime, reason: str, detail: str) -> dict[s
 def retry_at(rec: dict[str, Any], rule: Rule) -> datetime:
     doublings: int = min(rec["tries"] - 1, 10)
     return datetime.fromisoformat(rec["at"]) + min(FIRST_RETRY * (1 << doublings), rule.every)
+
+
+def held(config_dir: Path | None = None) -> frozenset[str]:
+    """refresh.yaml `held`: sources the schedule leaves alone until the owner says otherwise."""
+    return frozenset(str(s) for s in _load("refresh.yaml", config_dir).get("held") or [])
 
 
 def may_shrink(source_id: str, config_dir: Path | None = None) -> bool:
@@ -204,7 +275,7 @@ def refusal(
     only adds rows, so it is never refused; nor is a listing that shrinks (sales are held and
     drop off)."""
     facts = {t: n for t, n in before.items() if t in FACT_TABLES and t != "data_issue" and n}
-    if rule.mode == "append" or not facts:
+    if rule.mode in ONLY_ADD or not facts:
         return None
     order = sorted(facts, key=lambda t: (t != rule.listing_table, -facts[t], t))
     checked = [t for t in order if t == order[0] or facts[t] >= MIN_ROWS]
@@ -216,6 +287,36 @@ def refusal(
         return None
     detail = f"{bad[0]}: {facts[bad[0]]:,} -> {after.get(bad[0], 0):,} rows"
     return "empty" if empty else "shrank", detail
+
+
+def file_rows(src: Path) -> dict[str, dict[str, int]]:
+    """Rows per fact table of each part read from one named file, by the part's parameters."""
+    out: dict[str, dict[str, int]] = {}
+    plan_path = src / "_plan.json"
+    for i, params in enumerate(json.loads(plan_path.read_text()) if plan_path.exists() else []):
+        marker = src / "_parts" / f"{i:05d}.json"
+        if not any(k in params for k in FILE_KEYS) or not marker.exists():
+            continue
+        counts = json.loads(marker.read_text()).get("counts") or {}
+        facts = {t: n for t, n in counts.items() if t in FACT_TABLES and t != "data_issue" and n}
+        out[json.dumps(params, sort_keys=True)] = facts
+    return out
+
+
+def emptied(
+    source_id: str, rule: Rule, before: dict[str, dict[str, int]], after: dict[str, dict[str, int]]
+) -> tuple[str, str] | None:
+    """(reason, detail) when a file that gave FILE_ROWS rows or more in the last good build gave
+    none in this one: the publisher put a blank file in its place, or what came was not the file.
+    A file no longer in the plan is not judged here."""
+    if rule.mode in ONLY_ADD or may_shrink(source_id):
+        return None
+    gone = [(p, max(n.values())) for p, n in sorted(before.items())
+            if n and max(n.values()) >= FILE_ROWS and p in after and not after[p]]  # fmt: skip
+    if not gone:
+        return None
+    more = f" and {len(gone) - 3} more" if len(gone) > 3 else ""
+    return "file emptied", "; ".join(f"{p}: {n:,} -> 0 rows" for p, n in gone[:3]) + more
 
 
 def may_blank(source_id: str, column: fill.Lost, config_dir: Path | None = None) -> bool:
@@ -244,21 +345,31 @@ def due(
 ) -> list[str]:
     """Sources whose refresh is due, never-refreshed first, then oldest refresh first.
     A rebuild/listing source that has not finished its first load is left to `lake run`;
-    a polled feed is due from the start (its first poll is its first load). A source whose last
+    a polled feed is due from the start (its first poll is its first load), unless the hosted
+    loader is loading it (lake.hosted_sources): two loaders of one source at once each find the
+    other's parts in storage, and the push is refused. A source whose last
     try was refused waits until retry_at and is ordered by that try, so one that can never
     finish does not take a place in every run."""
+    from equity.lake import hosted_sources
+
+    hosted = hosted_sources()
     found: list[tuple[datetime, str]] = []
     floor = datetime.min.replace(tzinfo=UTC)
     for sid in source_ids if source_ids is not None else registered():
         rule = rule_for(sid, rule_list)
         if rule is None:
             continue
+        if rule.mode == "append" and sid in hosted and not (lake / sid / "_counts.json").exists():
+            continue
         src = lake / sid
         built = (src / "_counts.json").exists()
-        if rule.mode != "append" and not built:
+        if rule.mode == extend.MODE and (src / STOPPED).exists():
+            continue  # its site refused the loader: not asked again until the owner says so
+        if rule.mode != "append" and not built and not _is_extending(rule, src):
             continue
         last = last_refresh(src)
-        if last is None or now - last >= rule.every or (rule.mode == "append" and not built):
+        every = min(rule.every, CATCH_UP) if _days_left(src) else rule.every
+        if last is None or now - last >= every or (rule.mode == "append" and not built):
             if rule.mode != "append" and (rec := failed_try(src)) is not None:
                 if now < retry_at(rec, rule):
                     continue
@@ -267,14 +378,30 @@ def due(
     return [sid for _, sid in sorted(found)]
 
 
+def _days_left(src: Path) -> bool:
+    """Whether the last run added some new days and did not come to others. A day it asked for in
+    vain, or that the index had not come to, is asked for with the next week's, not every day."""
+    rec = json.loads((src / REFRESHED).read_text()) if (src / REFRESHED).exists() else {}
+    wait = [*(rec.get("tried") or []), *(rec.get("early") or [])]
+    return rec.get("mode") == extend.MODE and any(p not in wait for p in rec.get("left") or [])
+
+
+def _is_extending(rule: Rule, src: Path) -> bool:
+    return rule.mode == extend.MODE and extend.is_extending(src) is not None
+
+
 def lanes(lake: Path, source_ids: list[str]) -> tuple[list[str], list[str]]:
     """The sources to build, as (first, retry): those whose last try did not finish go in the
     second lane. `lake run` orders by source kind, not by how a source behaves, and builds a
     few at a time, so four lists that never finish once held every slot for the whole run
     (2026-12-26 and 27: 2, 1 and 0 of about 300 sources refreshed). The workflow builds the
-    first lane, then gives what time is left to the second."""
+    first lane, then gives what time is left to the second. A court feed is always in the first:
+    in the second it could wait for a list that takes all the time there is."""
+    from equity.lake import is_court_feed
+
     tries = {s: failed_try(lake / s) or {} for s in source_ids}
-    slow = {s for s, rec in tries.items() if rec.get("reason") == "build not finished"}
+    slow = {s for s, rec in tries.items() if not is_court_feed(s)
+            and (rec.get("reason") == "build not finished" or _days_left(lake / s))}  # fmt: skip
     return [s for s in source_ids if s not in slow], [s for s in source_ids if s in slow]
 
 
@@ -309,7 +436,8 @@ def start(source_id: str, lake: Path, now: datetime, rule: Rule, tail: Tail | No
         counts = json.loads((src / "_counts.json").read_text())
         write_whole(src / BEFORE, json.dumps({
             "at": last.isoformat() if last else None, "counts": counts,
-            "filled": last_fill(src, counts, tail) if rule.mode != "append" else None,
+            "filled": last_fill(src, counts, tail) if rule.mode not in ONLY_ADD else None,
+            "files": file_rows(src) if rule.mode not in ONLY_ADD else {},
         }, sort_keys=True))  # fmt: skip
     if rule.mode == "append":
         if not plan_path.exists():
@@ -328,9 +456,27 @@ def start(source_id: str, lake: Path, now: datetime, rule: Rule, tail: Tail | No
         (src / "_counts.json").unlink()
         return f"poll {len(plan) - 1} added"
     if not built:
-        return "not built yet"
+        return "new days pending" if _is_extending(rule, src) else "not built yet"
     from equity.adapters.registry import by_source_id
     from equity.ingest import partitions
+
+    if rule.mode == extend.MODE:
+        if (src / STOPPED).exists():
+            raise RuntimeError(
+                "its site refused the loader; not asked again until the owner says so"
+            )
+        if (src / UNACCEPTED).exists() and extend.is_extending(src) is None:
+            raise RuntimeError("a rebuild made here was never accepted: finish it, or start afresh")
+        base = json.loads((src / BASE).read_text()) if (src / BASE).exists() else {}
+        kept = json.loads((src / REFRESHED).read_text()) if (src / REFRESHED).exists() else {}
+        if kept.get("mode", extend.MODE) != extend.MODE and kept["at"] != base.get("refreshed"):
+            raise RuntimeError("a rebuild made here is not stored yet: push it first")
+        adapter = by_source_id(source_id)()
+        for kind in ("single_store", "append_polls", "rolling_plan"):
+            if getattr(adapter, kind, False):
+                raise RuntimeError(f"cannot be kept up to date by adding days: {kind}")
+        return extend.start(source_id, lake, list(partitions(adapter)), now, rule.max_new,
+                            rule.reread_days)  # fmt: skip
 
     old = json.loads(plan_path.read_text()) if plan_path.exists() else []
     fresh = list(partitions(by_source_id(source_id)()))
@@ -383,6 +529,23 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
     if (src / START_FAILED).exists():
         record_failure(src, now, "not started", (src / START_FAILED).read_text().strip())
         return None
+    reread: dict[str, Any] | None = None
+    settled: extend.Settled | None = None
+    if (
+        rule.mode == extend.MODE
+        and (settled := extend.settle(src, extend.today_in(source_id, now))) is not None
+    ):
+        if settled.refused is not None:
+            if settled.began:  # else it had no turn, and has the first one in the next run
+                record_failure(src, now, *settled.refused, settled.tried, settled.room)
+            (src / BEFORE).unlink(missing_ok=True)  # the source is as it was: nothing to compare
+            return None
+        reread = extend.compare(src, extend.reread_folder(lake, source_id),
+                                now.astimezone(UTC).strftime("%Y-%m-%dT%H%M%SZ"))  # fmt: skip
+    idle = extend.nothing_new(lake, source_id)
+    if (rule.mode == extend.MODE and settled is None and counts_path.exists()
+            and not (src / UNACCEPTED).exists() and not idle.exists()):  # fmt: skip
+        return None  # `finish` run a second time: what it found the first time stands
     if not counts_path.exists():
         if (src / UNACCEPTED).exists():
             done = len(list((src / "_parts").glob("*.json")))
@@ -391,7 +554,7 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
         return None
     counts = json.loads(counts_path.read_text())
     filled: fill.Profile | None = None
-    if rule.mode != "append" and (src / UNACCEPTED).exists():
+    if rule.mode not in ONLY_ADD and (src / UNACCEPTED).exists():
         try:
             filled = fill.of_build(src, counts)
         except fill.DamagedBuild as exc:
@@ -401,11 +564,16 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
         old_build = json.loads((src / BEFORE).read_text())
         before = old_build["counts"]
         no = refusal(source_id, rule, before, counts)
+        if no is None:
+            no = emptied(source_id, rule, old_build.get("files") or {}, file_rows(src))
         if no is None and filled is not None:
             no = blanked(source_id, old_build, filled)
         if no is not None:
             rec = record_failure(src, now, *no)
-            believed = (rule.mode == "listing" and no[0] == "empty" and rec["same"] >= EMPTY_TRIES
+            # An emptied file is believed only when a dated copy already holds what it said.
+            copied = any((src / SNAPSHOTS).glob("*/*.parquet"))
+            believed = (rule.mode == "listing" and rec["same"] >= EMPTY_TRIES
+                        and (no[0] == "empty" or (no[0] == "file emptied" and copied))
                         and now - datetime.fromisoformat(rec["since"]) >= EMPTY_FOR)  # fmt: skip
             if not believed:
                 return None
@@ -418,6 +586,17 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
         "parts": len(list((src / "_parts").glob("*.json"))), "counts": counts}  # fmt: skip
     if filled is not None:
         record["filled"] = filled
+    if reread is not None:
+        record["reread"] = {t: {k: n for k, n in found.items() if k != "gone_keys"}
+                            for t, found in reread["tables"].items()}  # fmt: skip
+        if reread["not_read"]:
+            record["reread"]["not_read"] = reread["not_read"]
+    if settled is not None and settled.left:
+        record["left"] = settled.left  # source_dates: read only up to the day before these
+        if settled.tried:
+            record["tried"] = settled.tried
+        if settled.early:
+            record["early"] = settled.early
     if (src / BEFORE).exists():
         was = json.loads((src / BEFORE).read_text())
         record["previous"] = {"at": was.get("at"), "counts": was["counts"]}
@@ -444,6 +623,7 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
     (src / REFRESHED).write_text(json.dumps(record, indent=1, sort_keys=True))
     for name in (BEFORE, FAILED, UNACCEPTED):
         (src / name).unlink(missing_ok=True)
+    idle.unlink(missing_ok=True)
     return record
 
 
@@ -483,6 +663,8 @@ def carry(
         record["previous"] = {"at": old.get("at"), "counts": old.get("counts", {})}
         if old.get("filled") and old.get("counts") == record["counts"]:
             record["filled"] = old["filled"]
+        # What was not read then, and is not now.
+        record |= {k: old[k] for k in ("left", "tried", "early") if old.get(k)}
     snaps.mkdir(parents=True, exist_ok=True)
     (snaps / f"{day}.json").write_text(json.dumps(record, indent=1, sort_keys=True))
     (src / REFRESHED).write_text(json.dumps(record, indent=1, sort_keys=True))
@@ -643,15 +825,30 @@ def pull(store: Store, lake: Path, source_ids: list[str]) -> None:
     poll_index.pull_polls(store, lake, ready)
 
 
+def pull_tails(store: Store, lake: Path, source_ids: list[str], rule_list: list[Rule]) -> None:
+    """Download the newest finished parts of each source that new days are added to."""
+    for sid in source_ids:
+        rule = rule_for(sid, rule_list)
+        if rule is None or rule.mode != extend.MODE:
+            continue
+        try:
+            print(f"{sid}: {extend.pull_tail(store, lake, sid, rule.reread_days)} files")
+        except Exception as exc:  # its new days can still be read; its old ones are not compared
+            print(f"::warning::{sid}: its newest parts were not pulled: {exc}")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="equity.refresh")
     ap.add_argument("--lake", type=Path, default=LAKE)
     ap.add_argument("--now", type=datetime.fromisoformat, default=None,
                     help="ISO time to act as now (default: the current UTC time)")  # fmt: skip
+    ap.add_argument("--trial", action="store_true",
+                    help="use the `extend` rules though they are switched off")  # fmt: skip
     sub = ap.add_subparsers(dest="cmd", required=True)
     d = sub.add_parser("due")
     d.add_argument("--limit", type=int, default=0, help="at most this many (0: all)")
-    d.add_argument("--mode", choices=MODES, help="only sources refreshed in this mode")
+    d.add_argument("--mode", choices=MODES, help="only sources refreshed in this mode; with "
+                   "rebuild also those that new days are added to, beyond the limit")  # fmt: skip
     for name in ("pull", "start", "finish"):
         sub.add_parser(name).add_argument("source_ids", nargs="+")
     g = sub.add_parser("gate", help="print the due sources that changed; carry the others")
@@ -665,12 +862,17 @@ def main(argv: list[str] | None = None) -> int:
     now = args.now or datetime.now(UTC)
     if now.tzinfo is None:
         now = now.replace(tzinfo=UTC)
-    rule_list = rules()
+    rule_list = rules(trial=True) if args.trial else rules()
     if args.cmd == "due":
-        ids = due(args.lake, now, rule_list)
+        skip = held() | paused().keys()
+        ids = [s for s in due(args.lake, now, rule_list) if s not in skip]
+        added = [s for s in ids if (r := rule_for(s, rule_list)) and r.mode == extend.MODE]
         if args.mode:
             ids = [s for s in ids if (r := rule_for(s, rule_list)) and r.mode == args.mode]
-        print(" ".join(ids[: args.limit] if args.limit else ids))
+        ids = ids[: args.limit] if args.limit else ids
+        if args.mode == "rebuild":  # the workflow's weekly lists; these have places of their own
+            ids += added[: places()]
+        print(" ".join(ids))
         return 0
     if args.cmd == "gate":
         build = gate(args.source_ids, args.lake, now, rule_list, metadata_fetch(),
@@ -685,14 +887,20 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(listings(args.lake, rule_list, args.out), indent=1, sort_keys=True))
         return 0
     if args.cmd == "pull":
-        pull(Store(base_url=os.environ.get("SUPABASE_STORAGE_URL", DEFAULT_URL),
-                   key=os.environ.get("SUPABASE_SECRET_KEY") or None),
-             args.lake, args.source_ids)  # fmt: skip
+        store = Store(base_url=os.environ.get("SUPABASE_STORAGE_URL", DEFAULT_URL),
+                      key=os.environ.get("SUPABASE_SECRET_KEY") or None)  # fmt: skip
+        extended = {s for s in args.source_ids
+                    if (r := rule_for(s, rule_list)) and r.mode == extend.MODE}  # fmt: skip
+        pull(store, args.lake, [s for s in args.source_ids if s not in extended])
+        pull_tails(store, args.lake, sorted(extended), rule_list)
         return 0
     refreshed = 0
     tail = StoredTail(Store(base_url=os.environ.get("SUPABASE_STORAGE_URL", DEFAULT_URL),
                             key=os.environ.get("SUPABASE_SECRET_KEY") or None))  # fmt: skip
     for sid in args.source_ids:
+        if sid in paused():  # a start would clear its finished parts for a build that is refused
+            print(f"{sid}: paused, left as it is")
+            continue
         rule = rule_for(sid, rule_list)
         if rule is None:
             print(f"{sid}: no refresh rule", file=sys.stderr)
@@ -703,6 +911,8 @@ def main(argv: list[str] | None = None) -> int:
                 if failed.exists():
                     print(f"{sid}: skipped, its stored parts could not be pulled")
                     continue
+                if rule.mode == extend.MODE:  # the days it reads again are compared with these
+                    pull_tails(tail.store, args.lake, [sid], rule_list)
                 print(f"{sid}: {start(sid, args.lake, now, rule, tail)}")
             else:
                 rec = finish(sid, args.lake, now, rule)

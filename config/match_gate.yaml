@@ -1,0 +1,9 @@
+# The check before a weekly match run is uploaded (equity.matching.run_gate).
+#
+# A run is held when a source it needs is not in storage or its load never finished. To let runs
+# be published without one, list it here with the reason: only the project owner adds a line.
+# A run is still held if a match it had before is lost because of the gap.
+#
+# known_gaps:
+#   - zz.example.parcels  # why
+known_gaps: []

@@ -1,0 +1,89 @@
+# A building permit or rental registration (an instrument with a permit_status or work_class
+# fact) that names a debtor as owner, on a parcel whose owners of record do not include that name
+# in any form. was_owner_of_record says an earlier owner row had the name, so the permit may
+# simply be older than a sale. Contractors and applicants (role other) are left out by default. A
+# lead to read against the cited records, never proof that anyone owes.
+name: debtor_on_permit_for_others_land
+description: Debtors named as owner on a permit for land titled to someone else
+over: index
+requires: [instruments, instrument_parties, instrument_refs, names, sources,
+           restricted_sources, judgment_ids, judgment_obligors, instrument_parcels,
+           instrument_facts, owners, owner_history]
+params:
+  state: null
+  debt_types: [JUDGMENT_LIEN, ABSTRACT_OF_JUDGMENT, EXECUTION, TAX_LIEN_STATE, TAX_LIEN_FEDERAL,
+               MECHANICS_LIEN, STATUTORY_LIEN]
+  roles: [owner]
+sql: |
+  WITH st AS (
+      SELECT source_id FROM sources
+      WHERE state = $state AND source_id NOT IN (SELECT source_id FROM restricted_sources)
+  ), debt AS (
+      SELECT i.source_id || ':' || i.instrument_uid AS debt_ref, 'recorded' AS debt_basis,
+             i.recorded_on AS debt_on, ip.source_id, ip.party_id
+      FROM instruments i JOIN instrument_parties ip
+        ON ip.source_id = i.source_id AND ip.instrument_uid = i.instrument_uid
+      WHERE i.source_id IN (SELECT source_id FROM st) AND ip.role = 'debtor'
+        AND list_contains($debt_types, i.doc_type)
+        AND coalesce(i.doc_type_raw, '') NOT LIKE '%(satisfied)'
+        AND NOT EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = i.source_id
+                        AND r.to_uid = i.instrument_uid
+                        AND r.ref_type IN ('releases', 'satisfies_judgment'))
+      UNION ALL
+      SELECT j.source_id || ':' || j.judgment_uid, 'court', j.entered_on, o.source_id, o.party_id
+      FROM judgment_ids j JOIN judgment_obligors o
+        ON o.source_id = j.source_id AND o.judgment_uid = j.judgment_uid
+      WHERE j.source_id IN (SELECT source_id FROM st)
+  ), debtor AS (
+      SELECT DISTINCT d.debt_ref, d.debt_basis, d.debt_on,
+             d.source_id || ':' || d.party_id AS debtor_ref, n.raw_name AS debtor_name,
+             n.address_id,
+             CASE WHEN coalesce(n.name_flag, '') IN ('placeholder', 'withheld', 'government') THEN NULL
+                WHEN n.party_kind = 'org' AND org_key(n.raw_name) <> ''
+                THEN 'org:' || org_key(n.raw_name)
+                WHEN n.party_kind IS DISTINCT FROM 'org' AND n.name_flag IS NULL
+                     AND len(string_split(n.name_key, ' ')) >= 2
+                THEN 'person:' || n.name_key END AS mkey
+      FROM debt d JOIN names n ON n.source_id = d.source_id AND n.party_id = d.party_id
+  ), permit AS (
+      SELECT DISTINCT source_id, instrument_uid FROM instrument_facts
+      WHERE source_id IN (SELECT source_id FROM st) AND fact IN ('permit_status', 'work_class')
+  ), named AS (
+      SELECT DISTINCT i.source_id || ':' || i.instrument_uid AS permit_ref, i.recorded_on AS permit_on,
+             x.parcel_uid, ip.source_id || ':' || ip.party_id AS named_ref,
+             CASE WHEN coalesce(n.name_flag, '') IN ('placeholder', 'withheld', 'government') THEN NULL
+                  WHEN n.party_kind = 'org' AND org_key(n.raw_name) <> ''
+                  THEN 'org:' || org_key(n.raw_name)
+                  WHEN n.party_kind IS DISTINCT FROM 'org' AND n.name_flag IS NULL
+                       AND len(string_split(n.name_key, ' ')) >= 2
+                  THEN 'person:' || n.name_key END AS mkey
+      FROM permit p JOIN instruments i ON i.source_id = p.source_id AND i.instrument_uid = p.instrument_uid
+      JOIN instrument_parties ip ON ip.source_id = i.source_id AND ip.instrument_uid = i.instrument_uid
+      JOIN names n ON n.source_id = ip.source_id AND n.party_id = ip.party_id
+      JOIN instrument_parcels x ON x.source_id = i.source_id AND x.instrument_uid = i.instrument_uid
+      WHERE list_contains($roles, ip.role) AND x.parcel_uid IS NOT NULL
+  ), hit AS (
+      SELECT DISTINCT n.*, d.debt_ref, d.debt_basis, d.debt_on, d.debtor_ref, d.debtor_name
+      FROM named n JOIN debtor d ON d.mkey = n.mkey
+  ), title AS (
+      SELECT o.parcel_uid, o.source_id || ':' || o.party_id AS owner_ref, m.raw_name, m.name_key
+      FROM owners o JOIN names m ON m.source_id = o.source_id AND m.party_id = o.party_id
+      WHERE o.parcel_uid IN (SELECT parcel_uid FROM hit) AND m.name_flag IS NULL
+  ), titled AS (
+      SELECT parcel_uid, list(DISTINCT owner_ref ORDER BY owner_ref) AS owner_refs,
+             list(DISTINCT raw_name ORDER BY raw_name) AS owner_names
+      FROM title GROUP BY parcel_uid
+  )
+  SELECT h.permit_ref, h.permit_on, h.parcel_uid, h.named_ref, h.debt_ref, h.debt_basis, h.debt_on,
+         h.debtor_ref, h.debtor_name, t.owner_refs, t.owner_names,
+         EXISTS (SELECT 1 FROM owner_history o JOIN names m
+                   ON m.source_id = o.source_id AND m.party_id = o.party_id
+                 WHERE o.parcel_uid = h.parcel_uid
+                   AND m.name_key = split_part(h.mkey, ':', 2)) AS was_owner_of_record,
+         'name_match_lead' AS match_label
+  FROM hit h JOIN titled t USING (parcel_uid)
+  WHERE NOT EXISTS (SELECT 1 FROM title x WHERE x.parcel_uid = h.parcel_uid
+                    AND ((list_has_all(string_split(x.name_key, ' '), string_split(split_part(h.mkey, ':', 2), ' ')) OR list_has_all(string_split(split_part(h.mkey, ':', 2), ' '), string_split(x.name_key, ' ')))
+                         OR 'org:' || org_key(x.raw_name) = h.mkey))
+  ORDER BY h.permit_on DESC NULLS LAST, h.permit_ref, h.parcel_uid, h.debt_ref, h.named_ref,
+           h.debtor_ref

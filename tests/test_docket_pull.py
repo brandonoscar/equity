@@ -58,6 +58,13 @@ def test_kinds_first_match_wins() -> None:
     assert dp.kind_of(["PARTIAL SATISFACTION of Judgment"], cfg) == "partial_satisfaction"
     ask = "MOTION for Entry of Satisfaction of Judgment by Defendant"
     assert dp.kind_of([ask], cfg) == "satisfaction_motion"
+    draft = "Proposed Satisfaction of Judgment by TESTOWNER LLC"
+    assert dp.kind_of([draft], cfg) == "satisfaction_motion"
+    # A judgment's own interest clause is not a payoff.
+    for until in ("until the judgment is satisfied", "until judgment is fully satisfied",
+                  "until said judgment is satisfied"):  # fmt: skip
+        text = f"JUDGMENT BY DEFAULT against TESTOWNER LLC, with interest {until}"
+        assert dp.kind_of([text], cfg) == "judgment", until
     assert dp.kind_of(["Motion for post-judgment discovery"], cfg) == "post_judgment_discovery"
     assert dp.kind_of(["WRIT of Garnishment issued"], cfg) == "execution"
     assert dp.kind_of(["Notice of Assignment of Judgment"], cfg) == "assignment"

@@ -1,0 +1,33 @@
+# Stored owner lists no run read before (docs/owner_lists.md): owners, share with a mailing
+# address, and the date the source was last read.
+# TX-COUNTIES reads county rolls, not tx.statewide.parcels, so these do not repeat an owner it reads.
+# The other TX runs read tx.statewide.parcels, which already holds these counties' owners with
+# mailing addresses (Bexar: 100%), so they are not added there.
+sources:
+  - tx.bexar.parcels  # 723,652 owners, mailing 100%, read 2026-12-24
+  - tx.bell.cad_roll  # 167,011 owners, mailing 54%, read 2026-12-23
+  - tx.nueces.cad_roll  # 157,453 owners, mailing 100%, read 2026-12-15
+  - tx.kaufman.cad_roll  # 99,840 owners, mailing 100%, read 2026-12-23
+  - tx.brazos.cad_roll  # 81,301 owners, mailing 100%, read 2026-12-23
+  - tx.gregg.cad_roll  # 63,720 owners, mailing 100%, read 2026-12-23
+  - tx.waller.cad_roll  # 49,106 owners, mailing 100%, read 2026-12-23
+  - tx.hardin.cad_roll  # 47,435 owners, mailing 100%, read 2026-12-23
+  - tx.san_patricio.cad_roll  # 41,580 owners, mailing 100%, read 2026-12-23
+  - tx.walker.cad_roll  # 40,619 owners, mailing 100%, read 2026-12-23
+  - tx.hill.cad_roll  # 39,280 owners, mailing 100%, read 2026-12-23
+  - tx.upshur.cad_roll  # 32,950 owners, mailing 100%, read 2026-12-23
+  - tx.wilson.cad_roll  # 32,813 owners, mailing 100%, read 2026-12-23
+  - tx.gillespie.cad_roll  # 32,589 owners, mailing 100%, read 2026-12-23
+  - tx.trinity.cad_roll  # 26,454 owners, mailing 100%, read 2026-12-23
+  - tx.aransas.cad_roll  # 26,406 owners, mailing 100%, read 2026-12-23
+  - tx.washington.cad_roll  # 23,515 owners, mailing 100%, read 2026-12-23
+  - tx.howard.cad_roll  # 22,405 owners, mailing 99%, read 2026-12-23
+  - tx.shelby.cad_roll  # 21,109 owners, mailing 96%, read 2026-12-23
+  - tx.lavaca.cad_roll  # 20,779 owners, mailing 100%, read 2026-12-23
+  - tx.titus.cad_roll  # 20,630 owners, mailing 100%, read 2026-12-23
+  - tx.newton.cad_roll  # 16,506 owners, mailing 99%, read 2026-12-23
+  - tx.dimmit.cad_roll  # 10,828 owners, mailing 99%, read 2026-12-23
+  - tx.kimble.cad_roll  # 9,738 owners, mailing 100%, read 2026-12-23
+  - tx.mason.cad_roll  # 9,622 owners, mailing 100%, read 2026-12-23
+  - tx.yoakum.cad_roll  # 6,992 owners, mailing 100%, read 2026-12-23
+  - tx.shackelford.cad_roll  # 5,964 owners, mailing 100%, read 2026-12-23

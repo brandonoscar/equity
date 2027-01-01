@@ -116,7 +116,7 @@ codes:
   "PURCHASERS ASSIGNMENT CONT & DEED": {name: "PURCHASERS ASSIGNMENT CONT & DEED", doc_type: OTHER, grantors: other, grantees: other}
   "QUIT CLAIM DEED": {name: "QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "REAL ESTATE CONTRACT": {name: "REAL ESTATE CONTRACT", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
-  "RECONVEYANCE": {name: "RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "RECONVEYANCE": {name: "RECONVEYANCE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "REINSTATEMENT": {name: "REINSTATEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE OF CODE VIOLATION": {name: "RELEASE OF CODE VIOLATION", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE OF FEDERAL TAX LIEN": {name: "RELEASE OF FEDERAL TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
@@ -127,7 +127,7 @@ codes:
   "REQ EXEMPT PUBLIC DISCLOSURE": {name: "REQ EXEMPT PUBLIC DISCLOSURE", doc_type: OTHER, grantors: other, grantees: other}
   "REQ FOR ACCESS OF EXEMPTION OF DISCHARGE": {name: "REQ FOR ACCESS OF EXEMPTION OF DISCHARGE", doc_type: OTHER, grantors: other, grantees: other}
   "RESCISSION": {name: "RESCISSION", doc_type: OTHER, grantors: other, grantees: other}
-  "RESIGN & APPT & RECONVEYANCE": {name: "RESIGN & APPT & RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "RESIGN & APPT & RECONVEYANCE": {name: "RESIGN & APPT & RECONVEYANCE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RESIGNATION": {name: "RESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
   "RESOLUTION": {name: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
   "RESTRICTIVE COVENANT MODIFICATION": {name: "RESTRICTIVE COVENANT MODIFICATION", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}

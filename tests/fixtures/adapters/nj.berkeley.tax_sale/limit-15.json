@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "block": "3",
+   "list_date": "2026-12-14",
+   "lot": "2",
+   "owner": "TESTOWNER 1316E1",
+   "qualifier": "",
+   "total": "102.63"
+  },
+  {
+   "block": "4.06",
+   "list_date": "2026-12-14",
+   "lot": "13",
+   "owner": "TESTOWNER 93AF8F",
+   "qualifier": "",
+   "total": "612.30"
+  },
+  {
+   "block": "4.07",
+   "list_date": "2026-12-14",
+   "lot": "8",
+   "owner": "TESTOWNER 0645A5",
+   "qualifier": "",
+   "total": "428.23"
+  },
+  {
+   "block": "4.08",
+   "list_date": "2026-12-14",
+   "lot": "11",
+   "owner": "TESTOWNER 74D097",
+   "qualifier": "",
+   "total": "334.73"
+  },
+  {
+   "block": "4.14",
+   "list_date": "2026-12-14",
+   "lot": "4",
+   "owner": "TESTOWNER EFE8D1",
+   "qualifier": "",
+   "total": "697.97"
+  },
+  {
+   "block": "4.14",
+   "list_date": "2026-12-14",
+   "lot": "10",
+   "owner": "TESTOWNER FF2959",
+   "qualifier": "",
+   "total": "1,045.25"
+  },
+  {
+   "block": "4.15",
+   "list_date": "2026-12-14",
+   "lot": "3",
+   "owner": "TESTOWNER D3B269",
+   "qualifier": "",
+   "total": "3,924.44"
+  },
+  {
+   "block": "4.21",
+   "list_date": "2026-12-14",
+   "lot": "3",
+   "owner": "TESTOWNER EE4AF7",
+   "qualifier": "",
+   "total": "430.75"
+  },
+  {
+   "block": "4.24",
+   "list_date": "2026-12-14",
+   "lot": "19",
+   "owner": "TESTOWNER B92920",
+   "qualifier": "",
+   "total": "936.73"
+  },
+  {
+   "block": "4.25",
+   "list_date": "2026-12-14",
+   "lot": "8",
+   "owner": "TESTOWNER C32DFE LLC",
+   "qualifier": "",
+   "total": "1,200.06"
+  },
+  {
+   "block": "4.28",
+   "list_date": "2026-12-14",
+   "lot": "3",
+   "owner": "TESTOWNER 9006AB",
+   "qualifier": "",
+   "total": "1,136.62"
+  },
+  {
+   "block": "4.40",
+   "list_date": "2026-12-14",
+   "lot": "2",
+   "owner": "TESTOWNER E3ED32",
+   "qualifier": "",
+   "total": "429.41"
+  },
+  {
+   "block": "4.45",
+   "list_date": "2026-12-14",
+   "lot": "2",
+   "owner": "TESTOWNER 4780BE",
+   "qualifier": "",
+   "total": "429.72"
+  },
+  {
+   "block": "4.49",
+   "list_date": "2026-12-14",
+   "lot": "9",
+   "owner": "TESTOWNER EF2ABD",
+   "qualifier": "",
+   "total": "877.92"
+  },
+  {
+   "block": "4.50",
+   "list_date": "2026-12-14",
+   "lot": "9",
+   "owner": "TESTOWNER FE172E",
+   "qualifier": "",
+   "total": "833.57"
+  }
+ ],
+ "url": "https://twp.berkeley.nj.us/DocumentCenter/View/1671/Updated-Tax-Sale-List-as-of-12-11-2026"
+}

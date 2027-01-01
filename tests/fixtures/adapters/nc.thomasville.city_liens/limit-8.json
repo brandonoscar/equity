@@ -1,0 +1,86 @@
+{
+ "layer": "https://services9.arcgis.com/DzTAcI2UW96gNQCk/arcgis/rest/services/Liens_Geocoded/FeatureServer/0",
+ "rows": [
+  {
+   "FID": 1,
+   "original_": "$126.00",
+   "original_C": "TESTOWNER 581E17 INC",
+   "original_D": "12/10/2012",
+   "original_P": "TESTOWNER 53AA6F",
+   "original_R": "LC- Mowing, trimming, trash removal",
+   "original_S": "TESTOWNER C96741",
+   "original_T": "LN"
+  },
+  {
+   "FID": 2,
+   "original_": "$191.00",
+   "original_C": "TESTOWNER CD8E58",
+   "original_D": "3/4/2016",
+   "original_P": "TESTOWNER C4C9ED",
+   "original_R": "LC- cut grass, clean up trash",
+   "original_S": "TESTOWNER 33E63B",
+   "original_T": "LN"
+  },
+  {
+   "FID": 3,
+   "original_": "$440.00",
+   "original_C": "TESTOWNER 8BCED9",
+   "original_D": "3/4/2005",
+   "original_P": "TESTOWNER 59CA54",
+   "original_R": "LC- mowing, trimming, trash removal",
+   "original_S": "TESTOWNER DDFF45",
+   "original_T": "LN"
+  },
+  {
+   "FID": 4,
+   "original_": "$649.00",
+   "original_C": "TESTOWNER 01E5F0",
+   "original_D": "12/2/2019",
+   "original_P": "TESTOWNER 847800",
+   "original_R": "Lot Cleaning",
+   "original_S": "TESTOWNER 4215D0",
+   "original_T": "LN"
+  },
+  {
+   "FID": 6,
+   "original_": "$201.00",
+   "original_C": "TESTOWNER CAC263",
+   "original_D": "12/11/2017",
+   "original_P": "TESTOWNER 12F41E",
+   "original_R": "LC- mow, weedeat, blow",
+   "original_S": "TESTOWNER DFDC58",
+   "original_T": "LN"
+  },
+  {
+   "FID": 7,
+   "original_": "$176.00",
+   "original_C": "TESTOWNER 75D6B1",
+   "original_D": "8/15/2017",
+   "original_P": "TESTOWNER 59C5A1",
+   "original_R": "LC-trash removal, double mow, trim",
+   "original_S": "TESTOWNER 7A5D18",
+   "original_T": "LN"
+  },
+  {
+   "FID": 8,
+   "original_": "$8,195.32",
+   "original_C": "TESTOWNER D1F0A2",
+   "original_D": "9/21/2009",
+   "original_P": "TESTOWNER 3FC288",
+   "original_R": "Demolition",
+   "original_S": "TESTOWNER 83FB21",
+   "original_T": "LN"
+  },
+  {
+   "FID": 9,
+   "original_": "$1,666.00",
+   "original_C": "TESTOWNER 7F31C1",
+   "original_D": "1/24/2025",
+   "original_P": "TESTOWNER 5046BB",
+   "original_R": "LC-",
+   "original_S": "TESTOWNER 06DC75",
+   "original_T": "LN"
+  }
+ ],
+ "where": "(original_T = 'LN')"
+}

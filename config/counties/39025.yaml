@@ -15,7 +15,7 @@ fields:
   # OWN2 continues OWN1 on all sampled rows ('BOARD OF EDUCATION OF THE' + 'LOVELAND CITY
   # SCHOOL DISTRICT', 'YELLANKI PURUSHOTHAM REDDY &' + 'VULUPALA SINDHU ET AL'), so they are joined.
   owner1: {join: [OWN1, OWN2]}
-  mail_line1: MADDR1     # '1768 HAPPY VALLEY DR'
+  mail_line1: MADDR1     # '100 TEST DR'
   mail_line2: MADDR2
   mail_city_state_zip: MADDR3   # 'FAIRFIELD OH 45014'
   situs_line1: [ADRNO, ADRADD, ADRDIR, ADRSTR, ADRSUF]   # 1762 / CLOUGH / PI; no site city or ZIP

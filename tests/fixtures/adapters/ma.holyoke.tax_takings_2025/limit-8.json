@@ -1,0 +1,93 @@
+{
+ "rows": [
+  {
+   "amount_due": "3,302.05",
+   "deed_book": "24590",
+   "deed_page": "76",
+   "location": "TESTOWNER DF5A74",
+   "owner": "TESTOWNER 413B29 LLC",
+   "parcel_number": "0028-3-000007",
+   "section": "LIST OF PARCELS TO BE TAKEN",
+   "subsequent_owner": "",
+   "tax_years": "FY-2024 & FY-2025"
+  },
+  {
+   "amount_due": "8,258.65",
+   "deed_book": "25102",
+   "deed_page": "529",
+   "location": "TESTOWNER 903F8F",
+   "owner": "TESTOWNER DE05C6",
+   "parcel_number": "0012-1000005",
+   "section": "LIST OF PARCELS TO BE TAKEN",
+   "subsequent_owner": "TESTOWNER 5BFEAE",
+   "tax_years": "FY-2024 & FY-2025"
+  },
+  {
+   "amount_due": "3,696.64",
+   "deed_book": "22738",
+   "deed_page": "235",
+   "location": "TESTOWNER 3E3CFF",
+   "owner": "TESTOWNER 940891 LLC",
+   "parcel_number": "0009-9000006",
+   "section": "LIST OF PARCELS TO BE TAKEN",
+   "subsequent_owner": "",
+   "tax_years": "FY-2025"
+  },
+  {
+   "amount_due": "952.05",
+   "deed_book": "22738",
+   "deed_page": "235",
+   "location": "TESTOWNER 06BD41",
+   "owner": "TESTOWNER 940891 LLC",
+   "parcel_number": "0009-9000009",
+   "section": "LIST OF PARCELS TO BE TAKEN",
+   "subsequent_owner": "",
+   "tax_years": "FY-2025"
+  },
+  {
+   "amount_due": "4,696.68",
+   "deed_book": "23869",
+   "deed_page": "116",
+   "location": "TESTOWNER F0A1CC",
+   "owner": "TESTOWNER B0B07B LLC",
+   "parcel_number": "0009-9000008",
+   "section": "LIST OF PARCELS TO BE TAKEN",
+   "subsequent_owner": "",
+   "tax_years": "FY-2025"
+  },
+  {
+   "amount_due": "27,094.76",
+   "deed_book": "25795",
+   "deed_page": "515",
+   "location": "TESTOWNER EE6A9B",
+   "owner": "TESTOWNER 852E23",
+   "parcel_number": "0010-9000002",
+   "section": "LIST OF PARCELS TO BE TAKEN",
+   "subsequent_owner": "TESTOWNER B14B45 LLC",
+   "tax_years": "FY-2025"
+  },
+  {
+   "amount_due": "2,659.86",
+   "deed_book": "10533",
+   "deed_page": "140",
+   "location": "TESTOWNER 4B0686",
+   "owner": "TESTOWNER A30428",
+   "parcel_number": "000080000071",
+   "section": "LIST OF PARCELS TO BE TAKEN",
+   "subsequent_owner": "",
+   "tax_years": "FY-2025"
+  },
+  {
+   "amount_due": "2,260.91",
+   "deed_book": "",
+   "deed_page": "",
+   "location": "TESTOWNER CD2F09",
+   "owner": "TESTOWNER C686F0",
+   "parcel_number": "000121000016",
+   "section": "LIST OF PARCELS TO BE TAKEN",
+   "subsequent_owner": "",
+   "tax_years": "FY-2024"
+  }
+ ],
+ "url": "https://storage.googleapis.com/proudcity/holyokema/2026/06/fe591709-2025-website-publish.pdf"
+}

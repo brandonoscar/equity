@@ -26,10 +26,13 @@ What is emitted, from existing tables only:
 - address: the filer's address, and each 990-PF person's address.
 
 Partitions: one per year and zip batch, as linked from the Form 990 Series Downloads page
-(e.g. year=2026 batch=01A). A batch (70 MB to 2 GB) is streamed to data/work/ and read member
-by member, then deleted; only the kept fields are held. With `limit`, the batch is read over
-HTTP Range instead (the central directory and the first members that are 990/990-EZ/990-PF
-returns), so a fixture costs a few hundred kilobytes.
+(e.g. year=2026 batch=01A); a batch of more than 100,000 returns is cut into slices of its
+members (split_partition), all read from one download. A batch (70 MB to 2 GB) is streamed to
+data/work/ and read member by member, then deleted; only the kept fields are held.
+Six batches (2020 CT1, 2025 05A, 05B and 11B, 2026 05A and 05B on 2026-12-27) are packed with
+deflate64, which zipfile cannot read (equity.adapters.deflate64). With `limit`, the batch is
+read over HTTP Range instead (the central directory and the first members that are
+990/990-EZ/990-PF returns), so a fixture costs a few hundred kilobytes.
 
 Source: https://www.irs.gov/charities-non-profits/form-990-series-downloads (U.S. government
 data; returns of exempt organizations are public under IRC 6104; free, no login).
@@ -50,15 +53,19 @@ from pathlib import Path
 from typing import Any, ClassVar
 
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
+from equity.adapters.deflate64 import read_member
 from equity.adapters.federal.bulk_files import (
     BulkClient,
     Holder,
+    RangeFile,
     address,
     emit_business,
     jurisdiction,
     remote_zip,
     scrub_json,
     text,
+    zip_members,
+    zip_size,
 )
 from equity.adapters.rows import RecordContext, canonical_json
 
@@ -66,6 +73,8 @@ PAGE = "https://www.irs.gov/charities-non-profits/form-990-series-downloads"
 BASE = "https://apps.irs.gov/pub/epostcard/990/xml"
 BATCH = re.compile(r"/990/xml/(\d{4})/(\d{4})_TEOS_XML_([0-9A-Z]+)\.zip$", re.I)
 CHECKED_ON = "2026-11-25"
+SLICE = 100_000  # members a partition reads
+PIECE = 32 << 20  # bytes one request asks for when a download that was cut short is finished
 FORMS = {"990": "IRS990", "990EZ": "IRS990EZ", "990PF": "IRS990PF"}
 PEOPLE = {"IRS990": "Form990PartVIISectionAGrp", "IRS990EZ": "OfficerDirectorTrusteeEmplGrp",
           "IRS990PF": "OfficerDirTrstKeyEmplGrp"}  # fmt: skip
@@ -201,17 +210,19 @@ def _day(value: Any) -> date | None:
         return None
 
 
-def iter_returns(zf: zipfile.ZipFile, limit: int | None = None) -> Iterator[dict[str, Any]]:
-    """Kept returns of a batch, member by member, in the zip's order."""
+def iter_returns(
+    zf: zipfile.ZipFile, limit: int | None = None, members: slice | None = None
+) -> Iterator[dict[str, Any]]:
+    """Kept returns of a batch, member by member, in the zip's order; `members` reads a slice."""
     n = 0
-    for info in zf.infolist():
+    for info in zf.infolist() if members is None else zf.infolist()[members]:
         if info.is_dir() or not info.filename.lower().endswith(".xml"):
             continue
         if limit is not None and n >= limit:
             return
         object_id = Path(info.filename).name.removesuffix(".xml").removesuffix("_public")
         try:
-            kept = parse_return(zf.read(info), object_id)
+            kept = parse_return(read_member(zf, info), object_id)
         except ET.ParseError:
             continue
         if kept is not None:
@@ -228,6 +239,8 @@ class IRS990Officers(Adapter):
 
     def __init__(self, client: BulkClient | None = None) -> None:
         self.client = client or BulkClient(min_interval_s=1.0, timeout_s=3600.0)
+        self._folder: tempfile.TemporaryDirectory[str] | None = None
+        self._batch: tuple[str, Path, datetime] | None = None  # url, file, when fetched
 
     def source_row(self) -> Mapping[str, Any]:
         return {
@@ -261,7 +274,22 @@ class IRS990Officers(Adapter):
 
     def partitions(self) -> Iterator[dict[str, str]]:
         for year, batch in self.batches():
-            yield {"year": year, "batch": batch}
+            yield from self.split_partition({"year": year, "batch": batch})
+
+    def split_partition(self, params: Mapping[str, str]) -> list[dict[str, str]]:
+        """A batch of more than SLICE members in slices of the zip's member list, so that one
+        partition fits in memory (65,723 returns took 2.6 GB; the 2021 batch holds 589,904).
+        Their number comes from the zip's last bytes (one small request)."""
+        base = {"year": params["year"], "batch": params["batch"]}
+        url = self.batch_url(base["year"], base["batch"])
+        resp = self.client.get_suffix(url, RangeFile.TAIL)
+        # A batch that does not answer stays whole: its own part fails, and the others load.
+        count = zip_members(resp.content) if resp.status == 206 else 0
+        if count <= SLICE:
+            return [base]
+        cuts = [{**base, "from": str(at), "to": str(at + SLICE)} for at in range(0, count, SLICE)]
+        del cuts[-1]["to"]  # members added to a batch that is issued again are read
+        return cuts
 
     @staticmethod
     def batch_url(year: str, batch: str) -> str:
@@ -270,8 +298,8 @@ class IRS990Officers(Adapter):
         return f"{BASE}/{year}/{year}_TEOS_XML_{batch}.zip"
 
     def fetch(self, request: FetchRequest) -> Fetched:
-        """params: year, batch (e.g. 2026, 01A); limit (fixtures: the first `limit` returns
-        that name officers, read over HTTP Range)."""
+        """params: year, batch (e.g. 2026, 01A); from, to (a slice of a big batch's members);
+        limit (fixtures: the first `limit` returns that name officers, read over HTTP Range)."""
         p = request.params
         year, batch = p["year"], p["batch"].upper()
         url = self.batch_url(year, batch)
@@ -280,17 +308,77 @@ class IRS990Officers(Adapter):
             with remote_zip(self.client, url) as zf:
                 filings = list(iter_returns(zf, int(p["limit"])))
         else:
-            self.cache_dir.mkdir(parents=True, exist_ok=True)
-            with tempfile.TemporaryDirectory(dir=self.cache_dir) as tmp:
-                dest = Path(tmp) / Path(url).name
-                resp = self.client.download(url, dest)
-                if resp.status != 200 or not zipfile.is_zipfile(dest):
-                    raise RuntimeError(f"{url}: HTTP {resp.status} ({resp.content_type})")
-                at = resp.retrieved_at
-                with zipfile.ZipFile(dest) as zf:
-                    filings = list(iter_returns(zf))
+            members = slice(int(p.get("from", 0)), int(p["to"]) if "to" in p else None)
+            path, at = self._batch_file(url)
+            with zipfile.ZipFile(path) as zf:
+                filings = list(iter_returns(zf, members=members))
+            if "to" not in p:  # a batch read whole, or its last slice
+                self._drop_batch()
         body = {"year": year, "batch": batch, "url": url, "filings": filings}
+        if "from" in p:
+            url = f"{url}#members={p['from']}-{p.get('to', '')}"
         return Fetched(self.source_id, url, at, 200, canonical_json(body), "application/json")
+
+    def _batch_file(self, url: str) -> tuple[Path, datetime]:
+        """The batch's zip on disk and when it was fetched. It is kept while its slices are read,
+        one batch at a time."""
+        if self._batch is not None and self._batch[0] == url:
+            return self._batch[1], self._batch[2]
+        self._drop_batch()
+        self.cache_dir.mkdir(parents=True, exist_ok=True)
+        self._folder = tempfile.TemporaryDirectory(dir=self.cache_dir)
+        dest = Path(self._folder.name) / Path(url).name
+        try:
+            resp = self.client.download(url, dest)
+            if resp.status != 200:
+                raise RuntimeError(f"{url}: HTTP {resp.status} ({resp.content_type})")
+            if not zipfile.is_zipfile(dest):
+                self._finish_download(url, dest, resp.content_type)
+        except BaseException:
+            self._drop_batch()
+            raise
+        self._batch = (url, dest, resp.retrieved_at)
+        return dest, resp.retrieved_at
+
+    def _finish_download(self, url: str, dest: Path, content_type: str) -> None:
+        """Read the rest of a zip whose download was cut short: a connection the server closes
+        part way ends the body without an error (2025 05B, 2026-12-28: HTTP 200, no zip end
+        record; the file on the server is whole). The size comes from the zip's last bytes."""
+        have = dest.stat().st_size
+        with dest.open("rb") as fh:
+            if fh.read(4) != b"PK\x03\x04":
+                raise RuntimeError(f"{url}: the answer is not a zip ({content_type})")
+            at = max(have - RangeFile.TAIL, 0)
+            fh.seek(at)
+            last = fh.read()
+        tail = self.client.get_suffix(url, RangeFile.TAIL)
+        if tail.status != 206:
+            raise RuntimeError(f"{url}: HTTP {tail.status} to a Range request")
+        size = zip_size(tail.content)
+        if have >= size:
+            raise RuntimeError(f"{url}: {have} bytes read of a zip of {size}, and no zip")
+        # The bytes we end with are asked again: a batch issued anew since then differs.
+        with dest.open("r+b") as fh:
+            fh.seek(at)
+            while at < size:
+                end = min(at + PIECE, size)
+                piece = self.client.get_range(url, at, end - 1)
+                if piece.status != 206 or len(piece.content) != end - at:
+                    raise RuntimeError(
+                        f"{url}: HTTP {piece.status}, bytes {at}-{end - 1} not whole"
+                    )
+                if last and not piece.content.startswith(last):
+                    raise RuntimeError(f"{url}: the file changed during the download")
+                last = b""
+                fh.write(piece.content)
+                at = end
+        if not zipfile.is_zipfile(dest):
+            raise RuntimeError(f"{url}: no zip after its last byte ({size})")
+
+    def _drop_batch(self) -> None:
+        if self._folder is not None:
+            self._folder.cleanup()
+        self._folder = self._batch = None
 
     @classmethod
     def scrub_fixture(cls, content: bytes) -> bytes:

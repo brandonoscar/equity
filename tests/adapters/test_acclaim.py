@@ -10,7 +10,7 @@ from collections.abc import Mapping
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
-from typing import Any
+from typing import Any, ClassVar
 from urllib.parse import parse_qs
 
 import pytest
@@ -483,6 +483,111 @@ def test_a_day_without_documents_echoes_the_search_form() -> None:
         _adapter(sid, t, empty_day_echoes_form=False).fetch(FetchRequest({"day": "2026-12-01"}))
 
 
+SITE_ERROR = "ShowError( 'Error in executing the search. ')"
+
+
+class BadRecord(FakeAcclaim):
+    """Pickens on a day one record breaks the site's query: every search over it answers the
+    error line; a type search without its type answers the grid of the types asked for."""
+
+    TYPES: ClassVar[dict[str, str]] = {"121": "D/POA", "86": "D/DEATH", "149": "DEED",
+                                       "104": "D/MEMO", "241": "MTG", "215": "M/SAT"}  # fmt: skip
+
+    def __init__(self, cfg: AcclaimConfig, rows: list[dict[str, Any]], bad: set[str]) -> None:
+        super().__init__(cfg, rows)
+        self.all, self.bad, self.asked = rows, bad, list[list[str]]()
+
+    def get(self, url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
+        if url.endswith("search/SearchTypeDocType"):
+            return 200, "".join(
+                f'<input name="DocTypeInfoCheckBox" title="({t}) A TYPE (OLD)" type="checkbox" '
+                f'value="{i}">' for i, t in self.TYPES.items()).encode(), "text/html"  # fmt: skip
+        return super().get(url, headers, timeout)
+
+    def post(
+        self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+    ) -> tuple[int, bytes, str]:
+        fields = {k: v[0] for k, v in parse_qs(body.decode(), keep_blank_values=True).items()}
+        if url == self.cfg.search_url and self.bad:
+            return 200, SITE_ERROR.encode(), "text/html"
+        if not url.endswith("search/SearchTypeDocType?Length=6"):
+            return super().post(url, headers, body, timeout)
+        assert (fields["RecordDateFrom"], fields["RecordDateTo"]) == ("12/1/2026", "12/1/2026")
+        ids = fields["DocTypes"].split(",")
+        self.asked.append(ids)
+        asked = {self.TYPES[i] for i in ids}
+        if asked & self.bad:
+            return 200, SITE_ERROR.encode(), "text/html"
+        self.rows = [r for r in self.all if r["DocType"] in asked]
+        page = '<div id="RsltsGrid"></div>' if self.rows else (
+            '<form id="schfrm"><input name="RecordDateFrom" type="text" value="12/1/2026" />'
+            '<input name="RecordDateTo" type="text" value="12/1/2026" /></form>')  # fmt: skip
+        return 200, page.encode(), "text/html"
+
+
+def _pickens_rows(cfg: AcclaimConfig) -> list[dict[str, Any]]:
+    return [_raw(cfg, item_id=n, instrument=f"20261772{n}", book_type="DE", book_page=f"3120/{n}",
+                 doc_type=code, party1="TESTOWNER A<br>TESTOWNER B", party2=f"TESTOWNER {n}",
+                 recorded=_ms(2026, 12, 1, 16, 0, n))
+            for n, code in enumerate(("DEED", "MTG", "M/SAT", "D/MEMO"), 1)]  # fmt: skip
+
+
+def test_pickens_reads_a_day_the_site_cannot_search_by_type() -> None:
+    sid = "sc.pickens.recorder_index"
+    t = BadRecord(_cfg(sid), _pickens_rows(_cfg(sid)), {"D/MEMO"})
+    a = _adapter(sid, t)
+    f = a.fetch(FetchRequest({"day": "2026-12-01"}))
+    body, out = json.loads(f.content), [(r.table, dict(r.row)) for r in a.normalize(f)]
+    assert (body["total"], body["unread_types"]) == (3, ["D/MEMO"])
+    assert {r["instrument_number"] for r in _of(out, "instrument")} == {
+        "202617721", "202617722", "202617723"}  # fmt: skip
+    assert _issues(out)["day_types_unread"] == {"day": "2026-12-01", "read": 3,
+        "unread_types": ["D/MEMO"], "unlisted_types": "not asked"}  # fmt: skip
+    assert _roles(out, f"{sid}:202617721")["grantor"] == ["TESTOWNER A", "TESTOWNER B"]
+    assert not any("86" in ids for ids in t.asked)  # a type never loaded is not asked for
+    assert t.asked.count(["104"]) == 2  # the failing type alone, and once more
+    # The next day's own search works: nothing of the day before is said of it.
+    t.bad, t.rows = set(), t.all
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert body["total"] == 4 and "unread_types" not in body
+
+
+def test_a_day_read_by_type_counts_the_rows_that_slipped_in_every_search(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Two searches of one day; between the pages of the first, one row moved."""
+    a = _adapter("sc.pickens.recorder_index", page_size=2)
+    grids = iter([(3, [{"item_id": 1}, {"item_id": 2}]), (3, [{"item_id": 2}]),
+                  (1, [{"item_id": 4}])])  # fmt: skip
+    monkeypatch.setattr(a, "_grid", lambda _page, _size: next(grids))
+    day = date(2026, 12, 1)
+    assert [a._grid_rows(day)[0], a._grid_rows(day)[0]] == [3, 1]
+    assert a._slipped == 1  # the second search does not forget it
+
+
+def test_a_day_whose_deeds_the_site_cannot_search_stays_refused() -> None:
+    cfg = _cfg("sc.pickens.recorder_index")
+    t = BadRecord(cfg, _pickens_rows(cfg), {"DEED"})
+    with pytest.raises(acclaim.DayRefused, match="cannot be read whole"):
+        _adapter(cfg.source_id, t).fetch(FetchRequest({"day": "2026-12-01"}))
+
+
+def test_a_day_read_by_type_is_refused_when_the_site_is_in_trouble() -> None:
+    sid = "sc.pickens.recorder_index"
+    cfg = _cfg(sid)
+    t = BadRecord(cfg, _pickens_rows(cfg), set(BadRecord.TYPES.values()))
+    with pytest.raises(acclaim.DayRefused, match="cannot be read whole"):
+        _adapter(sid, t).fetch(FetchRequest({"day": "2026-12-01"}))
+    # Only a county whose config has by_type, and only the site's error line, takes that way.
+    for sid_, page in (("nj.hudson.recorder_index", SITE_ERROR), (sid, "<p>Closed</p>")):
+        fake = FakeAcclaim(_cfg(sid_), [], search_page=page)
+        with pytest.raises(acclaim.DayRefused, match="no results grid"):
+            _adapter(sid_, fake).fetch(FetchRequest({"day": "2026-12-01"}))
+        assert not [u for u in fake.gets if "DocType" in u]
+    others = [p for p in acclaim.config_files() if load_config(f"recorders/{p.name}").by_type]
+    assert [p.stem for p in others] == [sid]
+
+
 def test_desoto_empty_day_echoes_both_dates() -> None:
     # DeSoto (Sunday 2016-12-11): the document type form again, From and To filled in, no grid.
     sid = "ms.desoto.recorder_index"
@@ -573,6 +678,23 @@ def test_health(sid: str) -> None:
     assert cfg.health_day == _day(sid)
     report = _adapter(sid, FakeAcclaim(cfg, rows[:3])).health()
     assert not report.ok
+
+
+def test_an_entry_listed_twice_is_no_missing_row_but_a_moved_page_is() -> None:
+    sid = "sc.horry.recorder_index"
+    cfg = _cfg(sid)
+    one, two, three = (
+        _raw(cfg, item_id=i, book="D", page=str(i), doc_type="DEED",
+             party1=f"TESTOWNER {i}", party2="TESTOWNER Z")
+        for i in (1, 2, 3)
+    )  # fmt: skip
+    listed = json.loads(_adapter(sid, FakeAcclaim(cfg, [one, one, two]), page_size=3)
+                        .fetch(FetchRequest({"day": "2026-12-01"})).content)  # fmt: skip
+    assert (listed["total"], listed["missing"], listed["repeated"]) == (3, 0, 1)
+    # the second page starts with the first page's last entry: one row slipped between them
+    moved = json.loads(_adapter(sid, FakeAcclaim(cfg, [one, two, two, three]), page_size=2)
+                       .fetch(FetchRequest({"day": "2026-12-01"})).content)  # fmt: skip
+    assert (moved["total"], moved["missing"], moved.get("repeated")) == (4, 1, None)
 
 
 @pytest.mark.parametrize("sid", sorted(COUNTIES))
@@ -951,6 +1073,88 @@ def test_kendo_2023_captcha_variable_and_one_row_per_party_pair() -> None:
     on = FORM + "<script>var isCaptchaApplicable = true;</script>"
     with pytest.raises(CaptchaRequired):
         _adapter(sid, FakeAcclaim(cfg, rows, form=on)).fetch(FetchRequest({"day": "2026-12-01"}))
+
+
+@pytest.mark.parametrize(
+    ("sid", "substitution", "release", "doc_type"),
+    [
+        ("ca.nevada.recorder_index", "Substitution of Trustee", "Reconveyance", "RELEASE"),
+        ("ca.nevada.recorder_index", "Substitution of Trustee", "Partial Reconveyance",
+         "PARTIAL_RELEASE"),
+        ("wa.chelan.recorder_index", "APPT", "FULLREC", "RELEASE"),
+        ("wa.douglas.recorder_index", "SUBSTITUTION OF TRUSTEE", "FULL RECONVEYANCE", "RELEASE"),
+        ("wa.pend_oreille.recorder_index", "SUBTR", "FR", "RELEASE"),
+        ("wa.pend_oreille.recorder_index", "AP/TE", "PARREC", "PARTIAL_RELEASE"),
+    ],
+)  # fmt: skip
+def test_a_substitution_that_also_reconveys_is_a_payoff(
+    sid: str, substitution: str, release: str, doc_type: str
+) -> None:
+    # One paper, two index entries under one number. Typed by its first entry alone, the loan it
+    # pays off would still read as open.
+    cfg = _cfg(sid)
+
+    def row(n: int, doc: int, code: str, p1: str, p2: str) -> dict[str, Any]:
+        entry: dict[str, Any] = dict.fromkeys(cfg.columns, "")
+        return entry | {"item_id": n, "instrument": f"2026001813{doc}", "doc_type": code,
+                        "recorded": "2026/12/01 09:00:00", "party1": p1, "party2": p2}  # fmt: skip
+
+    substitutes = (substitution, "TESTOWNER BANK NA", "TESTOWNER TITLE CO")
+    pays = (release, "TESTOWNER TITLE CO", "TESTOWNER A")
+    rows = [row(1, 0, *substitutes), row(2, 0, *pays), row(3, 1, *substitutes), row(4, 2, *pays),
+            row(5, 3, *pays), row(6, 3, *substitutes)]  # fmt: skip
+    content = canonical_json({"day": "2026-12-01", "total": 6, "missing": 0, "rows": rows})
+    out = [(r.table, dict(r.row)) for r in _adapter(sid).normalize(
+        Fetched(sid, "https://example.test/", AT, 200, content, ""))]  # fmt: skip
+    assert {r["instrument_number"][-1]: r["doc_type"] for r in _of(out, "instrument")} == {
+        "0": doc_type, "1": "SUBSTITUTE_TRUSTEE", "2": doc_type, "3": doc_type}  # fmt: skip
+    # Each entry's parties keep its own roles: the new trustee is never the borrower.
+    first, paid = cfg.spec(substitution), cfg.spec(release)
+    assert first and paid
+    want: dict[str, set[str]] = {}
+    for spec, (_, p1, p2) in ((first, substitutes), (paid, pays)):
+        want.setdefault(spec.party1, set()).add(p1)
+        want.setdefault(spec.party2, set()).add(p2)
+    for doc in "03":
+        roles = _roles(out, f"{sid}:2026001813{doc}")
+        assert {k: set(v) for k, v in roles.items()} == want
+        assert roles["borrower"] == ["TESTOWNER A"]
+
+
+@pytest.mark.parametrize(
+    ("codes", "doc_type"),
+    [
+        (["SUBTR", "FR", "PARREC"], "PARTIAL_RELEASE"),
+        (["SUBTR", "PARREC", "FR"], "PARTIAL_RELEASE"),
+        # A release of something else says nothing about the loan.
+        (["SUBTR", "REL/WS"], "SUBSTITUTE_TRUSTEE"),
+        (["SUBTR", "PARREC", "REL/WS"], "SUBSTITUTE_TRUSTEE"),
+        (["PARREC", "SUBTR", "REL/WS"], "PARTIAL_RELEASE"),
+        # Nor does a paper that also makes a loan say which one it pays off.
+        (["SUBTR", "FR", "DOT"], "SUBSTITUTE_TRUSTEE"),
+        (["SUBTR", "DOT", "REL/WS"], "SUBSTITUTE_TRUSTEE"),
+        (["DOT", "FR"], "DEED_OF_TRUST"),
+    ],
+)
+def test_a_paper_with_other_entries_never_reads_as_a_full_payoff(
+    codes: list[str], doc_type: str
+) -> None:
+    sid = "wa.pend_oreille.recorder_index"
+    cfg = _cfg(sid)
+    rows = [dict.fromkeys(cfg.columns, "") | {
+                "item_id": n, "instrument": "20260018140", "doc_type": code,
+                "recorded": "2026/12/01 09:00:00", "party1": "TESTOWNER A",
+                "party2": "TESTOWNER B"}
+            for n, code in enumerate(codes)]  # fmt: skip
+    content = canonical_json({"day": "2026-12-01", "total": 9, "missing": 0, "rows": rows})
+    out = [(r.table, dict(r.row)) for r in _adapter(sid).normalize(
+        Fetched(sid, "https://example.test/", AT, 200, content, ""))]  # fmt: skip
+    (paper,) = _of(out, "instrument")
+    assert paper["doc_type"] == doc_type
+    first = cfg.spec(codes[0])
+    assert first
+    if {*codes} & {"REL/WS", "DOT"}:  # left as its first entry has it, parties too
+        assert set(_roles(out, f"{sid}:20260018140")) == {first.party1, first.party2}
 
 
 def test_captcha_switches_and_released_dates() -> None:

@@ -1,0 +1,4 @@
+# Debt lists chosen for a run that are not registered on main yet. Nothing reads this file but
+# `python -m equity.match_wiring promote`, which moves the ones that are registered by then into
+# debtors/<RUN>.yaml. Empty since 2026-12-30: #376 registered the last 39.
+runs:

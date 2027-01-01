@@ -1,0 +1,39 @@
+source_id: va.smyth.parcels
+state: VA
+# Smyth County (VA) parcels, hosted feature layer 'Smyth_Parcels' (layer 0 of the Parcels
+# feature service, item snippet 'Authoritative - Most up to date layer'), the layer the county's
+# official webgis.net viewer reads; data last edited 2026-11-10, Sale_Date up to 2026-12-16 (a
+# future-dated record). 35,842 rows on 2026-12-14, Name filled on 35,368: owner, owner mailing
+# address and the deed book and page. Account_1 (the joined real estate account) repeats
+# (21,990 distinct on 35,368 rows: multipart shapes of one account): the lowest OBJECTID row
+# wins. 474 polygons without a joined account (no Name) are skipped.
+layer_url: https://services6.arcgis.com/dpVElcy1ZsZ6el3f/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "173"}
+fields:
+  # Account_1 is the real estate account number, 1:1 with REM_PID and with the GIS_PIN map
+  # number of its rows. GIS_PIN is not the key: 21,865 distinct values for 21,990 accounts (one
+  # map number can hold several accounts) and 542 rows contain spaces. Tax_Map_Number is only
+  # the map sheet (118 values).
+  parcel_id: Account_1
+  # Name is the whole owner line; 220 rows contain 'C/O' inside it, kept as published. No
+  # second-owner field (Previous_Owner is the prior owner and is not mapped).
+  owner1: Name
+  # 676 Owner_Address rows start 'C/O', 'ATTN', 'CARE OF' or '%', kept as published.
+  mail_line1: Owner_Address
+  mail_city: Owner_City
+  mail_state: Owner_State
+  mail_zip: Owner_Zip
+  # Deed book and page (blank on 156 owner rows, '0' on 1,037, kept as published). Written on
+  # owner rows only: no deed date is mapped (see value_basis).
+  deed_book: Deed_Book
+  deed_page: Deed_Page
+value_basis: "Imp_Value / Land_Value / Total_Property_Value (County values) and Alt_Land_Value (land-use value) are present but the layer has no tax-year or assessment-date field, so no values or tax_year are mapped and no assessment facts are emitted. Land_Use_Code is only the flag 'LU' (land-use program, on 4,106 rows), so it is not mapped; no zoning or homestead field. The property address is not mapped: Street_Number is '0' on 13,892 of the 35,368 owner rows and City is blank on 16,038, which would put a false house number on the line. Deed_Book / Deed_Page are written on owner rows with no instrument: Sale_Date is the placeholder 2000-01-01 on 1,472 owner rows and Int_Type is 'WF' (apparently a will file, beside 'LR') on 2,354 rows, so the date may belong to a will rather than the deed; INSTRUMENT, Int_Number, Will_Page, Plat_BookPage, Grantor and Sale_Price are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4e09a760fe3544ae94969144ae889bab
+  summary: "Smyth County, Virginia parcels: public ArcGIS Online hosted feature service 'Parcels' (layer Smyth_Parcels, item snippet 'Authoritative - Most up to date layer'), query only, free, no login, token or fee. The county's official parcel viewer at www.webgis.net/va/smyth/ (linked from the county site) reads this layer. The item and layer have no copyrightText, licenseInfo or accessInformation (read 2026-12-14); no resale, redistribution, mailing-list or commercial-use restriction found. No llms.txt or AI-access policy on the viewer or service hosts; not a CivQuest site. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); www.webgis.net/robots.txt disallows only /arcgis/ on that host, which is not used."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

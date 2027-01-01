@@ -1,0 +1,4 @@
+# Debt lists read for their debts (docs/tax_debt_lists.md).
+sources:
+  mo.franklin.tax_sale_2023: [TAX_LIEN_STATE]  # 248 debts, named 248
+  mo.franklin.tax_sale_2024: [TAX_LIEN_STATE]  # 305 debts, named 305

@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import io
 import json
+import zipfile
 from datetime import UTC, date, datetime
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -12,7 +15,9 @@ import yaml
 
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.deeds import (
+    DEEDS_DIR,
     all_deed_adapters,
+    book_search_rows,
     deed_adapter_for,
     load_deed_config,
     mdy_date,
@@ -21,11 +26,11 @@ from equity.adapters.deeds import (
     text_date,
     ymd_date,
 )
-from equity.adapters.http import PoliteClient
+from equity.adapters.http import PoliteClient, Response
 from equity.adapters.liens import LienConfigError
 from equity.config import CONFIG_DIR
 
-from ..test_adapter_contract import check_contract
+from ..test_adapter_contract import check_contract, provenance_violations
 
 AT = datetime(2026, 11, 25, tzinfo=UTC)
 FIXTURES = Path(__file__).parents[1] / "fixtures" / "adapters"
@@ -332,9 +337,20 @@ def test_deed_fixtures_are_pseudonymized_and_order_free() -> None:
     assert checked == len(all_deed_adapters())
 
 
-def test_deed_adapters_meet_the_adapter_contract(empty_db) -> None:  # type: ignore[no-untyped-def]
-    for cls in all_deed_adapters():
-        check_contract(cls, sorted((FIXTURES / cls.source_id).glob("*.json")), empty_db)
+DEED_SHARDS = 8  # each a fresh database over every eighth adapter, so the tests run side by side
+
+
+@pytest.mark.parametrize("k", range(DEED_SHARDS))
+def test_deed_adapters_meet_the_adapter_contract(empty_db, k: int) -> None:  # type: ignore[no-untyped-def]
+    for cls in all_deed_adapters()[k::DEED_SHARDS]:
+        files = sorted((FIXTURES / cls.source_id).glob("*.json"))
+        check_contract(cls, files, empty_db, gate=False)
+    assert provenance_violations(empty_db) == []
+
+
+def test_the_deed_shards_cover_every_adapter_once() -> None:
+    ids = [c.source_id for k in range(DEED_SHARDS) for c in all_deed_adapters()[k::DEED_SHARDS]]
+    assert sorted(ids) == sorted(c.source_id for c in all_deed_adapters())
 
 
 def test_a_row_with_several_sales_is_one_deed_per_sale(tmp_path: Path) -> None:
@@ -560,3 +576,114 @@ def test_south_dakota_state_sales() -> None:
         "LAND_CONTRACT", "DEED", "OTHER"]  # fmt: skip
     assert [r["parcel_uid"] for t, r in out if t == "instrument_parcel"] == [
         "46033-12", "46033-13"]  # fmt: skip
+
+
+def test_single_store_is_read_from_the_config(tmp_path: Path) -> None:
+    """Overlapping yearly layers (single_store: true) load into one store: a sale counts once."""
+    assert deed_adapter_for(load_deed_config(_cfg(tmp_path, single_store=True))).single_store
+    assert deed_adapter_for(load_deed_config(_cfg(tmp_path))).single_store is False
+
+
+def test_colorado_assessor_sales_keep_the_window_and_the_land_sales() -> None:
+    def real(sid: str) -> type:
+        (cls,) = [c for c in all_deed_adapters() if c.source_id == sid]
+        return cls
+
+    head = "PARCEL\tSALEDATE\tSALEPRICE\tAsrSaleCmnt\r\n"
+    lines = [
+        "0100000001\t20161211\t90000\tArms-Length Sale",
+        "100000002\t20261102\t0\t",
+        "0100000003\t20161210\t90000\t",  # before the window
+        "0100000004\t20270105\t90000\t",  # a date in the future
+        "0100000005\t \t \t",  # never sold
+        " TEST SUB NO 2\t20200101\t5\t",  # the tail of a split record
+    ]
+    body = io.BytesIO()
+    with zipfile.ZipFile(body, "w") as z:
+        z.writestr("EPC Parcel Data.txt", head + "\r\n".join(lines))
+    el_paso = real("co.el_paso.last_sale")
+    rows = el_paso()._file_rows(body.getvalue())
+    out = [r for t, r in _facts(el_paso, rows) if t == "instrument"]
+    assert sorted((r["recorded_on"], r["consideration"]) for r in out) == [
+        (date(2016, 12, 11), Decimal(90000)), (date(2026, 11, 2), None)]  # fmt: skip
+
+    teller = real("co.teller.property_sales")
+    (path,) = (FIXTURES / teller.source_id).glob("*.json")
+    out = [r for t, r in _facts(teller, json.loads(path.read_text())["rows"]) if t == "instrument"]
+    # a mobile home's title transfer is not a deed of the land
+    assert {(r["doc_type_raw"], r["doc_type"]) for r in out} == {
+        ("WD", "DEED"), ("QC", "DEED"), ("TTRN", "OTHER")}  # fmt: skip
+
+
+def test_book_search_posts_one_book_and_links_every_parcel_of_the_deed() -> None:
+    (cls,) = [c for c in all_deed_adapters() if c.source_id == "az.mohave.affidavit_sales"]
+    flat = [{"success": 1, "results": 2}, True, [3, 10],
+            {"saleParcel": 4, "associatedParcels": 5, "salePropertyType": 7, "salePrice": 8,
+             "saleDate": 9, "receptionNumber": 14},
+            "110-04-030", [6], "110-04-031A", "Vacant Land", "$32,000", "03/01/2026",
+            {"saleParcel": 11, "associatedParcels": 12, "salePropertyType": 7, "salePrice": 13,
+             "saleDate": 9, "receptionNumber": 15},
+            "110-05-001", [], "$52,000", "2026000643", "2026000644"]  # fmt: skip
+    answer = json.dumps({"type": "success", "status": 200, "data": json.dumps(flat)}).encode()
+    sent: list[tuple[str, bytes, dict[str, str]]] = []
+
+    class Client:
+        def post_bytes(self, url: str, body: bytes, headers: dict[str, str]) -> Response:
+            sent.append((url, body, headers))
+            return Response(url, 200, answer, "application/json", AT)
+
+    a = cls(Client())  # type: ignore[call-arg]
+    parts = list(a.partitions())
+    assert parts[0] == {"book": "101"} and len(parts) == 116
+    got = a.fetch(FetchRequest({"book": "110"}))
+    url, body, headers = sent[0]
+    assert url.endswith("/affidavit_of_value_search?/search")
+    assert b"book=110&" in body and b"date_from=12%2F11%2F2016" in body
+    assert headers["Origin"] == "https://appsweb.mohave.gov"
+    rows = [(r.table, r.row) for r in a.normalize(got)]
+    deeds = [r for t, r in rows if t == "instrument"]
+    assert [(d["doc_type"], str(d["recorded_on"]), str(d["consideration"])) for d in deeds] == [
+        ("DEED", "2026-03-01", "32000"), ("DEED", "2026-03-01", "52000")]  # fmt: skip
+    assert {r["parcel_uid"] for t, r in rows if t == "instrument_parcel"} == {
+        "04015-11004030", "04015-11004031A", "04015-11005001"}  # fmt: skip
+    with pytest.raises(LienConfigError, match="book search answered"):
+        book_search_rows(b'{"type":"failure","status":400}')
+
+
+def test_buffalo_last_sale_fixture_reads_the_previous_owner_as_seller() -> None:
+    cls = deed_adapter_for(load_deed_config(DEEDS_DIR / "ny.buffalo.last_sale.yaml"))
+    fixtures = Path(__file__).parents[1] / "fixtures" / "adapters" / "ny.buffalo.last_sale"
+    content = next(fixtures.glob("*.json")).read_bytes()
+    at = datetime(2026, 12, 23, tzinfo=UTC)
+    fetched = Fetched("ny.buffalo.last_sale", "u", at, 200, content, "application/json")
+    out = [(r.table, dict(r.row)) for r in cls().normalize(fetched)]
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {r["doc_type"] for r in inst} == {"DEED"}
+    assert {r["role"] for t, r in out if t == "instrument_party"} == {"grantor", "grantee"}
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert len(lots) == 15 and all(p.startswith("36029-140200") for p in lots)
+
+
+def test_cass_nd_sales_name_both_sides() -> None:
+    by_id = {a.source_id: a for a in all_deed_adapters()}
+    cls = by_id["nd.cass.property_sales"]
+    (path,) = (FIXTURES / cls.source_id).glob("*.json")
+    out = _facts(cls, json.loads(path.read_text(encoding="utf-8"))["rows"])
+    deeds = [r for t, r in out if t == "instrument"]
+    assert deeds and all(d["recorded_on"] for d in deeds)
+    assert {r["role"] for t, r in out if t == "instrument_party"} == {"grantor", "grantee"}
+    assert all(r["parcel_uid"].startswith("38017-") for t, r in out if t == "instrument_parcel")
+    kinds = cls.config["doc_type"]["map"]
+    assert kinds["PRD"] == kinds["SHFD"] == "DEED" and not {"CD", "TODD", "COD"} & set(kinds)
+
+
+def test_lincoln_sd_sales_name_both_sides() -> None:
+    by_id = {a.source_id: a for a in all_deed_adapters()}
+    for sid, seller_buyer in (("sd.lincoln.property_sales", 6),):
+        (path,) = (FIXTURES / sid).glob("*.json")
+        out = _facts(by_id[sid], json.loads(path.read_text(encoding="utf-8"))["rows"])
+        deeds = [r for t, r in out if t == "instrument"]
+        assert len(deeds) == 3 and {d["doc_type"] for d in deeds} == {"DEED"}
+        assert sum(t == "instrument_party" for t, _ in out) == seller_buyer
+        fips = by_id[sid].config["county_fips"]
+        assert all(r["parcel_uid"].startswith(fips) for t, r in out if t == "instrument_parcel")

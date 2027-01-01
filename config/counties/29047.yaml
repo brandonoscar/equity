@@ -1,0 +1,30 @@
+source_id: mo.clay.parcels
+state: MO
+# Clay County MO parcel service (Clay_County_Parcel_Service layer 0, the county's public ArcGIS
+# Server; portal item 89e16fa0340c41d9a0416fdca5c8769d; 99,124 rows on 2026-12-13): owner,
+# co-owner, owner mailing address and the site address in parts.
+layer_url: https://gisweb.claycountymo.gov/s/rest/services/Clay_County_Parcel_Service/MapServer/0
+order_by: objectid
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "047"}
+fields:
+  parcel_id: parcel_id   # '10820000502000'; prop_id is the CAMA account number
+  owner1: current_owner
+  owner2: co_owner
+  mail_line1: owner_addr_1
+  mail_line2: owner_addr_2
+  mail_city: owner_city
+  mail_state: owner_state
+  mail_zip: owner_zip
+  # situs_display is the street line, a line break and the state ('8207 NE 97TH TER\r\nMO'):
+  # the parts are joined instead. situs_city and situs_zip are empty on sampled rows.
+  situs_line1: {join: [situs_num, situs_street_prefx, situs_st_name, situs_street_sufix]}
+  situs_zip: situs_zip
+value_basis: "no values in the layer"
+terms:
+  url: https://gisweb.claycountymo.gov/s/rest/services/Clay_County_Parcel_Service/MapServer
+  summary: "Clay County, Missouri public ArcGIS Server map service (public portal item 89e16fa0340c41d9a0416fdca5c8769d), free, no login, token or fee; no license, access or use-constraint text on the item (read 2026-12-13). The county sells file extracts (shapefiles) on request; the map service itself is open. gisweb.claycountymo.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-13
+  robots_checked_on: 2026-12-13
+  cost_model: free
