@@ -105,6 +105,10 @@ def place(p: dict[str, Any]) -> str:
     return ", ".join(str(x) for x in (sp.street_of(p), tail) if x)
 
 
+KEPT_OUT = ("Child-support, medical and hospital liens and bills, and cases about children or "
+            "protective orders, are held and never shown under a name.")  # fmt: skip
+
+
 def value_of(p: dict[str, Any]) -> str:
     """The value as the source prints it, saying appraised or assessed, and its year."""
     for kind, word in (("appraised_total", "appraised"), ("assessed_value", "assessed")):
@@ -119,7 +123,10 @@ def value_of(p: dict[str, Any]) -> str:
 
 def parcel_table(rows: list[dict[str, Any]]) -> str:
     def value(p: dict[str, Any]) -> str:
-        return value_of(p) if p["on_roll"] else "not on the property roll held here"
+        if p["on_roll"]:
+            return value_of(p)
+        off = "not on the property roll held here"
+        return f"{value_of(p)}; {off}" if p["value_source"] else off
 
     return table(["Property", "County", "Owner of record", "Value"], [
         [link("/parcel", place(p) or "no street address held", id=p["parcel_uid"])
@@ -283,7 +290,7 @@ class Page:
             (f"{len(books)} of {len(c['counties'])}", "counties with recorded papers"),
             (f"{len(lists)} of {len(c['counties'])}", "counties with tax and code lists"),
         ]
-        if sales := sum(x["sales"] for x in c["counties"]):
+        if sales := sum(x["sales"] for x in (*c["counties"], c["nowhere"])):
             facts.append((f"{sales:,}", "sales listed by assessors or the state"))
         if court := [x for x in c["counties"] if x["judgments"]]:
             facts.append((f"{len(court)} of {len(c['counties'])}", "counties with court judgments"))
@@ -323,14 +330,19 @@ class Page:
             say.append(f"{bare:,} of {sum(x['properties'] for x in c['counties']):,} properties "
                        "are held without their street address: an address finds one only when "
                        "its owner's mailing address, as printed, is that address.")  # fmt: skip
-        lost = sum(x["lost"] for x in c["counties"])
-        loose = sum(x["papers"] - x["on_parcel"] for x in c["counties"]) - lost
-        if loose > 0:
+        if adrift := sum(c["nowhere"][k] for k in ("papers", "sales", "lists")):
+            say.append(f"{adrift:,} papers and listed sales give no county, so no county's count "
+                       "has them.")  # fmt: skip
+        lost, loose = (sum(x[k] for x in (*c["counties"], c["nowhere"]))
+                       for k in ("lost", "by_name"))  # fmt: skip
+        if loose:
             say.append(f"{loose:,} recorded papers print no parcel number, so they can only be "
                        "found by name.")  # fmt: skip
         if lost:
             say.append(f"{lost:,} papers are held with no name and no parcel number: no search "
                        "finds them.")  # fmt: skip
+        if c["private"]:
+            say.append(KEPT_OUT)
         if c["missing"]:
             say.append(f"No {', '.join(c['missing'])} are in this file.")
         if not c["suppression"]:
@@ -371,7 +383,7 @@ class Page:
                 f"{c['addressed']:,}" if c["properties"] else "",
                 f"{c['papers']:,}" if c["papers"] else "none held", e(span),
                 f"{c['on_parcel']:,}" if c["papers"] else "",
-                f"{c['lost']:,}" if c["papers"] else "",
+                f"{c['lost']:,}" if c["papers"] or c["lost"] else "",
                 f"{c['sales']:,}" if c["sales"] else "none held",
                 f"{c['lists']:,}" if c["lists"] else "none held",
                 f"{c['judgments']:,}<div class=ref>{e(sp.printed_date(c['judged_first']))} to "
@@ -487,6 +499,8 @@ class Page:
             docs = by.get(g, [])
             if docs or g in ("owes", "loan", "payoff"):
                 shown = self.papers(docs, p["key"]) if docs else "<p>None held.</p>"
+                if g == "owes" and self.cover["private"]:
+                    shown += f"<p class='soft small'>{e(KEPT_OUT)}</p>"
                 n = p["counts"].get(g, 0)
                 newest = f", the newest {len(docs)} shown" if n > len(docs) else ""
                 out.append(f"<h2>{title} ({n:,}{newest})</h2>{shown}")
@@ -498,14 +512,17 @@ class Page:
         for g, title, unit in (("owner", "Owns a property with them", "properties"),
                                ("paper", "Named on the same paper or court case", "papers"),
                                ("address", "Same mailing address", "sources")):  # fmt: skip
-            if rows := p["linked"][g]["rows"]:
-                cut = g == "paper" and (
-                    sum(p["counts"].values()) > len(p["papers"])
-                    or sum(p["court_counts"].values()) > len(p["court"])
-                )
-                only = "Read from the papers and cases shown above only. " if cut else ""
-                if g == "owner" and p["properties"]["total"] > sp.MAX_TIED:
-                    only = f"Read from the first {sp.MAX_TIED:,} properties only. "
+            rows, only = p["linked"][g]["rows"], ""
+            if g == "paper" and (
+                sum(p["counts"].values()) > len(p["papers"])
+                or sum(p["court_counts"].values()) > len(p["court"])
+            ):
+                only = "Read from the papers and cases shown above only. "
+            if g == "owner" and p["properties"]["total"] > sp.MAX_TIED:
+                only = f"Read from the first {sp.MAX_TIED:,} properties only. "  # fmt: skip
+            if only and not rows:
+                out.append(f"<h2>{title}</h2><p class='soft small'>{only}None found there.</p>")
+            if rows:
                 out.append(f"<h2>{title} ({counted(p['linked'][g])})</h2>"
                            f"<p class='soft small'>{only}"
                            "A lead to follow, not proof of a tie.</p>")  # fmt: skip
@@ -573,16 +590,18 @@ class Page:
             f"<h1>{e(place(p) or 'No street address held')}</h1>"
             f"<p class=soft>{e(sp.county_name(p['uid']))}, parcel {e(p['uid'])}</p>"
         ]
+        facts = [(value_of(p), "value, as the source prints it")]
         if p["on_roll"]:
-            facts = [(value_of(p), "value, as the source prints it")]
             facts += [(str(p["land_use"]), "land use")] if p["land_use"] else []
             facts += [(f"{p['acres']:,.2f}", "acres")] if p["acres"] else []
             out.append(self.facts(facts))
         else:
+            held = p["value_source"]
             out.append(
                 "<p class=note>This number is not on the property roll held here, so its owner "
-                "and value are not known. The papers and lists below print it.</p>"
-            )
+                + ("is not known. A separate list gives its value.</p>" + self.facts(facts) if held
+                   else "and value are not known. The papers and lists below print it.</p>")
+            )  # fmt: skip
         rows = [[names_link(o), e(o["mail"]), e(o["observed_on"] or ""),
                  f'<span class=ref>{e(o["ref"])}</span>'] for o in p["owners"]]  # fmt: skip
         out.append(f"<h2>Owners of record ({len(rows)})</h2>")
@@ -594,6 +613,8 @@ class Page:
         if rows:
             out.append(self.under_name(p, county))
         refs = f"Property record from {', '.join(p['sources'])}. " if p["sources"] else ""
+        if p["value_source"] and p["value_source"] not in p["sources"]:
+            refs += f"Value from {p['value_source']}. "
         out.append(f"<p class=ref>{e(refs)}Answered in {took:.2f} seconds.</p>")
         return self.shell(place(p) or p["uid"], "".join(out))
 

@@ -101,21 +101,37 @@ def kind_of(q: str) -> str:
 # Printed types the shared rule misses (RELEASE OF JUD CHILD ADV, AFFIDAVIT OF SUPPORT).
 _SUPPORT = re.compile(r"CHI?LD ?(?:SUP|ADV|S\b)|\bAFFIDAVIT OF SUPPORT\b", re.IGNORECASE)
 # The kinds a court files such cases under, and cases about a child or a protective order.
-# Malpractice is a claim against a doctor, not a bill.
-_PRIVATE_SUIT = re.compile(
-    r"^(?!.*(?:MALPRACTICE|PROFESSIONAL LIABILITY)).*\b(SUPPORT|UIFSA|URESA|PATERNITY|ALIMONY|"
-    r"MEDICAL|HOSPITAL|HEALTH ?CARE|NURSING|JUVENILE|CUSTODY|PFA|PROTECTION FROM ABUSE|"
-    r"DOMESTIC (RELATIONS|VIOLENCE|ABUSE))\b", re.IGNORECASE | re.DOTALL)  # fmt: skip
+_FAMILY = re.compile(
+    r"(?<!TECHNICAL )(?<!TECH )(?<!CUSTOMER )\bSUPPORT\b|\b(UIFSA|URESA|PATERNITY|ALIMONY|JUVENILE|"
+    r"CUSTODY|PFA|PROTECTION FROM ABUSE|PROTECTIVE ORDER|STALKING|CHILD ABUSE|PARENTAL RIGHTS|"
+    r"ADOPTION|DEPENDENCY|DEPENDENT CHILD(REN)?|DOMESTIC (RELATIONS|VIOLENCE|ABUSE))\b",
+    re.IGNORECASE)  # fmt: skip
+_MEDICAL = re.compile(r"\b(MEDICAL|HOSPITAL|HEALTH ?CARE|NURSING)\b", re.IGNORECASE)
+# A claim against a doctor or a maker, which is not a bill (MLP: Lackawanna's code).
+_AGAINST = re.compile(r"(?<!NOT )(?<!NON-)MALPRACTICE|(PROFESSIONAL|PRODUCTS?) LIABILITY|\bMLP\b",
+                      re.IGNORECASE)  # fmt: skip
+
+
+def private_suit(case_type: str | None, nature: str | None) -> bool:
+    """Whether a court case is one nobody is found through. Its two printed kinds are read as one:
+    a court can file "Civil: Professional Liability" and say "Medical" beside it."""
+    said = " / ".join(filter(None, (case_type, nature)))
+    if _FAMILY.search(said) or _SUPPORT.search(said):
+        return True
+    bill = _MEDICAL.search(said) or any(
+        support_or_medical_lien(t) for t in (case_type, nature) if t
+    )
+    return bool(bill) and not _AGAINST.search(said)
 
 
 def ready(con: duckdb.DuckDBPyConnection) -> None:
     """Child-support and hospital / medical liens stay stored and out of searches (owner,
-    2026-12-31). Four lists of this connection's own, made once: `_books`, the sources that are
+    2026-12-31). Five lists of this connection's own, made once: `_books`, the sources that are
     a county's record book (a recorder index, or any source with mortgages in it); `_private_docs`,
     those papers in the record books, and `_private_cases`, such court cases, told by the
-    type the county or the court prints; and `_private_who`, the party records named on them and
-    on nothing else. Nobody is found through one, and a property lists the paper without its
-    names."""
+    type the county or the court prints; `_valued`; and `_private_who`, the party records named
+    on them and on nothing else. Nobody is found through one, and a property lists the paper
+    without its names."""
     try:
         con.execute("SELECT 1 FROM _private_who LIMIT 0")
         return
@@ -131,16 +147,20 @@ def ready(con: duckdb.DuckDBPyConnection) -> None:
         SELECT DISTINCT source_id, instrument_uid FROM instruments
         SEMI JOIN _books USING (source_id) WHERE list_contains(?::VARCHAR[], doc_type_raw)""",
                 [kinds])  # fmt: skip
-    suits = [t for (t,) in con.execute("""
-        SELECT DISTINCT unnest([case_type, nature_of_suit]) AS t FROM cases""").fetchall()
-        if t and (support_or_medical_lien(t) or _SUPPORT.search(t)
-                  or _PRIVATE_SUIT.search(t))]  # fmt: skip
-    con.execute(
-        """CREATE TEMP TABLE _private_cases AS
+    suits = [(t or "", n or "") for t, n in con.execute(
+        "SELECT DISTINCT case_type, nature_of_suit FROM cases").fetchall()
+        if private_suit(t, n)]  # fmt: skip
+    con.execute("""CREATE TEMP TABLE _private_cases AS
         SELECT DISTINCT source_id, case_uid FROM cases
-        WHERE list_has_any(?::VARCHAR[], [case_type, nature_of_suit])""",
-        [suits],
-    )
+        SEMI JOIN (SELECT unnest(?::VARCHAR[]) AS t, unnest(?::VARCHAR[]) AS n) k
+        ON coalesce(case_type, '') = k.t AND coalesce(nature_of_suit, '') = k.n""",
+                [[t for t, _n in suits], [n for _t, n in suits]])  # fmt: skip
+    # A county can list values apart from its roll: the numbers only such a list prints.
+    con.execute("""CREATE OR REPLACE TEMP TABLE _valued AS
+        SELECT DISTINCT parcel_uid FROM parcel_values
+        WHERE source_id NOT IN (SELECT DISTINCT source_id FROM parcels)
+          AND coalesce(appraised_total, assessed_value) IS NOT NULL""")
+    con.execute("DELETE FROM _valued WHERE parcel_uid IN (SELECT parcel_uid FROM parcels)")
     # First the few names on such a paper or case, then each place they may also stand: read whole,
     # the owners of a large state do not fit in memory.
     con.execute("""CREATE OR REPLACE TEMP TABLE _named_there AS
@@ -221,8 +241,8 @@ def parcels_like(con: duckdb.DuckDBPyConnection, q: str,
                  county: str | None = None) -> list[str]:  # fmt: skip
     """Parcels whose number is the one typed: as the index or the county prints it, with or
     without dashes, spaces and West Virginia's two-digit county number in front. Numbers only a
-    paper or a tax list prints count too. A typed number is never completed or guessed at. The
-    same number is used in many counties, so there can be many answers."""
+    paper, a tax list or a list of values prints count too. A typed number is never completed or
+    guessed at. The same number is used in many counties, so there can be many answers."""
     bare = re.sub(r"[^0-9A-Z]", "", q.upper())
     if not bare:
         return []
@@ -237,7 +257,8 @@ def parcels_like(con: duckdb.DuckDBPyConnection, q: str,
             SELECT parcel_uid, parcel_uid[7:] AS lot FROM parcels
             UNION ALL SELECT parcel_uid, parid_raw FROM parcels WHERE parid_raw <> parcel_uid[7:]
             UNION ALL SELECT parcel_uid, parcel_uid[7:] FROM instrument_parcels
-            UNION ALL SELECT parcel_uid, parcel_uid[7:] FROM tax_delinquencies),
+            UNION ALL SELECT parcel_uid, parcel_uid[7:] FROM tax_delinquencies
+            UNION ALL SELECT parcel_uid, parcel_uid[7:] FROM _valued),
         spelled AS (
             SELECT parcel_uid, CASE WHEN regexp_matches(lot, '[^0-9A-Z]')
                 THEN regexp_replace(upper(lot), '[^0-9A-Z]', '', 'g') ELSE lot END AS lot
@@ -284,7 +305,8 @@ def brief(con: duckdb.DuckDBPyConnection, uids: list[str], hidden: Hidden) -> li
         return []
     rows = _rows(con, """
         WITH roll AS (
-            SELECT p.parcel_uid, arg_max({'line1': a.line1, 'city': a.city, 'zip5': a.zip5},
+            SELECT p.parcel_uid, true AS listed,
+                   arg_max({'line1': a.line1, 'city': a.city, 'zip5': a.zip5},
                        (regexp_matches(coalesce(a.line1, ''), '^[1-9]')::INT * 8
                         + (a.line1 IS NOT NULL)::INT * 4 + (a.zip5 IS NOT NULL)::INT * 2
                         + (a.city IS NOT NULL)::INT, p.source_id, a.address_id)) AS place
@@ -292,7 +314,7 @@ def brief(con: duckdb.DuckDBPyConnection, uids: list[str], hidden: Hidden) -> li
             WHERE list_contains(?, p.parcel_uid) GROUP BY 1),
         worth AS (  -- a county can print its values apart from its list of properties
             SELECT parcel_uid, list({'market': appraised_total, 'taxed': assessed_value,
-                                     'year': tax_year}
+                                     'year': tax_year, 'source': source_id}
                        ORDER BY appraised_total IS NULL, source_id DESC,
                                 appraised_total DESC NULLS LAST, assessed_value DESC) AS value
             FROM (SELECT * FROM parcel_values WHERE list_contains(?, parcel_uid)
@@ -300,7 +322,8 @@ def brief(con: duckdb.DuckDBPyConnection, uids: list[str], hidden: Hidden) -> li
                   QUALIFY coalesce(tax_year, 0)
                           = max(coalesce(tax_year, 0)) OVER (PARTITION BY parcel_uid))
             GROUP BY 1)
-        SELECT parcel_uid, place, value FROM roll LEFT JOIN worth USING (parcel_uid)""",
+        SELECT parcel_uid, listed IS NOT NULL AS on_roll, place, value
+        FROM roll FULL JOIN worth USING (parcel_uid)""",
                  [uids, uids])  # fmt: skip
     owners: dict[str, list[str]] = defaultdict(list)
     for o in owners_of(con, uids):
@@ -312,10 +335,10 @@ def brief(con: duckdb.DuckDBPyConnection, uids: list[str], hidden: Hidden) -> li
         kind = "taxed" if v.get("market") is None else "market"
         r.update(r.pop("place") or dict.fromkeys(("line1", "city", "zip5")))
         r.update(tax_year=v.get("year"), appraised_total=v.get("market"),
-                 assessed_value=v.get("taxed"),
+                 assessed_value=v.get("taxed"), value_source=v.get("source"),
                  other_values=[x[kind] for x in more if x[kind] is not None])  # fmt: skip
     known = {r["parcel_uid"]: r for r in rows}
-    return [{**known.get(u, {"parcel_uid": u}), "on_roll": u in known,
+    return [{**known.get(u, {"parcel_uid": u, "on_roll": False, "value_source": None}),
              "owners": owners.get(u, [])} for u in uids]  # fmt: skip
 
 
@@ -917,7 +940,7 @@ def linked(
 def parcel(con: duckdb.DuckDBPyConnection, uid: str) -> dict[str, Any] | None:
     """One parcel by its full number: the roll's record, the papers and lists that print its
     number, and the debts and loans recorded under an owner's name elsewhere, each graded. A
-    number only a paper or a tax list prints is answered too (`on_roll` false)."""
+    number only a paper, a tax list or a list of values prints is answered too (`on_roll` false)."""
     ready(con)
     hidden = Hidden()
     docs = _rows(con, f"""
@@ -932,7 +955,7 @@ def parcel(con: duckdb.DuckDBPyConnection, uid: str) -> dict[str, Any] | None:
                           FROM tax_delinquencies WHERE parcel_uid = ?
                           ORDER BY observed_on DESC, certificate_no""", [uid])  # fmt: skip
     (top,) = brief(con, [uid], hidden)
-    if not (top["on_roll"] or papers or lists):
+    if not (top["on_roll"] or top["value_source"] or papers or lists):
         return None
     use = _rows(con, "SELECT source_id, land_use_desc FROM parcels WHERE parcel_uid = ? "
                      "ORDER BY land_use_desc NULLS LAST", [uid])  # fmt: skip
@@ -1076,16 +1099,29 @@ def coverage(con: duckdb.DuckDBPyConnection, read: dict[str, dict[str, str]]) ->
     """Per county of the states in the index: properties, recorded papers (how many print a parcel
     number, how many print neither that nor a name, first and last date), sales an assessor or the
     state lists, tax and code lists, and court judgments; what the index holds none of; and each
-    source's age. A county with nothing is listed as not held."""
+    source's age. A county with nothing is listed as not held. `nowhere`: the papers and sales whose
+    source gives no county; `private`: how many papers and cases find nobody (ready)."""
     held = con.execute("SELECT DISTINCT state FROM sources WHERE state IS NOT NULL ORDER BY 1")
     states = [str(r[0]) for r in held.fetchall()]
     ready(con)
-    zero = ("properties", "addressed", "papers", "on_parcel", "lost", "lists", "sales", "judgments")
+    zero = (
+        "properties",
+        "addressed",
+        "papers",
+        "on_parcel",
+        "lost",
+        "by_name",
+        "lists",
+        "sales",
+        "judgments",
+    )
     table: dict[str, dict[str, Any]] = {
         c.fips5: dict.fromkeys(zero, 0) | {"fips": c.fips5, "county": c.name, "state": c.state,
                                            "first": None, "last": None, "judged_first": None,
                                            "judged_last": None, "sources": set()}
         for c in counties() if c.state in states}  # fmt: skip
+    nowhere: dict[str, Any] = dict.fromkeys(zero, 0) | {"first": None, "last": None,
+                                                        "sources": set()}  # fmt: skip
     for f, n, at, sids in con.execute("""
         SELECT left(parcel_uid, 5), count(DISTINCT md5_number_lower(parcel_uid)),
                count(DISTINCT md5_number_lower(parcel_uid)) FILTER (situs_address_id IS NOT NULL),
@@ -1094,24 +1130,30 @@ def coverage(con: duckdb.DuckDBPyConnection, read: dict[str, dict[str, str]]) ->
         if f in table:
             table[f]["properties"], table[f]["addressed"] = int(n), int(at)
             table[f]["sources"] |= set(sids)
+    for f, sids in con.execute("""SELECT left(parcel_uid, 5), list(DISTINCT source_id)
+                                  FROM parcel_values GROUP BY 1""").fetchall():  # fmt: skip
+        if f in table:
+            table[f]["sources"] |= set(sids)
     for f, sid, n in con.execute("""SELECT left(parcel_uid, 5), source_id, count(*)
                                     FROM tax_delinquencies GROUP BY ALL""").fetchall():  # fmt: skip
         if f in table:
             table[f]["lists"] += int(n)
             table[f]["sources"].add(sid)
-    # A paper's county is its parties'; one that prints no name has its parcel's, or that of its
-    # source when the source is of one county. Sources are told apart by a number and papers by
-    # half of an MD5 (DuckDB's own hash() is not unique enough): the full texts of a large state's
-    # papers do not fit in memory. A date after today is a slip in the source, not how far it goes.
+    # A paper's county is its parties'; one that prints no name, or only the state, has its
+    # parcel's, or that of its source when the source is of one county; else it is `nowhere`.
+    # Sources are told apart by a number and papers by half of an MD5 (DuckDB's own hash() is not
+    # unique enough): the full texts of a large state's papers do not fit in memory. A date after
+    # today is a slip in the source, not how far it goes.
     paper = "md5_number_lower(s || ' ' || instrument_uid)"
-    for f, sid, n, tied, lost, sold, lo, hi, book in con.execute(f"""
+    for f, sid, n, tied, lost, alone, sold, lo, hi, book in con.execute(f"""
         WITH src AS (SELECT source_id, row_number() OVER (ORDER BY source_id) AS s,
                             source_id IN (SELECT source_id FROM _books) AS book FROM sources),
-             place AS (SELECT s, {paper} AS h, min(left(jurisdiction, 5)) AS fips
+             place AS (SELECT s, {paper} AS h,
+                              min(left(jurisdiction, 5)) FILTER (length(jurisdiction) >= 5) AS fips
                        FROM instrument_parties JOIN names USING (source_id, party_id)
                        JOIN src USING (source_id) GROUP BY 1, 2),
              home AS (SELECT s, min(fips) AS fips FROM place GROUP BY 1
-                      HAVING count(DISTINCT fips) = 1),
+                      HAVING count(DISTINCT fips) = 1 AND count(*) = count(fips)),
              tied AS (SELECT s, {paper} AS h, min(left(parcel_uid, 5)) AS fips,
                              true AS tie
                       FROM instrument_parcels JOIN src USING (source_id) GROUP BY 1, 2),
@@ -1123,20 +1165,20 @@ def coverage(con: duckdb.DuckDBPyConnection, read: dict[str, dict[str, str]]) ->
              told AS (SELECT coalesce(p.fips, t.fips, h.fips) AS fips, i.s, count(*) AS n,
                              count(tie) AS tied,
                              count(*) FILTER (p.h IS NULL AND tie IS NULL) AS lost,
+                             count(*) FILTER (p.h IS NOT NULL AND tie IS NULL) AS alone,
                              count(*) FILTER (sale) AS sold, min(recorded_on) AS lo,
                              max(recorded_on) FILTER (recorded_on <= current_date) AS hi
                       FROM paper i LEFT JOIN place p USING (s, h) LEFT JOIN home h USING (s)
                       LEFT JOIN tied t USING (s, h) GROUP BY 1, 2)
-        SELECT fips, source_id, n, tied, lost, sold, lo, hi, book
+        SELECT fips, source_id, n, tied, lost, alone, sold, lo, hi, book
         FROM told JOIN src USING (s)""").fetchall():  # noqa: S608  # fmt: skip
-        if f not in table:
-            continue
-        c = table[f]
+        c = table.get(f, nowhere)
         c["sources"].add(sid)
         c["lost"] += int(lost)
         if book:
             c["papers"] += int(n)
             c["on_parcel"] += int(tied)
+            c["by_name"] += int(alone)
             c["first"] = min(filter(None, (c["first"], lo)), default=None)
             c["last"] = max(filter(None, (c["last"], hi)), default=None)
         else:
@@ -1164,7 +1206,10 @@ def coverage(con: duckdb.DuckDBPyConnection, read: dict[str, dict[str, str]]) ->
         c["oldest_read"] = min((a["first"] for a in ages), default=None)
         c["newest_read"] = max((a["last"] for a in ages), default=None)
         c["sources"] = sorted(c["sources"])
+    private = con.execute("""SELECT (SELECT count(*) FROM _private_docs)
+                                    + (SELECT count(*) FROM _private_cases)""").fetchone()
     made = con.execute("SELECT max(indexed_at)::DATE FROM sources").fetchone()
     return {"states": states, "counties": sorted(table.values(), key=lambda c: c["fips"]),
-            "missing": empty, "unplaced": unplaced, "made": made[0] if made else None,
+            "missing": empty, "unplaced": unplaced, "nowhere": nowhere,
+            "private": int(private[0]) if private else 0, "made": made[0] if made else None,
             "suppression": search.suppression_keys() is not None}  # fmt: skip

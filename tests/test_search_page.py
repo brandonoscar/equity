@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import io
 import json
+import shutil
 from collections.abc import Iterator
 from datetime import date
 from pathlib import Path
@@ -244,6 +245,7 @@ def test_a_state_that_prints_dashes_in_every_number(q: str) -> None:
         ('18097-49-07-15-1a8-002.000-10.1', '7')) t(parcel_uid, parid_raw)""")
     con.execute("CREATE TABLE instrument_parcels AS SELECT parcel_uid FROM parcels WHERE false")
     con.execute("CREATE TABLE tax_delinquencies AS SELECT parcel_uid FROM parcels WHERE false")
+    con.execute("CREATE TABLE _valued AS SELECT parcel_uid FROM parcels WHERE false")
     assert sp.parcels_like(con, q) == [
         "18097-49-07-15-1a8-002.000-10.1", "18097-49-07-15-1a8-002.000-101"]  # fmt: skip
     assert sp.parcels_like(con, q[:-1]) == []
@@ -742,16 +744,25 @@ def test_a_private_case_finds_nobody_even_by_its_list_of_debtors(
     assert sp.find(silent, name)["parties"]["total"] == 0
 
 
-@pytest.mark.parametrize(("kind", "private"), [
-    ("Medical", True), ("COMPLAINT CONTRACT OTHER NURSING HOME PAYMENT", True),
-    ("Domestic Relations Support", True), ("Juvenile Probation Judgment", True),
-    ("FAM-CUSTODY", True), ("FAM-DIV/PFA", True), ("Domestic Violence: Short-Term", True),
-    ("PROFESSIONAL LIABILITY - MEDICAL", False), ("Medical Malpractice", False),
-    ("Domesticated Judgment", False), ("Domestic Judgment", False), ("Municipal Lien", False),
-    ("Debt Collection: Credit Card", False), ("Contract: Employment Dispute", False),
+@pytest.mark.parametrize(("kind", "nature", "private"), [
+    ("Medical", None, True), ("COMPLAINT CONTRACT OTHER NURSING HOME PAYMENT", None, True),
+    ("Domestic Relations Support", None, True), ("Juvenile Probation Judgment", None, True),
+    ("civil", "FAM-CUSTODY", True), ("civil", "FAM-DIV/PFA", True), (None, "Medical", True),
+    ("Domestic Violence: Short-Term", None, True), ("Stalking Protective Order", None, True),
+    ("Termination of Parental Rights", None, True), ("Dependency", None, True),
+    ("Medical debt (not malpractice)", None, True),
+    ("Civil: Professional Liability", "Medical", False), ("civil", "MLP/M MEDICAL", False),
+    ("PROFESSIONAL LIABILITY - MEDICAL", None, False), ("Medical Malpractice", None, False),
+    ("Medical Device Product Liability", None, False), ("Technical Support Contract", None, False),
+    ("Praecipe for Satisfaction and/or Termination", None, False), (None, None, False),
+    ("Domesticated Judgment", None, False), ("Domestic Judgment", None, False),
+    ("Municipal Lien", None, False), ("Consumer Protection", None, False),
+    ("Debt Collection: Credit Card", "Contract: Employment Dispute", False),
 ])  # fmt: skip
-def test_which_kinds_of_case_are_private(kind: str, private: bool) -> None:
-    assert bool(sp._PRIVATE_SUIT.search(kind)) is private
+def test_which_kinds_of_case_are_private(
+    kind: str | None, nature: str | None, private: bool
+) -> None:
+    assert sp.private_suit(kind, nature) is private
 
 
 def test_courts_that_name_no_county_are_still_counted(silent: duckdb.DuckDBPyConnection) -> None:
@@ -800,6 +811,56 @@ def test_a_long_list_is_cut_and_says_so(site: web.Site, monkeypatch: pytest.Monk
     assert "properties only" not in _ok(site, who)
     monkeypatch.setattr(sp, "MAX_TIED", 1)
     assert "Read from the first 1 properties only." in _ok(site, who)
+
+
+def test_a_cut_that_found_nobody_is_said(site: web.Site, monkeypatch: pytest.MonkeyPatch) -> None:
+    who = f"/name?key=ALDER+JOAN+{T}"
+    monkeypatch.setattr(sp, "MAX_TIED", 0)
+    assert "Read from the first 0 properties only. None found there." in _ok(site, who)
+
+
+@pytest.fixture
+def odd(db: Path, tmp_path: Path) -> Iterator[duckdb.DuckDBPyConnection]:
+    """The same file where the book's names carry only the state, and a second county list prints
+    two values, one for a property that no roll lists."""
+    path = Path(shutil.copy(db, tmp_path / "odd.duckdb"))
+    c = connect(path)
+    c.execute("UPDATE names SET jurisdiction = '54' WHERE source_id = ?", [BOOK])
+    c.execute("""INSERT INTO parcel_values (source_id, parcel_uid, tax_year, appraised_total)
+                 VALUES ('wv.wood.values', '54107-77', 2026, 900),
+                        ('wv.wood.values', ?, 2030, 950)""", [LOT])  # fmt: skip
+    yield c
+    c.close()
+
+
+def test_papers_that_give_no_county_are_counted_and_said(odd: duckdb.DuckDBPyConnection) -> None:
+    c = sp.coverage(odd, {})
+    tied = next(x for x in c["counties"] if x["fips"] == "54105")
+    # the one that prints a parcel is in its county; the plat with neither is still told of
+    assert (tied["papers"], tied["on_parcel"], tied["lost"]) == (1, 1, 0)
+    assert (c["nowhere"]["papers"], c["nowhere"]["lost"]) == (12, 1)
+    home = web.Page(c).home()
+    assert "12 papers and listed sales give no county" in home
+    assert "1 papers are held with no name and no parcel number" in home
+
+
+def test_a_value_no_roll_lists_is_found_and_its_source_named(
+    odd: duckdb.DuckDBPyConnection,
+) -> None:
+    site = web.Site(odd, web.Page(sp.coverage(odd, {})))
+    for target in ("/parcel?id=54107-77", "/search?q=54107-77"):
+        assert "$900 appraised, 2026" in _ok(site, target)
+    page = _ok(site, "/parcel?id=54107-77")
+    assert "not on the property roll held here, so its owner is not known" in page
+    assert "Value from wv.wood.values." in page
+    assert "Value from wv.wood.values." in _ok(site, f"/parcel?id={LOT}")
+    wood = next(x for x in site.page.cover["counties"] if x["fips"] == "54107")
+    assert "wv.wood.values" in wood["sources"]
+
+
+def test_the_kinds_never_shown_by_name_are_told_to_everyone(site: web.Site) -> None:
+    for target in ("/", "/search?q=zzz+nobody", f"/name?key=ALDER+JOAN+{T}"):
+        assert "held and never shown under a name" in _ok(site, target)
 
 
 def test_a_date_after_today_is_said_to_be_one() -> None:
