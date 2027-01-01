@@ -61,8 +61,9 @@ From each table:
                           Lines are co-debtors only when their debtors (judgment_obligor:
                           party id or name words) are disjoint; when they share a debtor the
                           reason is same_debtor_satisfied (the same debtor listed twice). A
-                          garnishee's line (role 'garnishee', or a name ending '- Garnishee')
-                          neither gets nor gives any of them; when either line has no debtor
+                          garnishee's line (role 'garnishee', a name ending '- Garnishee' or
+                          '- Garn', or a bank's name: BANK_WORDS) neither gets nor gives any
+                          of them; when either line has no debtor
                           stored the reason is twin_satisfied_debtor_unknown (twins)
 
 Nothing here says a claim is still owed: a claim with no statement may simply have one that
@@ -144,9 +145,22 @@ CASE_PARTY_COLS = {"case_uid": V, "party_id": V, "role": V, "source_id": V,
 # A garnishee (a bank or employer served with a writ) is listed by CountySuite as a line of the
 # judgment, with the debtor's case, date, amount and creditor; it owes nothing on it. Known by
 # the role 'garnishee' (judgment_obligor or case_party) where an adapter writes one, else by
-# its name: CountySuite prints 'BANK - Garnishee', cut at 50 characters ('- Garnish').
+# its name: CountySuite prints 'BANK - Garnishee', shortened ('- Garn') or cut at 50
+# characters ('- Garnish', '- Garnishe'). Only after a dash or paren, at the end: surnames such
+# as Garner or Garnett are not garnishees.
 GARNISHEE_ROLE = "garnishee"
-GARNISHEE_NAME = r"(?i)\bgarnishee\b|[-(]\s*garnish(e|ee)?\)?\s*$"
+GARNISHEE_NAME = r"(?i)\bgarnishee\b|[-(]\s*garn(ish(e|ee)?)?\)?\s*$"
+# CountySuite also lists a writ's garnishee bank with no garnishee mark at all ('TESTCITY BANK
+# N.A.'), with the debtor's case, date, amount and creditor. A line whose party has one of these
+# words (whole words, after punctuation becomes a space) is read as a garnishee's: it neither
+# gets nor gives a twin statement, so it reads as it did before the twin rule, and so does a
+# person whose only satisfied twin is such a line. A bank that really is a co-debtor loses the
+# label too: that costs a "not stated" reading, never a "paid" one. 'TRUST' alone is not here:
+# a family trust is a debtor; 'TRUST COMPANY' is.
+BANK_WORDS = ("BANK", "BANKS", "BANCORP", "BANCSHARES", "BANKING", "CREDIT UNION", "CU",
+              "FCU", "N A", "NATIONAL ASSOCIATION", "SAVINGS", "FSB", "TRUST COMPANY",
+              "TRUST CO", "PSECU", "FARGO")  # fmt: skip
+BANK_NAME = "(^| )(" + "|".join(BANK_WORDS) + ")( |$)"
 INST_COLS = {"row_id": V, "instrument_uid": V, "source_id": V, "doc_type": V, "doc_type_raw": V,
              "recorded_on": "DATE", "instrument_number": V, "book": V, "page": V,
              "legal_desc_raw": V}  # fmt: skip
@@ -435,8 +449,10 @@ def twins(con: duckdb.DuckDBPyConnection, p: str) -> None:
     common (party id or name words), same_debtor_satisfied when they share one (the same
     debtor listed twice: the record does not say whether it is a second listing or a second
     judgment), twin_satisfied_debtor_unknown when either line has no debtor stored (who the
-    satisfaction was for is not known). None when either line names a garnishee: a
-    garnishee owes nothing on the judgment, and its line is read as before."""
+    satisfaction was for is not known). None when either line names a garnishee or a bank
+    (BANK_WORDS): a garnishee owes nothing on the judgment, and its line is read as before.
+    Names are compared word for word: one debtor typed two ways ('NADINE' / 'DADINE') reads
+    as two."""
     con.execute(f"""
         CREATE OR REPLACE TEMP TABLE {p}debtor AS
         SELECT o.judgment_uid, o.source_id,
@@ -446,7 +462,10 @@ def twins(con: duckdb.DuckDBPyConnection, p: str) -> None:
                    ''), 'id:' || o.party_id)) AS ks,
                bool_or(lower(trim(coalesce(o.role, ''))) = {_lit(GARNISHEE_ROLE)}
                        OR coalesce(regexp_matches(n.raw_name, {_lit(GARNISHEE_NAME)}), false)
-                       OR cp.party_id IS NOT NULL) AS garnishee
+                       OR cp.party_id IS NOT NULL) AS garnishee,
+               bool_or(regexp_matches(trim(regexp_replace(upper(coalesce(n.raw_name, '')),
+                                                          '[^A-Z0-9]+', ' ', 'g')),
+                                      {_lit(BANK_NAME)})) AS bank
         FROM {p}oblig o
         JOIN {p}judg j ON j.judgment_uid = o.judgment_uid AND j.source_id = o.source_id
          AND j.superseded_at IS NULL
@@ -486,8 +505,8 @@ def twins(con: duckdb.DuckDBPyConnection, p: str) -> None:
          AND dt.source_id = t.source_id
         JOIN {p}event e ON e.judgment_uid = t.judgment_uid AND e.source_id = t.source_id
          AND e.event = 'satisfied' AND e.superseded_at IS NULL
-        WHERE j.superseded_at IS NULL AND NOT coalesce(dj.garnishee, false)
-          AND NOT coalesce(dt.garnishee, false)
+        WHERE j.superseded_at IS NULL AND NOT coalesce(dj.garnishee OR dj.bank, false)
+          AND NOT coalesce(dt.garnishee OR dt.bank, false)
     """)  # noqa: S608
 
 

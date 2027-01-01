@@ -96,20 +96,26 @@ Who each line is against (`judgment_obligor`, then `party`) decides which readin
 | name no debtor in common (party id, or the words of the name in any order) | `co-debtor's line satisfied, this one not stated` |
 | share a debtor (the same debtor listed twice, or a second judgment the record doesn't tell apart) | `same debtor's other line satisfied, this one not stated` (never paid) |
 | either has no debtor stored | `a line of this judgment satisfied, whose not stored` |
-| either names a garnishee | as before the twin rule (a garnishee owes nothing on the judgment) |
+| either names a garnishee or a bank | as before the twin rule (a garnishee owes nothing on the judgment) |
 
 A garnishee is known by the role `garnishee` (`judgment_obligor.role` or `case_party.role`)
 where an adapter writes one. No PA CountySuite source does today (obligor role is `principal`,
-case party role `debtor`), so it is known by its name: `... - Garnishee`, or CountySuite's cut
-at 50 characters (`- Garnish`, `- Garnishe`). A bank served with a writ and listed with no such
-mark can't be told from a co-debtor in the stored rows.
+case party role `debtor`), so it is known by its name: `... - Garnishee`, `- Garn`, or
+CountySuite's cut at 50 characters (`- Garnish`, `- Garnishe`). CountySuite also lists a writ's
+bank with no such mark, so a line whose party name has a bank word (`claim_events.BANK_WORDS`:
+BANK, CREDIT UNION, CU, FCU, N A, SAVINGS, TRUST COMPANY, PSECU, FARGO and the like) is read the
+same way, and so is a person whose only satisfied twin is such a line. A bank that really is a
+co-debtor loses the label too, and reads as before.
+
+Names are compared word for word. One debtor typed two ways (one letter apart) reads as two
+debtors, so that line reads co-debtor where "same debtor" is right. No fuzzy match is made.
 
 Measured on stored rows, as of 2026-12-31 (lines moved from PR 523's reading):
 
 | court | unpaid before | unpaid after | co-debtor | same debtor | whose not stored |
 |---|---:|---:|---:|---:|---:|
 | Lancaster | 33,722 | 33,667 | 63 | 5 | 56 |
-| Dauphin | 46,086 | 45,994 | 342 | 220 | 9 |
+| Dauphin | 46,086 | 46,037 | 106 | 215 | 9 |
 | Lebanon | 10,835 | 10,812 | 0 | 0 | 23 (no `judgment_obligor` stored) |
 
 Bradford, Butler and Westchester are unchanged.
