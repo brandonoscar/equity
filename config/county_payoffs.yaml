@@ -11,6 +11,8 @@
 #          print lots and share none.
 #   payoff raw codes (instrument.doc_type_raw) that may close a loan; left out, every RELEASE may.
 #          The others still count as possible payoffs, so they can leave a loan open
+#   trustee  regex over a name on a loan's lender side that marks the trustee of a deed of trust
+#          as the clerk prints it: no lender, so it ties nothing
 #   other  regex over a payoff's legal description that says it ends something else
 sources:
   # Hernando County Clerk: "L8 Blk99 Un3 Sub... S T R", several lots joined by " | "
@@ -32,3 +34,9 @@ sources:
   fl.walton.recorder_index:
     payoff: [SATISFACTION]
     other: "\\b(?:OKALOOSA|BAY|HOLMES|WASHINGTON|SANTA ROSA|ESCAMBIA) +(?:COUNTY|CO)\\b"
+  # Coryell County Clerk: no legal text and no citation on any payoff. The clerk prints what each
+  # party is after the name: "TESTNAME A, TR TR TESTNAME A" is the trustee. Only the code RELEASE
+  # pays loans; the others end judgments and tax, mechanic's and child support liens.
+  tx.coryell.recorder_index:
+    payoff: [RELEASE]
+    trustee: ",\\s*TR\\b"

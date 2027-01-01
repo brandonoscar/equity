@@ -351,3 +351,28 @@ def test_hidden_test_counts_a_payoff_of_an_older_loan_as_wrong(tmp_path: Path) -
     )
     assert (wrong["called_paid"], wrong["right_payoff"], wrong["wrong_payoff"]) == (1, 0, 1)
     assert wrong["loans"] == 1 and wrong["loans_paid"] == 0
+
+
+@pytest.mark.parametrize(
+    ("cited", "right", "wrong", "deed", "typo"),
+    [
+        ("M1", 1, 0, 0, 0),
+        ("D1", 0, 1, 1, 0),  # the buyer's deed of the loan's own day
+        ("M9", 0, 1, 0, 1),  # no such paper, one character off the loan's number
+        ("M0", 0, 1, 0, 0),  # as close, and a loan of its own: really another one
+        ("X77", 0, 1, 0, 0),
+    ],
+)
+def test_hidden_test_says_which_wrong_ones_cite_the_deed_or_a_misprint(
+    tmp_path: Path, cited: str, right: int, wrong: int, deed: int, typo: int
+) -> None:
+    src = "tx.tom_green.recorder_index"
+    lake = _lake(tmp_path, src)
+    folder = lake / src / "instrument_ref"
+    folder.mkdir()
+    duckdb.sql(
+        f"SELECT 'R1' AS from_uid, '{cited}' AS to_uid, 'releases' AS ref_type"
+    ).write_parquet(f"{folder}/0.parquet")
+    got = cp.hidden_test(str(lake), src, "2024-07-17", "2026-11-17")
+    assert (got["called_paid"], got["right_payoff"], got["wrong_payoff"]) == (1, right, wrong)
+    assert (got["wrong_cites_deed"], got["wrong_misprint"]) == (deed, typo)

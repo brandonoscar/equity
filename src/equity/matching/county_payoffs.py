@@ -257,6 +257,7 @@ class Rule:
     lot: str | None
     payoff: tuple[str, ...] = ()  # raw codes that close a loan; none given: every RELEASE
     other: str | None = None  # legal text of a payoff that ends something else (a court case)
+    trustee: str | None = None  # a name on a loan's lender side that is its trustee, as printed
 
 
 def rules(config_dir: Path | None = None) -> dict[str, Rule]:
@@ -270,9 +271,13 @@ def rules(config_dir: Path | None = None) -> dict[str, Rule]:
         other = (spec or {}).get("other")
         if other is not None:
             re.compile(str(other))
+        trustee = (spec or {}).get("trustee")
+        if trustee is not None:
+            re.compile(str(trustee))
         out[str(sid)] = Rule(None if lot is None else str(lot),
                              tuple(str(c) for c in (spec or {}).get("payoff") or ()),
-                             None if other is None else str(other))  # fmt: skip
+                             None if other is None else str(other),
+                             None if trustee is None else str(trustee))  # fmt: skip
     return out
 
 
@@ -347,6 +352,19 @@ GROUP BY instrument_uid""")  # noqa: S608 - fixed type lists, and the caller's t
                          WHERE source_id = ? AND list_contains(?, doc_type_raw))""",  # noqa: S608
                 [sid, sid, list(rule.payoff)],
             )
+    # the trustee of a deed of trust lends nothing, and is the same for many lenders
+    con.execute("CREATE OR REPLACE TEMP TABLE cp_trustee (instrument_uid VARCHAR, "
+                "party_id VARCHAR)")  # fmt: skip
+    for sid, rule in use.items():
+        if rule.trustee:
+            con.execute(
+                f"""INSERT INTO cp_trustee SELECT DISTINCT ip.instrument_uid, ip.party_id
+                    FROM {ip} ip JOIN cp_docs d ON d.instrument_uid = ip.instrument_uid
+                      AND d.doc_type = 'MORTGAGE' AND d.source_id = ?
+                    JOIN {party} p ON p.party_id = ip.party_id
+                    WHERE ip.role IN {_in(LENDER_ROLES)} AND regexp_matches(p.raw_name, ?)""",  # noqa: S608
+                [sid, rule.trustee],
+            )
     con.execute(f"""
 CREATE OR REPLACE TEMP TABLE cp_names AS
 SELECT DISTINCT ip.instrument_uid,
@@ -355,7 +373,9 @@ SELECT DISTINCT ip.instrument_uid,
        name_key(p.raw_name) AS k
 FROM {ip} ip JOIN cp_docs USING (instrument_uid) JOIN {party} p ON p.party_id = ip.party_id
 WHERE name_key(p.raw_name) <> '' AND ip.role IN
-      {_in((*BORROWER_ROLES, *LENDER_ROLES, "assignor", "assignee", "grantor", "grantee"))};
+      {_in((*BORROWER_ROLES, *LENDER_ROLES, "assignor", "assignee", "grantor", "grantee"))}
+  AND NOT EXISTS (SELECT 1 FROM cp_trustee t
+                  WHERE t.instrument_uid = ip.instrument_uid AND t.party_id = ip.party_id);
 CREATE OR REPLACE TEMP TABLE cp_suffix AS
 SELECT DISTINCT ip.instrument_uid, name_key(p.raw_name) AS k, {suffix_sql("p.raw_name")} AS sfx
 FROM {ip} ip JOIN cp_docs USING (instrument_uid) JOIN {party} p ON p.party_id = ip.party_id
@@ -403,6 +423,21 @@ WHERE r.ref_type = 'releases';
 
 SCORE_SQL = """
 WITH called AS (SELECT * FROM cp_link WHERE status = 'released_parties'),
+wrong AS (SELECT * FROM called WHERE release_uid IN (SELECT release_uid FROM t_known)
+     AND (release_uid, mortgage_uid) NOT IN (SELECT release_uid, mortgage_uid FROM t_truth)),
+-- of the wrong ones: the payoff cites the buyer's deed of the loan's own day (a Texas release
+-- often names the deed that kept a vendor's lien), or a number one character off the loan's own
+-- that is no loan's: the same debt, or a misprint of it
+deeds AS (SELECT DISTINCT w.release_uid FROM wrong w
+  JOIN t_ref r ON r.from_uid = w.release_uid AND r.ref_type = 'releases'
+  JOIN cp_docs d ON d.instrument_uid = r.to_uid AND d.doc_type = 'DEED'
+  JOIN cp_docs m ON m.instrument_uid = w.mortgage_uid AND m.recorded_on = d.recorded_on
+  JOIN cp_names g ON g.instrument_uid = d.instrument_uid AND g.role = 'grantee'
+  JOIN cp_names b ON b.instrument_uid = m.instrument_uid AND b.role = 'borrower' AND b.k = g.k),
+typos AS (SELECT DISTINCT w.release_uid FROM wrong w
+  JOIN t_ref r ON r.from_uid = w.release_uid AND r.ref_type = 'releases'
+  WHERE levenshtein(r.to_uid, w.mortgage_uid) = 1 AND r.to_uid NOT IN
+    (SELECT instrument_uid FROM t_inst WHERE doc_type IN ('MORTGAGE', 'DEED_OF_TRUST'))),
 in_window AS (SELECT t.* FROM t_truth t JOIN cp_docs r ON r.instrument_uid = t.release_uid
               JOIN cp_docs m ON m.instrument_uid = t.mortgage_uid)
 SELECT
@@ -411,9 +446,9 @@ SELECT
   (SELECT count(*) FROM called) AS called_paid,
   (SELECT count(*) FROM called WHERE (release_uid, mortgage_uid) IN
      (SELECT release_uid, mortgage_uid FROM t_truth)) AS right_payoff,
-  (SELECT count(*) FROM called WHERE release_uid IN (SELECT release_uid FROM t_known)
-     AND (release_uid, mortgage_uid) NOT IN
-     (SELECT release_uid, mortgage_uid FROM t_truth)) AS wrong_payoff,
+  (SELECT count(*) FROM wrong) AS wrong_payoff,
+  (SELECT count(*) FROM deeds) AS wrong_cites_deed,
+  (SELECT count(*) FROM typos WHERE release_uid NOT IN (SELECT * FROM deeds)) AS wrong_misprint,
   (SELECT count(*) FROM called WHERE release_uid NOT IN
      (SELECT release_uid FROM t_known)) AS no_answer,
   (SELECT count(*) FROM cp_link WHERE status = 'one_of_n') AS one_of_n,
