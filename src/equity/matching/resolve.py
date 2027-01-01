@@ -4037,7 +4037,7 @@ TABLES_READ = ("address", "party", "instrument", "instrument_party", "instrument
                "case_party", "court_case", "docket_entry", "party_identifier",
                "judgment_detail", "claim_holder", "judgment_lien_filing", "clock_event",
                "title_vesting", "record_coverage", "instrument_case",
-               "judgment_obligor")  # fmt: skip
+               "judgment_obligor", "data_issue")  # fmt: skip
 
 
 # Lists that name the people behind businesses nationwide (carrier officers, NPI authorized
