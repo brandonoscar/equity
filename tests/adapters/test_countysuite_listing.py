@@ -3,6 +3,7 @@ the entry page, searches, case openings and the case page's judgment call."""
 
 from __future__ import annotations
 
+import dataclasses
 import html
 import json
 import urllib.parse
@@ -117,19 +118,21 @@ class FakePortal:
         return 200, _page(self.shown, "S" if small else self.state, capped).encode(), "text/html"
 
 
-def _adapter(portal: FakePortal, sid: str = CIVIL) -> CountySuiteListing:
+def _adapter(portal: FakePortal, sid: str = CIVIL, addresses: bool = False) -> CountySuiteListing:
+    """The county's adapter on a fake portal; plain cases are opened only with `addresses` (the
+    config's open_for_addresses), so the listing's own reading is tested without it."""
     client = PoliteClient(min_interval_s=0, retries=0, transport=portal.get,
                           post_transport=portal.post, sleep=lambda _s: None,
                           now=lambda: AT)  # fmt: skip
     cls = by_source_id(sid)
     assert issubclass(cls, CountySuiteListing)
-    adapter = cls(client=client)
-    return adapter
+    cfg = dataclasses.replace(cls.config, open_for_addresses=addresses)
+    return type(cls.__name__, (cls,), {"config": cfg})(client=client)
 
 
-def _load(portal: FakePortal, sid: str = CIVIL,
+def _load(portal: FakePortal, sid: str = CIVIL, addresses: bool = False,
           **params: str) -> tuple[dict[str, Any], dict[str, list[Mapping[str, Any]]]]:  # fmt: skip
-    adapter = _adapter(portal, sid)
+    adapter = _adapter(portal, sid, addresses)
     fetched = adapter.fetch(FetchRequest({"year": "2018", "block": "00", **params}))
     tables: dict[str, list[Mapping[str, Any]]] = {}
     for r in adapter.normalize(fetched):
@@ -342,3 +345,98 @@ def test_recorded_fixtures_normalize() -> None:
             Fetched(sid, "fixture", AT, 200, path.read_bytes(), "application/json")))  # fmt: skip
         assert sum(r.table == "judgment" for r in rows) == n_judgments
         assert all(r.row["raw_name"].startswith("TESTOWNER") for r in rows if r.table == "party")
+
+
+def test_an_opened_case_keeps_its_debtors_address() -> None:
+    placed = {"CaseContactCategoryName": "Defendant", "IsPrivate": False, "ContactId": 4,
+              "Contact": {"ContactId": 4, "LastNameFirstFullName": "DOE, JANE",
+                          "DateOfBirth": "1970-01-01",
+                          "ContactAddresses": [{"IsMailing": True, "IsPrivate": False,
+                                                "EndDate": None,
+                                                "Address": {"Address1": "12 TEST RD",
+                                                            "City": "EASTON", "State": "PA",
+                                                            "PostalCode": "18042",
+                                                            "Phone": "555-0100"}}]}}  # fmt: skip
+    portal = FakePortal(
+        [_row("2018-00001", "Civil: Contract", "DOE, JANE", "$5969.01", "Debt Collection")],
+        [_entry(1, "2018-04-23", 5969.01, "DEFAULT JUDGMENT INDEXED", "DOE, JANE",
+                DebtorContact=placed)],
+    )  # fmt: skip
+    data, t = _load(portal, SUIT)
+    assert data["cases"][0]["DebtorAddresses"] == [
+        {"ContactId": 4, "Name": "DOE, JANE", "Address1": "12 TEST RD", "Address2": None,
+         "City": "EASTON", "State": "PA", "PostalCode": "18042"}
+    ]  # fmt: skip
+    assert "555-0100" not in json.dumps(data) and "1970-01-01" not in json.dumps(data)
+    (address,) = t["address"]
+    assert (address["line1"], address["city"], address["zip5"]) == ("12 TEST RD", "EASTON", "18042")
+    placed_parties = [p for p in t["party"] if p["address_id"] == address["address_id"]]
+    assert len(placed_parties) == 1
+    assert {o["party_id"] for o in t["judgment_obligor"]} == {placed_parties[0]["party_id"]}
+
+
+def test_with_open_for_addresses_a_plain_case_is_opened_for_its_debtors_address_only() -> None:
+    placed = {"CaseContactCategoryName": "Defendant", "IsPrivate": False, "ContactId": 4,
+              "Contact": {"ContactId": 4, "LastNameFirstFullName": "DOE, JANE",
+                          "ContactAddresses": [{"IsPrimary": True, "Address": {
+                              "Address1": "12 TEST RD", "City": "EASTON", "State": "PA",
+                              "PostalCode": "18042"}}]}}  # fmt: skip
+    rows = [_row("2018-00001", DJ, "DOE, JANE", "$950.10 (S - Satisfied - 10/30/2023)"),
+            _row("2018-00001", DJ, "DOE, JOHN", "$950.10 (S - Satisfied - 10/30/2023)"),
+            _row("2018-00004", "Something New", "ROE, R", "$0.00")]  # fmt: skip
+    # An entry that would change the judgment if it were read as one.
+    entries = [_entry(1, "2019-02-02", 1.0, "SOMETHING", "DOE, JANE", DebtorContact=placed)]
+    plain, plain_t = _load(FakePortal(rows, entries))
+    portal = FakePortal(rows, entries)
+    data, t = _load(portal, addresses=True)
+    # Only the case with an amount is opened; its judgment is the listing's, as without the
+    # switch, and its debtor now has the address.
+    assert portal.opened == ["C-48-CV-2018-00001"] and "Entries" not in data["cases"][0]
+    assert data["opened"] == 0 and data["opened_for_addresses"] == 1  # "opened" keeps its sense
+    assert data["addresses_unread"] == []
+    for table, fields in (("judgment", ("judgment_uid", "entered_on", "principal")),
+                          ("judgment_event", ("judgment_uid", "event", "event_date")),
+                          ("judgment_obligor", ("judgment_uid", "party_id"))):  # fmt: skip
+        assert [[r[f] for f in fields] for r in t[table]] == [
+            [r[f] for f in fields] for r in plain_t[table]
+        ]
+    (address,) = t["address"]
+    assert (address["line1"], address["zip5"]) == ("12 TEST RD", "18042")
+    placed_ids = {p["party_id"] for p in t["party"] if p["address_id"] == address["address_id"]}
+    owed = {o["party_id"] for o in t["judgment_obligor"]}
+    assert len(placed_ids) == 1 and placed_ids < owed  # DOE, JOHN has no address on record
+    assert "DebtorAddresses" not in plain["cases"][0] and "address" not in plain_t
+
+
+def test_northampton_opens_plain_cases_for_addresses() -> None:
+    cls = by_source_id(CIVIL)
+    assert issubclass(cls, CountySuiteListing)
+    assert cls.config.open_for_addresses
+
+
+def test_an_address_only_open_that_fails_loses_only_the_addresses() -> None:
+    class NoRedirect(FakePortal):
+        def post(self, url: str, headers: Mapping[str, str], body: bytes,
+                 timeout: float) -> tuple[int, bytes, str]:  # fmt: skip
+            if "__EVENTTARGET=grid" in body.decode():
+                return 200, b"<html>no case here</html>", "text/html"
+            return super().post(url, headers, body, timeout)
+
+    rows = [_row("2018-00001", DJ, "DOE, JANE", "$950.10 (S - Satisfied - 10/30/2023)")]
+    _, plain_t = _load(FakePortal(rows))
+    data, t = _load(NoRedirect(rows), addresses=True)
+    assert data["addresses_unread"] == ["C-48-CV-2018-00001"] and "address" not in t
+    assert [j["judgment_uid"] for j in t["judgment"]] == [
+        j["judgment_uid"] for j in plain_t["judgment"]
+    ]
+    assert "debtor_addresses_unread" in {i["issue_code"] for i in t["data_issue"]}
+
+
+def test_a_garnishees_address_is_not_kept() -> None:
+    portal = _garnished()
+    bank = portal.entries[2]["DebtorContact"]
+    bank["Contact"]["ContactAddresses"] = [
+        {"IsMailing": True, "Address": {"Address1": "77 GARNISHEE AVE", "City": "EASTON",
+                                        "State": "PA", "PostalCode": "18042"}}]  # fmt: skip
+    data, t = _load(portal, addresses=True)
+    assert "GARNISHEE AVE" not in json.dumps(data) and "address" not in t
