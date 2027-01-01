@@ -70,6 +70,7 @@ from equity.adapters.duprocess import duprocess_adapters
 from equity.adapters.dutchess_clerk import dutchess_clerk_adapters
 from equity.adapters.eagleweb import eagleweb_adapters
 from equity.adapters.eagleweb_filing import eagleweb_filing_adapters
+from equity.adapters.eagleweb_guest import eagleweb_guest_adapters
 from equity.adapters.eagleweb_liber import eagleweb_liber_adapters
 from equity.adapters.eagleweb_list import eagleweb_list_adapters
 from equity.adapters.edoctec_records import edoctec_records_adapters
@@ -255,7 +256,9 @@ from equity.adapters.tyler_eagleweb import all_tyler_eagleweb_adapters
 from equity.adapters.tyler_research import tyler_research_adapters
 from equity.adapters.tyler_selfservice import all_tyler_selfservice_adapters
 from equity.adapters.ut.utah_recorder_index import UtahRecorderIndex
+from equity.adapters.ut_judgment_documents import UtJudgmentDocuments
 from equity.adapters.ut_judgments import UtWeeklyJudgments
+from equity.adapters.va_property_cards import property_card_adapters
 from equity.adapters.vendor_payments import all_vendor_payment_adapters
 from equity.adapters.voter_files import BoulderCountyVoterFile, NorthCarolinaVoterFile
 from equity.adapters.vt_probate_calendars import VermontProbateCalendars
@@ -288,6 +291,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *all_lien_adapters(),
     *all_well_adapters(),
     *all_deed_adapters(),
+    *property_card_adapters(),  # Virginia commissioners' property cards: owner lists
     LocalZoningAdapter,
     NJMunicipalCodeLinks,
     ColoradoUCC,
@@ -414,6 +418,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *cogov_index_adapters(),  # cogov.net county clerk (Canadian OK)
     *clerktrack_adapters(),  # ClerkTrack Web county clerks (NM)
     *edoctec_webforms_adapters(),  # eDocTec WebForms county clerk (Fayette TX)
+    *eagleweb_guest_adapters(),  # Tyler EagleWeb public login (Garfield CO, Washington UT)
     *eagleweb_list_adapters(),  # Tyler EagleWeb result lists (Lubbock and Tom Green TX)
     *computer_arts_adapters(),  # Computer Arts Recorded Documents recorders (ID)
     *bis_namepick_adapters(),  # BIS name-pick register of deeds (Forsyth NC)
@@ -511,6 +516,7 @@ _ALL: tuple[type[Adapter], ...] = (
     HarrisDistrictCivilJudgments,
     WaSuperiorJudgments,  # Washington superior courts, statewide Judgment Search
     UtWeeklyJudgments,  # Utah district courts, weekly Judgments Report
+    UtJudgmentDocuments,  # Utah: signed district court judgments, daily zips of PDFs
     RichmondCivilJudgments,  # Augusta-Richmond County GA Superior and State Court dockets
     WilliamsonJpCivil,  # Williamson County TX justice courts (Odyssey Public Access)
     HarrisDistrictCivilCaseParties,

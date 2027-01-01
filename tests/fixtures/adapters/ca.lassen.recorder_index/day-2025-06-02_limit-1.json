@@ -1,0 +1,190 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "ORDER SUCCESSION REAL PROPERTY",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D215EB",
+    "TESTOWNER AB6BAA"
+   ],
+   "grantors": [
+    "TESTOWNER 6F9805"
+   ],
+   "legal": [],
+   "number": "2025-01650",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ABSTRACT OF JUDGMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER E46B0A"
+   ],
+   "grantors": [
+    "TESTOWNER 36D9E8"
+   ],
+   "legal": [],
+   "number": "2025-01657",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "TAX LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 217355"
+   ],
+   "grantors": [
+    "TESTOWNER 6A4E8E"
+   ],
+   "legal": [],
+   "number": "2025-01654",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "AFFIDAVIT CHANGE OF TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D3179F"
+   ],
+   "grantors": [
+    "TESTOWNER D9C470",
+    "TESTOWNER 18CFDB",
+    "TESTOWNER 0C865E",
+    "TESTOWNER 5088DB"
+   ],
+   "legal": [],
+   "number": "2025-01664",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RESCISSION OF NTC OF DEFAULT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER E6F61E"
+   ],
+   "grantors": [],
+   "legal": [],
+   "number": "2025-01669",
+   "page": null,
+   "refs": [
+    "2020-03133"
+   ]
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTION OF TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 764152 CO"
+   ],
+   "grantors": [
+    "TESTOWNER 76A030",
+    "TESTOWNER C4A469"
+   ],
+   "legal": [],
+   "number": "2025-01661",
+   "page": null,
+   "refs": [
+    "2020-02464"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 245A97"
+   ],
+   "grantors": [
+    "TESTOWNER D3179F",
+    "TESTOWNER D9C470",
+    "TESTOWNER 18CFDB"
+   ],
+   "legal": [],
+   "number": "2025-01666",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 76A030",
+    "TESTOWNER C4A469"
+   ],
+   "grantors": [],
+   "legal": [],
+   "number": "2025-01662",
+   "page": null,
+   "refs": [
+    "2020-02464"
+   ]
+  },
+  {
+   "book": null,
+   "code": "QUIT CLAIM DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 346DB5"
+   ],
+   "grantors": [
+    "TESTOWNER 346DB5",
+    "TESTOWNER AC4AA5",
+    "TESTOWNER A72C3A"
+   ],
+   "legal": [],
+   "number": "2025-01671",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "AFFIDAVIT DEATH TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 6DB6F0",
+    "TESTOWNER 30D9B5",
+    "TESTOWNER 8E5BD3"
+   ],
+   "legal": [],
+   "number": "2025-01663",
+   "page": null,
+   "refs": [
+    "2005-09654"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER A600A9"
+   ],
+   "grantors": [
+    "TESTOWNER 76A030"
+   ],
+   "legal": [],
+   "number": "2025-01673",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 26,
+ "total": 26,
+ "unit": "documents"
+}

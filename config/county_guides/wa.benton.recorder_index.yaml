@@ -1,0 +1,95 @@
+# Benton County, WA (Prosser): its index prints no land at all, only the kind of paper, the day and the names. Format: docs/county_guides.md.
+# What it does have is the number of the earlier paper, in a field of its own, on releases, assignments, modifications and subordinations. The loader has
+# stored it as a reference already, so this guide adds no link: it says how often those references are right, and why no paper can be put on a parcel.
+version: 1
+source_id: wa.benton.recorder_index
+roll:
+  source_id: wa.benton.parcels
+  county: "53005"
+ties: []
+citations:
+  - {id: stored, stored: true}
+checks: []
+# Counts below: the tuning half (149 even files) of 300 of the 804 files stored, 21,922 papers of 19 December 2016 to 4 February 2020.
+not_possible:
+  - what: the parcel of any paper
+    why: >-
+      no paper prints a parcel number, a plat, a lot or a street. 1,016 of 21,922 have a text, and it is an amount or a file number (896 papers of the type
+      OTHER, 77 federal liens, 40 court orders)
+  - what: deeds by the assessor's list of sales
+    why: >-
+      the list has the parcel, the day and the seller of 344,433 sales up to 12 April 2022, but the number in it is the assessor's own (the property and the
+      sale), not the recorder's, and it has no book and page
+  - what: loans made before the index begins (12 December 2016)
+    why: 4,143 of 5,433 references on releases and 324 of 391 on assignments name an older paper, some 40 of them by a number in another form (six digits without a year, or a space inside)
+  - what: partial releases
+    why: none of 118 has a reference stored
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 834569298
+  half: held
+  files: 151
+  documents: 21433
+  first_day: 2016-12-12
+  last_day: 2020-02-07
+  files_checked: 161
+  owners_as_of: 2026-12-24
+  ties: {}
+  alone: {}
+  several: {}
+  first_rule:
+    DEED_OF_TRUST: {documents: 5246, tied: 0}
+    RELEASE: {documents: 5176, tied: 0}
+    DEED: {documents: 4280, tied: 0}
+    ASSIGNMENT: {documents: 491, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 173, tied: 0}
+    EASEMENT: {documents: 179, tied: 0}
+    MODIFICATION: {documents: 136, tied: 0}
+    PARTIAL_RELEASE: {documents: 139, tied: 0}
+    AFFIDAVIT: {documents: 121, tied: 0}
+    NOTICE_OF_SALE: {documents: 76, tied: 0}
+    TAX_LIEN_FEDERAL: {documents: 68, tied: 0}
+    SUBORDINATION: {documents: 71, tied: 0}
+    COURT_ORDER: {documents: 63, tied: 0}
+    RESTRICTIVE_COVENANT: {documents: 49, tied: 0}
+    MORTGAGE: {documents: 37, tied: 0}
+    LEASE: {documents: 25, tied: 0}
+    FIXTURE_FILING: {documents: 22, tied: 0}
+  citations:
+    stored:
+      RELEASE:
+        documents: 5176
+        printed: 5159
+        found: 482
+        several: 0
+        checks:
+          same_name: {right: 343, of: 344, unknown: 138, chance: 0.0}
+          any_name: {right: 465, of: 465, unknown: 17, chance: 0.0065}
+        verdict: links
+      ASSIGNMENT:
+        documents: 491
+        printed: 397
+        found: 28
+        several: 0
+        checks:
+          any_name: {right: 28, of: 28, chance: 0.0741}
+        verdict: possible
+      MODIFICATION:
+        documents: 136
+        printed: 134
+        found: 16
+        several: 0
+        checks:
+          same_name: {right: 13, of: 14, unknown: 1, chance: 0.0}
+          any_name: {right: 15, of: 15, chance: 0.2619}
+        verdict: possible
+      SUBORDINATION:
+        documents: 71
+        printed: 68
+        found: 42
+        several: 0
+        checks:
+          any_name: {right: 34, of: 34, chance: 0.02}
+        verdict: possible

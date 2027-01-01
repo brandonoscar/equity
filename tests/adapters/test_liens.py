@@ -2008,6 +2008,12 @@ def test_party_when_reads_a_party_only_from_its_rows_and_append_polls(tmp_path: 
     assert lien_adapter_for(load_lien_config(_cfg(tmp_path))).append_polls is False
 
 
+def test_single_store_is_read_from_the_config(tmp_path: Path) -> None:
+    """A source whose uid can come back in another partition is loaded into one store."""
+    assert lien_adapter_for(load_lien_config(_cfg(tmp_path, single_store=True))).single_store
+    assert lien_adapter_for(load_lien_config(_cfg(tmp_path))).single_store is False
+
+
 def test_zero_pins_name_no_lot_and_restrictions_reach_the_source_row(tmp_path: Path) -> None:
     pin = {"kind": "pin", "field": "pin", "county_fips": "17031"}
     terms = {"summary": "s", "checked_on": "2026-11-25", "cost_model": "free",
@@ -2042,6 +2048,23 @@ def test_cut_at_names_and_split_lots_without_leading_zeros(tmp_path: Path) -> No
     assert sorted(r["raw_name"] for t, r in out if t == "party") == ["ACME LLC", "ANN LEE"]
     assert sorted(r["parcel_uid"] for t, r in out if t == "instrument_parcel") == [
         "39151-224227", "39151-224228"]  # an all-zeros placeholder names no lot  # fmt: skip
+
+
+def test_skip_match_drops_notes_printed_among_the_owners(tmp_path: Path) -> None:
+    cfg = _cfg(tmp_path, released_on=None, uid="case", date_field="filed", amount="due",
+               parties=[{"role": "debtor", "name": "owners", "split": ",,",
+                         "skip_match": "ADJUDICATION|TAX YEAR"}])  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    row = {
+        "case": "6049114",
+        "filed": "2026-03-01",
+        "due": "9.00",
+        "owners": "TESTOWNER A,,TESTOWNER B,,ACME/TAX YEAR 2009,,PARISH ADJUDICATION",
+    }
+    body = json.dumps({"rows": [row]}).encode()
+    out = [(r.table, dict(r.row)) for r in cls().normalize(Fetched(cls.source_id, "x", AT, 200,
+                                                                   body, ""))]  # fmt: skip
+    assert sorted(r["raw_name"] for t, r in out if t == "party") == ["TESTOWNER A", "TESTOWNER B"]
 
 
 def test_a_statewide_list_writes_each_county_s_parcel_ids_its_own_way(tmp_path: Path) -> None:

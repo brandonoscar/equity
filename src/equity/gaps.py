@@ -42,6 +42,7 @@ from equity.adapters.duprocess import PLATFORM as DUPROCESS_PLATFORM
 from equity.adapters.dutchess_clerk import PLATFORM as DUTCHESS_PLATFORM
 from equity.adapters.eagleweb import PLATFORM as EAGLEWEB_PLATFORM
 from equity.adapters.eagleweb_filing import PLATFORM as EAGLEWEB_FILING_PLATFORM
+from equity.adapters.eagleweb_guest import PLATFORM as EAGLEWEB_GUEST_PLATFORM
 from equity.adapters.eagleweb_liber import PLATFORM as EAGLEWEB_LIBER_PLATFORM
 from equity.adapters.eagleweb_list import PLATFORM as EAGLEWEB_LIST_PLATFORM
 from equity.adapters.edoctec_records import PLATFORM as EDOCTEC_PLATFORM
@@ -128,6 +129,8 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "pa.susquehanna.journal_deeds
            "oh.hamilton.recorder_index", "sc.horry.recorder_index",
            "ms.desoto.recorder_index", "fl.santa_rosa.recorder_index",
            "fl.duval.recorder_index",
+           "ca.stanislaus.recorder_index", "nv.lyon.recorder_index",
+           "nj.salem.recorder_index",
            "pa.carbon.journal_mortgages", "pa.wayne.journal_deeds")  # fmt: skip
 # Plus each county config of the Nebraska Deeds Online platform (config/recorders/ne.*) and of
 # the day-index vendors (BIS The Lookup and name-pick NC, eDocTec TX, DuProcess MS, Helion OR
@@ -166,6 +169,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         COGOV_PLATFORM,
         EDOCTEC_WEBFORMS_PLATFORM,
         CLERKTRACK_PLATFORM,
+        EAGLEWEB_GUEST_PLATFORM,
         EAGLEWEB_LIST_PLATFORM,
         WA_ARCHIVES_PLATFORM,
         CDS_PUBLIC_INQUIRY_PLATFORM,

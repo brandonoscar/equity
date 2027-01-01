@@ -139,7 +139,7 @@ codes:
   "PATENT (R)": {name: "PATENT (R)", doc_type: OTHER, grantors: other, grantees: other}
   "POWER OF ATTORNEY (R)": {name: "POWER OF ATTORNEY (R)", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
   "PROOF OF LABOR (R)": {name: "PROOF OF LABOR (R)", doc_type: OTHER, grantors: other, grantees: other}
-  "RECONVEYANCE (R)": {name: "RECONVEYANCE (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "RECONVEYANCE (R)": {name: "RECONVEYANCE (R)", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RELEASE (R)": {name: "RELEASE (R)", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RELEASE FINANCE STATEMENT (R)": {name: "RELEASE FINANCE STATEMENT (R)", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE LEVY (R)": {name: "RELEASE LEVY (R)", doc_type: OTHER, grantors: other, grantees: other}

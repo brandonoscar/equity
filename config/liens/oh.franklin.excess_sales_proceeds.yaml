@@ -1,0 +1,31 @@
+source_id: oh.franklin.excess_sales_proceeds
+state: OH
+county_fips: "39049"   # Franklin County (Columbus)
+# Franklin County OH Clerk of Courts 'Excess Sales Proceeds' report (one workbook): foreclosure
+# case, plaintiff, defendant, date of the last activity on the money and the sale proceeds
+# still held. It is paid out on the judge's order (O.R.C. 2329.44), to lienholders as well as
+# the former owner, so a recent balance may not all be the owner's. Each row is OTHER with the
+# defendant as role 'other' (a possible claimant, not a debtor); the plaintiff is kept in the
+# raw row. The sale date and the parcel are not in the report. Replaced at the same address.
+api: xlsx
+url: https://clerk.franklincountyohio.gov/files/assets/clerkofcourt/v/1/documents/public-financial-records/excesssalesproceeds.xlsx
+header_row: 1   # row 0 is the title; the last row holds only the total
+skip_rows: {case_number: '^\s*$'}   # the total
+us_dates: [date_of_activity]
+date_field: date_of_activity
+uid: case_number
+doc_type: OTHER
+doc_type_raw: Franklin County OH foreclosure sale proceeds held by the clerk
+amount: sp_balance
+positive_amount: true
+surplus: {sale_type: other, holder: clerk}
+parties:
+  - {role: other, name: defendant}
+  - {role: other, const: Franklin County Clerk of Courts, person_names: false}
+extra_pii: [plaintiff]
+terms:
+  url: https://clerk.franklincountyohio.gov/Public-Records/Public-Financial-Records/Excess-Sales-Proceeds
+  summary: "Franklin County OH Clerk of Courts excess sales proceeds report, a free workbook posted for public review, no login, CAPTCHA or fee; no terms of use or reuse restriction on the page or in the site map (read 2026-12-23). clerk.franklincountyohio.gov/robots.txt allows the path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

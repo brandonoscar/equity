@@ -899,6 +899,7 @@ def _document_names(con: duckdb.DuckDBPyConnection, w: Walk, node: str) -> Itera
         (r["source_id"], r[b])
         for a, b in (("from_uid", "to_uid"), ("to_uid", "from_uid"))
         for r in _fetch(con, "instrument_refs", "from_uid, to_uid", a, [key])
+        if r[b]  # a payoff whose paper is unknown (equity.matching.payoff_links)
     }
     yield from _related_names(con, node, refs - {key})
     cases = _linked(con, "source_id", "instrument_uid", key)

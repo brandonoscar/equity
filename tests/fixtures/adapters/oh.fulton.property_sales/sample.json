@@ -1,0 +1,2634 @@
+{
+ "layer": "https://services.arcgis.com/0hnEVNXvIdqgRR0s/arcgis/rest/services/Property_Sales_2023/FeatureServer/20",
+ "rows": [
+  {
+   "PARCELID": "01-000356-01.000",
+   "SaleAmount": 585000,
+   "SaleDate": "8/31/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "01-000468-01.000",
+   "SaleAmount": 185000,
+   "SaleDate": "6/2/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "01-000532-01.000",
+   "SaleAmount": 396000,
+   "SaleDate": "1/3/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "01-000564-02.000",
+   "SaleAmount": 175000,
+   "SaleDate": "11/13/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "01-001096-01.000",
+   "SaleAmount": 155000,
+   "SaleDate": "8/31/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "01-001344-01.000",
+   "SaleAmount": 200000,
+   "SaleDate": "8/17/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "01-001444-03.000",
+   "SaleAmount": 382000,
+   "SaleDate": "5/8/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "01-001532-10.000",
+   "SaleAmount": 506401,
+   "SaleDate": "8/23/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "01-001604-00.000",
+   "SaleAmount": 259000,
+   "SaleDate": "1/4/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "01-001680-01.002",
+   "SaleAmount": 580000,
+   "SaleDate": "7/13/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "01-001696-01.000",
+   "SaleAmount": 517000,
+   "SaleDate": "6/28/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "01-001752-10.000",
+   "SaleAmount": 415000,
+   "SaleDate": "1/23/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "01-001752-14.000",
+   "SaleAmount": 380000,
+   "SaleDate": "9/11/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "01-002020-01.000",
+   "SaleAmount": 206000,
+   "SaleDate": "5/10/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "01-002020-04.000",
+   "SaleAmount": 523000,
+   "SaleDate": "8/4/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "01-002020-05.000",
+   "SaleAmount": 250000,
+   "SaleDate": "4/11/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "02-002480-00.000",
+   "SaleAmount": 100000,
+   "SaleDate": "3/7/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "02-002900-00.000",
+   "SaleAmount": 50000,
+   "SaleDate": "12/8/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "02-003228-01.000",
+   "SaleAmount": 148000,
+   "SaleDate": "2/6/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "03-003492-01.000",
+   "SaleAmount": 195000,
+   "SaleDate": "10/11/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "03-003808-01.001",
+   "SaleAmount": 360000,
+   "SaleDate": "2/21/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "03-004144-00.000",
+   "SaleAmount": 286000,
+   "SaleDate": "10/3/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "03-004292-00.000",
+   "SaleAmount": 210000,
+   "SaleDate": "11/7/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "03-004312-01.000",
+   "SaleAmount": 332000,
+   "SaleDate": "5/5/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "03-004644-00.000",
+   "SaleAmount": 125000,
+   "SaleDate": "12/18/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "03-004920-00.000",
+   "SaleAmount": 56000,
+   "SaleDate": "7/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "04-005376-00.000",
+   "SaleAmount": 142000,
+   "SaleDate": "1/26/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "04-005659-03.000",
+   "SaleAmount": 240000,
+   "SaleDate": "7/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "04-005716-01.000",
+   "SaleAmount": 255000,
+   "SaleDate": "1/18/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "04-005824-00.000",
+   "SaleAmount": 162000,
+   "SaleDate": "5/4/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "04-006236-02.000",
+   "SaleAmount": 460000,
+   "SaleDate": "6/7/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "04-006360-00.000",
+   "SaleAmount": 118000,
+   "SaleDate": "11/13/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "04-006432-00.000",
+   "SaleAmount": 175000,
+   "SaleDate": "1/18/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "04-006452-00.000",
+   "SaleAmount": 175000,
+   "SaleDate": "4/3/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "04-006812-03.000",
+   "SaleAmount": 325000,
+   "SaleDate": "11/8/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "05-006963-13.000",
+   "SaleAmount": 285000,
+   "SaleDate": "9/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "05-006993-00.000",
+   "SaleAmount": 491000,
+   "SaleDate": "6/20/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "05-007022-06.000",
+   "SaleAmount": 250000,
+   "SaleDate": "11/13/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "05-007056-02.003",
+   "SaleAmount": 250000,
+   "SaleDate": "1/13/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "05-007308-01.000",
+   "SaleAmount": 315000,
+   "SaleDate": "8/11/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "05-007380-00.000",
+   "SaleAmount": 146500,
+   "SaleDate": "5/11/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "05-007448-06.000",
+   "SaleAmount": 307000,
+   "SaleDate": "12/8/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "05-007460-00.000",
+   "SaleAmount": 250000,
+   "SaleDate": "2/6/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "05-007529-00.000",
+   "SaleAmount": 250000,
+   "SaleDate": "2/6/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "05-007660-00.000",
+   "SaleAmount": 262000,
+   "SaleDate": "7/11/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "05-007712-01.000",
+   "SaleAmount": 180000,
+   "SaleDate": "4/21/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "05-008004-01.000",
+   "SaleAmount": 249900,
+   "SaleDate": "11/15/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "05-008156-01.000",
+   "SaleAmount": 144000,
+   "SaleDate": "2/3/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-008396-00.000",
+   "SaleAmount": 272900,
+   "SaleDate": "4/12/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-008444-00.000",
+   "SaleAmount": 195000,
+   "SaleDate": "2/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-008448-00.000",
+   "SaleAmount": 204000,
+   "SaleDate": "3/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-008564-00.000",
+   "SaleAmount": 177000,
+   "SaleDate": "12/14/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-008850-68.000",
+   "SaleAmount": 379000,
+   "SaleDate": "8/23/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-008924-00.000",
+   "SaleAmount": 165000,
+   "SaleDate": "8/16/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-009124-00.000",
+   "SaleAmount": 115000,
+   "SaleDate": "8/10/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-009140-00.000",
+   "SaleAmount": 63600,
+   "SaleDate": "11/13/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-009472-00.000",
+   "SaleAmount": 260000,
+   "SaleDate": "9/25/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-009652-00.000",
+   "SaleAmount": 135000,
+   "SaleDate": "3/14/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-009904-00.000",
+   "SaleAmount": 63500,
+   "SaleDate": "2/9/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-010228-00.000",
+   "SaleAmount": 122000,
+   "SaleDate": "2/21/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-010246-01.000",
+   "SaleAmount": 210000,
+   "SaleDate": "7/21/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-010397-00.000",
+   "SaleAmount": 224000,
+   "SaleDate": "8/23/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-010428-00.000",
+   "SaleAmount": 140000,
+   "SaleDate": "10/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-010664-11.000",
+   "SaleAmount": 186000,
+   "SaleDate": "7/11/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-010664-41.000",
+   "SaleAmount": 214000,
+   "SaleDate": "12/8/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-010664-61.000",
+   "SaleAmount": 357500,
+   "SaleDate": "12/8/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-010764-00.000",
+   "SaleAmount": 102000,
+   "SaleDate": "6/22/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-010804-00.000",
+   "SaleAmount": 105000,
+   "SaleDate": "2/9/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-010894-22.000",
+   "SaleAmount": 349900,
+   "SaleDate": "9/19/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-010960-23.010",
+   "SaleAmount": 80000,
+   "SaleDate": "5/4/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-010960-23.017",
+   "SaleAmount": 75000,
+   "SaleDate": "4/7/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-010960-85.005",
+   "SaleAmount": 205000,
+   "SaleDate": "9/19/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-010960-85.008",
+   "SaleAmount": 100000,
+   "SaleDate": "12/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-010962-75.003",
+   "SaleAmount": 234900,
+   "SaleDate": "8/23/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-011180-00.000",
+   "SaleAmount": 134500,
+   "SaleDate": "4/7/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-011356-00.000",
+   "SaleAmount": 175000,
+   "SaleDate": "10/19/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-011640-00.000",
+   "SaleAmount": 134000,
+   "SaleDate": "7/31/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-011704-00.000",
+   "SaleAmount": 150000,
+   "SaleDate": "2/13/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-011884-00.000",
+   "SaleAmount": 197000,
+   "SaleDate": "10/19/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-011896-00.000",
+   "SaleAmount": 165000,
+   "SaleDate": "3/9/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-011932-00.000",
+   "SaleAmount": 123900,
+   "SaleDate": "3/28/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-011992-00.000",
+   "SaleAmount": 95000,
+   "SaleDate": "6/30/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-012232-00.000",
+   "SaleAmount": 30000,
+   "SaleDate": "1/31/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-012242-00.000",
+   "SaleAmount": 77000,
+   "SaleDate": "10/20/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-012284-00.000",
+   "SaleAmount": 165000,
+   "SaleDate": "8/15/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-012868-00.000",
+   "SaleAmount": 100000,
+   "SaleDate": "12/8/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-013144-00.000",
+   "SaleAmount": 171500,
+   "SaleDate": "9/15/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-013268-00.000",
+   "SaleAmount": 175000,
+   "SaleDate": "7/5/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-013280-00.000",
+   "SaleAmount": 148000,
+   "SaleDate": "3/20/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-013416-00.000",
+   "SaleAmount": 115000,
+   "SaleDate": "6/21/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-013428-00.000",
+   "SaleAmount": 105000,
+   "SaleDate": "7/28/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-013644-00.000",
+   "SaleAmount": 35000,
+   "SaleDate": "8/10/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-013708-00.000",
+   "SaleAmount": 94000,
+   "SaleDate": "3/7/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-013714-02.002",
+   "SaleAmount": 219900,
+   "SaleDate": "9/15/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-013728-00.000",
+   "SaleAmount": 191000,
+   "SaleDate": "8/28/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-013748-00.000",
+   "SaleAmount": 170000,
+   "SaleDate": "10/10/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-013792-00.000",
+   "SaleAmount": 285000,
+   "SaleDate": "4/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-013800-00.000",
+   "SaleAmount": 220000,
+   "SaleDate": "6/2/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-014008-00.000",
+   "SaleAmount": 193000,
+   "SaleDate": "7/13/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-014156-00.000",
+   "SaleAmount": 105000,
+   "SaleDate": "7/5/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-014176-00.000",
+   "SaleAmount": 120000,
+   "SaleDate": "9/15/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-014184-00.000",
+   "SaleAmount": 120000,
+   "SaleDate": "9/15/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-014396-00.000",
+   "SaleAmount": 78000,
+   "SaleDate": "5/16/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-014428-00.000",
+   "SaleAmount": 295000,
+   "SaleDate": "4/21/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-014448-00.000",
+   "SaleAmount": 270000,
+   "SaleDate": "9/14/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-014496-00.000",
+   "SaleAmount": 106000,
+   "SaleDate": "11/14/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-014600-00.000",
+   "SaleAmount": 200000,
+   "SaleDate": "4/13/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-014785-01.000",
+   "SaleAmount": 275000,
+   "SaleDate": "5/24/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-014846-07.000",
+   "SaleAmount": 137500,
+   "SaleDate": "9/28/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-014860-00.000",
+   "SaleAmount": 55000,
+   "SaleDate": "3/31/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-015336-00.000",
+   "SaleAmount": 272000,
+   "SaleDate": "12/28/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-015600-00.000",
+   "SaleAmount": 335000,
+   "SaleDate": "7/7/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-015604-04.001",
+   "SaleAmount": 142000,
+   "SaleDate": "12/11/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-015912-00.000",
+   "SaleAmount": 226000,
+   "SaleDate": "12/12/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-016224-00.000",
+   "SaleAmount": 130000,
+   "SaleDate": "4/26/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-016390-03.000",
+   "SaleAmount": 177000,
+   "SaleDate": "12/14/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-016498-09.000",
+   "SaleAmount": 150000,
+   "SaleDate": "3/20/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-016498-12.000",
+   "SaleAmount": 155000,
+   "SaleDate": "11/2/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-016498-13.000",
+   "SaleAmount": 165000,
+   "SaleDate": "9/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "06-016732-00.000",
+   "SaleAmount": 279000,
+   "SaleDate": "3/9/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "07-017608-00.000",
+   "SaleAmount": 125000,
+   "SaleDate": "11/2/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "07-017684-00.000",
+   "SaleAmount": 849300,
+   "SaleDate": "10/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "08-017916-06.000",
+   "SaleAmount": 250000,
+   "SaleDate": "11/21/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "08-017972-04.000",
+   "SaleAmount": 120000,
+   "SaleDate": "11/1/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "08-018268-00.000",
+   "SaleAmount": 230000,
+   "SaleDate": "3/1/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "08-018413-00.000",
+   "SaleAmount": 235000,
+   "SaleDate": "10/5/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "08-018564-00.000",
+   "SaleAmount": 300000,
+   "SaleDate": "10/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "08-018900-00.000",
+   "SaleAmount": 290000,
+   "SaleDate": "9/20/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "09-019556-01.000",
+   "SaleAmount": 230000,
+   "SaleDate": "11/17/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "09-019572-01.000",
+   "SaleAmount": 175000,
+   "SaleDate": "6/14/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "10-019968-00.000",
+   "SaleAmount": 150000,
+   "SaleDate": "10/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "11-020504-00.000",
+   "SaleAmount": 106000,
+   "SaleDate": "11/8/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "11-020512-00.000",
+   "SaleAmount": 150000,
+   "SaleDate": "7/18/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "11-021048-01.003",
+   "SaleAmount": 340000,
+   "SaleDate": "5/3/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "11-021144-01.001",
+   "SaleAmount": 420000,
+   "SaleDate": "8/4/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "11-021240-00.000",
+   "SaleAmount": 0,
+   "SaleDate": "12/18/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "11-021240-01.000",
+   "SaleAmount": 0,
+   "SaleDate": "12/18/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "11-021324-02.000",
+   "SaleAmount": 164000,
+   "SaleDate": "4/28/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "11-021324-04.000",
+   "SaleAmount": 164000,
+   "SaleDate": "4/28/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "11-021324-11.000",
+   "SaleAmount": 164000,
+   "SaleDate": "4/28/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "11-021352-00.000",
+   "SaleAmount": 1945118,
+   "SaleDate": "3/20/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "11-021396-00.000",
+   "SaleAmount": 1945118,
+   "SaleDate": "3/20/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "11-021400-00.000",
+   "SaleAmount": 1945118,
+   "SaleDate": "3/20/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "11-021404-00.000",
+   "SaleAmount": 1945118,
+   "SaleDate": "3/20/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "11-021480-08.000",
+   "SaleAmount": 430000,
+   "SaleDate": "6/30/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "11-021480-09.000",
+   "SaleAmount": 430000,
+   "SaleDate": "6/30/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "11-021480-10.000",
+   "SaleAmount": 311000,
+   "SaleDate": "8/4/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "11-021480-11.000",
+   "SaleAmount": 301000,
+   "SaleDate": "6/21/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "11-021508-01.000",
+   "SaleAmount": 220000,
+   "SaleDate": "8/4/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "11-021556-00.000",
+   "SaleAmount": 210000,
+   "SaleDate": "12/11/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "11-021568-00.000",
+   "SaleAmount": 232300,
+   "SaleDate": "12/8/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "11-021584-00.000",
+   "SaleAmount": 220000,
+   "SaleDate": "8/4/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "11-021804-00.000",
+   "SaleAmount": 55000,
+   "SaleDate": "3/9/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "11-021848-00.000",
+   "SaleAmount": 166000,
+   "SaleDate": "4/7/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "13-022520-00.000",
+   "SaleAmount": 150000,
+   "SaleDate": "2/16/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "14-022872-00.000",
+   "SaleAmount": 262000,
+   "SaleDate": "9/1/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "14-023104-00.000",
+   "SaleAmount": 275000,
+   "SaleDate": "5/18/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "14-023206-01.002",
+   "SaleAmount": 360000,
+   "SaleDate": "9/14/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "14-023206-01.014",
+   "SaleAmount": 298055,
+   "SaleDate": "3/23/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "14-023206-01.039",
+   "SaleAmount": 30000,
+   "SaleDate": "10/10/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "14-023206-01.040",
+   "SaleAmount": 33200,
+   "SaleDate": "5/9/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "14-023206-01.042",
+   "SaleAmount": 35000,
+   "SaleDate": "7/13/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "14-023248-00.000",
+   "SaleAmount": 295500,
+   "SaleDate": "6/30/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "14-023408-00.000",
+   "SaleAmount": 265000,
+   "SaleDate": "12/21/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "14-023834-11.000",
+   "SaleAmount": 316000,
+   "SaleDate": "6/30/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "14-023848-00.000",
+   "SaleAmount": 140000,
+   "SaleDate": "8/1/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "14-023852-00.000",
+   "SaleAmount": 140000,
+   "SaleDate": "8/1/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "14-023928-00.000",
+   "SaleAmount": 131000,
+   "SaleDate": "4/26/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "14-024080-00.000",
+   "SaleAmount": 211000,
+   "SaleDate": "3/10/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "14-024404-00.000",
+   "SaleAmount": 155000,
+   "SaleDate": "1/6/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "14-024644-00.000",
+   "SaleAmount": 193500,
+   "SaleDate": "7/6/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "14-025076-00.000",
+   "SaleAmount": 75705,
+   "SaleDate": "3/23/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "15-025264-00.000",
+   "SaleAmount": 245000,
+   "SaleDate": "9/20/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "15-026256-00.000",
+   "SaleAmount": 420000,
+   "SaleDate": "10/20/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "15-026264-01.000",
+   "SaleAmount": 200000,
+   "SaleDate": "4/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "15-026440-01.000",
+   "SaleAmount": 360000,
+   "SaleDate": "5/19/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "15-026504-02.000",
+   "SaleAmount": 280000,
+   "SaleDate": "6/21/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "15-026648-00.000",
+   "SaleAmount": 167500,
+   "SaleDate": "5/19/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "15-026744-01.000",
+   "SaleAmount": 275000,
+   "SaleDate": "1/11/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "15-027264-02.000",
+   "SaleAmount": 265000,
+   "SaleDate": "5/1/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "15-027364-00.000",
+   "SaleAmount": 480000,
+   "SaleDate": "12/11/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "15-027460-00.000",
+   "SaleAmount": 160000,
+   "SaleDate": "3/8/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "16-028033-04.000",
+   "SaleAmount": 299000,
+   "SaleDate": "6/22/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "16-028033-05.000",
+   "SaleAmount": 20500,
+   "SaleDate": "5/2/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "16-028033-21.000",
+   "SaleAmount": 315000,
+   "SaleDate": "10/30/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "16-028033-23.000",
+   "SaleAmount": 299000,
+   "SaleDate": "3/23/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "16-028033-24.000",
+   "SaleAmount": 299000,
+   "SaleDate": "3/23/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "16-028464-00.000",
+   "SaleAmount": 260000,
+   "SaleDate": "6/29/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "16-028512-00.000",
+   "SaleAmount": 695600,
+   "SaleDate": "9/6/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "16-028516-00.000",
+   "SaleAmount": 249900,
+   "SaleDate": "12/22/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-029168-00.000",
+   "SaleAmount": 259900,
+   "SaleDate": "8/30/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-029376-00.000",
+   "SaleAmount": 154900,
+   "SaleDate": "5/4/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-029474-03.000",
+   "SaleAmount": 175000,
+   "SaleDate": "6/14/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-029488-00.000",
+   "SaleAmount": 208000,
+   "SaleDate": "1/17/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-029492-00.000",
+   "SaleAmount": 208000,
+   "SaleDate": "1/17/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-029696-00.000",
+   "SaleAmount": 10000,
+   "SaleDate": "5/4/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-029780-00.000",
+   "SaleAmount": 162500,
+   "SaleDate": "3/16/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-029900-00.000",
+   "SaleAmount": 103000,
+   "SaleDate": "8/17/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-030044-00.000",
+   "SaleAmount": 130000,
+   "SaleDate": "7/31/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-030346-01.000",
+   "SaleAmount": 307000,
+   "SaleDate": "7/24/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-030356-00.000",
+   "SaleAmount": 135000,
+   "SaleDate": "2/3/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-030364-00.000",
+   "SaleAmount": 123000,
+   "SaleDate": "3/20/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-030488-00.000",
+   "SaleAmount": 80000,
+   "SaleDate": "2/24/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-030589-00.000",
+   "SaleAmount": 268000,
+   "SaleDate": "4/18/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-030816-00.000",
+   "SaleAmount": 219000,
+   "SaleDate": "6/29/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-030888-00.000",
+   "SaleAmount": 179000,
+   "SaleDate": "2/17/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-030896-00.000",
+   "SaleAmount": 231500,
+   "SaleDate": "10/10/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-031082-08.000",
+   "SaleAmount": 220000,
+   "SaleDate": "3/22/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-031136-00.000",
+   "SaleAmount": 210000,
+   "SaleDate": "9/28/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-031172-00.000",
+   "SaleAmount": 169400,
+   "SaleDate": "11/17/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-031180-00.000",
+   "SaleAmount": 158500,
+   "SaleDate": "7/6/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-031336-00.000",
+   "SaleAmount": 125000,
+   "SaleDate": "3/30/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-031592-00.000",
+   "SaleAmount": 290000,
+   "SaleDate": "6/23/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-031768-00.000",
+   "SaleAmount": 172000,
+   "SaleDate": "4/14/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-031868-00.000",
+   "SaleAmount": 169999,
+   "SaleDate": "2/17/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-031904-00.000",
+   "SaleAmount": 240000,
+   "SaleDate": "7/19/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-031992-00.000",
+   "SaleAmount": 173000,
+   "SaleDate": "3/17/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-032084-00.000",
+   "SaleAmount": 158900,
+   "SaleDate": "7/11/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-032138-15.000",
+   "SaleAmount": 162000,
+   "SaleDate": "7/21/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-032139-10.000",
+   "SaleAmount": 330000,
+   "SaleDate": "10/2/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-032140-02.000",
+   "SaleAmount": 255000,
+   "SaleDate": "10/5/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-032140-03.002",
+   "SaleAmount": 186000,
+   "SaleDate": "9/28/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-032141-09.000",
+   "SaleAmount": 315000,
+   "SaleDate": "2/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-032156-00.000",
+   "SaleAmount": 75750,
+   "SaleDate": "2/23/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-032180-20.000",
+   "SaleAmount": 453000,
+   "SaleDate": "1/18/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-032468-00.000",
+   "SaleAmount": 190000,
+   "SaleDate": "8/28/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-032516-00.000",
+   "SaleAmount": 165000,
+   "SaleDate": "7/5/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-032704-00.000",
+   "SaleAmount": 180000,
+   "SaleDate": "3/7/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-032772-00.000",
+   "SaleAmount": 126000,
+   "SaleDate": "1/6/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-033092-00.000",
+   "SaleAmount": 220000,
+   "SaleDate": "7/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-033096-00.000",
+   "SaleAmount": 266900,
+   "SaleDate": "3/3/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-033222-07.000",
+   "SaleAmount": 334000,
+   "SaleDate": "1/6/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-033222-43.000",
+   "SaleAmount": 200000,
+   "SaleDate": "9/5/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-033222-52.000",
+   "SaleAmount": 185000,
+   "SaleDate": "2/24/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-033222-58.000",
+   "SaleAmount": 222000,
+   "SaleDate": "4/5/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-033236-01.000",
+   "SaleAmount": 265000,
+   "SaleDate": "8/25/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-033244-00.000",
+   "SaleAmount": 265000,
+   "SaleDate": "8/25/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-033284-00.000",
+   "SaleAmount": 121800,
+   "SaleDate": "5/3/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-033320-00.000",
+   "SaleAmount": 1750000,
+   "SaleDate": "6/5/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-033380-00.000",
+   "SaleAmount": 1750000,
+   "SaleDate": "6/5/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-033508-00.000",
+   "SaleAmount": 259900,
+   "SaleDate": "8/30/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-033588-00.000",
+   "SaleAmount": 125000,
+   "SaleDate": "3/30/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-033748-00.000",
+   "SaleAmount": 285000,
+   "SaleDate": "11/15/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-033816-00.000",
+   "SaleAmount": 42500,
+   "SaleDate": "12/26/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-034052-00.000",
+   "SaleAmount": 135000,
+   "SaleDate": "8/2/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "17-034373-11.001",
+   "SaleAmount": 190000,
+   "SaleDate": "9/29/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "18-035076-00.000",
+   "SaleAmount": 69900,
+   "SaleDate": "3/16/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "18-035080-00.000",
+   "SaleAmount": 69900,
+   "SaleDate": "3/16/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "18-035084-00.000",
+   "SaleAmount": 69900,
+   "SaleDate": "3/16/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "18-035088-00.000",
+   "SaleAmount": 69900,
+   "SaleDate": "3/16/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "18-035092-00.000",
+   "SaleAmount": 69900,
+   "SaleDate": "3/16/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "18-035096-00.000",
+   "SaleAmount": 69900,
+   "SaleDate": "3/16/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "18-035460-01.000",
+   "SaleAmount": 85000,
+   "SaleDate": "8/14/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "18-035592-01.000",
+   "SaleAmount": 315000,
+   "SaleDate": "4/12/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "18-035860-00.000",
+   "SaleAmount": 290000,
+   "SaleDate": "3/15/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "18-035860-02.000",
+   "SaleAmount": 290000,
+   "SaleDate": "3/15/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "18-036064-03.000",
+   "SaleAmount": 650000,
+   "SaleDate": "8/4/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "18-036420-00.000",
+   "SaleAmount": 1010000,
+   "SaleDate": "1/6/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "18-036452-01.000",
+   "SaleAmount": 1010000,
+   "SaleDate": "1/6/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "18-036968-01.000",
+   "SaleAmount": 209000,
+   "SaleDate": "6/30/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "19-037192-00.000",
+   "SaleAmount": 35000,
+   "SaleDate": "5/24/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "19-037212-00.000",
+   "SaleAmount": 115000,
+   "SaleDate": "12/13/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "19-037244-00.000",
+   "SaleAmount": 70000,
+   "SaleDate": "6/16/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "19-037444-00.000",
+   "SaleAmount": 50000,
+   "SaleDate": "8/10/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "19-037696-00.000",
+   "SaleAmount": 10000,
+   "SaleDate": "4/11/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "19-037912-00.000",
+   "SaleAmount": 103000,
+   "SaleDate": "12/22/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "19-038528-00.000",
+   "SaleAmount": 100000,
+   "SaleDate": "9/1/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "19-038532-00.000",
+   "SaleAmount": 100000,
+   "SaleDate": "9/1/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "19-038928-00.000",
+   "SaleAmount": 60000,
+   "SaleDate": "9/22/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "19-038952-00.000",
+   "SaleAmount": 91000,
+   "SaleDate": "7/21/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "19-039052-00.000",
+   "SaleAmount": 125000,
+   "SaleDate": "10/2/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "19-039056-00.000",
+   "SaleAmount": 125000,
+   "SaleDate": "10/2/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "19-039276-00.000",
+   "SaleAmount": 63500,
+   "SaleDate": "8/2/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "19-039300-00.000",
+   "SaleAmount": 101500,
+   "SaleDate": "12/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "19-039384-00.000",
+   "SaleAmount": 62500,
+   "SaleDate": "12/19/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "20-039667-05.000",
+   "SaleAmount": 400000,
+   "SaleDate": "8/10/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "20-039667-08.000",
+   "SaleAmount": 370000,
+   "SaleDate": "9/25/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "20-039756-01.000",
+   "SaleAmount": 187000,
+   "SaleDate": "3/17/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "20-039868-00.000",
+   "SaleAmount": 319000,
+   "SaleDate": "7/17/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "20-039900-00.000",
+   "SaleAmount": 278000,
+   "SaleDate": "10/30/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "20-040440-00.000",
+   "SaleAmount": 310000,
+   "SaleDate": "7/11/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "20-040752-01.000",
+   "SaleAmount": 289500,
+   "SaleDate": "10/26/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "20-040868-01.000",
+   "SaleAmount": 295000,
+   "SaleDate": "8/28/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "20-040900-00.000",
+   "SaleAmount": 545000,
+   "SaleDate": "12/8/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "20-041080-00.000",
+   "SaleAmount": 189900,
+   "SaleDate": "3/14/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "20-041104-00.000",
+   "SaleAmount": 214929,
+   "SaleDate": "4/17/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "20-041112-06.000",
+   "SaleAmount": 83334,
+   "SaleDate": "6/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "20-041140-00.000",
+   "SaleAmount": 166666,
+   "SaleDate": "6/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "20-041580-00.000",
+   "SaleAmount": 53000,
+   "SaleDate": "4/21/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "20-041656-00.000",
+   "SaleAmount": 325000,
+   "SaleDate": "2/3/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "20-041672-01.004",
+   "SaleAmount": 300000,
+   "SaleDate": "12/19/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "22-042176-02.000",
+   "SaleAmount": 66000,
+   "SaleDate": "7/18/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "22-042336-02.000",
+   "SaleAmount": 235000,
+   "SaleDate": "11/7/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "22-042516-01.000",
+   "SaleAmount": 70400,
+   "SaleDate": "1/4/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "22-042752-01.000",
+   "SaleAmount": 279900,
+   "SaleDate": "11/17/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "22-042844-00.000",
+   "SaleAmount": 206500,
+   "SaleDate": "11/2/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "22-043232-01.000",
+   "SaleAmount": 345000,
+   "SaleDate": "8/31/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "22-043328-01.000",
+   "SaleAmount": 77000,
+   "SaleDate": "7/11/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "22-043328-03.000",
+   "SaleAmount": 182500,
+   "SaleDate": "2/15/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "22-043520-03.000",
+   "SaleAmount": 255000,
+   "SaleDate": "5/26/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "23-044068-00.000",
+   "SaleAmount": 130000,
+   "SaleDate": "5/5/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "23-044656-00.000",
+   "SaleAmount": 110000,
+   "SaleDate": "3/10/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "24-045224-00.000",
+   "SaleAmount": 190000,
+   "SaleDate": "8/18/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "24-045480-01.000",
+   "SaleAmount": 290000,
+   "SaleDate": "10/12/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "24-045528-00.000",
+   "SaleAmount": 35000,
+   "SaleDate": "3/23/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "24-045768-02.002",
+   "SaleAmount": 340000,
+   "SaleDate": "7/25/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "24-046072-00.000",
+   "SaleAmount": 197000,
+   "SaleDate": "7/7/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "24-046132-00.000",
+   "SaleAmount": 170000,
+   "SaleDate": "9/15/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "24-046204-00.000",
+   "SaleAmount": 183000,
+   "SaleDate": "9/21/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "24-046360-00.000",
+   "SaleAmount": 0,
+   "SaleDate": "12/11/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "24-046364-00.000",
+   "SaleAmount": 155000,
+   "SaleDate": "9/15/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "24-046364-01.000",
+   "SaleAmount": 155000,
+   "SaleDate": "9/15/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "24-046484-00.000",
+   "SaleAmount": 185000,
+   "SaleDate": "11/7/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "24-046820-04.000",
+   "SaleAmount": 490000,
+   "SaleDate": "11/2/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "24-046836-01.001",
+   "SaleAmount": 172500,
+   "SaleDate": "1/30/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "25-047192-01.000",
+   "SaleAmount": 650000,
+   "SaleDate": "6/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "25-047380-02.001",
+   "SaleAmount": 305000,
+   "SaleDate": "9/5/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "25-047440-03.000",
+   "SaleAmount": 285000,
+   "SaleDate": "8/7/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "25-047468-00.000",
+   "SaleAmount": 105000,
+   "SaleDate": "12/26/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "25-047528-01.000",
+   "SaleAmount": 309000,
+   "SaleDate": "12/11/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "25-047808-00.000",
+   "SaleAmount": 182000,
+   "SaleDate": "8/18/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "25-047832-00.000",
+   "SaleAmount": 180000,
+   "SaleDate": "4/28/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "25-047832-04.001",
+   "SaleAmount": 150000,
+   "SaleDate": "8/4/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "25-047904-00.000",
+   "SaleAmount": 285000,
+   "SaleDate": "3/28/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "25-048000-05.000",
+   "SaleAmount": 189000,
+   "SaleDate": "7/6/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "25-048036-04.000",
+   "SaleAmount": 148000,
+   "SaleDate": "6/6/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-048146-13.000",
+   "SaleAmount": 335500,
+   "SaleDate": "3/3/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-048240-00.000",
+   "SaleAmount": 155000,
+   "SaleDate": "7/14/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-049469-01.000",
+   "SaleAmount": 353000,
+   "SaleDate": "6/26/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-049506-09.000",
+   "SaleAmount": 340000,
+   "SaleDate": "7/12/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-049640-00.000",
+   "SaleAmount": 205000,
+   "SaleDate": "10/3/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-049904-00.000",
+   "SaleAmount": 217750,
+   "SaleDate": "10/16/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-050016-00.000",
+   "SaleAmount": 190000,
+   "SaleDate": "4/3/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-050064-00.000",
+   "SaleAmount": 490000,
+   "SaleDate": "11/21/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-050308-00.000",
+   "SaleAmount": 155000,
+   "SaleDate": "7/14/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-050370-00.000",
+   "SaleAmount": 222000,
+   "SaleDate": "1/20/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-050600-02.000",
+   "SaleAmount": 436900,
+   "SaleDate": "3/21/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-050624-02.000",
+   "SaleAmount": 390000,
+   "SaleDate": "10/16/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-050664-00.000",
+   "SaleAmount": 200000,
+   "SaleDate": "4/13/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-050688-00.000",
+   "SaleAmount": 374900,
+   "SaleDate": "1/3/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-050832-00.000",
+   "SaleAmount": 190000,
+   "SaleDate": "5/16/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-050860-02.000",
+   "SaleAmount": 425000,
+   "SaleDate": "9/19/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-050960-00.000",
+   "SaleAmount": 184950,
+   "SaleDate": "6/30/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-051224-00.000",
+   "SaleAmount": 220000,
+   "SaleDate": "1/5/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-051300-00.000",
+   "SaleAmount": 160000,
+   "SaleDate": "2/7/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-051300-01.000",
+   "SaleAmount": 400000,
+   "SaleDate": "7/31/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-051364-00.000",
+   "SaleAmount": 295000,
+   "SaleDate": "8/9/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-051612-00.000",
+   "SaleAmount": 148500,
+   "SaleDate": "5/22/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-051704-01.005",
+   "SaleAmount": 290000,
+   "SaleDate": "7/26/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-052080-00.000",
+   "SaleAmount": 186000,
+   "SaleDate": "12/22/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "26-052180-03.000",
+   "SaleAmount": 210000,
+   "SaleDate": "12/19/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "27-052410-01.000",
+   "SaleAmount": 161000,
+   "SaleDate": "4/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "27-052410-32.000",
+   "SaleAmount": 162000,
+   "SaleDate": "9/1/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "27-052410-42.000",
+   "SaleAmount": 145000,
+   "SaleDate": "5/12/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "27-052440-00.000",
+   "SaleAmount": 154000,
+   "SaleDate": "5/25/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "27-052532-00.000",
+   "SaleAmount": 140000,
+   "SaleDate": "10/25/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "27-052536-00.000",
+   "SaleAmount": 150000,
+   "SaleDate": "4/17/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "27-052588-00.000",
+   "SaleAmount": 95000,
+   "SaleDate": "6/1/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "27-052604-00.000",
+   "SaleAmount": 130000,
+   "SaleDate": "4/3/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "27-052624-00.000",
+   "SaleAmount": 160000,
+   "SaleDate": "3/7/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "27-052625-10.000",
+   "SaleAmount": 239900,
+   "SaleDate": "7/3/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "27-052625-36.000",
+   "SaleAmount": 335900,
+   "SaleDate": "10/2/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "27-052836-00.000",
+   "SaleAmount": 95000,
+   "SaleDate": "6/1/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "27-052836-03.000",
+   "SaleAmount": 130000,
+   "SaleDate": "4/3/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "27-052836-06.000",
+   "SaleAmount": 160000,
+   "SaleDate": "3/7/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-053044-00.000",
+   "SaleAmount": 170000,
+   "SaleDate": "1/23/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-053056-00.000",
+   "SaleAmount": 79000,
+   "SaleDate": "7/21/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-053280-00.000",
+   "SaleAmount": 194552,
+   "SaleDate": "6/1/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-053708-00.000",
+   "SaleAmount": 74250,
+   "SaleDate": "11/22/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-053712-00.000",
+   "SaleAmount": 131000,
+   "SaleDate": "9/5/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-053768-00.000",
+   "SaleAmount": 139000,
+   "SaleDate": "12/11/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-053796-00.000",
+   "SaleAmount": 155000,
+   "SaleDate": "4/3/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-053868-01.000",
+   "SaleAmount": 215000,
+   "SaleDate": "7/19/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-053968-00.000",
+   "SaleAmount": 167000,
+   "SaleDate": "6/8/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-054020-00.000",
+   "SaleAmount": 115000,
+   "SaleDate": "6/21/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-054156-00.000",
+   "SaleAmount": 157500,
+   "SaleDate": "10/24/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-054164-00.000",
+   "SaleAmount": 163000,
+   "SaleDate": "8/23/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-054192-00.000",
+   "SaleAmount": 166000,
+   "SaleDate": "10/19/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-054224-00.000",
+   "SaleAmount": 132000,
+   "SaleDate": "5/4/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-054284-00.000",
+   "SaleAmount": 140000,
+   "SaleDate": "6/14/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-054452-00.000",
+   "SaleAmount": 157990,
+   "SaleDate": "11/13/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-054544-00.000",
+   "SaleAmount": 222000,
+   "SaleDate": "1/20/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-054556-00.000",
+   "SaleAmount": 125000,
+   "SaleDate": "12/20/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-054568-00.000",
+   "SaleAmount": 197000,
+   "SaleDate": "1/9/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-054594-31.000",
+   "SaleAmount": 270000,
+   "SaleDate": "3/31/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-054594-71.000",
+   "SaleAmount": 5000,
+   "SaleDate": "4/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-054738-00.000",
+   "SaleAmount": 215000,
+   "SaleDate": "3/8/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-054840-00.000",
+   "SaleAmount": 155000,
+   "SaleDate": "3/22/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-054868-00.000",
+   "SaleAmount": 155000,
+   "SaleDate": "3/22/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-054992-00.000",
+   "SaleAmount": 166600,
+   "SaleDate": "3/30/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-055028-00.000",
+   "SaleAmount": 136500,
+   "SaleDate": "2/14/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-055212-00.000",
+   "SaleAmount": 229500,
+   "SaleDate": "8/8/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "28-055361-00.000",
+   "SaleAmount": 215000,
+   "SaleDate": "3/8/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "29-055496-00.000",
+   "SaleAmount": 2736648,
+   "SaleDate": "2/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "29-055528-00.000",
+   "SaleAmount": 2736648,
+   "SaleDate": "2/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "29-055528-02.000",
+   "SaleAmount": 2736648,
+   "SaleDate": "2/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "29-055744-02.000",
+   "SaleAmount": 170000,
+   "SaleDate": "10/3/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "29-055812-00.000",
+   "SaleAmount": 2736648,
+   "SaleDate": "2/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "29-055812-02.000",
+   "SaleAmount": 2736648,
+   "SaleDate": "2/27/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "29-055896-01.000",
+   "SaleAmount": 191000,
+   "SaleDate": "8/28/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "29-056104-01.000",
+   "SaleAmount": 240500,
+   "SaleDate": "7/11/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "29-056244-00.000",
+   "SaleAmount": 395000,
+   "SaleDate": "4/26/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "29-056276-00.000",
+   "SaleAmount": 130000,
+   "SaleDate": "10/3/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "29-056284-04.000",
+   "SaleAmount": 308000,
+   "SaleDate": "5/1/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "29-056444-00.000",
+   "SaleAmount": 1880000,
+   "SaleDate": "8/9/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "29-056468-00.000",
+   "SaleAmount": 1826467,
+   "SaleDate": "8/9/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "29-056552-02.000",
+   "SaleAmount": 310000,
+   "SaleDate": "12/20/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "29-056684-01.005",
+   "SaleAmount": 80000,
+   "SaleDate": "10/5/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "29-056684-01.006",
+   "SaleAmount": 80000,
+   "SaleDate": "10/5/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "29-056684-01.007",
+   "SaleAmount": 422812,
+   "SaleDate": "5/18/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "29-056756-00.000",
+   "SaleAmount": 195000,
+   "SaleDate": "2/3/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "30-057492-04.000",
+   "SaleAmount": 415000,
+   "SaleDate": "7/17/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "30-057500-01.001",
+   "SaleAmount": 320000,
+   "SaleDate": "8/15/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "30-057784-02.000",
+   "SaleAmount": 520000,
+   "SaleDate": "10/4/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "30-057856-03.001",
+   "SaleAmount": 362000,
+   "SaleDate": "7/25/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "31-057908-00.000",
+   "SaleAmount": 200000,
+   "SaleDate": "12/11/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "31-057944-00.000",
+   "SaleAmount": 143000,
+   "SaleDate": "3/14/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "31-057952-00.000",
+   "SaleAmount": 55000,
+   "SaleDate": "5/17/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "31-058066-10.000",
+   "SaleAmount": 225000,
+   "SaleDate": "4/18/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "31-058108-00.000",
+   "SaleAmount": 163000,
+   "SaleDate": "2/13/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "31-058144-00.000",
+   "SaleAmount": 143000,
+   "SaleDate": "6/26/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "31-058960-00.000",
+   "SaleAmount": 110000,
+   "SaleDate": "6/15/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "31-058992-00.000",
+   "SaleAmount": 170000,
+   "SaleDate": "3/28/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "31-059040-00.000",
+   "SaleAmount": 165000,
+   "SaleDate": "6/14/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "31-059256-00.000",
+   "SaleAmount": 158000,
+   "SaleDate": "10/16/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "31-059752-00.000",
+   "SaleAmount": 102000,
+   "SaleDate": "6/8/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "31-060192-00.000",
+   "SaleAmount": 70000,
+   "SaleDate": "12/22/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "31-060272-00.000",
+   "SaleAmount": 111500,
+   "SaleDate": "11/9/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "31-060312-00.000",
+   "SaleAmount": 145000,
+   "SaleDate": "6/8/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "31-060384-00.000",
+   "SaleAmount": 130000,
+   "SaleDate": "1/12/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "31-060588-00.000",
+   "SaleAmount": 270000,
+   "SaleDate": "6/30/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "31-060676-00.000",
+   "SaleAmount": 226600,
+   "SaleDate": "7/11/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "31-060704-01.000",
+   "SaleAmount": 245000,
+   "SaleDate": "3/10/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "31-060718-00.000",
+   "SaleAmount": 180000,
+   "SaleDate": "5/5/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "31-060864-00.000",
+   "SaleAmount": 145414,
+   "SaleDate": "1/23/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "31-061036-00.000",
+   "SaleAmount": 165000,
+   "SaleDate": "7/11/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "31-061376-01.001",
+   "SaleAmount": 220737,
+   "SaleDate": "7/28/2023",
+   "ValidSale": "1"
+  },
+  {
+   "PARCELID": "34-061778-05.000",
+   "SaleAmount": 235000,
+   "SaleDate": "5/23/2023",
+   "ValidSale": "1"
+  }
+ ],
+ "where": "1=1"
+}
