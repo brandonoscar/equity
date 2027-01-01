@@ -27,15 +27,15 @@ keep a loan off the list. The ties are listed at the top of `src/equity/old_mort
 | What the index shows | Said of the loan |
 |---|---|
 | a payoff that cites it and names its borrower | `paid` |
-| a payoff tied to it in a weaker way | `maybe_paid` |
-| a notice of sale, a suit, or a trustee's, sheriff's or tax deed | `foreclosure` |
+| a payoff tied to it in a weaker way; or a later deed from its lender to its borrower | `maybe_paid` |
+| a notice of sale, a suit, or a deed by a trustee, a sheriff, a court officer or the tax collector | `foreclosure` |
 | a later deed from its borrower to its lender | `lender_took_land` |
 | an extension, modification or amendment | `extended` |
 | an assignment | `transferred` |
 | a new trustee; or the loan is older than the index's steady payoffs; or its date is wrong; or it names no borrower | `cant_tell` |
 | none of these | `nothing_on_record` |
 
-Five rules came from checking loans by hand against every paper on their lots and under their
+These rules came from checking loans by hand against every paper on their lots and under their
 borrowers' names. Each has a test in `tests/test_old_mortgages.py`.
 
 1. **A new trustee is a doubt.** One large lender's paper names a new trustee and releases the loan
@@ -50,35 +50,67 @@ borrowers' names. Each has a test in `tests/test_old_mortgages.py`.
    file it as one.
 5. **A payoff that gives only the loan's date** ("deed of trust dated 5/20/2013") cites no book and
    page, so it is a doubt for every loan of that borrower.
+6. **In Georgia a payoff is often a deed back.** The lender gives the borrower a quitclaim deed and
+   records no cancellation. A later deed from the lender to the borrower is a doubt.
+7. **A payoff can cite the loan's assignment, or the paper recorded with the loan** (an assignment of
+   rents, a notice), in place of the loan. The first settles the loan the assignment cites; the second
+   is a doubt for the loan recorded the same day in the same book.
+8. **A number in a citation can be wrong.** A payoff that gives the loan's page where the book belongs,
+   or a page where the index holds nothing, is a doubt when it names the same borrower and lender. So
+   is one that prints the loan's own date beside another book and page.
+9. **A mortgage recorded again** (corrected, or renewed with the same lender) shares the payoff of the
+   one it cites.
+10. **A surname and an initial are not enough** where both first names are printed and differ, where
+    both papers print a lot and share none, or where two companies share only trade words
+    ("PROPERTY MANAGEMENT").
+11. **A "trust deed" or a "trustee's deed" in Georgia, Ohio, South Carolina or Florida is a family
+    trust's paper**, neither a loan nor a foreclosure: loans there are mortgages or security deeds.
+
+Two things are shown beside a listed loan and do not take it off the list: a later mortgage between the
+same borrower and lender (often the one that replaced it), and any other later paper naming both.
 
 ## Counts
 
-Loans at least 12 years old in Wahkiakum, and at least 9 years old in West Virginia, where nothing
-stored is older than 12 December 2016.
+Run on 1 January 2027 on the stored records. Only Wahkiakum is stored from before 12 December 2016, so
+elsewhere the loans are seven to ten years old and no older.
 
-| | Wahkiakum WA | Cabell WV | Jefferson WV | Wirt WV |
-|---|---:|---:|---:|---:|
-| papers stored from | 1860 | Dec 2016 | Dec 2016 | Dec 2016 |
-| payoffs steady from | 1997 | 2016 | 2016 | 2016 |
-| old mortgages | 4,270 | 2,374 | 2,200 | 131 |
-| paid | 0 | 1,514 | 1,600 | 60 |
-| maybe paid | 3,796 | 193 | 22 | 28 |
-| foreclosure | 158 | 40 | 47 | 2 |
-| lender took the land | 9 | 14 | 2 | 1 |
-| extended | 8 | 31 | 32 | 0 |
-| transferred | 50 | 170 | 28 | 1 |
-| can't tell | 193 | 3 | 6 | 1 |
-| **nothing on record** | **56** | **409** | **463** | **38** |
-| of those, past 35 years (the date when the paper states no due date) | no such date | 0 | 0 | 0 |
+| County | Loans at least | Old mortgages | Paid | Maybe paid | Foreclosure | Lender took the land | Extended | Transferred | Can't tell | **Nothing on record** |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Wahkiakum WA | 12 years old | 4,270 | 0 | 3,798 | 158 | 9 | 8 | 50 | 193 | **54** |
+| Cabell WV | 9 years old | 2,374 | 1,514 | 105 | 46 | 21 | 32 | 144 | 2 | **510** |
+| Jefferson WV | 9 years old | 2,200 | 1,600 | 19 | 20 | 1 | 33 | 29 | 4 | **494** |
+| Wirt WV | 9 years old | 131 | 60 | 24 | 1 | 1 | 0 | 1 | 1 | **43** |
+| Dougherty GA | 7 years old | 4,927 | 2,428 | 288 | 235 | 18 | 0 | 408 | 0 | **1,550** |
+| Newton GA | 7 years old | 12,887 | 8,174 | 579 | 287 | 26 | 0 | 860 | 0 | **2,961** |
+| Crawford OH | 9 years old | 1,082 | 684 | 18 | 8 | 0 | 12 | 19 | 0 | **341** |
+| Meigs OH | 9 years old | 490 | 326 | 28 | 5 | 0 | 5 | 6 | 0 | **120** |
+| Noble OH | 9 years old | 373 | 246 | 8 | 0 | 1 | 5 | 1 | 0 | **112** |
+| Pickens SC | 9 years old | 3,390 | 2,293 | 103 | 9 | 3 | 50 | 58 | 0 | **874** |
+| Gadsden FL | 9 years old | 783 | 427 | 36 | 60 | 3 | 14 | 27 | 2 | **214** |
+| Wakulla FL | 9 years old | 1,002 | 0 | 868 | 11 | 3 | 13 | 20 | 0 | **87** |
+| All twelve | | 33,909 | 17,752 | 5,874 | 840 | 86 | 172 | 1,623 | 202 | **7,360** |
 
-- **Wahkiakum** payoffs cite nothing, so none can be called `paid`. All 56 on the list were read by
-  hand against the index; none has a payoff that the search missed. On 40 the owner today still
-  shares the borrower's surname. On 19 the borrower has since deeded the land.
-- **West Virginia**: 37 listed loans were read by hand. Two were family trusts' papers, now
-  left out; the other 35 stand. These loans are nine or ten years old, so many are probably still
-  being paid. None has reached the 35-year date. A short one may have reached the other date: a loan
-  from 2017 that fell due in 2018 would have ended in 2023. The index prints no due date, so which
-  ones did is "can't tell" until the papers are read.
+What the list means in each state, with its period beside it:
+
+- **Wahkiakum**: payoffs are steady from 1997 and cite nothing, so none can be called `paid`. All 54 on
+  the list were read by hand against the index; none has a payoff that the search missed. On 38 the owner
+  today still shares the borrower's surname. On 17 the borrower has since deeded the land.
+- **West Virginia**: none of the 1,047 listed has reached the 35-year date. A short loan may have reached
+  the other one: a loan from 2017 that fell due in 2018 would have ended in 2023.
+- **Georgia**: all 4,511 listed are past seven years from the day they were recorded. That is the whole
+  period only when the deed states no due date, and most home loans state one, so which ones ended is
+  "can't tell" until the deeds are read. 762 have a later loan between the same borrower and lender.
+- **Ohio and South Carolina**: the periods are 21 and 20 years, so nothing stored is old enough. These
+  1,447 are loans to watch, or to ask about when the land sells. In Pickens the owner today still shares
+  the borrower's name on 568, and the borrower has sold since on 128.
+- **Florida**: 5 years after the due date, or 20 with none on record. Same question as West Virginia.
+  Wakulla's payoffs cite nothing, so none can be called `paid`.
+
+**No stored index prints the due date**, so no loan on any list is called expired.
+
+**Checked by hand.** Wahkiakum's whole list; 37 loans in West Virginia, then about 90 more in Georgia,
+Ohio, South Carolina and Florida while the rules above were being fixed. On the final code a fresh sample
+of 36 from seven counties was read against every later paper naming the borrower: all 36 stand.
 
 ## West Virginia's rule (draft, not approved)
 
@@ -123,9 +155,30 @@ Two limits on using it:
 2. **A clean index is not a finding that the lien ended.** It is the reason to read the paper and
    search the court. A lawyer licensed there should confirm the rule before a lead relies on it.
 
-Florida ([Fla. Stat. 95.281](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0095/Sections/0095.281.html)):
+## The other states' periods (not approved)
+
+**Georgia** ([O.C.G.A. 44-14-80](https://law.onecle.com/georgia/title-44/44-14-80.html), read on a mirror;
+the official site was not open to us, so later amendments are unknown). The land goes back to the borrower:
+
+- 7 years after the due date stated in the recorded deed;
+- 7 years after the deed's date when it states no due date;
+- 20 years after the deed's date, if that is later, when the deed says the lender's interest is
+  perpetual or indefinite.
+
+A foreclosure begun before then prevents it. So does a renewal signed by the borrower and recorded.
+
+**Ohio** ([R.C. 5301.30](https://codes.ohio.gov/ohio-revised-code/section-5301.30)): 21 years after the
+mortgage's date or its stated due date, whichever is later. The lien then ends only as to later
+good-faith buyers and lenders. Filing it again with an affidavit starts a new 21 years.
+
+**South Carolina** ([S.C. Code 29-1-10](https://www.scstatehouse.gov/code/t29c001.php)): 20 years after the
+due date, or after the mortgage's date when it states none. A payment or a written acknowledgment noted on
+the record starts a new 20 years. Liens on a utility's land do not end this way.
+
+**Florida** ([Fla. Stat. 95.281](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0095/Sections/0095.281.html)):
 5 years after the due date, or 20 years after the paper's date when the record shows none.
-Washington ([RCW 7.28.300](https://app.leg.wa.gov/rcw/default.aspx?cite=7.28.300)): no fixed period;
+
+**Washington** ([RCW 7.28.300](https://app.leg.wa.gov/rcw/default.aspx?cite=7.28.300)): no fixed period;
 the owner may sue to clear a mortgage that is too old to foreclose.
 
 ## How far back each West Virginia clerk's index goes

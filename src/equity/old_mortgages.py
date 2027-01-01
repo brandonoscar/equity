@@ -8,24 +8,35 @@ The list says what the index does not hold. It never says a loan is paid, unpaid
 
 How a later paper is tied to a loan (kinds in config/old_mortgages.yaml):
   cited       it cites the loan: a stored reference, its instrument number, or its book and page
-              side by side in the paper's text. It then belongs to that loan only.
+              side by side in the paper's text. It then belongs to that loan only. A paper that
+              cites the loan's assignment cites the loan.
   cited_only  it cites the loan but names nobody of the loan: the number may be misprinted.
   borrower    it is on the loan's lot and names its borrower: two words of the name, or the first
               word, one letter off when it has five or more, two when it has eight. An assignment
               or a new trustee's paper counts the same when it names the lender, not the borrower.
   lender      it is on the loan's lot, names no borrower of any loan there, and names its lender.
   lot         it is on the loan's lot and names nobody of any loan there: it may be anyone's.
-  name        one of the two has no lot, the paper cites nothing, and it names the borrower
-              (surname and first initial, or two words of the name).
-  near_cite   as name, but it cites a book and page with one of the two numbers the loan's own.
+  name        one of the two has no lot, the paper cites nothing, and it names the borrower (two
+              words of the name, or the surname and a first name that is not plainly another).
+              Papers that both print a lot and share none are on different land.
+  near_cite   as name, but it cites a book and page with one of the two numbers the loan's own, or
+              prints the loan's own date; or it names the lender too and has the loan's page where
+              the book belongs.
+  beside      it names the borrower and the lender, and cites a paper recorded the same day in the
+              same book as the loan: the assignment of rents or the notice that came with it.
+  empty_page  it names the borrower and the lender, is tied to nothing else, and cites a page of a
+              stored book where the index holds nothing: a wrong number, or a loan never indexed.
   other_lot   it is on another lot and names both the borrower and the lender: a payoff can be
               indexed on the wrong one of a borrower's lots.
+  through_loan  it is tied to the borrower's other mortgage, where one of the two cites the other:
+              recorded again, corrected or renewed.
 Every tie but `cited` is only a doubt, and a doubt is enough to keep a loan off the list.
 
 What is said of each old loan, first that fits:
   paid             a payoff cites it and names somebody of the loan
-  maybe_paid       a payoff is tied to it in another way
-  foreclosure      a notice of sale, a suit, or a trustee's, sheriff's or tax deed is tied to it
+  maybe_paid       a payoff is tied to it in another way, or its lender later deeds to its borrower
+  foreclosure      a notice of sale, a suit, or a trustee's, sheriff's, court's or tax deed is tied
+                   to it
   lender_took_land a later deed goes from its borrower to its lender
   extended         an extension, modification or amendment is tied to it
   transferred      an assignment is tied to it
@@ -33,7 +44,8 @@ What is said of each old loan, first that fits:
                    payoff or carries it), or the loan was recorded before the index holds payoffs
                    steadily, or its date does not fit its number, or no borrower is named
   nothing_on_record    the working list
-A partial release or a subordination changes none of these; its date is shown.
+A partial release, a subordination, a later loan between the same two, or another later paper that
+names both changes none of these; its date is shown.
 
 The index holds payoffs steadily from the first year after which every full year has payoffs for a
 tenth of its mortgages or more, and papers at half the middle year's count or more.
@@ -70,16 +82,24 @@ from equity.schema.enums import DOC_TYPES
 CONFIG = "old_mortgages.yaml"
 OUT = Path("data/derived/old_mortgages")
 LOANS = ("MORTGAGE", "DEED_OF_TRUST")
+PATTERNS = ("raw", "about", "deeds", "trustee_deeds", "sellers")
 KINDS = ("partial", "payoff", "extension", "transfer", "foreclosure", "trustee", "subordination")
 STATUS = ("paid", "maybe_paid", "foreclosure", "lender_took_land", "extended",
           "transferred", "cant_tell", "nothing_on_record")  # fmt: skip
 STEADY_SHARE = 10  # payoffs in a year: at least one for this many mortgages
 STEADY_PAPERS = 2  # papers in a year: at least the middle year's count over this
-# dates and dollar amounts in a description: numbers that are no book or page
-NOT_CITED = (r"\b[0-9]{1,2}[/-][0-9]{1,2}[/-][0-9]{2,4}\b|"
+# plats, dates and dollar amounts in a description: numbers that are no loan's book or page
+NOT_CITED = (r"\bPLAT *(BOOK|BK|CABINET|CAB)?[ .#]*[A-Z0-9-]+ *,? *(PAGE|PG|SLIDE|P)?[ .#]*[0-9-]+|"
+             r"\b[0-9]{1,2}[/-][0-9]{1,2}[/-][0-9]{2,4}\b|"
              r"\b(JAN|FEB|MAR|APR|MAY|JUNE?|JULY?|AUG|SEPT?|OCT|NOV|DEC)[A-Z]*\.? +[0-9]{1,2}"
              r"(ST|ND|RD|TH)?,? +[0-9]{4}\b|\$ *[0-9][0-9,.]*|"
              r"\b[0-9][0-9,]*\.[0-9]{2}\b")  # fmt: skip
+# a day as a paper's text prints it: 04/21/2017, 4-21-17, or APRIL 21, 2017
+DAY = "[0-9]{1,2}[/-][0-9]{1,2}[/-][0-9]{2,4}"
+WORD_DAY = (
+    r"\b(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[A-Z]*\.? +([0-9]{1,2}),? +([0-9]{4})"
+)
+BOOK_LOANS = 10  # a stored book of loans holds at least this many
 MISDATED_DAYS = 366
 MISDATED_SHARE = 50  # no more than one paper in this many, or the numbers say nothing of dates
 
@@ -107,6 +127,9 @@ class Source:
     state: str
     lots: bool
     owners: str | None = None
+    years: int | None = None
+    trust_deeds: bool = True
+    lot_text: str = ""
 
 
 @dataclass(frozen=True)
@@ -141,13 +164,10 @@ def parse(data: Mapping[str, Any]) -> Settings:
     if not isinstance(kinds, dict) or tuple(kinds) != KINDS:
         raise ValueError(f"{CONFIG}: kinds must be {', '.join(KINDS)}, in that order")
     for k, d in kinds.items():
-        if not set(d) <= {"types", "raw", "about", "deeds"} or not set(d["types"]) <= set(
-            DOC_TYPES
-        ):
-            raise ValueError(
-                f"{CONFIG}: {k}: types must be instrument doc_types, with raw and about"
-            )
-        for part in ("raw", "about", "deeds"):
+        if not set(d) <= {"types", *PATTERNS} or not set(d["types"]) <= set(DOC_TYPES):
+            raise ValueError(f"{CONFIG}: {k}: types must be instrument doc_types, beside "
+                             f"{', '.join(PATTERNS)}")  # fmt: skip
+        for part in PATTERNS:
             _pattern(f"{k}.{part}", d.get(part, ""))
     expiry = {}
     for state, d in data["expiry"].items():
@@ -160,7 +180,9 @@ def parse(data: Mapping[str, Any]) -> Settings:
             d["cite"], d["url"], d["approved_by"], old.get("day"),
             _years(f"{state}.before", old.get("after_due_years")),
             _years(f"{state}.before", old.get("no_due_date_years")))  # fmt: skip
-    sources = {s: Source(d["state"], bool(d["lots"]), d.get("owners"))
+    sources = {s: Source(d["state"], bool(d["lots"]), d.get("owners"),
+                         _years(f"{s}.years", d.get("years")), bool(d.get("trust_deeds", True)),
+                         _pattern(f"{s}.lot_text", d.get("lot_text", "")))
                for s, d in data["sources"].items()}  # fmt: skip
     for s, spec in sources.items():
         if spec.state not in expiry:
@@ -182,9 +204,10 @@ def _q(text: str) -> str:
     return "'" + text.replace("'", "''") + "'"
 
 
-def kind_sql(cfg: Settings) -> str:
+def kind_sql(cfg: Settings, trust_deeds: bool = True) -> str:
     """SQL for what a paper does, from doc_type, raw (the printed type) and said (the printed type
     and the description), all upper case. NULL: it says nothing about a loan."""
+    loans = LOANS if trust_deeds else ("MORTGAGE", "MORTGAGE")
     fits = {}
     for k, d in cfg.kinds.items():
         types = ", ".join(_q(t) for t in d["types"])
@@ -193,12 +216,13 @@ def kind_sql(cfg: Settings) -> str:
             tests.append(f"(doc_type = 'OTHER' AND regexp_matches(raw, {_q(d['raw'])}) "
                          f"AND NOT regexp_matches(raw, {_q(cfg.not_land_loans)}))")  # fmt: skip
         if d.get("about"):
-            tests.append(f"(doc_type IN ('OTHER', 'AFFIDAVIT') AND "
+            tests.append(f"(doc_type IN ('OTHER', 'AFFIDAVIT', 'COURT_ORDER') AND "
                          f"regexp_matches(said, {_q(d['about'])}))")  # fmt: skip
-        if d.get("deeds"):
-            tests.append(f"(doc_type = 'DEED' AND regexp_matches(raw, {_q(d['deeds'])}))")
+        for part in ("deeds", "trustee_deeds") if trust_deeds else ("deeds",):
+            if d.get(part):
+                tests.append(f"(doc_type = 'DEED' AND regexp_matches(raw, {_q(d[part])}))")
         fits[k] = "(" + " OR ".join(tests) + ")"
-    loan = f"doc_type IN {LOANS}"
+    loan = f"doc_type IN {loans}"
     other = (f"(regexp_matches(said, {_q(cfg.other_debts)}) "
              f"AND NOT regexp_matches(said, {_q(cfg.loan_words)}))")  # fmt: skip
     rest = " ".join(f"WHEN {fits[k]} THEN '{k}'" for k in KINDS[2:])
@@ -211,7 +235,9 @@ def kind_sql(cfg: Settings) -> str:
             THEN 'partial'
         WHEN {fits["payoff"]} THEN 'payoff'
         {rest}
-        WHEN doc_type = 'DEED' THEN 'deed' END"""
+        WHEN doc_type = 'DEED' THEN 'deed'
+        WHEN doc_type IN ('OTHER', 'AFFIDAVIT')
+            AND NOT regexp_matches(said, {_q(cfg.not_land_loans)}) THEN 'other' END"""
 
 
 # Names are compared by keys, so that papers are joined on equal keys and never name by name. A
@@ -223,16 +249,25 @@ def kind_sql(cfg: Settings) -> str:
 # papers on one lot; and a lender company's own words (om_lender), only beside another match.
 ENDINGS = ("LLC", "INC", "CORP", "CORPORATION", "CO", "COMPANY", "LTD", "LP", "LLP", "LLLP",
            "THE", "BY", "MEMBER", "MANAGER", "PRESIDENT", "AGENT", "NOMINEE")  # fmt: skip
+# two of these alike do not make two companies one
+TRADES = ("PROPERTY", "PROPERTIES", "MANAGEMENT", "INVESTMENT", "INVESTMENTS", "HOLDING",
+          "HOLDINGS", "ENTERPRISE", "ENTERPRISES", "DEVELOPMENT", "DEVELOPERS", "CONSTRUCTION",
+          "BUILDERS", "HOMES", "RENTALS", "REAL", "ESTATE", "GROUP", "PARTNERS", "VENTURES",
+          "SOLUTIONS", "SERVICES", "CAPITAL", "REALTY", "COUNTY", "CITY", "STATE")  # fmt: skip
+SUFFIXES = ("JR", "SR", "II", "III", "IV")
 NAMES_SQL = f"""
 CREATE MACRO om_words(n) AS list_filter(string_split(regexp_replace(upper(coalesce(n, '')),
     '[^A-Z0-9]+', ' ', 'g'), ' '), lambda x: x <> '');
 CREATE MACRO om_near(a, b) AS a = b OR (length(a) >= 5 AND levenshtein(a, b) = 1)
     OR (length(a) >= 8 AND levenshtein(a, b) = 2);
+CREATE MACRO om_given(a, b) AS a IS NULL OR b IS NULL OR starts_with(a, b) OR starts_with(b, a)
+    OR levenshtein(a, b) <= CASE WHEN length(a) >= 6 THEN 2 ELSE 1 END;
 CREATE MACRO om_own(x) AS list_sort(list_distinct(
-    list_filter(x, lambda y: length(y) >= 2 AND y NOT IN {GENERIC})));
+    list_filter(x, lambda y: length(y) >= 2 AND y NOT IN {(*GENERIC, *SUFFIXES)})));
 CREATE MACRO om_keys(x, org) AS list_distinct(list_concat(
     flatten(list_transform(om_own(x), lambda a: list_transform(
-        list_filter(om_own(x), lambda b: b > a), lambda b: a || ' ' || b))),
+        list_filter(om_own(x), lambda b: b > a AND NOT (a IN {TRADES} AND b IN {TRADES})),
+        lambda b: a || ' ' || b))),
     CASE WHEN org THEN ['=' || array_to_string(list_filter(x, lambda y: y NOT IN {ENDINGS}), '')]
          WHEN len(x) < 2 THEN [] ELSE [x[1] || '|' || left(x[2], 1)] END));
 """
@@ -256,7 +291,7 @@ def prepare(con: duckdb.DuckDBPyConnection, lake: Path, source_id: str, cfg: Set
     con.execute(f"""CREATE TEMP TABLE om_paper AS SELECT u, d, signed, doc_type, raw, said, num,
             ltrim(regexp_replace(coalesce(book, ''), '[^0-9]', '', 'g'), '0') AS b,
             ltrim(regexp_replace(coalesce(page, ''), '[^0-9]', '', 'g'), '0') AS p,
-            amount, due, {kind_sql(cfg)} AS kind
+            amount, due, {kind_sql(cfg, cfg.sources[source_id].trust_deeds)} AS kind
         FROM (SELECT instrument_uid AS u, recorded_on AS d, executed_on AS signed, doc_type,
                      upper(coalesce(doc_type_raw, '')) AS raw, book, page,
                      upper(concat_ws(' | ', doc_type_raw, legal_desc_raw)) AS said,
@@ -271,8 +306,12 @@ def prepare(con: duckdb.DuckDBPyConnection, lake: Path, source_id: str, cfg: Set
         JOIN {_current(con, files["party"])} p USING (party_id)
         WHERE len(om_words(p.raw_name)) > 0
           AND ip.instrument_uid IN (SELECT u FROM om_paper WHERE kind IS NOT NULL);
+        UPDATE om_paper SET kind = 'foreclosure' WHERE kind = 'deed' AND u IN (
+            SELECT u FROM om_name WHERE role = 'grantor'
+              AND regexp_matches(upper(name), {_q(cfg.kinds["foreclosure"]["sellers"])}));
         CREATE TEMP TABLE om_key AS
-        SELECT DISTINCT u, role, unnest(om_keys(x, org)) AS k FROM om_name;
+        SELECT DISTINCT u, role, k, CASE WHEN contains(k, '|') THEN x[2] END AS given
+        FROM (SELECT u, role, x, unnest(om_keys(x, org)) AS k FROM om_name);
         CREATE TEMP TABLE om_first AS
         SELECT DISTINCT u, role, own[1] AS k FROM (
             SELECT u, role, list_filter(x, lambda y: y NOT IN {GENERIC}) AS own FROM om_name)
@@ -286,27 +325,69 @@ def prepare(con: duckdb.DuckDBPyConnection, lake: Path, source_id: str, cfg: Set
             FROM {_current(con, files["instrument_parcel"])}
             WHERE parcel_uid IS NOT NULL""")  # noqa: S608
     con.execute("CREATE TEMP TABLE om_cited (loan VARCHAR, u VARCHAR)")
+    con.execute("CREATE TEMP TABLE om_ref (u VARCHAR, cited VARCHAR)")
     if files["instrument_ref"]:
-        con.execute(f"""INSERT INTO om_cited SELECT DISTINCT to_uid, from_uid
-            FROM {_current(con, files["instrument_ref"])}""")  # noqa: S608
+        con.execute(f"""INSERT INTO om_ref SELECT DISTINCT from_uid, to_uid
+            FROM {_current(con, files["instrument_ref"])} WHERE from_uid <> to_uid;
+            INSERT INTO om_cited SELECT cited, u FROM om_ref""")  # noqa: S608
     # numbers side by side in a later paper's text: book and page, whatever stands between them
     con.execute(f"""CREATE TEMP TABLE om_text AS
         SELECT u, d, kind, regexp_replace(said, {_q(NOT_CITED)}, ' ', 'g') AS text
-        FROM om_paper WHERE kind NOT IN ('loan', 'deed')""")  # noqa: S608
+        FROM om_paper WHERE kind NOT IN ('deed', 'other');
+        DELETE FROM om_text WHERE kind = 'loan'
+          AND NOT regexp_matches(text, {_q(cfg.cites)})""")  # noqa: S608
     con.execute("""CREATE TEMP TABLE om_number AS
         SELECT u, d, kind, unnest(x) AS a, unnest(list_append(x[2:], '')) AS b FROM (
             SELECT u, d, kind, list_filter(list_transform(regexp_extract_all(text, '[0-9]+'),
                        lambda y: ltrim(y, '0')), lambda y: y <> '') AS x
-            FROM om_text) WHERE len(x) > 0""")
-    con.execute(f"""CREATE TEMP TABLE om_cites AS
-        SELECT u FROM om_text WHERE regexp_matches(text, {_q(cfg.cites)})""")  # noqa: S608
+            FROM om_text
+            UNION ALL SELECT r.u, t.d, t.kind, list_filter(list_transform(regexp_extract_all(
+                split_part(r.cited, ':', 2), '[0-9]+'), lambda y: ltrim(y, '0')), lambda y: y <> '')
+            FROM om_ref r JOIN om_text t USING (u)) WHERE len(x) > 0""")
+    # an index that stores what each paper cites says so itself: its texts are not read for it
+    con.execute(f"""CREATE TEMP TABLE om_cites AS SELECT DISTINCT u FROM om_ref
+        UNION SELECT u FROM om_text WHERE regexp_matches(text, {_q(cfg.cites)})
+          AND NOT EXISTS (SELECT 1 FROM om_ref)""")  # noqa: S608
+    con.execute(f"""CREATE TEMP TABLE om_dated AS
+        SELECT DISTINCT u, try_strptime(y, ['%m/%d/%y', '%m/%d/%Y', '%b %d %Y'])::DATE AS d
+        FROM (SELECT u, unnest(list_concat(
+                list_transform(regexp_extract_all(said, '{DAY}'), lambda y: replace(y, '-', '/')),
+                list_transform(regexp_extract_all(said, '{WORD_DAY}'),
+                               lambda y: regexp_replace(y, '{WORD_DAY}', '\\1 \\2 \\3')))) AS y
+              FROM om_paper WHERE kind NOT IN ('loan', 'deed', 'other'));
+        -- papers whose stored citation is of a paper the index holds
+        CREATE TEMP TABLE om_landed AS SELECT DISTINCT u FROM om_ref
+        WHERE cited IN (SELECT u FROM om_paper);
+        -- papers that cite a page of a stored book of loans where the index holds nothing; the
+        -- book in which the index starts is left out
+        CREATE TEMP TABLE om_empty AS SELECT DISTINCT u FROM (
+            SELECT u, list_transform(regexp_extract_all(y, '[0-9]+'), lambda z: ltrim(z, '0')) AS x
+            FROM (SELECT u, split_part(cited, ':', 2) AS y FROM om_ref
+                  WHERE cited NOT IN (SELECT u FROM om_paper)
+                  UNION ALL SELECT u, unnest(regexp_extract_all(text, {_q(cfg.cites)})) FROM om_text
+                  WHERE NOT EXISTS (SELECT 1 FROM om_ref)))
+        WHERE x[1] IN (SELECT b FROM om_paper WHERE kind = 'loan' AND b <> ''
+                       GROUP BY 1 HAVING count(*) >= {BOOK_LOANS}
+                         AND min(d) > (SELECT min(d) FROM om_paper))
+          AND (x[1], x[2]) NOT IN (SELECT (b, p) FROM om_paper)""")  # noqa: S608
+    con.execute(f"""CREATE TEMP TABLE om_printed AS SELECT DISTINCT u, unnest(
+            regexp_extract_all(said, {_q(cfg.sources[source_id].lot_text or "^$")})) AS l
+        FROM om_paper WHERE kind IS NOT NULL""")  # noqa: S608
     con.execute("""INSERT INTO om_cited
         SELECT DISTINCT m.u, c.u FROM om_paper m JOIN om_number c ON c.a = m.b AND c.b = m.p
-        WHERE m.kind = 'loan' AND m.b <> '' AND m.p <> '' AND c.d >= m.d
+        WHERE m.kind IN ('loan', 'transfer') AND m.b <> '' AND m.p <> '' AND c.d >= m.d
+          AND c.u <> m.u
         UNION SELECT m.u, c.u FROM om_paper m JOIN om_number c ON c.a = ltrim(m.num, '0')
         WHERE m.kind = 'loan' AND length(ltrim(m.num, '0')) >= 6 AND c.d >= m.d
-          AND m.num IN (SELECT num FROM om_paper WHERE kind = 'loan' GROUP BY 1 HAVING count(*) = 1)
-        """)
+          AND m.num IN (SELECT num FROM om_paper WHERE kind = 'loan'
+                        GROUP BY 1 HAVING count(*) = 1);
+        -- a payoff may cite the loan's assignment in place of the loan
+        INSERT INTO om_cited WITH RECURSIVE c AS (
+            SELECT loan, u, 1 AS n FROM om_cited
+            WHERE loan IN (SELECT u FROM om_paper WHERE kind = 'transfer')
+            UNION SELECT r.loan, c.u, c.n + 1 FROM c JOIN om_cited r ON r.u = c.loan
+            WHERE c.n < 5)
+        SELECT DISTINCT loan, u FROM c WHERE n > 1 AND loan <> u""")
 
 
 DATES_SQL = f"""
@@ -336,9 +417,14 @@ FROM c LEFT JOIN same USING (loan, u);
 CREATE TEMP TABLE om_open AS SELECT u, CASE WHEN u IN (SELECT u FROM om_misdated)
        THEN (SELECT max(d) FROM om_paper) ELSE d END AS d, kind, u IN (SELECT u FROM om_lot) AS lot,
        u IN (SELECT u FROM om_cites) AS cites
-FROM om_paper WHERE kind NOT IN ('loan', 'deed') AND u NOT IN (SELECT u FROM om_link);
+FROM om_paper WHERE kind NOT IN ('loan', 'deed', 'other') AND u NOT IN (SELECT u FROM om_link);
 CREATE TEMP TABLE om_loan AS SELECT *, u IN (SELECT u FROM om_lot) AS lot
 FROM om_paper WHERE kind = 'loan';
+-- a borrower's mortgage that cites an earlier one of theirs: recorded again, corrected or renewed
+CREATE TEMP TABLE om_again AS
+SELECT DISTINCT c.loan, c.u, x.d FROM om_cited c JOIN om_loan x ON x.u = c.u AND c.u <> c.loan
+JOIN om_loan m ON m.u = c.loan JOIN om_key y ON y.u = c.loan AND y.role = 'borrower'
+JOIN om_key z ON z.u = c.u AND z.role = 'borrower' AND z.k = y.k;
 -- on the loan's lot: the loans whose borrower it names, else whose lender, else all of them
 CREATE TEMP TABLE om_pair AS
 SELECT DISTINCT m.u AS loan, x.u, x.kind, x.d
@@ -366,35 +452,80 @@ FROM scored WHERE loan NOT IN (SELECT u FROM om_misdated)
 QUALIFY score = max(score) OVER (PARTITION BY u);
 INSERT INTO om_link SELECT * FROM om_on_lot;
 -- by name, where the lot cannot decide
-CREATE TEMP TABLE om_by_name AS
+CREATE TEMP TABLE om_maybe AS
 SELECT DISTINCT m.u AS loan, o.u, o.kind, o.d, o.cites,
-       o.cites AND EXISTS (SELECT 1 FROM om_number c WHERE c.u = o.u
-                           AND ((c.a = m.b AND m.b <> '') OR (c.b = m.p AND m.p <> ''))) AS near
+       o.cites AND (EXISTS (SELECT 1 FROM om_dated t WHERE t.u = o.u AND t.d IN (m.d, m.signed))
+                    OR EXISTS (SELECT 1 FROM om_number c WHERE c.u = o.u
+                               AND ((c.a = m.b AND m.b <> '') OR (c.b = m.p AND m.p <> ''))
+                               AND c.u NOT IN (FROM om_landed))) AS near
 FROM om_loan m JOIN om_key y ON y.u = m.u AND y.role = 'borrower'
-JOIN om_key z ON z.k = y.k JOIN om_open o ON o.u = z.u AND m.d <= o.d
+JOIN om_key z ON z.k = y.k AND om_given(y.given, z.given)
+JOIN om_open o ON o.u = z.u AND m.d <= o.d
 WHERE NOT (m.lot AND o.lot);
+CREATE TEMP TABLE om_by_name AS
+WITH apart AS (SELECT s.loan, s.u FROM om_maybe s JOIN om_printed f ON f.u = s.loan
+               JOIN om_printed g ON g.u = s.u GROUP BY 1, 2 HAVING NOT bool_or(f.l = g.l))
+SELECT * FROM om_maybe ANTI JOIN apart USING (loan, u);
 INSERT INTO om_link
 SELECT loan, u, kind, d, CASE WHEN near THEN 'near_cite' ELSE 'name' END
 FROM om_by_name WHERE near OR NOT cites;
+-- Papers between the loan's two sides, joined on borrower and lender at once: either name alone
+-- pairs every loan of a large lender with every other.
+CREATE TEMP TABLE om_two AS
+SELECT DISTINCT x.u, x.d, CASE x.kind WHEN 'deed' THEN CASE z.role WHEN 'grantee'
+       THEN 'deed_from_lender' ELSE 'deed_to_lender' END ELSE x.kind END AS kind, z.k, b.k AS lender
+FROM om_paper x JOIN om_key z ON z.u = x.u JOIN om_lender b ON b.u = x.u
+WHERE CASE x.kind WHEN 'deed' THEN (z.role, b.role) IN (('grantee', 'grantor'),
+                                                        ('grantor', 'grantee'))
+                  WHEN 'loan' THEN z.role = 'borrower' AND b.role = 'lender'
+                  WHEN 'other' THEN true
+                  ELSE x.u IN (SELECT u FROM om_open WHERE lot OR cites) END;
+CREATE TEMP TABLE om_same_two AS
+SELECT DISTINCT m.u AS loan, x.u, x.kind, x.d
+FROM om_two m JOIN om_two x ON x.k = m.k AND x.lender = m.lender AND x.d >= m.d
+WHERE m.kind = 'loan' AND (x.d > m.d OR x.kind NOT IN ('loan', 'other', 'deed_from_lender',
+                                                       'deed_to_lender'));
+-- which lot a paper is on, as the index ties it (1) or as its description prints it (2): two
+-- papers that both say and share none are on different land
+CREATE TEMP TABLE om_where AS SELECT u, l, 1 AS by FROM om_lot UNION SELECT u, l, 2 FROM om_printed;
+CREATE TEMP TABLE om_apart AS
+SELECT s.loan, s.u FROM om_same_two s JOIN om_where f ON f.u = s.loan
+JOIN om_where g ON g.u = s.u AND g.by = f.by
+GROUP BY s.loan, s.u, f.by HAVING NOT bool_or(f.l = g.l);
 INSERT INTO om_link
-SELECT DISTINCT m.u, o.u, o.kind, o.d, 'other_lot'
-FROM om_loan m JOIN om_key y ON y.u = m.u AND y.role = 'borrower'
-JOIN om_key z ON z.k = y.k JOIN om_open o ON o.u = z.u AND m.d <= o.d
-JOIN om_lender a ON a.u = m.u AND a.role = 'lender'
-JOIN om_lender b ON b.u = o.u AND b.k = a.k
-WHERE m.lot AND o.lot AND (m.u, o.u) NOT IN (SELECT (loan, u) FROM om_link);
--- the borrower's later deed to the lender, on the loan's lot where both have one
+SELECT s.loan, s.u, s.kind, s.d, 'other_lot' FROM om_same_two s
+JOIN om_loan m ON m.u = s.loan AND m.lot JOIN om_open o ON o.u = s.u AND o.lot
+WHERE (s.loan, s.u) NOT IN (SELECT (loan, u) FROM om_link);
+-- what closes the paper recorded with the loan (its assignment of rents, a notice) may close it
 INSERT INTO om_link
-SELECT DISTINCT m.u, x.u, 'deed_to_lender', x.d,
-       CASE WHEN m.lot AND s.lot THEN 'borrower' ELSE 'name' END
-FROM om_loan m JOIN om_key y ON y.u = m.u AND y.role = 'borrower'
-JOIN om_key z ON z.k = y.k AND z.role = 'grantor'
-JOIN om_paper x ON x.u = z.u AND x.kind = 'deed' AND x.d > m.d
-JOIN om_lender a ON a.u = m.u AND a.role = 'lender'
-JOIN om_lender b ON b.u = x.u AND b.role = 'grantee' AND b.k = a.k
-JOIN (SELECT u, u IN (SELECT u FROM om_lot) AS lot FROM om_paper WHERE kind = 'deed') s ON s.u = x.u
-WHERE NOT (m.lot AND s.lot) OR EXISTS (SELECT 1 FROM om_lot f JOIN om_lot g USING (l)
-                                       WHERE f.u = m.u AND g.u = x.u);
+SELECT DISTINCT s.loan, s.u, s.kind, s.d, 'beside' FROM om_same_two s
+JOIN om_loan m ON m.u = s.loan JOIN om_open o ON o.u = s.u JOIN om_cited c ON c.u = s.u
+JOIN om_paper x ON x.u = c.loan AND x.d = m.d AND x.b = m.b AND m.b <> ''
+WHERE (s.loan, s.u) NOT IN (SELECT (loan, u) FROM om_link);
+-- a wrong number in the citation of a paper that names both and is tied to nothing so far
+INSERT INTO om_link
+SELECT DISTINCT s.loan, s.u, s.kind, s.d, 'near_cite' FROM om_same_two s
+ANTI JOIN om_apart USING (loan, u) JOIN om_loan m ON m.u = s.loan JOIN om_open o ON o.u = s.u
+JOIN om_number c ON c.u = s.u AND c.a = m.p
+WHERE o.cites AND length(m.p) >= 3 AND s.u NOT IN (SELECT u FROM om_link);
+INSERT INTO om_link
+SELECT loan, u, kind, d, 'empty_page' FROM om_same_two ANTI JOIN om_apart USING (loan, u)
+WHERE u IN (FROM om_empty) AND u IN (SELECT u FROM om_open) AND u NOT IN (SELECT u FROM om_link);
+-- the borrower's later deed to the lender, the lender's to the borrower, another loan, any other
+INSERT INTO om_link
+SELECT s.loan, s.u, CASE s.kind WHEN 'loan' THEN 'later_loan' ELSE s.kind END, s.d,
+       CASE WHEN s.kind = 'deed_to_lender' AND m.lot AND s.u IN (SELECT u FROM om_lot)
+            THEN 'borrower' ELSE 'name' END
+FROM om_same_two s ANTI JOIN om_apart USING (loan, u) JOIN om_loan m ON m.u = s.loan
+WHERE s.kind IN ('loan', 'other', 'deed_from_lender', 'deed_to_lender');
+INSERT INTO om_link SELECT loan, u, 'later_loan', d, 'cited' FROM om_again;
+-- what closes one of the two may close the other
+INSERT INTO om_link
+SELECT DISTINCT m.u, k.u, k.kind, k.d, 'through_loan' FROM om_link k
+JOIN (SELECT loan AS a, u AS b FROM om_again UNION SELECT u, loan FROM om_again) g ON g.a = k.loan
+JOIN om_loan m ON m.u = g.b AND m.d <= k.d
+WHERE k.how IN ('cited', 'borrower') AND k.kind NOT IN ('later_loan', 'other')
+  AND (m.u, k.u) NOT IN (SELECT (loan, u) FROM om_link);
 """
 
 
@@ -446,7 +577,7 @@ def search(con: duckdb.DuckDBPyConnection, lake: Path, source_id: str, cfg: Sett
     """(one row per old loan, the counts) for one clerk's index."""
     spec = cfg.sources[source_id]
     rule = cfg.expiry[spec.state]
-    years = cfg.min_years if min_years is None else min_years
+    years = spec.years or cfg.min_years if min_years is None else min_years
     prepare(con, lake, source_id, cfg)
     if not spec.lots:
         con.execute("DELETE FROM om_lot")
@@ -504,7 +635,7 @@ def search(con: duckdb.DuckDBPyConnection, lake: Path, source_id: str, cfg: Sett
             "amount": amount, "borrowers": "; ".join(borrowers or []),
             "lenders": "; ".join(lenders or []), "lots": "; ".join(lots or []),
             **{f"{k}_{part}": ties[k][field] if k in ties else None
-               for k in (*KINDS, "deed_to_lender")
+               for k in (*KINDS, "deed_to_lender", "deed_from_lender", "later_loan", "other")
                for part, field in (("ref", "u"), ("tie", "how"), ("last_on", "last"))},
             "borrower_deeded_on": sold, "later_mortgages_on_lot": later if spec.lots else None,
             "owner_now_shares_borrower_name": same,
@@ -526,6 +657,8 @@ def search(con: duckdb.DuckDBPyConnection, lake: Path, source_id: str, cfg: Sett
         "min_years": years, "old_mortgages": len(rows), **counts,
         "cant_tell_why": dict(Counter(r["why"] for r in rows if r["status"] == "cant_tell")),
         "listed_partly_released": sum(bool(r["partial_ref"]) for r in listed),
+        "listed_later_loan_from_same_lender": sum(bool(r["later_loan_ref"]) for r in listed),
+        "listed_other_paper_with_lender": sum(bool(r["other_ref"]) for r in listed),
         "listed_borrower_sold_since": sum(bool(r["borrower_deeded_on"]) for r in listed),
         "listed_owner_now_shares_name": None if not owners else
             sum(bool(r["owner_now_shares_borrower_name"]) for r in listed),
@@ -538,7 +671,8 @@ def search(con: duckdb.DuckDBPyConnection, lake: Path, source_id: str, cfg: Sett
 def _status(ties: Mapping[str, Mapping[str, Any]], on: date, steady: int | None,
             named: bool, misdated: bool) -> tuple[str, str | None]:  # fmt: skip
     for kind, status in (("payoff", "maybe_paid"), ("foreclosure", "foreclosure"),
-                         ("deed_to_lender", "lender_took_land"), ("extension", "extended"),
+                         ("deed_to_lender", "lender_took_land"),
+                         ("deed_from_lender", "maybe_paid"), ("extension", "extended"),
                          ("transfer", "transferred")):  # fmt: skip
         if tie := ties.get(kind):
             sure = kind == "payoff" and tie["how"] == "cited"

@@ -15,8 +15,12 @@ from equity import old_mortgages as om
 
 LOTS, NO_LOTS = "zz.testlots.recorder_index", "zz.testbooks.recorder_index"
 OWNERS = "zz.testlots.parcels"
+MORTGAGES = "zz.testsecurity.recorder_index"  # a state where no loan is a deed of trust
 CFG = om.load()
-CFG = replace(CFG, sources={LOTS: om.Source("WA", True, OWNERS), NO_LOTS: om.Source("WV", False)})
+CFG = replace(CFG, sources={
+    LOTS: om.Source("WA", True, OWNERS), NO_LOTS: om.Source("WV", False),
+    MORTGAGES: om.Source("GA", False, years=7, trust_deeds=False, lot_text=r"\bLT [0-9]+[A-Z]?\b"),
+})  # fmt: skip
 BANK = "TESTBANK OF COMMERCE"
 DATES = ("recorded_on", "executed_on", "maturity_date", "observed_on")
 
@@ -84,7 +88,11 @@ class Index:
 
     def loan(self, uid: str, borrower: str | list[str], lots: str = "", on: str = "2005-06-01",
              lender: str | list[str] = BANK, **kw: Any) -> None:  # fmt: skip
-        self.add(uid, "DEED_OF_TRUST", {"borrower": borrower, "lender": lender}, lots, on, **kw)
+        kind = "MORTGAGE" if self.source == MORTGAGES else "DEED_OF_TRUST"
+        self.add(uid, kind, {"borrower": borrower, "lender": lender}, lots, on, **kw)
+
+    def cite(self, uid: str, cited: str) -> None:
+        self.t["instrument_ref"].append({"from_uid": uid, "to_uid": cited, "superseded_at": None})
 
     def owner(self, lot: str, name: str) -> None:
         part = {"parcel_uid": lot, "party_id": "o1", "observed_on": date(2026, 1, 1),
@@ -117,6 +125,12 @@ def index(tmp_path: Path) -> Index:
 def books(tmp_path: Path) -> Index:
     """A clerk whose index ties nothing to a parcel."""
     return Index(tmp_path / "lake", NO_LOTS)
+
+
+@pytest.fixture
+def security(tmp_path: Path) -> Index:
+    """A clerk in a state where no loan is a deed of trust; descriptions print the lot."""
+    return Index(tmp_path / "lake", MORTGAGES)
 
 
 def test_an_old_loan_with_nothing_after_it_is_listed(index: Index) -> None:
@@ -424,3 +438,160 @@ def test_every_listed_source_has_a_rule_and_a_recorder() -> None:
     cfg = om.load()
     assert all(s.endswith((".recorder_index", ".or")) for s in cfg.sources)
     assert {s.state for s in cfg.sources.values()} <= set(cfg.expiry)
+
+
+def test_a_family_trusts_papers_are_neither_a_loan_nor_a_foreclosure(security: Index) -> None:
+    security.loan("m", "TESTOWNER ADA B")
+    security.add("t", "DEED_OF_TRUST", {"borrower": "TESTMAN CAL", "lender": BANK},
+                 raw="TRUST DEED", on="2005-01-01")  # fmt: skip
+    security.add("d", "DEED", {"grantor": "TESTOWNER ADA B"}, raw="TRUSTEE'S DEED")
+    rows, counts = security.search()
+    assert "t" not in rows and rows["m"]["status"] == "nothing_on_record"
+    assert counts["min_years"] == 7 and rows["m"]["if_no_due_date_until"] == date(2012, 6, 1)
+
+
+@pytest.mark.parametrize(
+    ("raw", "seller", "status"),
+    [
+        ("TAX SALE DEED", "TESTMAN CAL", "foreclosure"),
+        ("DEED", "TESTCOUNTY MASTER IN EQUITY", "foreclosure"),
+        ("DEED", "TESTMAN CAL", "nothing_on_record"),
+    ],
+)
+def test_a_sale_over_the_owners_head(security: Index, raw: str, seller: str, status: str) -> None:
+    security.loan("m", "TESTOWNER ADA B")
+    security.add("d", "DEED", {"grantor": ["TESTOWNER ADA B", seller]}, raw=raw)
+    assert security.said()[0] == status
+
+
+def test_the_lenders_deed_back_to_the_borrower_may_be_the_payoff(security: Index) -> None:
+    for uid, who, lot in (("m", "TESTOWNER ADA", "5"), ("n", "TESTMAN CAL", "7")):
+        security.loan(uid, who, about=f"LT {lot} TESTWOOD")
+        security.add(f"d{uid}", "DEED", {"grantor": BANK, "grantee": who}, raw="QUIT CLAIM DEED",
+                     about="LT 5 TESTWOOD")  # fmt: skip
+    rows, _ = security.search()
+    assert (rows["m"]["status"], rows["m"]["why"]) == ("maybe_paid", "name")
+    assert rows["m"]["deed_from_lender_ref"] == "dm"
+    assert rows["n"]["status"] == "nothing_on_record"  # a deed of the bank's other lot
+
+
+def test_other_papers_between_the_same_two_are_shown_beside_the_loan(security: Index) -> None:
+    security.loan("m", "TESTOWNER ADA")
+    security.loan("m2", "TESTOWNER ADA", on="2012-01-01")
+    security.add("a", "AFFIDAVIT", {"other": ["TESTOWNER ADA", BANK]})
+    rows, counts = security.search()
+    assert rows["m"]["status"] == "nothing_on_record"
+    assert (rows["m"]["later_loan_ref"], rows["m"]["other_ref"]) == ("m2", "a")
+    assert counts["listed_later_loan_from_same_lender"] == 1
+    assert counts["listed_other_paper_with_lender"] == 2
+
+
+def test_a_payoff_that_cites_the_loans_assignment_pays_the_loan(security: Index) -> None:
+    for uid in ("m", "n"):
+        security.loan(uid, "TESTOWNER ADA", book="10", page=uid.replace("m", "1").replace("n", "2"))
+    security.add(
+        "am", "ASSIGNMENT", {"other": "TESTOWNER ADA"}, book="11", page="1", on="2010-01-01"
+    )
+    security.cite("am", "m")
+    security.add("rm", "RELEASE", {"other": "TESTOWNER ADA"})
+    security.cite("rm", "am")
+    security.add("an", "ASSIGNMENT", {"other": "TESTOWNER ADA"}, book="11", page="2",
+                 about="MTG 10/2", on="2010-01-01")  # fmt: skip
+    security.add("rn", "RELEASE", {"other": "TESTOWNER ADA"}, about="MTG 11/2")
+    rows, _ = security.search()
+    assert [rows[u]["status"] for u in "mn"] == ["paid", "paid"]
+    assert [rows[u]["payoff_ref"] for u in "mn"] == ["rm", "rn"]
+
+
+def test_a_stored_citation_of_a_paper_not_held_ties_by_name_to_nothing(security: Index) -> None:
+    security.loan("m", "TESTOWNER ADA", book="3000", page="12")
+    security.add("r", "RELEASE", {"other": "TESTOWNER ADA"}, about="12 TEST ST PLAT BK 9 PG 4")
+    security.cite("r", f"{MORTGAGES}:D-1500-77")
+    assert security.said()[0] == "nothing_on_record"
+    security.add("s", "RELEASE", {"other": "TESTOWNER ADA"})
+    security.cite("s", f"{MORTGAGES}:D-3000-21")  # the loan's book, another page
+    assert security.search()[0]["m"]["payoff_tie"] == "near_cite"
+
+
+def test_a_mortgage_recorded_again_shares_its_payoff(books: Index) -> None:
+    books.loan("m", "TESTOWNER ADA", book="300", page="12")
+    books.loan("again", "TESTOWNER ADA", on="2005-07-01", about="RERECORD BK 300 PG 12",
+               book="301", page="5")  # fmt: skip
+    books.loan("else", "TESTMAN CAL", on="2005-07-01", about="MASTER MTG BK 300 PG 12")
+    books.add("r", "RELEASE", {"other": "TESTOWNER ADA"}, about="BK 300 PG 12")
+    rows, _ = books.search()
+    assert rows["m"]["status"] == "paid"
+    assert (rows["again"]["status"], rows["again"]["why"]) == ("maybe_paid", "through_loan")
+    assert rows["else"]["status"] == "nothing_on_record"
+
+
+@pytest.mark.parametrize(
+    ("borrower", "named", "lot", "status"),
+    [
+        ("TESTOWNER ADAM", "TESTOWNER A", "5", "maybe_paid"),  # an initial
+        ("TESTOWNER DANIEL", "TESTOWNER DAN", "5", "maybe_paid"),
+        ("TESTOWNER MICHAEL", "TESTOWNER MICHEAL", "5", "maybe_paid"),  # misspelled
+        ("TESTOWNER MARIO", "TESTOWNER MISTY", "5", "nothing_on_record"),
+        ("TESTOWNER ADA JR", "TESTMAN CAL JR", "5", "nothing_on_record"),
+        ("TESTOWNER ADA", "TESTOWNER ADA", "6", "nothing_on_record"),  # her other lot
+        ("TESTRED PROPERTY MANAGEMENT LLC", "TESTBLUE PROPERTY MANAGEMENT LLC", "5",
+         "nothing_on_record"),
+    ],
+)  # fmt: skip
+def test_whose_name_an_uncited_payoff_prints(
+    security: Index, borrower: str, named: str, lot: str, status: str
+) -> None:
+    security.loan("m", borrower, about="LT 5 TESTWOOD")
+    security.add("r", "RELEASE", {"other": named}, about=f"LT {lot} TESTWOOD")
+    assert security.said()[0] == status
+
+
+@pytest.mark.parametrize(
+    ("cited", "named", "lender", "tie"),
+    [
+        ("D-120-63", "TESTOWNER ADA", BANK, "near_cite"),  # the loan's page in the book's place
+        ("D-120-63", "TESTOWNER ADA", "TESTCOUNTY TAXES", None),  # a county's lien, by chance
+        ("D-3000-9", "TESTOWNER ADA", BANK, "near_cite"),
+        ("D-3001-9", "TESTOWNER ADA", BANK, "empty_page"),
+        ("D-3001-9", "TESTMAN CAL", BANK, None),
+        ("D-2000-9", "TESTOWNER ADA", BANK, None),  # a book older than the index
+        ("x2", "TESTOWNER ADA", BANK, None),  # a stored paper of another day
+    ],
+)  # fmt: skip
+def test_a_payoff_whose_citation_leads_nowhere(
+    security: Index, cited: str, named: str, lender: str, tie: str | None
+) -> None:
+    security.loan("m", "TESTOWNER ADA", book="3000", page="120")
+    for n in range(om.BOOK_LOANS):
+        security.loan(f"n{n}", f"TESTFILLER{n} BOB", book="3001", page=str(500 + n))
+    security.add("x2", "OTHER", {"other": "TESTOWNER ADA"}, book="3000", page="7", on="2005-07-01")
+    security.add("r", "RELEASE", {"other": [named, lender]})
+    security.cite("r", cited if cited == "x2" else f"{MORTGAGES}:{cited}")
+    row = security.search()[0]["m"]
+    assert row["payoff_tie"] == tie
+    assert row["status"] == ("maybe_paid" if tie else "nothing_on_record")
+
+
+def test_closing_the_paper_that_came_with_the_loan_may_close_the_loan(security: Index) -> None:
+    security.loan("m", "TESTOWNER ADA", book="3000", page="120")
+    security.add("rents", "ASSIGNMENT", {"other": ["TESTOWNER ADA", BANK]}, book="3000", page="124",
+                 on="2005-06-01", raw="NOTICE")  # fmt: skip
+    security.add("r", "RELEASE", {"other": ["TESTOWNER ADA", BANK]})
+    security.cite("r", "rents")
+    row = security.search()[0]["m"]
+    assert (row["status"], row["payoff_tie"]) == ("maybe_paid", "beside")
+
+
+@pytest.mark.parametrize(
+    ("about", "status"),
+    [
+        ("DEED OF TRUST DATED 05/20/2005, BOOK 265 PAGE 369", "maybe_paid"),
+        ("DEED OF TRUST DATED MAY 20, 2005, BOOK 265 PAGE 369", "maybe_paid"),
+        ("DEED OF TRUST DATED 6-1-05, BOOK 265 PAGE 369", "maybe_paid"),  # the day it was recorded
+        ("DEED OF TRUST DATED 05/21/2003, BOOK 265 PAGE 369", "nothing_on_record"),
+    ],
+)
+def test_a_payoff_that_prints_the_loans_own_date(books: Index, about: str, status: str) -> None:
+    books.loan("m", "TESTOWNER ADA", book="100", page="510", signed="2005-05-20")
+    books.add("r", "RELEASE", {"other": "TESTOWNER ADA"}, about=about)
+    assert books.said()[0] == status
