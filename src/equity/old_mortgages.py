@@ -31,13 +31,17 @@ How a later paper is tied to a loan (kinds in config/old_mortgages.yaml):
               indexed on the wrong one of a borrower's lots.
   through_loan  it is tied to the borrower's other mortgage, where one of the two cites the other:
               recorded again, corrected or renewed.
+  earlier_loan  the borrower's land was sold under an earlier loan: a report of a sale, or the deed
+              it gave, names the borrower and cites a loan recorded before this one on the same lot
+              (by the index, by the lot number the descriptions print, or by the same description).
+              Such a sale normally ends a later loan's hold on the land.
 Every tie but `cited` is only a doubt, and a doubt is enough to keep a loan off the list.
 
 What is said of each old loan, first that fits:
   paid             a payoff cites it and names somebody of the loan
   maybe_paid       a payoff is tied to it in another way, or its lender later deeds to its borrower
   foreclosure      a notice of sale, a suit, or a trustee's, sheriff's, court's or tax deed is tied
-                   to it
+                   to it, or to an earlier loan on the same lot
   lender_took_land a later deed goes from its borrower to its lender
   extended         an extension, modification, amendment or assumption recorded after the loan's day
                    is tied to it, or an agreement that cites it
@@ -433,6 +437,43 @@ SELECT u FROM off WHERE off AND (SELECT count(*) FILTER (WHERE off) * {MISDATED_
                                  FROM off);
 """  # noqa: S608
 
+# a foreclosure paper that shows a sale was held, by its printed type: a notice or a suit does not
+SOLD = (r"(doc_type IN ('TRUSTEE_REPORT', 'DEED') OR regexp_matches(raw, 'SALE|REPORT|RPT|DEED')) "
+        r"AND NOT regexp_matches(raw, 'NOTICE|\bLIS PEND')")  # fmt: skip
+EARLIER_SQL = r"""
+CREATE MACRO om_lot_numbers(text) AS list_distinct(flatten(list_transform(
+    regexp_extract_all(text, '\b(LO?TS?|UNITS?) *#? *[0-9]+[A-Z]?\b'
+                          || '(( *,| *&| +AND)+ *[0-9]+[A-Z]?\b)*'),
+    lambda y: regexp_extract_all(y, '[0-9]+[A-Z]?'))));
+CREATE MACRO om_place(b, p, num) AS coalesce(
+    try_cast(b AS HUGEINT) * 1000000 + try_cast(p AS HUGEINT), try_cast(num AS HUGEINT));
+CREATE TEMP TABLE om_earlier AS
+WITH sale AS (SELECT u, d, said FROM om_paper WHERE kind = 'foreclosure' AND {sold}),
+first AS (  -- the loan it was held under, stored or only cited by book and page
+    SELECT s.u, x.u AS loan, x.d, om_place(x.b, x.p, x.num) AS place, x.said
+    FROM sale s JOIN om_cited c ON c.u = s.u JOIN om_paper x ON x.u = c.loan AND x.kind = 'loan'
+    UNION ALL SELECT u, NULL, NULL, om_place(x[1], x[2], NULL), NULL FROM (
+        SELECT u, list_transform(regexp_extract_all(y, '[0-9]+'), lambda z: ltrim(z, '0')) AS x
+        FROM (SELECT t.u, unnest(regexp_extract_all(t.text, {cites})) AS y
+              FROM om_text t JOIN sale USING (u) WHERE NOT EXISTS (SELECT 1 FROM om_ref)))
+    WHERE len(x) = 2 AND (x[1], x[2]) NOT IN (SELECT (b, p) FROM om_paper))
+SELECT DISTINCT m.u AS loan, s.u, s.d
+FROM sale s JOIN om_key z ON z.u = s.u
+JOIN om_key y ON y.k = z.k AND y.role = 'borrower' AND om_given(y.given, z.given)
+JOIN om_loan m ON m.u = y.u AND m.d <= s.d JOIN first f ON f.u = s.u
+WHERE m.u NOT IN (SELECT u FROM om_misdated) AND f.loan IS DISTINCT FROM m.u
+  AND CASE WHEN f.d IS DISTINCT FROM m.d AND f.d IS NOT NULL THEN f.d < m.d
+           WHEN f.loan IS NULL AND m.b = '' THEN false
+           ELSE f.place < om_place(m.b, m.p, m.num) END
+  AND CASE WHEN m.lot AND s.u IN (SELECT u FROM om_lot)
+           THEN m.u IN (SELECT b.u FROM om_lot a JOIN om_lot b USING (l) WHERE a.u = s.u)
+           ELSE list_has_any(om_lot_numbers(m.said), om_lot_numbers(s.said))
+             OR list_has_any(om_lot_numbers(m.said), om_lot_numbers(f.said))
+             OR (length(m.said) >= 30 AND m.said = f.said) END;
+INSERT INTO om_link SELECT loan, u, 'foreclosure', d, 'earlier_loan' FROM om_earlier
+WHERE (loan, u) NOT IN (SELECT (loan, u) FROM om_link);
+"""
+
 LINK_SQL = """
 -- a paper that cites a stored loan is that loan's alone
 CREATE TEMP TABLE om_link AS
@@ -626,6 +667,7 @@ def search(con: duckdb.DuckDBPyConnection, lake: Path, source_id: str, cfg: Sett
         con.execute("DELETE FROM om_lot")
     con.execute(DATES_SQL)
     con.execute(LINK_SQL)
+    con.execute(EARLIER_SQL.format(sold=SOLD, cites=_q(cfg.cites)))
     owners = _owners(con, lake, spec.owners)
     row = con.execute("SELECT min(d), max(d) FROM om_paper").fetchone()
     assert row is not None
@@ -705,7 +747,8 @@ def search(con: duckdb.DuckDBPyConnection, lake: Path, source_id: str, cfg: Sett
         "listed_lender_is_only_a_trustee": sum(r["lender_is_only_a_trustee"] for r in listed),
         "listed_later_loan_from_same_lender": sum(bool(r["later_loan_ref"]) for r in listed),
         "listed_other_paper_with_lender": sum(bool(r["other_ref"]) for r in listed),
-        "listed_borrower_sold_since": sum(bool(r["borrower_deeded_on"]) for r in listed),
+        "listed_borrower_sold_since": None if not spec.lots else  # a deed is tied by its lot
+            sum(bool(r["borrower_deeded_on"]) for r in listed),
         "listed_owner_now_shares_name": None if not owners else
             sum(bool(r["owner_now_shares_borrower_name"]) for r in listed),
         "listed_past_date_if_no_due_date": sum(

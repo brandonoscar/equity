@@ -81,6 +81,12 @@ borrowers' names. Each has a test in `tests/test_old_mortgages.py`.
 17. **Clerks print a book and page in many shapes** (`BK-12 PG-34`, `912/34`, `912@34`). A paper that
     cites a book and page not held here is about another loan, and its names alone are no doubt.
 18. **An affidavit or a financing statement filed as a trust deed lends nothing.**
+19. **A sale under the borrower's earlier loan closes the later one too.** Many homes bought from 2005 to
+    2008 carry two loans of one day; the lender of the first sold the home, and the report of that sale
+    cites the first only. In West Virginia such a sale normally ends what was recorded after it, so the
+    second loan is `foreclosure` (`earlier_loan`). It needs the borrower's name, a completed sale (a
+    notice is not enough), an earlier loan in the citation, and the same lot or unit. A loan recorded
+    before the one sold under stays on the list.
 
 Shown beside a listed loan, without taking it off the list: a later mortgage between the same borrower and
 lender (often the one that replaced it), any other later paper naming both, and a notice that cites the

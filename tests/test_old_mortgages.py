@@ -151,6 +151,81 @@ def test_an_old_loan_with_nothing_after_it_is_listed(index: Index) -> None:
     assert counts["maybe_paid"] == counts["old_mortgages"] - 2
 
 
+ADA = "TESTOWNER ADA B"
+
+
+def _sale(index: Index, about: str, raw: str = "TRUSTEES REPORT OF SALE", who: str = ADA,
+          on: str = "2009-04-06", lots: str = "") -> None:  # fmt: skip
+    kind = "NOTICE_OF_SALE" if "NOTICE" in raw else "TRUSTEE_REPORT"
+    index.add("sale", kind, {"other": [who, "TESTLAW PLLC TRUSTEE"]}, lots, on=on, raw=raw,
+              about=about, book="17", page="165")  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    ("loan", "sale"),
+    [
+        ("LOT 16 TEST HILL", "LT 16, SEC ONE, TRUST BK 1502/101 District TEST"),
+        ("LT 28 PHASE I", "UNIT 28, PH I, TRUST BK 1502/101"),
+        ("LTS 9 & 10 SEC 2", "LTS 8, 9 AND 10, TRUST BK 1502/101"),
+        ("PCL CT 5.65 ACS TEST DISTRICT", "TRUST BK 1502/101"),  # described as the first loan is
+    ],
+)
+def test_a_sale_under_the_borrowers_earlier_loan_ends_the_later_one(
+    books: Index, loan: str, sale: str
+) -> None:
+    books.loan("first", ADA, on="2005-06-01", about=loan, book="1502", page="101")
+    books.loan("m", ADA, on="2005-06-01", about=loan, book="1502", page="123", lender="TEST BANK 2")
+    books.loan("before", ADA, on="2005-06-01", about=loan, book="1502", page="99",
+               lender="TEST BANK 3")  # fmt: skip
+    _sale(books, sale)
+    rows, _ = books.search()
+    assert (rows["m"]["status"], rows["m"]["why"]) == ("foreclosure", "earlier_loan")
+    assert rows["m"]["foreclosure_ref"] == "sale"
+    assert (rows["first"]["status"], rows["first"]["why"]) == ("foreclosure", "cited")
+    assert rows["before"]["status"] == "nothing_on_record"  # an earlier loan outlives the sale
+
+
+def test_the_earlier_loan_may_be_older_than_the_index(books: Index) -> None:
+    books.loan("m", ADA, about="LOT 16 TEST HILL", book="1502", page="381")
+    _sale(books, "LT 16, TRUST BK 1311/101")
+    assert books.said() == ("foreclosure", "earlier_loan")
+
+
+@pytest.mark.parametrize(
+    ("about", "raw", "who", "on"),
+    [
+        ("LT 17, TRUST BK 1311/101", "TRUSTEES REPORT OF SALE", ADA, "2009-04-06"),  # other land
+        ("LT 16, TRUST BK 1601/101", "TRUSTEES REPORT OF SALE", ADA, "2009-04-06"),  # a later loan
+        ("LT 16, TRUST BK 1311/101", "NOTICE OF TRUSTEES SALE", ADA, "2009-04-06"),  # not yet sold
+        ("LT 16, TRUST BK 1311/101", "TRUSTEES REPORT OF SALE", "TESTOTHER MAE", "2009-04-06"),
+        ("LT 16, TRUST BK 1311/101", "TRUSTEES REPORT OF SALE", ADA, "2005-05-01"),  # before it
+    ],
+)
+def test_what_is_no_sale_under_an_earlier_loan(
+    books: Index, about: str, raw: str, who: str, on: str
+) -> None:
+    books.loan("m", ADA, about="LOT 16 TEST HILL", book="1502", page="381")
+    _sale(books, about, raw, who, on)
+    assert books.said() == ("nothing_on_record", None)
+
+
+def test_a_sale_under_an_earlier_loan_is_tied_by_the_lot_the_index_gives(index: Index) -> None:
+    index.loan("first", ADA, "A", on="2004-06-01", about="LT 1")
+    index.loan("m", ADA, "A", about="LT 1")
+    index.loan("elsewhere", ADA, "B", about="LT 1")
+    _sale(index, "LT 1", lots="A")
+    index.cite("sale", "first")
+    rows, _ = index.search()
+    assert (rows["m"]["status"], rows["m"]["why"]) == ("foreclosure", "earlier_loan")
+    assert rows["elsewhere"]["status"] == "nothing_on_record"
+
+
+def test_whether_the_borrower_sold_is_not_said_without_lots(books: Index) -> None:
+    books.loan("m", ADA)
+    books.add("d", "DEED", {"grantor": ADA, "grantee": "TESTOWNER CAL"}, on="2010-02-03")
+    assert books.search()[1]["listed_borrower_sold_since"] is None
+
+
 @pytest.mark.parametrize(
     ("kind", "raw", "status"),
     [
