@@ -39,6 +39,18 @@ derived from the same rows (deed_inst, deed_party, deed_lot) by equity.matching.
 the screens are saved searches (config/searches/transfer_to_related_party.yaml). This output
 stays until its readers (equity.rules.score, matching.graph) move to those.
 
+A sale before the debt (sold_before_debt): a deed out by the debtor, recorded on or before the
+debt's date, on a parcel the run still matches the debtor to. The owner roll the match read is
+older than that deed, so the debtor may no longer have owned the parcel when the debt arose (a
+judgment lien reaches only what the debtor owns). The match and its grade are kept as they are:
+this table is the warning beside it, and lowering the grade is the owner's question. A deed
+the debtor is also a grantee of (to a spouse, a trust, a new form) is kept with
+grantee_same_name true: an interest may remain. Left out: a match whose owner evidence (a
+mortgage or record naming the debtor, owner_seen_on) is newer than the deed, and a parcel
+bought back (a later deed names the debtor as grantee) on or before the debt; a buy-back after
+the debt keeps the row with bought_back_on, the day a lien could first reach the parcel. A JR
+is not an SR, here and in transfer_flags (suffix_conflict, as the matcher rules).
+
 Outputs (Parquet in the state's derived folder, git-ignored: they name people):
   transfer_flags  debtor, debt (instrument, date), deed (instrument, date, source, price),
                   parcel, grantees, the flags above, rule and decision; and the facts the
@@ -46,6 +58,11 @@ Outputs (Parquet in the state's derived folder, git-ignored: they name people):
                   the debtor filed on or after the deed: its filed_on minus the deed's
                   recording date, as derived_facts' deed_days_before_petition counts it) and
                   petition_case_uid (that case; the lower case_uid on a tie)
+  sold_before_debt  debtor, debt (instrument, date), deed (instrument, date, source, price),
+                  parcel, grantees, grantee_same_name, days_before_debt (the debt's date
+                  minus the deed's; 0 on the same day, whose order the records do not give),
+                  bought_back_on, and the match it warns about (match_rule_id,
+                  match_decision, owner_seen_on); one row per debtor, debt, deed and parcel
 """
 
 from __future__ import annotations
@@ -81,7 +98,7 @@ SELECT DISTINCT instrument_uid, source_id, recorded_on, consideration
 FROM t_inst WHERE doc_type = 'DEED' AND recorded_on IS NOT NULL;
 CREATE TEMP TABLE deed_party AS
 SELECT DISTINCT ip.instrument_uid, ip.role, p.raw_name, p.party_kind, p.org_name_norm,
-       name_key(p.raw_name) AS name_key
+       name_key(p.raw_name) AS name_key, suffix_key(p.raw_name) AS suffix_key
 FROM t_ip ip JOIN t_party p USING (party_id)
 WHERE ip.instrument_uid IN (SELECT instrument_uid FROM deed_inst)
   AND ip.role IN ('grantor', 'grantee');
@@ -90,19 +107,22 @@ SELECT DISTINCT instrument_uid, parcel_uid FROM t_lot
 WHERE instrument_uid IN (SELECT instrument_uid FROM deed_inst);
 CREATE TEMP TABLE open_debt AS
 SELECT DISTINCT party_id, instrument_uid AS debt_uid, recorded_on AS debt_on, name_key,
-       party_kind, org_name_norm, county
+       suffix_key, party_kind, org_name_norm, county
 FROM debtors
 WHERE NOT released AND doc_type <> 'LIS_PENDENS' AND recorded_on IS NOT NULL
   AND NOT starts_with(party_id, 'owner-of:');
 CREATE TEMP TABLE transfer_hits AS
 -- One equality join per kind of name: an OR of the two would compare every debtor with every
 -- grantor.
-SELECT o.party_id, o.debt_uid, o.debt_on, o.name_key, o.county, g.instrument_uid AS deed_uid
+SELECT o.party_id, o.debt_uid, o.debt_on, o.name_key, o.county, g.instrument_uid AS deed_uid,
+       o.party_kind, o.org_name_norm
 FROM open_debt o JOIN deed_party g ON g.name_key = o.name_key
 WHERE g.role = 'grantor' AND o.party_kind <> 'org' AND coalesce(g.party_kind, '') <> 'org'
   AND name_words(o.name_key) >= 2
+  AND NOT suffix_conflict(coalesce(o.suffix_key, ''), coalesce(g.suffix_key, ''))
 UNION
-SELECT o.party_id, o.debt_uid, o.debt_on, o.name_key, o.county, g.instrument_uid
+SELECT o.party_id, o.debt_uid, o.debt_on, o.name_key, o.county, g.instrument_uid,
+       o.party_kind, o.org_name_norm
 FROM open_debt o JOIN deed_party g ON g.org_name_norm = o.org_name_norm
 WHERE g.role = 'grantor' AND o.party_kind = 'org' AND g.party_kind = 'org'
   AND coalesce(o.org_name_norm, '') <> '';
@@ -135,12 +155,16 @@ LEFT JOIN (SELECT DISTINCT debtor_party_id, parcel_uid FROM matches WHERE decisi
        ON m.debtor_party_id = h.party_id AND m.parcel_uid = l.parcel_uid
 WHERE m.debtor_party_id IS NOT NULL
    OR (h.county IS NOT NULL AND left(l.parcel_uid, 5) = h.county);
+-- A joint debt splits into a row per name: one row per debtor, debt, deed and parcel.
+CREATE OR REPLACE TEMP TABLE transfer_flags AS
+SELECT * REPLACE (bool_or(grantee_same_name) AS grantee_same_name)
+FROM transfer_flags GROUP BY ALL;
 """
 
 DEED_VARIANT_SQL = """
 INSERT INTO deed_party
 SELECT DISTINCT g.instrument_uid, g.role, g.raw_name, v.party_kind, v.org_name_norm,
-       name_key(v.variant)
+       name_key(v.variant), suffix_key(v.variant)
 FROM deed_party g JOIN deed_name_variant v ON v.raw_name = g.raw_name
 WHERE v.party_kind = 'org' OR name_words(name_key(v.variant)) >= 2;
 """
@@ -183,6 +207,57 @@ UPDATE transfer_flags SET before_petition = {before_petition};
 """
 
 
+# Deeds out by the debtor recorded on or before the debt, on a parcel the debtor is matched to,
+# when the match's owner evidence is not newer than the deed. back: the debtor's latest deed
+# in to each such parcel (a person by name, an organization by its normalized name), computed
+# once per name and parcel. A buy-back on or before the debt drops the row; one after it keeps
+# the row with bought_back_on (a lien reaches the parcel only from that day).
+SOLD_BEFORE_SQL = """
+CREATE TEMP TABLE sold_before_debt AS
+WITH m AS (
+    SELECT debtor_party_id, parcel_uid,
+           CASE WHEN bool_or(decision = 'auto') THEN 'auto' ELSE 'review' END AS match_decision,
+           coalesce(min(rule_id) FILTER (WHERE decision = 'auto'), min(rule_id))
+               AS match_rule_id,
+           max(owner_seen_on) AS owner_seen_on
+    FROM matches WHERE decision IN ('auto', 'review') GROUP BY ALL),
+grantee_in AS (
+    SELECT CASE WHEN b.party_kind = 'org' THEN 'org:' || b.org_name_norm
+                ELSE 'person:' || b.name_key END AS who,
+           bl.parcel_uid, bi.recorded_on
+    FROM deed_party b
+    JOIN deed_lot bl ON bl.instrument_uid = b.instrument_uid
+    JOIN deed_inst bi ON bi.instrument_uid = b.instrument_uid
+    WHERE b.role = 'grantee'
+      AND (b.name_key IN (SELECT name_key FROM transfer_hits)
+           OR b.org_name_norm IN (SELECT org_name_norm FROM transfer_hits))),
+hit AS (
+    SELECT h.*, CASE WHEN h.party_kind = 'org' THEN 'org:' || h.org_name_norm
+                     ELSE 'person:' || h.name_key END AS who,
+           i.recorded_on AS deed_on, i.source_id AS deed_source, i.consideration, l.parcel_uid
+    FROM transfer_hits h
+    JOIN deed_inst i ON i.instrument_uid = h.deed_uid AND i.recorded_on <= h.debt_on
+    JOIN deed_lot l ON l.instrument_uid = h.deed_uid)
+SELECT h.party_id AS debtor_party_id, h.debt_uid, h.debt_on, h.deed_uid, h.deed_on,
+       h.deed_source, h.consideration, h.parcel_uid,
+       coalesce(any_value(g.grantees), []) AS grantees,
+       bool_or(coalesce(list_contains(g.name_keys, h.name_key), false)) AS grantee_same_name,
+       date_diff('day', h.deed_on, h.debt_on) AS days_before_debt,
+       min(b.recorded_on) FILTER (WHERE b.recorded_on > h.debt_on) AS bought_back_on,
+       any_value(m.match_rule_id) AS match_rule_id,
+       any_value(m.match_decision) AS match_decision,
+       any_value(m.owner_seen_on) AS owner_seen_on
+FROM hit h
+JOIN m ON m.debtor_party_id = h.party_id AND m.parcel_uid = h.parcel_uid
+LEFT JOIN grantee_summary g ON g.instrument_uid = h.deed_uid
+LEFT JOIN grantee_in b
+       ON b.who = h.who AND b.parcel_uid = h.parcel_uid AND b.recorded_on > h.deed_on
+WHERE m.owner_seen_on IS NULL OR m.owner_seen_on <= h.deed_on
+GROUP BY ALL
+HAVING NOT coalesce(bool_or(b.recorded_on <= h.debt_on), false);
+"""
+
+
 def _has(con: duckdb.DuckDBPyConnection, table: str) -> bool:
     row = con.execute(
         "SELECT count(*) FROM information_schema.tables WHERE table_name = ?", [table]
@@ -212,9 +287,10 @@ def compute(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> N
         badge = ("NULL::BOOLEAN" if lookback is None
                  else f"coalesce(days_before_petition <= {lookback:d}, false)")  # fmt: skip
         con.execute(PETITION_SQL.format(before_petition=badge))
+    con.execute(SOLD_BEFORE_SQL)
 
 
-TABLES = ("transfer_flags",)
+TABLES = ("transfer_flags", "sold_before_debt")
 
 
 def summary(con: duckdb.DuckDBPyConnection) -> dict[str, object]:
@@ -236,4 +312,9 @@ def summary(con: duckdb.DuckDBPyConnection) -> dict[str, object]:
         "nominee_llc": one("SELECT count(*) FROM transfer_flags WHERE nominee_llc"),
         "before_petition": one("SELECT count(*) FROM transfer_flags WHERE before_petition"),
         "petition_lookback_set": petition_lookback_days() is not None,
+        "debtors_sold_before_debt_auto": one(
+            "SELECT count(DISTINCT debtor_party_id) FROM sold_before_debt"
+            " WHERE match_decision = 'auto'"
+        ),
+        "sold_before_debt": one("SELECT count(*) FROM sold_before_debt"),
     }

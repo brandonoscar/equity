@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import dataclasses
 import json
+import re
 from collections.abc import Mapping
 from datetime import UTC, date, datetime
 from decimal import Decimal
@@ -126,7 +127,9 @@ class FakeApi:
     def __init__(self, info: Mapping[str, Any] = INFO, cap: int = 1000) -> None:
         self.info = dict(info)
         self.cap = cap
+        self.rows: Mapping[str, list[dict[str, Any]]] = ROWS
         self.searches: list[str] = []
+        self.parties: list[str] = []
         self.details: list[str] = []
 
     def get(self, url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
@@ -142,7 +145,10 @@ class FakeApi:
         payload = json.loads(body)
         if url.endswith("api/search"):
             self.searches.append(payload["DocTypes"])
-            rows = [r for c in payload["DocTypes"].split(",") for r in ROWS.get(c, [])]
+            party = payload.get("Party", "")
+            self.parties.append(party)
+            rows = [r for c in payload["DocTypes"].split(",") for r in self.rows.get(c, [])
+                    if re.sub("[^A-Z0-9]", "", r["party_name"]).startswith(party)]  # fmt: skip
             out = [dict(r, _total_rows=len(rows), _max_rows=self.cap) for r in rows[: self.cap]]
             return 200, json.dumps(out).encode(), "application/json"
         if url.endswith("api/document"):
@@ -371,14 +377,45 @@ def test_fetch_searches_groups_and_reads_details_for_refs() -> None:
 def test_capped_group_is_split_code_by_code() -> None:
     a, api = _adapter(FakeApi(cap=2), search_groups=(("104", "102", "MTG"),))
     body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
-    assert api.searches == ["104,102,MTG", "104", "102", "MTG"]
+    assert api.searches[:4] == ["104,102,MTG", "104", "102", "MTG"]
     assert [s["split"] for s in body["searches"]] == [True, False, False, False]
-    capped = body["searches"][-1]
-    assert capped["codes"] == ["MTG"] and capped["total"] == 3 and capped["rows"] == 2
-    issues = _of(_norm(body), "data_issue")
-    assert [i["issue_code"] for i in issues if i["issue_code"] == "search_capped"] == [
-        "search_capped"
-    ]
+    assert "search_capped" not in [i["issue_code"] for i in _of(_norm(body), "data_issue")]
+
+
+def _codes_day(names: list[str], cap: int) -> tuple[dict[str, Any], FakeApi]:
+    """One day of mortgages, a document a name, on a site that shows `cap` rows."""
+    api = FakeApi(cap=cap)
+    api.rows = {"MTG": [_row(100 + i, "MTG", "*", n, f"20262270{i:02d}")
+                        for i, n in enumerate(names)]}  # fmt: skip
+    a, _ = _adapter(api, search_groups=(("MTG",),))
+    body: dict[str, Any] = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    return body, api
+
+
+def test_a_full_code_is_read_whole_by_the_letters_of_the_party_name() -> None:
+    names = ["SMITH A", "SMITH B", "STONE C", "SANDS D", "BROWN E", "O'NEIL F", "7 HILLS LLC",
+             "S T CO", "S T CO", "D E LEE"]  # fmt: skip
+    body, api = _codes_day(names, cap=2)
+    assert sorted(r["party_name"] for r in body["rows"]) == sorted(names)
+    assert len({r["doc_id"] for r in body["rows"]}) == len(names)
+    (search,) = body["searches"]
+    assert (search["total"], search["rows"]) == (10, 10)
+    assert search["by_name"] == len(api.parties) - 1  # every search but the first
+    assert {"S", "SM", "B"} <= set(api.parties)
+    assert not _of(_norm(body), "data_issue")
+
+
+def test_a_name_no_letter_reaches_is_kept_and_what_is_still_missing_is_reported() -> None:
+    marked = ["***", "- -"]
+    body, _ = _codes_day([*marked, "SMITH A", "BROWN B"], cap=2)
+    assert sorted(r["party_name"] for r in body["rows"]) == sorted([*marked, "SMITH A", "BROWN B"])
+    assert not _of(_norm(body), "data_issue")
+    same = ["TESTOWNER BANK NA"] * 4  # one name on more documents than an answer shows
+    body, _ = _codes_day(same, cap=2)
+    assert len(body["rows"]) == 2
+    (issue,) = _of(_norm(body), "data_issue")
+    assert issue["issue_code"] == "search_capped"
+    assert (issue["detail"]["total"], issue["detail"]["rows"]) == (4, 2)
 
 
 def test_normalize_roles_amounts_and_refs() -> None:
@@ -574,3 +611,60 @@ def test_fixture_is_pseudonymized_and_loads(sid: str, empty_db: duckdb.DuckDBPyC
     refs = empty_db.execute("SELECT count(*) FROM instrument_ref").fetchone()
     assert refs is not None and refs[0] > 0
     assert provenance_violations(empty_db) == []
+
+
+@pytest.mark.parametrize(
+    "names",
+    [["SMITH A", "SMITH B"], ["SMITH A", "SMITH B", "SMITH C"], ["", " ", "", "SMITH"],
+     ["1 HILL", "'SMITH", "  SMITH", "#", "&"], ["SMITHS"] * 5,
+     ["SMITH A", "SMITH A", "SMIT", "SM", "S"]],
+)  # fmt: skip
+def test_a_split_day_is_whole_or_says_it_is_not(names: list[str]) -> None:
+    body, _ = _codes_day(names, cap=2)
+    ids = [r["doc_id"] for r in body["rows"]]
+    assert len(ids) == len(set(ids))
+    assert (len(ids) < len(names)) == bool(_of(_norm(body), "data_issue"))
+
+
+@pytest.mark.parametrize("taken", [0, 1, 2])
+def test_a_site_that_does_not_take_the_letters_never_gives_a_whole_day(taken: int) -> None:
+    class Deaf(FakeApi):
+        def post(
+            self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+        ) -> tuple[int, bytes, str]:
+            asked = json.loads(body)
+            asked["Party"] = asked.get("Party", "")[:taken]
+            return super().post(url, headers, json.dumps(asked).encode(), timeout)
+
+    api = Deaf(cap=3)
+    names = sorted([f"STONE {c}" for c in "ABCDEF"] + ["SMITH", "SANDS", "BROWN", "ADAMS"])
+    api.rows = {"MTG": [_row(100 + i, "MTG", "*", n, f"20262270{i:02d}")
+                        for i, n in enumerate(names)]}  # fmt: skip
+    a, _ = _adapter(api, search_groups=(("MTG",),))
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    ids = [r["doc_id"] for r in body["rows"]]
+    assert len(ids) == len(set(ids)) < len(names)
+    assert [i["issue_code"] for i in _of(_norm(body), "data_issue")] == ["search_capped"]
+
+
+@pytest.mark.parametrize("read_as", ["A", ""])
+def test_an_accented_name_does_not_lose_the_other_names_of_its_letter(read_as: str) -> None:
+    """Whether the site reads the accented letter as the plain one or skips it is not known."""
+
+    class Accents(FakeApi):
+        def post(
+            self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+        ) -> tuple[int, bytes, str]:
+            party = json.loads(body).get("Party", "")
+            hit = [r for r in self.rows["MTG"]
+                   if r["party_name"].replace("\u00c1", read_as).startswith(party)]  # fmt: skip
+            out = [dict(r, _total_rows=len(hit)) for r in hit[: self.cap]]
+            return 200, json.dumps(out).encode(), "application/json"
+
+    api = Accents(cap=3)
+    names = ["SMITH", "STONE", "BROWN", "\u00c1LVAREZ", "ADAMS", "LEE", "ANDERSON"]
+    api.rows = {"MTG": [_row(100 + i, "MTG", "*", n, f"20262270{i:02d}")
+                        for i, n in enumerate(names)]}  # fmt: skip
+    a, _ = _adapter(api, search_groups=(("MTG",),))
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert sorted(r["party_name"] for r in body["rows"]) == sorted(names)
