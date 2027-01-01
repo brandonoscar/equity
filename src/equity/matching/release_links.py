@@ -592,8 +592,9 @@ def link(con: duckdb.DuckDBPyConnection) -> None:
     con.execute("""CREATE OR REPLACE TEMP TABLE rl_link (mortgage_uid VARCHAR, status VARCHAR,
                    release_uid VARCHAR, basis VARCHAR, candidates INTEGER, releases INTEGER)""")
     rows += _copies(con, rows)
-    if rows:
-        con.executemany("INSERT INTO rl_link VALUES (?, ?, ?, ?, ?, ?)", rows)
+    if rows:  # as columns: a row at a time takes a minute on a county
+        con.execute("INSERT INTO rl_link SELECT unnest(?), unnest(?), unnest(?), unnest(?), "
+                    "unnest(?), unnest(?)", [list(c) for c in zip(*rows, strict=True)])  # fmt: skip
 
 
 def connect() -> duckdb.DuckDBPyConnection:

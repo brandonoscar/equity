@@ -5,17 +5,17 @@ summary:
     type. Party roles (who owes / who is owed) are NOT changed here: the raw grantor/grantee -> debtor/creditor
     direction is county-specific and not in the code table, so it stays as the config has it (''other'')
     and is flagged for review. Regenerate with: uv run python quality/hidden_types.py --corrections config/type_corrections.yaml'
-  clear_codes: 2259
+  clear_codes: 2247
   counties: 246
-  confident: 1141
+  confident: 1129
   review: 1118
   by_type:
     ABSTRACT_OF_JUDGMENT: 10
     HOA_LIEN: 18
     JUDGMENT_LIEN: 116
     MECHANICS_LIEN: 43
-    PARTIAL_RELEASE: 94
-    RELEASE: 665
+    PARTIAL_RELEASE: 91
+    RELEASE: 656
     STATUTORY_LIEN: 123
     TAX_LIEN_FEDERAL: 58
     TAX_LIEN_STATE: 14
@@ -1591,7 +1591,7 @@ corrections:
   name: PARTIAL RECONVEYENCE
   from: OTHER
   to: PARTIAL_RELEASE
-  basis: name
+  basis: learned
 - source_id: ut.sanpete.recorder_index
   code: PARTIAL SATISFACTION
   name: PARTIAL SATISFACTION
@@ -1617,12 +1617,6 @@ corrections:
   to: PARTIAL_RELEASE
   basis: name
 - source_id: ut.summit.recorder_index
-  code: PARTIAL RECONVEYENCE
-  name: PARTIAL RECONVEYENCE
-  from: OTHER
-  to: PARTIAL_RELEASE
-  basis: name
-- source_id: ut.summit.recorder_index
   code: PARTIAL SATISFACTION
   name: PARTIAL SATISFACTION
   from: OTHER
@@ -1634,12 +1628,6 @@ corrections:
   from: OTHER
   to: PARTIAL_RELEASE
   basis: name
-- source_id: wa.clallam.recorder_index
-  code: PART RECONVEY
-  name: PART RECONVEY
-  from: OTHER
-  to: PARTIAL_RELEASE
-  basis: learned
 - source_id: wa.grant.recorder_index
   code: PART RECONVEY
   name: PART RECONVEY
@@ -1651,13 +1639,7 @@ corrections:
   name: Reconveyance - Partial
   from: OTHER
   to: PARTIAL_RELEASE
-  basis: name
-- source_id: wa.jefferson.recorder_index
-  code: RECONVEYANCE - PARTIAL
-  name: RECONVEYANCE - PARTIAL
-  from: OTHER
-  to: PARTIAL_RELEASE
-  basis: name
+  basis: learned
 - source_id: wa.jefferson.recorder_index
   code: RELEASE - LIEN PARTIAL
   name: RELEASE - LIEN PARTIAL
@@ -1766,12 +1748,6 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: learned
-- source_id: ca.mendocino.recorder_index
-  code: RECONVEYANCE (R)
-  name: RECONVEYANCE (R)
-  from: OTHER
-  to: RELEASE
-  basis: name
 - source_id: ca.mendocino.recorder_index
   code: RELEASE LIEN (17.00) (R)
   name: RELEASE LIEN (17.00) (R)
@@ -1946,12 +1922,6 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: learned
-- source_id: mt.lewis_and_clark.recorder_index
-  code: RECONVEYANCE OF MORTGAGE
-  name: RECONVEYANCE OF MORTGAGE
-  from: OTHER
-  to: RELEASE
-  basis: name
 - source_id: mt.lewis_and_clark.recorder_index
   code: RELEASE OF RIGHT TO CLAIM LIEN
   name: RELEASE OF RIGHT TO CLAIM LIEN
@@ -5043,12 +5013,6 @@ corrections:
   to: RELEASE
   basis: name
 - source_id: ut.summit.recorder_index
-  code: RECONVEYENCE
-  name: RECONVEYENCE
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: ut.summit.recorder_index
   code: RELEASE OF ROLLBACK TAX LIEN
   name: RELEASE OF ROLLBACK TAX LIEN
   from: OTHER
@@ -5066,12 +5030,6 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: learned
-- source_id: ut.summit.recorder_index
-  code: SUBSTITUTION OF TRUSTEE AND DEED OF RECONVEYENCE
-  name: SUBSTITUTION OF TRUSTEE AND DEED OF RECONVEYENCE
-  from: OTHER
-  to: RELEASE
-  basis: name
 - source_id: ut.tooele.recorder_index
   code: PART RELEASE OF JUDGMENT LIEN
   name: PART RELEASE OF JUDGMENT LIEN
@@ -5084,12 +5042,6 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: name
-- source_id: ut.tooele.recorder_index
-  code: RECONVEYANCE
-  name: RECONVEYANCE
-  from: OTHER
-  to: RELEASE
-  basis: learned
 - source_id: ut.tooele.recorder_index
   code: RELEASE ATTORNEYS LIEN
   name: RELEASE ATTORNEYS LIEN
@@ -5156,12 +5108,6 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: name
-- source_id: wa.clallam.recorder_index
-  code: RECONVEYANCE
-  name: RECONVEYANCE
-  from: OTHER
-  to: RELEASE
-  basis: learned
 - source_id: wa.clallam.recorder_index
   code: SAT OF LIEN
   name: SAT OF LIEN
@@ -5263,7 +5209,7 @@ corrections:
   name: Reconveyance - Full
   from: OTHER
   to: RELEASE
-  basis: name
+  basis: learned
 - source_id: wa.jefferson.archive_land_records
   code: Release Lien
   name: Release Lien
@@ -5273,12 +5219,6 @@ corrections:
 - source_id: wa.jefferson.archive_land_records
   code: Release Lien - Federal
   name: Release Lien - Federal
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: wa.jefferson.recorder_index
-  code: RECONVEYANCE - FULL
-  name: RECONVEYANCE - FULL
   from: OTHER
   to: RELEASE
   basis: name
@@ -5459,18 +5399,6 @@ corrections:
 - source_id: wa.spokane.recorder_index
   code: DISCHARGE OF FEDERAL TAX LIEN
   name: DISCHARGE OF FEDERAL TAX LIEN
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: wa.spokane.recorder_index
-  code: RECONVEYANCE
-  name: RECONVEYANCE
-  from: OTHER
-  to: RELEASE
-  basis: learned
-- source_id: wa.spokane.recorder_index
-  code: RESIGN & APPT & RECONVEYANCE
-  name: RESIGN & APPT & RECONVEYANCE
   from: OTHER
   to: RELEASE
   basis: name

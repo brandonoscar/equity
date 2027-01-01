@@ -114,6 +114,37 @@ def test_a_clerk_who_numbers_deeds_links_by_year_and_number(tmp_path: Path) -> N
     assert (rows[0]["evidence"]["book"], rows[0]["evidence"]["page"]) == ("2022", "1234")
 
 
+@pytest.mark.parametrize(("party", "owner", "linked"), [
+    (["TESTSELLER ANN", "TESTBUYER BO"], "TESTBUYER, BO", True),
+    (["TESTSELLER ANN", "TESTBUYER BO"], "TESTSELLER ANN", True),  # the seller is still listed
+    (["TESTSELLER ANN", "TESTBUYER BO"], "TESTOWNER, CAL", False),  # another deed's number
+    (["T'BUYER BO", "TESTSELLER ANN"], "TBUYER BO", True),
+    (["N5 HOLDINGS LLC", "TESTSELLER ANN"], "N5 Holdings Llc", True),
+    (["Q9 HOLDINGS LLC", "TESTSELLER ANN"], "N5 Holdings Llc", False),  # LLC is nobody's name
+    (["TESTTRUST BO", "TESTSELLER ANN"], "THE BO TRUST", False),
+])  # fmt: skip
+def test_a_list_that_prints_wrong_numbers_needs_a_name_in_common(
+        tmp_path: Path, party: list[str], owner: str, linked: bool) -> None:  # fmt: skip
+    lake = tmp_path / "lake"
+    _part(lake, REC, "instrument", [_doc("d1", "10", "1"), _doc("d2", "10", "2")])
+    _part(lake, REC, "instrument_party", [
+        {"instrument_uid": "d1", "party_id": f"p{i}"} for i in range(len(party))]
+        + [{"instrument_uid": "d2", "party_id": "p9"}])  # fmt: skip
+    _part(lake, REC, "party", [{"party_id": f"p{i}", "raw_name": n} for i, n in enumerate(party)]
+          + [{"party_id": "p9", "raw_name": "TESTOWNER ZOE"}])  # fmt: skip
+    a, b = _ref("99001-A", "10", "1"), _ref("99001-B", "10", "2")
+    _part(lake, ROLL, "owner_snapshot", [{**a, "party_id": "o1"}, {**b, "party_id": "o2"}])
+    listed = {"parcels": ROLL, "doc_types": ["DEED"], "named": True}
+    spec = deed_links.parse({"recorders": {REC: listed}})[REC]
+    with pytest.raises(RuntimeError, match=r"zz.parcels: party parts are missing"):
+        deed_links.links(lake, REC, spec)
+    _part(lake, ROLL, "party", [{"party_id": "o1", "raw_name": owner},
+                                {"party_id": "o2", "raw_name": "Zoe Testowner"}])  # fmt: skip
+    got = {r["instrument_uid"]: r["evidence"] for r in deed_links.links(lake, REC, spec)}
+    assert set(got) == ({"d1", "d2"} if linked else {"d2"})
+    assert got["d2"]["names_checked"] is True
+
+
 def test_a_clerk_who_names_the_book_series_links_within_it(tmp_path: Path) -> None:
     lake = tmp_path / "lake"
     _part(lake, REC, "instrument", [
@@ -248,6 +279,7 @@ def test_config_is_checked() -> None:
         {"r": {"parcels": "p", "doc_types": ["DEED"], "book": "(a)", **number}},
         {"r": {"parcels": "p", "doc_types": ["DEED"], "sales": "s", **number}},
         {"r": {"parcels": "p", "doc_types": ["DEED"], "sales": 1}},
+        {"r": {"parcels": "p", "doc_types": ["DEED"], "named": "yes"}},
     ):
         with pytest.raises(ValueError, match=r"deed_links\.yaml"):
             deed_links.parse({"recorders": bad})

@@ -257,6 +257,7 @@ from equity.adapters.tyler_eagleweb import all_tyler_eagleweb_adapters
 from equity.adapters.tyler_research import tyler_research_adapters
 from equity.adapters.tyler_selfservice import all_tyler_selfservice_adapters
 from equity.adapters.ut.utah_recorder_index import UtahRecorderIndex
+from equity.adapters.ut_judgment_documents import UtJudgmentDocuments
 from equity.adapters.ut_judgments import UtWeeklyJudgments
 from equity.adapters.va_property_cards import property_card_adapters
 from equity.adapters.vendor_payments import all_vendor_payment_adapters
@@ -517,6 +518,7 @@ _ALL: tuple[type[Adapter], ...] = (
     HarrisDistrictCivilJudgments,
     WaSuperiorJudgments,  # Washington superior courts, statewide Judgment Search
     UtWeeklyJudgments,  # Utah district courts, weekly Judgments Report
+    UtJudgmentDocuments,  # Utah: signed district court judgments, daily zips of PDFs
     RichmondCivilJudgments,  # Augusta-Richmond County GA Superior and State Court dockets
     WilliamsonJpCivil,  # Williamson County TX justice courts (Odyssey Public Access)
     HarrisDistrictCivilCaseParties,

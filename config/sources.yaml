@@ -660,6 +660,9 @@ wa.courts.superior_judgments:
 # two latest weeks only; read at least every two weeks.
 ut.courts.weekly_judgments:
   min_interval_s: 3.0
+# Utah district court judgment papers: zips of up to 230 MB, a few a day.
+ut.courts.judgment_documents:
+  min_interval_s: 3
 # Williamson County TX justice courts, Odyssey Public Access (src/equity/adapters/tx/
 # williamson_jp.py): civil cases by filing day, one page per case.
 tx.williamson.jp_civil_judgments:

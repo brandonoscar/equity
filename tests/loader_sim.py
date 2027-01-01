@@ -27,6 +27,7 @@ machine's fetch of the same day, and may be named only by the marker beside the 
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import io
 import json
@@ -48,8 +49,13 @@ if TYPE_CHECKING:
 
 SRC = "xx.made_up.liens"
 TABLES = ("instrument", "party")
-T0 = datetime(2026, 1, 10, tzinfo=UTC)
+T0 = datetime(2026, 6, 1, tzinfo=UTC)
 RULE = refresh.Rule(("*",), (), timedelta(hours=1), "rebuild", None)
+EXTEND = refresh.Rule(("*",), (), timedelta(hours=1), "extend", None, max_new=3, reread_days=2)
+
+
+def day(n: int) -> str:
+    return f"2026-01-{n + 1:02d}"
 
 
 class Broken(AssertionError):
@@ -129,7 +135,7 @@ class Sim:
         self.seed, self.root, self.mode, self.rules = seed, root, mode, rules
         self.objects: dict[str, bytes] = {}
         self.clock = T0
-        self.plan = [{"day": f"d{i}"} for i in range(self.rng.randint(2, 4))]
+        self.plan = [{"day": day(i)} for i in range(self.rng.randint(2, 4))]
         self.made = self.turns = 0
         self.history: list[str] = []
         self.back = threading.Semaphore(0)
@@ -152,7 +158,7 @@ class Sim:
     def site_changes(self) -> None:
         """The source is cut into other partitions than last time: more, fewer, or shifted."""
         first = self.rng.randint(0, 2)
-        self.plan = [{"day": f"d{first + i}"} for i in range(self.rng.randint(1, 5))]
+        self.plan = [{"day": day(first + i)} for i in range(self.rng.randint(1, 5))]
 
     def store(self, proc: Proc) -> Store:
         def transport(
@@ -217,7 +223,7 @@ class Sim:
 
     # What each command does ---------------------------------------------------------------------
 
-    def build(self, proc: Proc, limit: int = 99) -> None:
+    def build(self, proc: Proc, limit: int = 99, silent: float = 0) -> None:
         """equity.lake.build's order of work: the plan, then for each unfinished day its files
         and then its marker, then the counts once every day is marked."""
         src = proc.machine.src
@@ -226,6 +232,7 @@ class Sim:
         if not plan_path.exists():
             plan_path.write_text(json.dumps(self.plan))
         plan = json.loads(plan_path.read_text())
+        left = False
         for i, params in enumerate(plan):
             marker = src / "_parts" / f"{i:05d}.json"
             if marker.exists():
@@ -236,6 +243,9 @@ class Sim:
             if limit <= 0:
                 return
             limit -= 1
+            if silent and self.rng.random() < silent:
+                left = True  # the site has no answer for this day: it stays unread
+                continue
             token = self.token()
             counts = {t: 1 for t in TABLES if t == "instrument" or self.rng.random() < 0.7}
             for table in TABLES:
@@ -248,6 +258,8 @@ class Sim:
             self.local_step(proc)
             lake.mark_part(src, marker.stem, params, counts, token)
         self.local_step(proc)
+        if left:
+            raise OSError("some days were not read")
         total: dict[str, int] = {}
         for m in (src / "_parts").glob("*.json"):
             for t, n in json.loads(m.read_text())["counts"].items():
@@ -302,6 +314,26 @@ class Sim:
             self.note(f"{proc.name} accepted {[p['day'] for p in self.plan_of(src)]}")
             self.push(proc, mirror=True)
 
+    def extend(self, proc: Proc) -> None:
+        """The same steps for a finished index that gets its new days (equity.extend). The site
+        cannot answer for some of them."""
+        folder, src = proc.machine.lake, proc.machine.src
+        self.pull(proc)
+        if not (src / "_counts.json").exists():
+            return
+        days = sorted({p["day"] for p in self.plan_of(src)})
+        newest = int(days[-1][-2:])
+        if newest > 25:
+            return
+        self.plan = [{"day": d} for d in days] + [
+            {"day": day(newest + i)} for i in range(self.rng.randint(0, 4))]  # fmt: skip
+        refresh.start(SRC, folder, self.clock, EXTEND)
+        with contextlib.suppress(OSError):
+            self.build(proc, silent=0.3 if (src / lake_sync.UNACCEPTED).exists() else 0)
+        if refresh.finish(SRC, folder, self.clock, EXTEND) is not None:
+            self.note(f"{proc.name} has {[p['day'] for p in self.plan_of(src)]}")
+        self.push(proc, mirror=True)
+
     @staticmethod
     def plan_of(src: Path) -> list[dict[str, str]]:
         plan: list[dict[str, str]] = json.loads((src / "_plan.json").read_text())
@@ -310,7 +342,7 @@ class Sim:
     # The scheduler ------------------------------------------------------------------------------
 
     COMMANDS: ClassVar[dict[str, Callable[..., Any]]] = {
-        "load": load, "pull": pull, "refresh": refresh,
+        "load": load, "pull": pull, "refresh": refresh, "extend": extend,
         "push": push, "prune": lambda s, p: s.push(p, prune_finished=True),
         "mirror": lambda s, p: s.push(p, mirror=True),
     }  # fmt: skip
@@ -372,7 +404,8 @@ class Sim:
         run together; a refresh and a mirror run alone, as in the workflow."""
         kinds = {p.kind for p in machine.procs}
         if not kinds:
-            return ["load", "load", "push", "push", "pull", "prune", "mirror", "refresh"]
+            return ["load", "load", "push", "push", "pull", "prune", "mirror", "refresh",
+                    "extend"]  # fmt: skip
         return ["push", "prune"] if kinds == {"load"} else ["load"] if kinds <= {
             "push", "prune"} else []  # fmt: skip
 
