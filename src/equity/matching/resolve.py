@@ -126,9 +126,11 @@ debtors of the judgment whose case has the same court_id and case_number_norm in
 court source ('cant_tell').
 With writ_sources (e.g. Hillsborough garnishment), defendants of cases whose docket shows an
 enforcement writ join the debtors as judgment debtors (amount unpublished).
-With street_town (CT only, approved by the project owner 2026-11-22), also:
+With street_town (CT, approved by the project owner 2026-11-22; AZ-PIMA, 2027-01-01; others
+as their STATES entry says), also:
   person_name_street_town   same person name_key, street line and town         -> auto
   org_name_street_town      same org_name, street line and town                -> auto
+  (not when both addresses print a ZIP and the ZIPs differ)
 
 A debtor that is really the creditor (a city, county, treasurer or state, or a name that is the
 same debt's own creditor) is refused before matching (.refused).
@@ -1587,19 +1589,26 @@ def nick_macro(con: duckdb.DuckDBPyConnection) -> None:
 
 
 STREET_TOWN_SQL = """
+-- Two addresses whose ZIPs are both printed and differ are two places, whatever the street
+-- and town say (the same number on one street name in two parts of Tucson).
+CREATE OR REPLACE TEMP MACRO zip_conflict(a, b) AS a IS NOT NULL AND b IS NOT NULL AND a <> b;
 INSERT INTO candidates
 SELECT d.party_id, d.instrument_uid, o.party_id, o.parcel_uid, 'person_name_street_town',
        d.name_key
 FROM debtors d JOIN owners o ON o.name_key = d.name_key
 WHERE d.party_kind <> 'org' AND o.party_kind <> 'org' AND name_words(d.name_key) >= 2
   AND NOT suffix_conflict(d.suffix_key, o.suffix_key)
-  AND d.town_key IS NOT NULL AND d.town_key IN (o.mail_town, o.situs_town)
+  AND d.town_key IS NOT NULL
+  AND ((d.town_key = o.mail_town AND NOT zip_conflict(d.zip5, o.mail_zip))
+       OR (d.town_key = o.situs_town AND NOT zip_conflict(d.zip5, o.situs_zip)))
 UNION ALL
 SELECT d.party_id, d.instrument_uid, o.party_id, o.parcel_uid, 'org_name_street_town',
        d.org_name_norm
 FROM debtors d JOIN owners o ON o.org_name_norm = d.org_name_norm
 WHERE d.party_kind = 'org' AND o.party_kind = 'org' AND d.org_name_norm <> ''
-  AND d.town_key IS NOT NULL AND d.town_key IN (o.mail_town, o.situs_town);
+  AND d.town_key IS NOT NULL
+  AND ((d.town_key = o.mail_town AND NOT zip_conflict(d.zip5, o.mail_zip))
+       OR (d.town_key = o.situs_town AND NOT zip_conflict(d.zip5, o.situs_zip)));
 """
 
 # Company names one way: AND / & / THE, spaces and punctuation dropped.
@@ -3162,8 +3171,12 @@ STATES: dict[str, dict[str, Any]] = {
                     "parcel_on_lien": True, "courts": FEDERAL_COURTS},
     "MS-HINDS": {"debtors": ["ms.hinds.tax_sale_2026"], "owners": ["ms.statewide.parcels"],
                  "parcel_on_lien": True, "courts": FEDERAL_COURTS},
+    # street_town: the Pima roll's property addresses carry no ZIP, so a code lien at the
+    # owner's own street and town was only review (person_name_street_city); 29 of 30 such
+    # matches read by hand on 2026-12-28 were the owner. Approved by the project owner
+    # 2027-01-01.
     "AZ-PIMA": {"debtors": ["az.tucson.code_liens"], "owners": ["az.pima.parcels"],
-                "courts": FEDERAL_COURTS},
+                "courts": FEDERAL_COURTS, "street_town": True},
     "PA-WASHINGTON": {"debtors": ["pa.washington.sheriff_sales"],
                       "owners": ["pa.washington.parcels"], "parcel_on_lien": True,
                       "courts": ["pa.washington.civil_judgments"]},
