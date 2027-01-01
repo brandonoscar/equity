@@ -38,10 +38,13 @@ Some days the site itself cannot search: something recorded that day breaks its 
 answers with an error line instead of a grid, every time (Pickens SC 2025-10-13). Where the config
 has search.by_type, such a day, once refused in a second session too, is read through the Document
 Type search instead: all the types the form lists, halved until the ones that still fail stand
-alone. A day whose deeds (or any type not in by_type.may_lack) cannot be read stays refused. Any
-other is loaded with a day_types_unread data_issue that names the types, always, because
-the form does not list every type its index holds (Pickens has an EXP): a day read so is never
-known to be whole.
+alone. A type not in by_type.may_lack (the deeds, the mortgages) is then read through the Name
+search, where by_type.by_name has it: the names beginning with each letter and digit, each with its
+number of entries, and the entries of those names. Pickens lists this way the deeds of 2017-06-06
+and the mortgages of 2018-02-02, which its type search cannot. A day where that fails too, or gives
+another number of entries than its list, stays refused. Any other is loaded with a day_types_unread
+data_issue that names the types, always, because the form does not list every type its index holds
+(Pickens has an EXP): a day read so is never known to be whole.
 
 A page that switches a reCAPTCHA on (the search button's 'if (x === true) {
 grecaptcha.execute() }' or Kendo 2023's 'var isCaptchaApplicable = true') or asks for a
@@ -55,8 +58,9 @@ from __future__ import annotations
 import html
 import json
 import re
+import string
 from collections import defaultdict
-from collections.abc import Iterable, Iterator, Mapping, Sequence
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime, timedelta
 from functools import cache
@@ -66,7 +70,7 @@ from zoneinfo import ZoneInfo
 
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.fl.citrus_civil import CookieTransport
-from equity.adapters.http import PoliteClient
+from equity.adapters.http import AccessDenied, PoliteClient
 from equity.adapters.recorder_platform import ChallengeError, money
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.config import CONFIG_DIR, doc_types
@@ -116,6 +120,14 @@ _LISTED_TYPE = re.compile(
     r"""<input\s+name="DocTypeInfoCheckBox"\s+title="\(([^)"]+)\)[^"]*"[^>]*\bvalue="(\d+)\"""",
     re.I,
 )
+# A name of a name search's list, with its number of entries, and the search the list's form holds.
+_LISTED_NAME = re.compile(
+    r"""NameListTreeView_Select_(?:(?!<li\b).)*?\((\d+)\)</span><input[^>]*"""
+    r"""\bname="itemValue"[^>]*\bvalue="([^"]*)\"""",
+    re.S,
+)
+_NAME_ITEM = "NameListTreeView_Select_"
+_HELD_FIELD = re.compile(r"""<input name="(\w+)" type="text"[^>]*\bvalue="([^"]*)\"""")
 # A day read by type with more failing types than this is a site in trouble, not a bad record.
 MAX_UNREAD_TYPES = 5
 
@@ -134,6 +146,18 @@ class SearchFailed(DayRefused):
 
 
 @dataclass(frozen=True)
+class ByName:
+    """search.by_type.by_name: the Name search one type is read through when its own search fails.
+    It answers the names that begin with a text, each with its number of entries; the names picked
+    from that list answer the grid."""
+
+    path: str
+    fields: Mapping[str, str]  # {name}, {types}, {m}, {d}, {yyyy}
+    pick_path: str
+    none_found: str
+
+
+@dataclass(frozen=True)
 class ByType:
     """search.by_type: the Document Type search a day is read through when its own search fails."""
 
@@ -142,6 +166,7 @@ class ByType:
     fields: Mapping[str, str]  # {types}: the type ids asked for
     error: str  # the site's error line
     may_lack: frozenset[str]  # types a day may be loaded without; any other leaves it refused
+    by_name: ByName | None = None  # how any other type is tried before that
 
 
 @dataclass(frozen=True)
@@ -418,6 +443,14 @@ def load_config(relpath: str) -> AcclaimConfig:
             fields={str(k): str(v) for k, v in by["fields"].items()},
             error=str(by["error"]),
             may_lack=frozenset(type_key(str(t)) for t in by["may_lack"]),
+            by_name=None
+            if "by_name" not in by
+            else ByName(
+                path=str(by["by_name"]["path"]),
+                fields={str(k): str(v) for k, v in by["by_name"]["fields"].items()},
+                pick_path=str(by["by_name"]["pick"]),
+                none_found=str(by["by_name"]["none_found"]),
+            ),
         ),
     )
 
@@ -518,7 +551,18 @@ def grid_row(raw: Mapping[str, Any], cfg: AcclaimConfig) -> dict[str, Any]:
     return out
 
 
-def parse_grid(content: bytes | str, cfg: AcclaimConfig) -> tuple[int, list[dict[str, Any]]]:
+def name_row(raw: Mapping[str, Any], cfg: AcclaimConfig) -> dict[str, Any]:
+    """A row of a name search's grid, which has the first side under Name and the second under
+    CrossPartyName, whichever of them the name asked for is on (Party says that: From, To)."""
+    sides = {cfg.columns["party1"]: raw["Name"], cfg.columns["party2"]: raw["CrossPartyName"]}
+    return grid_row({**raw, **sides}, cfg)
+
+
+def parse_grid(
+    content: bytes | str,
+    cfg: AcclaimConfig,
+    row: Callable[[Mapping[str, Any], AcclaimConfig], dict[str, Any]] = grid_row,
+) -> tuple[int, list[dict[str, Any]]]:
     """(Total, kept rows) of one results-grid page. A page that is not the grid's JSON, or
     reports Errors, raises; one that asks for a CAPTCHA raises CaptchaRequired."""
     text = content.decode("utf-8", errors="replace") if isinstance(content, bytes) else content
@@ -538,7 +582,7 @@ def parse_grid(content: bytes | str, cfg: AcclaimConfig) -> tuple[int, list[dict
     total = data.get(cfg.grid_total_key)
     if not isinstance(total, int) or isinstance(total, bool):
         raise RuntimeError(f"results grid has no Total: {text[:120]!r}")
-    return total, [grid_row(r, cfg) for r in data[cfg.grid_data_key] if isinstance(r, dict)]
+    return total, [row(r, cfg) for r in data[cfg.grid_data_key] if isinstance(r, dict)]
 
 
 def record_day(value: str) -> date | None:
@@ -641,6 +685,11 @@ def names(value: str, separator: str | None) -> list[str]:
     return [n for n in (" ".join(p.split()) for p in parts) if n]
 
 
+def names_of(party1: str, party2: str, separator: str | None) -> set[str]:
+    """The names of both sides of a grid row, as a name search's list prints them."""
+    return {html.unescape(n) for side in (party1, party2) for n in names(side, separator)}
+
+
 class AcclaimRecorderIndex(Adapter):
     """One county's AcclaimWeb index; subclasses (one per YAML) set source_id and config_file."""
 
@@ -671,6 +720,7 @@ class AcclaimRecorderIndex(Adapter):
         self._slipped = 0  # entries of the last day read that came back on a later page
         # The types the last day read by type could not be read for; None: it was not read so.
         self._unread_types: list[str] | None = None
+        self._named_types: list[str] = []  # the types of that day read through the name search
 
     def source_row(self) -> Mapping[str, Any]:
         t = self.config.terms
@@ -766,11 +816,16 @@ class AcclaimRecorderIndex(Adapter):
             raise SearchFailed(f"{self.source_id}: the site cannot search {day}")
         raise DayRefused(f"{self.source_id}: no results grid for {day}")
 
-    def _grid(self, page_no: int, page_size: int) -> tuple[int, list[dict[str, Any]]]:
+    def _grid(
+        self,
+        page_no: int,
+        page_size: int,
+        row: Callable[[Mapping[str, Any], AcclaimConfig], dict[str, Any]] = grid_row,
+    ) -> tuple[int, list[dict[str, Any]]]:
         fields = {
             k: v.format(page=page_no, size=page_size) for k, v in self.config.grid_fields.items()
         }
-        return parse_grid(self._post(self.config.grid_url, fields), self.config)
+        return parse_grid(self._post(self.config.grid_url, fields), self.config, row)
 
     def _day_rows(self, day: date) -> tuple[int, list[dict[str, Any]], int]:
         """Every grid row of one day, page by page: (Total, rows, rows of other days left out).
@@ -799,6 +854,7 @@ class AcclaimRecorderIndex(Adapter):
 
     def _read_day(self, day: date) -> tuple[int, list[dict[str, Any]]]:
         self._unread_types = None
+        self._named_types = []
         self._slipped = 0  # of the whole day, however many searches it takes
         try:
             found = self._search(day)
@@ -822,7 +878,8 @@ class AcclaimRecorderIndex(Adapter):
 
     def _read_by_type(self, day: date) -> tuple[int, list[dict[str, Any]]]:
         """A day whose own search fails, through the Document Type search: a group of types that
-        fails is halved, and a type that fails alone, twice, is left unread and named."""
+        fails is halved, and a type that fails alone, twice, is read through the name search, or
+        left unread and named where the day may lack it."""
         by = self.config.by_type
         assert by is not None  # SearchFailed is raised only with it
         listed = self._listed_types(by)
@@ -846,9 +903,15 @@ class AcclaimRecorderIndex(Adapter):
                 else:
                     code = listed[ids[0]]
                     if type_key(code) not in by.may_lack:
-                        raise DayRefused(
-                            f"{self.source_id}: {day} cannot be read whole, its {code} fails"
-                        ) from None
+                        if by.by_name is None:
+                            raise DayRefused(
+                                f"{self.source_id}: {day} cannot be read whole, its {code} fails"
+                            ) from None
+                        more = self._read_by_name(day, by.by_name, ids[0], code)
+                        self._named_types.append(code)
+                        total += len(more)
+                        rows += more
+                        continue
                     unread.append(code)
                     if len(unread) > MAX_UNREAD_TYPES:
                         raise
@@ -860,7 +923,62 @@ class AcclaimRecorderIndex(Adapter):
         if not rows:
             raise DayRefused(f"{self.source_id}: no type of {day} could be read")
         self._unread_types = sorted(unread)
+        # In the order the day's own search gives: a document's first entry gives its book and lot.
+        rows.sort(key=lambda r: (r.get("item_id") is None, r.get("item_id") or 0))
         return total, rows
+
+    def _read_by_name(self, day: date, by: ByName, type_id: str, code: str) -> list[dict[str, Any]]:
+        """Each entry of one type of a day, through the names that begin with each letter and
+        digit. Every name must answer the number of entries its list gives it. Any trouble on the
+        way refuses the day, as the type search alone would, but for a CAPTCHA or a robots bar."""
+        refused = f"{self.source_id}: {day} cannot be read whole, its {code}"
+        found: dict[str, dict[str, Any]] = {}
+        for start in string.ascii_uppercase + string.digits:
+            try:
+                rows = self._name_entries(day, by, type_id, start)
+            except (DayRefused, ChallengeError, AccessDenied):
+                raise
+            except (RuntimeError, KeyError) as exc:
+                raise DayRefused(f"{refused} fails by name too: {exc!r:.200}") from exc
+            for r in rows:
+                if type_key(r["doc_type"]) != type_key(code) or found.get(row_id(r), r) != r:
+                    raise DayRefused(f"{refused} reads differently from one name to the next")
+                found[row_id(r)] = r
+        if not found:  # a type without documents answers its own search, it does not fail
+            raise DayRefused(f"{refused} fails and no name is on it")
+        return list(found.values())
+
+    def _name_entries(
+        self, day: date, by: ByName, type_id: str, start: str
+    ) -> list[dict[str, Any]]:
+        """The grid rows of the names of a day that begin with `start`: one for each name and
+        entry it is on."""
+        fields = {
+            k: v.replace("{types}", type_id).replace("{name}", start) for k, v in by.fields.items()
+        }
+        what = f"the names of {day}"
+        url = self.config.base_url + by.path
+        page = self._checked(self._post(url, _date_fields(fields, day)), what)
+        names = {html.unescape(n): int(c) for c, n in _LISTED_NAME.findall(page)}
+        if len(names) != page.count(_NAME_ITEM) or not (names or by.none_found in page):
+            raise RuntimeError(f"the list of names with {start} is not understood")
+        if not names:
+            return []
+        held = {k: html.unescape(v) for k, v in _HELD_FIELD.findall(page)}
+        ajax = {"NameList": "|||".join(names), "X-Requested-With": "XMLHttpRequest"}
+        url = self.config.base_url + by.pick_path
+        if self.config.results_marker not in self._checked(self._post(url, held | ajax), what):
+            raise RuntimeError(f"no grid for the names with {start}")
+        total, rows = self._grid(1, self.config.page_size, name_row)
+        if not total == len(rows) == sum(names.values()):
+            raise RuntimeError(f"the names with {start} have {sum(names.values())} entries, "
+                               f"{len(rows)} of {total} came")  # fmt: skip
+        picked = {" ".join(n.split()) for n in names}
+        for r in rows:  # else the grid is an earlier search's
+            both = names_of(r["party1"], r["party2"], self.config.name_separator)
+            if picked.isdisjoint(both):
+                raise RuntimeError(f"a row for the names with {start} carries none of them")
+        return rows
 
     def _grid_rows(self, day: date) -> tuple[int, list[dict[str, Any]]]:
         """Every page of the grid of the search just made."""
@@ -916,6 +1034,8 @@ class AcclaimRecorderIndex(Adapter):
             body["other_days"] = other_days
         if self._unread_types is not None:
             body["unread_types"] = self._unread_types
+        if self._named_types:
+            body["types_by_name"] = sorted(self._named_types)
         return Fetched(
             source_id=self.source_id,
             request=f"{cfg.form_url}?day={day.isoformat()}",
@@ -969,7 +1089,13 @@ class AcclaimRecorderIndex(Adapter):
         today = fetched.retrieved_at.astimezone(UTC).date()
         by_type = "unread_types" in data
         if data.get("missing") or by_type:
-            kept = ("day", "total", "missing", *(("unread_types",) if by_type else ()))
+            by_name = {k: data[k] for k in ("types_by_name",) if k in data}
+            if by_name:
+                by_name["names_asked"] = "beginning with A-Z or 0-9"
+            kept = (
+                "day", "total", "missing", *(("unread_types",) if by_type else ()),
+                *(("types_by_name",) if by_name else ()),
+            )  # fmt: skip
             ctx = RecordContext(
                 fetched,
                 self.config.county,
@@ -991,7 +1117,8 @@ class AcclaimRecorderIndex(Adapter):
                 issue_code="day_types_unread",
                 target_table="instrument",
                 detail={"day": data["day"], "read": data["total"],
-                        "unread_types": data["unread_types"], "unlisted_types": "not asked"},
+                        "unread_types": data["unread_types"], "unlisted_types": "not asked",
+                        **by_name},
             )  # fmt: skip
         unique = list({row_id(r): r for r in data["rows"]}.values())
         for doc in documents(unique, self.config.doc_key):

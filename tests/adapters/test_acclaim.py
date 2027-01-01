@@ -5,7 +5,10 @@ Kendo and Telerik grids, book-type keys, case-number exclusions, amounts. Offlin
 from __future__ import annotations
 
 import dataclasses
+import html
 import json
+import operator
+from collections import Counter
 from collections.abc import Mapping
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
@@ -510,6 +513,10 @@ class BadRecord(FakeAcclaim):
         fields = {k: v[0] for k, v in parse_qs(body.decode(), keep_blank_values=True).items()}
         if url == self.cfg.search_url and self.bad:
             return 200, SITE_ERROR.encode(), "text/html"
+        if url.endswith("search/SearchTypeName?Length=6"):
+            return 200, self.names(fields).encode(), "text/html"
+        if url.endswith("Search/SearchTypePreName"):
+            return 200, self.pick(fields).encode(), "text/html"
         if not url.endswith("search/SearchTypeDocType?Length=6"):
             return super().post(url, headers, body, timeout)
         assert (fields["RecordDateFrom"], fields["RecordDateTo"]) == ("12/1/2026", "12/1/2026")
@@ -523,6 +530,77 @@ class BadRecord(FakeAcclaim):
             '<form id="schfrm"><input name="RecordDateFrom" type="text" value="12/1/2026" />'
             '<input name="RecordDateTo" type="text" value="12/1/2026" /></form>')  # fmt: skip
         return 200, page.encode(), "text/html"
+
+    def names(self, fields: dict[str, str]) -> str:
+        """No name search here: the site is in trouble."""
+        return SITE_ERROR
+
+    def pick(self, fields: dict[str, str]) -> str:
+        return SITE_ERROR
+
+
+class NameSearch(BadRecord):
+    """The name search of the same site: the names that begin with a letter, each with its number of
+    entries, then a grid with one row for each name picked and entry it is on."""
+
+    def _sides(self, r: dict[str, Any]) -> list[tuple[str, str]]:
+        return [
+            (side, n)
+            for side, field in (("From", "DirectName"), ("To", "IndirectName"))
+            for n in r[field].split("<br>")
+            if n
+        ]
+
+    def names(self, fields: dict[str, str]) -> str:
+        assert (fields["RecordDateFrom"], fields["RecordDateTo"]) == ("12/1/2026", "12/1/2026")
+        self.type = self.TYPES[fields["DocTypes"]]
+        count = Counter(
+            n
+            for r in self.all
+            if r["DocType"] == self.type
+            for _, n in self._sides(r)
+            if n.startswith(fields["SearchOnName"])
+        )
+        if not count:
+            return "No names found. Please try your search again."
+        last = "".join(
+            f'<li Title="NameListTreeView_Select_{html.escape(n)}" class="t-item"><div><span '
+            f'class="t-in">{html.escape(n)} ({c})</span><input class="t-input" name="itemValue" '
+            f'type="hidden" value="{html.escape(n)}" /></div></li>'
+            for n, c in count.items()
+        )
+        group = (
+            f'<li Title="NameListTreeView_SelectAll" class="t-item"><span '
+            f'class="t-in">TESTOWNER '
+            f'({sum(count.values())})</span><input class="t-input" name="itemValue" '
+            f'type="hidden" value="TESTOWNER (9)" /><ul>{last}</ul></li>'
+        )
+        return (
+            f'<form><input type="hidden" id="NameList" name="NameList" />{group}'
+            f'<input name="DocTypes" type="text" id="DocTypes" value="{fields["DocTypes"]}" />'
+            f'<input name="SearchOnName" type="text" id="SearchOnName" '
+            f'value="{fields["SearchOnName"]}" /></form>'
+        )
+
+    def pick(self, fields: dict[str, str]) -> str:
+        if "SearchOnName" not in fields or "DocTypes" not in fields:
+            return SITE_ERROR
+        picked = fields["NameList"].split("|||")
+        self.rows = [
+            {
+                **r,
+                "Name": r["DirectName"],
+                "CrossPartyName": r["IndirectName"],
+                "Party": side,
+                "DirectName": None,
+                "IndirectName": None,
+            }
+            for r in self.all
+            if r["DocType"] == self.type
+            for side, n in self._sides(r)
+            if n in picked
+        ]
+        return '<div id="RsltsGrid"></div>'
 
 
 def _pickens_rows(cfg: AcclaimConfig) -> list[dict[str, Any]]:
@@ -570,6 +648,97 @@ def test_a_day_whose_deeds_the_site_cannot_search_stays_refused() -> None:
     t = BadRecord(cfg, _pickens_rows(cfg), {"DEED"})
     with pytest.raises(acclaim.DayRefused, match="cannot be read whole"):
         _adapter(cfg.source_id, t).fetch(FetchRequest({"day": "2026-12-01"}))
+
+
+def test_deeds_the_type_search_cannot_read_are_read_by_name() -> None:
+    """Pickens 2017-06-06: the same rows as another day's own search would give."""
+    cfg = _cfg("sc.pickens.recorder_index")
+    rows = _pickens_rows(cfg)
+    rows[0]["IndirectName"] = "O'TEST & SON<br>1ST TEST CHURCH"
+    whole = json.loads(_adapter(cfg.source_id, FakeAcclaim(cfg, rows))
+                       .fetch(FetchRequest({"day": "2026-12-01"})).content)  # fmt: skip
+    a = _adapter(cfg.source_id, NameSearch(cfg, rows, {"DEED"}))
+    f = a.fetch(FetchRequest({"day": "2026-12-01"}))
+    body, out = json.loads(f.content), [(r.table, dict(r.row)) for r in a.normalize(f)]
+    key = operator.itemgetter("instrument")
+    assert sorted(body["rows"], key=key) == sorted(whole["rows"], key=key)
+    assert (body["total"], body["missing"]) == (4, 0)
+    assert (body["types_by_name"], body["unread_types"]) == (["DEED"], [])
+    assert _issues(out)["day_types_unread"] == {"day": "2026-12-01", "read": 4,
+        "unread_types": [], "unlisted_types": "not asked", "types_by_name": ["DEED"],
+        "names_asked": "beginning with A-Z or 0-9"}  # fmt: skip
+    deed = _roles(out, f"{cfg.source_id}:202617721")
+    assert deed == {"grantor": ["TESTOWNER A", "TESTOWNER B"],
+                    "grantee": ["O'TEST & SON", "1ST TEST CHURCH"]}  # fmt: skip
+
+
+def test_a_name_search_keeps_the_order_of_the_days_own_search() -> None:
+    """Two entries of one deed: the first by item id gives the book page, whoever is on it."""
+    cfg = _cfg("sc.pickens.recorder_index")
+    rows = _pickens_rows(cfg)
+    rows[0] |= {"DirectName": "ZTEST", "IndirectName": "YTEST"}
+    rows.append({**rows[0], "TransactionItemId": 9, "BookPage": "3120/99", "DirectName": "ATEST"})
+    a = _adapter(cfg.source_id, NameSearch(cfg, rows, {"DEED"}))
+    f = a.fetch(FetchRequest({"day": "2026-12-01"}))
+    assert [r["item_id"] for r in json.loads(f.content)["rows"]] == [1, 9, 2, 3, 4]
+    (deed,) = [r.row for r in a.normalize(f) if r.table == "instrument"
+               and r.row["instrument_number"] == "202617721"]  # fmt: skip
+    assert deed["page"] == "1"
+
+
+class TroubledNames(NameSearch):
+    def __init__(self, cfg: AcclaimConfig, trouble: str) -> None:
+        super().__init__(cfg, _pickens_rows(cfg), {"DEED"})
+        self.trouble = trouble
+        self.all[0]["IndirectName"] = "OTHER TEST"
+
+    def names(self, fields: dict[str, str]) -> str:
+        if self.trouble == "nobody":
+            return "No names found. Please try your search again."
+        if self.trouble == "captcha":
+            return "<script>var isCaptchaApplicable = true;</script>"
+        page = super().names(fields)
+        return page.replace("(1)", "") if self.trouble == "markup" else page
+
+    def pick(self, fields: dict[str, str]) -> str:
+        page = super().pick(fields)
+        if self.trouble == "pick":
+            return SITE_ERROR
+        if self.trouble == "short":
+            self.rows = self.rows[1:]
+        for r in self.rows:
+            if self.trouble == "stale":
+                r["CrossPartyName"] = r["Name"] = "ANOTHER TEST"
+            elif self.trouble == "column":
+                del r["CrossPartyName"]
+        return page
+
+
+@pytest.mark.parametrize(
+    ("trouble", "says"),
+    [
+        ("nobody", "no name is on it"),
+        ("markup", "list of names with O is not understood"),
+        ("pick", "no grid for the names with O"),
+        ("short", "have 1 entries, 0 of 0 came"),
+        ("stale", "carries none of them"),
+        ("column", "CrossPartyName"),
+    ],
+)
+def test_a_name_search_in_trouble_leaves_the_day_refused(trouble: str, says: str) -> None:
+    cfg = _cfg("sc.pickens.recorder_index")
+    with pytest.raises(acclaim.DayRefused, match=says):
+        _adapter(cfg.source_id, TroubledNames(cfg, trouble)).fetch(
+            FetchRequest({"day": "2026-12-01"})
+        )
+
+
+def test_a_captcha_on_the_name_search_stops_the_load() -> None:
+    cfg = _cfg("sc.pickens.recorder_index")
+    with pytest.raises(acclaim.CaptchaRequired):
+        _adapter(cfg.source_id, TroubledNames(cfg, "captcha")).fetch(
+            FetchRequest({"day": "2026-12-01"})
+        )
 
 
 def test_a_day_read_by_type_is_refused_when_the_site_is_in_trouble() -> None:
