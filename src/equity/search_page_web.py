@@ -16,6 +16,7 @@ import json
 import queue
 import sys
 import time
+from collections import Counter
 from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
 from html import escape
@@ -222,6 +223,20 @@ class Page:
         self.cover = cover
         self.by_fips = {c["fips"]: c for c in cover["counties"]}
 
+    def county(self, c: dict[str, Any], short: bool = False) -> str:
+        """A county's name, with its state when the file holds several."""
+        name = str(c["county"]).removesuffix(" County") if short else str(c["county"])
+        return f"{name}, {c['state']}" if len(self.cover["states"]) > 1 else name
+
+    def listed(self, some: list[dict[str, Any]]) -> str:
+        """Counties by name; many of them in several states, how many in each state."""
+        if len(self.cover["states"]) < 2 or len(some) <= 12:
+            return ("; " if len(self.cover["states"]) > 1 else ", ").join(
+                self.county(c, True) for c in some)  # fmt: skip
+        n = Counter(c["state"] for c in some)
+        whole = Counter(c["state"] for c in self.cover["counties"])
+        return ", ".join(f"{k} {v} of {whole[k]}" for k, v in sorted(n.items()))
+
     def shell(self, title: str, body: str, q: str = "", how: str = "auto",
               county: str | None = None) -> str:  # fmt: skip
         kinds = "".join(
@@ -230,7 +245,7 @@ class Page:
                          ("parcel", "Parcel number")))  # fmt: skip
         places = '<option value="">All counties</option>' + "".join(
             f'<option value={c["fips"]}{" selected" if c["fips"] == county else ""}>'
-            f'{e(c["county"])}</option>' for c in self.cover["counties"])  # fmt: skip
+            f"{e(self.county(c))}</option>" for c in self.cover["counties"])  # fmt: skip
         return (
             f"<!doctype html><html lang=en><head><meta charset=utf-8><title>{e(title)}</title>"
             '<meta name=viewport content="width=device-width,initial-scale=1">'
@@ -271,7 +286,7 @@ class Page:
         if court := [x for x in c["counties"] if x["judgments"]]:
             facts.append((f"{len(court)} of {len(c['counties'])}", "counties with court judgments"))
         return self.shell("Property search", (
-            f"<h1>Search {e(' and '.join(c['states']) or 'nothing')} property, debts and names</h1>"
+            f"<h1>Search {e(', '.join(c['states']) or 'nothing')} property, debts and names</h1>"
             "<p>Type a name, a street address or a parcel number above.</p>"
             + self.facts(facts) + f"<p>{e(self.age())}</p>" + self.gaps()
             + '<p><a href="/coverage">County by county</a></p>'))  # fmt: skip
@@ -284,17 +299,20 @@ class Page:
     def gaps(self) -> str:
         """What a blank answer does not mean."""
         c = self.cover
-        no_book = [x["county"].removesuffix(" County") for x in c["counties"] if not x["papers"]]
+        no_book = [x for x in c["counties"] if not x["papers"]]
         say = []
         if len(no_book) == len(c["counties"]):
             say.append("No county's recorded papers are held, so no mortgage or recorded lien "
                        "can show here.")  # fmt: skip
         elif no_book:
             say.append(f"No recorded papers are held for {len(no_book)} counties: "
-                       f"{', '.join(no_book)}.")  # fmt: skip
-        if court := [x["county"].removesuffix(" County") for x in c["counties"] if x["judgments"]]:
+                       f"{self.listed(no_book)}.")  # fmt: skip
+        if court := [x for x in c["counties"] if x["judgments"]]:
             say.append(f"Court judgments are held for {len(court)} of {len(c['counties'])} "
-                       f"counties: {', '.join(court)}.")  # fmt: skip
+                       f"counties: {self.listed(court)}.")  # fmt: skip
+        elif not c["unplaced"] and "court cases" not in c["missing"]:
+            say.append("Court cases are held, with no judgments: a case shows that a suit was "
+                       "filed, not how it ended.")  # fmt: skip
         if c["unplaced"]:
             say.append(f"{c['unplaced']:,} court judgments are held whose court does not give a "
                        "county.")  # fmt: skip
@@ -331,8 +349,11 @@ class Page:
             return "No court judgments are in this file, so none can show here."
         where = self.by_fips.get(fips or "")
         if where and not where["judgments"]:
-            return (f"No court judgments are held for {where['county']}, so its own courts' "
-                    "judgments cannot show here.")  # fmt: skip
+            some = " (some held do not give their county)" if self.cover["unplaced"] else ""
+            return (f"No court judgments are held for {self.county(where)}, so its own courts' "
+                    f"judgments cannot show here{some}.")  # fmt: skip
+        if not held:
+            return "The courts whose judgments are held do not give a county."
         return (f"Court judgments are held for {len(held)} of {len(self.cover['counties'])} "
                 "counties only.")  # fmt: skip
 
@@ -344,7 +365,7 @@ class Page:
             read = (c["oldest_read"] if c["oldest_read"] == c["newest_read"]
                     else f"{c['oldest_read']} to {c['newest_read']}")  # fmt: skip
             rows.append([
-                e(c["county"]), f"{c['properties']:,}" if c["properties"] else "none held",
+                e(self.county(c)), f"{c['properties']:,}" if c["properties"] else "none held",
                 f"{c['addressed']:,}" if c["properties"] else "",
                 f"{c['papers']:,}" if c["papers"] else "none held", e(span),
                 f"{c['on_parcel']:,}" if c["papers"] else "",
@@ -423,7 +444,7 @@ class Page:
                            range(2, 7 if court else 6))  # fmt: skip
 
     def places(self, fips: list[str], most: int = 4) -> str:
-        names = [self.by_fips[f]["county"].removesuffix(" County") if f in self.by_fips
+        names = [self.county(self.by_fips[f], True) if f in self.by_fips
                  else sp.county_name(f) for f in fips]  # fmt: skip
         return ", ".join(names[:most]) + (f" and {len(names) - most} more" if len(names) > most
                                           else "")  # fmt: skip
@@ -600,8 +621,8 @@ class Page:
                "<p class=note>These papers do not print this parcel. They share a name with an "
                "owner, which is a lead, not proof that this owner owes them.</p>"]  # fmt: skip
         if county and not county["papers"]:
-            out.append(f"<p class=note>No recorded papers are held for {e(county['county'])}, so "
-                       "its own mortgages and liens cannot show here.</p>")  # fmt: skip
+            out.append(f"<p class=note>No recorded papers are held for {e(self.county(county))}, "
+                       "so its own mortgages and liens cannot show here.</p>")  # fmt: skip
         out.append(f"<p class=note>{e(self.courts_held(p['uid'][:5]))}</p>")
         if s["skipped"]:
             out.append("<p class=note>Not looked up, because the name is one word or is marked as "

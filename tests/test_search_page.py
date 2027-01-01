@@ -763,6 +763,21 @@ def test_a_zero_says_which_courts_were_looked_in(
     lot = _ok(web.Site(con, web.Page(bare)), f"/parcel?id={LOT}")
     assert "Debts and mortgages under an owner's name" in lot
     assert "No court judgments are in this file" in lot
+    assert "with no judgments" in web.Page(bare).home()
+
+
+def test_a_file_of_two_states_names_each_countys_state(con: duckdb.DuckDBPyConnection) -> None:
+    cover = sp.coverage(con, {})
+    first = cover["counties"][0]
+    two = cover | {
+        "states": ["OH", "WV"],
+        "counties": [first | {"fips": "39001", "state": "OH"}, *cover["counties"]],
+    }
+    page = web.Page(two)
+    assert page.county(two["counties"][0]).endswith(", OH")
+    assert page.listed(two["counties"]) == "OH 1 of 1, WV 55 of 55"
+    assert page.listed(two["counties"][:2]).count("; ") == 1
+    assert "Search OH, WV property" in page.home()
 
 
 def test_linked_names_say_when_the_cases_were_cut(
