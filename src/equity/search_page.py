@@ -100,31 +100,51 @@ _SUPPORT = re.compile(r"CHI?LD ?(?:SUP|ADV|S\b)|\bAFFIDAVIT OF SUPPORT\b", re.IG
 
 def ready(con: duckdb.DuckDBPyConnection) -> None:
     """Child-support and hospital / medical liens stay stored and out of searches (owner,
-    2026-12-31). Two lists of this connection's own, made once: `_private_docs`, those papers in
-    the county recorder indexes, told by the type the county prints; and `_private_who`, the party
-    records named on them and on nothing else. Nobody is found through one, and a property lists
-    the paper without its names."""
+    2026-12-31). Four lists of this connection's own, made once: `_books`, the sources that are
+    a county's record book (a recorder index, or any source with mortgages in it); `_private_docs`,
+    those papers in the record books, and `_private_cases`, such court cases, told by the
+    type the county or the court prints; and `_private_who`, the party records named on them and
+    on nothing else. Nobody is found through one, and a property lists the paper without its
+    names."""
     try:
         con.execute("SELECT 1 FROM _private_who LIMIT 0")
         return
     except duckdb.CatalogException:
         pass
+    con.execute("""CREATE TEMP TABLE IF NOT EXISTS _books AS
+        SELECT DISTINCT source_id FROM instruments
+        WHERE contains(source_id, 'recorder') OR doc_type IN ('MORTGAGE', 'DEED_OF_TRUST')""")
     printed = con.execute("""SELECT DISTINCT doc_type_raw FROM instruments
-        WHERE contains(source_id, 'recorder') AND doc_type_raw IS NOT NULL""").fetchall()
+        SEMI JOIN _books USING (source_id) WHERE doc_type_raw IS NOT NULL""").fetchall()
     kinds = [t for (t,) in printed if support_or_medical_lien(t) or _SUPPORT.search(t)]
     con.execute("""CREATE TEMP TABLE _private_docs AS
         SELECT DISTINCT source_id, instrument_uid FROM instruments
-        WHERE contains(source_id, 'recorder') AND list_contains(?::VARCHAR[], doc_type_raw)""",
+        SEMI JOIN _books USING (source_id) WHERE list_contains(?::VARCHAR[], doc_type_raw)""",
                 [kinds])  # fmt: skip
+    suits = [t for (t,) in con.execute("""
+        SELECT DISTINCT unnest([case_type, nature_of_suit]) AS t FROM cases""").fetchall()
+        if t and (support_or_medical_lien(t) or _SUPPORT.search(t))]  # fmt: skip
+    con.execute(
+        """CREATE TEMP TABLE _private_cases AS
+        SELECT DISTINCT source_id, case_uid FROM cases
+        WHERE list_has_any(?::VARCHAR[], [case_type, nature_of_suit])""",
+        [suits],
+    )
     con.execute("""CREATE TEMP TABLE _private_who AS
         WITH who AS (SELECT DISTINCT source_id, party_id FROM instrument_parties
-                     SEMI JOIN _private_docs USING (source_id, instrument_uid))
+                     SEMI JOIN _private_docs USING (source_id, instrument_uid)
+                     UNION SELECT DISTINCT source_id, party_id FROM case_parties
+                     SEMI JOIN _private_cases USING (source_id, case_uid))
         SELECT * FROM who
         ANTI JOIN (SELECT source_id, party_id FROM owners
                    UNION ALL SELECT ip.source_id, ip.party_id FROM instrument_parties ip
                    SEMI JOIN who USING (source_id, party_id)
                    ANTI JOIN _private_docs d ON d.source_id = ip.source_id
-                                            AND d.instrument_uid = ip.instrument_uid) elsewhere
+                                            AND d.instrument_uid = ip.instrument_uid
+                   UNION ALL SELECT cp.source_id, cp.party_id FROM case_parties cp
+                   SEMI JOIN who USING (source_id, party_id)
+                   ANTI JOIN _private_cases d ON d.source_id = cp.source_id
+                                             AND d.case_uid = cp.case_uid) elsewhere
              USING (source_id, party_id)""")
 
 
@@ -136,6 +156,7 @@ def open_names(alias: str = "") -> str:
     return f"{not_restricted(f'{a}source_id')} AND NOT ({listed})"
 
 
+OPEN_CASE = "(source_id, case_uid) NOT IN (SELECT (source_id, case_uid) FROM _private_cases)"
 OPEN_DOC = (
     "(source_id, instrument_uid) NOT IN (SELECT (source_id, instrument_uid) FROM _private_docs)"
 )
@@ -183,7 +204,11 @@ def parcels_like(con: duckdb.DuckDBPyConnection, q: str,
     if not bare:
         return []
     wv = f"54{2 * int(bare[:2]) - 1:03d}{bare[2:]}" if re.match(r"(?!00)\d\d.", bare) else bare
-    # Only a number stored with a dash, a space or small letters is spelled out: that is slow.
+    # Only a number stored with a dash, a space or small letters is spelled out, and only when it
+    # holds the digits typed, in order (`near`): spelling out is slow, and a state can print
+    # dashes in every number (Indiana, 25 million of them).
+    near = {k: "%" + "%".join(c if c.isdigit() else "_" for c in v) + "%"
+            for k, v in (("n_bare", bare), ("n_lot", bare[5:]), ("n_wv", wv[5:]))}  # fmt: skip
     rows = con.execute("""
         WITH printed AS (
             SELECT parcel_uid, parcel_uid[7:] AS lot FROM parcels
@@ -193,11 +218,14 @@ def parcels_like(con: duckdb.DuckDBPyConnection, q: str,
         spelled AS (
             SELECT parcel_uid, CASE WHEN regexp_matches(lot, '[^0-9A-Z]')
                 THEN regexp_replace(upper(lot), '[^0-9A-Z]', '', 'g') ELSE lot END AS lot
-            FROM printed WHERE $county IS NULL OR parcel_uid[1:5] = $county)
+            FROM printed WHERE ($county IS NULL OR parcel_uid[1:5] = $county)
+              AND (lot LIKE $n_bare OR (parcel_uid[1:5] = $bare[1:5] AND lot LIKE $n_lot)
+                   OR (parcel_uid[1:5] = $wv[1:5] AND lot LIKE $n_wv)))
         SELECT DISTINCT parcel_uid FROM spelled
         WHERE lot = $bare OR (lot = $bare[6:] AND parcel_uid[1:5] = $bare[1:5])
            OR (lot = $wv[6:] AND parcel_uid[1:5] = $wv[1:5])
-        ORDER BY parcel_uid""", {"bare": bare, "wv": wv, "county": county}).fetchall()  # fmt: skip
+        ORDER BY parcel_uid""",
+                       {"bare": bare, "wv": wv, "county": county, **near}).fetchall()  # fmt: skip
     return [str(r[0]) for r in rows]
 
 
@@ -224,14 +252,18 @@ def _with_names(con: duckdb.DuckDBPyConnection,
 
 def brief(con: duckdb.DuckDBPyConnection, uids: list[str], hidden: Hidden) -> list[dict[str, Any]]:
     """One line per parcel: address, value with its year, owners' printed names, and whether the
-    roll lists it (`on_roll`)."""
+    roll lists it (`on_roll`). A state and a county can each have a roll, a
+    year apart, so neither is pieced together from two: the address is the fullest one roll prints,
+    the value one row's own, of the newest year that prints any."""
     if not uids:
         return []
     rows = _rows(con, """
-        SELECT p.parcel_uid, any_value(a.line1) AS line1, any_value(a.city) AS city,
-               any_value(a.zip5) AS zip5, max(v.tax_year) AS tax_year,
-               arg_max(v.appraised_total, v.tax_year) AS appraised_total,
-               arg_max(v.assessed_value, v.tax_year) AS assessed_value
+        SELECT p.parcel_uid, arg_max({'line1': a.line1, 'city': a.city, 'zip5': a.zip5},
+                   ((a.line1 IS NOT NULL)::INT * 4 + (a.zip5 IS NOT NULL)::INT * 2
+                    + (a.city IS NOT NULL)::INT, p.source_id)) AS place, arg_max(
+                   {'year': v.tax_year, 'market': v.appraised_total, 'taxed': v.assessed_value},
+                   (coalesce(v.tax_year, 0), v.appraised_total IS NOT NULL, v.source_id)) FILTER (
+                   coalesce(v.appraised_total, v.assessed_value) IS NOT NULL) AS value
         FROM parcels p LEFT JOIN addresses a ON a.address_id = p.situs_address_id
         LEFT JOIN parcel_values v ON v.source_id = p.source_id AND v.parcel_uid = p.parcel_uid
         WHERE list_contains(?, p.parcel_uid) GROUP BY 1""", [uids])  # fmt: skip
@@ -240,6 +272,11 @@ def brief(con: duckdb.DuckDBPyConnection, uids: list[str], hidden: Hidden) -> li
         name = hidden.shown(o["raw_name"])
         if name not in owners[o["parcel_uid"]]:
             owners[o["parcel_uid"]].append(name)
+    for r in rows:
+        v = r.pop("value") or {}
+        r.update(r.pop("place") or dict.fromkeys(("line1", "city", "zip5")))
+        r.update(tax_year=v.get("year"), appraised_total=v.get("market"),
+                 assessed_value=v.get("taxed"))  # fmt: skip
     known = {r["parcel_uid"]: r for r in rows}
     return [{**known.get(u, {"parcel_uid": u}), "on_roll": u in known,
              "owners": owners.get(u, [])} for u in uids]  # fmt: skip
@@ -329,8 +366,8 @@ def tally(
 ) -> dict[str, dict[str, Any]]:
     """Under each name_key: properties owned; debt papers it is on the owing side of, how many of
     those are paid off, and debt papers that do not print its side; loans it took; all papers;
-    counties."""
-    zero = ("properties", "debts", "paid", "unsided", "loans", "papers")
+    court judgments against it, and how many the court calls satisfied or vacated; counties."""
+    zero = ("properties", "debts", "paid", "unsided", "loans", "papers", "judged", "ended")
     out: dict[str, dict[str, Any]] = {k: dict.fromkeys(zero, 0) | {"counties": []} for k in keys}
     if not keys:
         return out
@@ -366,10 +403,100 @@ def tally(
         FROM sided LEFT JOIN paid USING (source_id, instrument_uid) GROUP BY 1""",  # noqa: S608
                      params):  # fmt: skip
         out[str(row.pop("name_key"))].update(row)
+    for k, n, over in con.execute(f"""{who},
+        mine AS (SELECT w.name_key, source_id, case_uid, list(DISTINCT cp.role) AS roles,
+                        list(DISTINCT party_id) AS ids
+                 FROM case_parties cp JOIN who w USING (source_id, party_id)
+                 WHERE {OPEN_CASE} GROUP BY ALL),
+        held AS (SELECT m.*, j.judgment_uid FROM mine m
+                 JOIN judgment_ids j USING (source_id, case_uid)),
+        {_OBLIGED}, {_ENDED}
+        SELECT name_key, count(DISTINCT (source_id, judgment_uid)),
+               count(DISTINCT (source_id, judgment_uid)) FILTER (ended IS NOT NULL)
+        FROM held LEFT JOIN obliged USING (source_id, judgment_uid)
+        LEFT JOIN ended USING (source_id, judgment_uid)
+        WHERE {_JUDGED} GROUP BY 1""",  # noqa: S608
+                                  params).fetchall():  # fmt: skip
+        out[str(k)].update(judged=int(n), ended=int(over))
     seen = f"{who} SELECT name_key, list(DISTINCT fips ORDER BY fips) FROM who GROUP BY 1"  # noqa: S608
     for k, fips in con.execute(seen, params).fetchall():
         out[str(k)]["counties"] = [f for f in fips if f]
     return out
+
+
+# Who owes a judgment: the parties its court prints as owing it, or, when it prints none, the
+# case's debtor side. Both read `held`: judgments with the name's roles (roles) and party
+# records (ids) in the case.
+_OBLIGED = """obliged AS (
+            SELECT source_id, judgment_uid, list(DISTINCT party_id) AS owed_by
+            FROM judgment_obligors SEMI JOIN held USING (source_id, judgment_uid) GROUP BY 1, 2)"""
+_JUDGED = f"""CASE WHEN owed_by IS NULL THEN list_has_any(roles, {list(OWES)})
+                     ELSE list_has_any(owed_by, ids) END"""
+_ENDED = """ended AS (
+            SELECT source_id, judgment_uid, arg_max(event, event_date) AS ended,
+                   max(event_date) AS ended_on
+            FROM judgment_events SEMI JOIN held USING (source_id, judgment_uid)
+            WHERE event IN ('satisfied', 'vacated') GROUP BY 1, 2)"""
+
+
+def judged(con: duckdb.DuckDBPyConnection, places: Mapping[tuple[str, str], str | None],
+           hidden: Hidden) -> tuple[list[dict[str, Any]], dict[str, int]]:  # fmt: skip
+    """Court cases naming these party records: one row per judgment, and one for a case with none
+    held, newest first. `group`: "against" a judgment this name owes, "won" one on the creditor's
+    side, "case" the rest. `ended`: the court's own word that it is satisfied or vacated; a court
+    that prints no such word leaves it empty, which does not make the judgment open."""
+    rows = _rows(con, f"""
+        WITH mine AS (SELECT source_id, case_uid, list(DISTINCT party_id ORDER BY party_id) AS ids,
+                             list(DISTINCT role ORDER BY role) AS roles
+                      FROM case_parties
+                      WHERE list_contains(?, party_id)
+                        AND list_contains(?, source_id || ':' || party_id)
+                        AND {OPEN_CASE} GROUP BY 1, 2),
+        held AS (SELECT DISTINCT m.*, j.judgment_uid, j.entered_on, j.principal, j.judgment_type
+                 FROM mine m LEFT JOIN judgment_ids j USING (source_id, case_uid)),
+        terms AS (SELECT source_id, judgment_uid, max(interest) AS interest, max(costs) AS costs
+                  FROM judgment_terms SEMI JOIN held USING (source_id, judgment_uid)
+                  GROUP BY 1, 2),
+        {_OBLIGED}, {_ENDED}
+        SELECT DISTINCT source_id, case_uid, judgment_uid, entered_on, principal, judgment_type,
+               interest, costs, roles, ids, ended, ended_on, c.case_number, c.case_type,
+               c.nature_of_suit, c.filed_on, c.closed_on, c.status, {_JUDGED} AS against
+        FROM held JOIN cases c USING (source_id, case_uid)
+        LEFT JOIN terms USING (source_id, judgment_uid)
+        LEFT JOIN obliged USING (source_id, judgment_uid)
+        LEFT JOIN ended USING (source_id, judgment_uid)
+        ORDER BY coalesce(entered_on, c.filed_on) DESC NULLS LAST, case_uid, judgment_uid""",  # noqa: S608
+                 [[p for _s, p in places], [f"{s}:{p}" for s, p in places]])  # fmt: skip
+    counts: Counter[str] = Counter()
+    keep = []
+    for r in rows:
+        r["fips"] = places[(r["source_id"], r.pop("ids")[0])]
+        on = bool(r.pop("against"))
+        if r["judgment_uid"] is None:
+            r["group"] = "case"
+        else:
+            won = set(r["roles"]) & set(HOLDS)
+            r["group"] = "against" if on else "won" if won else "case"
+        counts[r["group"]] += 1
+        if counts[r["group"]] <= MAX_PAPERS:
+            keep.append(r)
+    uids = list({r["case_uid"] for r in keep})
+    sides: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    seen = set()
+    on_it = """SELECT DISTINCT source_id, case_uid, party_id, role
+               FROM case_parties WHERE list_contains(?, case_uid)"""
+    for p in sorted(_with_names(con, _rows(con, on_it, [uids])) if uids else [],
+                    key=lambda p: str(p["role"])):  # fmt: skip
+        line = (p["source_id"], p["case_uid"], p["role"], p["raw_name"])
+        if line in seen:
+            continue
+        seen.add(line)
+        if hidden(p["raw_name"]):
+            p.update(raw_name=WITHHELD, name_key=None)
+        sides[(p["source_id"], p["case_uid"])].append(p)
+    for r in keep:
+        r["parties"] = sides[(r["source_id"], r["case_uid"])]
+    return keep, dict(counts)
 
 
 def find(con: duckdb.DuckDBPyConnection, q: str, how: str = "auto", county: str | None = None,
@@ -637,6 +764,7 @@ def person(con: duckdb.DuckDBPyConnection, key: str,
     uids = owned_by(con, [f"{r['source_id']}:{r['party_id']}" for r in recs])
     where = {(str(r["source_id"]), str(r["party_id"])): r["fips"] for r in recs}
     papers, counts = papers_of(con, where, hidden)
+    court, court_counts = judged(con, where, hidden)
     places = search.addresses_by_id(con, {r["address_id"] for r in recs})
     # a line with no number (a town, general delivery) is no address two people share
     shared = {i for i, a in places.items() if re.search(r"\d", street_of(a))}
@@ -647,8 +775,9 @@ def person(con: duckdb.DuckDBPyConnection, key: str,
         "counties": sorted({r["fips"] for r in recs if r["fips"]}),
         "flag": next((r["name_flag"] for r in recs if r["name_flag"]), None),
         "properties": lots(con, uids, hidden), "papers": papers, "counts": counts,
+        "court": court, "court_counts": court_counts,
         "addresses": sorted({mail_of(a, hidden) for a in places.values()} - {""}),
-        "linked": linked(con, key, papers, uids, shared, hidden),
+        "linked": linked(con, key, [*papers, *court], uids, shared, hidden),
     }  # fmt: skip
 
 
@@ -656,9 +785,9 @@ def linked(
     con: duckdb.DuckDBPyConnection, key: str, papers: list[dict[str, Any]], uids: list[str],
     places: set[str], hidden: Hidden,
 ) -> dict[str, dict[str, Any]]:  # fmt: skip
-    """Names tied to this one: owning a property with it, on the same paper (lenders, creditors
-    and trustees left out: they are on everybody's), and at the same mailing address. `total`
-    counts them all, `rows` the first MAX_LINKED."""
+    """Names tied to this one: owning a property with it, on the same paper or court case (lenders,
+    creditors and trustees left out: they are on everybody's), and at the same mailing address.
+    `total` counts them all, `rows` the first MAX_LINKED."""
     found: dict[str, list[dict[str, Any]]] = {"owner": [], "paper": [], "address": []}
     with_it: dict[str, dict[str, Any]] = {}
     for o in owners_of(con, uids) if uids else []:
@@ -673,7 +802,7 @@ def linked(
                        and p["role"] not in search.HUB_ROLES}:  # fmt: skip
             r = on.setdefault(k, {"name_key": k, "raw_name": raw, "papers": set()})
             r["raw_name"] = min(r["raw_name"], raw)
-            r["papers"].add((d["source_id"], d["instrument_uid"]))
+            r["papers"].add((d["source_id"], d.get("instrument_uid") or d["case_uid"]))
     found["paper"] = [{**r, "n": len(r["papers"])} for r in on.values()]
     if places:
         found["address"] = _rows(con, f"""
@@ -729,11 +858,12 @@ def parcel(con: duckdb.DuckDBPyConnection, uid: str) -> dict[str, Any] | None:
 def same_name_debts(
     con: duckdb.DuckDBPyConnection, owners: list[dict[str, Any]], skip: set[tuple[str, str]]
 ) -> dict[str, Any]:
-    """Debts and loans recorded under an owner's exact name words and not already on the parcel,
-    each with its identity grade: the best of any party of those words against any owner of them,
-    for a father and a son can own, or owe, together. The best grades first, then the newest.
-    `sided` is false where the paper does not print whether the name owes. `skipped`: owners whose
-    flagged or one-word name is not looked up; `ungraded`: older papers past MAX_GRADED."""
+    """Debts, loans and court judgments under an owner's exact name words and not already on the
+    parcel, each with its identity grade: the best of any party of those words against any owner
+    of them, for a father and a son can own, or owe, together. The best grades first, then the
+    newest. `sided` is false where the paper does not print whether the name owes. `skipped`:
+    owners whose flagged or one-word name is not looked up; `ungraded`: older papers past
+    MAX_GRADED."""
     use: dict[str, list[dict[str, Any]]] = defaultdict(list)
     skipped = {}
     for o in owners:
@@ -768,7 +898,12 @@ def same_name_debts(
             d = debts.setdefault(k, {**h, "sided": False, "who": set()})
             d["sided"] |= owes
             d["who"].add((f"{h['source_id']}:{h['party_id']}", h["name_key"]))
-    rows = list(debts.values())[:MAX_GRADED]
+    for h in _judged_names(con, list(use)):
+        ref = (f"{h['source_id']}:{h['party_id']}", h["name_key"])
+        k = (h["source_id"], h["instrument_uid"])
+        debts.setdefault(k, {**h, "sided": True, "who": set()})["who"].add(ref)
+    found = sorted(debts.values(), key=lambda d: str(d["recorded_on"] or ""), reverse=True)
+    rows = found[:MAX_GRADED]
     refs = {ref for h in rows for ref, _k in h["who"]}
     names = search.pair_names(con, refs | {o["ref"] for v in use.values() for o in v})
     paid = search.released_docs(con, {h["instrument_uid"] for h in rows})
@@ -783,10 +918,31 @@ def same_name_debts(
                 graded.append((seen[(ref, o["ref"])], o))
         g, o = min(graded, key=lambda x: order.index(x[0]["grade"]))
         h.update(grade=g["grade"], why=g["rule"], owner=o["raw_name"], name_key=o["name_key"],
-                 released=is_paid(h, paid))  # fmt: skip
+                 released=h.get("ended") == "satisfied" or is_paid(h, paid))  # fmt: skip
     rows.sort(key=lambda h: order.index(h["grade"]))
     return {**out, "rows": rows[:MAX_SHOWN], "total": len(debts), "payoffs": len(payoffs),
             "ungraded": len(debts) - len(rows)}  # fmt: skip
+
+
+def _judged_names(con: duckdb.DuckDBPyConnection, keys: list[str]) -> list[dict[str, Any]]:
+    """Court judgments owed by a name of exactly these words, one row per party record, shaped
+    like a paper: its uid is the judgment's."""
+    return _rows(con, f"""
+        WITH who AS (SELECT source_id, party_id, name_key, left(jurisdiction, 5) AS fips
+                     FROM names WHERE list_contains(?, name_key) {open_names()}),
+        held AS (SELECT w.name_key, w.fips, source_id, party_id, [party_id] AS ids, case_uid,
+                        list(DISTINCT cp.role) AS roles, j.judgment_uid, j.entered_on, j.principal
+                 FROM case_parties cp JOIN who w USING (source_id, party_id)
+                 JOIN judgment_ids j USING (source_id, case_uid)
+                 WHERE {OPEN_CASE} GROUP BY ALL),
+        {_OBLIGED}, {_ENDED}
+        SELECT name_key, source_id, party_id, judgment_uid AS instrument_uid, case_uid,
+               'COURT_JUDGMENT' AS doc_type, 'Court judgment' AS doc_type_raw,
+               entered_on AS recorded_on, principal AS amount, fips, ended
+        FROM held LEFT JOIN obliged USING (source_id, judgment_uid)
+        LEFT JOIN ended USING (source_id, judgment_uid)
+        WHERE {_JUDGED} ORDER BY entered_on DESC NULLS LAST, judgment_uid, party_id""",  # noqa: S608
+                 [keys])  # fmt: skip
 
 
 PAYOFFS = ("RELEASE", "PARTIAL_RELEASE", "SATISFACTION")
@@ -811,14 +967,17 @@ def read_dates(con: duckdb.DuckDBPyConnection, source: Any) -> dict[str, dict[st
 
 def coverage(con: duckdb.DuckDBPyConnection, read: dict[str, dict[str, str]]) -> dict[str, Any]:
     """Per county of the states in the index: properties, recorded papers (how many print a parcel
-    number, how many print neither that nor a name, first and last date) and tax lists; what the
-    index holds none of; and each source's age. A county with nothing is listed as not held."""
+    number, how many print neither that nor a name, first and last date), sales an assessor or the
+    state lists, tax and code lists, and court judgments; what the index holds none of; and each
+    source's age. A county with nothing is listed as not held."""
     held = con.execute("SELECT DISTINCT state FROM sources WHERE state IS NOT NULL ORDER BY 1")
     states = [str(r[0]) for r in held.fetchall()]
-    zero = ("properties", "addressed", "papers", "on_parcel", "lost", "lists")
+    ready(con)
+    zero = ("properties", "addressed", "papers", "on_parcel", "lost", "lists", "sales", "judgments")
     table: dict[str, dict[str, Any]] = {
         c.fips5: dict.fromkeys(zero, 0) | {"fips": c.fips5, "county": c.name, "state": c.state,
-                                           "first": None, "last": None, "sources": set()}
+                                           "first": None, "last": None, "judged_first": None,
+                                           "judged_last": None, "sources": set()}
         for c in counties() if c.state in states}  # fmt: skip
     for f, n, at, sids in con.execute("""
         SELECT left(parcel_uid, 5), count(DISTINCT parcel_uid),
@@ -835,7 +994,7 @@ def coverage(con: duckdb.DuckDBPyConnection, read: dict[str, dict[str, str]]) ->
             table[f]["sources"].add(sid)
     # A paper's county is its parties'; one that prints no name has its parcel's, or that of its
     # source when the source is of one county.
-    for f, sid, n, tied, lost, lo, hi, book in con.execute(f"""
+    for f, sid, n, tied, lost, sold, lo, hi, book in con.execute(f"""
         WITH place AS (SELECT source_id, instrument_uid, min(left(jurisdiction, 5)) AS fips
                        FROM instrument_parties JOIN names USING (source_id, party_id)
                        GROUP BY 1, 2),
@@ -845,10 +1004,11 @@ def coverage(con: duckdb.DuckDBPyConnection, read: dict[str, dict[str, str]]) ->
                       FROM instrument_parcels GROUP BY 1, 2)
         SELECT coalesce(p.fips, t.fips, h.fips), i.source_id, count(*), count(t.instrument_uid),
                count(*) FILTER (p.fips IS NULL AND t.instrument_uid IS NULL),
-               min(i.recorded_on), max(i.recorded_on),
-               contains(i.source_id, 'recorder') AS book
-        FROM (SELECT source_id, instrument_uid, max(recorded_on) AS recorded_on FROM instruments
-              WHERE contains(source_id, 'recorder') OR doc_type NOT IN {PAYOFFS}
+               count(*) FILTER (sale), min(i.recorded_on), max(i.recorded_on),
+               i.source_id IN (SELECT source_id FROM _books) AS book
+        FROM (SELECT source_id, instrument_uid, max(recorded_on) AS recorded_on,
+                     bool_or(doc_type IN ('DEED', 'LAND_CONTRACT')) AS sale FROM instruments
+              WHERE source_id IN (SELECT source_id FROM _books) OR doc_type NOT IN {PAYOFFS}
               GROUP BY 1, 2) i LEFT JOIN place p USING (source_id, instrument_uid)
         LEFT JOIN home h ON h.source_id = i.source_id
         LEFT JOIN tied t ON t.source_id = i.source_id AND t.instrument_uid = i.instrument_uid
@@ -864,7 +1024,18 @@ def coverage(con: duckdb.DuckDBPyConnection, read: dict[str, dict[str, str]]) ->
             c["first"] = min(filter(None, (c["first"], lo)), default=None)
             c["last"] = max(filter(None, (c["last"], hi)), default=None)
         else:
-            c["lists"] += int(n)
+            c["sales"] += int(sold)
+            c["lists"] += int(n) - int(sold)
+    for f, n, lo, hi, sids in con.execute(f"""
+        WITH place AS (SELECT source_id, case_uid, min(left(jurisdiction, 5)) AS fips
+                       FROM case_parties JOIN names USING (source_id, party_id) GROUP BY 1, 2)
+        SELECT fips, count(DISTINCT (j.source_id, j.judgment_uid)), min(j.entered_on),
+               max(j.entered_on), list(DISTINCT j.source_id)
+        FROM judgment_ids j JOIN place USING (source_id, case_uid)
+        WHERE true {not_restricted("j.source_id")} GROUP BY 1""").fetchall():  # noqa: S608  # fmt: skip
+        if f in table:
+            table[f].update(judgments=int(n), judged_first=lo, judged_last=hi)
+            table[f]["sources"] |= set(sids)
     empty = [label for label, t in (("court cases", "cases"), ("business registrations",
              "businesses"), ("bankruptcies", "bankruptcies"))
              if not con.execute(f"SELECT 1 FROM {t} LIMIT 1").fetchone()]  # noqa: S608  # fmt: skip

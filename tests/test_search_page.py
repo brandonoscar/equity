@@ -24,6 +24,7 @@ SAME = f"54105-{LOT2[6:]}"  # another county's lot under the same number
 OFF = "54107-09990003000400000009"  # a tax list prints it, the roll does not
 T = "TESTOWNER"
 ROLL, BOOK, TAX = "wv.statewide.parcels", "wv.testwood.recorder_index", "wv.testwood.delinquent"
+COURT = "wv.testwood.judgment_dockets"
 
 
 def _at(aid: str, line: str) -> dict[str, Any]:
@@ -38,6 +39,21 @@ def _who(pid: str, name: str, fips: str = "54107", aid: str | None = None) -> di
 
 def _doc(n: int, kind: str, on: str, **more: Any) -> dict[str, Any]:
     return {"instrument_uid": f"{BOOK}:{n}", "doc_type": kind, "recorded_on": on, **more}
+
+
+def _case(n: int, nature: str = "civil collection", **more: Any) -> dict[str, Any]:
+    return {"case_uid": f"c{n}", "court_id": "wv.testwood", "case_number_raw": f"54-CC-{n}",
+            "case_type": "CC", "nature_of_suit": nature, "filed_on": "2024-01-02",
+            **more}  # fmt: skip
+
+
+def _party(n: int, pid: str, role: str = "debtor") -> dict[str, Any]:
+    return {"case_uid": f"c{n}", "party_id": pid, "role": role}
+
+
+def _won(n: int, uid: str, on: str, principal: float | None = None, **more: Any) -> dict[str, Any]:
+    return {"case_uid": f"c{n}", "judgment_uid": uid, "entered_on": on, "principal": principal,
+            "judgment_type": "money", **more}  # fmt: skip
 
 
 SOURCES: dict[str, dict[str, list[dict[str, Any]]]] = {
@@ -139,6 +155,26 @@ SOURCES: dict[str, dict[str, list[dict[str, Any]]]] = {
                                       "status_raw": "Redeemed", "times_listed": 2,
                                       "observed_on": "2026-12-01"}],
     },
+    COURT: {
+        # c1: two judgments, one satisfied. c2: two debtors, and the court says which one owes.
+        # c3: no judgment. c4: a child-support case. c5: a vacated judgment. c6: a judgment won.
+        "party": [_who("k1", "LARCH MO", "54105", "k1"), _who("k2", "MAPLE SUE"),
+                  _who("k3", "BIG BANK"), _who("k4", "PINE ROB"), _who("k5", "CEDAR AL")],
+        "address": [_at("k1", "5 ELDER TEST ST")],
+        "court_case": [_case(1, status="Decided"), _case(2), _case(3, "small claims"),
+                       _case(4, "child support"), _case(5), _case(6)],
+        "case_party": [_party(1, "k1"), _party(1, "k3", "creditor"), _party(2, "k1"),
+                       _party(2, "k2"), _party(3, "k1", "defendant"), _party(4, "k4"),
+                       _party(5, "k5"), _party(6, "k1", "plaintiff"), _party(6, "k5")],
+        "judgment": [_won(1, "j1", "2024-02-03", 1500.25, costs=90), _won(1, "j2", "2025-02-03"),
+                     _won(2, "j3", "2024-03-04", 700), _won(4, "j4", "2024-04-05", 999),
+                     _won(5, "j5", "2024-05-06", 800), _won(6, "j6", "2023-06-07", 60)],
+        "judgment_event": [
+            {"judgment_uid": "j1", "event": "docketed", "event_date": "2024-02-04"},
+            {"judgment_uid": "j1", "event": "satisfied", "event_date": "2025-09-09"},
+            {"judgment_uid": "j5", "event": "vacated", "event_date": "2024-08-08"}],
+        "judgment_obligor": [{"judgment_uid": "j3", "party_id": "k2", "role": "debtor"}],
+    },
 }  # fmt: skip
 
 
@@ -193,6 +229,23 @@ def test_a_parcel_is_found_however_its_number_is_written(
     con: duckdb.DuckDBPyConnection, q: str
 ) -> None:
     assert _lots(sp.find(con, q)["parcels"]) == [LOT]
+
+
+@pytest.mark.parametrize("q", [
+    "49-07-15-1a8-002.000-101", "4907151A8002000101", "49 07 15 1A8 002.000 101",
+    "18097-49-07-15-1a8-002.000-101", "180974907151A8002000101",
+])  # fmt: skip
+def test_a_state_that_prints_dashes_in_every_number(q: str) -> None:
+    con = duckdb.connect()
+    con.execute("""CREATE TABLE parcels AS FROM (VALUES
+        ('18097-49-07-15-1a8-002.000-101', '49-07-15-1a8-002.000-101'),
+        ('18097-49-07-15-1a8-002.000-102', NULL),
+        ('18097-49-07-15-1a8-002.000-10.1', '7')) t(parcel_uid, parid_raw)""")
+    con.execute("CREATE TABLE instrument_parcels AS SELECT parcel_uid FROM parcels WHERE false")
+    con.execute("CREATE TABLE tax_delinquencies AS SELECT parcel_uid FROM parcels WHERE false")
+    assert sp.parcels_like(con, q) == [
+        "18097-49-07-15-1a8-002.000-10.1", "18097-49-07-15-1a8-002.000-101"]  # fmt: skip
+    assert sp.parcels_like(con, q[:-1]) == []
 
 
 def test_a_number_used_in_many_counties_gives_them_all_or_the_one_asked(
@@ -508,10 +561,10 @@ def test_coverage_says_what_is_held_and_what_is_not(con: duckdb.DuckDBPyConnecti
     assert (wood["addressed"], other["addressed"]) == (2, 0)
     assert (str(wood["first"]), str(wood["last"])) == ("2019-02-03", "2024-07-09")
     assert (wood["oldest_read"], wood["newest_read"]) == ("2026-11-25", "2026-11-27")
-    assert wood["sources"] == sorted([ROLL, BOOK, TAX])
+    assert wood["sources"] == sorted([ROLL, BOOK, TAX, COURT])
     assert (other["properties"], other["papers"]) == (4, 0)
     assert (bare["properties"], bare["papers"], bare["oldest_read"]) == (0, 0, None)
-    assert c["missing"] == ["court cases", "business registrations", "bankruptcies"]
+    assert c["missing"] == ["business registrations", "bankruptcies"]
 
 
 def test_a_paper_is_called_what_its_county_calls_it() -> None:
@@ -564,6 +617,78 @@ def test_pages_say_what_the_data_can_bear(site: web.Site) -> None:
     assert "Names recorded at this address" in _ok(site, "/search?q=PO+Box+77")
     assert site.answer("/nope")[0] == site.answer("/name?key=NOBODY")[0] == 404
     assert site.answer("/parcel?id=54107-none")[0] == 404
+
+
+def test_a_court_judgment_is_under_the_name_that_owes_it(
+    con: duckdb.DuckDBPyConnection, site: web.Site
+) -> None:
+    p = sp.person(con, f"LARCH MO {T}")
+    assert p is not None
+    got = {(d["group"], d["judgment_uid"], d["ended"]) for d in p["court"]}
+    assert got == {("against", "j1", "satisfied"), ("against", "j2", None), ("case", "j3", None),
+                   ("case", None, None), ("won", "j6", None)}  # fmt: skip
+    assert p["court_counts"] == {"against": 2, "case": 2, "won": 1}
+    # the court prints who owes j3, and it is the other debtor of the case
+    sue = sp.person(con, f"MAPLE SUE {T}")
+    assert sue is not None and [d["group"] for d in sue["court"]] == ["against"]
+    # both debtors of a case are linked; the bank that sued is not
+    assert {x["raw_name"] for x in p["linked"]["paper"]["rows"]} == {
+        f"{T} MAPLE SUE", f"{T} CEDAR AL"}  # fmt: skip
+    t = sp.tally(con, [f"LARCH MO {T}", f"MAPLE SUE {T}"])
+    assert [(x["judged"], x["ended"]) for x in t.values()] == [(2, 1), (1, 0)]
+    html = _ok(site, f"/name?key=LARCH+MO+{T}")
+    for said in ("Court judgments against this name (2)", "satisfied, 2025-09-09", "$1,500.25",
+                 "plus $90 costs", "54-CC-1", "Decided", "none printed", "names another party",
+                 "no judgment held",
+                 "Court judgments this name won (1)", "One with no mark may be paid"):  # fmt: skip
+        assert said in html
+    found = _ok(site, "/search?q=larch+mo")
+    assert "Court judgments against" in found and "1 satisfied or vacated" in found
+
+
+def test_a_judgment_under_an_owners_name_shows_on_the_property(
+    con: duckdb.DuckDBPyConnection, site: web.Site
+) -> None:
+    lot = sp.parcel(con, FAR)
+    assert lot is not None
+    got = {d["instrument_uid"]: d for d in lot["same_name"]["rows"] if d["source_id"] == COURT}
+    assert set(got) == {"j5", "j6"} and all(d["sided"] and d["grade"] == "C" for d in got.values())
+    html = _ok(site, f"/parcel?id={FAR}")
+    assert "Court judgment" in html and "<span class=tag>vacated</span>" in html
+
+
+def test_a_support_case_finds_nobody(con: duckdb.DuckDBPyConnection, site: web.Site) -> None:
+    assert sp.person(con, f"PINE ROB {T}") is None
+    assert "Nothing found" in _ok(site, "/search?q=pine+rob")
+
+
+def test_two_rolls_of_one_parcel_are_not_pieced_together() -> None:
+    con = duckdb.connect()
+    con.execute("""CREATE TABLE parcels AS FROM (VALUES ('in.state.parcels', '18057-1', 'a1'),
+        ('in.county.parcels', '18057-1', 'a2'), ('in.county.parcels', '18057-2', NULL))
+        t(source_id, parcel_uid, situs_address_id)""")
+    con.execute("""CREATE TABLE addresses AS FROM (VALUES ('a1', '5 ALPHA TEST ST', NULL, NULL),
+        ('a2', '7 BETA TEST ST', 'TESTVILLE', '46000')) t(address_id, line1, city, zip5)""")
+    con.execute("""CREATE TABLE parcel_values AS FROM (VALUES
+        ('in.state.parcels', '18057-1', 2025, 100.0, 100.0),
+        ('in.county.parcels', '18057-1', 2026, NULL, NULL),
+        ('in.county.parcels', '18057-2', 2025, 90.0, 80.0),
+        ('in.county.parcels', '18057-2', 2026, NULL, 85.0))
+        t(source_id, parcel_uid, tax_year, appraised_total, assessed_value)""")
+    con.execute("CREATE TABLE owners (source_id TEXT, party_id TEXT, parcel_uid TEXT, "
+                "observed_on DATE)")  # fmt: skip
+    con.execute("CREATE TABLE names (source_id TEXT, party_id TEXT, raw_name TEXT, "
+                "name_key TEXT, name_flag TEXT, address_id TEXT)")  # fmt: skip
+    one, two = sp.brief(con, ["18057-1", "18057-2"], sp.Hidden())
+    assert (one["line1"], one["city"], one["zip5"]) == ("7 BETA TEST ST", "TESTVILLE", "46000")
+    assert web.value_of(one) == "$100 appraised, 2025"  # the 2026 roll prints no value
+    assert web.value_of(two) == "$85 assessed, 2026" and two["line1"] is None
+
+
+def test_courts_held_are_counted_by_county(con: duckdb.DuckDBPyConnection, site: web.Site) -> None:
+    held = {c["fips"]: c["judgments"] for c in sp.coverage(con, {})["counties"] if c["judgments"]}
+    assert sum(held.values()) == 6 and set(held) == {"54105", "54107"}
+    assert "Court judgments are held for 2 of 55 counties: " in _ok(site, "/")
 
 
 def test_a_record_is_text_never_markup(site: web.Site) -> None:
