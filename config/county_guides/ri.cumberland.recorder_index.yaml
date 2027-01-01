@@ -1,0 +1,102 @@
+# How the Town of Cumberland, RI prints the land on a recorded document. Format: docs/county_guides.md.
+# The index has the town's own number, plat-lot-unit: 053-1036-000. The loader already stored it, spelled as the
+# state's parcel list spells it (CU053-1036-000), so nothing has to be repaired. The text is the street address and
+# nothing else; on a few discharges the number stands where the street should be.
+version: 1
+source_id: ri.cumberland.recorder_index
+roll:
+  source_id: ri.statewide.parcels    # numbers only: no owner, no street
+  county: "44007"
+ties:
+  - id: stored_number
+    kind: stored
+    why: >-
+      the town's own number. On the tuning half the number typed on other documents of the same street is the
+      same on 365 of 368 releases, 372 of 373 mortgages and 287 of 290 deeds: it tests the typing of the number,
+      does not test the list
+  - id: printed_number
+    kind: number
+    why: 4 of 758 releases have the number in place of the street and no stored number
+    document:
+      pattern: '^(?P<n>\d{3}-\d{4}-\d{3})$'
+      key: 'CU{n}'
+citations: []
+checks: []
+# Counts below: 2,096 documents of 120 days (even files): 61 days spread over ten years and 59 more of 2026.
+not_possible:
+  - what: condominium units
+    why: "the list has one parcel for the whole condominium (number ending in 000). 71 documents have a unit's own number, which is not on the list, and 101 a unit's street address and no number; neither is put on the whole condominium"
+  - what: documents with a street and no number
+    why: >-
+      25 documents. A street can only be learned from other documents, and the units of a condominium share one: a
+      rule by street was tried, tied 7 of 1,253 held-out documents by itself, and in a second check by hand put all 7
+      condominium and split-off documents that print a number on another parcel than that number
+  - what: lots newer than the list or gone from it
+    why: "16 documents have a whole lot's number that the list does not have"
+  - what: the mortgage a discharge pays off
+    why: "the text names no earlier paper. The town's own pages link it, but the loader stores that link only for releases of executions and federal tax liens: 8 of 758 releases"
+  - what: whether a number is on the right owner's land
+    why: neither the state's list nor the index has another fact of the parcel to compare
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 91574967
+  half: held
+  files: 59
+  documents: 1253
+  first_day: 2016-12-12
+  last_day: 2026-10-29
+  files_checked: 124
+  owners_as_of: null
+  ties:
+    stored_number:
+      RELEASE:
+        documents: 489
+        printed: 444
+        one_parcel: 430
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MORTGAGE:
+        documents: 359
+        printed: 328
+        one_parcel: 318
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      DEED:
+        documents: 259
+        printed: 228
+        one_parcel: 220
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 42
+        printed: 39
+        one_parcel: 39
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+    printed_number:
+      MORTGAGE:
+        documents: 359
+        printed: 2
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+  alone: {}
+  several: {}
+  first_rule:
+    RELEASE: {documents: 489, tied: 430, stored_number: 430}
+    MORTGAGE: {documents: 359, tied: 320, printed_number: 2, stored_number: 318}
+    DEED: {documents: 259, tied: 220, stored_number: 220}
+    ASSIGNMENT: {documents: 42, tied: 39, stored_number: 39}
+  citations: {}

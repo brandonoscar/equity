@@ -98,7 +98,7 @@ codes:
   "ORDER OF SALE": {name: "ORDER OF SALE", doc_type: OTHER, grantors: other, grantees: other}
   "ORDER": {name: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "ORDINANCE": {name: "ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
-  "PART RECONVEY": {name: "PART RECONVEY", doc_type: OTHER, grantors: other, grantees: other}
+  "PART RECONVEY": {name: "PART RECONVEY", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "PARTIAL RELEASE": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "PARTIAL SATISFACTION OF MORTGAGE": {name: "PARTIAL SATISFACTION OF MORTGAGE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
   "PARTNERSHIP": {name: "PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
@@ -115,7 +115,7 @@ codes:
   "QUIT CLAIM DEED": {name: "QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "R COMM PROP AGR": {name: "R COMM PROP AGR", doc_type: OTHER, grantors: other, grantees: other}
   "REAL ESTATE CON": {name: "REAL ESTATE CON", doc_type: OTHER, grantors: other, grantees: other}
-  "RECONVEYANCE": {name: "RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "RECONVEYANCE": {name: "RECONVEYANCE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "REL/LIS PENDENS": {name: "REL/LIS PENDENS", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE EASEMENT": {name: "RELEASE EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}

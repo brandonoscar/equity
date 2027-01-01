@@ -1,0 +1,676 @@
+# How New Castle County, DE prints the land on a recorded document. Format: docs/county_guides.md.
+# One line per piece of land, the pieces parted by " | ". A deed prints the county's parcel number
+# (PrpId); a mortgage prints everything but the number; a satisfaction and most assignments print
+# the street alone:
+#   Sub:<PLAT> Lt:114 Bl:D Hndr:PENCADER PrpId:<10 digits> CabSld:63 AdrNum:<no.> AdrStr:<STREET>
+#   Sub:<PLAT> Lt:41 Hndr:PENCADER CabSld:<film number of the plat> AdrNum:<no.> AdrStr:<STREET>
+#   AdrNum:<no.> AdrStr:<STREET>
+# Until autumn 2018 the street is one field, Addr:<no.> <STREET>, and the hundred may be "Ward:".
+# A hundred is a district of the county. The first two digits of the parcel number are the hundred,
+# or the town: 11 Pencader, 23 Middletown, 26 Wilmington.
+# Counts here and under not_possible: even files, 16,597 documents of 62 days spread over ten years,
+# unless the line says otherwise.
+version: 1
+source_id: de.newcastle.recorder_index
+roll:
+  source_id: de.newcastle.parcels
+  county: "10003"
+  owners_as_of: 2026-11-19
+  owners_as_of_how: the last day the list has the buyer of the county's own deeds (--show list-day)
+sides:
+  TRANSFER_ON_DEATH_DEED: [grantor]
+tables:
+  # Counted on papers that print both the hundred and the number (all even files read): 8,707 of
+  # 8,756 agree.
+  hundred: {
+    BRANDYWINE: "06", CHRISTIANA: "07", MILL CREEK: "08", WHITE CLAY CREEK: "09",
+    NEW CASTLE: "10", PENCADER: "11", RED LION: "12", ST GEORGES: "13", APPOQUINIMINK: "14",
+    BLACKBIRD: "15"}
+ties:
+  - id: printed_number
+    kind: stored
+    methods: [index_parcel_id]
+    why: >-
+      the county's own parcel number (PrpId), already read by the loader. The assessor's sales list
+      names the same parcel for 4,108 of 4,113 deeds
+  - id: street_in_hundred
+    kind: number
+    fact: street
+    why: >-
+      hundred and street address against the list's street address; no town and no postcode is
+      printed. The list spells numbered streets out (TWENTY FIRST), the recorder does not (21ST).
+      A piece of land with a unit is left out: the list has the ground of a condominium, not its
+      units
+    document:
+      split: '\|'
+      carry:
+        hundred: '\b(?:HNDRD?|WARD): ?(.*?)(?=\s*(?:$|\b[A-Z]+:))'
+      skip: '\bUN:'
+      pattern: &street_field '(?P<street>\b(?:ADRNUM|ADDR): ?\d.*?)(?=\s*(?:$|\b(?:MISC|SEC|CTY|ZIP|SUB|LT|BL|UN|HNDRD?|WARD|PRPID|CABSLD):))'
+      steps:
+        hundred: [{table: hundred}]
+        street: &printed
+          - {replace: {pattern: '^ADRNUM: ?(.*?) ?ADRSTR: ?', with: '\1 '}}
+          - {replace: {pattern: '^ADDR: ?', with: ''}}
+          - street
+          - {replace: {pattern: '\bTWENTY (?=\d\b)', with: '2'}}
+          - {replace: {pattern: '\bTHIRTY (?=\d\b)', with: '3'}}
+          - {replace: {pattern: '\bFORTY (?=\d\b)', with: '4'}}
+          - {replace: {pattern: ' TRN$', with: ' TURN'}}
+          - {keep: '[1-9]\d*[A-Z]? .+'}
+      key: '{hundred}|{street}'
+    roll:
+      fields:
+        hundred: {from: parid_raw, pattern: '^(\d\d)'}
+        street:
+          from: situs_line1
+          steps: &listed
+            - street
+            - {replace: {pattern: '\bTWENTY (?=\d\b)', with: '2'}}
+            - {replace: {pattern: '\bTHIRTY (?=\d\b)', with: '3'}}
+            - {replace: {pattern: '\bFORTY (?=\d\b)', with: '4'}}
+            - {replace: {pattern: '\bTHIRTEENTH\b', with: '13'}}
+            - {replace: {pattern: '\bFOURTEENTH\b', with: '14'}}
+            - {replace: {pattern: '\bFIFTEENTH\b', with: '15'}}
+            - {replace: {pattern: '\bSIXTEENTH\b', with: '16'}}
+            - {replace: {pattern: '\bSEVENTEENTH\b', with: '17'}}
+            - {replace: {pattern: '\bEIGHTEENTH\b', with: '18'}}
+            - {replace: {pattern: '\bNINETEENTH\b', with: '19'}}
+            - {replace: {pattern: '\bTWENTIETH\b', with: '20'}}
+            - {replace: {pattern: '\bTHIRTIETH\b', with: '30'}}
+            - {replace: {pattern: '\bFORTIETH\b', with: '40'}}
+            - {keep: '[1-9]\d*[A-Z]? .+'}
+      key: '{hundred}|{street}'
+  - id: street_alone
+    kind: number
+    fact: street
+    why: >-
+      no hundred is printed: the street address must fit one parcel of the whole county, as 98 in
+      100 addresses of the list do
+    document:
+      split: '\|'
+      skip: '\b(?:UN|HNDRD?|WARD):'
+      pattern: *street_field
+      steps:
+        street: *printed
+      key: '{street}'
+    roll:
+      fields:
+        street: {from: situs_line1, steps: *listed}
+      key: '{street}'
+  - id: street_loose
+    kind: number
+    fact: street
+    why: >-
+      the same address without N, S, E or W before or after the name and without the spaces inside
+      it, where one side leaves them out; it must fit one parcel of the county. On 94 deeds that
+      only this spelling ties, the number printed on the deed agrees 94 times (all even files read)
+    document:
+      split: '\|'
+      skip: '\bUN:'
+      pattern: *street_field
+      steps:
+        street:
+          - {replace: {pattern: '^ADRNUM: ?(.*?) ?ADRSTR: ?', with: '\1 '}}
+          - {replace: {pattern: '^ADDR: ?', with: ''}}
+          - street
+          - {replace: {pattern: '\bTWENTY (?=\d\b)', with: '2'}}
+          - {replace: {pattern: '\bTHIRTY (?=\d\b)', with: '3'}}
+          - {replace: {pattern: '\bFORTY (?=\d\b)', with: '4'}}
+          - {replace: {pattern: ' TRN$', with: ' TURN'}}
+          - {keep: '[1-9]\d*[A-Z]? .+'}
+          - {replace: {pattern: '^(\d+[A-Z]?) [NSEW] (?=\S+ \S)', with: '\1 '}}
+          - {replace: {pattern: ' [NSEW]$', with: ''}}
+          - {replace: {pattern: '^(\d+[A-Z]?) ', with: '\1|'}}
+          - {replace: {pattern: ' ', with: ''}}
+      key: '{street}'
+    roll:
+      fields:
+        street:
+          from: situs_line1
+          steps:
+            - street
+            - {replace: {pattern: '\bTWENTY (?=\d\b)', with: '2'}}
+            - {replace: {pattern: '\bTHIRTY (?=\d\b)', with: '3'}}
+            - {replace: {pattern: '\bFORTY (?=\d\b)', with: '4'}}
+            - {replace: {pattern: '\bTHIRTEENTH\b', with: '13'}}
+            - {replace: {pattern: '\bFOURTEENTH\b', with: '14'}}
+            - {replace: {pattern: '\bFIFTEENTH\b', with: '15'}}
+            - {replace: {pattern: '\bSIXTEENTH\b', with: '16'}}
+            - {replace: {pattern: '\bSEVENTEENTH\b', with: '17'}}
+            - {replace: {pattern: '\bEIGHTEENTH\b', with: '18'}}
+            - {replace: {pattern: '\bNINETEENTH\b', with: '19'}}
+            - {replace: {pattern: '\bTWENTIETH\b', with: '20'}}
+            - {replace: {pattern: '\bTHIRTIETH\b', with: '30'}}
+            - {replace: {pattern: '\bFORTIETH\b', with: '40'}}
+            - {keep: '[1-9]\d*[A-Z]? .+'}
+            - {replace: {pattern: '^(\d+[A-Z]?) [NSEW] (?=\S+ \S)', with: '\1 '}}
+            - {replace: {pattern: ' [NSEW]$', with: ''}}
+            - {replace: {pattern: '^(\d+[A-Z]?) ', with: '\1|'}}
+            - {replace: {pattern: ' ', with: ''}}
+      key: '{street}'
+  - id: same_lot
+    kind: same_lot
+    why: >-
+      plat, block and lot, learned from the documents above. The plat is its film number or plat
+      book page (CabSld): plats of one name repeat the lot numbers in each phase, the film number
+      does not
+    document:
+      split: '\|'
+      skip: '\bUN:|\bP/O\b|\bPRPID: ?\d{10}C'  # a unit's own number: the list has the building only
+      pattern: '\bLT: ?(?P<lot>[A-Z0-9-]+)(?: BL: ?(?P<block>[A-Z0-9 -]+?))?(?= [A-Z]+:).*?\bCABSLD: ?(?P<plat>.*?)(?=\s*(?:$|\b(?:MISC|SEC|CTY|ZIP|ADRNUM|ADRSTR|ADDR|PRPID):))'
+      steps:
+        plat: [keep_alnum]
+      key: '{plat}|{block?}|{lot}'
+  - id: cited_loan
+    kind: cited
+    why: a satisfaction or an assignment is on the parcel of the mortgage it names
+    doc_types: [RELEASE, ASSIGNMENT]
+citations:
+  - {id: stored, stored: true}
+checks: []
+not_possible:
+  - what: a condominium unit
+    why: >-
+      the owner list has one parcel for the ground of a condominium and none for its units. 224 of
+      3,541 deeds print a unit's number (the ground's ten digits, C and four more characters) and
+      140 of 4,698 mortgages a unit. A satisfaction prints no unit, so 37 of 7,723 satisfactions
+      tied by street (all even files read) sit on such a ground parcel
+  - what: a test of its own for the street printed on a satisfaction or an assignment
+    why: >-
+      they print no number, and the owner check leaves releases out. The same field, read in the
+      same way, is tested on deeds and mortgages; and where the loan a satisfaction cites was read
+      too, its parcel is the one of the street
+  - what: documents without any text
+    why: >-
+      312 of 949 assignments, 71 of 4,700 satisfactions, 251 of 256 fixture filings, and all
+      federal tax liens and their releases. An assignment still names the loan it assigns
+  - what: an address that is not on the list, or is on two parcels of it
+    why: >-
+      360 satisfactions and 233 mortgages print an address the list does not have (three in four of
+      them a street it does not have: units, new streets, other spellings), 57 and 65 one that two
+      parcels share
+  - what: the assessor's own list of sales (de.new_castle.property_sales) as a rule
+    why: >-
+      it has the recorder's document number for 79,835 deeds, but with a dash after the date, which
+      the format cannot take out. It would add 61 of 7,176 deeds (all even files read)
+  - what: book and page, sale prices and loan amounts
+    why: not stored in this index
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 1335009139
+  half: held
+  files: 58
+  documents: 15494
+  first_day: 2016-12-12
+  last_day: 2026-11-06
+  files_checked: 131
+  owners_as_of: 2026-11-19
+  ties:
+    printed_number:
+      MORTGAGE:
+        documents: 4509
+        printed: 27
+        one_parcel: 18
+        more_parcels: 8
+        no_single_fit: 0
+        checks:
+          owner: {right: 8, of: 8, unknown: 10, chance: 0.0}
+          street_in_hundred: {right: 8, of: 8, unknown: 29, chance: 0.0}
+          street_alone: {right: 3, of: 4, unknown: 33, chance: 0.0}
+          street_loose: {right: 11, of: 12, unknown: 25, chance: 0.0}
+        verdict: possible
+      RELEASE:
+        documents: 4817
+        printed: 2
+        one_parcel: 1
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          street_alone: {right: 1, of: 1, unknown: 6, chance: 0.0}
+          street_loose: {right: 1, of: 1, unknown: 6, chance: 0.0}
+        verdict: possible
+      DEED:
+        documents: 3098
+        printed: 3074
+        one_parcel: 2759
+        more_parcels: 87
+        no_single_fit: 0
+        checks:
+          owner: {right: 2526, of: 2533, unknown: 671, chance: 0.0001}
+          street_in_hundred: {right: 2775, of: 2798, unknown: 3505, chance: 0.0}
+          street_alone: {right: 1314, of: 1327, unknown: 4976, chance: 0.0}
+          street_loose: {right: 4001, of: 4037, unknown: 2266, chance: 0.0}
+        verdict: links
+      ASSIGNMENT:
+        documents: 857
+        printed: 3
+        one_parcel: 3
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 226
+        printed: 2
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      TRANSFER_ON_DEATH_DEED:
+        documents: 24
+        printed: 24
+        one_parcel: 24
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 353, of: 354, unknown: 2, chance: 0.0009}
+          street_in_hundred: {right: 291, of: 293, unknown: 114, chance: 0.0}
+          street_alone: {right: 77, of: 78, unknown: 329, chance: 0.0}
+          street_loose: {right: 364, of: 368, unknown: 39, chance: 0.0}
+        verdict: links
+      EASEMENT:
+        documents: 53
+        printed: 44
+        one_parcel: 31
+        more_parcels: 12
+        no_single_fit: 0
+        checks:
+          street_in_hundred: {right: 2, of: 2, unknown: 55, chance: 0.0}
+          street_alone: {right: 21, of: 22, unknown: 35, chance: 0.0}
+          street_loose: {right: 25, of: 27, unknown: 30, chance: 0.0}
+        verdict: possible
+      LEASE:
+        documents: 16
+        printed: 12
+        one_parcel: 8
+        more_parcels: 3
+        no_single_fit: 0
+        checks:
+          street_alone: {right: 8, of: 8, unknown: 7, chance: 0.0}
+          street_loose: {right: 8, of: 8, unknown: 7, chance: 0.0}
+        verdict: possible
+    street_in_hundred:
+      MORTGAGE:
+        documents: 4509
+        printed: 3067
+        one_parcel: 2870
+        more_parcels: 13
+        no_single_fit: 11
+        checks:
+          owner: {right: 2563, of: 2577, unknown: 185, chance: 0.0}
+          printed_number: {right: 8, of: 8, unknown: 6124, chance: 0.0}
+        verdict: links
+      RELEASE:
+        documents: 4817
+        printed: 4
+        one_parcel: 3
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      DEED:
+        documents: 3098
+        printed: 1323
+        one_parcel: 1229
+        more_parcels: 6
+        no_single_fit: 3
+        checks:
+          owner: {right: 1218, of: 1226, unknown: 229, chance: 0.0}
+          printed_number: {right: 2775, of: 2798, unknown: 134, chance: 0.0}
+        verdict: links
+      ASSIGNMENT:
+        documents: 857
+        printed: 78
+        one_parcel: 71
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 226
+        printed: 2
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      TRANSFER_ON_DEATH_DEED:
+        documents: 24
+        printed: 22
+        one_parcel: 22
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 257, of: 258, unknown: 1, chance: 0.0}
+          printed_number: {right: 291, of: 293, unknown: 5, chance: 0.0}
+        verdict: links
+      EASEMENT:
+        documents: 53
+        printed: 5
+        one_parcel: 2
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 2, of: 2, unknown: 4, chance: 0.0}
+        verdict: possible
+      LEASE:
+        documents: 16
+        printed: 1
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+    street_alone:
+      MORTGAGE:
+        documents: 4509
+        printed: 1242
+        one_parcel: 1102
+        more_parcels: 27
+        no_single_fit: 15
+        checks:
+          owner: {right: 984, of: 989, unknown: 228, chance: 0.0}
+          printed_number: {right: 3, of: 4, unknown: 2539, chance: 0.0}
+        verdict: links
+      RELEASE:
+        documents: 4817
+        printed: 4615
+        one_parcel: 4182
+        more_parcels: 26
+        no_single_fit: 66
+        checks:
+          printed_number: {right: 1, of: 1, unknown: 8077, chance: 0.0}
+        verdict: possible
+      DEED:
+        documents: 3098
+        printed: 724
+        one_parcel: 644
+        more_parcels: 13
+        no_single_fit: 14
+        checks:
+          owner: {right: 418, of: 421, unknown: 236, chance: 0.0}
+          printed_number: {right: 1314, of: 1327, unknown: 85, chance: 0.0}
+        verdict: links
+      ASSIGNMENT:
+        documents: 857
+        printed: 517
+        one_parcel: 468
+        more_parcels: 5
+        no_single_fit: 5
+        checks: {}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 226
+        printed: 100
+        one_parcel: 88
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      TRANSFER_ON_DEATH_DEED:
+        documents: 24
+        printed: 2
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 67, of: 67, unknown: 1, chance: 0.0}
+          printed_number: {right: 77, of: 78, chance: 0.0}
+        verdict: possible
+      EASEMENT:
+        documents: 53
+        printed: 23
+        one_parcel: 18
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 21, of: 22, unknown: 11, chance: 0.0}
+        verdict: possible
+      LEASE:
+        documents: 16
+        printed: 10
+        one_parcel: 9
+        more_parcels: 0
+        no_single_fit: 1
+        checks:
+          printed_number: {right: 8, of: 8, unknown: 7, chance: 0.0}
+        verdict: possible
+    street_loose:
+      MORTGAGE:
+        documents: 4509
+        printed: 4323
+        one_parcel: 3907
+        more_parcels: 39
+        no_single_fit: 202
+        checks:
+          owner: {right: 3500, of: 3520, unknown: 397, chance: 0.0}
+          printed_number: {right: 11, of: 12, unknown: 8525, chance: 0.0}
+        verdict: links
+      RELEASE:
+        documents: 4817
+        printed: 4619
+        one_parcel: 4101
+        more_parcels: 24
+        no_single_fit: 229
+        checks:
+          printed_number: {right: 1, of: 1, unknown: 7970, chance: 0.0}
+        verdict: possible
+      DEED:
+        documents: 3098
+        printed: 2056
+        one_parcel: 1824
+        more_parcels: 20
+        no_single_fit: 126
+        checks:
+          owner: {right: 1608, of: 1620, unknown: 455, chance: 0.0}
+          printed_number: {right: 4001, of: 4037, unknown: 208, chance: 0.0}
+        verdict: links
+      ASSIGNMENT:
+        documents: 857
+        printed: 596
+        one_parcel: 523
+        more_parcels: 6
+        no_single_fit: 33
+        checks: {}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 226
+        printed: 102
+        one_parcel: 85
+        more_parcels: 1
+        no_single_fit: 5
+        checks: {}
+        verdict: possible
+      TRANSFER_ON_DEATH_DEED:
+        documents: 24
+        printed: 24
+        one_parcel: 24
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 323, of: 325, unknown: 2, chance: 0.001}
+          printed_number: {right: 364, of: 368, unknown: 7, chance: 0.0}
+        verdict: links
+      EASEMENT:
+        documents: 53
+        printed: 28
+        one_parcel: 20
+        more_parcels: 2
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 25, of: 27, unknown: 15, chance: 0.0}
+        verdict: possible
+      LEASE:
+        documents: 16
+        printed: 11
+        one_parcel: 10
+        more_parcels: 0
+        no_single_fit: 1
+        checks:
+          printed_number: {right: 8, of: 8, unknown: 8, chance: 0.0}
+        verdict: possible
+    same_lot:
+      MORTGAGE:
+        documents: 4509
+        printed: 2819
+        one_parcel: 1444
+        more_parcels: 1
+        no_single_fit: 8
+        checks:
+          owner: {right: 1373, of: 1383, unknown: 94, chance: 0.0}
+          printed_number: {right: 8, of: 8, unknown: 3170, chance: 0.0}
+          street_in_hundred: {right: 2451, of: 2480, unknown: 698, chance: 0.0}
+          street_alone: {right: 537, of: 541, unknown: 2637, chance: 0.0}
+          street_loose: {right: 2954, of: 2986, unknown: 192, chance: 0.0}
+        verdict: links
+      RELEASE:
+        documents: 4817
+        printed: 3
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          street_in_hundred: {right: 2, of: 2, unknown: 3, chance: 0.0}
+          street_alone: {right: 3, of: 3, unknown: 2, chance: 0.0}
+          street_loose: {right: 4, of: 4, unknown: 1, chance: 0.0}
+        verdict: possible
+      DEED:
+        documents: 3098
+        printed: 1747
+        one_parcel: 1091
+        more_parcels: 0
+        no_single_fit: 6
+        checks:
+          owner: {right: 1074, of: 1082, unknown: 114, chance: 0.0}
+          printed_number: {right: 2379, of: 2399, unknown: 114, chance: 0.0}
+          street_in_hundred: {right: 1384, of: 1393, unknown: 1120, chance: 0.0}
+          street_alone: {right: 303, of: 307, unknown: 2206, chance: 0.0}
+          street_loose: {right: 1670, of: 1683, unknown: 830, chance: 0.0}
+        verdict: links
+      ASSIGNMENT:
+        documents: 857
+        printed: 66
+        one_parcel: 19
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          street_in_hundred: {right: 28, of: 28, unknown: 6, chance: 0.0}
+          street_alone: {right: 4, of: 4, unknown: 30, chance: 0.0}
+          street_loose: {right: 32, of: 32, unknown: 2, chance: 0.0}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 226
+        printed: 16
+        one_parcel: 11
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 4, of: 4, unknown: 19, chance: 0.0}
+          street_in_hundred: {right: 1, of: 1, unknown: 22, chance: 0.0}
+          street_loose: {right: 1, of: 1, unknown: 22, chance: 0.0}
+        verdict: possible
+      TRANSFER_ON_DEATH_DEED:
+        documents: 24
+        printed: 17
+        one_parcel: 3
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 24, of: 24, chance: 0.0}
+          printed_number: {right: 25, of: 26, unknown: 1, chance: 0.0}
+          street_in_hundred: {right: 19, of: 20, unknown: 7, chance: 0.0}
+          street_alone: {right: 6, of: 6, unknown: 21, chance: 0.0}
+          street_loose: {right: 23, of: 24, unknown: 3, chance: 0.0}
+        verdict: possible
+      LEASE:
+        documents: 16
+        printed: 1
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 2, of: 2, unknown: 1, chance: 0.0}
+          street_alone: {right: 2, of: 2, unknown: 1, chance: 0.0}
+          street_loose: {right: 2, of: 2, unknown: 1, chance: 0.0}
+        verdict: possible
+    cited_loan:
+      RELEASE:
+        documents: 4817
+        printed: 4566
+        one_parcel: 73
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          street_in_hundred: {right: 1, of: 1, unknown: 245, chance: 0.0}
+          street_alone: {right: 238, of: 240, unknown: 6, chance: 0.0}
+          street_loose: {right: 230, of: 232, unknown: 14, chance: 0.0}
+        verdict: links
+      ASSIGNMENT:
+        documents: 857
+        printed: 816
+        one_parcel: 20
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          street_in_hundred: {right: 19, of: 19, unknown: 110, chance: 0.0}
+          street_alone: {right: 67, of: 68, unknown: 61, chance: 0.0}
+          street_loose: {right: 85, of: 86, unknown: 43, chance: 0.0}
+          same_lot: {right: 13, of: 13, unknown: 116, chance: 0.0}
+        verdict: possible
+  alone:
+    street_in_hundred:
+      owner: {right: 2581, of: 2595}
+    street_alone:
+      owner: {right: 984, of: 991}
+    street_loose:
+      owner: {right: 92, of: 93}
+    same_lot:
+      owner: {right: 44, of: 44}
+  several:
+    street_in_hundred: {right: 4, of: 4, verdict: links}
+    street_alone: {right: 1, of: 1, verdict: links}
+    street_loose: {right: 0, of: 0, verdict: links}
+    same_lot: {right: 0, of: 0, verdict: possible}
+  first_rule:
+    MORTGAGE: {documents: 4509, tied: 4180, printed_number: 26, same_lot: 58, street_alone: 1122, street_in_hundred: 2878, street_loose: 96}
+    RELEASE: {documents: 4817, tied: 4284, cited_loan: 1, printed_number: 2, street_alone: 4207, street_in_hundred: 3, street_loose: 71}
+    DEED: {documents: 3098, tied: 2864, printed_number: 2846, same_lot: 2, street_alone: 3, street_in_hundred: 13}
+    ASSIGNMENT: {documents: 857, tied: 566, cited_loan: 6, printed_number: 3, same_lot: 2, street_alone: 473, street_in_hundred: 72, street_loose: 10}
+    FIXTURE_FILING: {documents: 288, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 226, tied: 103, printed_number: 2, same_lot: 10, street_alone: 88, street_in_hundred: 2, street_loose: 1}
+    TRANSFER_ON_DEATH_DEED: {documents: 24, tied: 24, printed_number: 24}
+    TAX_LIEN_FEDERAL: {documents: 129, tied: 0}
+    EXTENSION: {documents: 36, tied: 0}
+    EASEMENT: {documents: 53, tied: 49, printed_number: 43, street_alone: 4, street_in_hundred: 2}
+    LEASE: {documents: 16, tied: 15, printed_number: 11, street_alone: 3, street_in_hundred: 1}
+  citations:
+    stored:
+      RELEASE:
+        documents: 4817
+        printed: 4566
+        found: 81
+        several: 0
+        checks:
+          same_name: {right: 224, of: 226, unknown: 81, chance: 0.0}
+          any_name: {right: 266, of: 267, unknown: 40, chance: 0.0063}
+        verdict: links
+      ASSIGNMENT:
+        documents: 857
+        printed: 816
+        found: 20
+        several: 0
+        checks:
+          any_name: {right: 133, of: 134, unknown: 8, chance: 0.0302}
+        verdict: possible
+      EXTENSION:
+        documents: 36
+        printed: 34
+        found: 1
+        several: 0
+        checks:
+          any_name: {right: 3, of: 3, chance: 0.0}
+        verdict: possible
