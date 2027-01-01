@@ -1814,6 +1814,121 @@ EVIDENCE_KIND = {
 }  # fmt: skip
 
 
+# Company rules compare org_name, the name without its legal form, so SMITH INC meets
+# SMITH LLC. Two forms of different kinds are two registrations: 99.0% of the time in the New
+# York registry (docs/org_conflict.md), and 3 of 3 such review matches in the 2026-12-28 hand
+# check. Such a pair keeps an auto rule only as review, and a rule that is review already (the
+# name and a ZIP, county or town; no address in common) does not match it at all.
+ORG_REVIEW_RULES = tuple(r for r, d, _ in RULES if r.startswith("org_") and d == "review")
+ORG_FORMS_SQL = """
+SELECT DISTINCT d.raw_name, o.raw_name
+FROM candidates c
+JOIN debtors d ON d.party_id = c.debtor_party_id AND d.instrument_uid = c.instrument_uid
+JOIN owners o ON o.party_id = c.owner_party_id AND o.parcel_uid = c.parcel_uid
+WHERE starts_with(c.rule_id, 'org_') AND d.party_kind = 'org' AND o.party_kind = 'org'
+  AND d.raw_name IS NOT NULL AND o.raw_name IS NOT NULL
+"""
+
+
+# The registry rows that can show a conversion: every name of an entity that carries a name of
+# a conflicting pair, the name read with its form taken off (a first cut; conversions_from_history
+# reads the forms exactly).
+_FORM_SQL = (
+    r"\s+(LLC|L L C|INC|INCORPORATED|CORP|CORPORATION|CO|COMPANY|LP|L P|LTD|LIMITED|"
+    r"LLP|LLLP|PLLC|PLC|PC|PA|CHTD|NA|LIMITED LIABILITY COMPANY|LIMITED PARTNERSHIP)$"
+)
+_BASE_SQL = ("trim(regexp_replace(trim(regexp_replace(upper({c}), '[^A-Z0-9& ]+', ' ', 'g')), "
+             f"'{_FORM_SQL}', ''))")  # fmt: skip
+HISTORY_SQL = f"""
+WITH want AS (SELECT DISTINCT {_BASE_SQL.format(c="n")} AS base FROM org_form_names t(n)),
+ids AS (
+    SELECT DISTINCT sos_id FROM oc_business
+    WHERE sos_id IS NOT NULL AND {_BASE_SQL.format(c="name")} IN (SELECT base FROM want)
+)
+SELECT DISTINCT sos_id, name FROM oc_business WHERE sos_id IN (SELECT sos_id FROM ids)
+"""  # noqa: S608 - constants
+
+
+def _load_pairs(con: duckdb.DuckDBPyConnection, table: str, pairs: list[tuple[str, str]]) -> None:
+    """CREATE TEMP TABLE <table> (n): the names of pairs, through a temporary CSV (an
+    executemany of many rows is slow)."""
+    import csv
+
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "pairs.csv"
+        with path.open("w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(["d", "o"])
+            w.writerows(pairs)
+        con.execute(
+            f"CREATE OR REPLACE TEMP TABLE {table} AS SELECT d, o FROM read_csv(?, "  # noqa: S608
+            "header=true, delim=',', quote='\"', escape='\"', "
+            "columns={'d': 'VARCHAR', 'o': 'VARCHAR'})",
+            [str(path)],
+        )
+
+
+def registry_conversions(
+    con: duckdb.DuckDBPyConnection,
+    lake: Path,
+    registry_sources: list[str],
+    pairs: list[tuple[str, str]],
+) -> frozenset[tuple[str, frozenset[str]]]:
+    """org_conflict.conversions_from_history over the registries' rows for the entities that
+    carry a name of these pairs (each source is its own registry: one id in two is two
+    entities)."""
+    from equity.matching.org_conflict import conversions_from_history
+
+    _load_pairs(con, "org_form_pairs", pairs)
+    con.execute("CREATE OR REPLACE TEMP TABLE org_form_names AS "
+                "SELECT d AS n FROM org_form_pairs UNION SELECT o FROM org_form_pairs")  # fmt: skip
+    rows: list[tuple[str, ...]] = []
+    for source in registry_sources:
+        con.execute("DROP VIEW IF EXISTS oc_business")
+        _view(con, "oc_business", lake, [source], "business")
+        rows += [(source, i, n) for i, n in con.execute(HISTORY_SQL).fetchall()]
+    con.execute("DROP VIEW IF EXISTS oc_business; DROP TABLE org_form_pairs; "
+                "DROP TABLE org_form_names")  # fmt: skip
+    return conversions_from_history(rows)
+
+
+def org_forms(
+    con: duckdb.DuckDBPyConnection,
+    lake: Path | None = None,
+    registry_sources: list[str] | None = None,
+) -> None:
+    """org_forms (debtor_party_id, instrument_uid, owner_party_id, parcel_uid): the pairs a
+    company rule links whose names print legal forms of two kinds (org_conflict.pair_forms_
+    conflict, read on the alias that agreed), unless a registry of the run shows one entity that
+    carried both (a conversion). Their review-rule candidates are dropped here; the decide step
+    sends their auto ones to review, after the step that raises corroborated pairs."""
+    from equity.matching.org_conflict import pair_forms_conflict
+
+    rows = con.execute(ORG_FORMS_SQL).fetchall()
+    conflicts = [(a, b) for a, b in rows if pair_forms_conflict(a, b)]
+    if conflicts and lake is not None and registry_sources:
+        conversions = registry_conversions(con, lake, registry_sources, conflicts)
+        if conversions:
+            conflicts = [(a, b) for a, b in conflicts if pair_forms_conflict(a, b, conversions)]
+    _load_pairs(con, "org_form_names", conflicts)
+    review = ", ".join(f"'{r}'" for r in ORG_REVIEW_RULES)
+    con.execute(f"""
+        CREATE OR REPLACE TEMP TABLE org_forms AS
+        SELECT DISTINCT c.debtor_party_id, c.instrument_uid, c.owner_party_id, c.parcel_uid
+        FROM candidates c
+        JOIN debtors d ON d.party_id = c.debtor_party_id AND d.instrument_uid = c.instrument_uid
+        JOIN owners o ON o.party_id = c.owner_party_id AND o.parcel_uid = c.parcel_uid
+        JOIN org_form_names f ON f.d = d.raw_name AND f.o = o.raw_name
+        WHERE starts_with(c.rule_id, 'org_') AND d.party_kind = 'org' AND o.party_kind = 'org';
+        DELETE FROM candidates c USING org_forms f
+        WHERE c.rule_id IN ({review}) AND f.debtor_party_id = c.debtor_party_id
+          AND f.instrument_uid = c.instrument_uid
+          AND f.owner_party_id IS NOT DISTINCT FROM c.owner_party_id
+          AND f.parcel_uid = c.parcel_uid;
+        DROP TABLE org_form_names;
+    """)  # noqa: S608 - the rule ids are constants
+
+
 def _table_exists(con: duckdb.DuckDBPyConnection, name: str) -> bool:
     row = con.execute(
         "SELECT count(*) FROM information_schema.tables WHERE table_name = ?", [name]
@@ -1826,6 +1941,8 @@ def match(
     street_town: bool = False,
     parcel_on_lien: bool = False,
     courts: bool = False,
+    lake: Path | None = None,
+    registry_sources: list[str] | None = None,
 ) -> None:
     def timed(name: str, sql: str) -> None:
         with step(con, name):
@@ -1863,6 +1980,8 @@ def match(
     # Read only by the rules above: a big state's would sit in temp space to the end of the run.
     drop_tables(con, "nameless_lots", "nameless_one", "org_mail", "addr_hist", "addr_history",
                 "linked_lot", "deed_grantee")  # fmt: skip
+    with step(con, "org_forms"):
+        org_forms(con, lake, registry_sources)
     ranks = " ".join(f"WHEN '{r}' THEN {n}" for r, _, n in RULES)
     tenancy = tenancy_sql("raw_name")
     decisions = " ".join(f"WHEN '{r}' THEN '{d}'" for r, d, _ in RULES)
@@ -1982,6 +2101,16 @@ def match(
         -- Last, so no evidence lifts them: debts of a list that never says which were paid.
         UPDATE matches SET decision = 'review', corroborated_by = NULL
         WHERE debtor_party_id IN ({review_only_debtors()});
+        -- Company names whose legal forms are of two kinds (org_forms): two registrations, so
+        -- no evidence lifts a company rule's match of them above review.
+        UPDATE matches SET decision = 'review', corroborated_by = NULL
+        FROM org_forms f
+        WHERE f.debtor_party_id = matches.debtor_party_id
+          AND f.instrument_uid = matches.instrument_uid
+          AND f.owner_party_id IS NOT DISTINCT FROM matches.owner_party_id
+          AND f.parcel_uid = matches.parcel_uid AND starts_with(matches.rule_id, 'org_')
+          AND matches.decision = 'auto';
+        DROP TABLE org_forms;
         -- The latest year that gives a value; in that year an appraisal before an assessment
         -- (an assessment can be a fraction of value), a value above 0 before a 0 (a row of
         -- land value only), then the lower of two (never overstated).
@@ -2219,7 +2348,7 @@ def run(
     con = connect(lake, debtor_sources, owner_sources, parcel_on_lien, court_sources,
                   writ_sources, debtor_doc_types, record_owner_sources,
                   out_of_state, link_sources)  # fmt: skip
-    match(con, street_town, parcel_on_lien, bool(court_sources))
+    match(con, street_town, parcel_on_lien, bool(court_sources), lake, registry_sources)
     with step(con, "payoffs"):
         payoffs.label(con, lake, sorted({*debtor_sources, *(court_sources or []),
                                          *(writ_sources or [])}))  # fmt: skip

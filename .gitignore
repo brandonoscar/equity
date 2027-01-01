@@ -32,3 +32,6 @@ config/private/*
 /docs/coverage_by_county.md
 /docs/gaps.md
 /docs/categories.md
+# The same for the judgment page, but it needs the lake's row counts:
+# `python -m equity.judgment_coverage --counts-only` writes it.
+/docs/judgment_coverage.md

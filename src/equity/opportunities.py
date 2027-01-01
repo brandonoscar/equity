@@ -39,6 +39,7 @@ from typing import Any
 import duckdb
 import yaml
 
+from equity import restricted_docs
 from equity.config import CONFIG_DIR, _load
 from equity.schema.enums import DOC_TYPES
 
@@ -267,6 +268,7 @@ class Ctx:
     tables: set[str] = field(default_factory=set)
     cols: dict[str, set[str]] = field(default_factory=dict)
     placed: set[str] = field(default_factory=set)  # national sources read into _here (_in_state)
+    withheld: str = ""  # the condition leaving out child-support and medical liens
 
     def table_cols(self, table: str) -> set[str]:
         return self.cols.get(table, set())
@@ -335,6 +337,7 @@ def _inst_rows(where: str, ids: list[str] | None, excl: str, ctx: Ctx,
     ids = ctx.within(ids)
     if ids is not None:
         where = f"i.source_id IN {_lit(ids)} AND {where}"
+    where += ctx.withheld
     state, addresses = _place(ids, ctx, "pn.address_id")
     parcels = "" if ids is None else f" AND x.source_id IN {_lit(ids)}"
     released = (
@@ -649,7 +652,7 @@ def _prepare(con: duckdb.DuckDBPyConnection, cfg: Config, as_of: date | None,
         "SELECT source_id, state FROM sources").fetchall()}  # fmt: skip
     return Ctx(cfg.exclude_roles, list(states), debt_kinds_map(), renewable_states(),
                as_of or _today(), states, state.upper() if state else None, tables,
-               cols)  # fmt: skip
+               cols, withheld=restricted_docs.not_hidden(con, "i"))  # fmt: skip
 
 
 def _today() -> date:
