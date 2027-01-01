@@ -576,7 +576,8 @@ def judged(con: duckdb.DuckDBPyConnection, places: Mapping[tuple[str, str], str 
             FROM judgment_terms SEMI JOIN picked USING (source_id, judgment_uid) GROUP BY 1, 2),
         suit AS (
             SELECT source_id, case_uid, min(filed_on) AS filed_on, max(closed_on) AS closed_on,
-                   min(case_number) AS case_number, min(case_type) AS case_type,
+                   string_agg(DISTINCT case_number, '; ' ORDER BY case_number) AS case_number,
+                   min(case_type) AS case_type,
                    min(nature_of_suit) AS nature_of_suit,
                    string_agg(DISTINCT status, '; ' ORDER BY status) AS status
             FROM cases SEMI JOIN picked USING (source_id, case_uid) GROUP BY 1, 2)

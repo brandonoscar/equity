@@ -736,6 +736,19 @@ def test_a_judgment_stored_twice_is_one_with_both_amounts(
     assert web.amount_of(h) == "$400 or $450"
 
 
+def test_a_case_with_two_numbers_shows_both(silent: duckdb.DuckDBPyConnection) -> None:
+    """A sheriff's writ can list two court numbers."""
+    p = sp.person(silent, f"DOT ELM {T}")
+    assert p is not None
+    (d,) = p["court"]
+    silent.execute("""INSERT INTO cases SELECT * REPLACE ('SECOND-77' AS case_number) FROM cases
+        WHERE source_id = ? AND case_uid = ?""", [d["source_id"], d["case_uid"]])  # fmt: skip
+    again = sp.person(silent, f"DOT ELM {T}")
+    assert again is not None and len(again["court"]) == 1
+    said = web.case_name(again["court"][0])
+    assert d["case_number"] and d["case_number"] in said and "SECOND-77" in said
+
+
 @pytest.mark.parametrize("name", ["PAT YEW", "BOX KAY"])
 def test_a_private_case_finds_nobody_even_by_its_list_of_debtors(
     silent: duckdb.DuckDBPyConnection, name: str
