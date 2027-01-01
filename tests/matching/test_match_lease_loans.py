@@ -20,7 +20,8 @@ def lot(i: int) -> str:
 
 
 def match(tmp: Path, company: str = "GASTEST ENERGY LLC", deeds: int = N,
-          roll: dict[int, str] | None = None, bill: int | None = None) -> duckdb.DuckDBPyConnection:  # fmt: skip
+          roll: dict[int, str] | None = None, bill: int | None = None
+          ) -> duckdb.DuckDBPyConnection:  # fmt: skip
     """equity.compute for the owner of lot 3, worth 100,000. Each of N lots was deeded to its own
     owner (the first `deeds` of them) in 2010; `company` put a 300 million mortgage on all of
     them in 2018, and lot 3's owner a 90,000 one in 2012. `roll`: the tax roll's owners. `bill`:
