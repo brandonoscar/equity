@@ -229,13 +229,20 @@ same key. Rules, best first:
 
 | Rule | When | Score |
 |---|---|---|
+| `case_number` | what was typed is a court's case number (4 or more digits, punctuation aside; a federal number with or without the judge's initials and the like after it): everyone in that case, who owes first, and no one else. The hit says the role, the court and the case's ref, which `judgment` takes | 1.00 |
 | `exact` | same name_key | 1.00 |
 | `all_words` | every query word is in the name, plus 1–2 more | 0.95 / 0.90 |
 | `typo` | same word count, every query word but one is in the name, and that one is one edit (a letter dropped, added, changed, or two swapped) from a name word; 4+ letters | 0.88 |
 | `initial` | all query words but one are in the name, that one is an initial of a name word (or the reverse), and every full name word is accounted for | 0.85 |
 | `sounds_like` | every query word is in the name or has the same Soundex code and Jaro-Winkler similarity of at least 0.80 with a name word (3+ letters), word counts within one | 0.82, less 0.03 for an extra name word |
+| `company_begins` | a company whose name begins with the words typed and has three or more others (`TESTMID` finds `TESTMID CREDIT MANAGEMENT INC`) | 0.83, less 0.01 for each word not typed |
 | `joint_name` | the record names several people (`SMITH JOHN R & MARY ELLEN`), has three or more words that were not typed, and one of its people, alone or with the surname at the record's start or end, has every word typed plus at most two; never for a company | 0.86, less 0.01 for each word not typed |
 | `similar` | each query word's best Jaro-Winkler match among the name's words, averaged, is at least 0.90, and the word counts differ by at most one | 0.80 × similarity |
+
+A court prints a bank once for every case it brings, so one company could fill the whole answer.
+A company's records past its third make room for other names that have every word typed;
+`same_name` on a hit says how many records carry its name. People are not held back: two records of one name can
+be two people.
 
 **Written another way** (`equity.name_spellings`). `name_key` splits a word at every character
 that is not a letter or a digit, so O'BRIEN is `BRIEN O`, L.L.C. is `C L` and MUÑOZ is `MU OZ`,
