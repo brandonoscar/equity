@@ -150,18 +150,19 @@ def records_payments(m: SourceEndings, as_of: dt.date | None = None) -> bool | N
 
 def reading(m: SourceEndings | None, status: str, entered_on: dt.date | None = None,
             partly_paid: bool = False, as_of: dt.date | None = None,
-            unread_disposition: bool = False, case_closed: bool = False) -> str:  # fmt: skip
+            unread_disposition: bool = False, case_closed: bool = False,
+            co_debtor_satisfied: bool = False) -> str:  # fmt: skip
     """What a judgment of this source, entered on entered_on, may say
     (equity.debt_status.payment_reading): `unpaid` only when the source records payments from
-    a year on or before its entry, its court printed no disposition the config leaves unread
-    and did not close its case. No measure, no entry date or one after as_of (typed wrong) is
-    can't tell."""
+    a year on or before its entry, its court printed no disposition the config leaves unread,
+    did not satisfy the same judgment for a co-debtor only and did not close its case. No
+    measure, no entry date or one after as_of (typed wrong) is can't tell."""
     since = None if m is None else records_payments_since(m, as_of)
     today = as_of or dt.datetime.now(dt.UTC).date()
     covered = (since is not None and entered_on is not None
                and since <= entered_on.year and entered_on <= today)  # fmt: skip
     return debt_status.payment_reading(status, covered, partly_paid, unread_disposition,
-                                       case_closed)  # fmt: skip
+                                       case_closed, co_debtor_satisfied)  # fmt: skip
 
 
 # claim_events ended_by -> the status word it is shown as (equity.debt_status.STATUSES): a
@@ -174,7 +175,8 @@ WITH j AS ({judgments})
 SELECT j.uid, any_value(j.y), any_value(e.ended_by) FILTER (WHERE e.ended),
        bool_or(coalesce(e.partial_payments, 0) > 0),
        bool_or(coalesce(e.unread_dispositions, 0) > 0 AND NOT coalesce(e.ended, false)),
-       bool_or(coalesce(e.case_closed, false) AND NOT coalesce(e.ended, false))
+       bool_or(coalesce(e.case_closed, false) AND NOT coalesce(e.ended, false)),
+       bool_or(coalesce(e.co_debtor_satisfied, false) AND NOT coalesce(e.ended, false))
 FROM j LEFT JOIN claim_event_ending e ON e.uid = j.uid GROUP BY 1 ORDER BY 1
 """
 
@@ -182,7 +184,8 @@ FROM j LEFT JOIN claim_event_ending e ON e.uid = j.uid GROUP BY 1 ORDER BY 1
 def readings(lake: Path, source: str, as_of: dt.date | None = None,
              m: SourceEndings | None = None) -> dict[str, str]:  # fmt: skip
     """{judgment uid: reading} for every judgment of the source, from its stored rows: its
-    ending (claim_events), partial payments, unread dispositions and closed case, against the
+    ending (claim_events), partial payments, unread dispositions, a co-debtor's satisfied line
+    and closed case, against the
     source's own
     measure (measured here unless given)."""
     m = m if m is not None else measure(lake, [source])[0]
@@ -196,8 +199,8 @@ def readings(lake: Path, source: str, as_of: dt.date | None = None,
     rows = con.execute(READINGS_SQL.format(judgments=sql)).fetchall()
     con.close()
     return {str(uid): reading(m, _status(by), on, bool(partly), as_of, bool(unread),
-                              bool(closed))
-            for uid, on, by, partly, unread, closed in rows}  # fmt: skip
+                              bool(closed), bool(co))
+            for uid, on, by, partly, unread, closed, co in rows}  # fmt: skip
 
 
 def _status(ended_by: str | None) -> str:

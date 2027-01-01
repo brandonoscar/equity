@@ -16,6 +16,9 @@ unreleased judgment that has not ended reads
   - "court disposition not read" (equity.debt_status.DISPOSITION_NOT_READ) when the court printed
     a disposition the config does not map (Settled, Discontinued, Released, an undated
     Satisfied): its own record says something happened to it; or else
+  - "co-debtor's line satisfied, this one not stated" (equity.debt_status.CO_DEBTOR_SATISFIED)
+    when the court marked the same judgment satisfied for a co-debtor and printed nothing on
+    this debtor's line; or else
   - "case closed, payoff not stated" (equity.debt_status.CASE_CLOSED) when the court marks its
     case closed and printed no disposition.
 
@@ -40,6 +43,7 @@ CONFIG = "payoffs.yaml"
 NOT_CHECKED = "payoffs not checked"
 DISPOSITION_NOT_READ = debt_status.DISPOSITION_NOT_READ
 CASE_CLOSED = debt_status.CASE_CLOSED
+CO_DEBTOR_SATISFIED = debt_status.CO_DEBTOR_SATISFIED
 
 
 def states(config_dir: Path | None = None) -> dict[str, dict[str, str]]:
@@ -96,14 +100,17 @@ def unread(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> No
     con.execute(
         """
         UPDATE claims SET payoffs = CASE WHEN e.unread_dispositions > 0 THEN $unread
+                                         WHEN coalesce(e.co_debtor_satisfied, false) THEN $co
                                          ELSE $closed END
         FROM po_cd_ending e
         WHERE claims.claim_uid = e.uid AND list_contains($mine, claims.source_id)
           AND NOT claims.released AND NOT coalesce(e.ended, false)
-          AND (e.unread_dispositions > 0 OR coalesce(e.case_closed, false))
+          AND (e.unread_dispositions > 0 OR coalesce(e.case_closed, false)
+               OR coalesce(e.co_debtor_satisfied, false))
         """,
-        {"unread": DISPOSITION_NOT_READ, "closed": CASE_CLOSED, "mine": mine},
-    )
+        {"unread": DISPOSITION_NOT_READ, "closed": CASE_CLOSED, "co": CO_DEBTOR_SATISFIED,
+         "mine": mine},
+    )  # fmt: skip
     con.execute("DROP TABLE po_cd; DROP TABLE po_cd_ending")
 
 

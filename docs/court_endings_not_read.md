@@ -73,3 +73,31 @@ checked` throughout; its case table wasn't on hand) and Westchester are unchange
 - **Closed is not paid.** A closed case with no disposition reads "not stated", never paid.
   In Dauphin, 22,191 of the 22,978 satisfied judgments are in closed cases, so closing usually
   follows an ending. The index can't say which ending.
+
+## A co-debtor's line satisfied, this one silent
+
+A CountySuite judgment entered against several debtors is listed once per debtor, each line
+with its own judgment id and its own disposition. When the court marks one debtor's line
+`Satisfied` and prints nothing on another line of the same judgment, the silent line reads
+`co-debtor's line satisfied, this one not stated` (`debt_status.CO_DEBTOR_SATISFIED`, reason
+`co_debtor_satisfied` in `claim_events`, `from_uid` the satisfied line). Whether this debtor
+still owes isn't stated: a satisfaction may be of the whole judgment or a release of one
+defendant. It wins over `case closed`, and a disposition printed on the line itself wins over it.
+
+Lines of one judgment are tied only when they share the case, the entry date, the amount and the
+creditors. Lines with no amount aren't tied. A co-debtor line that reads vacated, withdrawn or
+stricken says nothing of this one, because a judgment is often vacated as to one defendant only.
+
+Hand check, Lancaster PA (stored rows, PR 523's code, fixed seeds): 40 judgments read `unpaid`
+agreed 40 of 40, 20 read paid agreed 20 of 20, and 20 read `case closed` agreed 20 of 20. None
+of those 80 was a co-debtor line. From the 124 lines that moved, 12 were drawn and read. 11 were
+a silent line of a judgment satisfied for a co-debtor (3 had read `unpaid`, 8 `case closed`).
+The twelfth was satisfied for another creditor, so it isn't tied after the creditor check.
+
+| court | unpaid before | unpaid after | moved to the co-debtor reading |
+|---|---:|---:|---:|
+| Lancaster | 33,722 | 33,667 | 124 (55 unpaid, 65 case closed, 4 not checked) |
+| Dauphin | 46,086 | 45,991 | 783 (95 unpaid, 675 case closed, 13 not checked) |
+| Lebanon | 10,835 | 10,812 | 23 (all unpaid) |
+
+Bradford, Butler and Westchester are unchanged.

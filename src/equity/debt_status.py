@@ -15,6 +15,10 @@ printed word means (open, paid, vacated, released, dismissed, written_off). Exac
                                        Vacated...: something happened to it, not read);
                                        'case closed, payoff not stated' when the court
                                        closed its case and printed no disposition;
+                                       "co-debtor's line satisfied, this one not
+                                       stated" when the court satisfied the same
+                                       judgment for a co-debtor only (it wins over
+                                       the closed case);
                                        'partly paid, balance not
                                        checked' when a partial payment is recorded; 'unpaid'
                                        only when its source records payments for its entry
@@ -70,6 +74,7 @@ NOT_CHECKED = "payoffs not checked"  # equity.matching.payoffs.NOT_CHECKED, the 
 PARTLY_PAID = "partly paid, balance not checked"
 DISPOSITION_NOT_READ = "court disposition not read"
 CASE_CLOSED = "case closed, payoff not stated"
+CO_DEBTOR_SATISFIED = "co-debtor's line satisfied, this one not stated"
 
 
 class DebtStatusError(ValueError):
@@ -185,12 +190,15 @@ def status_of(
 
 
 def payment_reading(status: str, records_payments: bool | None, partly_paid: bool = False,
-                    unread_disposition: bool = False,
-                    case_closed: bool = False) -> str:  # fmt: skip
+                    unread_disposition: bool = False, case_closed: bool = False,
+                    co_debtor_satisfied: bool = False) -> str:  # fmt: skip
     """The debt's status as it may be shown. A closed or other printed status stands. An open
     debt whose court printed a disposition the config does not map (unread_disposition:
     'Settled', 'Discontinued', 'Released', an undated 'Satisfied') reads DISPOSITION_NOT_READ:
-    its own record says something happened to it, so it is not shown as owed. One whose court
+    its own record says something happened to it, so it is not shown as owed. One line of a
+    judgment entered against several debtors whose court marked another debtor's line of it
+    satisfied and printed nothing on this one (co_debtor_satisfied) reads CO_DEBTOR_SATISFIED:
+    whether this debtor still owes is not stated. One whose court
     marks its case closed with no disposition on it (case_closed) reads CASE_CLOSED: how it
     ended is not stated. An open
     debt with a recorded partial payment reads PARTLY_PAID, never plain UNPAID: what is left
@@ -204,6 +212,8 @@ def payment_reading(status: str, records_payments: bool | None, partly_paid: boo
         return status
     if unread_disposition:
         return DISPOSITION_NOT_READ
+    if co_debtor_satisfied:
+        return CO_DEBTOR_SATISFIED
     if case_closed:
         return CASE_CLOSED
     if partly_paid:
