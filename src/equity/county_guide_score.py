@@ -343,6 +343,8 @@ class Scorer:
             if cited is None or len(cited.places) != 1 or len(cited.found) != 1:
                 return None
             paper = lib.docs[cited.found[0]]
+            if paper.recorded_on > doc.recorded_on:  # a misprint: it pays no later loan
+                return None
             got = self.result(rule, paper).parcels
             tested = (rule.id, paper.doc_type) in self.tested
             return got[0] == parcel if tested and len(got) == 1 else None
@@ -397,6 +399,11 @@ class Scorer:
             alone = self._alone(rule, got, kinds) if rule is not self.guide.ties[0] else {}
             if alone:
                 out["alone"][rule.id] = alone
+            fell = {(rule.id, t) for t, row in got.items() if "fails" in row} & self.tested
+            if fell:  # those papers vouch for no release after all
+                self.tested -= fell
+                got = {t: row for t, ds in kinds.items() if (row := got.get(t) if (
+                    t not in _NO_OWNER_CHECK) else self._rule_row(rule, t, ds))}  # fmt: skip
             _uncarry(got)
             passed = {(rule.id, t) for t, row in got.items() if row["verdict"] == "links"}
             self.proven |= passed

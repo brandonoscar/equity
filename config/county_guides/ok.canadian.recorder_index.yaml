@@ -27,7 +27,11 @@ citations:
     why: >-
       3.5% of releases cite a paper; they test the lots printed on all. Of 11,495 that cite nothing
       and whose borrower and lender fit one earlier loan, 11,226 print its lot and block; on 180 of
-      the other 269 the borrower has another paper on the release's lot, so the loan was the wrong one
+      the other 269 the borrower has another paper on the release's lot, so the loan was the wrong
+      one. Loan and release read a plat by the same learned code, so a wrong code is not seen here:
+      338 papers of 176,180 sit on a parcel whose own plat has other papers, and share no person
+      with it. Releases of other things than a loan (about 3,670 of 51,197, most of assessment
+      liens) are not tested by it: of 123 that could be compared, 122 were on the lien's parcel
 
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
@@ -49,7 +53,7 @@ measured:
         more_parcels: 917
         no_single_fit: 2784
         checks:
-          cited_loan: {right: 306, of: 307, unknown: 25187, chance: 0.0}
+          cited_loan: {right: 305, of: 305, unknown: 25189, chance: 0.0}
         verdict: links
       DEED:
         documents: 44277
