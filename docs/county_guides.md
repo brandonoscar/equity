@@ -36,7 +36,7 @@ which ties only documents that have no parcel yet. Publishing is a separate step
 - A document that names several parcels is counted apart (`several`): right when the owner check finds a
   right parcel and no wrong one. A rule that reads a lot writes such documents only with 95% of 20 or
   more right; any other rule, unless that check fails it. An index prints two lots for a house on one
-  lot and a strip of the next, whose parcel is the neighbor's: in Canadian OK, 4 of 27 were right.
+  lot and a strip of the next, whose parcel is the neighbor's: in Canadian OK, 8 of 44 were right.
 - Nothing is a score of a person or a debt. A document no rule reaches stays without a parcel.
 
 The files of an index are split in two: a guide is written on the even ones and judged once on the
@@ -198,6 +198,11 @@ citations:
     finds: [MORTGAGE, DEED_OF_TRUST]
   - {id: stored, stored: true}    # the index's own cross-reference
 ```
+
+With `tests_ties: true`, a stored cross-reference also tests the parcels of releases, which the owner
+list cannot: a release is right when the rule ties the one loan it cites to the same parcel. Loans
+must have passed a check of their own first. The clerk may copy the land from the cited paper, so
+test the releases that cite nothing by something else before relying on it, and say so in `why`.
 
 The paper must be the only one of the wanted kinds at that place and recorded on or before the one
 that names it. What `run` leaves out is listed above.
@@ -369,10 +374,10 @@ would: lots are taught by other documents, and a release needs its loan.
 | Union OH | loans | 2,438 |  |  |  |  |  | 100% |  |
 | Union OH | releases | 2,162 |  |  |  |  |  | 100% |  |
 | Union OH | assignments | 169 |  |  |  |  |  | 100% |  |
-| Canadian OK | deeds | 2,050 |  |  | 74% |  |  | 26% | 611 of 616 (owner) |
-| Canadian OK | loans | 1,928 |  |  | 81% |  |  | 19% | 784 of 793 (owner) |
-| Canadian OK | releases | 1,998 |  |  |  |  | 66% | 34% | no check |
-| Canadian OK | assignments | 237 |  |  |  |  | 76% | 24% | no check |
+| Canadian OK | deeds | 44,277 |  |  | 72% |  |  | 28% | 993 of 1,003 (owner) |
+| Canadian OK | loans | 42,238 |  |  | 77% |  |  | 23% | 1,286 of 1,300 (owner) |
+| Canadian OK | releases | 44,330 |  |  | 60% |  |  | 40% | 306 of 307 (cited_loan) |
+| Canadian OK | assignments | 4,692 |  |  |  |  | 74% | 26% | no check |
 | Wasco OR | deeds | 204 |  |  |  |  | 49% | 51% | 46 of 46 (owner) |
 | Wasco OR | loans | 151 |  |  |  |  | 51% | 49% | 63 of 64 (owner) |
 | Wasco OR | releases | 78 |  |  |  |  | 10% | 90% | no check |
@@ -652,6 +657,8 @@ would: lots are taught by other documents, and a release needs its loan.
 | Trumbull OH | assignment | stored | 204 | 89% | 5% | 101 of 103 (any_name) | possible |
 | Union OH | release | stored | 2,162 | 70% | 10% | 310 of 310 (any_name) | links |
 | Union OH | assignment | stored | 169 | 46% | 8% | 18 of 18 (any_name) | possible |
+| Canadian OK | release | cited_loan | 44,330 | 4% | 2% | 839 of 860 (any_name) | possible |
+| Canadian OK | assignment | cited_loan | 4,692 | 8% | 6% | 216 of 239 (any_name) | possible |
 | Wasco OR | release | stored | 78 | 97% | 1% | 11 of 11 (any_name) | possible |
 | Butler PA | release | stored | 2,072 | 85% | 7% | 192 of 192 (any_name) | links |
 | Butler PA | assignment | stored | 192 | 97% | 6% | 39 of 40 (same_name) | possible |
