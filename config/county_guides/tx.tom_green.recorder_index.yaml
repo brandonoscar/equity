@@ -1,0 +1,43 @@
+# DRAFT, not measured with the stored list. How Tom Green County, TX (San Angelo) prints the land on a recorded document.
+# Format: docs/county_guides.md. The numbers in the examples are made up.
+#   Subdivision OAK PARK ADDN Lot 2 Block 5 1-480 PR, 226 OAK ST     a lot, and on a quarter of the loans and four in ten releases the street
+# The state's list has the street in its files, but the copy stored on 2026-11-19 was read before we took it: until it is read again this guide ties nothing.
+# Measured on a copy with the streets filled in from the same state file, held-out half: owner right on 110 of 112 loans and 43 of 43 deeds (printed_street),
+# 40 of 40 and 16 of 16 (type_not_listed). The bar is 150 papers checked, so the loans are still 'possible'. The same lot as another paper was right on
+# 89 of 97 loans only and is not used; the lot number inside the district's own id differs from the printed lot on 4 in 10 deeds and is not used.
+version: 1
+source_id: tx.tom_green.recorder_index
+roll:
+  source_id: tx.statewide.parcels
+  county: "48451"
+  owners_as_of: 2026-06-01
+  owners_as_of_how: "the last day the list has the buyer of the county's own deeds (--show list-day)"
+ties:
+  - id: printed_street
+    kind: number
+    fact: street
+    document:
+      split: ', (?=SUBDIVISION |ABST )'
+      pattern: &p '(?:^|, )(?P<street>[1-9]\d{0,5} (?!(?:ACRES?|AC|AND|TRACTS?|FEET|FOOT|FT|LOTS?|PT|PART|THRU|TO|SEE)\b)[A-Z0-9][A-Z0-9 .''/&-]*?)(?= ?(?:$|,))(?!.*\.\.\.$)'
+      steps: {street: [street, {keep: '[1-9]\d*[A-Z]? .+'}]}
+    roll:
+      fields:
+        street: {from: situs_line1, steps: [street, {keep: '[1-9]\d*[A-Z]? .+'}]}
+      key: '{street}'
+  - id: type_not_listed
+    kind: number
+    fact: street
+    document:
+      split: ', (?=SUBDIVISION |ABST )'
+      pattern: *p
+      steps: {street: [street, {replace: {pattern: '(?: (?:ST|DR|RD|LN|AVE|CT|CIR|TRL|PKWY|BLVD|WAY|PL|LOOP|CV|TER|PASS|RUN|PATH|XING))+$', with: ''}}, {keep: '[1-9]\d*[A-Z]? .+'}]}
+    roll:
+      fields:
+        street: {from: situs_line1, steps: [street, {keep: '(?!.* (?:ST|DR|RD|LN|AVE|CT|CIR|TRL|PKWY|BLVD|WAY|PL|LOOP|CV|TER|PASS|RUN|PATH|XING)$)[1-9]\d*[A-Z]? .+'}]}
+      key: '{street}'
+  - id: cited_paper
+    kind: cited
+    doc_types: [RELEASE, ASSIGNMENT, MODIFICATION, EXTENSION, SUBORDINATION, SUBSTITUTE_TRUSTEE]
+citations:
+  - {id: stored, stored: true}
+checks: []
