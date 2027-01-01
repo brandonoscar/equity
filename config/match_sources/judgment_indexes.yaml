@@ -23,7 +23,10 @@ sources:
     run: AL
     types: [TAX_LIEN_FEDERAL]
   al.shelby.recorder_index: {out: load unfinished (99 of 3644 parts stored), measured_on: '2026-12-28'}
+  az.cochise.recorder_index: {hold: 'new on main 2027-01-01; its debtor side is not measured yet'}
   az.gila.recorder_index: {out: load unfinished (381 of 15253 parts stored), measured_on: '2026-12-28'}
+  az.graham.recorder_index: {hold: 'new on main 2027-01-01; its debtor side is not measured yet'}
+  az.greenlee.recorder_index: {hold: 'new on main 2027-01-01; its debtor side is not measured yet'}
   az.yuma.recorder_index: {out: not stored, measured_on: '2026-12-28'}
   ca.calaveras.recorder_index:
     measured_on: '2026-12-28'
@@ -99,6 +102,7 @@ sources:
   ca.stanislaus.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data
       can be read)', measured_on: '2026-12-31'}
   ca.trinity.recorder_index: {out: load unfinished (851 of 3645 parts stored), measured_on: '2026-12-28'}
+  co.broomfield.recorder_index: {hold: 'new on main 2027-01-01; its debtor side is not measured yet'}
   co.costilla.recorder_index: {out: load unfinished (1276 of 10929 parts stored), measured_on: '2026-12-28'}
   co.eagle.recorder_index:
     measured_on: '2026-12-28'
@@ -1531,6 +1535,7 @@ sources:
       debt_types: {}
       sample_parts: 15
     out: no debt records in the sample
+  ut.millard.recorder_index: {hold: 'load unfinished (2454 of 3657 days stored)'}
   ut.sanpete.recorder_index: {out: load unfinished (1767 parts stored), measured_on: '2026-12-30'}
   ut.sevier.recorder_index: {out: load unfinished (3649 of 3651 parts stored), measured_on: '2026-12-28'}
   ut.summit.recorder_index: {out: load unfinished (577 of 3650 parts stored), measured_on: '2026-12-28'}
