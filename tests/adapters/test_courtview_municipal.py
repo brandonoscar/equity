@@ -259,6 +259,51 @@ def test_a_page_without_its_rows_is_an_error() -> None:
         cv.result_page("Showing 26 to 50")
 
 
+def test_a_case_page_of_another_case_is_an_error() -> None:
+    other = page("2019 CVF 2", BANK, ANN, judged(ANN_OWES))
+    for got in (other, SHELL):
+        with pytest.raises(SessionLost, match="not the page of the case asked for"):
+            cv.case_page("2019 CVF 1", got)
+
+
+def test_a_case_number_of_an_unknown_form_is_an_error() -> None:
+    a = Site({}).adapter(MUNICIPAL)
+    assert a.wanted("2019 CVF 1") and not a.wanted("2019 TRC 1")
+    with pytest.raises(RuntimeError, match="a case number of an unknown form"):
+        a.wanted("CVF-2019-1")
+
+
+@pytest.mark.parametrize(("was", "now", "said"), [
+    ("navigatorUserAgent", "other", "no visitor form"),
+    ("Case Type", "Other", "no case type search"),
+    ("fileDateRange", "other", "the search form has changed"),
+    ('value="CVG ', 'value="CVX ', r"case types not offered: \['CVG'\]"),
+])  # fmt: skip
+def test_a_search_that_has_changed_is_an_error_and_not_an_empty_day(
+    was: str, now: str, said: str
+) -> None:
+    site = Site({})
+    get = site.get
+
+    def changed(url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
+        status, body, kind = get(url, headers, timeout)
+        return status, body.replace(was.encode(), now.encode()), kind
+
+    site.get = changed  # type: ignore[method-assign]
+    with pytest.raises(RuntimeError, match=said):
+        rows_of(site, MUNICIPAL)
+    assert not any("fileDateRange:dateInputBegin" in dict(s) for s in site.sent)
+
+
+def test_a_page_that_skips_rows_is_an_error() -> None:
+    site = Site({})
+    site.rows = [f"2019 CVF {i}" for i in range(PER_PAGE + 5)]
+    first = site.list_page
+    site.list_page = lambda start: first(start and start + 2)  # type: ignore[method-assign]
+    with pytest.raises(SessionLost, match="rows 28 to 30 after row 25"):
+        site.adapter(MUNICIPAL).day_cases(date(2019, 6, 4))
+
+
 def test_birth_dates_terms_and_account_numbers_are_not_stored() -> None:
     case = page("2019 CVF 1", BANK, ANN, judged(ANN_OWES),
                 line("08/01/2019", "JUDGMENT NO 123456789 Receipt: 4  Date: 1/2/20"))  # fmt: skip

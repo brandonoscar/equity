@@ -1,0 +1,4 @@
+# Tax debt lists read by the CT run for their debt document type only
+# (docs/tax_debt_lists.md). The count is the stored debts; "named" is how many name a debtor.
+sources:
+  ct.towns.tax_deed_notices: [TAX_LIEN_STATE]  # 59 debts, named 59

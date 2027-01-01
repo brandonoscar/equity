@@ -292,6 +292,34 @@ def test_butler_ignores_docket_step_dispositions_and_flags_others() -> None:
     assert "judgment_disposition_unmapped" in {r["issue_code"] for r in _of(rows, "data_issue")}
 
 
+@pytest.mark.parametrize(
+    ("sid", "words", "event"),
+    [
+        ("pa.dauphin.civil_judgments", "Vacated", "vacated"),
+        ("pa.dauphin.civil_judgments", "Stricken", "vacated"),
+        ("pa.dauphin.civil_judgments", "Voided", "vacated"),
+        # Nothing says that the judgment ended with these.
+        ("pa.dauphin.civil_judgments", "Discontinued", None),
+        ("pa.dauphin.civil_judgments", "Released", None),
+        # A few in 27,799: left unread on purpose (the config says why).
+        ("pa.butler.civil_judgments", "S - Satisfied", None),
+    ],
+)
+def test_an_ending_in_the_countys_own_words_is_read(
+    sid: str, words: str, event: str | None
+) -> None:
+    adapter = _adapter(FakePortal([_item(20, "2026-1", "Judgment", [_v2(200, 9.0)])]), sid)
+    f = adapter.fetch(FetchRequest({"day": "2026-12-01"}))
+    data = json.loads(f.content)
+    data["judgment_records"]["200"] |= {"DispositionCategoryName": words,
+                                        "DispositionDate": "2026-12-15T00:00:00"}  # fmt: skip
+    rows = _rows(adapter, Fetched(f.source_id, f.request, AT, 200,
+                                  json.dumps(data).encode(), "application/json"))  # fmt: skip
+    assert [r["event"] for r in _of(rows, "judgment_event")] == ([event] if event else [])
+    unread = {r["issue_code"] for r in _of(rows, "data_issue")}
+    assert ("judgment_disposition_unmapped" in unread) is (event is None)
+
+
 def test_a_judgment_without_a_date_is_an_issue() -> None:
     items = [_item(11, "CI-26-2", "CIVIL: CONTRACT", [_v2(101, 2000.0)])]
     adapter = _adapter(FakePortal(items))

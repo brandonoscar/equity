@@ -21,7 +21,8 @@ when any of these is true:
     is no loss of its). A gap the owner has accepted counts too; a missing source of no owners
     (bankruptcy, registries, links) does not.
   - the open matches, the confirmed ones, or those of one source or one rule fell by more than half
-    (from MIN_MATCHES or more)
+    (from MIN_MATCHES or more); stored matches whose list the stored run never said, when a debt
+    list is empty now or they are more than half of its matches
 
 Everything else is reported and passes, including a run with nothing stored to compare. A person
 who has read why can publish a held run with --accept (match_lanes run --accept STATE); the reasons
@@ -168,9 +169,23 @@ def check(
             reasons.append(f"{n:,} matches lost with their owners' source: {', '.join(named)}")
         reasons += _collapsed("matches", found["matches"])
         reasons += _collapsed("confirmed matches", found["confirmed"])
+        # A run stored with neither run_debts.parquet nor claims.parquet (Ohio's, 2026-11-23)
+        # never said which list its debts came from: those this week still reads take their list
+        # from it, the rest stay unknown. Always 0 this week, so not a list that collapsed; they
+        # hold the run when a debt list is now empty, or when they are most of the stored matches.
+        unknown = found["by_source"].get("unknown", [0, 0])[0]
+        report["stored_without_source"] = unknown
+        emptied = empty(lake, sorted(set(needed) - set(owner_sources)))
+        if unknown and emptied:
+            reasons.append(f"{unknown:,} stored matches are on debts no list has this week, "
+                           f"and these lists are empty: {', '.join(emptied)}")  # fmt: skip
+        elif unknown >= MIN_MATCHES and unknown > found["matches"][0] * KEPT_SHARE:
+            reasons.append(f"{unknown:,} of {found['matches'][0]:,} stored matches are on debts "
+                           "no list has this week")  # fmt: skip
         for kind in ("source", "rule"):
             for name, counts in found[f"by_{kind}"].items():
-                reasons += _collapsed(f"matches of {kind} {name}", counts)
+                if (kind, name) != ("source", "unknown"):
+                    reasons += _collapsed(f"matches of {kind} {name}", counts)
     report["reasons"] = reasons
     report["accepted"] = bool(reasons) and accept
     report["held"] = bool(reasons) and not accept
@@ -186,6 +201,9 @@ def text(report: dict[str, Any]) -> str:
         return "\n".join([*lines, "  no stored run to compare with"])
     was, now = report["matches"]
     lines.append(f"  open matches {was:,} -> {now:,}")
+    if n := report["stored_without_source"]:
+        lines.append(f"  {n:,} stored matches are on debts no list has this week; the stored run "
+                     "does not say which list they came from")  # fmt: skip
     for change in ("lost", "gained"):
         causes = ", ".join(f"{c} {n:,}" for c, n in report[change].items() if n)
         lines.append(f"  {change}: {causes or 'none'}")

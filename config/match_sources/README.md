@@ -26,3 +26,7 @@ sources:
 
 A source named here is also built by the hosted loader (`equity.lake.match_run_sources`) until its
 load is finished, so do not add one that a session is still loading.
+
+`waiting.yaml` holds debt lists already chosen for a run whose code is not on main yet. No run reads
+it. Once they are registered, `uv run python -m equity.match_wiring promote` moves them into
+`debtors/`.

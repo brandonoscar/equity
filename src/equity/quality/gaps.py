@@ -147,14 +147,20 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="equity.quality.gaps")
     ap.add_argument("only", nargs="*", help="these source ids (default: every stored one)")
     ap.add_argument("--out", type=Path, default=OUT, help="where the build records are kept")
-    ap.add_argument("--offline", action="store_true", help="only the build records in --out")
+    ap.add_argument(
+        "--offline",
+        action="store_true",
+        help="only the build records in --out (also a lake folder)",
+    )
     ap.add_argument("--workers", type=int, default=8)
     args = ap.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
     here = {p.stem for p in args.out.glob("*.json")}
     failed = 0
     if args.offline:
-        ids = sorted(here & set(args.only) if args.only else here)
+        # a loader's own lake folder (<id>/_state.json) will do too
+        here |= {p.parent.name for p in args.out.glob(f"*/{BUNDLE}")}
+        ids = sorted(args.only or here)
     else:
         store = Store(base_url=os.environ.get("SUPABASE_STORAGE_URL", DEFAULT_URL),
                       key=os.environ.get("SUPABASE_SECRET_KEY") or None,
@@ -178,8 +184,14 @@ def main(argv: list[str] | None = None) -> int:
                     failed += 1
     found: list[Gap] = []
     for sid in ids:
-        if (path := args.out / f"{sid}.json").exists():
+        path = args.out / f"{sid}.json"
+        if args.offline and not path.exists():
+            path = args.out / sid / BUNDLE
+        if path.exists():
             found += of_source(sid, json.loads(path.read_text()))
+        elif args.offline:  # never "no gap" for a source that was not looked at
+            print(f"{sid}: not read: no build record in {args.out}", file=sys.stderr)
+            failed += 1
     print(report(found))
     print(f"\n{len(ids) - failed:,} sources read, {len({g.source_id for g in found}):,} with a gap")
     return 1 if failed else 0
