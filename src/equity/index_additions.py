@@ -81,7 +81,8 @@ def holds(db: Path, additions: Iterable[Mapping[str, Any]]) -> bool:
         have = dict(con.execute("SELECT source_id, version FROM sources").fetchall())
     finally:
         con.close()
-    return want.items() <= have.items()
+    # a blank version: this index asks for the source to be read again (_sync_restricted_docs)
+    return all(have.get(s) in (v, "") for s, v in want.items())
 
 
 def load(con: duckdb.DuckDBPyConnection, table: str, parts: list[str],

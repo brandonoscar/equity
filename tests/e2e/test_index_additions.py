@@ -13,8 +13,9 @@ import duckdb
 import pytest
 
 from equity import index_additions as ia
-from equity import search, search_index
+from equity import restricted_docs, search, search_index
 from equity.search_index import SHARE_PREFIX, FileSource, connect
+from tests.e2e import test_restricted_documents as liens
 from tests.e2e.town import CIV, FCIV, FOWN, REC, town
 from tests.e2e.world import write_sources
 from tests.test_search_index import MemStore
@@ -397,3 +398,30 @@ def test_force_pulls_over_a_broken_index(
     mark = search_index.manifest_path(db)
     mark.write_bytes(built[2].objects[MANIFEST])
     assert search_index.pull(built[2], db, tmp_path / "w", log=quiet, force=True) > 1
+
+
+@pytest.mark.parametrize("hidden_when_built", [True, False])
+def test_an_added_county_keeps_its_hidden_liens_hidden(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, hidden_when_built: bool
+) -> None:
+    """Child-support and hospital liens of a recorder that comes as an addition, read by this
+    code or by code from before the rule; a later pull does not start over when a type is no
+    longer hidden."""
+    write_sources(tmp_path / "base", {liens.ROLL: liens.WORLD[liens.ROLL]})
+    write_sources(tmp_path / "rec", {liens.REC: liens.WORLD[liens.REC]})
+    store = MemStore()
+    _shared(tmp_path / "base", tmp_path / "base.duckdb", store)
+    with monkeypatch.context() as m:
+        if not hidden_when_built:
+            m.setattr(restricted_docs, "hidden_types", lambda *_a, **_k: [])
+        _add(tmp_path / "rec", store, [liens.REC], tmp_path)
+    db = tmp_path / "p.duckdb"
+    con = _pulled(store, db)
+    liens._nowhere(con)
+    con.close()
+    if hidden_when_built:
+        monkeypatch.setattr(restricted_docs, "hidden_types", lambda *_a, **_k: [])
+        search_index.pull(store, db, tmp_path / "w", log=quiet, force=True)
+        said: list[str] = []
+        search_index.pull(store, db, tmp_path / "w", log=said.append)
+        assert any("nothing downloaded" in x for x in said)
