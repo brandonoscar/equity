@@ -544,10 +544,13 @@ def test_a_lien_that_names_its_parcel_matches_it(lake: Path, tmp_path: Path) -> 
     assert on["matches_by_rule"]["lien_names_parcel"] == 1
     con = duckdb.connect()
     row = con.execute(
-        "SELECT owner_party_id, parcel_uid, decision FROM "
+        "SELECT owner_party_id, parcel_uid, decision, debtor_on_roll FROM "
         f"'{(tmp_path / 'on').as_posix()}/matches.parquet' WHERE rule_id = 'lien_names_parcel'"
     ).fetchone()
-    assert row == (None, "p3", "auto")
+    # The parcel is matched with no name needed. Its owner on the roll now (MARY JONES) does
+    # not carry the debtor's surname (SMITH), so the match is review, not auto
+    # (test_a_debt_on_a_parcel_whose_owner_now_is_someone_else_is_only_review).
+    assert row == (None, "p3", "review", False)
 
 
 def test_liens_without_a_named_debtor_are_owed_by_the_parcel_owner(tmp_path: Path) -> None:
@@ -3012,6 +3015,8 @@ def test_a_debt_on_a_parcel_whose_owner_now_is_someone_else_is_only_review(
         "t3": ("d3", "TESTCO DELTA LLC", "p3"),  # one of two owners: on the roll
         "t4": ("d4", "TESTOWNER ECHO", "p4"),  # shares only the surname: not on the roll
         "t5": (None, None, "p5"),  # names no debtor: the owner-of: stand-in, as before
+        "t6": ("d6", "TESTOWNER A M & TESTOWNER M", "p6"),  # the same couple, by initials
+        "t7": ("d7", "TESTOWNER K", "p7"),  # another initial: not on the roll
     }
     _write(d / "instrument" / "0.parquet", [
         {"instrument_uid": i, "source_id": "zz.liens", "doc_type": "TAX_LIEN_STATE",
@@ -3029,7 +3034,8 @@ def test_a_debt_on_a_parcel_whose_owner_now_is_someone_else_is_only_review(
         for i, (k, _, _) in debts.items() if k])  # fmt: skip
     owners = [("o1", "ALPHA TESTOWNER", "p1"), ("o2", "TESTBUYER CHARLIE", "p2"),
               ("o3a", "TESTOWNER FOXTROT", "p3"), ("o3b", "TESTCO DELTA, LLC", "p3"),
-              ("o4", "TESTOWNER GOLF", "p4"), ("o5", "TESTOWNER HOTEL", "p5")]  # fmt: skip
+              ("o4", "TESTOWNER GOLF", "p4"), ("o5", "TESTOWNER HOTEL", "p5"),
+              ("o6", "TESTOWNER A M & TESTOWNER M", "p6"), ("o7", "TESTOWNER J", "p7")]  # fmt: skip
     _write(o / "party" / "0.parquet", [
         {"party_id": k, "raw_name": n, "party_kind": "org" if "LLC" in n else "person",
          "org_name_norm": "TESTCO DELTA" if "LLC" in n else None, "address_id": None}
@@ -3039,7 +3045,7 @@ def test_a_debt_on_a_parcel_whose_owner_now_is_someone_else_is_only_review(
     )
     _write(
         o / "parcel" / "0.parquet",
-        [{"parcel_uid": f"p{n}", "situs_address_id": None} for n in range(1, 6)],
+        [{"parcel_uid": f"p{n}", "situs_address_id": None} for n in range(1, 8)],
     )
     out = tmp_path / "out"
     run(lk, out, ["zz.liens"], ["zz.parcels"], parcel_on_lien=True)
@@ -3052,4 +3058,6 @@ def test_a_debt_on_a_parcel_whose_owner_now_is_someone_else_is_only_review(
         "t3": ("lien_names_parcel", "auto", True),
         "t4": ("lien_names_parcel", "review", False),
         "t5": ("lien_names_parcel", "auto", None),
+        "t6": ("lien_names_parcel", "auto", True),
+        "t7": ("lien_names_parcel", "review", False),
     }

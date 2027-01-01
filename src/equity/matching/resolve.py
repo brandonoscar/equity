@@ -1188,6 +1188,94 @@ FROM debtors d JOIN lots l ON l.instrument_uid = d.instrument_uid
 WHERE l.parcel_uid IN (SELECT parcel_uid FROM o_parcel)
   AND (NOT starts_with(d.party_id, 'owner-of:') OR d.party_id = 'owner-of:' || l.parcel_uid);
 """
+# Words that say what kind of name it is, not whose: they never make two names one party's.
+ROLL_GENERIC = (*STOP, "TRUST", "TRUSTS", "TRUSTEES", "TTEES", "TRS", "REVOCABLE", "REV",
+                "IRREVOCABLE", "LIVING", "FAMILY", "ESTATE", "EST", "HEIRS", "DECEASED", "DECD",
+                "ETUX", "UX", "ETVIR", "VIR", "LLC", "INC", "CORP", "CORPORATION", "COMPANY",
+                "LP", "LLP", "LTD", "PC", "PLLC", "NA", "LIMITED", "PROPERTIES", "PROPERTY",
+                "GROUP", "HOLDINGS", "HOLDING", "INVESTMENTS", "INVESTMENT", "REALTY", "REAL",
+                "MANAGEMENT", "ENTERPRISES", "ASSOCIATES", "PARTNERS", "PARTNERSHIP", "VENTURES",
+                "DEVELOPMENT", "CAPITAL", "SERVICES", "HOMES")  # fmt: skip
+# A debt that names its parcel (lien_names_parcel) is matched to it with no name check. Is
+# its debtor one of the parcel's owners on the roll now? matches.debtor_on_roll:
+#   true   some owner name (each joint owner alone, not the string that prints them all) shares
+#          two of the debtor's words, with nicknames read as formal names; or the debtor has
+#          one such word (a company's, or a person's with an initial), the owner shares it, and
+#          an initial on one side is the first letter of a word on the other, or both are a
+#          surname and initials and an initial is the same ("TESTOWNER A M" / "TESTOWNER A")
+#   false  no owner name does, or a person owner's JR / SR differs from the debtor's
+#   NULL   the owner-of: stand-in, a debtor with no word to compare, a bare surname (no
+#          initial) the owner shares, or a parcel with no owner names
+# Words are of two letters or more and not ROLL_GENERIC (THE, TRUST, ESTATE, LLC, ...).
+# false makes the match review, not auto: the property has likely changed hands since the
+# list was made, and a tax debt can still sit on it.
+OWNER_ON_ROLL_SQL = """
+CREATE OR REPLACE TEMP MACRO roll_words(n) AS list_distinct(list_filter(string_split(trim(
+    regexp_replace(upper(coalesce(n, '')), '[^A-Z0-9]+', ' ', 'g')), ' '),
+    lambda w: length(w) >= 2 AND w NOT IN ({generic})));
+CREATE OR REPLACE TEMP MACRO roll_initials(k) AS list_distinct(list_filter(
+    string_split(coalesce(k, ''), ' '), lambda w: length(w) = 1));
+CREATE OR REPLACE TEMP MACRO roll_firsts(ws, drop_) AS list_transform(
+    list_filter(ws, lambda w: NOT list_contains(drop_, w)), lambda w: left(w, 1));
+ALTER TABLE matches ADD COLUMN debtor_on_roll BOOLEAN;
+CREATE TEMP TABLE onroll_lot AS
+SELECT DISTINCT debtor_party_id, instrument_uid, parcel_uid FROM matches
+WHERE rule_id = 'lien_names_parcel' AND NOT starts_with(debtor_party_id, 'owner-of:');
+CREATE TEMP TABLE onroll_d AS
+SELECT DISTINCT l.debtor_party_id, l.instrument_uid, l.parcel_uid,
+       d.party_kind = 'org' AS org, coalesce(d.suffix_key, '') AS sfx,
+       roll_words(CASE WHEN d.party_kind = 'org'
+                       THEN coalesce(nullif(d.org_name_norm, ''), d.raw_name)
+                       ELSE nick_key(d.name_key) END) AS w,
+       CASE WHEN d.party_kind = 'org' THEN []::VARCHAR[]
+            ELSE roll_initials(d.name_key) END AS i
+FROM onroll_lot l JOIN debtors d ON d.party_id = l.debtor_party_id
+ AND d.instrument_uid = l.instrument_uid
+WHERE NOT (d.name_variant IS NULL AND EXISTS (
+    SELECT 1 FROM debtors x WHERE x.party_id = d.party_id
+      AND x.instrument_uid = d.instrument_uid AND x.name_variant = 'joint'));
+CREATE TEMP TABLE onroll_o AS
+SELECT DISTINCT o.parcel_uid, o.party_kind = 'org' AS org, coalesce(o.suffix_key, '') AS sfx,
+       roll_words(CASE WHEN o.party_kind = 'org'
+                       THEN coalesce(nullif(o.org_name_norm, ''), o.raw_name)
+                       ELSE nick_key(o.name_key) END) AS w,
+       CASE WHEN o.party_kind = 'org' THEN []::VARCHAR[]
+            ELSE roll_initials(o.name_key) END AS i
+FROM owners o
+WHERE o.parcel_uid IN (SELECT parcel_uid FROM onroll_lot)
+  AND NOT (o.name_variant IS NULL AND EXISTS (
+    SELECT 1 FROM owners x WHERE x.party_id = o.party_id AND x.parcel_uid = o.parcel_uid
+      AND x.name_variant = 'joint'));
+UPDATE matches SET debtor_on_roll = r.on_roll
+FROM (
+    SELECT debtor_party_id, instrument_uid, parcel_uid, bool_or(v) AS on_roll
+    FROM (
+        SELECT d.debtor_party_id, d.instrument_uid, d.parcel_uid,
+               CASE WHEN len(d.w) = 0 OR len(o.w) = 0 THEN NULL
+                    WHEN NOT d.org AND NOT o.org AND suffix_conflict(d.sfx, o.sfx) THEN false
+                    WHEN len(list_intersect(d.w, o.w)) >= 2 THEN true
+                    WHEN len(list_intersect(d.w, o.w)) = 0 THEN false
+                    WHEN len(d.w) >= 2 AND len(o.w) >= 2 THEN false
+                    WHEN d.org THEN len(d.w) = 1
+                    WHEN len(d.w) = 1 AND len(o.w) = 1 THEN CASE
+                         WHEN len(d.i) = 0 OR len(o.i) = 0 THEN NULL
+                         ELSE len(list_intersect(d.i, o.i)) > 0 END
+                    WHEN len(d.w) = 1 AND len(list_intersect(
+                             d.i, roll_firsts(o.w, d.w))) > 0 THEN true
+                    WHEN len(o.w) = 1 AND len(list_intersect(
+                             o.i, roll_firsts(d.w, o.w))) > 0 THEN true
+                    WHEN len(d.w) = 1 AND len(d.i) = 0 THEN NULL
+                    ELSE false END AS v
+        FROM onroll_d d JOIN onroll_o o ON o.parcel_uid = d.parcel_uid
+    ) GROUP BY ALL
+) r
+WHERE r.debtor_party_id = matches.debtor_party_id
+  AND r.instrument_uid = matches.instrument_uid AND r.parcel_uid = matches.parcel_uid
+  AND matches.rule_id = 'lien_names_parcel';
+UPDATE matches SET decision = 'review', corroborated_by = NULL
+WHERE rule_id = 'lien_names_parcel' AND decision = 'auto' AND NOT debtor_on_roll;
+DROP TABLE onroll_lot; DROP TABLE onroll_d; DROP TABLE onroll_o;
+"""
 # Every address and the addresses it counts as: itself, and, for a unit, its building
 # without the unit ("12 MAIN ST APT 3" <-> "12 MAIN ST"; two different units never pair).
 # Every address rule below joins through addr_alias, so a unit never hides a match.
@@ -1871,6 +1959,8 @@ def match(
     evidence = " ".join(f"WHEN '{r}' THEN '{k}'" for k, rules in EVIDENCE_KIND.items()
                         for r in rules)  # fmt: skip
     variant_rank = "CASE WHEN name_variant IN ('trust', 'estate') THEN 1 ELSE 0 END"
+    generic = ", ".join(f"'{w}'" for w in ROLL_GENERIC)
+    owner_on_roll = OWNER_ON_ROLL_SQL.replace("{generic}", generic)
     timed(
         "decide",
         f"""
@@ -1984,44 +2074,7 @@ def match(
         -- Last, so no evidence lifts them: debts of a list that never says which were paid.
         UPDATE matches SET decision = 'review', corroborated_by = NULL
         WHERE debtor_party_id IN ({review_only_debtors()});
-        -- A debt that names its parcel is matched to it with no name check. Is its debtor one
-        -- of the parcel's owners on the roll now? Yes when some owner's name holds two of the
-        -- debtor's words (all of them, for a one-word name): words of two letters or more, in
-        -- any order. NULL when the debtor is the stand-in owner-of:, has no such words, or
-        -- the parcel has no owner rows. No: the property has likely changed hands since the
-        -- list was made, so the match is review, not auto (a tax debt can still sit on it).
-        ALTER TABLE matches ADD COLUMN debtor_on_roll BOOLEAN;
-        UPDATE matches SET debtor_on_roll = r.on_roll
-        FROM (
-            WITH lot AS (
-                SELECT DISTINCT debtor_party_id, instrument_uid, parcel_uid FROM matches
-                WHERE rule_id = 'lien_names_parcel'
-                  AND NOT starts_with(debtor_party_id, 'owner-of:')
-            ), dw AS (
-                SELECT l.debtor_party_id, l.instrument_uid, l.parcel_uid,
-                       list_distinct(list_filter(string_split(
-                           coalesce(nullif(d.org_name_norm, ''), d.name_key), ' '),
-                           lambda w: length(w) >= 2)) AS w
-                FROM lot l JOIN debtors d ON d.party_id = l.debtor_party_id
-                 AND d.instrument_uid = l.instrument_uid
-            ), ow AS (
-                SELECT DISTINCT parcel_uid, list_distinct(list_filter(string_split(
-                           coalesce(nullif(org_name_norm, ''), name_key), ' '),
-                           lambda w: length(w) >= 2)) AS w
-                FROM owners WHERE parcel_uid IN (SELECT parcel_uid FROM lot)
-            )
-            SELECT dw.debtor_party_id, dw.instrument_uid, dw.parcel_uid,
-                   bool_or(length(list_intersect(dw.w, ow.w)) >= least(2, length(dw.w)))
-                       AS on_roll
-            FROM dw JOIN ow ON ow.parcel_uid = dw.parcel_uid
-            WHERE length(dw.w) > 0 AND length(ow.w) > 0
-            GROUP BY ALL
-        ) r
-        WHERE r.debtor_party_id = matches.debtor_party_id
-          AND r.instrument_uid = matches.instrument_uid AND r.parcel_uid = matches.parcel_uid
-          AND matches.rule_id = 'lien_names_parcel';
-        UPDATE matches SET decision = 'review', corroborated_by = NULL
-        WHERE rule_id = 'lien_names_parcel' AND decision = 'auto' AND NOT debtor_on_roll;
+        {owner_on_roll}
         -- The latest year that gives a value; in that year an appraisal before an assessment
         -- (an assessment can be a fraction of value), a value above 0 before a 0 (a row of
         -- land value only), then the lower of two (never overstated).
