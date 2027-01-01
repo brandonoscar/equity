@@ -14,6 +14,7 @@ case numbers or dollar figures).
 | Is the judgment paid / still unpaid? | `equity.intake_docket.paid`, `unpaid_satisfactions` | `golden_dockets.json` → `test_real_paid_unpaid.py` |
 | Does the debtor still own the parcel (as of a date)? | `equity.schema.temporal.owners_as_of` | `golden_ownership.json` → `test_real_ownership.py` |
 | Gross equity by value source (value less open mortgages) | `equity.forensic.equity_by_value` | `golden_equity.json` → `test_real_equity.py` |
+| Lien life / staleness (years from config) | `equity.rules.searches.sol_rules` | `golden_liens.json` → `test_real_lien_life.py` |
 
 The paid/unpaid functions are pure (they take a docket `facts` mapping), so the golden dockets run
 them directly. Ownership runs against a tiny **in-memory DuckDB** holding only the
@@ -26,8 +27,6 @@ index (`--disable-socket` allows in-memory DuckDB). Same pattern will close equi
 |---|---|---|
 | Identity grade (A/B/C/reject) | `equity.search.grade_pair` (via `match_review._grade`) | Needs the 34 GB DuckDB search index; not available in CI. |
 | Open encumbrances as of a date | `equity.schema.temporal.open_encumbrances_as_of` | In-memory-DuckDB reachable like ownership; planned next pass. |
-| Lien life / staleness | `equity.rules.searches.sol_rules` | Reads `config/sol.yaml`; returns rules to apply — planned next pass. |
-| Lien life / staleness | `equity.rules.searches.sol_rules` | Reads `config/sol.yaml`; returns rules to apply, not a verdict — planned next pass. |
 | Overall lead verdict | (none) | There is no single end-to-end verdict function; that synthesis is the operator's. The harness checks each component, not one combined call. |
 
 ## Closing the gaps
