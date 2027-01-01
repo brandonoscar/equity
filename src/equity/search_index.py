@@ -69,7 +69,7 @@ from equity import (
 )
 from equity.matching import other_interest, parcel_crosswalk, payoff_links
 from equity.matching.resolve import DEBT_KINDS, STOP
-from equity.matching.review import WORDS
+from equity.matching.review import street_sql
 from equity.mortgage_search import (
     EQUITY_LABEL,
     POSSIBLE_VIEWS,
@@ -1017,6 +1017,16 @@ def null_zero_values(con: duckdb.DuckDBPyConnection) -> int:
     return n
 
 
+def rekey_addresses(con: duckdb.DuckDBPyConnection) -> int:
+    """Give every stored address the street key of today's spelling rules. A build adds only the
+    addresses it has not seen, so an older row would keep its old key ("412 4TH ST" beside a new
+    "412 4 ST") and the same-address links would miss it. Returns the rows changed."""
+    row = con.execute("UPDATE addresses SET street_key = nullif(street_norm(line1), '') "
+                      "WHERE street_key IS DISTINCT FROM nullif(street_norm(line1), '')"
+                      ).fetchone()  # fmt: skip
+    return int(row[0]) if row else 0
+
+
 def build_docket_fts(con: duckdb.DuckDBPyConnection) -> int:
     """Full-text index (DuckDB's MIT `fts` extension: BM25, English stemming) over docket
     entry text, so a search can find cases whose docket says "final judgment", "writ of
@@ -1064,15 +1074,10 @@ def connect(db: Path | str = DEFAULT_DB, read_only: bool = False) -> duckdb.Duck
                 '[^A-Z0-9]+', ' ', 'g')), ' '),
             lambda w: length(w) >= 1 AND w NOT IN ({stop})))), ' ');
     """)
-    # The matcher's street_norm (equity.matching.review.street_macro), as a TEMP macro so a
-    # read-only catalog can use it too.
-    pairs = ", ".join(f"'{k}': '{v}'" for k, v in sorted(WORDS.items()))
-    con.execute(f"""
-        CREATE OR REPLACE {kind} street_norm(s) AS array_to_string(list_transform(
-            list_filter(string_split(trim(regexp_replace(upper(coalesce(s, '')),
-                '[^A-Z0-9 ]+', ' ', 'g')), ' '), lambda w: w <> ''),
-            lambda w: coalesce(MAP {{{pairs}}}[w], w)), ' ');
-    """)
+    # The matcher's street_norm itself (equity.matching.review.street_sql), so an address
+    # search and a grade compare a street as the matcher does: FOURTH = 4TH = 4, P.O. BOX =
+    # PO BOX. (A copy here once lacked those two steps.)
+    con.execute(street_sql(kind))
     con.execute(address_macros(kind))  # an address line's parts (equity.mortgage_search)
     con.execute(f"""
         -- American Soundex (first letter + 3 digits; H and W do not separate equal codes).
@@ -1835,7 +1840,7 @@ def index_source(con: duckdb.DuckDBPyConnection, source: Any, source_id: str) ->
         con.execute("""
             INSERT INTO addresses
             SELECT r.address_id, any_value(r.line1), any_value(r.city), any_value(r.state),
-                   any_value(r.zip5), any_value(street_norm(r.line1))
+                   any_value(r.zip5), nullif(any_value(street_norm(r.line1)), '')
             FROM read_parquet(?, union_by_name = true) r
             ANTI JOIN addresses x ON x.address_id = r.address_id
             GROUP BY r.address_id
@@ -2380,9 +2385,21 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
     JOIN parcels p ON p.source_id = owned.src AND p.parcel_uid = owned.parcel_uid
     JOIN names n ON n.source_id = owned.src AND n.party_id = owned.pid
     WHERE p.situs_address_id IS NOT NULL
-), addr_o AS (  -- a JR and a SR at one address are two people: conflicting suffixes never pair
-    SELECT DISTINCT dn.lead_id, oaddr.src, oaddr.pid FROM dn JOIN oaddr USING (lead_id, address_id)
-    WHERE dn.sfx IS NULL OR oaddr.sfx IS NULL OR dn.sfx = oaddr.sfx
+), akey AS (  -- the matcher's address key (resolve addr_key): street_norm(street) + ZIP 5.
+    -- An address with no street ("UNKNOWN", a city alone) is no address: two people who print
+    -- the same one share nothing. at_id: a street and a place, so one record is one address.
+    -- (street_norm in the select, not the filter: there it runs on every address there is)
+    SELECT address_id, nullif(street_norm(line1), '') AS street, street || '|' || zip5 AS k,
+           CASE WHEN street IS NOT NULL AND coalesce(zip5, nullif(trim(city), '')) IS NOT NULL
+                THEN address_id END AS at_id FROM addresses
+    WHERE address_id IN (SELECT address_id FROM dn UNION SELECT address_id FROM oaddr)
+), addr_o AS (  -- one address: the same record, or FOURTH ST = 4TH ST in one ZIP (any city).
+    -- A JR and a SR at one address are two people: conflicting suffixes never pair.
+    SELECT DISTINCT dn.lead_id, oaddr.src, oaddr.pid FROM dn JOIN oaddr USING (lead_id)
+    JOIN akey da ON da.address_id = dn.address_id
+    JOIN akey oa ON oa.address_id = oaddr.address_id
+    WHERE (da.at_id = oa.at_id OR da.k = oa.k)
+      AND (dn.sfx IS NULL OR oaddr.sfx IS NULL OR dn.sfx = oaddr.sfx)
 ), osfx AS (
     SELECT DISTINCT op.lead_id, name_suffix(n.raw_name) AS sfx
     FROM op JOIN names n ON n.source_id = op.src AND n.party_id = op.pid
@@ -2599,9 +2616,17 @@ dp AS (
     JOIN parcels p ON p.source_id = ob.src AND p.parcel_uid = ob.parcel_uid
     JOIN names n ON n.source_id = ob.src AND n.party_id = ob.pid
     WHERE p.situs_address_id IS NOT NULL
+), akey AS (  -- the matcher's address key, as in leads
+    SELECT address_id, nullif(street_norm(line1), '') AS street, street || '|' || zip5 AS k,
+           CASE WHEN street IS NOT NULL AND coalesce(zip5, nullif(trim(city), '')) IS NOT NULL
+                THEN address_id END AS at_id FROM addresses
+    WHERE address_id IN (SELECT address_id FROM rdn UNION SELECT address_id FROM oaddr)
 ), raddr AS (  -- this record's address is an owner's mailing or property address
-    SELECT DISTINCT rdn.lead_id, rdn.debtor_ref FROM rdn JOIN oaddr USING (lead_id, address_id)
-    WHERE rdn.sfx IS NULL OR oaddr.sfx IS NULL OR rdn.sfx = oaddr.sfx
+    SELECT DISTINCT rdn.lead_id, rdn.debtor_ref FROM rdn JOIN oaddr USING (lead_id)
+    JOIN akey da ON da.address_id = rdn.address_id
+    JOIN akey oa ON oa.address_id = oaddr.address_id
+    WHERE (da.at_id = oa.at_id OR da.k = oa.k)
+      AND (rdn.sfx IS NULL OR oaddr.sfx IS NULL OR rdn.sfx = oaddr.sfx)
 ), ozip AS (
     SELECT DISTINCT oaddr.lead_id, a.zip5, oaddr.sfx
     FROM oaddr JOIN addresses a USING (address_id) WHERE a.zip5 IS NOT NULL
@@ -3216,11 +3241,14 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
                     store_unjoined(con, log=print)
                 store_view(con, table, log=print)
                 continue
+            if table == "addresses":
+                rekey_addresses(con)
             sort_table(con, table, keys[table], _sort_work(con))
         if moved:
             build_locators(con, log=print)
         return
     drop_locators(con)
+    rekey_addresses(con)
     parcel_crosswalk.apply_to_index(con)  # an index built before the rule
     payoff_links.apply_to_index(con)  # an index built before the rule
     _withhold_restricted_docs(con, log=print)

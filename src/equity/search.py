@@ -2510,14 +2510,23 @@ def addresses_by_id(con: duckdb.DuckDBPyConnection, ids: Iterable[str | None]
 def pair_names(con: duckdb.DuckDBPyConnection, refs: Iterable[str]
                ) -> dict[tuple[str, str], dict[str, Any]]:  # fmt: skip
     """The name rows grade_pair reads, for many records in one pass over names (which is
-    sorted by name_key, not party_id: each lookup by party scans it)."""
+    sorted by name_key, not party_id: each lookup by party scans it). A record printed with
+    several names or addresses gives its first by name and address, with all in `rows`."""
     pairs = {(a, b) for a, _, b in (r.partition(":") for r in refs)}
-    cols = "source_id, party_id, name_key, name_flag, address_id, name_suffix(raw_name) AS suffix"
+    cols = ("source_id, party_id, name_key, name_flag, address_id, party_kind, org_form, "
+            "name_suffix(raw_name) AS suffix")  # fmt: skip
     rows = _named(con, pairs, cols)
     addr = addresses_by_id(con, (r["address_id"] for r in rows))
     for r in rows:
         r["zip5"] = addr.get(r["address_id"], {}).get("zip5")
-    return {(r["source_id"], r["party_id"]): r for r in rows}
+    by_party: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    for r in sorted(rows, key=lambda r: (str(r["name_key"]), str(r["address_id"]))):
+        by_party[(r["source_id"], r["party_id"])].append(r)
+    for mine in by_party.values():  # "SMITH JOHN" and "SMITH JOHN JR" on one record: a junior
+        said = {k: s for k, s in sorted((r["name_key"], r["suffix"]) for r in mine if r["suffix"])}
+        for r in mine:
+            r["suffix"] = r["suffix"] or said.get(r["name_key"])
+    return {ref: {**mine[0], "rows": mine} for ref, mine in by_party.items()}
 
 
 def grade_pair(
@@ -2534,14 +2543,22 @@ def grade_pair(
                            creditor, nor a deed)
       A matcher_auto       the matcher linked the two automatically
       A name_address       same name_key and the debtor's address is the owner's mailing
-                           address or the owned parcel's property address
+                           address or the owned parcel's property address: the same address
+                           record, or the same street line and ZIP as the matcher compares
+                           them (street_norm: FOURTH ST = 4TH ST; the city is not compared)
       B matcher_review     the matcher linked them for review
-      B name_zip           same name_key and ZIP
+      B name_zip           same name_key, and the debtor's ZIP is the owner's mailing ZIP or
+                           the owned parcel's property ZIP
+      B business_county    same name_key, the debtor is a business, and the owned parcel is in
+                           the county of the court that entered a judgment it owes
       C name_only          same name_key only
       reject               either record is from a restricted debt kind (restricted_record),
                            different names, conflicting generational suffixes (JR vs SR:
-                           name_key drops them, so a father and a son share one), or either
+                           name_key drops them, so a father and a son share one, and so do
+                           TEST FUND LLC and TEST FUND II LLC, two companies), or either
                            name is flagged (name_flag)"""
+    from equity.court_judgments import court_county
+
     if restricted_ref(debtor_ref) or restricted_ref(owner_ref):
         return {"grade": "reject", "rule": "restricted_record", "evidence": []}
     d_src, _, d_pid = debtor_ref.partition(":")
@@ -2576,32 +2593,92 @@ def grade_pair(
     if any(dec == "auto" for dec, _r in links):
         rule = next(r for dec, r in links if dec == "auto")
         return {"grade": "A", "rule": "matcher_auto", "evidence": [f"matcher rule {rule}"]}
-    for r in (d, o):
-        if r["name_flag"]:
-            return {"grade": "reject", "rule": f"flag_{r['name_flag']}", "evidence": []}
-    if d["suffix"] and o["suffix"] and d["suffix"] != o["suffix"]:
-        why = f"debtor suffix {d['suffix']}, owner suffix {o['suffix']}"
-        return {"grade": "reject", "rule": "suffix_conflict", "evidence": [why]}
-    if d["name_key"] != o["name_key"]:
-        if links:
-            return {"grade": "B", "rule": "matcher_review", "evidence": [f"matcher {links[0][1]}"]}
-        return {"grade": "reject", "rule": "different_names", "evidence": []}
     situs = {str(r[0]) for r in con.execute(f"""
         SELECT situs_address_id FROM parcels WHERE source_id = ? AND parcel_uid IN {_in(owned)}
           AND situs_address_id IS NOT NULL""", [o_src]).fetchall()} if owned else set()  # noqa: S608  # fmt: skip
-    if d["address_id"] and (d["address_id"] == o["address_id"] or d["address_id"] in situs):
+    ds, os = d.get("rows", [d]), o.get("rows", [o])
+    addr = addresses_by_id(con, [*situs, *(r["address_id"] for r in (*ds, *os))])
+    county = court_county(d_src)
+    in_county = sorted(p for p in owned if county and p.startswith(county))
+    if in_county and not _owes_judgment(con, d_src, d_pid):
+        in_county = []
+    link = str(links[0][1]) if links else None
+    ways = [_grade_names(a, b, link, situs, addr, in_county) for a in ds for b in os]
+    if any(g["rule"] == "suffix_conflict" for g in ways):  # a link does not outweigh JR vs SR
+        ways = [g for g in ways if g["rule"] != "matcher_review"]
+    return min(ways,
+               key=lambda g: str(g["grade"]) if g["grade"] != "reject" else "Z")  # fmt: skip
+
+
+def _owes_judgment(con: duckdb.DuckDBPyConnection, source_id: str, party_id: str) -> bool:
+    """Whether the party is on the debtor side of a case with a judgment, as court_judgments
+    reads it: its debtors, or its defendants where the court names no debtor."""
+    return bool(con.execute(f"""
+        SELECT 1 FROM case_parties p
+        WHERE {by_key(con, "case_parties", "party_id", [party_id], "p")}
+          AND p.source_id = $source AND p.role IN ('debtor', 'defendant')
+          AND EXISTS (SELECT 1 FROM judgments j
+                      WHERE j.source_id = p.source_id AND j.case_uid = p.case_uid
+                        AND j.entered_on IS NOT NULL)
+          AND (p.role = 'debtor' OR NOT EXISTS (
+               SELECT 1 FROM case_parties x WHERE x.source_id = p.source_id
+                 AND x.case_uid = p.case_uid AND x.role = 'debtor'))
+        LIMIT 1""", {"source": source_id}).fetchone())  # noqa: S608  # fmt: skip
+
+
+def _grade_names(d: dict[str, Any], o: dict[str, Any], link: str | None,
+                 situs: set[str], addr: dict[str, dict[str, Any]], in_county: list[str]
+                 ) -> dict[str, Any]:  # fmt: skip
+    """grade_pair's rules on one printed name and address of each record. link: the rule of a
+    matcher link kept for review; situs: the ids of the owned parcels' property addresses; addr:
+    the address rows; in_county: the owned parcels in the county of the court whose judgment the
+    debtor owes."""
+    for r in (d, o):
+        if r["name_flag"]:
+            return {"grade": "reject", "rule": f"flag_{r['name_flag']}", "evidence": []}
+    company = d["party_kind"] == "org" or d["org_form"]
+    if d["suffix"] != o["suffix"] and (company or (d["suffix"] and o["suffix"])):
+        why = f"debtor suffix {d['suffix']}, owner suffix {o['suffix']}"
+        return {"grade": "reject", "rule": "suffix_conflict", "evidence": [why]}
+    if d["name_key"] != o["name_key"]:
+        if link:
+            return {"grade": "B", "rule": "matcher_review", "evidence": [f"matcher {link}"]}
+        return {"grade": "reject", "rule": "different_names", "evidence": []}
+    # an address with no street ("UNKNOWN", a city alone) is no address: it links nobody
+    lives = addr.get(d["address_id"] or "", {})
+    placed = lives.get("street") and (lives.get("zip5") or (lives.get("city") or "").strip())
+    if placed and (d["address_id"] == o["address_id"] or d["address_id"] in situs):
         where = "mailing" if d["address_id"] == o["address_id"] else "property"
         return {"grade": "A", "rule": "name_address",
                 "evidence": [f"same name_key and the debtor's address is the owner's {where} "
                              f"address ({d['address_id']})"]}  # fmt: skip
-    if links:
-        return {"grade": "B", "rule": "matcher_review", "evidence": [f"matcher {links[0][1]}"]}
+    # The matcher's address key (resolve addr_key): street_norm of the street line plus ZIP 5,
+    # so FOURTH ST and 4TH ST, or one street with and without its city, are the same address.
+    key = {i: f"{r['street']}|{r['zip5']}" for i, r in addr.items() if r["street"] and r["zip5"]}
+    mine = key.get(d["address_id"] or "")
+    hit = mine and next((i for i in [o["address_id"], *sorted(situs)] if i and key.get(i) == mine
+                         and i != d["address_id"]), None)  # fmt: skip
+    if hit:
+        where = "mailing" if hit == o["address_id"] else "property"
+        return {"grade": "A", "rule": "name_address",
+                "evidence": [f"same name_key and the debtor's address ({d['address_id']}) is the "
+                             f"owner's {where} address ({hit}) spelled another way: both read "
+                             f"{mine!r}"]}  # fmt: skip
+    if link:
+        return {"grade": "B", "rule": "matcher_review", "evidence": [f"matcher {link}"]}
     if d["zip5"] and d["zip5"] == o["zip5"]:
         return {
             "grade": "B",
             "rule": "name_zip",
             "evidence": [f"same name_key and ZIP {d['zip5']}"],
         }
+    if d["zip5"] and d["zip5"] in {addr[i]["zip5"] for i in situs if i in addr}:
+        return {"grade": "B", "rule": "name_zip",
+                "evidence": [f"same name_key and the property's ZIP is {d['zip5']}"]}  # fmt: skip
+    if in_county and company:
+        return {"grade": "B", "rule": "business_county",
+                "evidence": [f"same business name_key {d['name_key']!r}, and {in_county[0]} is in "
+                             "the court's county"]}  # fmt: skip
     return {"grade": "C", "rule": "name_only", "evidence": [f"same name_key {d['name_key']!r}"]}
 
 

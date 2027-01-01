@@ -33,12 +33,14 @@ Per judgment (one row per matched parcel, or one row with no parcel):
                 empty: nothing guessed). obligor_count counts them
   grade         against each owner with the debtor's exact name key in the same state:
                 A same_name_same_address (the debtor's address is the owner's mailing address
-                  or the parcel's situs: the same address_id, as search --grade compares)
+                  or the parcel's situs: the same record, or the same street line and ZIP as
+                  the matcher compares them, as search --grade does)
                 B same_name_same_zip; same_business_same_county (an organization's name, on a
                   parcel in the county of the court; county courts only)
                 C same_name_same_state
                 Names of one word are not matched (surname only), nor names whose suffixes
-                conflict (JR and SR); a debtor whose name matches
+                conflict (JR and SR; for a company, FUND and FUND II too); a debtor
+                whose name matches
                 more than MAX_PARCELS parcels in the state keeps one row with no parcel and
                 owned_parcels counted, since a name that common says nothing.
   state         the source's state; a federal source's from its court id (us.nysd -> NY)
@@ -51,6 +53,7 @@ Per judgment (one row per matched parcel, or one row with no parcel):
 
 from __future__ import annotations
 
+from functools import cache
 from typing import Any
 
 import duckdb
@@ -264,7 +267,12 @@ SELECT p.source_id, p.case_uid, p.party_id,
        CASE WHEN p.role = 'debtor' OR (p.role = 'defendant' AND NOT p.has_debtor) THEN 'debtor'
             WHEN p.role IN ('creditor', 'plaintiff') THEN 'creditor' END AS side,
        n.raw_name, n.name_key, n.party_kind, n.org_form, n.name_flag, a.street_key, a.zip5,
-       n.address_id, name_suffix(n.raw_name) AS suffix
+       n.address_id, coalesce(name_suffix(n.raw_name), max(name_suffix(n.raw_name))
+           OVER (PARTITION BY n.source_id, n.party_id, n.name_key)) AS suffix,  -- JR on any row
+       nullif(street_norm(a.line1), '') AS street,
+       -- a street and a place: a record with none ("UNKNOWN", a city alone) is no address
+       CASE WHEN street IS NOT NULL AND coalesce(a.zip5, nullif(trim(a.city), '')) IS NOT NULL
+            THEN n.address_id END AS at_id
 FROM p JOIN names n ON n.source_id = p.source_id AND n.party_id = p.party_id
 LEFT JOIN addresses a ON a.address_id = n.address_id
 WHERE p.role IN ('debtor', 'defendant', 'creditor', 'plaintiff');
@@ -385,7 +393,9 @@ LEFT JOIN _cj_own_ev e ON d.own AND e.source_id = d.source_id AND e.case_uid = d
 CREATE OR REPLACE TEMP TABLE _cj_keys AS SELECT DISTINCT name_key FROM _cj_debtors;
 
 CREATE OR REPLACE TEMP TABLE _cj_names AS  -- staged: each join builds on the small side
-SELECT n.source_id, n.party_id, n.name_key, n.address_id, name_suffix(n.raw_name) AS suffix
+SELECT n.source_id, n.party_id, n.name_key, n.address_id,
+       coalesce(name_suffix(n.raw_name), max(name_suffix(n.raw_name))
+           OVER (PARTITION BY n.source_id, n.party_id, n.name_key)) AS suffix
 FROM names n JOIN _cj_keys k USING (name_key);
 
 CREATE OR REPLACE TEMP TABLE _cj_own AS
@@ -400,11 +410,12 @@ WITH pc AS (
     SELECT address_id FROM _cj_own WHERE address_id IS NOT NULL
     UNION SELECT situs_address_id FROM pc WHERE situs_address_id IS NOT NULL
 ), ad AS (
-    SELECT a.address_id, a.street_key, a.zip5 FROM addresses a JOIN ids USING (address_id)
+    SELECT a.address_id, nullif(street_norm(a.line1), '') AS street, a.zip5
+    FROM addresses a JOIN ids USING (address_id)
 )
 SELECT o.name_key, o.source_id, o.party_id, o.parcel_uid, sf.state,
-       o.address_id AS m_addr, ma.zip5 AS m_zip, pc.situs_address_id AS s_addr, sa.zip5 AS s_zip,
-       o.suffix
+       o.address_id AS m_addr, ma.zip5 AS m_zip, ma.street AS m_street,
+       pc.situs_address_id AS s_addr, sa.zip5 AS s_zip, sa.street AS s_street, o.suffix
 FROM _cj_own o JOIN _cj_fips sf ON sf.fips = left(o.parcel_uid, 2)
 LEFT JOIN ad ma ON ma.address_id = o.address_id
 LEFT JOIN pc ON pc.source_id = o.source_id AND pc.parcel_uid = o.parcel_uid
@@ -413,18 +424,22 @@ LEFT JOIN ad sa ON sa.address_id = pc.situs_address_id;
 CREATE OR REPLACE TEMP TABLE _cj_match AS
 WITH m AS (
     SELECT d.source_id, d.case_uid, d.party_id, o.parcel_uid,
-           max(CASE WHEN d.address_id IS NOT NULL
-                     AND d.address_id IN (o.m_addr, o.s_addr) THEN 3
+           max(CASE WHEN d.at_id IN (o.m_addr, o.s_addr)
+                     OR (d.street = o.m_street AND d.zip5 = o.m_zip)
+                     OR (d.street = o.s_street AND d.zip5 = o.s_zip) THEN 3
                     WHEN d.zip5 IS NOT NULL AND d.zip5 IN (o.m_zip, o.s_zip) THEN 2
                     WHEN (d.party_kind = 'org' OR d.org_form IS NOT NULL)
                          AND left(o.parcel_uid, 5) = cj.county_fips THEN 1
                     ELSE 0 END) AS level,
-           bool_or(d.address_id IS NOT NULL AND d.address_id = o.s_addr) AS at_situs,
+           coalesce(bool_or(d.at_id = o.s_addr
+                            OR (d.street = o.s_street AND d.zip5 = o.s_zip)), false) AS at_situs,
            list(DISTINCT o.source_id || ':' || o.party_id
                 ORDER BY o.source_id || ':' || o.party_id) AS owner_refs
     FROM _cj_debtors d JOIN _cj cj USING (source_id, case_uid)
     JOIN _cj_owners o ON o.name_key = d.name_key AND o.state = d.state
-    WHERE d.suffix IS NULL OR o.suffix IS NULL OR d.suffix = o.suffix  -- JR vs SR: no match
+    WHERE d.suffix IS NOT DISTINCT FROM o.suffix  -- JR vs SR: no match
+       OR ((d.suffix IS NULL OR o.suffix IS NULL)  -- FUND vs FUND II: two companies
+           AND NOT (d.party_kind = 'org' OR d.org_form IS NOT NULL))
     GROUP BY ALL
 )
 SELECT *, count(*) OVER (PARTITION BY source_id, case_uid, party_id) AS owned_parcels FROM m;
@@ -573,28 +588,37 @@ ORDER BY r.source_id, r.case_uid, r.party_id, r.parcel_uid
 """
 
 
-def _sources(con: duckdb.DuckDBPyConnection) -> list[tuple[str, str | None]]:
-    """(source_id, county FIPS of a county court or None) for court-judgment sources with rows."""
-    from equity.geo import county_by_name
+@cache
+def _judgment_sources() -> frozenset[str]:
+    """The sources of court judgments (config/debt_kinds.yaml), restricted kinds left out."""
     from equity.matching.resolve import debt_kinds, kind_attributes
 
     attrs, restricted = kind_attributes()
-    kinds = debt_kinds()
-    have = {r[0]: r[1] for r in con.execute("SELECT source_id, state FROM sources").fetchall()}
+    return frozenset(src for src, kind in debt_kinds().items() if kind not in restricted
+                     and attrs.get(kind, {}).get("legal_form") == "court_judgment")  # fmt: skip
+
+
+@cache
+def court_county(source_id: str) -> str | None:
+    """The county FIPS of a county court's judgments, which its source id names
+    (fl.citrus.civil); None for any other source and for a state's or a federal court's."""
+    from equity.geo import county_by_name
+
+    state, *rest = source_id.split(".")
+    if source_id not in _judgment_sources() or state == "us":
+        return None
+    try:
+        return county_by_name(state, rest[0]).fips5
+    except (KeyError, IndexError):
+        return None
+
+
+def _sources(con: duckdb.DuckDBPyConnection) -> list[tuple[str, str | None]]:
+    """(source_id, county FIPS of a county court or None) for court-judgment sources with rows."""
+    have = {r[0] for r in con.execute("SELECT source_id FROM sources").fetchall()}
     with_rows = {r[0] for r in con.execute("SELECT DISTINCT source_id FROM judgments").fetchall()}
-    out = []
-    for src, kind in sorted(kinds.items()):
-        if (attrs.get(kind, {}).get("legal_form") != "court_judgment" or kind in restricted
-                or src not in have or src not in with_rows):  # fmt: skip
-            continue
-        state, county = str(have[src] or ""), None
-        if state and state != "US":
-            try:  # a county court's source id names its county (fl.citrus.civil)
-                county = county_by_name(state, src.split(".")[1]).fips5
-            except (KeyError, IndexError):
-                county = None
-        out.append((src, county))
-    return out
+    return [(src, court_county(src)) for src in sorted(_judgment_sources())
+            if src in have and src in with_rows]  # fmt: skip
 
 
 def store_court_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None) -> int:

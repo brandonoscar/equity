@@ -117,7 +117,7 @@ def keys(line: str) -> list[str]:
         if m := _ORDINAL.match(std):
             ways.append(m[1])
         forms.append(list(dict.fromkeys(ways)))
-    out: dict[str, None] = {}
+    out: dict[str, None] = {canon(line): None}  # today's rules first: the cap must not drop it
     for combo in product(*forms):
         out[" ".join(combo)] = None
         if len(out) >= MAX_KEYS:

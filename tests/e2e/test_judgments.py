@@ -1047,3 +1047,142 @@ def test_court_judgments_carry_one_status_and_its_reason(
     config.write_text(yaml.safe_dump(data))
     with pytest.raises(debt_status.UnknownStatusWord, match="DISMISSED AFTER HEARING"):
         store_court_judgments(con)
+
+
+def test_the_grade_tool_agrees_with_the_judgment_list(court: Any) -> None:
+    """--grade gives a listed pair the grade the list gives it: the same ZIP counts at the
+    property as well as at the owner's mailing address, and a business is matched to its
+    namesake in the court's own county."""
+    rules = {"same_name_same_address": "name_address", "same_name_same_zip": "name_zip",
+             "same_business_same_county": "business_county",
+             "same_name_same_state": "name_only"}  # fmt: skip
+    seen = set()
+    for r in court.execute("SELECT debtor_ref, owner_refs, grade, grade_rule FROM court_judgments "
+                           "WHERE parcel_uid IS NOT NULL").fetchall():  # fmt: skip
+        got = [search.grade_pair(court, r[0], ref) for ref in r[1]]
+        assert (r[2], rules[r[3]]) in [(g["grade"], g["rule"]) for g in got], r
+        seen.add(r[3])
+    assert {"same_business_same_county", "same_name_same_zip"} <= seen
+
+
+def test_a_business_match_needs_the_courts_county_and_a_business(court: Any) -> None:
+    def grade() -> str:
+        return str(search.grade_pair(court, *pair)["rule"])
+
+    debtor, owners = court.execute(
+        "SELECT debtor_ref, owner_refs FROM court_judgments "
+        "WHERE grade_rule = 'same_business_same_county'").fetchone()  # fmt: skip
+    pair = (debtor, owners[0])
+    src, pid = debtor.split(":", 1)
+    assert grade() == "business_county"
+    court.execute("UPDATE names SET party_kind = 'person', org_form = NULL "
+                  "WHERE source_id = ? AND party_id = ?", [src, pid])  # fmt: skip
+    assert grade() == "name_only"  # a person's namesake in the county is a lead only
+    court.execute("UPDATE names SET party_kind = 'org' WHERE source_id = ? AND party_id = ?",
+                  [src, pid])  # fmt: skip
+    court.execute("UPDATE owners SET parcel_uid = '12086' || substr(parcel_uid, 6)")
+    assert grade() == "name_only"  # a parcel in another county
+
+
+def test_the_propertys_own_zip_counts(court: Any) -> None:
+    debtor, owners = court.execute(
+        "SELECT debtor_ref, owner_refs FROM court_judgments "
+        "WHERE grade_rule = 'same_name_same_zip'").fetchone()  # fmt: skip
+    osrc, opid = owners[0].split(":", 1)
+    dsrc, dpid = debtor.split(":", 1)
+    court.execute("UPDATE names SET address_id = NULL WHERE source_id = ? AND party_id = ?",
+                  [osrc, opid])  # fmt: skip
+    court.execute("INSERT INTO addresses (address_id, zip5) SELECT 'situs-z', a.zip5 FROM names n "
+                  "JOIN addresses a USING (address_id) WHERE n.source_id = ? AND n.party_id = ?",
+                  [dsrc, dpid])  # fmt: skip
+    court.execute("UPDATE parcels SET situs_address_id = 'situs-z' WHERE parcel_uid IN "
+                  "(SELECT parcel_uid FROM owners WHERE source_id = ? AND party_id = ?)",
+                  [osrc, opid])  # fmt: skip
+    got = search.grade_pair(court, debtor, owners[0])
+    assert (got["grade"], got["rule"]) == ("B", "name_zip") and "property" in got["evidence"][0]
+
+
+@pytest.mark.parametrize("street", ["a-first", "z-last"])
+def test_every_address_a_record_carries_is_compared(court: Any, street: str) -> None:
+    """One debtor printed twice in a case, once with an address elsewhere: the ZIP that matches
+    counts whichever row is read first."""
+    debtor, owners = court.execute(
+        "SELECT debtor_ref, owner_refs FROM court_judgments "
+        "WHERE grade_rule = 'same_name_same_zip'").fetchone()  # fmt: skip
+    src, pid = debtor.split(":", 1)
+    court.execute("INSERT INTO addresses (address_id, zip5) VALUES (?, '99999')", [street])
+    court.execute("CREATE TEMP TABLE one AS SELECT * REPLACE (? AS address_id) FROM names "
+                  "WHERE source_id = ? AND party_id = ?", [street, src, pid])  # fmt: skip
+    court.execute("INSERT INTO names SELECT * FROM one")
+    got = search.grade_pair(court, debtor, owners[0])
+    assert (got["grade"], got["rule"]) == ("B", "name_zip")
+
+
+def test_a_business_that_only_sued_is_not_matched_on_the_county(court: Any) -> None:
+    debtor, owners = court.execute(
+        "SELECT debtor_ref, owner_refs FROM court_judgments "
+        "WHERE grade_rule = 'same_business_same_county'").fetchone()  # fmt: skip
+    pid = debtor.split(":", 1)[1]
+    court.execute("UPDATE case_parties SET role = 'plaintiff' WHERE party_id = ?", [pid])
+    assert search.grade_pair(court, debtor, owners[0])["rule"] == "name_only"
+    court.execute("UPDATE case_parties SET role = 'debtor' WHERE party_id = ?", [pid])
+    assert search.grade_pair(court, debtor, owners[0])["rule"] == "business_county"
+    court.execute("UPDATE judgments SET entered_on = NULL")  # not entered: nothing is owed yet
+    assert search.grade_pair(court, debtor, owners[0])["rule"] == "name_only"
+
+
+def test_a_junior_printed_once_without_jr_is_still_not_his_father(court: Any) -> None:
+    from equity.court_judgments import store_court_judgments
+
+    debtor, owners = court.execute(
+        "SELECT debtor_ref, owner_refs FROM court_judgments "
+        "WHERE grade_rule = 'same_name_same_address'").fetchone()  # fmt: skip
+    (ds, dp), (os_, op) = debtor.split(":", 1), owners[0].split(":", 1)
+    court.execute("CREATE TEMP TABLE one AS SELECT * REPLACE (raw_name || ' JR' AS raw_name) "
+                  "FROM names WHERE source_id = ? AND party_id = ?", [ds, dp])  # fmt: skip
+    court.execute("INSERT INTO names SELECT * FROM one")  # the record says both
+    assert search.grade_pair(court, debtor, owners[0])["grade"] == "A"
+    court.execute("UPDATE names SET raw_name = raw_name || ' SR' WHERE source_id = ? AND "
+                  "party_id = ?", [os_, op])  # fmt: skip
+    assert search.grade_pair(court, debtor, owners[0])["rule"] == "suffix_conflict"
+    store_court_judgments(court)
+    assert not court.execute(
+        "SELECT 1 FROM court_judgments WHERE debtor_ref = ? AND list_contains(owner_refs, ?)",
+        [debtor, owners[0]],
+    ).fetchall()
+
+
+def test_a_companys_second_fund_is_another_company(court: Any) -> None:
+    """name_key drops II, as it drops JR: TEST FUND LLC and TEST FUND II LLC share a key and
+    often an address, but not their debts."""
+    from equity.court_judgments import store_court_judgments
+
+    debtor, owners = court.execute(
+        "SELECT debtor_ref, owner_refs FROM court_judgments "
+        "WHERE grade_rule = 'same_business_same_county'").fetchone()  # fmt: skip
+    src, pid = owners[0].split(":", 1)
+    court.execute("UPDATE names SET raw_name = raw_name || ' II' WHERE source_id = ? AND "
+                  "party_id = ?", [src, pid])  # fmt: skip
+    assert search.grade_pair(court, debtor, owners[0])["rule"] == "suffix_conflict"
+    store_court_judgments(court)
+    assert not court.execute(
+        "SELECT 1 FROM court_judgments WHERE debtor_ref = ? AND list_contains(owner_refs, ?)",
+        [debtor, owners[0]],
+    ).fetchall()
+
+
+def test_a_matcher_link_does_not_outweigh_junior_and_senior(court: Any) -> None:
+    debtor, owners = court.execute(
+        "SELECT debtor_ref, owner_refs FROM court_judgments "
+        "WHERE grade_rule = 'same_name_same_address'").fetchone()  # fmt: skip
+    (ds, dp), (os_, op) = debtor.split(":", 1), owners[0].split(":", 1)
+    court.execute("INSERT INTO m_matches (debtor_party_id, owner_party_id, rule_id, decision) "
+                  "VALUES (?, ?, 'person_name_zip', 'review')", [dp, op])  # fmt: skip
+    court.execute("CREATE TEMP TABLE one AS SELECT * REPLACE ('TESTOWNER ALIAS' AS raw_name, "
+                  "name_key('TESTOWNER ALIAS') AS name_key) FROM names WHERE source_id = ? AND "
+                  "party_id = ?", [ds, dp])  # fmt: skip
+    court.execute("INSERT INTO names SELECT * FROM one")
+    for ref, sfx in (((ds, dp), " JR"), ((os_, op), " SR")):
+        court.execute("UPDATE names SET raw_name = raw_name || ? WHERE source_id = ? AND "
+                      "party_id = ? AND raw_name <> 'TESTOWNER ALIAS'", [sfx, *ref])  # fmt: skip
+    assert search.grade_pair(court, debtor, owners[0])["grade"] == "reject"
