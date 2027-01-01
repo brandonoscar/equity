@@ -1,0 +1,428 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "RELEASE",
+   "dk": "1380970",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 3A2400",
+    "TESTOWNER 931FCC"
+   ],
+   "grantors": [
+    "TESTOWNER 4F82F3"
+   ],
+   "legal": [],
+   "number": "2025-09661",
+   "other_names": [],
+   "page": null,
+   "time": "08:02:50 AM"
+  },
+  {
+   "book": null,
+   "code": "DEED OF TRUST",
+   "dk": "1380971",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 9EF499",
+    "TESTOWNER 225C7B"
+   ],
+   "grantors": [
+    "TESTOWNER 40E165",
+    "TESTOWNER 0C46D8"
+   ],
+   "legal": [],
+   "number": "2025-09662",
+   "other_names": [],
+   "page": null,
+   "time": "08:04:25 AM"
+  },
+  {
+   "book": null,
+   "code": "SP WARRANTY DEED",
+   "dk": "1380972",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 6A63BF"
+   ],
+   "grantors": [
+    "TESTOWNER 5848DC"
+   ],
+   "legal": [],
+   "number": "2025-09663",
+   "other_names": [],
+   "page": null,
+   "time": "08:04:50 AM"
+  },
+  {
+   "book": null,
+   "code": "DISCLAIMER DEED",
+   "dk": "1380973",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 6A63BF"
+   ],
+   "grantors": [
+    "TESTOWNER ACE5FB"
+   ],
+   "legal": [],
+   "number": "2025-09664",
+   "other_names": [],
+   "page": null,
+   "time": "08:04:50 AM"
+  },
+  {
+   "book": null,
+   "code": "POWER OF ATTORNEY",
+   "dk": "1380977",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4E1447 CORP"
+   ],
+   "grantors": [
+    "TESTOWNER F05F85"
+   ],
+   "legal": [],
+   "number": "2025-09668",
+   "other_names": [],
+   "page": null,
+   "time": "08:06:25 AM"
+  },
+  {
+   "book": null,
+   "code": "MODIFICATION",
+   "dk": "1380978",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER DA9058 CORP",
+    "TESTOWNER C7CF59",
+    "TESTOWNER 4F82F3"
+   ],
+   "grantors": [
+    "TESTOWNER 9C7A13",
+    "TESTOWNER 6833D6"
+   ],
+   "legal": [],
+   "number": "2025-09669",
+   "other_names": [],
+   "page": null,
+   "time": "08:07:06 AM"
+  },
+  {
+   "book": null,
+   "code": "ANNEXATION",
+   "dk": "1380985",
+   "filed": "06/02/2025",
+   "grantees": [
+    "PUBLIC"
+   ],
+   "grantors": [
+    "TESTOWNER 3475C5"
+   ],
+   "legal": [],
+   "number": "2025-09676",
+   "other_names": [],
+   "page": null,
+   "time": "10:07:04 AM"
+  },
+  {
+   "book": null,
+   "code": "AFFID COLLECT OF PERSONAL PROP",
+   "dk": "1380986",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER A22D2C"
+   ],
+   "grantors": [
+    "TESTOWNER CF9FD3"
+   ],
+   "legal": [],
+   "number": "2025-09677",
+   "other_names": [],
+   "page": null,
+   "time": "10:21:45 AM"
+  },
+  {
+   "book": null,
+   "code": "JOINT TENANCY DEED",
+   "dk": "1380987",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER A533BE",
+    "TESTOWNER 3322A7"
+   ],
+   "grantors": [
+    "TESTOWNER DA74B1",
+    "TESTOWNER B22918"
+   ],
+   "legal": [],
+   "number": "2025-09678",
+   "other_names": [],
+   "page": null,
+   "time": "10:26:44 AM"
+  },
+  {
+   "book": null,
+   "code": "AFFIDAVIT OF PROPERTY VALUE",
+   "dk": "1380988",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [],
+   "legal": [],
+   "number": "2025-09678RP",
+   "other_names": [],
+   "page": null,
+   "time": "10:26:44 AM"
+  },
+  {
+   "book": null,
+   "code": "LIEN",
+   "dk": "1380989",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4BBD4A",
+    "TESTOWNER 39C0B1"
+   ],
+   "grantors": [
+    "TESTOWNER 5553F1"
+   ],
+   "legal": [],
+   "number": "2025-09679",
+   "other_names": [],
+   "page": null,
+   "time": "10:40:47 AM"
+  },
+  {
+   "book": null,
+   "code": "BENEFICIARY DEED",
+   "dk": "1380990",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4B0301",
+    "TESTOWNER 6C0FDB"
+   ],
+   "grantors": [
+    "TESTOWNER 3DD3D8"
+   ],
+   "legal": [],
+   "number": "2025-09680",
+   "other_names": [],
+   "page": null,
+   "time": "10:42:46 AM"
+  },
+  {
+   "book": null,
+   "code": "QUIT CLAIM DEED",
+   "dk": "1380992",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 72B3CE"
+   ],
+   "grantors": [
+    "TESTOWNER DC8188"
+   ],
+   "legal": [],
+   "number": "2025-09682",
+   "other_names": [],
+   "page": null,
+   "time": "10:56:43 AM"
+  },
+  {
+   "book": null,
+   "code": "UCC RELEASE",
+   "dk": "1380995",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER ACEA0F"
+   ],
+   "grantors": [
+    "TESTOWNER 3B65C1"
+   ],
+   "legal": [],
+   "number": "2025-09685",
+   "other_names": [],
+   "page": null,
+   "time": "11:02:32 AM"
+  },
+  {
+   "book": null,
+   "code": "JUDGMENT",
+   "dk": "1380996",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 892956"
+   ],
+   "grantors": [
+    "TESTOWNER D625C8"
+   ],
+   "legal": [],
+   "number": "2025-09686",
+   "other_names": [],
+   "page": null,
+   "time": "11:07:20 AM"
+  },
+  {
+   "book": null,
+   "code": "UCC",
+   "dk": "1381005",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER FF9071"
+   ],
+   "grantors": [
+    "TESTOWNER 819619"
+   ],
+   "legal": [],
+   "number": "2025-09695",
+   "other_names": [],
+   "page": null,
+   "time": "11:26:01 AM"
+  },
+  {
+   "book": null,
+   "code": "PARTIAL RELEASE",
+   "dk": "1381009",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 9A3145"
+   ],
+   "grantors": [
+    "TESTOWNER A254E8"
+   ],
+   "legal": [],
+   "number": "2025-09699",
+   "other_names": [],
+   "page": null,
+   "time": "11:55:53 AM"
+  },
+  {
+   "book": null,
+   "code": "WARRANTY DEED",
+   "dk": "1381010",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C886A7"
+   ],
+   "grantors": [
+    "TESTOWNER 50D647"
+   ],
+   "legal": [],
+   "number": "2025-09700",
+   "other_names": [],
+   "page": null,
+   "time": "12:36:37 PM"
+  },
+  {
+   "book": null,
+   "code": "DISCLOSURE",
+   "dk": "1381012",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 214676"
+   ],
+   "grantors": [
+    "TESTOWNER 50D647"
+   ],
+   "legal": [],
+   "number": "2025-09701",
+   "other_names": [],
+   "page": null,
+   "time": "12:36:37 PM"
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT",
+   "dk": "1381016",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER DE4FFD"
+   ],
+   "grantors": [
+    "TESTOWNER C7CF59",
+    "TESTOWNER 4F82F3",
+    "TESTOWNER F7CD82",
+    "TESTOWNER F971AC INC"
+   ],
+   "legal": [],
+   "number": "2025-09705",
+   "other_names": [],
+   "page": null,
+   "time": "12:37:42 PM"
+  },
+  {
+   "book": null,
+   "code": "AUTHORITY",
+   "dk": "1381020",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER BCA0CD"
+   ],
+   "grantors": [
+    "TESTOWNER 372079"
+   ],
+   "legal": [],
+   "number": "2025-09709",
+   "other_names": [],
+   "page": null,
+   "time": "12:48:40 PM"
+  },
+  {
+   "book": null,
+   "code": "PERSONAL REPRESENTATIVE",
+   "dk": "1381028",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1E8360"
+   ],
+   "grantors": [
+    "TESTOWNER 314B6E"
+   ],
+   "legal": [],
+   "number": "2025-09716",
+   "other_names": [],
+   "page": null,
+   "time": "01:47:45 PM"
+  },
+  {
+   "book": null,
+   "code": "AFFID OF AFFIXTURE",
+   "dk": "1381029",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4A56EE"
+   ],
+   "grantors": [
+    "TESTOWNER 659393"
+   ],
+   "legal": [],
+   "number": "2025-09717",
+   "other_names": [],
+   "page": null,
+   "time": "01:57:44 PM"
+  },
+  {
+   "book": null,
+   "code": "SP POWER OF ATTORNEY",
+   "dk": "1381040",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 620A98"
+   ],
+   "grantors": [
+    "TESTOWNER A2E27C"
+   ],
+   "legal": [],
+   "number": "2025-09726",
+   "other_names": [],
+   "page": null,
+   "time": "03:12:20 PM"
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 97,
+ "total": 97,
+ "unit": "documents"
+}

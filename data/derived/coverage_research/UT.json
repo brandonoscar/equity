@@ -1,0 +1,38 @@
+[
+ {
+  "fips": "49029",
+  "county": "Morgan County",
+  "record_type": "deeds",
+  "access": "login_required",
+  "evidence": "Mediciland: the data API answers 401 without an Auth0 token (docs/sources/vendor-platforms.md).",
+  "link": "https://search.morgan.utah.gov.mediciland.com/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "49029",
+  "county": "Morgan County",
+  "record_type": "mortgages",
+  "access": "login_required",
+  "evidence": "Mediciland: the data API answers 401 without an Auth0 token (docs/sources/vendor-platforms.md).",
+  "link": "https://search.morgan.utah.gov.mediciland.com/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "49031",
+  "county": "Piute County",
+  "record_type": "deeds",
+  "access": "login_required",
+  "evidence": "Mediciland: the data API answers 401 without an Auth0 token (docs/sources/vendor-platforms.md).",
+  "link": "https://search.piute.utah.gov.mediciland.com/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "49031",
+  "county": "Piute County",
+  "record_type": "mortgages",
+  "access": "login_required",
+  "evidence": "Mediciland: the data API answers 401 without an Auth0 token (docs/sources/vendor-platforms.md).",
+  "link": "https://search.piute.utah.gov.mediciland.com/",
+  "checked": "2026-12-24"
+ }
+]

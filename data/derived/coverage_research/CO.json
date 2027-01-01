@@ -1,0 +1,353 @@
+[
+ {
+  "fips": "08001",
+  "county": "Adams County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://recording.adamscountyco.gov/LandmarkWeb/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08001",
+  "county": "Adams County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://recording.adamscountyco.gov/LandmarkWeb/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08015",
+  "county": "Chaffee County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://recorder.chaffeerecordings.org/LandmarkWeb/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08015",
+  "county": "Chaffee County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://recorder.chaffeerecordings.org/LandmarkWeb/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08019",
+  "county": "Clear Creek County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://erecording.co.clear-creek.co.us:8443/clearcreekrecorder/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08019",
+  "county": "Clear Creek County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://erecording.co.clear-creek.co.us:8443/clearcreekrecorder/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08031",
+  "county": "Denver County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://public.denvercountycourt.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08035",
+  "county": "Douglas County",
+  "record_type": "deeds",
+  "access": "blocked_403",
+  "evidence": "LandmarkWeb at apps.douglas.co.us/LandmarkWeb/ answered a Cloudflare 'Sorry, you have been blocked' page (403) on 2026-12-24.",
+  "link": "https://apps.douglas.co.us/LandmarkWeb",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08035",
+  "county": "Douglas County",
+  "record_type": "mortgages",
+  "access": "blocked_403",
+  "evidence": "LandmarkWeb at apps.douglas.co.us/LandmarkWeb/ answered a Cloudflare 'Sorry, you have been blocked' page (403) on 2026-12-24.",
+  "link": "https://apps.douglas.co.us/LandmarkWeb",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08041",
+  "county": "El Paso County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://publicrecordsearch.elpasoco.com/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08041",
+  "county": "El Paso County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://publicrecordsearch.elpasoco.com/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08059",
+  "county": "Jefferson County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://landrecords.co.jefferson.co.us/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08059",
+  "county": "Jefferson County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://landrecords.co.jefferson.co.us/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08063",
+  "county": "Kit Carson County",
+  "record_type": "deeds",
+  "access": "blocked_403",
+  "evidence": "The search page answered HTTP 403 ('ERROR: The request could not be satisfied') on 2026-12-24; not retried.",
+  "link": "https://kitcarsoncounty.colorado.gov/clerk-recorder/recorder",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08063",
+  "county": "Kit Carson County",
+  "record_type": "mortgages",
+  "access": "blocked_403",
+  "evidence": "The search page answered HTTP 403 ('ERROR: The request could not be satisfied') on 2026-12-24; not retried.",
+  "link": "https://kitcarsoncounty.colorado.gov/clerk-recorder/recorder",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08067",
+  "county": "La Plata County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/LAPCO1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08067",
+  "county": "La Plata County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/LAPCO1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08071",
+  "county": "Las Animas County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/LASCO1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08071",
+  "county": "Las Animas County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/LASCO1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08075",
+  "county": "Logan County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://documents.logancountyco.gov/recorder/web",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08075",
+  "county": "Logan County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://documents.logancountyco.gov/recorder/web",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08083",
+  "county": "Montezuma County",
+  "record_type": "deeds",
+  "access": "login_required",
+  "evidence": "EagleWeb with no guest button (docs/sources/vendor-platforms.md).",
+  "link": "https://eagleweb.co.montezuma.co.us/recorder/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08083",
+  "county": "Montezuma County",
+  "record_type": "mortgages",
+  "access": "login_required",
+  "evidence": "EagleWeb with no guest button (docs/sources/vendor-platforms.md).",
+  "link": "https://eagleweb.co.montezuma.co.us/recorder/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08093",
+  "county": "Park County",
+  "record_type": "deeds",
+  "access": "paid",
+  "evidence": "The county's Online Document Search page links only govpayments.com/co_park/search (a payment portal); no free index found (2026-12-24).",
+  "link": "https://parkcountyco.gov/555/Online-Document-Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08093",
+  "county": "Park County",
+  "record_type": "mortgages",
+  "access": "paid",
+  "evidence": "The county's Online Document Search page links only govpayments.com/co_park/search (a payment portal); no free index found (2026-12-24).",
+  "link": "https://parkcountyco.gov/555/Online-Document-Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08095",
+  "county": "Phillips County",
+  "record_type": "deeds",
+  "access": "blocked_403",
+  "evidence": "The search page answered HTTP 403 ('ERROR: The request could not be satisfied') on 2026-12-24; not retried.",
+  "link": "https://phillipscounty.colorado.gov/departments/clerk-recorder/recording-documents",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08095",
+  "county": "Phillips County",
+  "record_type": "mortgages",
+  "access": "blocked_403",
+  "evidence": "The search page answered HTTP 403 ('ERROR: The request could not be satisfied') on 2026-12-24; not retried.",
+  "link": "https://phillipscounty.colorado.gov/departments/clerk-recorder/recording-documents",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08097",
+  "county": "Pitkin County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "The county page links CountyFusion on countyfusion6.govos.com and countyfusion6.kofiletech.us, whose robots.txt is 'Disallow: /' (docs/sources/vendor-platforms.md).",
+  "link": "https://pitkincounty.com/1051/CountyFusion-Recording-System",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08097",
+  "county": "Pitkin County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "The county page links CountyFusion on countyfusion6.govos.com and countyfusion6.kofiletech.us, whose robots.txt is 'Disallow: /' (docs/sources/vendor-platforms.md).",
+  "link": "https://pitkincounty.com/1051/CountyFusion-Recording-System",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08101",
+  "county": "Pueblo County",
+  "record_type": "deeds",
+  "access": "not_confirmed",
+  "evidence": "The recording page (2026-12-24) links no records search; none found.",
+  "link": "https://pueblocounty.gov/clerk-and-recorder-department/recording",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08101",
+  "county": "Pueblo County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "The recording page (2026-12-24) links no records search; none found.",
+  "link": "https://pueblocounty.gov/clerk-and-recorder-department/recording",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08103",
+  "county": "Rio Blanco County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/RIOCO1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08103",
+  "county": "Rio Blanco County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/RIOCO1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08119",
+  "county": "Teller County",
+  "record_type": "deeds",
+  "access": "login_required",
+  "evidence": "EagleWeb with no guest button (docs/sources/vendor-platforms.md).",
+  "link": "https://erecording.tellercounty.gov/recorder/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08119",
+  "county": "Teller County",
+  "record_type": "mortgages",
+  "access": "login_required",
+  "evidence": "EagleWeb with no guest button (docs/sources/vendor-platforms.md).",
+  "link": "https://erecording.tellercounty.gov/recorder/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08123",
+  "county": "Weld County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Tyler checkHuman CAPTCHA, reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://recording.weld.gov/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08123",
+  "county": "Weld County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Tyler checkHuman CAPTCHA, reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://recording.weld.gov/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08125",
+  "county": "Yuma County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/YUMCO1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08125",
+  "county": "Yuma County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/YUMCO1/Document/Search",
+  "checked": "2026-12-24"
+ }
+]

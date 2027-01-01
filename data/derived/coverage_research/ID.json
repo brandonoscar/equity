@@ -1,0 +1,425 @@
+[
+ {
+  "fips": "16005",
+  "county": "Bannock County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://selfservice.bannockcounty.us/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16005",
+  "county": "Bannock County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://selfservice.bannockcounty.us/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16005",
+  "county": "Bannock County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16007",
+  "county": "Bear Lake County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16009",
+  "county": "Benewah County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16011",
+  "county": "Bingham County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16015",
+  "county": "Boise County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16017",
+  "county": "Bonner County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Tyler checkHuman CAPTCHA, reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://erecorderpublic.bonnercountyid.gov/bonnerweb/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16017",
+  "county": "Bonner County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Tyler checkHuman CAPTCHA, reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://erecorderpublic.bonnercountyid.gov/bonnerweb/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16017",
+  "county": "Bonner County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16021",
+  "county": "Boundary County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16023",
+  "county": "Butte County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16025",
+  "county": "Camas County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16027",
+  "county": "Canyon County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://apps.canyoncounty.id.gov/recsearchrouter",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16027",
+  "county": "Canyon County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://apps.canyoncounty.id.gov/recsearchrouter",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16027",
+  "county": "Canyon County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16029",
+  "county": "Caribou County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16031",
+  "county": "Cassia County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16033",
+  "county": "Clark County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16035",
+  "county": "Clearwater County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16037",
+  "county": "Custer County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16039",
+  "county": "Elmore County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16041",
+  "county": "Franklin County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16043",
+  "county": "Fremont County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16045",
+  "county": "Gem County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16047",
+  "county": "Gooding County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16049",
+  "county": "Idaho County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16051",
+  "county": "Jefferson County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16053",
+  "county": "Jerome County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16055",
+  "county": "Kootenai County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://recorder.kcgov.us/RealEstate/SearchEntry.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16055",
+  "county": "Kootenai County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://recorder.kcgov.us/RealEstate/SearchEntry.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16055",
+  "county": "Kootenai County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16057",
+  "county": "Latah County",
+  "record_type": "deeds",
+  "access": "login_required",
+  "evidence": "Ruled out in docs/sources/vendor-platforms.md (login).",
+  "link": "https://latahcountyid.gov/auditor/audrecordsearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16057",
+  "county": "Latah County",
+  "record_type": "mortgages",
+  "access": "login_required",
+  "evidence": "Ruled out in docs/sources/vendor-platforms.md (login).",
+  "link": "https://latahcountyid.gov/auditor/audrecordsearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16057",
+  "county": "Latah County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16059",
+  "county": "Lemhi County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16061",
+  "county": "Lewis County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16063",
+  "county": "Lincoln County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16065",
+  "county": "Madison County",
+  "record_type": "deeds",
+  "access": "not_answering",
+  "evidence": "The search page answered HTTP 404 ('Not Found') on 2026-12-24; not retried.",
+  "link": "https://recording.co.madison.id.us/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16065",
+  "county": "Madison County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16067",
+  "county": "Minidoka County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16069",
+  "county": "Nez Perce County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16071",
+  "county": "Oneida County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16073",
+  "county": "Owyhee County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16077",
+  "county": "Power County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16079",
+  "county": "Shoshone County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16083",
+  "county": "Twin Falls County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Idaho iCourt: robots.txt and the portal answer 403 with a Cloudflare 'Just a moment' challenge (2026-12-24).",
+  "link": "https://icourt.idaho.gov/",
+  "checked": "2026-12-24"
+ }
+]

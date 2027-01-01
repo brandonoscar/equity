@@ -207,3 +207,22 @@ def test_a_day_at_the_result_cap_is_refused(monkeypatch: pytest.MonkeyPatch) -> 
     a.config = replace(a.config, result_cap=3)
     with pytest.raises(RuntimeError, match="cut of 3"):
         a.fetch(FetchRequest({"day": "2025-03-04"}))
+
+
+def test_one_case_number_on_two_cases_keeps_both_and_flags_it(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Seen on the real site (JP1, 2022-01-12): two CaseIDs filed the same day share a number.
+    monkeypatch.setitem(RESULTS, "301", _results([
+        _row(11, "1DC-25-0001", "JP1", "Debt Claim", "Disposed"),
+        _row(13, "1DC-25-0001", "JP1", "Evictions", "Dismissed"),
+    ]))  # fmt: skip
+    a = _adapter(Site())
+    rows = _rows(a, a.fetch(FetchRequest({"day": "2025-03-04"})))
+    cases = sorted(r["case_uid"] for t, r in rows if t == "court_case")
+    assert cases == ["tx.williamson.jp:1DC-25-0001#11", "tx.williamson.jp:1DC-25-0001#13"]
+    assert {r["case_number_norm"] for t, r in rows if t == "court_case"} == {"1DC-25-0001"}
+    keys = [r["record_key"] for t, r in rows if t == "source_record"]
+    assert len(keys) == len(set(keys)) == 2
+    issues = [r for t, r in rows if t == "data_issue"]
+    assert [i["issue_code"] for i in issues] == ["case_number_repeated"] * 2

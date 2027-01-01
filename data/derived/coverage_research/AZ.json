@@ -1,0 +1,335 @@
+[
+ {
+  "fips": "04001",
+  "county": "Apache County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Cloudflare challenge, Cloudflare Turnstile (HTTP 403, 2026-12-24).",
+  "link": "https://www.apachecountyaz.gov/recorder",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04001",
+  "county": "Apache County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Cloudflare challenge, Cloudflare Turnstile (HTTP 403, 2026-12-24).",
+  "link": "https://www.apachecountyaz.gov/recorder",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04001",
+  "county": "Apache County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Arizona Public Access: every search asks for characters from a verification image (CAPTCHA).",
+  "link": "https://apps.azcourts.gov/publicaccess/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04003",
+  "county": "Cochise County",
+  "record_type": "deeds",
+  "access": "built_not_loaded",
+  "evidence": "Built 2026-12-24 as az.cochise.recorder_index (theCountyRecorder.com, disclaimer click-through, robots.txt 404). Load waits for PR 303 (day-index base).",
+  "link": "https://www.thecountyrecorder.com/Introduction.aspx?CK=18",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04003",
+  "county": "Cochise County",
+  "record_type": "mortgages",
+  "access": "built_not_loaded",
+  "evidence": "Built 2026-12-24 as az.cochise.recorder_index (theCountyRecorder.com, disclaimer click-through, robots.txt 404). Load waits for PR 303 (day-index base).",
+  "link": "https://www.thecountyrecorder.com/Introduction.aspx?CK=18",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04003",
+  "county": "Cochise County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Arizona Public Access: every search asks for characters from a verification image (CAPTCHA).",
+  "link": "https://apps.azcourts.gov/publicaccess/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04005",
+  "county": "Coconino County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://eagleassessor.coconino.az.gov:8444/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04005",
+  "county": "Coconino County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://eagleassessor.coconino.az.gov:8444/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04005",
+  "county": "Coconino County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Arizona Public Access: every search asks for characters from a verification image (CAPTCHA).",
+  "link": "https://apps.azcourts.gov/publicaccess/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04009",
+  "county": "Graham County",
+  "record_type": "deeds",
+  "access": "built_not_loaded",
+  "evidence": "Built 2026-12-24 as az.graham.recorder_index (theCountyRecorder.com, disclaimer click-through, robots.txt 404). Load waits for PR 303 (day-index base).",
+  "link": "https://www.thecountyrecorder.com/Introduction.aspx?CK=1",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04009",
+  "county": "Graham County",
+  "record_type": "mortgages",
+  "access": "built_not_loaded",
+  "evidence": "Built 2026-12-24 as az.graham.recorder_index (theCountyRecorder.com, disclaimer click-through, robots.txt 404). Load waits for PR 303 (day-index base).",
+  "link": "https://www.thecountyrecorder.com/Introduction.aspx?CK=1",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04009",
+  "county": "Graham County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Arizona Public Access: every search asks for characters from a verification image (CAPTCHA).",
+  "link": "https://apps.azcourts.gov/publicaccess/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04011",
+  "county": "Greenlee County",
+  "record_type": "deeds",
+  "access": "built_not_loaded",
+  "evidence": "Built 2026-12-24 as az.greenlee.recorder_index (theCountyRecorder.com, disclaimer click-through, robots.txt 404). Load waits for PR 303 (day-index base).",
+  "link": "https://www.thecountyrecorder.com/Introduction.aspx?CK=2",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04011",
+  "county": "Greenlee County",
+  "record_type": "mortgages",
+  "access": "built_not_loaded",
+  "evidence": "Built 2026-12-24 as az.greenlee.recorder_index (theCountyRecorder.com, disclaimer click-through, robots.txt 404). Load waits for PR 303 (day-index base).",
+  "link": "https://www.thecountyrecorder.com/Introduction.aspx?CK=2",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04011",
+  "county": "Greenlee County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Arizona Public Access: every search asks for characters from a verification image (CAPTCHA).",
+  "link": "https://apps.azcourts.gov/publicaccess/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04012",
+  "county": "La Paz County",
+  "record_type": "deeds",
+  "access": "held_technical",
+  "evidence": "theCountyRecorder.com prints no party side (grantor/grantee) for this county's rows, so parties cannot be given roles without opening each document page; held for the owner (2026-12-24).",
+  "link": "https://www.thecountyrecorder.com/Introduction.aspx?CK=3",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04012",
+  "county": "La Paz County",
+  "record_type": "mortgages",
+  "access": "held_technical",
+  "evidence": "theCountyRecorder.com prints no party side (grantor/grantee) for this county's rows, so parties cannot be given roles without opening each document page; held for the owner (2026-12-24).",
+  "link": "https://www.thecountyrecorder.com/Introduction.aspx?CK=3",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04012",
+  "county": "La Paz County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Arizona Public Access: every search asks for characters from a verification image (CAPTCHA).",
+  "link": "https://apps.azcourts.gov/publicaccess/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04013",
+  "county": "Maricopa County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Cloudflare challenge, Cloudflare Turnstile (HTTP 403, 2026-12-24).",
+  "link": "https://recorder.maricopa.gov/recording/document-search.html",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04013",
+  "county": "Maricopa County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Cloudflare challenge, Cloudflare Turnstile (HTTP 403, 2026-12-24).",
+  "link": "https://recorder.maricopa.gov/recording/document-search.html",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04013",
+  "county": "Maricopa County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://www.superiorcourt.maricopa.gov/docket/CivilCourtCases/caseSearch.asp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04015",
+  "county": "Mohave County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Tyler checkHuman CAPTCHA, reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://eaglerss.mohave.gov/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04015",
+  "county": "Mohave County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Tyler checkHuman CAPTCHA, reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://eaglerss.mohave.gov/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04015",
+  "county": "Mohave County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Arizona Public Access: every search asks for characters from a verification image (CAPTCHA).",
+  "link": "https://apps.azcourts.gov/publicaccess/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04017",
+  "county": "Navajo County",
+  "record_type": "deeds",
+  "access": "held_technical",
+  "evidence": "theCountyRecorder.com prints no party side (grantor/grantee) for this county's rows, so parties cannot be given roles without opening each document page; held for the owner (2026-12-24).",
+  "link": "https://www.thecountyrecorder.com/Introduction.aspx?CK=4",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04017",
+  "county": "Navajo County",
+  "record_type": "mortgages",
+  "access": "held_technical",
+  "evidence": "theCountyRecorder.com prints no party side (grantor/grantee) for this county's rows, so parties cannot be given roles without opening each document page; held for the owner (2026-12-24).",
+  "link": "https://www.thecountyrecorder.com/Introduction.aspx?CK=4",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04017",
+  "county": "Navajo County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Arizona Public Access: every search asks for characters from a verification image (CAPTCHA).",
+  "link": "https://apps.azcourts.gov/publicaccess/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04019",
+  "county": "Pima County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Cloudflare challenge, Cloudflare Turnstile (HTTP 403, 2026-12-24).",
+  "link": "https://recorder.pima.gov/PublicSearch",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04019",
+  "county": "Pima County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Cloudflare challenge, Cloudflare Turnstile (HTTP 403, 2026-12-24).",
+  "link": "https://recorder.pima.gov/PublicSearch",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04019",
+  "county": "Pima County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://wwww.cosc.pima.gov/PublicDocs/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04021",
+  "county": "Pinal County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Cloudflare challenge, Cloudflare Turnstile (HTTP 403, 2026-12-24).",
+  "link": "https://acclaim.pinalcountyaz.gov/AcclaimWeb/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04021",
+  "county": "Pinal County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Cloudflare challenge, Cloudflare Turnstile (HTTP 403, 2026-12-24).",
+  "link": "https://acclaim.pinalcountyaz.gov/AcclaimWeb/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04021",
+  "county": "Pinal County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Arizona Public Access: every search asks for characters from a verification image (CAPTCHA).",
+  "link": "https://apps.azcourts.gov/publicaccess/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04023",
+  "county": "Santa Cruz County",
+  "record_type": "deeds",
+  "access": "held_technical",
+  "evidence": "theCountyRecorder.com prints no party side (grantor/grantee) for this county's rows, so parties cannot be given roles without opening each document page; held for the owner (2026-12-24).",
+  "link": "https://www.thecountyrecorder.com/Introduction.aspx?CK=8",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04023",
+  "county": "Santa Cruz County",
+  "record_type": "mortgages",
+  "access": "held_technical",
+  "evidence": "theCountyRecorder.com prints no party side (grantor/grantee) for this county's rows, so parties cannot be given roles without opening each document page; held for the owner (2026-12-24).",
+  "link": "https://www.thecountyrecorder.com/Introduction.aspx?CK=8",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04023",
+  "county": "Santa Cruz County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Arizona Public Access: every search asks for characters from a verification image (CAPTCHA).",
+  "link": "https://apps.azcourts.gov/publicaccess/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04025",
+  "county": "Yavapai County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Arizona Public Access: every search asks for characters from a verification image (CAPTCHA).",
+  "link": "https://apps.azcourts.gov/publicaccess/",
+  "checked": "2026-12-24"
+ }
+]

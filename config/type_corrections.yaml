@@ -5,18 +5,18 @@ summary:
     type. Party roles (who owes / who is owed) are NOT changed here: the raw grantor/grantee -> debtor/creditor
     direction is county-specific and not in the code table, so it stays as the config has it (''other'')
     and is flagged for review. Regenerate with: uv run python quality/hidden_types.py --corrections config/type_corrections.yaml'
-  clear_codes: 2224
-  counties: 241
-  confident: 1119
-  review: 1105
+  clear_codes: 2247
+  counties: 246
+  confident: 1129
+  review: 1118
   by_type:
     ABSTRACT_OF_JUDGMENT: 10
     HOA_LIEN: 18
-    JUDGMENT_LIEN: 115
+    JUDGMENT_LIEN: 116
     MECHANICS_LIEN: 43
     PARTIAL_RELEASE: 91
-    RELEASE: 649
-    STATUTORY_LIEN: 121
+    RELEASE: 656
+    STATUTORY_LIEN: 123
     TAX_LIEN_FEDERAL: 58
     TAX_LIEN_STATE: 14
 corrections:
@@ -277,7 +277,7 @@ corrections:
   name: PARTIAL JUDGMENT
   from: OTHER
   to: JUDGMENT_LIEN
-  basis: name
+  basis: learned
 - source_id: ms.copiah.recorder_index
   code: JUDGEMENT
   name: JUDGEMENT
@@ -704,6 +704,12 @@ corrections:
   from: OTHER
   to: JUDGMENT_LIEN
   basis: name
+- source_id: ut.kane.recorder_index
+  code: CORRECTED JUDGMENT
+  name: CORRECTED JUDGMENT
+  from: OTHER
+  to: JUDGMENT_LIEN
+  basis: learned
 - source_id: ut.kane.recorder_index
   code: JUDGMENT STATEMENT
   name: JUDGMENT STATEMENT
@@ -1682,6 +1688,12 @@ corrections:
   from: OTHER
   to: PARTIAL_RELEASE
   basis: name
+- source_id: az.greenlee.recorder_index
+  code: DISCHARGE OF PROPERTY FEDERAL TAX LIEN
+  name: DISCHARGE OF PROPERTY FEDERAL TAX LIEN
+  from: OTHER
+  to: RELEASE
+  basis: name
 - source_id: ca.lassen.recorder_index
   code: CANCELLATION OF LIEN
   name: CANCELLATION OF LIEN
@@ -1751,6 +1763,30 @@ corrections:
 - source_id: ca.mendocino.recorder_index
   code: SATISFACTION JUDGMT (11.00) (R)
   name: SATISFACTION JUDGMT (11.00) (R)
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: co.broomfield.recorder_index
+  code: RELEASE OF GOVERNMENT LIEN
+  name: RELEASE OF GOVERNMENT LIEN
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: co.broomfield.recorder_index
+  code: SATISFACTION
+  name: SATISFACTION
+  from: OTHER
+  to: RELEASE
+  basis: learned
+- source_id: co.broomfield.recorder_index
+  code: UCC TERMINATION
+  name: UCC TERMINATION
+  from: OTHER
+  to: RELEASE
+  basis: learned
+- source_id: co.broomfield.recorder_index
+  code: WITHDRAWAL OF FILED NOTICE OF FED TAX LIEN AFTER RELEASE
+  name: WITHDRAWAL OF FILED NOTICE OF FED TAX LIEN AFTER RELEASE
   from: OTHER
   to: RELEASE
   basis: name
@@ -4868,6 +4904,18 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: learned
+- source_id: ut.millard.recorder_index
+  code: PART RELEASE LIEN
+  name: PART RELEASE LIEN
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: ut.millard.recorder_index
+  code: RENUNCIATION & RECONVEY OF GIFT
+  name: RENUNCIATION & RECONVEY OF GIFT
+  from: OTHER
+  to: RELEASE
+  basis: name
 - source_id: ut.sanpete.recorder_index
   code: RELEASE ROLLBACK TAX LIEN
   name: RELEASE ROLLBACK TAX LIEN
@@ -5371,7 +5419,7 @@ corrections:
   name: RELEASE OF FEDERAL LIEN
   from: OTHER
   to: RELEASE
-  basis: name
+  basis: learned
 - source_id: wa.thurston.recorder_index
   code: UCC TERMINATION
   name: UCC TERMINATION
@@ -5425,7 +5473,7 @@ corrections:
   name: RELEASE OF FEDERAL LIEN
   from: OTHER
   to: RELEASE
-  basis: name
+  basis: learned
 - source_id: wa.walla_walla.recorder_index
   code: RELEASE OF TAX LIEN
   name: RELEASE OF TAX LIEN
@@ -5607,6 +5655,12 @@ corrections:
   to: STATUTORY_LIEN
   basis: learned
 - source_id: ca.trinity.recorder_index
+  code: LIEN
+  name: LIEN
+  from: OTHER
+  to: STATUTORY_LIEN
+  basis: learned
+- source_id: co.broomfield.recorder_index
   code: LIEN
   name: LIEN
   from: OTHER
@@ -6065,6 +6119,12 @@ corrections:
 - source_id: ut.kane.recorder_index
   code: NOTICE OF LIEN
   name: NOTICE OF LIEN
+  from: OTHER
+  to: STATUTORY_LIEN
+  basis: learned
+- source_id: ut.millard.recorder_index
+  code: LIEN
+  name: LIEN
   from: OTHER
   to: STATUTORY_LIEN
   basis: learned
@@ -6740,6 +6800,16 @@ review:
   name: TERM LIEN
   says: lien
   reason: exact type not stated by the name
+- source_id: az.graham.recorder_index
+  code: REL SUBORD LIEN
+  name: REL SUBORD LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: az.graham.recorder_index
+  code: SUBORDN/LIEN RG
+  name: SUBORDN/LIEN RG
+  says: lien
+  reason: exact type not stated by the name
 - source_id: ca.lassen.recorder_index
   code: CERTIFICATE OF LIEN
   name: CERTIFICATE OF LIEN
@@ -6803,6 +6873,21 @@ review:
 - source_id: ca.mendocino.recorder_index
   code: NOTICE OF TAX LIEN (R)
   name: NOTICE OF TAX LIEN (R)
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.broomfield.recorder_index
+  code: GOVERNMENT LIEN
+  name: GOVERNMENT LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.broomfield.recorder_index
+  code: NOTICE OF INTENT TO FILE LIEN STATE
+  name: NOTICE OF INTENT TO FILE LIEN STATE
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.broomfield.recorder_index
+  code: TAX LIEN
+  name: TAX LIEN
   says: lien
   reason: exact type not stated by the name
 - source_id: co.garfield.recorder_index
@@ -9416,11 +9501,6 @@ review:
   says: lien
   reason: exact type not stated by the name
 - source_id: ut.kane.recorder_index
-  code: CORRECTED JUDGMENT
-  name: CORRECTED JUDGMENT
-  says: lien
-  reason: exact type not stated by the name
-- source_id: ut.kane.recorder_index
   code: FAA ROLLBACK TAX LIEN
   name: FAA ROLLBACK TAX LIEN
   says: lien
@@ -9433,6 +9513,11 @@ review:
 - source_id: ut.kane.recorder_index
   code: WD WITH VENDOR'S LIEN
   name: WD WITH VENDOR'S LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: ut.millard.recorder_index
+  code: CERT REL ROLLBACK LIEN
+  name: CERT REL ROLLBACK LIEN
   says: lien
   reason: exact type not stated by the name
 - source_id: ut.sanpete.recorder_index
@@ -10105,6 +10190,21 @@ review:
   name: TAX LIEN WITHDRAWAL
   says: lien
   reason: exact type not stated by the name
+- source_id: az.cochise.recorder_index
+  code: REVOCABLE TRUST
+  name: REVOCABLE TRUST
+  says: release
+  reason: exact type not stated by the name
+- source_id: az.cochise.recorder_index
+  code: UCC PARTIAL RELEASE
+  name: UCC PARTIAL RELEASE
+  says: release
+  reason: exact type not stated by the name
+- source_id: az.cochise.recorder_index
+  code: UCC RELEASE
+  name: UCC RELEASE
+  says: release
+  reason: exact type not stated by the name
 - source_id: ca.lassen.recorder_index
   code: CANCELLATION DEED
   name: CANCELLATION DEED
@@ -10133,6 +10233,11 @@ review:
 - source_id: ca.mendocino.recorder_index
   code: SATISFACTION (R)
   name: SATISFACTION (R)
+  says: release
+  reason: exact type not stated by the name
+- source_id: co.broomfield.recorder_index
+  code: TAX DEFERRAL CERTIFICATE RELEASE
+  name: TAX DEFERRAL CERTIFICATE RELEASE
   says: release
   reason: exact type not stated by the name
 - source_id: co.garfield.recorder_index
@@ -11708,6 +11813,26 @@ review:
 - source_id: ut.kane.recorder_index
   code: SATISFACTION OF MTG
   name: SATISFACTION OF MTG
+  says: release
+  reason: exact type not stated by the name
+- source_id: ut.millard.recorder_index
+  code: RELEASE DEED UPON DEATH
+  name: RELEASE DEED UPON DEATH
+  says: release
+  reason: exact type not stated by the name
+- source_id: ut.millard.recorder_index
+  code: REVOC TRUSTEE DEED
+  name: REVOC TRUSTEE DEED
+  says: release
+  reason: exact type not stated by the name
+- source_id: ut.millard.recorder_index
+  code: UCC PART RELEASEL
+  name: UCC PART RELEASEL
+  says: release
+  reason: exact type not stated by the name
+- source_id: ut.millard.recorder_index
+  code: UCC RELEASE
+  name: UCC RELEASE
   says: release
   reason: exact type not stated by the name
 - source_id: ut.sanpete.recorder_index

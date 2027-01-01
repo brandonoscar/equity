@@ -1,0 +1,236 @@
+[
+ {
+  "fips": "32003",
+  "county": "Clark County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://recorderecomm.clarkcountynv.gov/AcclaimWeb/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32003",
+  "county": "Clark County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://recorderecomm.clarkcountynv.gov/AcclaimWeb/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32005",
+  "county": "Douglas County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://recorder-search.douglasnv.us/Recording",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32005",
+  "county": "Douglas County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://recorder-search.douglasnv.us/Recording",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32005",
+  "county": "Douglas County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://recorder-search.douglasnv.us/Recording",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32015",
+  "county": "Lander County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Tyler checkHuman CAPTCHA, reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://selfservice.landercountynv.org/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32015",
+  "county": "Lander County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Tyler checkHuman CAPTCHA, reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://selfservice.landercountynv.org/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32015",
+  "county": "Lander County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Tyler checkHuman CAPTCHA, reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://selfservice.landercountynv.org/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32017",
+  "county": "Lincoln County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://recording.lincolncountynv.org:8443/DigitalResearchRoom/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32017",
+  "county": "Lincoln County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://recording.lincolncountynv.org:8443/DigitalResearchRoom/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32017",
+  "county": "Lincoln County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://recording.lincolncountynv.org:8443/DigitalResearchRoom/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32019",
+  "county": "Lyon County",
+  "record_type": "deeds",
+  "access": "built_loading",
+  "evidence": "Built 2026-12-24 as nv.lyon.recorder_index (Tyler Self-Service on the county's domain; disclaimer has no automation clause, no CAPTCHA, robots.txt 404); load started 2026-12-24. Deeds, deeds of trust, releases, federal tax liens and judgments are in the one recorder index.",
+  "link": "https://records.lyon-county.org/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32019",
+  "county": "Lyon County",
+  "record_type": "mortgages",
+  "access": "built_loading",
+  "evidence": "Built 2026-12-24 as nv.lyon.recorder_index (Tyler Self-Service on the county's domain; disclaimer has no automation clause, no CAPTCHA, robots.txt 404); load started 2026-12-24. Deeds, deeds of trust, releases, federal tax liens and judgments are in the one recorder index.",
+  "link": "https://records.lyon-county.org/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32019",
+  "county": "Lyon County",
+  "record_type": "judgments",
+  "access": "built_loading",
+  "evidence": "Built 2026-12-24 as nv.lyon.recorder_index (Tyler Self-Service on the county's domain; disclaimer has no automation clause, no CAPTCHA, robots.txt 404); load started 2026-12-24. Deeds, deeds of trust, releases, federal tax liens and judgments are in the one recorder index.",
+  "link": "https://records.lyon-county.org/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32021",
+  "county": "Mineral County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Tyler checkHuman CAPTCHA, reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://records.mineralcountynv.us/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32021",
+  "county": "Mineral County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Tyler checkHuman CAPTCHA, reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://records.mineralcountynv.us/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32021",
+  "county": "Mineral County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Tyler checkHuman CAPTCHA, reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://records.mineralcountynv.us/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32027",
+  "county": "Pershing County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://selfservice.pershingcountynv.gov/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32027",
+  "county": "Pershing County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://selfservice.pershingcountynv.gov/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32027",
+  "county": "Pershing County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://selfservice.pershingcountynv.gov/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32033",
+  "county": "White Pine County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://recorder.whitepinecountynv.gov:444/DigitalResearchRoom",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32033",
+  "county": "White Pine County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://recorder.whitepinecountynv.gov:444/DigitalResearchRoom",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32033",
+  "county": "White Pine County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://recorder.whitepinecountynv.gov:444/DigitalResearchRoom",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32510",
+  "county": "Carson City",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://landmark.carsoncity.gov/LandmarkWeb/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32510",
+  "county": "Carson City",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://landmark.carsoncity.gov/LandmarkWeb/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "32510",
+  "county": "Carson City",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://landmark.carsoncity.gov/LandmarkWeb/",
+  "checked": "2026-12-24"
+ }
+]

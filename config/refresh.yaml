@@ -1542,6 +1542,7 @@ publisher_updates:
   ri.cumberland.recorder_index: null
   ca.modoc.recorder_index: null
   ca.siskiyou.recorder_index: null
+  ca.stanislaus.recorder_index: null
   fl.brevard.recorder_index: null
   fl.highlands.recorder_index: null
   fl.volusia.recorder_index: null
@@ -1716,6 +1717,7 @@ publisher_updates:
   tx.potter.recorder_index: null
   id.bonneville.recorder_index: null
   nv.nye.recorder_index: null
+  nv.lyon.recorder_index: null
   tx.lavaca.recorder_index: null
   tx.wichita.recorder_index: null
   ca.humboldt.recorder_index: null
@@ -1760,6 +1762,10 @@ publisher_updates:
   tx.washington.recorder_index: null
   ms.copiah.recorder_index: null
   ms.lowndes.recorder_index: null
+  # theCountyRecorder.com (AZ): no cadence checked yet.
+  az.cochise.recorder_index: null
+  az.graham.recorder_index: null
+  az.greenlee.recorder_index: null
   # Yearly county tax lists (AK, ID): each year's file is a new address, set by hand.
   id.valley.pending_tax_deeds: null
   ak.kodiak_island.delinquent_property_tax: null
@@ -1795,12 +1801,15 @@ publisher_updates:
   # Tyler EagleWeb (guest sessions) and Tyler Self-Service counties added with them: no
   # cadence checked yet.
   ca.mendocino.recorder_index: null
+  ca.lassen.recorder_index: null
+  co.broomfield.recorder_index: null
   mt.lewis_and_clark.recorder_index: null
   nc.johnston.recorder_index: null
   nm.grant.recorder_index: null
   ut.box_elder.recorder_index: null
   ut.iron.recorder_index: null
   ut.kane.recorder_index: null
+  ut.millard.recorder_index: null
   ut.sevier.recorder_index: null
   ut.summit.recorder_index: null
   ut.tooele.recorder_index: null

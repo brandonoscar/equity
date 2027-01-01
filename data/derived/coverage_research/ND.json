@@ -1,0 +1,20 @@
+[
+ {
+  "fips": "38021",
+  "county": "Dickey County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows /; the page answered 403 on 2026-12-24.",
+  "link": "https://idocmarket.com/DICND2/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "38021",
+  "county": "Dickey County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows /; the page answered 403 on 2026-12-24.",
+  "link": "https://idocmarket.com/DICND2/Document/Search",
+  "checked": "2026-12-24"
+ }
+]

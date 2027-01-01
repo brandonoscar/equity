@@ -106,6 +106,8 @@ sources:
                                 "ABSTRACT OF JUDGEMENT (WITH PROOF OF SER": abstract,
                                 "APPLIC FOR & RENEWAL OF JDGMT": renewal}
   ca.modoc.recorder_index: {ABST JDGT: abstract, JUDGEMENT RENEWAL: renewal}
+  ca.stanislaus.recorder_index: {ABSTRACT OF JUDGMENT: abstract, RENEW JUDG: renewal,
+                                 NTCE RN JUDG: renewal, ASGMT JUDG: assignment}
   ca.nevada.recorder_index: {ABSTRACT OF JUDGEMENT: abstract}
   # Support abstracts stay out (family-support records), and so does Trinity: its two JUDGEMENT
   # ABSTRACT codes (JABF, JABS) print the same name and one may be the support form.
@@ -243,6 +245,7 @@ sources:
   wa.whatcom.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}
   ut.sevier.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # Tyler EagleWeb
   ut.summit.recorder_index: {JUDGEMENT ASSIGNMENT: assignment}  # Tyler EagleWeb, spelt as listed
+  ca.lassen.recorder_index: {ASSIGNMENT JUDGMENT: assignment}  # Tyler EagleWeb
   wa.kitsap.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # Tyler EagleWeb
   ok.cleveland.recorder_index: {ASSIGNMENT OF STATEMENT OF JUDGEMENT: assignment}  # Tyler Self-Service, code ASJ
   az.gila.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # code AOJ

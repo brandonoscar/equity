@@ -1,0 +1,303 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "UCC FINANCING STATEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F3EBF3 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 7E124A"
+   ],
+   "legal": [],
+   "number": "2025004265",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2B1F7C"
+   ],
+   "grantors": [
+    "TESTOWNER CC1FC8",
+    "TESTOWNER 4249FE"
+   ],
+   "legal": [],
+   "number": "2025004263",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 415EE7",
+    "TESTOWNER 0A2030",
+    "TESTOWNER 9E5BBF",
+    "TESTOWNER 561981"
+   ],
+   "grantors": [
+    "TESTOWNER CD0ACA",
+    "TESTOWNER F8C51E"
+   ],
+   "legal": [],
+   "number": "2025004279",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "NOTICE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER A59FC0",
+    "TESTOWNER 942769",
+    "TESTOWNER FE2A37",
+    "TESTOWNER A6190C",
+    "TESTOWNER 925AAA"
+   ],
+   "grantors": [
+    "TESTOWNER A59FC0",
+    "TESTOWNER 942769",
+    "TESTOWNER FE2A37",
+    "TESTOWNER A6190C",
+    "TESTOWNER 925AAA"
+   ],
+   "legal": [],
+   "number": "2025004331",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "STATEMENTS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 415EE7"
+   ],
+   "grantors": [
+    "TESTOWNER 561981",
+    "TESTOWNER 9E5BBF"
+   ],
+   "legal": [],
+   "number": "2025004280",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "POWER OF ATTORNEY",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER BE780D"
+   ],
+   "grantors": [
+    "TESTOWNER 087A66"
+   ],
+   "legal": [],
+   "number": "2025004283",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "BENEFICIARY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER FFFDA6"
+   ],
+   "grantors": [
+    "TESTOWNER FB962D"
+   ],
+   "legal": [],
+   "number": "2025004282",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SPECIAL WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 0B227D"
+   ],
+   "grantors": [
+    "TESTOWNER 11137F"
+   ],
+   "legal": [],
+   "number": "2025004286",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "AFFIDAVIT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F74CEF"
+   ],
+   "grantors": [
+    "TESTOWNER 986AC2",
+    "TESTOWNER 832B3B",
+    "TESTOWNER 6D490D",
+    "TESTOWNER 4F6C5E"
+   ],
+   "legal": [],
+   "number": "2025004338",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "AGREEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER A6DE80"
+   ],
+   "grantors": [
+    "TESTOWNER 5636ED LLC",
+    "TESTOWNER 59F2CF LLC"
+   ],
+   "legal": [],
+   "number": "2025004292",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "LETTERS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 3F402F"
+   ],
+   "grantors": [
+    "TESTOWNER B6C759",
+    "TESTOWNER 994683",
+    "TESTOWNER 91B97B"
+   ],
+   "legal": [],
+   "number": "2025004299",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "QUIT CLAIM DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 38C178",
+    "TESTOWNER 663D5B"
+   ],
+   "grantors": [
+    "TESTOWNER 6BEA3F",
+    "TESTOWNER D993CA"
+   ],
+   "legal": [],
+   "number": "2025004296",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "NOTICE ELECTION & DEMAND FOR SALE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 7A6F5A LLC",
+    "TESTOWNER DE4FFD",
+    "TESTOWNER 9ABFCB"
+   ],
+   "grantors": [
+    "TESTOWNER 9ABFCB",
+    "TESTOWNER 7A6F5A LLC",
+    "TESTOWNER DE4FFD"
+   ],
+   "legal": [],
+   "number": "2025004301",
+   "page": null,
+   "refs": [
+    "2014006045"
+   ]
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT OF DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER FA3E6A LLC"
+   ],
+   "grantors": [
+    "TESTOWNER E23818 INC",
+    "TESTOWNER 1C4170"
+   ],
+   "legal": [],
+   "number": "2025004305",
+   "page": null,
+   "refs": [
+    "2021003210"
+   ]
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT OF LEASE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1B9DE8"
+   ],
+   "grantors": [
+    "TESTOWNER 53254D LLC"
+   ],
+   "legal": [],
+   "number": "2025004304",
+   "page": null,
+   "refs": [
+    "2008011092",
+    "2008011091"
+   ]
+  },
+  {
+   "book": null,
+   "code": "COVENANTS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 94B4AF"
+   ],
+   "grantors": [
+    "TESTOWNER 94B4AF"
+   ],
+   "legal": [],
+   "number": "2025004246",
+   "page": null,
+   "refs": [
+    "2022007786"
+   ]
+  },
+  {
+   "book": null,
+   "code": "GOVERNMENT LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 021539",
+    "TESTOWNER 970FBE"
+   ],
+   "grantors": [
+    "TESTOWNER CF92F9"
+   ],
+   "legal": [],
+   "number": "2025004251",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 100,
+ "total": 101,
+ "unit": "documents"
+}

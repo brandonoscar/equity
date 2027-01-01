@@ -211,6 +211,7 @@ from equity.adapters.recorderworks import recorderworks_adapters
 from equity.adapters.ri_providence import ProvidenceTaxRoll
 from equity.adapters.socrata_parcels import all_api_parcel_adapters
 from equity.adapters.state_parcels import all_state_adapters
+from equity.adapters.thecountyrecorder import thecountyrecorder_adapters
 from equity.adapters.tn.davidson_circuit import DavidsonCircuit
 from equity.adapters.tn.hamilton_delinquent import (
     HamiltonTNDelinquentTaxes,
@@ -415,6 +416,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *nc_nwpub_adapters(),  # Surry County NC Register of Deeds (XML search service)
     *eagleweb_filing_adapters(),  # Tyler EagleWeb, amounts and cited numbers in the list (NE)
     *helion_drr_adapters(),  # Helion Digital Research Room recorders (OR, NV, WA)
+    *thecountyrecorder_adapters(),  # theCountyRecorder.com recorders (AZ)
     *cogov_index_adapters(),  # cogov.net county clerk (Canadian OK)
     *clerktrack_adapters(),  # ClerkTrack Web county clerks (NM)
     *edoctec_webforms_adapters(),  # eDocTec WebForms county clerk (Fayette TX)

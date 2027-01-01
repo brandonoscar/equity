@@ -1,0 +1,218 @@
+[
+ {
+  "fips": "56007",
+  "county": "Carbon County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/CARWY1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "56007",
+  "county": "Carbon County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/CARWY1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "56007",
+  "county": "Carbon County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/CARWY1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "56017",
+  "county": "Hot Springs County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "Image CAPTCHA (DevExpress ASPxCaptcha) on the search form (docs/sources/vendor-platforms.md).",
+  "link": "https://property.hotspringscountywy.gov/RecordingSearch.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "56017",
+  "county": "Hot Springs County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "Image CAPTCHA (DevExpress ASPxCaptcha) on the search form (docs/sources/vendor-platforms.md).",
+  "link": "https://property.hotspringscountywy.gov/RecordingSearch.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "56017",
+  "county": "Hot Springs County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Image CAPTCHA (DevExpress ASPxCaptcha) on the search form (docs/sources/vendor-platforms.md).",
+  "link": "https://property.hotspringscountywy.gov/RecordingSearch.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "56025",
+  "county": "Natrona County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/NATWY1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "56025",
+  "county": "Natrona County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/NATWY1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "56025",
+  "county": "Natrona County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/NATWY1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "56035",
+  "county": "Sublette County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Terra GIS (maps.terragis.net): the search form posts to list.php and robots.txt has 'Disallow: *.php' (re-read 2026-12-24; docs/sources/vendor-platforms.md row 131).",
+  "link": "https://maps.terragis.net/sublette/clerk/query/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "56035",
+  "county": "Sublette County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Terra GIS (maps.terragis.net): the search form posts to list.php and robots.txt has 'Disallow: *.php' (re-read 2026-12-24; docs/sources/vendor-platforms.md row 131).",
+  "link": "https://maps.terragis.net/sublette/clerk/query/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "56035",
+  "county": "Sublette County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Terra GIS (maps.terragis.net): the search form posts to list.php and robots.txt has 'Disallow: *.php' (re-read 2026-12-24; docs/sources/vendor-platforms.md row 131).",
+  "link": "https://maps.terragis.net/sublette/clerk/query/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "56037",
+  "county": "Sweetwater County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/SWEWY1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "56037",
+  "county": "Sweetwater County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/SWEWY1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "56037",
+  "county": "Sweetwater County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/SWEWY1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "56039",
+  "county": "Teton County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Terra GIS (maps.terragis.net): the search form posts to list.php and robots.txt has 'Disallow: *.php' (re-read 2026-12-24; docs/sources/vendor-platforms.md row 131).",
+  "link": "https://maps.terragis.net/tetonwy/landrec/query/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "56039",
+  "county": "Teton County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Terra GIS (maps.terragis.net): the search form posts to list.php and robots.txt has 'Disallow: *.php' (re-read 2026-12-24; docs/sources/vendor-platforms.md row 131).",
+  "link": "https://maps.terragis.net/tetonwy/landrec/query/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "56039",
+  "county": "Teton County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Terra GIS (maps.terragis.net): the search form posts to list.php and robots.txt has 'Disallow: *.php' (re-read 2026-12-24; docs/sources/vendor-platforms.md row 131).",
+  "link": "https://maps.terragis.net/tetonwy/landrec/query/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "56041",
+  "county": "Uinta County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "Image CAPTCHA (DevExpress ASPxCaptcha) on the search form (docs/sources/vendor-platforms.md).",
+  "link": "https://property.uintacountywy.gov/RecordingSearch.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "56041",
+  "county": "Uinta County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "Image CAPTCHA (DevExpress ASPxCaptcha) on the search form (docs/sources/vendor-platforms.md).",
+  "link": "https://property.uintacountywy.gov/RecordingSearch.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "56041",
+  "county": "Uinta County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "Image CAPTCHA (DevExpress ASPxCaptcha) on the search form (docs/sources/vendor-platforms.md).",
+  "link": "https://property.uintacountywy.gov/RecordingSearch.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "56043",
+  "county": "Washakie County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/WASWY1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "56043",
+  "county": "Washakie County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/WASWY1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "56043",
+  "county": "Washakie County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/WASWY1/Document/Search",
+  "checked": "2026-12-24"
+ }
+]

@@ -394,6 +394,8 @@ id.bonneville.recorder_index:
   min_interval_s: 3.0
 nv.nye.recorder_index:
   min_interval_s: 3.0
+nv.lyon.recorder_index:
+  min_interval_s: 3.0
 tx.lavaca.recorder_index:
   min_interval_s: 3.0
 tx.wichita.recorder_index:
@@ -506,6 +508,19 @@ ms.copiah.recorder_index:
 ms.lowndes.recorder_index:
   min_interval_s: 3.0
 
+# theCountyRecorder.com (src/equity/adapters/thecountyrecorder.py; AZ): six counties on one
+# host (only those whose rows name each party's side are configured); a day costs 4 requests
+# plus one per further 100 documents. Build one county at a time: they share the host.
+
+az.cochise.recorder_index:
+  min_interval_s: 3.0
+
+az.graham.recorder_index:
+  min_interval_s: 3.0
+
+az.greenlee.recorder_index:
+  min_interval_s: 3.0
+
 # Cott eSearch (cott_esearch.py), South Carolina. Built, not loaded (the owner's open question).
 sc.marlboro.recorder_index:
   min_interval_s: 3.0
@@ -574,10 +589,19 @@ ut.iron.recorder_index:
 nc.johnston.recorder_index:
   min_interval_s: 3.0
 
+co.broomfield.recorder_index:
+  min_interval_s: 3.0
+
 ut.box_elder.recorder_index:
   min_interval_s: 3.0
 
 ut.kane.recorder_index:
+  min_interval_s: 3.0
+
+ut.millard.recorder_index:
+  min_interval_s: 3.0
+
+ca.lassen.recorder_index:
   min_interval_s: 3.0
 
 ut.sevier.recorder_index:

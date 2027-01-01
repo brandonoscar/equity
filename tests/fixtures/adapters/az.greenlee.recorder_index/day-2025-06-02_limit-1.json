@@ -1,0 +1,103 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "DEED OF TRUST",
+   "dk": "145389",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 404625 LLC",
+    "TESTOWNER 2EC006 LLC",
+    "TESTOWNER DF0431 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 08D26D"
+   ],
+   "legal": [],
+   "number": "2025-00315",
+   "other_names": [],
+   "page": null,
+   "time": "06:48:36 AM"
+  },
+  {
+   "book": null,
+   "code": "AMENDMENT",
+   "dk": "145390",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 02A089"
+   ],
+   "grantors": [
+    "TESTOWNER F2DB34",
+    "TESTOWNER D76339"
+   ],
+   "legal": [],
+   "number": "2025-00316",
+   "other_names": [],
+   "page": null,
+   "time": "09:15:46 AM"
+  },
+  {
+   "book": null,
+   "code": "QUIT CLAIM DEED",
+   "dk": "145391",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER DBAEA4",
+    "TESTOWNER DF5465"
+   ],
+   "grantors": [
+    "TESTOWNER 02A089"
+   ],
+   "legal": [],
+   "number": "2025-00317",
+   "other_names": [],
+   "page": null,
+   "time": "09:15:46 AM"
+  },
+  {
+   "book": null,
+   "code": "BENEFICIARY DEED",
+   "dk": "145393",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 7747A7",
+    "TESTOWNER F9CC02"
+   ],
+   "grantors": [
+    "TESTOWNER D89797"
+   ],
+   "legal": [],
+   "number": "2025-00319",
+   "other_names": [],
+   "page": null,
+   "time": "10:00:15 AM"
+  },
+  {
+   "book": null,
+   "code": "AFFIDAVIT OF PROPERTY VALUE",
+   "dk": "145396",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER FA4EB5",
+    "TESTOWNER 97F8D6"
+   ],
+   "grantors": [
+    "TESTOWNER E89573",
+    "TESTOWNER 3A1344"
+   ],
+   "legal": [],
+   "number": "2025-00321RP",
+   "other_names": [],
+   "page": null,
+   "time": "12:34:19 PM"
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 9,
+ "total": 9,
+ "unit": "documents"
+}
