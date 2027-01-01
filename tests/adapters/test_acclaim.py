@@ -1121,6 +1121,42 @@ def test_a_substitution_that_also_reconveys_is_a_payoff(
         assert roles["borrower"] == ["TESTOWNER A"]
 
 
+@pytest.mark.parametrize(
+    ("codes", "doc_type"),
+    [
+        (["SUBTR", "FR", "PARREC"], "PARTIAL_RELEASE"),
+        (["SUBTR", "PARREC", "FR"], "PARTIAL_RELEASE"),
+        # A release of something else says nothing about the loan.
+        (["SUBTR", "REL/WS"], "SUBSTITUTE_TRUSTEE"),
+        (["SUBTR", "PARREC", "REL/WS"], "SUBSTITUTE_TRUSTEE"),
+        (["PARREC", "SUBTR", "REL/WS"], "PARTIAL_RELEASE"),
+        # Nor does a paper that also makes a loan say which one it pays off.
+        (["SUBTR", "FR", "DOT"], "SUBSTITUTE_TRUSTEE"),
+        (["SUBTR", "DOT", "REL/WS"], "SUBSTITUTE_TRUSTEE"),
+        (["DOT", "FR"], "DEED_OF_TRUST"),
+    ],
+)
+def test_a_paper_with_other_entries_never_reads_as_a_full_payoff(
+    codes: list[str], doc_type: str
+) -> None:
+    sid = "wa.pend_oreille.recorder_index"
+    cfg = _cfg(sid)
+    rows = [dict.fromkeys(cfg.columns, "") | {
+                "item_id": n, "instrument": "20260018140", "doc_type": code,
+                "recorded": "2026/12/01 09:00:00", "party1": "TESTOWNER A",
+                "party2": "TESTOWNER B"}
+            for n, code in enumerate(codes)]  # fmt: skip
+    content = canonical_json({"day": "2026-12-01", "total": 9, "missing": 0, "rows": rows})
+    out = [(r.table, dict(r.row)) for r in _adapter(sid).normalize(
+        Fetched(sid, "https://example.test/", AT, 200, content, ""))]  # fmt: skip
+    (paper,) = _of(out, "instrument")
+    assert paper["doc_type"] == doc_type
+    first = cfg.spec(codes[0])
+    assert first
+    if {*codes} & {"REL/WS", "DOT"}:  # left as its first entry has it, parties too
+        assert set(_roles(out, f"{sid}:20260018140")) == {first.party1, first.party2}
+
+
 def test_captcha_switches_and_released_dates() -> None:
     assert not acclaim.captcha_required("<script> var isCaptchaApplicable = false; </script>")
     assert acclaim.captcha_required("<script>var isCaptchaApplicable = true;</script>")

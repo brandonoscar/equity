@@ -1046,16 +1046,21 @@ class AcclaimRecorderIndex(Adapter):
         # Whose roles an entry's two parties take: the document's, as one type covers them all.
         party_specs = [spec] * len(doc)
         kinds = {s.doc_type for s in specs}
-        releases = ("RELEASE", "PARTIAL_RELEASE")
-        if "SUBSTITUTE_TRUSTEE" in kinds and spec.doc_type in ("SUBSTITUTE_TRUSTEE", *releases):
+        payoffs = [
+            s for s in specs
+            if s.doc_type in ("RELEASE", "PARTIAL_RELEASE") and "borrower" in (s.party1, s.party2)
+        ]  # fmt: skip
+        substitutes = sum(s.doc_type == "SUBSTITUTE_TRUSTEE" for s in specs)
+        if payoffs and substitutes and len(payoffs) + substitutes == len(specs):
             # "Substitution of Trustee and Reconveyance" is indexed as two entries, mostly the
             # substitution first (Nevada CA, Chelan, Douglas and Pend Oreille WA). The loan is
-            # paid off, so the release types the document: a full one before a partial one.
+            # paid off, so the reconveyance types the document; a partial one before a full one,
+            # as a loan must not read as paid by mistake. For that reason too, a paper with any
+            # other entry (a lien's release, a new loan) keeps its first entry's type.
             # The entries name other parties (lender and new trustee, then trustee and
             # borrower), so each keeps its own type's roles.
-            release = next((s for t in releases for s in specs if s.doc_type == t), None)
-            if release is not None:
-                spec, party_specs = release, specs
+            spec = min(payoffs, key=lambda s: s.doc_type)
+            party_specs = specs
         if len(kinds) > 1:
             yield issue(
                 "conflicting_doc_types", "instrument", doc_types=[e["doc_type"] for e in doc]
