@@ -3030,8 +3030,8 @@ def test_a_debt_on_a_parcel_whose_owner_now_is_someone_else_is_only_review(
         [{"instrument_uid": i, "parcel_uid": p} for i, (_, _, p) in debts.items()],
     )
     _write(d / "party" / "0.parquet", [
-        {"party_id": k, "raw_name": n, "party_kind": "org" if n in orgs else "person",
-         "org_name_norm": orgs.get(n), "address_id": None}
+        {"party_id": k, "raw_name": n, "party_kind": "org" if (n or "") in orgs else "person",
+         "org_name_norm": orgs.get(n or ""), "address_id": None}
         for k, n, _ in debts.values() if k])  # fmt: skip
     _write(d / "instrument_party" / "0.parquet", [
         {"instrument_uid": i, "party_id": k, "role": "debtor"}
@@ -3042,8 +3042,8 @@ def test_a_debt_on_a_parcel_whose_owner_now_is_someone_else_is_only_review(
               ("o6", "TESTOWNER A M & TESTOWNER M", "p6"), ("o7", "TESTOWNER J", "p7"),
               ("o8", "TESTOWNNER INDIA", "p8"), ("o9", "T & K INVESTMENT LLC", "p9")]  # fmt: skip
     _write(o / "party" / "0.parquet", [
-        {"party_id": k, "raw_name": n, "party_kind": "org" if n in orgs else "person",
-         "org_name_norm": orgs.get(n), "address_id": None}
+        {"party_id": k, "raw_name": n, "party_kind": "org" if (n or "") in orgs else "person",
+         "org_name_norm": orgs.get(n or ""), "address_id": None}
         for k, n, _ in owners])  # fmt: skip
     _write(
         o / "owner_snapshot" / "0.parquet", [{"parcel_uid": p, "party_id": k} for k, _, p in owners]
