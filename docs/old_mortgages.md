@@ -69,14 +69,16 @@ stored is older than 12 December 2016.
 | transferred | 50 | 170 | 28 | 1 |
 | can't tell | 193 | 3 | 6 | 1 |
 | **nothing on record** | **56** | **409** | **463** | **38** |
-| of those, past the date the state sets when no due date is printed | no such date | 0 | 0 | 0 |
+| of those, past 35 years (the date when the paper states no due date) | no such date | 0 | 0 | 0 |
 
 - **Wahkiakum** payoffs cite nothing, so none can be called `paid`. All 56 on the list were read by
   hand against the index; none has a payoff that the search missed. On 40 the owner today still
   shares the borrower's surname. On 19 the borrower has since deeded the land.
 - **West Virginia**: 37 listed loans were read by hand. Two were family trusts' papers, now
-  left out; the other 35 stand. These loans are only nine or ten years old, so most are simply still
-  being paid. **No stored West Virginia mortgage is past its period**, whichever period applies.
+  left out; the other 35 stand. These loans are nine or ten years old, so many are probably still
+  being paid. None has reached the 35-year date. A short one may have reached the other date: a loan
+  from 2017 that fell due in 2018 would have ended in 2023. The index prints no due date, so which
+  ones did is "can't tell" until the papers are read.
 
 ## West Virginia's rule (draft, not approved)
 
