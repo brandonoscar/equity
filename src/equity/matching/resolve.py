@@ -236,7 +236,7 @@ import yaml
 from equity.config import CONFIG_DIR
 from equity.geo import state_fips
 from equity.matching import explain_changes, identity
-from equity.matching.names import BUSINESS_WORDS
+from equity.matching.names import BUSINESS_WORDS, ROLE_MARK
 
 LAKE = Path("data/lake")
 DERIVED = Path("data/derived")
@@ -780,7 +780,9 @@ VARIANT_MARK = (r"&|\bAND\b|/|;|\bTR\b|\bTRS\b|TRUST|\bTTEES?\b|\bET ?UX\b|\bET 
 # are dropped (D.B.A. -> DBA).
 ALIAS_MARK = (r"\bD ?/? ?B ?/? ?A\b|\b[AFN] ?/? ?K ?/? ?A\b|\bT ?/ ?A\b"
               r"|KNOWN AS|BUSINESS AS|TRADING AS")  # fmt: skip
-NAME_MARK = VARIANT_MARK + "|" + ALIAS_MARK
+# Role words ("-HEIR", "DEC", "TOD", "BY AIF", "INDIVIDUALLY", "EXECUTRIX"...) send a name to the
+# reader too (equity.matching.names.ROLE_MARK says which, and how each is guarded).
+NAME_MARK = VARIANT_MARK + "|" + ALIAS_MARK + "|" + ROLE_MARK
 
 
 def tenancy_sql(column: str) -> str:

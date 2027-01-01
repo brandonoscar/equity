@@ -1,7 +1,8 @@
 """The role words that should send a name to the reader at match time (names.ROLE_MARK).
 
-resolve.py reads a name only when NAME_MARK matches it, and NAME_MARK misses these: each test
-says the word is marked, that main's marks miss it, and what the reader gives. Invented names.
+resolve.py reads a name only when NAME_MARK matches it. VARIANT_MARK and ALIAS_MARK miss these,
+so NAME_MARK carries ROLE_MARK too: each test says the word is marked, that the older marks miss
+it and NAME_MARK now catches it, in Python and in DuckDB, and what the reader gives. Invented names.
 """
 
 from __future__ import annotations
@@ -36,7 +37,8 @@ CASES = [
 def test_role_word_is_marked_and_read(word: str, raw: str, reading: list[tuple[str, str]]) -> None:
     text = raw.upper().replace(".", "")
     assert re.search(ROLE_MARK, text).group(0) == word  # type: ignore[union-attr]
-    assert not re.search(resolve.NAME_MARK, text)  # main's marks miss it
+    assert not re.search(resolve.VARIANT_MARK + "|" + resolve.ALIAS_MARK, text)
+    assert re.search(resolve.NAME_MARK, text)
     assert debtor_name_variants(raw) == reading
 
 
@@ -57,3 +59,16 @@ def test_given_names_are_not_marked() -> None:
     """TOD and DEC are marked only as whole words: TODD and DECKER are names."""
     for raw in ("ZORVAN TODD", "DECKER JOHN", "ZORVAN HEIRLOOM LLC", "ADMIRAL ZORVAN"):
         assert not re.search(ROLE_MARK, raw)
+
+
+def test_name_variant_table_reads_role_word_names_in_duckdb() -> None:
+    """NAME_MARK runs as a DuckDB (RE2) pattern in name_variant_table: role-word names reach the
+    reader there, and names with no mark still do not."""
+    import duckdb
+
+    con = duckdb.connect()
+    raws = [raw for _, raw, _ in CASES] + ["ZORVAN TODD", "DECKER JOHN"]
+    con.execute("CREATE TABLE n AS SELECT unnest(?) AS raw", [raws])
+    resolve.name_variant_table(con, "v", "SELECT raw FROM n")
+    got = {r[0] for r in con.execute("SELECT DISTINCT raw_name FROM v").fetchall()}
+    assert got == {raw for _, raw, reading in CASES if reading}

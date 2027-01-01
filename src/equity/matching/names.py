@@ -209,8 +209,7 @@ _BY_AGENT = re.compile(
 # The role words that should send a name to the reader at match time, beside resolve.py's
 # VARIANT_MARK and ALIAS_MARK, which miss them: 'SMITH JOHN -HEIR', 'SMITH JOHN DEC', 'SMITH
 # JOHN TOD', 'SMITH JOHN BY AIF', 'SMITH JOHN INDIVIDUALLY', 'SMITH JOHN SUCCESSOR TRUSTEE',
-# 'SMITH JOHN EXEC', 'SMITH JOHN ATTORNEY-IN-FACT'. resolve.py does not read it yet (a line for
-# its owner: NAME_MARK = VARIANT_MARK + "|" + ALIAS_MARK + "|" + names.ROLE_MARK). Some words
+# 'SMITH JOHN EXEC', 'SMITH JOHN ATTORNEY-IN-FACT'. resolve.NAME_MARK includes it. Some words
 # are kept though they have a second sense, because the reader guards each: POA is also a
 # property owners' association and EXEC, ADM, ADMINISTRATOR and SUCCESSOR open or close
 # offices and trade names (QUELLIN RIDGE POA, ZORVAN TOWNSHIP EXEC, EXEC QUELLIN LIMO): a role
