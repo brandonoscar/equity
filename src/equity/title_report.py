@@ -332,6 +332,9 @@ def report(
                     "indexed by name only, without a parcel id, is not tied to it)")  # fmt: skip
     if not state:
         gaps.append("the parcel's source has no state: judgments by name were not searched")
+    if on := [f for f in stack.get("fixture_filings") or [] if f["status"] != "ended"]:
+        gaps.append("financing statements on the parcel, at no stated amount and in no total: "
+                    + ", ".join(f"{f['ref']} ({f['status']})" for f in on))  # fmt: skip
     if (lost := stack.get("loans_not_held")) and not stack["lien_order"]["doubts"]:
         gaps.append("these papers point to a loan that is not loaded, which may be open: "
                     + ", ".join(x["ref"] for x in lost))  # fmt: skip

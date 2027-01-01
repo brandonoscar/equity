@@ -298,3 +298,38 @@ def test_renewals_of_renewals_and_missing_dates(tmp_path: Path) -> None:
     assert not [x for x in got if "j1" in x[1]]
     undated: Any = ("j1", "JUDGMENT_LIEN", None, 5000, OWED)
     assert _doubts(stack(tmp_path / "b", [undated, loan])) == [("date_unknown", ["j1"])]
+
+
+def test_financing_statements_are_listed_and_change_no_figure(tmp_path: Path) -> None:
+    loan = ("m1", "MORTGAGE", "2020-01-05", 90000, LOAN)
+    filing = ("f1", "FIXTURE_FILING", "2015-01-05", None, {"debtor": "o", "creditor": "x"})
+    more = ("e1", "EXTENSION", "2019-12-05", None, {"debtor": "o", "creditor": "x"})
+    s = stack(tmp_path / "a", [filing, more, loan], [("e1", "f1", "extends")])
+    (f,) = s["fixture_filings"]
+    assert (f["ref"], f["status"], f["last_recorded"]) == (f"{OR}:f1", "open", D("2019-12-05"))
+    assert (f["debtor"], f["secured_party"]) == ([NAMES["o"]], [NAMES["x"]])
+    bare = stack(tmp_path / "b", [loan])
+    assert bare["fixture_filings"] == []
+    assert s["positions"][0]["rank"] == bare["positions"][0]["rank"] == 1
+    assert s["mortgage_debts"]["principal_known"] == 90000.0
+
+
+@pytest.mark.parametrize(
+    ("who", "on", "refs", "want"),
+    [
+        ({"debtor": "o", "creditor": "x"}, "2016-01-05", [("t1", "f1", "releases")], "ended"),
+        ({"other": "o", "other2": "x"}, "2016-01-05", [], "may_have_ended"),
+        ({"other": "o", "other2": "l"}, "2016-01-05", [], "open"),  # another secured party
+        ({"other": "o", "other2": "x"}, "2014-01-05", [], "open"),  # before the filing
+        ({"borrower": "o", "lender": "x"}, "2016-01-05", [], "open"),  # a mortgage's payoff
+    ],
+)
+def test_how_a_financing_statement_ends(
+    tmp_path: Path, who: dict[str, str], on: str, refs: list[tuple[str, str, str]], want: str
+) -> None:
+    filing = ("f1", "FIXTURE_FILING", "2015-01-05", None, {"debtor": "o", "creditor": "x"})
+    (f,) = stack(tmp_path, [filing, ("t1", "RELEASE", on, None, who)], refs)["fixture_filings"]
+    assert f["status"] == want
+    con = _index(tmp_path / "lake", tmp_path / "x.duckdb")
+    (then,) = forensic.priority_stack(con, LOT, as_of=D("2015-06-01"))["fixture_filings"]
+    assert then["status"] == "open"

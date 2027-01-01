@@ -44,6 +44,15 @@ The judgment rows appear only when another debt is open too. Renewals of renewal
 recording that no paper ties to the judgment does not. The term is counted from the recording, so where a state counts it from the day of judgment, a lien can lapse some time before
 it is listed here.
 
+## Financing statements
+
+`fixture_filings` lists the financing statements (UCC filings in the land records) on the parcel:
+`open`, `ended` by a termination that cites it, or `may_have_ended` when a later termination cites
+nothing and names the same secured party. They state no amount, so no total, rank or equity figure
+counts them, and the title report names those not ended under its gaps. A filing usually lapses
+after some years unless it is continued. That term is not applied: `last_recorded` gives the day to
+count from.
+
 ## The citation does not say who gives way
 
 The lake links a subordination to the document it cites with `subordinates`. That reads as "this

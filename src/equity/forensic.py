@@ -1219,6 +1219,73 @@ def _loans_not_held(con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]],
     return out
 
 
+def _fixture_filings(con: duckdb.DuckDBPyConnection, parcel: str, as_of: date | None = None
+                     ) -> list[dict[str, Any]]:  # fmt: skip
+    """The financing statements (UCC fixture filings) recorded against the parcel, oldest first.
+    They claim equipment fixed to the land, or a company's assets, and state no amount, so they
+    are in no total, rank or equity figure. `last_recorded` is the latest of the filing and its
+    continuations; the years after which one lapses are not applied. `status`:
+
+      ended            a recorded termination points at it
+      may_have_ended   a later release, other than a mortgage's (it names no lender), cites
+                       nothing and names the same secured party
+      open             neither"""
+    cut, params = ("", []) if as_of is None else ("AND i.recorded_on <= ?", [as_of])
+    docs = _rows(con, f"""
+        SELECT i.source_id, i.instrument_uid, i.doc_type, i.doc_type_raw, i.recorded_on
+        FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
+        WHERE x.parcel_uid = ? AND i.doc_type IN ('FIXTURE_FILING', 'RELEASE') {cut}
+        ORDER BY i.recorded_on NULLS LAST, i.instrument_uid""", [parcel, *params])  # noqa: S608  # fmt: skip
+    filings = [d for d in docs if d["doc_type"] == "FIXTURE_FILING"]
+    if not filings:
+        return []
+    uids = [d["instrument_uid"] for d in docs]
+    later = _rows(con, f"""
+        SELECT r.source_id, r.from_uid, r.to_uid, r.ref_type, i.recorded_on
+        FROM instrument_refs r JOIN instruments i
+          ON i.source_id = r.source_id AND i.instrument_uid = r.from_uid
+        WHERE r.to_uid IN {_in(d["instrument_uid"] for d in filings)}
+          AND r.ref_type IN {_in(("releases", *RENEWAL_REFS))} {cut}""", params)  # noqa: S608  # fmt: skip
+    citing = {(r["source_id"], r["from_uid"]) for r in _rows(con, f"""
+        SELECT source_id, from_uid FROM instrument_refs WHERE from_uid IN {_in(uids)}""", [])}  # noqa: S608  # fmt: skip
+    roles = _rows(con, f"""
+        SELECT source_id, instrument_uid, party_id, role FROM {_doc_table(con)}
+        WHERE instrument_uid IN {_in(uids)}""", [])  # noqa: S608  # fmt: skip
+    named = {(n["source_id"], n["party_id"]): n for n in _named(
+        con, [(r["source_id"], r["party_id"]) for r in roles],
+        "source_id, party_id, name_key, raw_name")}  # fmt: skip
+    who: dict[tuple[str, str], list[tuple[str, str, str]]] = {}
+    for r in roles:
+        if n := named.get((r["source_id"], r["party_id"])):
+            who.setdefault((r["source_id"], r["instrument_uid"]), []).append(
+                (r["role"], str(n["name_key"] or ""), str(n["raw_name"])))  # fmt: skip
+    loose = []
+    for d in docs:
+        at = (d["source_id"], d["instrument_uid"])
+        if (d["doc_type"] == "RELEASE" and at not in citing and d["recorded_on"]
+                and not any(role == "lender" for role, _k, _n in who.get(at, []))):  # fmt: skip
+            loose.append((at, d["recorded_on"], {k for _r, k, _n in who.get(at, []) if k}))
+    out = []
+    for d in filings:
+        at = (d["source_id"], d["instrument_uid"])
+        refs = [r for r in later if (r["source_id"], r["to_uid"]) == at]
+        ends = [r for r in refs if r["ref_type"] == "releases"]
+        secured = {k for role, k, _n in who.get(at, []) if role == "creditor" and k}
+        maybe = [f"{x[0]}:{x[1]}" for x, on, names in loose if names & secured
+                 and (d["recorded_on"] is None or on >= d["recorded_on"])]  # fmt: skip
+        days = [x for x in (d["recorded_on"], *(r["recorded_on"] for r in refs
+                                                if r["ref_type"] != "releases")) if x]  # fmt: skip
+        out.append({
+            "ref": f"{at[0]}:{at[1]}", "doc_type_raw": d["doc_type_raw"],
+            "recorded_on": d["recorded_on"], "last_recorded": max(days, default=None),
+            "status": "ended" if ends else "may_have_ended" if maybe else "open",
+            "ended_by": sorted(f"{r['source_id']}:{r['from_uid']}" for r in ends) or maybe,
+            "debtor": sorted({n for role, _k, n in who.get(at, []) if role == "debtor"}),
+            "secured_party": sorted({n for role, _k, n in who.get(at, []) if role == "creditor"}),
+        })  # fmt: skip
+    return out
+
+
 def _paid_since(papers: list[tuple[dict[str, Any], set[str], set[str]]],
                 payoffs: list[tuple[date, set[str]]]) -> set[int]:  # fmt: skip
     """Which of these papers about loans not held (each with who signs it and who holds the loan
@@ -1687,6 +1754,7 @@ def priority_stack(
         "equity_by_value": equity_by_value(by_source, docs, debts), "encumbrances": docs,
         "agreements": debts["agreements"], "mortgage_debts": _mortgages_open(docs, debts),
         "lien_order": order, "loans_not_held": not_held,
+        "fixture_filings": _fixture_filings(con, parcel, as_of),
         "tax_delinquencies": tax,
         "owners_of_record": n_owners, "owner_share": share,
         "owner_share_basis": "equal_split_assumed" if share is not None else None,

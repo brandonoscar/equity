@@ -102,7 +102,8 @@ full payoff. None of its 9,635 cites a loan, while 4,883 of 5,000 sampled satisf
 partial release it closes nothing. The cost: on two lots, three gas-company loans that were freed
 from the lot read as open.
 
-What is still wrong on the other lots: financing statements that the lien list does not show.
+What was still wrong on the other lots: financing statements that the lien list did not show. They are
+now listed in `fixture_filings` ([lien_order](lien_order.md)); these lots were not scored again.
 
 The roll has only an assessed value, so no equity figure was checked.
 
