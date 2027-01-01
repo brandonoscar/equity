@@ -25,6 +25,8 @@ Config keys:
                       wrap_around: the column whose long text wraps onto the line above its
                       row, or above and below it;
                       with `files`, cuts and require may each be keyed by file;
+                      gap (with pdf_engine: pdfminer; default 1.0): how many font sizes of space
+                      end a run, for cells that nearly touch;
                       panels: [[x0, x1], ...] reads a list set in side-by-side columns, each
                       with the same cuts counted from its x0)
                       or nd_cpt (+ url, cid: a North Dakota county on ndpropertytax.org, slices:
@@ -3775,7 +3777,8 @@ class LienAdapter(Adapter):
             found = [r for panel in (panels or [None]) for r in
                      pdf_rows(content, names, edges, str(cfg["header"]),
                               require=require, panel=panel,
-                               wrap_around=cols.get("wrap_around"))]  # fmt: skip
+                               wrap_around=cols.get("wrap_around"),
+                               gap=float(cols.get("gap", 1.0)))]  # fmt: skip
             table = [names, *([r[n] for n in names] for r in found)]
         else:
             table = pdf_table(content, str(cfg["header"]))

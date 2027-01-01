@@ -26,13 +26,13 @@ TOLERANCE = 2.0  # points: runs whose baselines differ by less are one line
 
 
 def pdf_lines(
-    pdf: bytes, tolerance: float = TOLERANCE, advance: bool = False
+    pdf: bytes, tolerance: float = TOLERANCE, advance: bool = False, gap: float = 1.0
 ) -> list[tuple[int, list[Text]]]:
     """(page, runs left to right) for each text line, pages in order, top to bottom. advance:
-    measure where each run ends (Text.end), as page_texts does."""
+    measure where each run ends (Text.end), as page_texts does. gap: page_texts' gap."""
     out: list[tuple[int, list[Text]]] = []
     top: float | None = None  # baseline of the line being built
-    for t in sorted(page_texts(pdf, advance=advance), key=lambda t: (t.page, -t.y)):
+    for t in sorted(page_texts(pdf, advance=advance, gap=gap), key=lambda t: (t.page, -t.y)):
         if out and out[-1][0] == t.page and top is not None and top - t.y <= tolerance:
             out[-1][1].append(t)
         else:
@@ -50,11 +50,13 @@ def pdf_rows(
     require: Mapping[str, str] | None = None,
     wrap_around: str | None = None,
     panel: tuple[float, float] | None = None,
+    gap: float = 1.0,
 ) -> list[dict[str, str]]:
     """One dict per printed row, keyed by `columns` (len(cuts) + 1 names). A row is kept when
     every `require` column matches its regex (default: the first column is non-empty). With
     `panel` (x0, x1) only the runs with x0 <= x < x1 are read, their x counted from x0 (one
-    column of a list set in several side by side)."""
+    column of a list set in several side by side). `gap` (pdf_engine pdfminer): a run ends where
+    the next glyph starts more than this many font sizes on, for cells that nearly touch."""
     if len(columns) != len(cuts) + 1:
         raise ValueError("pdf columns need one more name than cuts")
     want = {k: re.compile(v) for k, v in (require or {columns[0]: r"\S"}).items()}
@@ -63,7 +65,7 @@ def pdf_rows(
     above = ""  # wrap_around: text waiting for the row under it
     below: dict[str, str] | None = None  # wrap_around: a row whose cell was empty
     on_page = -1
-    lines = pdf_lines(pdf)
+    lines = pdf_lines(pdf, gap=gap)
     if panel is not None:
         x0, x1 = panel
         cut = [(p, [replace(t, x=t.x - x0) for t in runs if x0 <= t.x < x1]) for p, runs in lines]
