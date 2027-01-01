@@ -84,6 +84,7 @@ from equity.schema.catalog import FACT_TABLES
 LAKE = Path("data") / "lake"
 DERIVED = Path("data") / "derived"
 MODES = ("rebuild", "listing", "append", extend.MODE)
+CATCH_UP = timedelta(hours=24)  # until a source that still has days to add is due again
 ONLY_ADD = ("append", extend.MODE)  # the finished parts stay as they are
 REFRESHED = "_refreshed.json"
 BEFORE = "_before_refresh.json"  # counts as they stood when the refresh started
@@ -355,7 +356,8 @@ def due(
         if rule.mode != "append" and not built and not _is_extending(rule, src):
             continue
         last = last_refresh(src)
-        if last is None or now - last >= rule.every or (rule.mode == "append" and not built):
+        every = min(rule.every, CATCH_UP) if _days_left(src) else rule.every
+        if last is None or now - last >= every or (rule.mode == "append" and not built):
             if rule.mode != "append" and (rec := failed_try(src)) is not None:
                 if now < retry_at(rec, rule):
                     continue
@@ -363,6 +365,14 @@ def due(
             last = max(last or floor, _busy_at(src) or floor)
             found.append((last or floor, sid))
     return [sid for _, sid in sorted(found)]
+
+
+def _days_left(src: Path) -> bool:
+    """Whether the last run added some new days and did not come to others. A day it asked for in
+    vain, or that the index had not come to, is asked for with the next week's, not every day."""
+    rec = json.loads((src / REFRESHED).read_text()) if (src / REFRESHED).exists() else {}
+    wait = [*(rec.get("tried") or []), *(rec.get("early") or [])]
+    return rec.get("mode") == extend.MODE and any(p not in wait for p in rec.get("left") or [])
 
 
 def _is_extending(rule: Rule, src: Path) -> bool:
@@ -379,8 +389,8 @@ def lanes(lake: Path, source_ids: list[str]) -> tuple[list[str], list[str]]:
     from equity.lake import is_court_feed
 
     tries = {s: failed_try(lake / s) or {} for s in source_ids}
-    slow = {s for s, rec in tries.items()
-            if rec.get("reason") == "build not finished" and not is_court_feed(s)}  # fmt: skip
+    slow = {s for s, rec in tries.items() if not is_court_feed(s)
+            and (rec.get("reason") == "build not finished" or _days_left(lake / s))}  # fmt: skip
     return [s for s in source_ids if s not in slow], [s for s in source_ids if s in slow]
 
 
@@ -836,7 +846,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     d = sub.add_parser("due")
     d.add_argument("--limit", type=int, default=0, help="at most this many (0: all)")
-    d.add_argument("--mode", choices=MODES, help="only sources refreshed in this mode")
+    d.add_argument("--mode", choices=MODES, help="only sources refreshed in this mode; with "
+                   "rebuild also those that new days are added to, beyond the limit")  # fmt: skip
     for name in ("pull", "start", "finish"):
         sub.add_parser(name).add_argument("source_ids", nargs="+")
     g = sub.add_parser("gate", help="print the due sources that changed; carry the others")
@@ -854,9 +865,13 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "due":
         skip = held() | paused().keys()
         ids = [s for s in due(args.lake, now, rule_list) if s not in skip]
+        added = [s for s in ids if (r := rule_for(s, rule_list)) and r.mode == extend.MODE]
         if args.mode:
             ids = [s for s in ids if (r := rule_for(s, rule_list)) and r.mode == args.mode]
-        print(" ".join(ids[: args.limit] if args.limit else ids))
+        ids = ids[: args.limit] if args.limit else ids
+        if args.mode == "rebuild":  # the workflow's weekly lists; these have places of their own
+            ids += added[: int(_load("refresh.yaml")[extend.MODE]["per_run"])]
+        print(" ".join(ids))
         return 0
     if args.cmd == "gate":
         build = gate(args.source_ids, args.lake, now, rule_list, metadata_fetch(),
@@ -895,6 +910,8 @@ def main(argv: list[str] | None = None) -> int:
                 if failed.exists():
                     print(f"{sid}: skipped, its stored parts could not be pulled")
                     continue
+                if rule.mode == extend.MODE:  # the days it reads again are compared with these
+                    pull_tails(tail.store, args.lake, [sid], rule_list)
                 print(f"{sid}: {start(sid, args.lake, now, rule, tail)}")
             else:
                 met = site_lease.busy_note(args.lake, sid).exists() and not failed.exists()
