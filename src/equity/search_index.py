@@ -50,7 +50,7 @@ import os
 import re
 import sys
 import time
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -62,6 +62,7 @@ from equity import (
     bankruptcy_facts,
     chain_of_title,
     docket_events,
+    index_additions,
     legal_lots,
     parcel_context,
     restricted_docs,
@@ -1250,10 +1251,18 @@ class FileSource:
             h.update(f"{p.name}:{st.st_size}:{st.st_mtime_ns};".encode())
         return h.hexdigest()[:12]
 
-    def tables(self, source_id: str) -> set[str]:
-        """Lake tables this source built rows for (its _counts.json)."""
+    def counts(self, source_id: str) -> dict[str, int]:
+        """Rows built per lake table (its _counts.json)."""
         counts = json.loads((self.lake / source_id / "_counts.json").read_text() or "{}")
-        return {t for t, n in counts.items() if n}
+        return {t: n for t, n in counts.items() if n}
+
+    def tables(self, source_id: str) -> set[str]:
+        """Lake tables this source built rows for."""
+        return set(self.counts(source_id))
+
+    def sizes(self, source_id: str, table: str) -> list[int]:
+        """Bytes of each of a table's Parquet files."""
+        return [Path(f).stat().st_size for f in self.files(source_id, table)]
 
     # The matcher's output lives beside the lake: data/derived/<state>/<file>.parquet.
     def derived(self) -> dict[str, dict[str, str]]:
@@ -1321,12 +1330,21 @@ class RemoteSource:
             text = self.store.download(f"{source_id}/_state.json").decode()
         return hashlib.sha256(INDEX_VERSION.encode() + text.encode()).hexdigest()[:16]
 
-    def tables(self, source_id: str) -> set[str]:
-        """Lake tables this source built rows for (_counts.json in its bundle)."""
+    def counts(self, source_id: str) -> dict[str, int]:
+        """Rows built per lake table (_counts.json in its bundle)."""
         if source_id not in self._bundles:
             self._bundles[source_id] = self.store.download(f"{source_id}/_state.json").decode()
         counts = json.loads(json.loads(self._bundles[source_id]).get("_counts.json", "{}"))
-        return {t for t, n in counts.items() if n}
+        return {t: n for t, n in counts.items() if n}
+
+    def tables(self, source_id: str) -> set[str]:
+        """Lake tables this source built rows for."""
+        return set(self.counts(source_id))
+
+    def sizes(self, source_id: str, table: str) -> list[int]:
+        """Bytes of each of a table's Parquet files (one listing, nothing downloaded)."""
+        files, _ = self.store.list_dir(f"{source_id}/{table}/")
+        return [int(size) for n, size in files.items() if n.endswith(".parquet")]
 
     def stamp(self, source_id: str, table: str, name: str | None = None) -> str:
         """A short hash of a table's Parquet files in the bucket (names and sizes), or of the
@@ -1459,8 +1477,10 @@ def index_supplements(
     states: Iterable[str] | None = None,
     force: bool = False,
     log: Any = print,
+    only: Iterable[str] | None = None,
 ) -> list[str]:
-    """Load the supplement tables for every source whose version changed (all its tables),
+    """Load the supplement tables for every source (or just `only`) whose version changed (all
+    its tables),
     and for every source a table whose SUPPLEMENT_VERSIONS entry changed (that table only).
     A source's rows are replaced in one transaction. Returns the sources loaded."""
     want = {s.upper() for s in states} if states else None
@@ -1469,7 +1489,7 @@ def index_supplements(
                  "SELECT source_id, version, counts FROM supplement_runs").fetchall()}  # fmt: skip
     lakes = {lake for lake, _c, _f in SUPPLEMENTS.values()}
     done = []
-    for sid in source.sources():
+    for sid in source.sources(only):
         if want is not None and _state_of(sid) not in want:
             continue
         version = source.version(sid)
@@ -1570,13 +1590,17 @@ MATCHER = ("matches", "debtor_summary", "people", "person_of", "bankruptcy_flags
 
 
 def index_matcher(
-    con: duckdb.DuckDBPyConnection, source: Any, force: bool = False, log: Any = print
-) -> list[str]:
-    """Load each state's matcher output into m_* tables (replacing that state's rows) when
-    its files changed. Returns the states loaded."""
+    con: duckdb.DuckDBPyConnection, source: Any, force: bool = False, log: Any = print,
+    states: Iterable[str] | None = None,
+) -> list[str]:  # fmt: skip
+    """Load each state's matcher output (or just that of `states`) into m_* tables (replacing
+    that state's rows) when its files changed. Returns the states loaded."""
+    want = {s.upper() for s in states} if states is not None else None
     known = dict(con.execute("SELECT state, version FROM matcher_runs").fetchall())
     done = []
     for state, files in source.derived().items():
+        if want is not None and state.upper() not in want:
+            continue
         version = source.derived_version(state, files)
         if not force and known.get(state) == version:
             continue
@@ -3271,6 +3295,11 @@ def losses(con: duckdb.DuckDBPyConnection, last: dict[str, Any]) -> list[str]:
         if at >= read.get(s, 0)} if "dropped_sources" in _tables(con) else set()  # fmt: skip
     out = [f"source {s} is missing, and was not dropped" for s in
            sorted(set(last.get("sources") or {}) - set(now) - dropped)]  # fmt: skip
+    # an addition may have read a source again since this index was pulled
+    here = con.execute("SELECT source_id, version, epoch(indexed_at) FROM sources ORDER BY 1")
+    for s, v, at in here.fetchall():
+        if v != (last.get("sources") or {}).get(s, v) and at < read.get(s, 0):
+            out.append(f"source {s} is older here than in the shared index")
     for s, n in sorted((last.get("source_rows") or {}).items()):
         if n and s in now and not sum(now[s].values()):
             out.append(f"source {s} had {n:,} rows and has none")
@@ -3286,6 +3315,66 @@ def losses(con: duckdb.DuckDBPyConnection, last: dict[str, Any]) -> list[str]:
 
 def _count(con: duckdb.DuckDBPyConnection, table: str) -> int:
     return int(con.execute(f"SELECT count(*) FROM {table}").fetchone()[0])  # type: ignore[index]  # noqa: S608
+
+
+def upload_tables(con: duckdb.DuckDBPyConnection, store: Any, folder: str,
+                  tables: Iterable[str], work: Path,
+                  log: Any = print) -> dict[str, Any]:  # fmt: skip
+    """Upload tables as sorted Parquet parts under a folder of their own and list them back.
+    Returns the manifest's words for them: the parts per table, their hashes, the rows."""
+    import shutil
+
+    sort = dict(SORT_KEYS) | {"sources": "source_id", "word_sounds": "sound", "word_edits": "del"}
+    shutil.rmtree(work, ignore_errors=True)
+    parts: dict[str, list[str]] = {}
+    hashes: dict[str, str] = {}  # lets a pull check each part, and skip those it already has
+    rows: dict[str, int] = {}
+    for t in tables:
+        out = work / t
+        out.mkdir(parents=True)
+        order = f" ORDER BY {sort[t]}" if t in sort else ""
+        con.execute(f"COPY (SELECT * FROM {t}{order}) TO '{out}' "  # noqa: S608
+                    f"(FORMAT parquet, COMPRESSION zstd, FILE_SIZE_BYTES {PART_BYTES}, "
+                    "ROW_GROUP_SIZE 100000)")  # fmt: skip
+        sizes: dict[str, int] = {}
+        for part in sorted(out.glob("*.parquet")):
+            data = part.read_bytes()
+            digest = hashlib.sha256(data).hexdigest()
+            # named by its content: code from before folders looks for this name beside the old
+            # parts, finds none and stops, where data_0.parquet would load the export before
+            name = f"{part.stem}-{digest[:16]}.parquet"
+            store.upload(part_key({"folder": folder}, t, name), data)
+            hashes[f"{t}/{name}"] = digest
+            sizes[name] = len(data)
+        stored = store.list_dir(f"{SHARE_PREFIX}/{folder}/{t}/")[0] if sizes else {}
+        if bad := sorted(n for n, size in sizes.items() if stored.get(n) != size):
+            raise RuntimeError(f"not switched to the new export: {t}/{bad[0]} was not stored whole")
+        parts[t], rows[t] = sorted(sizes), _count(con, t)
+        shutil.rmtree(out)  # free each table's copy as soon as it is uploaded
+        log(f"exported {t}: {len(sizes)} parts")
+    return {"tables": parts, "sha256": hashes, "rows": rows}
+
+
+def versions_stamp(versions: Mapping[str, str]) -> str:
+    """What the supplement tables of a source were read at, in one short word: a table added to
+    SUPPLEMENTS, or a rule's table written again, changes it where the source's version does not."""
+    return hashlib.sha256(json.dumps(versions, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def source_words(con: duckdb.DuckDBPyConnection) -> dict[str, dict[str, Any]]:
+    """The manifest's words for the sources of an index: versions (of their supplement tables
+    too), rows, when they were read."""
+    listed = con.execute(
+        "SELECT source_id, version, rows, epoch(indexed_at) FROM sources").fetchall()  # fmt: skip
+    supplements = con.execute("SELECT source_id, counts FROM supplement_runs").fetchall()
+    return {
+        "supplements": {
+            s: versions_stamp(json.loads(c or "{}").get("_versions") or {}) for s, c in supplements
+        },
+        "sources": {s: v for s, v, _, _ in listed},
+        "source_rows": {s: sum(json.loads(r or "{}").values()) for s, _, r, _ in listed},
+        "indexed": {s: at for s, _, _, at in listed},
+    }
 
 
 def export(con: duckdb.DuckDBPyConnection, store: Any, work: Path, log: Any = print,
@@ -3308,44 +3397,12 @@ def export(con: duckdb.DuckDBPyConnection, store: Any, work: Path, log: Any = pr
     last = json.loads(raw) if raw else {}
     if not accept_losses and (lost := losses(con, last)):
         refuse(lost)
-    sort = dict(SORT_KEYS) | {"sources": "source_id", "word_sounds": "sound", "word_edits": "del"}
-    shutil.rmtree(work, ignore_errors=True)
     at = datetime.now(UTC)
     folder = f"export-{at:%Y%m%dT%H%M%S%fZ}"
-    manifest: dict[str, Any] = {"exported_at": at.isoformat(), "folder": folder, "tables": {}}
-    hashes: dict[str, str] = {}  # lets a pull check each part, and skip those it already has
-    sent = 0
-    for t in TABLES:
-        out = work / t
-        out.mkdir(parents=True)
-        order = f" ORDER BY {sort[t]}" if t in sort else ""
-        con.execute(f"COPY (SELECT * FROM {t}{order}) TO '{out}' "  # noqa: S608
-                    f"(FORMAT parquet, COMPRESSION zstd, FILE_SIZE_BYTES {PART_BYTES}, "
-                    "ROW_GROUP_SIZE 100000)")  # fmt: skip
-        sizes: dict[str, int] = {}
-        for part in sorted(out.glob("*.parquet")):
-            data = part.read_bytes()
-            digest = hashlib.sha256(data).hexdigest()
-            # named by its content: code from before folders looks for this name beside the old
-            # parts, finds none and stops, where data_0.parquet would load the export before
-            name = f"{part.stem}-{digest[:16]}.parquet"
-            store.upload(part_key(manifest, t, name), data)
-            hashes[f"{t}/{name}"] = digest
-            sizes[name] = len(data)
-            sent += 1
-        stored = store.list_dir(f"{SHARE_PREFIX}/{folder}/{t}/")[0] if sizes else {}
-        if bad := sorted(n for n, size in sizes.items() if stored.get(n) != size):
-            raise RuntimeError(f"not switched to the new export: {t}/{bad[0]} was not stored whole")
-        manifest["tables"][t] = sorted(sizes)
-        shutil.rmtree(out)  # free each table's copy as soon as it is uploaded
-        log(f"exported {t}: {len(sizes)} parts")
-    manifest["sha256"] = hashes
-    manifest["rows"] = {t: _count(con, t) for t in TABLES}
-    listed = con.execute(
-        "SELECT source_id, version, rows, epoch(indexed_at) FROM sources").fetchall()  # fmt: skip
-    manifest["sources"] = {s: v for s, v, _, _ in listed}
-    manifest["source_rows"] = {s: sum(json.loads(r or "{}").values()) for s, _, r, _ in listed}
-    manifest["indexed"] = {s: at for s, _, _, at in listed}
+    manifest: dict[str, Any] = {"exported_at": at.isoformat(), "folder": folder,
+                                **upload_tables(con, store, folder, TABLES, work, log)}  # fmt: skip
+    sent = sum(len(names) for names in manifest["tables"].values())
+    manifest |= source_words(con)
     if "dropped_sources" in _tables(con):
         manifest["dropped"] = {s: str(d) for s, d in con.execute(
             "SELECT source_id, dropped_at FROM dropped_sources").fetchall()}  # fmt: skip
@@ -3441,11 +3498,14 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
 
     raw = store.download(f"{SHARE_PREFIX}/manifest.json")
     mark = manifest_path(db)
+    layers = index_additions.layers(json.loads(raw))
     # Current only if the saved manifest matches and db was not written after it (a local
-    # build since then means db is no longer that export).
-    current = (db.exists() and mark.exists() and mark.read_bytes() == raw
-               and db.stat().st_mtime <= mark.stat().st_mtime)  # fmt: skip
-    if current and not force:
+    # build since then means db is no longer that export), and db holds the additions (code
+    # from before them loads the export without).
+    current = (not force and db.exists() and mark.exists() and mark.read_bytes() == raw
+               and db.stat().st_mtime <= mark.stat().st_mtime
+               and index_additions.holds(db, layers[1:]))  # fmt: skip
+    if current:
         log(f"{db} is already the shared export of {json.loads(raw).get('exported_at')}; "
             "nothing downloaded")  # fmt: skip
         ro = connect(db, read_only=True)
@@ -3454,34 +3514,37 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
         finally:
             ro.close()
     manifest = json.loads(raw)
-    hashes: dict[str, str] = manifest.get("sha256") or {}
     tmp = db.with_suffix(".pull.duckdb")
-    con = _resume_pull(tmp, hashlib.sha256(raw).hexdigest())
+    export_id = hashlib.sha256(raw).hexdigest() + ("+" if len(layers) > 1 else "")
+    con = _resume_pull(tmp, export_id)
     if con is None:
         shutil.rmtree(work, ignore_errors=True)
         for stale in (tmp, Path(f"{tmp}.wal")):
             stale.unlink(missing_ok=True)
         con = connect(tmp)
         con.execute("CREATE TABLE _pull_state (step VARCHAR)")
-        con.execute("INSERT INTO _pull_state VALUES (?)",
-                    [f"export {hashlib.sha256(raw).hexdigest()}"])  # fmt: skip
+        con.execute("INSERT INTO _pull_state VALUES (?)", [f"export {export_id}"])
     done = {str(r[0]) for r in con.execute("SELECT step FROM _pull_state").fetchall()}
     if len(done) > 1:
         log(f"resuming an interrupted pull: {len(done) - 1} steps already done")
     fetched = reused = 0
 
-    def fetch(t: str, name: str, home: Path) -> bool:
-        """Download one part unless a whole copy is here. True when it was downloaded."""
-        part, want = home / name, hashes.get(f"{t}/{name}")
+    def fetch(t: str, wanted: Mapping[str, Any], name: str) -> bool:
+        """Download one part unless a whole copy is here. True when it was downloaded.
+        wanted: every part this pull loads of the table, and the layer it is of."""
+        layer = wanted[name]
+        home = (cache or work) / t
+        part, want = home / name, (layer.get("sha256") or {}).get(f"{t}/{name}")
         plain = home / f"{name.split('-')[0]}.parquet"  # a cache from before parts named by hash
-        if want and not part.exists() and plain.exists() and _sha256(plain) == want:
+        if (want and not part.exists() and plain.name not in wanted
+                and plain.exists() and _sha256(plain) == want):  # fmt: skip
             plain.replace(part)
         if part.exists() and (_sha256(part) == want if want else cache is None):
             return False  # without a cache, work holds only this export's finished parts
-        data = store.download(part_key(manifest, t, name))
+        data = store.download(part_key(layer, t, name))
         if want and hashlib.sha256(data).hexdigest() != want:
             log(f"{t}/{name} did not arrive whole; downloading it again")
-            data = store.download(part_key(manifest, t, name))
+            data = store.download(part_key(layer, t, name))
             if hashlib.sha256(data).hexdigest() != want:
                 raise ValueError(f"{t}/{name} is not the part the export's manifest names")
         half = part.with_suffix(".half")
@@ -3489,38 +3552,43 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
         half.replace(part)
         return True
 
-    for t, files in manifest["tables"].items():
+    for t in dict.fromkeys(t for layer in layers for t in layer["tables"]):
         if f"table {t}" in done:
             continue
         # One table at a time, its download deleted once loaded (unless cached): peak disk
         # is the index plus one table's Parquet, not twice the index.
         home = (cache or work) / t
         home.mkdir(parents=True, exist_ok=True)
+        # by name: an addition's part that is the export's too (named by its content) is one
+        parts = {name: layer for layer in layers for name in layer["tables"].get(t, ())}
         with ThreadPoolExecutor(PULL_WORKERS) as ex:
-            new = sum(ex.map(partial(fetch, t, home=home), files))
+            new = sum(ex.map(partial(fetch, t, parts), parts))
         fetched += new
-        reused += len(files) - new
-        paths = [str(home / f) for f in files]
-        if files:
+        reused += len(parts) - new
+        paths = [str(home / f) for f in manifest["tables"].get(t, ())]
+        if paths:
             add_missing_columns(con, t, paths)  # an export can carry columns SCHEMA lacks
         con.execute("BEGIN TRANSACTION")
         con.execute(f"DELETE FROM {t}")  # noqa: S608
-        if files:
+        if paths:
             con.execute(f"INSERT INTO {t} BY NAME SELECT * FROM read_parquet(?)",  # noqa: S608
                         [paths])  # fmt: skip
         said = (manifest.get("rows") or {}).get(t)
         if said is not None and (got := _count(con, t)) != said:
             con.execute("ROLLBACK")
             raise ValueError(f"{t}: {got:,} rows loaded, {said:,} exported")
+        for layer in layers[1:]:
+            more = [str(home / f) for f in layer["tables"].get(t, ())]
+            index_additions.load(con, t, more, layer)
         con.execute("INSERT INTO _pull_state VALUES (?)", [f"table {t}"])
         con.execute("COMMIT")
         con.execute("CHECKPOINT")
         if cache is None:
             shutil.rmtree(home)
         else:
-            for stale in set(p.name for p in home.glob("*.parquet")) - set(files):
+            for stale in {p.name for p in home.glob("*.parquet")} - parts.keys():
                 (home / stale).unlink()
-        log(f"pulled {t}: {len(files)} parts")
+        log(f"pulled {t}: {len(parts)} parts")
     log(f"{fetched} parts downloaded, {reused} reused from {cache}" if cache else
         f"{fetched} parts downloaded")  # fmt: skip
     n = int(con.execute("SELECT count(*) FROM sources").fetchone()[0])  # type: ignore[index]
@@ -3528,6 +3596,11 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
     for sid, when in (manifest.get("dropped") or {}).items():
         con.execute("INSERT OR REPLACE INTO dropped_sources VALUES (?, ?, ?)",
                     [sid, when, (manifest.get("dropped_states") or {}).get(sid)])  # fmt: skip
+    # a source dropped before is back: so are its states' matcher rows (said by the addition that
+    # brought it, even one not loaded because a later one read the source again)
+    for layer in manifest.get("additions") or ():
+        con.execute("DELETE FROM matcher_runs WHERE state IN (SELECT unnest(?::VARCHAR[]))",
+                    [layer.get("matcher_again") or []])  # fmt: skip
     chain_of_title.sync_subtypes(con)
     if _withhold_restricted_docs(con, log):  # an export from before the rule
         # steps an interrupted pull stored from the rows just taken out are stored again
@@ -3672,18 +3745,22 @@ def copy_index(src: Any, dst: Any, log: Any = print) -> int:
     to the manifest when it lacks them. The manifest goes last, so a pull from dst never sees
     a manifest whose parts are not all there. Returns the number of parts copied."""
     manifest = json.loads(src.download(f"{SHARE_PREFIX}/manifest.json"))
-    hashes: dict[str, str] = dict(manifest.get("sha256") or {})
     n = 0
-    for t, files in manifest["tables"].items():
-        for name in files:
-            data = src.download(part_key(manifest, t, name))
-            got = hashlib.sha256(data).hexdigest()
-            if hashes.setdefault(f"{t}/{name}", got) != got:
-                raise ValueError(f"{t}/{name} is not the part the export's manifest names")
-            dst.upload(part_key(manifest, t, name), data)
-            n += 1
-        log(f"copied {t}: {len(files)} parts")
-    manifest["sha256"] = hashes
+    for layer in (manifest, *(manifest.get("additions") or ())):
+        hashes: dict[str, str] = dict(layer.get("sha256") or {})
+        for t, files in layer["tables"].items():
+            for name in files:
+                data = src.download(part_key(layer, t, name))
+                got = hashlib.sha256(data).hexdigest()
+                if hashes.setdefault(f"{t}/{name}", got) != got:
+                    raise ValueError(f"{t}/{name} is not the part the export's manifest names")
+                dst.upload(part_key(layer, t, name), data)
+                n += 1
+            log(f"copied {t}: {len(files)} parts")
+        layer["sha256"] = hashes
+        if layer is not manifest:  # what takes the addition back
+            key = f"{SHARE_PREFIX}/{layer['folder']}/{index_additions.BEFORE}"
+            dst.upload(key, src.download(key))
     dst.upload(f"{SHARE_PREFIX}/manifest.json",
                json.dumps(manifest, indent=1, sort_keys=True).encode())  # fmt: skip
     return n
@@ -3703,8 +3780,9 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     b = sub.add_parser("build")
     b.add_argument("--lake", type=Path, default=LAKE)
     b.add_argument("--remote", action="store_true", help="read Parquet from object storage")
-    b.add_argument("--only", nargs="*")
-    b.add_argument("--states", nargs="*")
+    # (one at least: a list that came out empty must not mean everything in storage)
+    b.add_argument("--only", nargs="+")
+    b.add_argument("--states", nargs="+")
     b.add_argument("--force", action="store_true")
     b.add_argument("--workers", type=int, default=8, help="sources fetched at once")
     c = sub.add_parser("compact")
@@ -3745,8 +3823,12 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
         done = build(con, source, args.only, args.states, args.force,
                      workers=args.workers, remote=args.remote)  # fmt: skip
         print(f"{len(done)} sources (re)indexed")
-        print(f"{len(index_matcher(con, source, args.force))} states' matcher output loaded")
-        loaded = index_supplements(con, source, args.states, args.force)
+        # --only and --states hold for every step: without them each source in storage whose
+        # version changed is downloaded for its supplements
+        mine = args.states or ({_state_of(s) for s in args.only} if args.only else None)
+        matched = index_matcher(con, source, args.force, states=mine)
+        print(f"{len(matched)} states' matcher output loaded")
+        loaded = index_supplements(con, source, args.states, args.force, only=args.only)
         print(f"{len(loaded)} sources' supplements loaded")
         from equity import watch  # after every build: what is new on the watchlist
 
