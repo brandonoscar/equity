@@ -1,0 +1,24 @@
+{
+ "_about": "Golden lien-life cases for the pilot lead check. The lien life (years a judgment lien stays enforceable) comes from the platform's OWN config via equity.rules.searches.sol_rules (config/sol.yaml). These cases pin the values the hand checks relied on (PA 5 years, NY 10) and apply them to synthetic lien-filed dates to check the in-date/stale boundary. All dates and states are synthetic/illustrative; no real lead data. The date arithmetic (filed + lien_years >= as_of) is the operator's synthesis, not a single platform function, so it lives in the test; the lien_years it uses are read from real config at runtime.",
+ "expect_config": {"PA": 5, "NY": 10},
+ "cases": [
+  {"id": "lien-pa-fresh", "state": "PA", "lien_filed_on": "2023-01-01", "as_of": "2025-06-01",
+   "expect_in_date": true, "source_note": "PA lien filed 2023, within 5 years of the 2025 as-of"},
+  {"id": "lien-pa-stale", "state": "PA", "lien_filed_on": "2017-01-01", "as_of": "2025-06-01",
+   "expect_in_date": false, "source_note": "PA lien filed 2017, past 5 years with no revival: stale"},
+  {"id": "lien-pa-boundary", "state": "PA", "lien_filed_on": "2020-06-01", "as_of": "2025-06-01",
+   "expect_in_date": true, "source_note": "PA lien exactly 5 years old on the as-of date: still in date"},
+  {"id": "lien-ny-fresh", "state": "NY", "lien_filed_on": "2018-01-01", "as_of": "2025-06-01",
+   "expect_in_date": true, "source_note": "NY lien filed 2018, within 10 years"},
+  {"id": "lien-ny-stale", "state": "NY", "lien_filed_on": "2012-01-01", "as_of": "2025-06-01",
+   "expect_in_date": false, "source_note": "NY lien filed 2012, past 10 years: stale"},
+  {"id": "lien-ny-boundary", "state": "NY", "lien_filed_on": "2015-06-01", "as_of": "2025-06-01",
+   "expect_in_date": true, "source_note": "NY lien exactly 10 years old on the as-of date: still in date"},
+  {"id": "lien-pa-just-stale", "state": "PA", "lien_filed_on": "2020-05-31", "as_of": "2025-06-01",
+   "expect_in_date": false, "source_note": "PA lien one day past 5 years on the as-of date: stale"},
+  {"id": "lien-ny-just-stale", "state": "NY", "lien_filed_on": "2015-05-31", "as_of": "2025-06-01",
+   "expect_in_date": false, "source_note": "NY lien one day past 10 years on the as-of date: stale"},
+  {"id": "lien-pa-recent", "state": "PA", "lien_filed_on": "2024-12-01", "as_of": "2025-06-01",
+   "expect_in_date": true, "source_note": "PA lien filed months ago: well within 5 years"}
+ ]
+}

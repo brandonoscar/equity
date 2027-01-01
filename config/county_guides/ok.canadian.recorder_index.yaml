@@ -1,0 +1,219 @@
+version: 1
+source_id: ok.canadian.recorder_index
+roll:
+  source_id: ok.canadian.parcels
+  county: "40017"
+  owners_as_of: 2026-10-07
+  owners_as_of_how: "the last day the list has the buyer of the county's own deeds (--show list-day)"
+ties:
+  - id: lot_in_number
+    kind: lot_in_number
+    owner_teaches: true
+    min_teachers: 2
+    document:
+      split: '\|'
+      pattern: '^ ?LOT (?P<lot>\w+) (?:BLOCK (?P<block>\w+) )?(?P<plat>.+?) ?$'
+      steps: {lot: [strip_zeros], block: [strip_zeros]}
+      key: '{plat}|{block?}|{lot}'
+    roll:
+      fields:
+        code: {from: parid_raw, pattern: '^(\w{6})-'}
+        block: {from: parid_raw, pattern: '^\w{6}-(\w{3})', steps: [strip_zeros, {replace: {pattern: '^0$', with: ''}}]}
+        lot: {from: parid_raw, pattern: '^\w{6}-\w{3}(\w{3})', steps: [strip_zeros]}
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 2807759177
+  half: held
+  files: 56
+  documents: 9162
+  first_day: 2016-12-12
+  last_day: 2026-11-04
+  files_checked: 141
+  owners_as_of: 2026-10-07
+  ties:
+    lot_in_number:
+      DEED:
+        documents: 2050
+        printed: 1719
+        one_parcel: 1463
+        more_parcels: 58
+        no_single_fit: 16
+        checks:
+          owner: {right: 611, of: 616, unknown: 418, chance: 0.0}
+        verdict: links
+      RELEASE:
+        documents: 1998
+        printed: 1444
+        one_parcel: 1282
+        more_parcels: 39
+        no_single_fit: 11
+        checks: {}
+        verdict: possible
+      MORTGAGE:
+        documents: 1928
+        printed: 1700
+        one_parcel: 1507
+        more_parcels: 47
+        no_single_fit: 22
+        checks:
+          owner: {right: 784, of: 793, unknown: 221, chance: 0.0}
+        verdict: links
+      ASSIGNMENT:
+        documents: 237
+        printed: 198
+        one_parcel: 176
+        more_parcels: 3
+        no_single_fit: 1
+        checks: {}
+        verdict: possible
+      ABSTRACT_OF_JUDGMENT:
+        documents: 152
+        printed: 1
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      AFFIDAVIT:
+        documents: 205
+        printed: 115
+        one_parcel: 89
+        more_parcels: 5
+        no_single_fit: 1
+        checks: {}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 154
+        printed: 139
+        one_parcel: 99
+        more_parcels: 25
+        no_single_fit: 1
+        checks: {}
+        verdict: possible
+      HOA_LIEN:
+        documents: 143
+        printed: 138
+        one_parcel: 122
+        more_parcels: 2
+        no_single_fit: 7
+        checks:
+          owner: {right: 47, of: 50, unknown: 41, chance: 0.0}
+        verdict: possible
+      MODIFICATION:
+        documents: 125
+        printed: 98
+        one_parcel: 81
+        more_parcels: 9
+        no_single_fit: 3
+        checks:
+          owner: {right: 34, of: 35, unknown: 21, chance: 0.0}
+        verdict: possible
+      EASEMENT:
+        documents: 118
+        printed: 9
+        one_parcel: 4
+        more_parcels: 2
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      LEASE:
+        documents: 119
+        printed: 39
+        one_parcel: 15
+        more_parcels: 6
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      TRANSFER_ON_DEATH_DEED:
+        documents: 67
+        printed: 42
+        one_parcel: 36
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 78
+        printed: 20
+        one_parcel: 20
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      ASSIGNMENT_OF_RENTS:
+        documents: 54
+        printed: 38
+        one_parcel: 27
+        more_parcels: 5
+        no_single_fit: 2
+        checks: {}
+        verdict: possible
+      LIS_PENDENS:
+        documents: 54
+        printed: 46
+        one_parcel: 40
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MECHANICS_LIEN:
+        documents: 90
+        printed: 20
+        one_parcel: 17
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      COURT_ORDER:
+        documents: 12
+        printed: 1
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      FIXTURE_FILING:
+        documents: 21
+        printed: 21
+        one_parcel: 18
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      SUBORDINATION:
+        documents: 15
+        printed: 5
+        one_parcel: 5
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+  alone: {}
+  several:
+    lot_in_number: {right: 4, of: 27, verdict: possible}
+  first_rule:
+    DEED: {documents: 2050, tied: 1521, lot_in_number: 1521}
+    RELEASE: {documents: 1998, tied: 1321, lot_in_number: 1321}
+    MORTGAGE: {documents: 1928, tied: 1554, lot_in_number: 1554}
+    TAX_LIEN_STATE: {documents: 394, tied: 0}
+    ASSIGNMENT: {documents: 237, tied: 179, lot_in_number: 179}
+    ABSTRACT_OF_JUDGMENT: {documents: 152, tied: 1, lot_in_number: 1}
+    AFFIDAVIT: {documents: 205, tied: 94, lot_in_number: 94}
+    PARTIAL_RELEASE: {documents: 154, tied: 124, lot_in_number: 124}
+    HOA_LIEN: {documents: 143, tied: 124, lot_in_number: 124}
+    MODIFICATION: {documents: 125, tied: 90, lot_in_number: 90}
+    EASEMENT: {documents: 118, tied: 6, lot_in_number: 6}
+    LEASE: {documents: 119, tied: 21, lot_in_number: 21}
+    TRANSFER_ON_DEATH_DEED: {documents: 67, tied: 36, lot_in_number: 36}
+    POWER_OF_ATTORNEY: {documents: 78, tied: 20, lot_in_number: 20}
+    ASSIGNMENT_OF_RENTS: {documents: 54, tied: 32, lot_in_number: 32}
+    LIS_PENDENS: {documents: 54, tied: 40, lot_in_number: 40}
+    MECHANICS_LIEN: {documents: 90, tied: 17, lot_in_number: 17}
+    TAX_LIEN_FEDERAL: {documents: 49, tied: 0}
+    COURT_ORDER: {documents: 12, tied: 1, lot_in_number: 1}
+    FIXTURE_FILING: {documents: 21, tied: 18, lot_in_number: 18}
+    SUBORDINATION: {documents: 15, tied: 5, lot_in_number: 5}
+    RESTRICTIVE_COVENANT: {documents: 10, tied: 0}
+  citations: {}

@@ -35,10 +35,17 @@ categories:
 excluded: ["CLERK OF COURTS JUDGMENT"]
 excluded_words: ["DIVORCE", "CUSTODY", "SUPPORT", "PROTECTION FROM ABUSE", "PFA", "ADOPTION", "MARRIAGE", "PATERNITY", "SEXUAL VIOLENCE"]
 # Judgment dispositions -> judgment_event (satisfied, vacated, partial_satisfaction) or ignore.
-# Seen and not mapped: Settled, Withdrawn, Discontinued, Dissolved (case words; whether the
-# judgment ended with them is not stated). TODO(Brandon): map them or leave them.
+# Vacated (116), Stricken (51) and Voided (1), counted 2027-01-01 in every third stored file with
+# an issue, end the judgment itself: 102 of the vacated ones are mortgage foreclosures.
+# Seen and not mapped: Settled, Withdrawn, Discontinued, Dissolved, Dismissed, Closed, Terminated
+# (case words; whether the judgment ended with them is not stated) and Released (227 there, 220 of
+# them on federal tax liens: an IRS release, which is no satisfaction by name).
+# TODO(Brandon): map them or leave them.
 dispositions:
   "Satisfied": satisfied
+  "Vacated": vacated
+  "Stricken": vacated
+  "Voided": vacated
 terms:
   url: https://publicaccess.dauphincounty.gov/civil.casesearch/
   summary: "Dauphin County PA Prothonotary CountySuite public case search: the page's own JSON API (case search by opened date, only cases with judgments; a judgment's own record for its filing date), free, no login, CAPTCHA, key or account; the portal shows no terms of use or disclaimer. publicaccess.dauphincounty.gov/robots.txt answers HTTP 404 (no rules). Domestic relations and criminal cost judgments are not read; sealed cases and participants marked private are skipped."

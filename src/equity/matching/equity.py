@@ -61,6 +61,10 @@ mortgages_checked is true for `searched` only, and equity_est is NULL otherwise.
 equity_partial_est is the same subtraction for `partly_searched`: the value less the mortgages
 that were found, when others may exist.
 
+A company's loan on lots it only leases (equity.matching.other_interest, docs/other_interest.md)
+is in no total: other_interest_loans counts them, and equity is NULL where one may be the lot
+owner's own (other_interest_unclear).
+
 Condominium units: recorders index a unit's documents by unit lot, the assessment roll
 carries the condominium as one billing lot. With a parcel_link source (condo_unit_of), a unit
 lot's documents join to the billing lot; the release rules still run on the unit lot itself.
@@ -77,7 +81,8 @@ from pathlib import Path
 
 import duckdb
 
-from equity.mortgage_search import county_sql
+from equity.matching.release_links import suffix_sql, usable_name
+from equity.mortgage_search import county_sql, unjoined_sql
 
 RELEASE_RULES = ("released_ref", "released_parties")
 
@@ -95,7 +100,8 @@ def attach(
     _view(con, "m_ref", lake, sources, "instrument_ref")
 
 
-SQL = """
+SQL = (
+    """
 CREATE TEMP TABLE unit_of AS
 SELECT from_parcel_uid, any_value(to_parcel_uid) AS to_parcel_uid
 FROM m_link WHERE link_type = 'condo_unit_of' GROUP BY from_parcel_uid;
@@ -131,6 +137,28 @@ CREATE TEMP TABLE rl_docs AS
 SELECT DISTINCT instrument_uid, lot_uid, doc_type, recorded_on FROM m_docs
 WHERE doc_type IN ('MORTGAGE', 'RELEASE');
 CREATE TEMP TABLE rl_cited AS SELECT mortgage_uid, release_uid FROM cited;
+-- The other lots those releases are recorded on, matched or not, then the lots of the releases
+-- found there, to the end: a release of two lots may pay the loan on the other one, unless
+-- another release pays that. So the answer for a lot does not depend on which lots are matched.
+CREATE TEMP TABLE rl_span AS
+SELECT DISTINCT l.instrument_uid, l.parcel_uid AS lot_uid
+FROM m_lot l JOIN m_inst i USING (instrument_uid)
+WHERE i.doc_type = 'RELEASE' AND l.instrument_uid NOT IN (SELECT release_uid FROM rl_cited)
+QUALIFY count(*) OVER (PARTITION BY l.instrument_uid) > 1;
+CREATE TEMP TABLE rl_reach AS
+WITH RECURSIVE reach(lot_uid) AS (
+    SELECT DISTINCT lot_uid FROM rl_docs WHERE doc_type = 'MORTGAGE'
+    UNION
+    SELECT b.lot_uid FROM reach r JOIN rl_span a ON a.lot_uid = r.lot_uid
+    JOIN rl_span b ON b.instrument_uid = a.instrument_uid)
+SELECT lot_uid FROM reach;
+INSERT INTO rl_docs
+SELECT DISTINCT l.instrument_uid, l.parcel_uid,
+       CASE WHEN i.doc_type = 'RELEASE' THEN 'RELEASE' ELSE 'MORTGAGE' END, i.recorded_on
+FROM m_lot l JOIN m_inst i USING (instrument_uid)
+WHERE i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST', 'RELEASE')
+  AND l.parcel_uid IN (SELECT lot_uid FROM rl_reach)
+  AND l.parcel_uid NOT IN (SELECT lot_uid FROM rl_docs);
 CREATE TEMP TABLE rl_names AS
 SELECT DISTINCT ip.instrument_uid,
        CASE WHEN ip.role = 'borrower' THEN 'borrower' ELSE 'lender' END AS role,
@@ -138,7 +166,22 @@ SELECT DISTINCT ip.instrument_uid,
 FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
 WHERE ip.role IN ('borrower', 'lender', 'creditor')
   AND ip.instrument_uid IN (SELECT instrument_uid FROM rl_docs)
-  AND name_words(name_key(p.raw_name)) >= 2;
+  AND USABLE_BY_ROLE;
+CREATE TEMP TABLE rl_deed_lots AS
+SELECT DISTINCT l.instrument_uid, l.parcel_uid AS lot_uid, i.recorded_on
+FROM m_lot l JOIN m_inst i USING (instrument_uid)
+WHERE i.doc_type = 'DEED'
+  AND l.parcel_uid IN (SELECT lot_uid FROM rl_docs WHERE doc_type = 'RELEASE');
+CREATE TEMP TABLE rl_suffix AS
+SELECT DISTINCT ip.instrument_uid, name_key(p.raw_name) AS k, SUFFIX_OF_NAME AS sfx
+FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
+WHERE name_words(name_key(p.raw_name)) >= 2
+  AND ((ip.role = 'borrower' AND ip.instrument_uid IN (SELECT instrument_uid FROM rl_docs))
+       OR (ip.role = 'grantee'
+           AND ip.instrument_uid IN (SELECT instrument_uid FROM rl_deed_lots)));
+CREATE TEMP TABLE rl_source AS
+SELECT DISTINCT instrument_uid, source_id AS source FROM m_inst
+WHERE instrument_uid IN (SELECT instrument_uid FROM rl_docs);
 CREATE TEMP TABLE rl_assignee AS
 WITH a AS (
     SELECT DISTINCT from_uid, to_uid FROM m_ref WHERE ref_type = 'assigns'
@@ -146,16 +189,18 @@ WITH a AS (
 SELECT DISTINCT a.to_uid AS mortgage_uid, name_key(p.raw_name) AS k
 FROM a JOIN m_ip ip ON ip.instrument_uid = a.from_uid AND ip.role = 'assignee'
 JOIN m_party p ON p.party_id = ip.party_id
-WHERE name_words(name_key(p.raw_name)) >= 2;
+WHERE USABLE_LENDER;
 CREATE TEMP TABLE rl_deeds AS
 SELECT DISTINCT d.instrument_uid, d.lot_uid, d.recorded_on, ip.role AS side,
        name_key(p.raw_name) AS k
-FROM m_docs d JOIN m_ip ip ON ip.instrument_uid = d.instrument_uid
-                          AND ip.role IN ('grantee', 'grantor')
+FROM rl_deed_lots d JOIN m_ip ip ON ip.instrument_uid = d.instrument_uid
+                                AND ip.role IN ('grantee', 'grantor')
 JOIN m_party p ON p.party_id = ip.party_id
-WHERE d.doc_type = 'DEED' AND name_words(name_key(p.raw_name)) >= 2
-  AND d.lot_uid IN (SELECT lot_uid FROM rl_docs WHERE doc_type = 'RELEASE');
-"""
+WHERE name_words(name_key(p.raw_name)) >= 2;
+""".replace("SUFFIX_OF_NAME", suffix_sql("p.raw_name"))
+    .replace("USABLE_BY_ROLE", usable_name("name_key(p.raw_name)", "ip.role"))
+    .replace("USABLE_LENDER", usable_name("name_key(p.raw_name)"))
+)
 
 STATUS_SQL = """
 -- The releases release_links names as paying one mortgage (lien_status reads this table).
@@ -235,6 +280,62 @@ SELECT m.*, coalesce(s.record_uid, m.instrument_uid) AS record_uid,
 FROM mortgage_status m LEFT JOIN sd_out s ON s.paper_uid = m.instrument_uid;
 """
 
+# A company's loan on lots it only leases (equity.matching.other_interest), over the mortgages of
+# the matched lots and every lot they are on. mortgage_status gains other_interest: NULL (an
+# ordinary mortgage), 'not_owner' (the lot is someone else's: in no total) or 'owner_unknown'
+# (no paper or roll names the lot's owner: the debtor's equity is left unknown).
+LEASE_SQL = """
+CREATE TEMP TABLE ol_loan AS
+SELECT l.instrument_uid FROM m_lot l
+WHERE l.instrument_uid IN (SELECT instrument_uid FROM m_docs WHERE doc_type = 'MORTGAGE')
+GROUP BY l.instrument_uid HAVING count(DISTINCT l.parcel_uid) >= {lots};
+CREATE TEMP TABLE ol_at AS
+SELECT DISTINCT parcel_uid FROM m_lot
+WHERE instrument_uid IN (SELECT instrument_uid FROM ol_loan) AND parcel_uid IS NOT NULL;
+CREATE TEMP TABLE ol_lot AS
+SELECT DISTINCT '' AS source_id, instrument_uid, parcel_uid FROM m_lot
+WHERE parcel_uid IN (SELECT parcel_uid FROM ol_at);
+CREATE TEMP TABLE ol_inst AS
+SELECT '' AS source_id, instrument_uid, any_value(doc_type) AS doc_type,
+       any_value(doc_type_raw) AS doc_type_raw, min(recorded_on) AS recorded_on
+FROM m_inst WHERE doc_type IN ('DEED', 'MORTGAGE', 'DEED_OF_TRUST')
+  AND instrument_uid IN (SELECT instrument_uid FROM ol_lot) GROUP BY instrument_uid;
+CREATE TEMP TABLE ol_ip AS
+SELECT DISTINCT '' AS source_id, instrument_uid, party_id, role FROM m_ip
+WHERE instrument_uid IN (SELECT instrument_uid FROM ol_inst);
+CREATE TEMP TABLE ol_owner AS
+SELECT DISTINCT '' AS source_id, 'o:' || party_id AS party_id, parcel_uid FROM {snap}
+WHERE parcel_uid IN (SELECT parcel_uid FROM ol_at);
+CREATE TEMP TABLE ol_name AS
+SELECT '' AS source_id, party_id, any_value(raw_name) AS raw_name,
+       name_key(any_value(raw_name)) AS name_key FROM (
+    SELECT party_id, raw_name FROM m_party WHERE party_id IN (SELECT party_id FROM ol_ip)
+    UNION ALL
+    SELECT 'o:' || party_id, raw_name FROM {owner}
+    WHERE 'o:' || party_id IN (SELECT party_id FROM ol_owner))
+GROUP BY party_id;
+CREATE TEMP TABLE other_interest_lots (source_id VARCHAR, instrument_uid VARCHAR,
+    parcel_uid VARCHAR, lots INTEGER, lots_with_holder INTEGER, lots_borrower_named INTEGER,
+    other_holders INTEGER, holder_known BOOLEAN);
+"""
+
+LEASE_STATUS_SQL = """
+CREATE OR REPLACE TEMP TABLE mortgage_status AS
+SELECT m.*, CASE WHEN o.holder_known THEN 'not_owner'
+                 WHEN o.instrument_uid IS NOT NULL THEN 'owner_unknown' END AS other_interest
+FROM mortgage_status m LEFT JOIN other_interest_lots o
+  ON o.instrument_uid = m.instrument_uid AND o.parcel_uid = m.lot_uid;
+-- A debtor matched to the lot (or to a unit's billing lot) under the borrower's own name: its loan.
+UPDATE mortgage_status SET other_interest = NULL
+WHERE other_interest IS NOT NULL AND (instrument_uid, parcel_uid) IN (
+    SELECT (ip.instrument_uid, mp.parcel_uid)
+    FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
+    JOIN debtors d ON d.name_key = name_key(p.raw_name) AND d.name_key <> ''
+    JOIN matches mp ON mp.debtor_party_id = d.party_id
+    WHERE ip.role = 'borrower'
+      AND ip.instrument_uid IN (SELECT instrument_uid FROM other_interest_lots));
+"""
+
 DEBTOR_SQL = """
 CREATE TEMP TABLE debtor_mortgages AS
 WITH dk AS (
@@ -253,7 +354,7 @@ FROM (SELECT mp.debtor_party_id, s.debt_uid, count(DISTINCT s.instrument_uid) AS
       JOIN mortgage_status s ON s.parcel_uid = mp.parcel_uid
       LEFT JOIN m_ks b ON b.instrument_uid = s.instrument_uid AND b.role = 'borrower'
       LEFT JOIN dk ON dk.party_id = mp.debtor_party_id
-      WHERE s.status = 'open' AND s.debt_open
+      WHERE s.status = 'open' AND s.debt_open AND s.other_interest IS NULL
         AND (NOT s.via_unit OR coalesce(list_has_any(b.ks, dk.ks), false))
       GROUP BY mp.debtor_party_id, s.debt_uid) x
 GROUP BY x.debtor_party_id;
@@ -267,6 +368,15 @@ SELECT debtor_party_id,
 FROM (SELECT DISTINCT debtor_party_id, left(parcel_uid, 5) AS fips FROM matches
       WHERE parcel_uid IS NOT NULL) LEFT JOIN recorder_county c USING (fips)
 GROUP BY debtor_party_id;
+CREATE TEMP TABLE debtor_lease_loans AS
+SELECT mp.debtor_party_id,
+       count(DISTINCT s.instrument_uid) FILTER (WHERE s.other_interest = 'not_owner') AS others,
+       count(DISTINCT s.instrument_uid) FILTER (WHERE s.other_interest = 'owner_unknown')
+         AS unclear
+FROM (SELECT DISTINCT debtor_party_id, parcel_uid FROM matches) mp
+JOIN mortgage_status s ON s.parcel_uid = mp.parcel_uid
+WHERE s.status = 'open' AND s.debt_open AND NOT s.via_unit AND s.other_interest IS NOT NULL
+GROUP BY mp.debtor_party_id;
 CREATE OR REPLACE TEMP TABLE debtor_summary AS
 SELECT d.*, coalesce(m.open_mortgages, 0) AS open_mortgages,
        coalesce(m.open_mortgage_debts, 0) AS open_mortgage_debts,
@@ -274,14 +384,18 @@ SELECT d.*, coalesce(m.open_mortgages, 0) AS open_mortgages,
        coalesce(m.open_mortgage_papers_amount, 0) AS open_mortgage_papers_amount,
        coalesce(m.open_mortgages_no_amount, 0) AS open_mortgages_no_amount,
        coalesce(c.mortgage_search = 'searched', false) AS mortgages_checked,
-       CASE WHEN c.mortgage_search = 'searched'
+       coalesce(o.others, 0) AS other_interest_loans,
+       coalesce(o.unclear, 0) AS other_interest_unclear,
+       CASE WHEN c.mortgage_search = 'searched' AND coalesce(o.unclear, 0) = 0
             THEN d.parcel_value - coalesce(m.open_mortgage_amount, 0) END AS equity_est,
        coalesce(c.mortgage_search, 'not_searched') AS mortgage_search,
-       CASE WHEN c.mortgage_search = 'partly_searched'
+       CASE WHEN c.mortgage_search = 'partly_searched' AND coalesce(o.unclear, 0) = 0
             THEN d.parcel_value - coalesce(m.open_mortgage_amount, 0) END AS equity_partial_est
 FROM debtor_summary d LEFT JOIN debtor_mortgages m USING (debtor_party_id)
-LEFT JOIN debtor_checked c USING (debtor_party_id);
-""".replace("RECORDER_COUNTY", county_sql("m_inst", "m_lot", "instrument_uid"))
+LEFT JOIN debtor_checked c USING (debtor_party_id)
+LEFT JOIN debtor_lease_loans o USING (debtor_party_id);
+DROP TABLE debtor_lease_loans;
+""".replace("RECORDER_COUNTY", county_sql("m_inst", "m_lot", "instrument_uid", "m_unjoined"))
 
 
 # Judgments of the match's debtors that a satisfaction citing nothing may pay
@@ -362,7 +476,8 @@ def county_links(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str])
           AND mortgage_uid NOT IN (SELECT mortgage_uid FROM rl_link)""")
     for v in ("cp_inst", "cp_ip", "cp_party", "cp_ref"):
         con.execute(f"DROP VIEW {v}")
-    for v in ("cp_docs", "cp_names", "cp_lots", "cp_cited", "cp_assigns", "cp_pair", "cp_link"):
+    for v in ("cp_docs", "cp_names", "cp_lots", "cp_cited", "cp_assigns", "cp_pair", "cp_link",
+              "cp_suffix"):  # fmt: skip
         con.execute(f"DROP TABLE {v}")
 
 
@@ -454,6 +569,34 @@ def one_debt(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> 
     con.execute("DROP VIEW sd_inst; DROP TABLE sd_out; DROP TABLE sd_doc; DROP TABLE sd_lot")
 
 
+def lease_loans(con: duckdb.DuckDBPyConnection) -> None:
+    """mortgage_status.other_interest: mortgages a company took on lots it does not own."""
+    from equity.matching import other_interest
+
+    none = "(SELECT NULL::VARCHAR AS party_id, NULL::VARCHAR AS {} WHERE false)"
+    roll = _has(con, "o_snap") and _has(con, "o_party")
+    con.execute(LEASE_SQL.format(
+        lots=other_interest.MIN_LOTS, snap="o_snap" if roll else none.format("parcel_uid"),
+        owner="o_party" if roll else none.format("raw_name")))  # fmt: skip
+    other_interest.build(con, tables={
+        "instruments": "ol_inst", "instrument_parcels": "ol_lot", "instrument_parties": "ol_ip",
+        "names": "ol_name", "owners": "ol_owner"})  # fmt: skip
+    con.execute(LEASE_STATUS_SQL)
+    for t in ("ol_loan", "ol_at", "ol_lot", "ol_inst", "ol_ip", "ol_owner", "ol_name",
+              "other_interest_lots"):  # fmt: skip
+        con.execute(f"DROP TABLE {t}")
+
+
+def unjoined(con: duckdb.DuckDBPyConnection) -> None:
+    """m_unjoined: recorder sources whose mortgages name parcels the owner sources' rolls number
+    another way (equity.mortgage_search), so finding no mortgage there says nothing."""
+    roll = "o_parcel" if _has(con, "o_parcel") else "(SELECT NULL::VARCHAR AS parcel_uid LIMIT 0)"
+    sql = unjoined_sql("m_inst", "m_lot", "instrument_uid", roll,
+                       "(SELECT from_parcel_uid FROM m_link "
+                       "WHERE link_type = 'condo_unit_of')")  # fmt: skip
+    con.execute(f"CREATE OR REPLACE TEMP TABLE m_unjoined AS {sql}")
+
+
 def compute(
     con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str], link_sources: list[str]
 ) -> None:
@@ -465,11 +608,16 @@ def compute(
     county_links(con, lake, sources)
     con.execute(STATUS_SQL)
     one_debt(con, lake, sources)
+    lease_loans(con)
+    unjoined(con)
     con.execute(DEBTOR_SQL)
+    con.execute("DROP TABLE m_unjoined")
     con.execute(
         "DROP TABLE IF EXISTS rl_names; DROP TABLE IF EXISTS rl_assignee; "
         "DROP TABLE IF EXISTS rl_pair; DROP TABLE IF EXISTS rl_docs; "
         "DROP TABLE IF EXISTS rl_deeds; DROP TABLE IF EXISTS rl_bought; "
+        "DROP TABLE IF EXISTS rl_suffix; DROP TABLE IF EXISTS rl_source; "
+        "DROP TABLE IF EXISTS rl_copy; "
         "DROP TABLE IF EXISTS rl_soon; DROP TABLE IF EXISTS rl_age; "
         "DROP TABLE IF EXISTS rl_new; DROP TABLE IF EXISTS rl_link; DROP TABLE IF EXISTS rl_cited"
     )

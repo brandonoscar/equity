@@ -1,0 +1,513 @@
+# How Sussex County, DE prints the land on a recorded document. Format: docs/county_guides.md.
+# The county's own parcel number is a column of the index from the autumn of 2018 on; the loader
+# has read it already. Before that it stands in the text, mostly at the end, and not on every paper:
+#   from 2018   (number in its own column)   LRH L-216 TOWER HILL          BAH Unit-804 SEA COLONY EAST PH V
+#   2018        533 12.00-443.00; BAH L-59 THE REFUGE AT DIRICKSON CREEK
+#   2017 deeds  NWH L-1 HERITAGE SHORES 131-14.00-49.00
+#   2017 loans  BAH L-4 ROGERS HAVEN         (no number)
+#   satisfaction MTG 17320-76                 (book and page of the loan)
+#   assignment   7435-118                     (the same)
+#   UCC          215-269 PART REL OF FS L-257 TOWER HILL
+# The number is district-map.quarter-parcel.split, 134-18.00-279.00, without leading zeros on the
+# owner list. The two or three letters in front are the hundred (a district of the county) or town.
+# Counts here and under not_possible: even files, 13,121 documents of 55 days spread over ten years,
+# unless the line says otherwise.
+version: 1
+source_id: de.sussex.recorder_index
+roll:
+  source_id: de.sussex.parcels
+  county: "10005"
+  owners_as_of: 2026-09-15
+  owners_as_of_how: the last day the list has the buyer of the county's own deeds (--show list-day)
+names:
+  # '...' stands for the names after the second; MEM signs for a company, AGT, PA and REP for
+  # another person
+  skip: ['^\.\.\.$', ' (?:MEM|AGT|PA|REP)$']
+sides:
+  RELEASE: [debtor]
+  PARTIAL_RELEASE: [debtor]
+ties:
+  - id: number_column
+    kind: number
+    why: >-
+      the parcel number of the index's own column, without leading zeros. The owner check is low
+      only because our copy of the owner list stops at five owners per number: see not_possible
+    document:
+      from: stored_parcel
+      pattern: '^(?P<n>.+)$'
+      steps:
+        n:
+          - {replace: {pattern: '^(\d{3})-0*(\d+\.\d\d)-0*(\d+\.\d\d)$', with: '\1-\2-\3'}}
+      key: '{n}'
+  - id: number_in_text
+    kind: number
+    why: >-
+      the same number printed in the text, with spaces, without its zeros, or in one run of digits.
+      A number whose district does not lie in the printed hundred is a slip of the pen and ties
+      nothing; which districts go with a hundred was counted on 14,776 deeds and mortgages (all even
+      files read). Of 19 deeds whose number the list's last deed does not confirm (751 are
+      confirmed), 10 print the number of the larger parcel their land was then cut from, 5 are on
+      several parcels, 4 are slips or unexplained
+    document:
+      carry:
+        hundred: '(?:^|; ?)(BAH|LRH|IRH|BKH|DH|CCH|LCH|SH|BCH|NH|NWH|MFD|MLB|GTH)(?= |$)'
+      # 134-8.00-1275.00, 134 8.00 42.00, 134-17-52.06 (map 17.00), 334-1300-1293.00, 1341000026000
+      pattern: '(?<![\d./-])(?P<n>\d{3}[ .-]{1,3}(?:\d{1,2}\.{1,2}\d{1,2}|\d{4})[ .-]{1,3}\d{1,4}(?:\.\d{1,3})?|\d{3}[ -]\d{1,2}[ -]\d{1,4}(?:\.\d\d)?(?=\s*(?:;|$))|\d{3}-?\d{10})(?!\d)'
+      steps:
+        n:
+          - {replace: {pattern: '^(\d{3})-?(\d\d)(\d\d)(\d{4})(\d\d)$', with: '\1-\2.\3-\4.\5'}}
+          - {replace: {pattern: '^(\d{3})[ .-]+(\d\d)(\d\d)(?=[ .-])', with: '\1-\2.\3'}}
+          - {replace: {pattern: '^(\d{3})[ -](\d{1,2})(?=[ -])', with: '\1-\2.00'}}
+          - {replace: {pattern: '^(\d{3})[ .-]+0*(\d{1,2})\.+(\d{1,2})[ .-]+0*(\d{1,4}(?:\.\d{1,3})?)$', with: '\1-\2.\3-\4'}}
+          - {replace: {pattern: '\.0-', with: '.00-'}}
+          - {replace: {pattern: '-(\d+)$', with: '-\1.00'}}
+          - {replace: {pattern: '\.0+$', with: '.00'}}
+          - {prefix: {when: '.+', with: '{hundred}/'}}
+          - keep: "[0-9].*\
+              |BAH/(?:134|235|533)-.*\
+              |LRH/(?:234|235|334|335)-.*\
+              |IRH/(?:134|234)-.*\
+              |BKH/(?:135|230|235)-.*\
+              |DH/(?:133|233|433)-.*\
+              |CCH/(?:130|230|330)-.*\
+              |LCH/(?:332|432|532)-.*\
+              |SH/(?:331|431|531)-.*\
+              |BCH/(?:132|232|432)-.*\
+              |NH/(?:131|231|430)-.*\
+              |NWH/(?:131|530)-.*\
+              |MFD/(?:130|330)-.*\
+              |MLB/(?:133|233)-.*\
+              |GTH/(?:135|235|333)-.*"
+          - {replace: {pattern: '^[A-Z]+/', with: ''}}
+      key: '{n}'
+  - id: list_deed
+    kind: list_deed
+    doc_types: [DEED]
+    why: the owner list prints the book and page of each parcel's last deed
+  - id: same_lot
+    kind: same_lot
+    why: >-
+      lot and plat, learned from papers with a number. The plats named under skip count their lots
+      from 1 again in each section, and the section is not printed: two or more of their lots sit
+      on two parcels (counted on all even files read)
+    document:
+      split: ';'
+      skip: "\\b(?:ANGOLA[ -]BY[ -]THE[ -]BAY|BAY COLONY|BAY ?VIEW ESTATES|BETHANY WEST\
+        |BLACKWATER VILLAGE|BREEZEWOOD AT REHOBOTH|COMPASS POINT|EASTMAN HEIGHTS|EDGEWATER ESTATES\
+        |GOVERNORS GRANT|HENLOPEN ACRES|KEEN ?WIK|OCEAN ?WAY ESTATES|PLANTATION LAKES\
+        |PLANTATION PARK|PRINCE GEORGES ACRES|RB CAMP MEET|RB YACHT|SANDY BRAE\
+        |SHERWOOD FOREST SOUTH|SWANN KEYS|WHITES CREEK MANOR)\\b"
+      pattern: '^(?:[\d-]+ )?(?:PART REL (?:OF FS )?)?(?:[A-Z]{2,3} )?L-(?P<lot>[A-Z0-9]+(?:-[A-Z0-9]+)*) (?P<plat>(?!&|PART\b|\d/\d)[A-Z0-9].*?)(?=\s*(?:$|(?<!\d)\d{3}[ .-]{1,3}\d{1,2}\.))'
+      steps:
+        plat: &plat
+          - {replace: {pattern: '^THE ', with: ''}}
+          - {replace: {pattern: ' (?:SUBDIV|SUBDIVISION|CONDO|CONDOS|CONDOMINIUM|CONDOMINIUMS)$', with: ''}}
+          - keep_alnum
+      key: '{plat}|{lot}'
+  - id: same_unit
+    kind: same_lot
+    why: the same for a unit; its number is the one of the whole condominium
+    document:
+      split: ';'
+      skip: '\bGRANDE AT CANAL POINTE\b'
+      pattern: '^(?:[\d-]+ )?(?:PART REL (?:OF FS )?)?(?:[A-Z]{2,3} )?UNIT-(?P<lot>[A-Z0-9]+(?:-[A-Z0-9]+)*) (?P<plat>(?!&|PART\b|\d/\d)[A-Z0-9].*?)(?=\s*(?:$|(?<!\d)\d{3}[ .-]{1,3}\d{1,2}\.))'
+      steps:
+        plat: *plat
+      key: '{plat}|{lot}'
+  - id: cited_loan
+    kind: cited
+    why: a satisfaction or an assignment is on the parcel of the loan it names
+    doc_types: [RELEASE, ASSIGNMENT]
+citations:
+  - {id: stored, stored: true}  # the county's own cross-reference: on satisfactions from 2020 on
+  - id: printed_loan
+    document: {pattern: '\bMTG (?P<book>\d{3,5}) ?[-/] ?(?P<page>\d{1,3})(?!\d)'}
+    doc_types: {RELEASE: releases}
+    book_type: M
+  - id: printed_loan_assigned
+    document: {pattern: '(?<![\d./-])(?P<book>\d{4,5})-(?P<page>\d{1,3})(?![\d./-])'}
+    doc_types: {ASSIGNMENT: assigns}
+    book_type: M
+  - id: printed_statement
+    document: {pattern: '(?<![\d./-])(?P<book>\d{2,3})-(?P<page>\d{1,3}) (?:PART REL|TERM|CONT)\b'}
+    doc_types: {PARTIAL_RELEASE: partial_release, RELEASE: releases}
+    book_type: U
+checks: []
+not_possible:
+  - what: the owners of a condominium, so also a fair owner check of number_column
+    why: >-
+      the county's table has one row for each unit, all with the number of the condominium. The
+      loader takes them for repeats and keeps one row per number from each of the list's five
+      files: 168,639 of 208,124 rows. Where the list has one row for the number, it has the deed's
+      buyer or seller 2,789 times in 2,820 and the borrower 2,611 times in 2,663; where it has
+      several, 88 in 264 and 38 in 149 (all even files read)
+  - what: the unit
+    why: >-
+      564 of 3,674 deeds and 406 of 3,005 mortgages print a unit. Its number is the one of the
+      whole condominium
+  - what: the other parcels of a paper on several lots
+    why: >-
+      the index gives every paper one number, also the 139 deeds and 119 mortgages that print
+      several lots
+  - what: mortgages before the autumn of 2018
+    why: >-
+      their code is MORTGAGE, later MTG-M; the loader stores the old code as OTHER, and this guide
+      is not measured on OTHER. That is 501 papers beside 3,005 mortgages. They print no number.
+      Lot and unit tie 563 of 1,976 (all even files read) with the teachers of the files read here
+  - what: partial releases of a mortgage
+    why: >-
+      their code is MISCELLANEOUS-I, stored as OTHER: 572 of the 1,424 papers of that code print
+      PART REL, 538 of them with a lot or unit
+  - what: satisfactions and assignments before the autumn of 2018
+    why: >-
+      they print the loan's book and page and no number: 563 of the 568 satisfactions that stay
+      untied. Only 40 of those loans were recorded since the index begins (December 2016, book
+      15917)
+  - what: a stored number that is not on the list
+    why: 47 satisfactions, 26 mortgages and 20 deeds; slips, or numbers no longer in use
+  - what: federal tax liens and their releases
+    why: they print a nine-digit number of their own and no land (all 53 and 31)
+  - what: sale prices and loan amounts
+    why: not stored in this index
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 1768245797
+  half: held
+  files: 65
+  documents: 14855
+  first_day: 2016-12-12
+  last_day: 2026-10-27
+  files_checked: 178
+  owners_as_of: 2026-09-15
+  ties:
+    number_column:
+      DEED:
+        documents: 4361
+        printed: 3577
+        one_parcel: 3546
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 2444, of: 2621, unknown: 1022, chance: 0.0003}
+          deed: {right: 4963, of: 5004, unknown: 2951, chance: 0.0}
+          list_deed: {right: 4750, of: 4783, unknown: 3172, chance: 0.0}
+        verdict: possible
+      RELEASE:
+        documents: 3009
+        printed: 2468
+        one_parcel: 2411
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MORTGAGE:
+        documents: 3331
+        printed: 3251
+        one_parcel: 3194
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 2430, of: 2561, unknown: 480, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 456
+        printed: 354
+        one_parcel: 343
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      FIXTURE_FILING:
+        documents: 295
+        printed: 173
+        one_parcel: 170
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 148, of: 148, unknown: 47, chance: 0.0}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 174
+        printed: 138
+        one_parcel: 134
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      STATUTORY_LIEN:
+        documents: 55
+        printed: 41
+        one_parcel: 40
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 47, of: 51, unknown: 13, chance: 0.0}
+        verdict: possible
+    number_in_text:
+      DEED:
+        documents: 4361
+        printed: 700
+        one_parcel: 696
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 8, of: 8, unknown: 3, chance: 0.0}
+          deed: {right: 857, of: 878, unknown: 1365, chance: 0.0}
+          list_deed: {right: 834, of: 854, unknown: 1389, chance: 0.0}
+        verdict: possible
+      RELEASE:
+        documents: 3009
+        printed: 39
+        one_parcel: 34
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MORTGAGE:
+        documents: 3331
+        printed: 56
+        one_parcel: 53
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 2, of: 3, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 456
+        printed: 25
+        one_parcel: 23
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      FIXTURE_FILING:
+        documents: 295
+        printed: 3
+        one_parcel: 3
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 174
+        printed: 2
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      STATUTORY_LIEN:
+        documents: 55
+        printed: 3
+        one_parcel: 3
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+    list_deed:
+      DEED:
+        documents: 4361
+        printed: 4361
+        one_parcel: 2255
+        more_parcels: 73
+        no_single_fit: 0
+        checks:
+          owner: {right: 2280, of: 2287, unknown: 523, chance: 0.0006}
+          number_column: {right: 4750, of: 4783, unknown: 1106, chance: 0.0}
+          number_in_text: {right: 834, of: 854, unknown: 5035, chance: 0.0}
+        verdict: links
+    same_lot:
+      DEED:
+        documents: 4361
+        printed: 1956
+        one_parcel: 1058
+        more_parcels: 0
+        no_single_fit: 16
+        checks:
+          owner: {right: 839, of: 867, unknown: 139, chance: 0.0042}
+          deed: {right: 1532, of: 1591, unknown: 809, chance: 0.0}
+          number_column: {right: 2108, of: 2169, unknown: 231, chance: 0.0}
+          number_in_text: {right: 172, of: 196, unknown: 2204, chance: 0.0}
+          list_deed: {right: 1529, of: 1588, unknown: 812, chance: 0.0}
+        verdict: possible
+      RELEASE:
+        documents: 3009
+        printed: 1
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          number_column: {right: 1, of: 1, chance: 0.0}
+        verdict: possible
+      MORTGAGE:
+        documents: 3331
+        printed: 1415
+        one_parcel: 918
+        more_parcels: 0
+        no_single_fit: 15
+        checks:
+          owner: {right: 781, of: 806, unknown: 63, chance: 0.0}
+          number_column: {right: 1874, of: 1932, unknown: 41, chance: 0.0}
+        verdict: possible
+      FIXTURE_FILING:
+        documents: 295
+        printed: 98
+        one_parcel: 37
+        more_parcels: 0
+        no_single_fit: 1
+        checks:
+          owner: {right: 19, of: 23, unknown: 9, chance: 0.0}
+          number_column: {right: 37, of: 42, unknown: 78, chance: 0.0}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 174
+        printed: 88
+        one_parcel: 75
+        more_parcels: 0
+        no_single_fit: 2
+        checks:
+          number_column: {right: 66, of: 66, unknown: 102, chance: 0.0}
+        verdict: possible
+    same_unit:
+      DEED:
+        documents: 4361
+        printed: 631
+        one_parcel: 296
+        more_parcels: 0
+        no_single_fit: 1
+        checks:
+          owner: {right: 24, of: 94, unknown: 127, chance: 0.0}
+          deed: {right: 43, of: 44, unknown: 559, chance: 0.0}
+          number_column: {right: 546, of: 550, unknown: 53, chance: 0.0}
+          number_in_text: {right: 39, of: 40, unknown: 563, chance: 0.0}
+          list_deed: {right: 43, of: 44, unknown: 559, chance: 0.0}
+        verdict: possible
+      MORTGAGE:
+        documents: 3331
+        printed: 395
+        one_parcel: 267
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 19, of: 74, unknown: 103, chance: 0.0}
+          number_column: {right: 461, of: 470, unknown: 12, chance: 0.0}
+        verdict: possible
+      FIXTURE_FILING:
+        documents: 295
+        printed: 3
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          number_column: {right: 2, of: 2, unknown: 1, chance: 0.0}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 174
+        printed: 11
+        one_parcel: 10
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          number_column: {right: 11, of: 11, unknown: 1, chance: 0.0}
+        verdict: possible
+    cited_loan:
+      RELEASE:
+        documents: 3009
+        printed: 2930
+        one_parcel: 89
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          number_column: {right: 276, of: 280, unknown: 17, chance: 0.0}
+          number_in_text: {right: 1, of: 1, unknown: 296, chance: 0.0}
+        verdict: links
+      ASSIGNMENT:
+        documents: 456
+        printed: 316
+        one_parcel: 13
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          number_column: {right: 46, of: 47, unknown: 5, chance: 0.0}
+        verdict: possible
+  alone:
+    list_deed:
+      owner: {right: 15, of: 15}
+  several: {}
+  first_rule:
+    DEED: {documents: 4361, tied: 4288, list_deed: 38, number_column: 3546, number_in_text: 696, same_lot: 4, same_unit: 4}
+    RELEASE: {documents: 3009, tied: 2446, cited_loan: 3, number_column: 2411, number_in_text: 32}
+    MORTGAGE: {documents: 3331, tied: 3261, number_column: 3194, number_in_text: 53, same_lot: 6, same_unit: 8}
+    ASSIGNMENT: {documents: 456, tied: 366, number_column: 343, number_in_text: 23}
+    FIXTURE_FILING: {documents: 295, tied: 192, number_column: 170, number_in_text: 3, same_lot: 19}
+    PARTIAL_RELEASE: {documents: 174, tied: 163, number_column: 134, number_in_text: 1, same_lot: 28}
+    TAX_LIEN_FEDERAL: {documents: 48, tied: 0}
+    STATUTORY_LIEN: {documents: 55, tied: 43, number_column: 40, number_in_text: 3}
+  citations:
+    stored:
+      RELEASE:
+        documents: 3009
+        printed: 2381
+        found: 133
+        several: 0
+        checks:
+          same_name: {right: 218, of: 218, unknown: 126, chance: 0.0}
+          any_name: {right: 239, of: 241, unknown: 103, chance: 0.0111}
+        verdict: links
+      ASSIGNMENT:
+        documents: 456
+        printed: 213
+        found: 14
+        several: 0
+        checks:
+          any_name: {right: 41, of: 43, unknown: 7, chance: 0.0078}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 174
+        printed: 102
+        found: 10
+        several: 0
+        checks:
+          same_name: {right: 13, of: 13, unknown: 1, chance: 0.1154}
+          any_name: {right: 13, of: 13, unknown: 1, chance: 0.1538}
+        verdict: possible
+    printed_loan:
+      RELEASE:
+        documents: 3009
+        printed: 2844
+        found: 139
+        several: 0
+        checks:
+          same_name: {right: 215, of: 215, unknown: 161, chance: 0.0}
+          any_name: {right: 243, of: 245, unknown: 131, chance: 0.0123}
+        verdict: links
+    printed_loan_assigned:
+      ASSIGNMENT:
+        documents: 456
+        printed: 306
+        found: 14
+        several: 0
+        checks:
+          any_name: {right: 39, of: 41, unknown: 16, chance: 0.0246}
+        verdict: possible
+    printed_statement:
+      RELEASE:
+        documents: 3009
+        printed: 2
+        found: 0
+        several: 0
+        checks:
+          same_name: {right: 1, of: 1, chance: 0.0}
+          any_name: {right: 1, of: 1, chance: 0.0}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 174
+        printed: 169
+        found: 11
+        several: 0
+        checks:
+          same_name: {right: 17, of: 17, unknown: 2, chance: 0.0488}
+          any_name: {right: 17, of: 17, unknown: 2, chance: 0.122}
+        verdict: possible

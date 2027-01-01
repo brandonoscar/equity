@@ -1,0 +1,9 @@
+# Tax debt lists added to TX-COUNTIES on 2026-12-28: stored, registered on main, given a debt kind in
+# config/debt_kinds.yaml, and read by no run before. Each is limited to its debt document type
+# (TAX_LIEN_STATE, or EXECUTION for a sheriff's sale), so a release or court order in the same
+# list is never read as a debt. Counts are the stored records of that type; "named" is how many
+# name a debtor, "parcel" how many are tied to a parcel id. See docs/tax_debt_lists.md.
+sources:
+  tx.brown.tax_roll_delinquent: [TAX_LIEN_STATE]  # 3,933 debts, named 3,933, parcel 2,426
+  tx.hood.tax_roll_delinquent: [TAX_LIEN_STATE]  # 5,430 debts, named 5,946, parcel 2,754
+  tx.jefferson.sheriff_sales: [EXECUTION]  # 132 debts, named 132, parcel 0

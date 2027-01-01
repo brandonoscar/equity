@@ -1,0 +1,241 @@
+# The private search page
+
+Type a name, a street address or a parcel number and see the property, the debts, the owners and
+the linked names in one place, in a browser, on one machine. `src/equity/search_page.py` finds the
+records, `src/equity/search_page_web.py` draws and serves them. Fixed rules over the search index
+(`docs/search.md`): no model, no writes, nothing loaded from the internet.
+
+```bash
+uv run python -m equity.search_page_web --db data/wv.duckdb                # http://127.0.0.1:8765
+uv run python -m equity.search_page_web --db data/wv.duckdb --read-dates   # once after each build
+```
+
+**It answers on this machine only** (127.0.0.1) and has no option to change that. Hosting, cost
+and logins are the owner's decision. A request that names any other host is refused, so a web site
+cannot read it through the browser. What was asked is not logged, and pages are not cached.
+
+## The search file
+
+It reads any search file. One file holds one state, or several (`--states AR LA AL`), made on this
+machine from the stored source files, so no one needs the 34 GB index. Twenty-nine places are built
+and checked; see below:
+
+```bash
+uv run python -m equity.search_index --db data/wv.duckdb build --remote --states WV --workers 8
+uv run python -m equity.search_index --db data/wv.duckdb compact
+```
+
+Use the state's own code for the file name and `--states`. The county recorder indexes are kept as about 1,560 small files each, so a remote build opens some
+54,000 of them. Copying the needed tables to a local lake first (45 minutes at 8 downloads at a
+time, about 1.5 GB) and building from that took a few minutes. The shared index is not touched.
+
+`--read-dates` asks the lake when each source was read (`fetch_log.retrieved_at`) and keeps the
+days beside the search file (`wv.read.json`): the index does not hold them. Without it the page
+says that it does not know.
+
+## What each page shows
+
+| Page | Shows |
+|---|---|
+| Results | properties with their value and owner; names, one line per set of name words (JR and SR share a line, and it says so), with the properties, debt papers (how many are paid off, how many do not print the side), mortgages and papers under it. The county is applied before a list is cut, and a cut list says how many there are |
+| Property | value as printed (appraised or assessed, and the year), owners, papers and tax lists that print this parcel number, and apart from those, debts, mortgages and court judgments under an owner's name. Where a state and a county each have a roll, the address is one roll's and the value is the newest year's that prints one; where two lists disagree on that year, both values are shown. A number only a paper or a tax list prints has a page too, which says it is not on the roll |
+| Name | properties, court judgments and cases (the judgments the name owes, those that do not say who owes, those it won, those another party owes, and cases with none held), debts, mortgages, payoffs, deeds and other papers by the side the name is on; linked names; addresses |
+| What it covers | per county: properties, recorded papers and their dates, papers held with no name and no parcel number, tax lists, and the first and last day its sources were read |
+
+## What it never says
+
+- **Same name is not the same person.** A paper that does not print the parcel is listed apart,
+  with the matcher's own grade (`equity.search.grade_pair`): A tied by the records, B check, C a
+  lead only. Linked names are leads too.
+- **Nothing found is not nothing there.** The page says which counties have no recorded papers in
+  the file, how many papers can only be found by name, and how many properties are held without a
+  street address.
+- **None held means looked for.** A list that is cut says how many there are. An owner whose name is
+  one word or marked is named as not looked up, and a page of one county says so.
+- **A county whose papers number parcels another way** than its roll says so on every property, with
+  how many: a mortgage there can be missing from the property's own list.
+- **No debt is called open.** A payoff often does not say which paper it pays. "Paid off" is shown
+  only where a recorded release cites the paper, or the record itself says satisfied.
+- **Who owes a judgment** is the court's own list of debtors where the source prints one, else the
+  party it files as the debtor. A court that files only a plaintiff and a defendant does not say
+  who owes, so its judgment is listed apart and not counted against either. Satisfied or vacated is
+  shown only where that is the last word in the court's record: a later revival undoes it.
+- **A judgment stored twice** is one judgment, with every amount printed for it.
+- **No court judgment found** says which counties' courts are held.
+- **No total, equity or score** is worked out. Amounts and values are as printed.
+- **A date after today** is printed and said to be still to come or a slip in the source. It never
+  counts as how far a county's records go.
+- Names on the private do-not-show list (`equity.suppression`) are withheld wherever they would show, joint records
+  and care-of lines too, and
+  restricted sources withhold their names. Where that list is not on the machine, the page says so.
+
+- **Child-support and hospital / medical liens** in the county recorder indexes find nobody (owner,
+  31 December 2026): kept in the file, left out of names, tallies and addresses, and listed on a
+  property without their names. In West Virginia, 204 papers. They are told apart by the type the
+  county prints (`recorder_platform.support_or_medical_lien`, and two types it misses).
+- **Court cases about support, medical or hospital bills, children (juvenile, custody) and
+  protective orders** are left out of names, tallies and addresses the same way: 68 in
+  Pennsylvania. A malpractice claim is not a medical bill and stays. Every name's page says that
+  these kinds are held and never shown by name.
+
+It is for recovering debts the business holds or may buy: never for credit, insurance, employment
+or housing decisions (FCRA).
+
+## What each state's file holds, and what it cannot answer
+
+**West Virginia** (1.6 GB, 31 December 2026)
+
+- 1,384,413 of 1,503,369 properties have their street address, 915,430 with a house number. The
+  rest are found by owner or parcel number.
+- Of 2,341,557 recorded papers, 160,853 print a parcel number. The rest are found by name only, and
+  162,130 are held with neither a name nor a parcel number, so no search finds them.
+- 21 of the 55 counties have no recorded papers in the file, and no county has court cases,
+  business registrations or bankruptcies there. 15,497 parcel numbers printed on the state's
+  tax and land lists are not on its roll.
+
+**Indiana** (3.6 GB, 1 January 2027)
+
+- 3,790,012 of 3,819,915 properties, in all 92 counties, have their street address. The state has
+  two rolls and nine counties have their own.
+- No county's recorded papers are held, so no mortgage or recorded lien shows. 2,742,592 sales the
+  state or a county lists stand in for deeds.
+- Court judgments are held for one county of 92: Hamilton, 55,203 judgments, September 2005 to
+  December 2026. Its dockets do not say which are paid.
+- 19,132 listed papers have neither a name nor a parcel number. Some sales carry a date in the
+  future (to 2091), shown as the state prints it.
+
+**Pennsylvania** (6.3 GB, 1 January 2027)
+
+- 4,891,994 properties in 53 of the 67 counties; 3,386,336 have their street address.
+- Recorded papers are held for 7 counties: Philadelphia most of them, then Chester, Dauphin and
+  Butler, and lists from legal journals for Carbon, Susquehanna and Wayne. 1,475,234 print no
+  parcel number, and 41,970 listed papers have neither that nor a name.
+- All 82,057 parcel numbers printed on Dauphin's papers are longer than the ones on its roll, so none
+  of its papers shows on a property's own page. They are found by name, and each Dauphin property
+  says so. In Philadelphia 862 of 495,975 are not on the roll.
+- Court judgments are held for 16 counties (York 186,557, Dauphin 84,879, Cumberland 70,647, and
+  others). Tax or code lists are held for all 67.
+- The recorder indexes of Beaver, Cambria, Lackawanna and Lancaster had not finished loading, so
+  they are not in the file.
+- Allegheny County lists its values apart from its roll. 848 of those numbers are on no roll: the
+  page gives the value and says that the owner is not known.
+- Seven judgments carry impossible dates (to the year 5022), shown as printed and marked.
+
+**Alaska, Hawaii, Kansas, Maine, North Dakota, South Dakota, Vermont and Wyoming**, one file
+(1.9 GB, 1 January 2027)
+
+- 4,249,363 properties in 174 of 312 counties; 1,889,888 of them have no street address.
+- No county's recorded papers or court judgments are held. 157 counties have tax or code lists.
+- 32,772 listed papers have neither a name nor a parcel number, and 33,475 sales and lines on lists
+  give the state and no county, so no county's count has them. The page says both.
+
+**Alabama, Arkansas, D.C., Idaho, Louisiana and Missouri**, one file (4.2 GB, 1 January 2027)
+
+| | Counties with property | Properties | With a street address | Counties with recorded papers |
+|---|---|---|---|---|
+| Alabama | 29 of 67 | 2,181,657 | 1,308,544 | 1 |
+| Arkansas | 75 of 75 | 2,320,148 | 1,971,959 | 0 |
+| D.C. | 1 of 1 | 221,713 | 0 | 0 |
+| Idaho | 18 of 44 | 531,190 | 234,444 | 1 |
+| Louisiana | 20 of 64 | 1,420,514 | 1,133,937 | 1 |
+| Missouri | 69 of 115 | 2,708,733 | 2,133,334 | 0 |
+
+- No court judgments are held in any of the six.
+- D.C.'s roll as read here has the owner's tax-billing address and not the property's own, so a
+  D.C. property is found by owner or parcel number only.
+
+**Michigan, New Hampshire, Rhode Island, Virginia and Wisconsin**, one file (5.2 GB, 1 January 2027)
+
+| | Counties with property | Properties | With a street address | Counties with recorded papers |
+|---|---|---|---|---|
+| Michigan | 45 of 83 | 3,496,834 | 2,997,455 | 0 |
+| New Hampshire | 10 of 10 | 777,372 | 759,484 | 1 (Merrimack) |
+| Rhode Island | 5 of 5 | 470,717 | 162,083 | 1 (Providence) |
+| Virginia | 83 of 133 | 2,781,320 | 2,109,629 | 0 |
+| Wisconsin | 72 of 72 | 3,514,577 | 1,840,490 | 0 |
+
+- No court cases are held in any of the five.
+- 17,910 listed papers have neither a name nor a parcel number.
+- The recorder index of Muskegon, Michigan had not finished loading, so it is not in the file.
+
+**Oklahoma, Iowa and Kentucky**, one file (2.0 GB, 1 January 2027)
+
+| | Counties with property | Properties | With a street address | Counties with recorded papers |
+|---|---|---|---|---|
+| Oklahoma | 10 of 77 | 1,063,933 | 953,282 | 1 (Canadian) |
+| Iowa | 31 of 99 | 1,220,444 | 853,050 | 0 |
+| Kentucky | 13 of 120 | 750,217 | 746,731 | 2 (Fayette and Henderson) |
+
+- Court judgments are held for one county, Polk in Iowa: 261,888, January 2019 to
+  December 2026, all from the sheriff's list of writs. 383 of its cases are listed under two court numbers, and the page shows both.
+- The recorded papers of the three counties print no parcel number the page can use, so they are
+  found by name only.
+- The recorder indexes of Oklahoma County in Oklahoma (stopped for good) and of Cerro Gordo and
+  Hamilton in Iowa had not finished loading, so they are not in the file.
+
+**New Mexico, Montana and Delaware**, one file (1.6 GB, 1 January 2027)
+
+| | Counties with property | Properties | With a street address | Counties with recorded papers |
+|---|---|---|---|---|
+| New Mexico | 20 of 33 | 1,173,407 | 636,807 | 3 (Grant, Hidalgo and Rio Arriba) |
+| Montana | 56 of 56 | 887,716 | 520,853 | 4 (Glacier, Golden Valley, Lewis and Clark, Missoula) |
+| Delaware | 3 of 3 | 455,864 | 286,776 | 2 (New Castle and Sussex) |
+
+- No court cases are held in any of the three.
+- New Mexico's and Montana's papers print no parcel number the page can use, so they are found by
+  name only. In Delaware half of them (600,089 of 1,207,437) print one. 10,696 of New Castle's
+  118,334 numbers and 6,037 of Sussex's 108,461 are not on the roll, and the page says so.
+- The recorder indexes of Gallatin, Lake, Liberty, Lincoln, Mineral and Valley in Montana had not
+  finished loading, so they are not in the file.
+
+**Mississippi** (0.9 GB, 1 January 2027)
+
+- 2,004,767 properties in all 82 counties; all but 21 have their street address.
+- Recorded papers are held for 5 counties: DeSoto (347,508), Madison (257,740), Lowndes, Marion and
+  Copiah, December 2016 to December 2026. Only 35,394, all DeSoto's, print a parcel number; the rest
+  are found by name only.
+- No court cases are held.
+
+## Checked
+
+4 processors, one question at a time. Middle, and 19 of 20 within:
+
+| Question | West Virginia | Indiana | Pennsylvania | Eight small states | AL AR DC ID LA MO | MI NH RI VA WI | OK IA KY | NM MT DE | Mississippi |
+|---|---|---|---|---|---|---|---|---|---|
+| Properties | 1,503,369 | 3,819,915 | 4,891,994 | 4,249,363 | 9,383,955 | 11,040,820 | 3,034,594 | 2,516,987 | 2,004,767 |
+| Name | 1.1 s, 1.7 s | 1.3 s, 2.3 s | 1.6 s, 3.2 s | 1.0 s, 1.5 s | 1.3 s, 2.3 s | 1.7 s, 3.5 s | 1.1 s, 1.6 s | 1.0 s, 1.6 s | 0.9 s, 1.5 s |
+| Address | 0.4 s, 0.7 s | 0.9 s, 2.0 s | 1.6 s, 3.6 s | 0.8 s, 1.4 s | 1.4 s, 2.2 s | 2.0 s, 3.2 s | 0.7 s, 1.3 s | 0.4 s, 0.8 s | 0.4 s, 0.7 s |
+| Parcel number | 0.3 s, 0.3 s | 1.1 s, 1.4 s | 1.2 s, 1.5 s | 0.8 s, 0.9 s | 1.5 s, 1.8 s | 2.0 s, 2.6 s | 0.5 s, 0.6 s | 0.5 s, 0.5 s | 0.3 s, 0.3 s |
+| Property page | 0.2 s, 0.8 s | 0.3 s, 0.7 s | 1.1 s, 2.3 s | 0.4 s, 0.6 s | 0.5 s, 1.0 s | 0.5 s, 1.2 s | 0.3 s, 0.5 s | 0.2 s, 0.6 s | 0.2 s, 0.3 s |
+| Name page | 0.5 s, 1.3 s | 0.6 s, 1.4 s | 0.5 s, 1.5 s | 0.5 s, 1.0 s | 0.6 s, 1.3 s | 0.7 s, 1.7 s | 0.3 s, 0.4 s | 0.2 s, 0.7 s | 0.2 s, 0.3 s |
+
+Most of a name search is the index's own name scoring (`equity.search.rank`). Slower than that: a
+post office box in wide use (2 seconds in West Virginia, up to 10 in the larger files), the page of
+a name with hundreds of records (up to 7 in Pennsylvania), and a bank's or registry's with hundreds
+of thousands (up to 20). Starting on Pennsylvania takes half a
+minute.
+
+- **Against the stored source files**, read apart from the index. Every difference was traced, and
+  each fault in the page fixed:
+
+| | Name pages | Property pages | Judgments |
+|---|---|---|---|
+| West Virginia | 300 | 250 | none held |
+| Indiana | 400 | 150 | 239 |
+| Pennsylvania | 240 | 220 | 435 |
+| Eight small states | 200 | 200 | none held |
+| AL AR DC ID LA MO | 200 | 200 | none held |
+| MI NH RI VA WI | 200 | 200 | none held |
+| OK IA KY | 200 | 200 | 430 |
+| NM MT DE | 200 | 200 | none held |
+| Mississippi | 200 | 200 | none held |
+
+- **Values alone**: 3,000 more properties in each of the last seven files, all the source's own.
+- **Nothing left out**: in the last four files the page's own totals are every property, paper, sale
+  and judgment in storage, but for 10,536 redemptions on Linn County, Iowa's tax-sale list, which
+  are on their property's page and not in the totals.
+- **Against West Virginia's own roll, live**: 150 properties. Owner, value and year the same on all.
+- **Typed back in**: names, addresses and parcel numbers taken from the records, 585 in West
+  Virginia, 240 in Indiana, 200 in Pennsylvania and 180 in each of the others. All found their own
+  record but three: a street name with no house number, a house number with a one-letter street, and
+  a four-digit parcel number, which is read as a name.

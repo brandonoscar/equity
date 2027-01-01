@@ -5,20 +5,20 @@ summary:
     type. Party roles (who owes / who is owed) are NOT changed here: the raw grantor/grantee -> debtor/creditor
     direction is county-specific and not in the code table, so it stays as the config has it (''other'')
     and is flagged for review. Regenerate with: uv run python quality/hidden_types.py --corrections config/type_corrections.yaml'
-  clear_codes: 2080
-  counties: 232
-  confident: 1059
-  review: 1021
+  clear_codes: 2224
+  counties: 241
+  confident: 1119
+  review: 1105
   by_type:
     ABSTRACT_OF_JUDGMENT: 10
-    HOA_LIEN: 17
-    JUDGMENT_LIEN: 98
-    MECHANICS_LIEN: 41
-    PARTIAL_RELEASE: 89
-    RELEASE: 623
-    STATUTORY_LIEN: 112
-    TAX_LIEN_FEDERAL: 56
-    TAX_LIEN_STATE: 13
+    HOA_LIEN: 18
+    JUDGMENT_LIEN: 115
+    MECHANICS_LIEN: 43
+    PARTIAL_RELEASE: 91
+    RELEASE: 649
+    STATUTORY_LIEN: 121
+    TAX_LIEN_FEDERAL: 58
+    TAX_LIEN_STATE: 14
 corrections:
 - source_id: or.harney.recorder_index
   code: LIEN RECORD ABSTRACT
@@ -79,6 +79,12 @@ corrections:
   name: CERTIFIED COPY OF ABSTRACT OF JUDGMENT
   from: OTHER
   to: ABSTRACT_OF_JUDGMENT
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: ASSESSMENT LIEN NOTICE
+  name: ASSESSMENT LIEN NOTICE
+  from: OTHER
+  to: HOA_LIEN
   basis: name
 - source_id: ne.keith.recorder_index
   code: CCOL
@@ -182,6 +188,96 @@ corrections:
   from: OTHER
   to: HOA_LIEN
   basis: name
+- source_id: ca.lassen.recorder_index
+  code: JUDGMENT DECLARING HEIRSHIP
+  name: JUDGMENT DECLARING HEIRSHIP
+  from: OTHER
+  to: JUDGMENT_LIEN
+  basis: name
+- source_id: ca.lassen.recorder_index
+  code: JUDGMENT QUIETING TITLE
+  name: JUDGMENT QUIETING TITLE
+  from: OTHER
+  to: JUDGMENT_LIEN
+  basis: name
+- source_id: ca.lassen.recorder_index
+  code: NOTICE OF ENTRY OF JUDGMENT
+  name: NOTICE OF ENTRY OF JUDGMENT
+  from: OTHER
+  to: JUDGMENT_LIEN
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: CERTIFICATE OF JUDGMENT
+  name: CERTIFICATE OF JUDGMENT
+  from: OTHER
+  to: JUDGMENT_LIEN
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: CLARIFICATION JUDGMENT RECORD
+  name: CLARIFICATION JUDGMENT RECORD
+  from: OTHER
+  to: JUDGMENT_LIEN
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: CONCLUSIONS OF LAW & JUDGMENT
+  name: CONCLUSIONS OF LAW & JUDGMENT
+  from: OTHER
+  to: JUDGMENT_LIEN
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: CONFESSION OF JUDGMENT
+  name: CONFESSION OF JUDGMENT
+  from: OTHER
+  to: JUDGMENT_LIEN
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: FINDINGS AND JUDGEMENT
+  name: FINDINGS AND JUDGEMENT
+  from: OTHER
+  to: JUDGMENT_LIEN
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: JUDGEMENT & ORDER FOR SALE
+  name: JUDGEMENT & ORDER FOR SALE
+  from: OTHER
+  to: JUDGMENT_LIEN
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: JUDGMENT & DECREE
+  name: JUDGMENT & DECREE
+  from: OTHER
+  to: JUDGMENT_LIEN
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: MEMORANDUM OF JUDGEMENT
+  name: MEMORANDUM OF JUDGEMENT
+  from: OTHER
+  to: JUDGMENT_LIEN
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: ORDER AND JUDGMENT
+  name: ORDER AND JUDGMENT
+  from: OTHER
+  to: JUDGMENT_LIEN
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: ORDER OF JUDGEMENT
+  name: ORDER OF JUDGEMENT
+  from: OTHER
+  to: JUDGMENT_LIEN
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: ORDER REVIVING JUDGEMENT
+  name: ORDER REVIVING JUDGEMENT
+  from: OTHER
+  to: JUDGMENT_LIEN
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: PARTIAL JUDGMENT
+  name: PARTIAL JUDGMENT
+  from: OTHER
+  to: JUDGMENT_LIEN
+  basis: name
 - source_id: ms.copiah.recorder_index
   code: JUDGEMENT
   name: JUDGEMENT
@@ -209,6 +305,12 @@ corrections:
 - source_id: ms.lowndes.recorder_index
   code: JUDGEMENT-LIEN
   name: JUDGEMENT-LIEN
+  from: OTHER
+  to: JUDGMENT_LIEN
+  basis: name
+- source_id: ms.marion.recorder_index
+  code: FED CIVIL JUDGMENT R
+  name: FED CIVIL JUDGMENT R
   from: OTHER
   to: JUDGMENT_LIEN
   basis: name
@@ -620,6 +722,12 @@ corrections:
   from: OTHER
   to: JUDGMENT_LIEN
   basis: learned
+- source_id: ut.washington.recorder_index
+  code: JUDGEMENT CONVEYING PROPERTY
+  name: JUDGEMENT CONVEYING PROPERTY
+  from: OTHER
+  to: JUDGMENT_LIEN
+  basis: name
 - source_id: wa.clallam.recorder_index
   code: JUDGEMENT
   name: JUDGEMENT
@@ -769,6 +877,18 @@ corrections:
   name: REL JUDGMENT **HISTORICAL CODE**
   from: OTHER
   to: JUDGMENT_LIEN
+  basis: name
+- source_id: ca.lassen.recorder_index
+  code: MECHANICS LIEN BOND
+  name: MECHANICS LIEN BOND
+  from: OTHER
+  to: MECHANICS_LIEN
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: BOND, NOTICE OF MECHANICS LIEN
+  name: BOND, NOTICE OF MECHANICS LIEN
+  from: OTHER
+  to: MECHANICS_LIEN
   basis: name
 - source_id: ne.boone.recorder_index
   code: CONTLN
@@ -1016,6 +1136,24 @@ corrections:
   from: OTHER
   to: MECHANICS_LIEN
   basis: learned
+- source_id: ca.lassen.recorder_index
+  code: PARTIAL RELEASE OF TAX LIEN
+  name: PARTIAL RELEASE OF TAX LIEN
+  from: OTHER
+  to: PARTIAL_RELEASE
+  basis: learned
+- source_id: co.garfield.recorder_index
+  code: DEED OF TRUST RELEASE/ PARTIAL
+  name: DEED OF TRUST RELEASE/ PARTIAL
+  from: OTHER
+  to: PARTIAL_RELEASE
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: PARTIAL RELEASE MECHANICS LIEN
+  name: PARTIAL RELEASE MECHANICS LIEN
+  from: OTHER
+  to: PARTIAL_RELEASE
+  basis: learned
 - source_id: id.washington.recorder_index
   code: LIEN PARTIAL RELEASE
   name: LIEN PARTIAL RELEASE
@@ -1028,6 +1166,12 @@ corrections:
   from: OTHER
   to: PARTIAL_RELEASE
   basis: name
+- source_id: ms.marion.recorder_index
+  code: PARTIAL REL JUDGMENT
+  name: PARTIAL REL JUDGMENT
+  from: OTHER
+  to: PARTIAL_RELEASE
+  basis: learned
 - source_id: mt.lewis_and_clark.recorder_index
   code: PARTIAL RELEASE OF JUDGEMENT (REC)
   name: PARTIAL RELEASE OF JUDGEMENT (REC)
@@ -1430,12 +1574,18 @@ corrections:
   from: OTHER
   to: PARTIAL_RELEASE
   basis: name
+- source_id: ut.juab.recorder_index
+  code: FEDERAL TAX LIEN PROPERTY DISCHARGE
+  name: FEDERAL TAX LIEN PROPERTY DISCHARGE
+  from: OTHER
+  to: PARTIAL_RELEASE
+  basis: learned
 - source_id: ut.kane.recorder_index
   code: PARTIAL RECONVEYENCE
   name: PARTIAL RECONVEYENCE
   from: OTHER
   to: PARTIAL_RELEASE
-  basis: name
+  basis: learned
 - source_id: ut.sanpete.recorder_index
   code: PARTIAL SATISFACTION
   name: PARTIAL SATISFACTION
@@ -1461,12 +1611,6 @@ corrections:
   to: PARTIAL_RELEASE
   basis: name
 - source_id: ut.summit.recorder_index
-  code: PARTIAL RECONVEYENCE
-  name: PARTIAL RECONVEYENCE
-  from: OTHER
-  to: PARTIAL_RELEASE
-  basis: name
-- source_id: ut.summit.recorder_index
   code: PARTIAL SATISFACTION
   name: PARTIAL SATISFACTION
   from: OTHER
@@ -1478,12 +1622,6 @@ corrections:
   from: OTHER
   to: PARTIAL_RELEASE
   basis: name
-- source_id: wa.clallam.recorder_index
-  code: PART RECONVEY
-  name: PART RECONVEY
-  from: OTHER
-  to: PARTIAL_RELEASE
-  basis: learned
 - source_id: wa.grant.recorder_index
   code: PART RECONVEY
   name: PART RECONVEY
@@ -1495,13 +1633,7 @@ corrections:
   name: Reconveyance - Partial
   from: OTHER
   to: PARTIAL_RELEASE
-  basis: name
-- source_id: wa.jefferson.recorder_index
-  code: RECONVEYANCE - PARTIAL
-  name: RECONVEYANCE - PARTIAL
-  from: OTHER
-  to: PARTIAL_RELEASE
-  basis: name
+  basis: learned
 - source_id: wa.jefferson.recorder_index
   code: RELEASE - LIEN PARTIAL
   name: RELEASE - LIEN PARTIAL
@@ -1550,12 +1682,60 @@ corrections:
   from: OTHER
   to: PARTIAL_RELEASE
   basis: name
-- source_id: ca.mendocino.recorder_index
-  code: RECONVEYANCE (R)
-  name: RECONVEYANCE (R)
+- source_id: ca.lassen.recorder_index
+  code: CANCELLATION OF LIEN
+  name: CANCELLATION OF LIEN
   from: OTHER
   to: RELEASE
   basis: name
+- source_id: ca.lassen.recorder_index
+  code: CANCELLATION OF RECONVEYANCE
+  name: CANCELLATION OF RECONVEYANCE
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: ca.lassen.recorder_index
+  code: DISCHARGE OF LIEN
+  name: DISCHARGE OF LIEN
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: ca.lassen.recorder_index
+  code: ORDER RELEASING JUDGMENT
+  name: ORDER RELEASING JUDGMENT
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: ca.lassen.recorder_index
+  code: ORDER TO RELEASE MECHANICS LIEN
+  name: ORDER TO RELEASE MECHANICS LIEN
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: ca.lassen.recorder_index
+  code: RELEASE LIEN
+  name: RELEASE LIEN
+  from: OTHER
+  to: RELEASE
+  basis: learned
+- source_id: ca.lassen.recorder_index
+  code: RELEASE OF ASSESSMENT LIEN
+  name: RELEASE OF ASSESSMENT LIEN
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: ca.lassen.recorder_index
+  code: REQUEST RECONVEYANCE-DO NOT RECORD!!
+  name: REQUEST RECONVEYANCE-DO NOT RECORD!!
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: ca.lassen.recorder_index
+  code: SATISFACTION
+  name: SATISFACTION
+  from: OTHER
+  to: RELEASE
+  basis: learned
 - source_id: ca.mendocino.recorder_index
   code: RELEASE LIEN (17.00) (R)
   name: RELEASE LIEN (17.00) (R)
@@ -1571,6 +1751,102 @@ corrections:
 - source_id: ca.mendocino.recorder_index
   code: SATISFACTION JUDGMT (11.00) (R)
   name: SATISFACTION JUDGMT (11.00) (R)
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: DISCHARGE OF FEDERAL TAX LIEN
+  name: DISCHARGE OF FEDERAL TAX LIEN
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: DISCHARGE OF TAX LIEN
+  name: DISCHARGE OF TAX LIEN
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: DISCHARGE PROPERTY-FED.TX LIEN
+  name: DISCHARGE PROPERTY-FED.TX LIEN
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: GOVERNMENT NOTICE OF RELEASE OF LIEN
+  name: GOVERNMENT NOTICE OF RELEASE OF LIEN
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: MORTGAGE D/RELEASE HOMESTEAD
+  name: MORTGAGE D/RELEASE HOMESTEAD
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: NOTICE OF RELEASE OF LIEN (ETC
+  name: NOTICE OF RELEASE OF LIEN (ETC
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: ORDER OF SATISFACTION JUDGMENT
+  name: ORDER OF SATISFACTION JUDGMENT
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: RECONVEYANCE OF ASSIGNED PROP.
+  name: RECONVEYANCE OF ASSIGNED PROP.
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: RELEASE ASSIGN. DEED OF TRUST
+  name: RELEASE ASSIGN. DEED OF TRUST
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: RELEASE INHERITANCE TAX LIEN
+  name: RELEASE INHERITANCE TAX LIEN
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: RELEASE MORTGAGE & TRUST DEED
+  name: RELEASE MORTGAGE & TRUST DEED
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: RELEASE MORTGAGE&ASMNT PRODUCT
+  name: RELEASE MORTGAGE&ASMNT PRODUCT
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: RELEASE OF INTENT TO FL LIEN
+  name: RELEASE OF INTENT TO FL LIEN
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: RELEASE OF LIEN NOTE (6)
+  name: RELEASE OF LIEN NOTE (6)
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: RELEASE OF UTILITY LIEN
+  name: RELEASE OF UTILITY LIEN
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: TERMINATION NOTICE FILE LIEN
+  name: TERMINATION NOTICE FILE LIEN
   from: OTHER
   to: RELEASE
   basis: name
@@ -1592,30 +1868,24 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: name
-- source_id: ms.copiah.recorder_index
-  code: RELEASE DEED
-  name: RELEASE DEED
-  from: OTHER
-  to: RELEASE
-  basis: learned
 - source_id: ms.lowndes.recorder_index
   code: RELEASE OF TAX LIEN
   name: RELEASE OF TAX LIEN
   from: OTHER
   to: RELEASE
   basis: name
+- source_id: ms.marion.recorder_index
+  code: TAX RELEASE
+  name: TAX RELEASE
+  from: OTHER
+  to: RELEASE
+  basis: learned
 - source_id: mt.lewis_and_clark.recorder_index
   code: LIEN RELEASE
   name: LIEN RELEASE
   from: OTHER
   to: RELEASE
   basis: learned
-- source_id: mt.lewis_and_clark.recorder_index
-  code: RECONVEYANCE OF MORTGAGE
-  name: RECONVEYANCE OF MORTGAGE
-  from: OTHER
-  to: RELEASE
-  basis: name
 - source_id: mt.lewis_and_clark.recorder_index
   code: RELEASE OF RIGHT TO CLAIM LIEN
   name: RELEASE OF RIGHT TO CLAIM LIEN
@@ -1634,15 +1904,15 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: name
-- source_id: nc.forsyth.recorder_index
-  code: RELEASE DEED
-  name: RELEASE DEED
-  from: OTHER
-  to: RELEASE
-  basis: learned
 - source_id: nc.johnston.recorder_index
   code: SATISFACTION
   name: SATISFACTION
+  from: OTHER
+  to: RELEASE
+  basis: learned
+- source_id: ne.adams.recorder_index
+  code: CRTSAT
+  name: CERTIFICATE OF SATISFACTION
   from: OTHER
   to: RELEASE
   basis: learned
@@ -1743,6 +2013,12 @@ corrections:
   to: RELEASE
   basis: name
 - source_id: ne.boone.recorder_index
+  code: CERSAT
+  name: CERTIFICATE OF SATISFACTION
+  from: OTHER
+  to: RELEASE
+  basis: learned
+- source_id: ne.boone.recorder_index
   code: DORSUB
   name: DEED OF RECONVEYANCE/TSTEE SUB
   from: OTHER
@@ -1815,12 +2091,6 @@ corrections:
   to: RELEASE
   basis: name
 - source_id: ne.boyd.recorder_index
-  code: REL DE
-  name: RELEASE DEED
-  from: OTHER
-  to: RELEASE
-  basis: learned
-- source_id: ne.boyd.recorder_index
   code: UCTERM
   name: UCC TERMINATION
   from: OTHER
@@ -1850,6 +2120,12 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: name
+- source_id: ne.burt.recorder_index
+  code: COS
+  name: CERTIFICATE OF SATISFACTION
+  from: OTHER
+  to: RELEASE
+  basis: learned
 - source_id: ne.burt.recorder_index
   code: RDOR
   name: REQUEST FOR DEED OF RECONVEYAN
@@ -1892,6 +2168,12 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: name
+- source_id: ne.cass.recorder_index
+  code: CERSAT
+  name: CERTIFICATE OF SATISFACTION
+  from: OTHER
+  to: RELEASE
+  basis: learned
 - source_id: ne.cass.recorder_index
   code: CLPREL
   name: CONST LIEN PT RELEAS
@@ -2205,6 +2487,12 @@ corrections:
   to: RELEASE
   basis: name
 - source_id: ne.hamilton.recorder_index
+  code: CS
+  name: CERTIFICATE OF SATISFACTION
+  from: OTHER
+  to: RELEASE
+  basis: learned
+- source_id: ne.hamilton.recorder_index
   code: DDOR
   name: DUPLICATE DEED OF RECONVEYANCE
   from: OTHER
@@ -2289,6 +2577,12 @@ corrections:
   to: RELEASE
   basis: name
 - source_id: ne.hitchcock.recorder_index
+  code: CERSAT
+  name: CERTIFICATE OF SATISFACTION
+  from: OTHER
+  to: RELEASE
+  basis: learned
+- source_id: ne.hitchcock.recorder_index
   code: CORREC
   name: CORRECTIVE RECONVEYANCE
   from: OTHER
@@ -2367,6 +2661,12 @@ corrections:
   to: RELEASE
   basis: name
 - source_id: ne.johnson.recorder_index
+  code: CERSAT
+  name: CERTIFICATE OF SATISFACTION
+  from: OTHER
+  to: RELEASE
+  basis: learned
+- source_id: ne.johnson.recorder_index
   code: LIENT
   name: LIEN TERMINATION
   from: OTHER
@@ -2384,6 +2684,12 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: name
+- source_id: ne.kearney.recorder_index
+  code: CERSAT
+  name: CERTIFICATE OF SATISFACTION
+  from: OTHER
+  to: RELEASE
+  basis: learned
 - source_id: ne.kearney.recorder_index
   code: CORFRE
   name: CORRECTIVE FULL RECONVEYANCE
@@ -2462,6 +2768,12 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: name
+- source_id: ne.lancaster.recorder_index
+  code: CERTIFICATE OF SATISFACTION
+  name: CERTIFICATE OF SATISFACTION
+  from: OTHER
+  to: RELEASE
+  basis: learned
 - source_id: ne.lancaster.recorder_index
   code: DISCHARGE FEDERAL TAX LIEN
   name: DISCHARGE FEDERAL TAX LIEN
@@ -2733,6 +3045,12 @@ corrections:
   to: RELEASE
   basis: name
 - source_id: ne.scotts_bluff.recorder_index
+  code: CERSAT
+  name: CERTIFICATE OF SATISFACTION
+  from: OTHER
+  to: RELEASE
+  basis: learned
+- source_id: ne.scotts_bluff.recorder_index
   code: LIENT
   name: LIEN TERMINATION
   from: OTHER
@@ -2912,6 +3230,12 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: name
+- source_id: ne.washington.recorder_index
+  code: CESAT
+  name: CERTIFICATE OF SATISFACTION
+  from: OTHER
+  to: RELEASE
+  basis: learned
 - source_id: ne.washington.recorder_index
   code: CLIEN
   name: CANCELLATION OF LIEN
@@ -3200,6 +3524,18 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: name
+- source_id: oh.knox.recorder_index
+  code: RELEASE PERSONAL TAX LIEN
+  name: RELEASE PERSONAL TAX LIEN
+  from: OTHER
+  to: RELEASE
+  basis: learned
+- source_id: oh.knox.recorder_index
+  code: RELEASE UNEMPLOYMENT LIEN
+  name: RELEASE UNEMPLOYMENT LIEN
+  from: OTHER
+  to: RELEASE
+  basis: name
 - source_id: oh.noble.recorder_index
   code: LIEN REL
   name: LIEN REL
@@ -3253,7 +3589,7 @@ corrections:
   name: CANCEL MORTGAGE
   from: OTHER
   to: RELEASE
-  basis: name
+  basis: learned
 - source_id: oh.union.recorder_index
   code: RELEASE JUDGEMENT ENTRY
   name: RELEASE JUDGEMENT ENTRY
@@ -4479,12 +4815,6 @@ corrections:
   to: RELEASE
   basis: learned
 - source_id: ut.juab.recorder_index
-  code: FEDERAL TAX LIEN PROPERTY DISCHARGE
-  name: FEDERAL TAX LIEN PROPERTY DISCHARGE
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: ut.juab.recorder_index
   code: REQUEST FOR RECONVEYANCE
   name: REQUEST FOR RECONVEYANCE
   from: OTHER
@@ -4635,12 +4965,6 @@ corrections:
   to: RELEASE
   basis: name
 - source_id: ut.summit.recorder_index
-  code: RECONVEYENCE
-  name: RECONVEYENCE
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: ut.summit.recorder_index
   code: RELEASE OF ROLLBACK TAX LIEN
   name: RELEASE OF ROLLBACK TAX LIEN
   from: OTHER
@@ -4658,12 +4982,6 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: learned
-- source_id: ut.summit.recorder_index
-  code: SUBSTITUTION OF TRUSTEE AND DEED OF RECONVEYENCE
-  name: SUBSTITUTION OF TRUSTEE AND DEED OF RECONVEYENCE
-  from: OTHER
-  to: RELEASE
-  basis: name
 - source_id: ut.tooele.recorder_index
   code: PART RELEASE OF JUDGMENT LIEN
   name: PART RELEASE OF JUDGMENT LIEN
@@ -4676,12 +4994,6 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: name
-- source_id: ut.tooele.recorder_index
-  code: RECONVEYANCE
-  name: RECONVEYANCE
-  from: OTHER
-  to: RELEASE
-  basis: learned
 - source_id: ut.tooele.recorder_index
   code: RELEASE ATTORNEYS LIEN
   name: RELEASE ATTORNEYS LIEN
@@ -4706,6 +5018,36 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: learned
+- source_id: ut.washington.recorder_index
+  code: FEDERAL TAX LIEN DISCHARGE OF PROPERTY
+  name: FEDERAL TAX LIEN DISCHARGE OF PROPERTY
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: ut.washington.recorder_index
+  code: NOTICE OF RELEASE OF LIEN
+  name: NOTICE OF RELEASE OF LIEN
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: ut.washington.recorder_index
+  code: REQUEST FOR RECONVEYANCE
+  name: REQUEST FOR RECONVEYANCE
+  from: OTHER
+  to: RELEASE
+  basis: name
+- source_id: ut.washington.recorder_index
+  code: SATISFACTION
+  name: SATISFACTION
+  from: OTHER
+  to: RELEASE
+  basis: learned
+- source_id: ut.washington.recorder_index
+  code: UCC TERMINATION
+  name: UCC TERMINATION
+  from: OTHER
+  to: RELEASE
+  basis: learned
 - source_id: wa.benton.recorder_index
   code: UCC TERMINATION
   name: UCC TERMINATION
@@ -4718,12 +5060,6 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: name
-- source_id: wa.clallam.recorder_index
-  code: RECONVEYANCE
-  name: RECONVEYANCE
-  from: OTHER
-  to: RELEASE
-  basis: learned
 - source_id: wa.clallam.recorder_index
   code: SAT OF LIEN
   name: SAT OF LIEN
@@ -4825,7 +5161,7 @@ corrections:
   name: Reconveyance - Full
   from: OTHER
   to: RELEASE
-  basis: name
+  basis: learned
 - source_id: wa.jefferson.archive_land_records
   code: Release Lien
   name: Release Lien
@@ -4835,12 +5171,6 @@ corrections:
 - source_id: wa.jefferson.archive_land_records
   code: Release Lien - Federal
   name: Release Lien - Federal
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: wa.jefferson.recorder_index
-  code: RECONVEYANCE - FULL
-  name: RECONVEYANCE - FULL
   from: OTHER
   to: RELEASE
   basis: name
@@ -5025,18 +5355,6 @@ corrections:
   to: RELEASE
   basis: name
 - source_id: wa.spokane.recorder_index
-  code: RECONVEYANCE
-  name: RECONVEYANCE
-  from: OTHER
-  to: RELEASE
-  basis: learned
-- source_id: wa.spokane.recorder_index
-  code: RESIGN & APPT & RECONVEYANCE
-  name: RESIGN & APPT & RECONVEYANCE
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: wa.spokane.recorder_index
   code: WAGE RELEASE LIEN
   name: WAGE RELEASE LIEN
   from: OTHER
@@ -5198,12 +5516,6 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: learned
-- source_id: wv.doddridge.recorder_index
-  code: RELEASE DEED
-  name: RELEASE DEED
-  from: OTHER
-  to: RELEASE
-  basis: learned
 - source_id: wv.greenbrier.recorder_index
   code: UCC TERMINATION
   name: UCC TERMINATION
@@ -5223,12 +5535,6 @@ corrections:
   to: RELEASE
   basis: learned
 - source_id: wv.mason.recorder_index
-  code: RELEASE DEED
-  name: RELEASE DEED
-  from: OTHER
-  to: RELEASE
-  basis: learned
-- source_id: wv.mason.recorder_index
   code: RELEASE ESTATE TAX LIEN
   name: RELEASE ESTATE TAX LIEN
   from: OTHER
@@ -5237,12 +5543,6 @@ corrections:
 - source_id: wv.mingo.recorder_index
   code: UCC TERMINATION
   name: UCC TERMINATION
-  from: OTHER
-  to: RELEASE
-  basis: learned
-- source_id: wv.ohio.recorder_index
-  code: RELEASE DEED
-  name: RELEASE DEED
   from: OTHER
   to: RELEASE
   basis: learned
@@ -5270,18 +5570,6 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: name
-- source_id: wv.wayne.recorder_index
-  code: RELEASE DEED
-  name: RELEASE DEED
-  from: OTHER
-  to: RELEASE
-  basis: learned
-- source_id: wv.wood.recorder_index
-  code: RELEASE DEED
-  name: RELEASE DEED
-  from: OTHER
-  to: RELEASE
-  basis: learned
 - source_id: wy.fremont.recorder_index
   code: TAX LIEN RELEASE
   name: TAX LIEN RELEASE
@@ -5306,6 +5594,18 @@ corrections:
   from: OTHER
   to: STATUTORY_LIEN
   basis: learned
+- source_id: ca.lassen.recorder_index
+  code: LIEN
+  name: LIEN
+  from: OTHER
+  to: STATUTORY_LIEN
+  basis: learned
+- source_id: ca.lassen.recorder_index
+  code: NOTICE OF LIEN
+  name: NOTICE OF LIEN
+  from: OTHER
+  to: STATUTORY_LIEN
+  basis: learned
 - source_id: ca.trinity.recorder_index
   code: LIEN
   name: LIEN
@@ -5315,6 +5615,18 @@ corrections:
 - source_id: co.costilla.recorder_index
   code: LIEN
   name: LIEN
+  from: OTHER
+  to: STATUTORY_LIEN
+  basis: learned
+- source_id: co.garfield.recorder_index
+  code: LIEN
+  name: LIEN
+  from: OTHER
+  to: STATUTORY_LIEN
+  basis: learned
+- source_id: co.garfield.recorder_index
+  code: NOTICE OF LIEN
+  name: NOTICE OF LIEN
   from: OTHER
   to: STATUTORY_LIEN
   basis: learned
@@ -5384,6 +5696,12 @@ corrections:
   from: OTHER
   to: STATUTORY_LIEN
   basis: learned
+- source_id: mt.golden_valley.recorder_index
+  code: LIEN
+  name: LIEN
+  from: OTHER
+  to: STATUTORY_LIEN
+  basis: learned
 - source_id: mt.lewis_and_clark.recorder_index
   code: COUNTY TAX LIEN
   name: COUNTY TAX LIEN
@@ -5391,6 +5709,12 @@ corrections:
   to: STATUTORY_LIEN
   basis: learned
 - source_id: mt.lewis_and_clark.recorder_index
+  code: LIEN
+  name: LIEN
+  from: OTHER
+  to: STATUTORY_LIEN
+  basis: learned
+- source_id: nc.orange.recorder_index
   code: LIEN
   name: LIEN
   from: OTHER
@@ -5481,6 +5805,12 @@ corrections:
   to: STATUTORY_LIEN
   basis: learned
 - source_id: oh.gallia.recorder_index
+  code: LIEN
+  name: LIEN
+  from: OTHER
+  to: STATUTORY_LIEN
+  basis: learned
+- source_id: oh.knox.recorder_index
   code: LIEN
   name: LIEN
   from: OTHER
@@ -5774,6 +6104,18 @@ corrections:
   from: OTHER
   to: STATUTORY_LIEN
   basis: learned
+- source_id: ut.washington.recorder_index
+  code: LIEN
+  name: LIEN
+  from: OTHER
+  to: STATUTORY_LIEN
+  basis: learned
+- source_id: ut.washington.recorder_index
+  code: NOTICE OF LIEN
+  name: NOTICE OF LIEN
+  from: OTHER
+  to: STATUTORY_LIEN
+  basis: learned
 - source_id: wa.adams.archive_land_records
   code: Lien
   name: Lien
@@ -5963,6 +6305,18 @@ corrections:
 - source_id: ca.mendocino.recorder_index
   code: WITHDRAWAL OF NOTICE OF FEDERAL TAX LIEN (R) (10.00)
   name: WITHDRAWAL OF NOTICE OF FEDERAL TAX LIEN (R) (10.00)
+  from: OTHER
+  to: TAX_LIEN_FEDERAL
+  basis: name
+- source_id: co.garfield.recorder_index
+  code: FEDERAL ESTATE TAX LIEN
+  name: FEDERAL ESTATE TAX LIEN
+  from: OTHER
+  to: TAX_LIEN_FEDERAL
+  basis: learned
+- source_id: co.garfield.recorder_index
+  code: REFILING NOTIC OF FED TAX LIEN
+  name: REFILING NOTIC OF FED TAX LIEN
   from: OTHER
   to: TAX_LIEN_FEDERAL
   basis: name
@@ -6314,6 +6668,12 @@ corrections:
   from: OTHER
   to: TAX_LIEN_STATE
   basis: name
+- source_id: oh.knox.recorder_index
+  code: PERSONAL TAX LIEN
+  name: PERSONAL TAX LIEN
+  from: OTHER
+  to: TAX_LIEN_STATE
+  basis: learned
 - source_id: ok.canadian.recorder_index
   code: ESTL
   name: Expiration Of State Tax Lien
@@ -6380,6 +6740,51 @@ review:
   name: TERM LIEN
   says: lien
   reason: exact type not stated by the name
+- source_id: ca.lassen.recorder_index
+  code: CERTIFICATE OF LIEN
+  name: CERTIFICATE OF LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: ca.lassen.recorder_index
+  code: NOTICE OF LIEN POSTPONED PROP TAX
+  name: NOTICE OF LIEN POSTPONED PROP TAX
+  says: lien
+  reason: exact type not stated by the name
+- source_id: ca.lassen.recorder_index
+  code: ORDER AVOIDING LIEN
+  name: ORDER AVOIDING LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: ca.lassen.recorder_index
+  code: RECEIVERS CERTIFICATE LIEN
+  name: RECEIVERS CERTIFICATE LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: ca.lassen.recorder_index
+  code: RENEWAL JUDGMENT
+  name: RENEWAL JUDGMENT
+  says: lien
+  reason: exact type not stated by the name
+- source_id: ca.lassen.recorder_index
+  code: TAX LIEN
+  name: TAX LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: ca.lassen.recorder_index
+  code: TAX LIEN EXTENSION
+  name: TAX LIEN EXTENSION
+  says: lien
+  reason: exact type not stated by the name
+- source_id: ca.lassen.recorder_index
+  code: TAX LIEN-OUT OF STATE
+  name: TAX LIEN-OUT OF STATE
+  says: lien
+  reason: exact type not stated by the name
+- source_id: ca.lassen.recorder_index
+  code: WITHDRAWAL OF LIEN
+  name: WITHDRAWAL OF LIEN
+  says: lien
+  reason: exact type not stated by the name
 - source_id: ca.mendocino.recorder_index
   code: LIEN (R)
   name: LIEN (R)
@@ -6398,6 +6803,146 @@ review:
 - source_id: ca.mendocino.recorder_index
   code: NOTICE OF TAX LIEN (R)
   name: NOTICE OF TAX LIEN (R)
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: ACKNOWLEDGMENT OF LIEN
+  name: ACKNOWLEDGMENT OF LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: AGISTER'S LIEN
+  name: AGISTER'S LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: ATTORNEY'S LIEN
+  name: ATTORNEY'S LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: CERTIFICATE OF REDEMPTION OF TAX LIEN
+  name: CERTIFICATE OF REDEMPTION OF TAX LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: CONSUMER LIEN NOTE
+  name: CONSUMER LIEN NOTE
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: DECLARATION OF LIEN
+  name: DECLARATION OF LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: DISOLUTION OF LIEN
+  name: DISOLUTION OF LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: GOVERNMENT LIEN
+  name: GOVERNMENT LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: INDEMNITY & AFF. TO DEBTS,LIEN
+  name: INDEMNITY & AFF. TO DEBTS,LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: INSTALLMENT LIEN NOTE
+  name: INSTALLMENT LIEN NOTE
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: LIEN CLAIMANT NOTICE DISBURSER
+  name: LIEN CLAIMANT NOTICE DISBURSER
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: LIEN NOTE
+  name: LIEN NOTE
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: LIEN STATEMENT
+  name: LIEN STATEMENT
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: NONATTACHMENT OF TAX LIEN
+  name: NONATTACHMENT OF TAX LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: NOTICE EXTENSION TO FILE LIEN
+  name: NOTICE EXTENSION TO FILE LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: NOTICE LIEN FOR SALES/USE TAX
+  name: NOTICE LIEN FOR SALES/USE TAX
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: NOTICE OF ATTORNEY'S LIEN
+  name: NOTICE OF ATTORNEY'S LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: NOTICE OF GIFT TAX LIEN
+  name: NOTICE OF GIFT TAX LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: NOTICE OF INHERITANCE TAX LIEN
+  name: NOTICE OF INHERITANCE TAX LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: NOTICE OF LIEN OF UNPAID TAXES
+  name: NOTICE OF LIEN OF UNPAID TAXES
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: NOTICE OF TAX LIEN
+  name: NOTICE OF TAX LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: NOTICE-INTENT TO FILE LIEN STM
+  name: NOTICE-INTENT TO FILE LIEN STM
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: REASSIGNMENT OF LIEN
+  name: REASSIGNMENT OF LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: RENEWAL & EXTENSION D.O.T.LIEN
+  name: RENEWAL & EXTENSION D.O.T.LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: STATEMENT OF LIEN
+  name: STATEMENT OF LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: STATEMENT TERM.SEC.INT. & LIEN
+  name: STATEMENT TERM.SEC.INT. & LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: TAX LIEN
+  name: TAX LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: TRANSFER OF LIEN
+  name: TRANSFER OF LIEN
   says: lien
   reason: exact type not stated by the name
 - source_id: de.newcastle.recorder_index
@@ -6475,6 +7020,31 @@ review:
   name: MISC. LIEN BOOK
   says: lien
   reason: exact type not stated by the name
+- source_id: ms.madison.recorder_index
+  code: LIEN - [DEED 89W]
+  name: LIEN - [DEED 89W]
+  says: lien
+  reason: exact type not stated by the name
+- source_id: ms.madison.recorder_index
+  code: NOTICE OF LIEN - [DEED OF TRUS
+  name: NOTICE OF LIEN - [DEED OF TRUS
+  says: lien
+  reason: exact type not stated by the name
+- source_id: ms.madison.recorder_index
+  code: VENDOR'S LIEN - [DEED 67W]
+  name: VENDOR'S LIEN - [DEED 67W]
+  says: lien
+  reason: exact type not stated by the name
+- source_id: ms.marion.recorder_index
+  code: NOTICE CONSTRUC LIEN
+  name: NOTICE CONSTRUC LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: ms.marion.recorder_index
+  code: TRANSFER OF LIEN
+  name: TRANSFER OF LIEN
+  says: lien
+  reason: exact type not stated by the name
 - source_id: mt.lewis_and_clark.recorder_index
   code: PARTIAL REL LIEN
   name: PARTIAL REL LIEN
@@ -6493,6 +7063,11 @@ review:
 - source_id: mt.missoula.recorder_index
   code: NRL
   name: Notice Of Right To Claim A Lien
+  says: lien
+  reason: exact type not stated by the name
+- source_id: nc.orange.recorder_index
+  code: PP
+  name: POSTPONEMENT OF LIEN
   says: lien
   reason: exact type not stated by the name
 - source_id: ne.adams.recorder_index
@@ -7185,6 +7760,11 @@ review:
   name: AIRCRAFT LIEN
   says: lien
   reason: exact type not stated by the name
+- source_id: nj.salem.recorder_index
+  code: FEDA
+  name: FEDERAL LIEN ADJUSTMENT
+  says: lien
+  reason: exact type not stated by the name
 - source_id: nm.hidalgo.recorder_index
   code: NM TAX LIEN
   name: NM TAX LIEN
@@ -7418,6 +7998,16 @@ review:
 - source_id: oh.gallia.recorder_index
   code: WORKERS COMP LIEN - FS
   name: WORKERS COMP LIEN - FS
+  says: lien
+  reason: exact type not stated by the name
+- source_id: oh.knox.recorder_index
+  code: CONTINUED UNEMPLOYMENT LIEN
+  name: CONTINUED UNEMPLOYMENT LIEN
+  says: lien
+  reason: exact type not stated by the name
+- source_id: oh.knox.recorder_index
+  code: UNEMPLOYMENT LIEN
+  name: UNEMPLOYMENT LIEN
   says: lien
   reason: exact type not stated by the name
 - source_id: oh.lucas.recorder_index
@@ -8900,6 +9490,11 @@ review:
   name: ROLL BACK TAX LIEN
   says: lien
   reason: exact type not stated by the name
+- source_id: ut.washington.recorder_index
+  code: TRANSFER OF LIEN
+  name: TRANSFER OF LIEN
+  says: lien
+  reason: exact type not stated by the name
 - source_id: wa.benton.recorder_index
   code: WAGE LIEN
   name: WAGE LIEN
@@ -9510,6 +10105,26 @@ review:
   name: TAX LIEN WITHDRAWAL
   says: lien
   reason: exact type not stated by the name
+- source_id: ca.lassen.recorder_index
+  code: CANCELLATION DEED
+  name: CANCELLATION DEED
+  says: release
+  reason: exact type not stated by the name
+- source_id: ca.lassen.recorder_index
+  code: RESCISSION OF RECONVEYANCE
+  name: RESCISSION OF RECONVEYANCE
+  says: release
+  reason: exact type not stated by the name
+- source_id: ca.lassen.recorder_index
+  code: REVOCATION OF TRUST
+  name: REVOCATION OF TRUST
+  says: release
+  reason: exact type not stated by the name
+- source_id: ca.lassen.recorder_index
+  code: REVOCATION REVOCABLE TOD DEED
+  name: REVOCATION REVOCABLE TOD DEED
+  says: release
+  reason: exact type not stated by the name
 - source_id: ca.mendocino.recorder_index
   code: CANCELLATION OF TAX DEED (R)
   name: CANCELLATION OF TAX DEED (R)
@@ -9518,6 +10133,56 @@ review:
 - source_id: ca.mendocino.recorder_index
   code: SATISFACTION (R)
   name: SATISFACTION (R)
+  says: release
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: ACK PARTIAL SATISFACT SUB IMP
+  name: ACK PARTIAL SATISFACT SUB IMP
+  says: release
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: ACKNOWLEDGEMENT-SATISFACTION
+  name: ACKNOWLEDGEMENT-SATISFACTION
+  says: release
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: NOTICE REVOCATION FED TAX LIEN
+  name: NOTICE REVOCATION FED TAX LIEN
+  says: release
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: RELEASE EASEMENT/DEED EASEMENT
+  name: RELEASE EASEMENT/DEED EASEMENT
+  says: release
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: RELEASE MRTG & SECURITY AGREE
+  name: RELEASE MRTG & SECURITY AGREE
+  says: release
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: RELEASE SECURITY INSTRUMENTS
+  name: RELEASE SECURITY INSTRUMENTS
+  says: release
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: RELEASE STATEMENT (UCC)7
+  name: RELEASE STATEMENT (UCC)7
+  says: release
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: REVOCABLE LIVING TRUST
+  name: REVOCABLE LIVING TRUST
+  says: release
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: REVOCATION REL OF FED TAX LIEN
+  name: REVOCATION REL OF FED TAX LIEN
+  says: release
+  reason: exact type not stated by the name
+- source_id: co.garfield.recorder_index
+  code: TAX DEFERRAL CERTIFICATE RELEASE
+  name: TAX DEFERRAL CERTIFICATE RELEASE
   says: release
   reason: exact type not stated by the name
 - source_id: de.newcastle.recorder_index
@@ -9556,6 +10221,11 @@ review:
   says: release
   reason: exact type not stated by the name
 - source_id: ms.copiah.recorder_index
+  code: RELEASE DEED
+  name: RELEASE DEED
+  says: release
+  reason: exact type not stated by the name
+- source_id: ms.copiah.recorder_index
   code: RELEASE TIMBER DEED
   name: RELEASE TIMBER DEED
   says: release
@@ -9568,6 +10238,101 @@ review:
 - source_id: ms.lowndes.recorder_index
   code: REVOKE OF DEATH DEED
   name: REVOKE OF DEATH DEED
+  says: release
+  reason: exact type not stated by the name
+- source_id: ms.madison.recorder_index
+  code: CERT DISCHARGE FEDER - [DEED O
+  name: CERT DISCHARGE FEDER - [DEED O
+  says: release
+  reason: exact type not stated by the name
+- source_id: ms.madison.recorder_index
+  code: PARTIAL RELEASE OF A - [DEED 8
+  name: PARTIAL RELEASE OF A - [DEED 8
+  says: release
+  reason: exact type not stated by the name
+- source_id: ms.madison.recorder_index
+  code: PARTIAL RELEASE TIMB - [DEED 8
+  name: PARTIAL RELEASE TIMB - [DEED 8
+  says: release
+  reason: exact type not stated by the name
+- source_id: ms.madison.recorder_index
+  code: RELEASE - RIGHT OF W - [DEED 2
+  name: RELEASE - RIGHT OF W - [DEED 2
+  says: release
+  reason: exact type not stated by the name
+- source_id: ms.madison.recorder_index
+  code: RELEASE OF HOMESTEAD - [DEED A
+  name: RELEASE OF HOMESTEAD - [DEED A
+  says: release
+  reason: exact type not stated by the name
+- source_id: ms.madison.recorder_index
+  code: RELEASE OF OIL GAS & - [DEED 5
+  name: RELEASE OF OIL GAS & - [DEED 5
+  says: release
+  reason: exact type not stated by the name
+- source_id: ms.madison.recorder_index
+  code: RELEASE OF OIL GAS - [DEED 5
+  name: RELEASE OF OIL GAS - [DEED 5
+  says: release
+  reason: exact type not stated by the name
+- source_id: ms.madison.recorder_index
+  code: RELEASE OF OIL GAS - [DEED 55W
+  name: RELEASE OF OIL GAS - [DEED 55W
+  says: release
+  reason: exact type not stated by the name
+- source_id: ms.madison.recorder_index
+  code: RELEASE OF RIGHT OF - [DEED 72
+  name: RELEASE OF RIGHT OF - [DEED 72
+  says: release
+  reason: exact type not stated by the name
+- source_id: ms.madison.recorder_index
+  code: REVOCATION & CANCELL - [DEED 5
+  name: REVOCATION & CANCELL - [DEED 5
+  says: release
+  reason: exact type not stated by the name
+- source_id: ms.madison.recorder_index
+  code: REVOCATION CANCELL - [DEED 5
+  name: REVOCATION CANCELL - [DEED 5
+  says: release
+  reason: exact type not stated by the name
+- source_id: ms.madison.recorder_index
+  code: REVOCATION CANCELL - [DEED 50W
+  name: REVOCATION CANCELL - [DEED 50W
+  says: release
+  reason: exact type not stated by the name
+- source_id: ms.madison.recorder_index
+  code: TAX RELEASE - [DEED 08W]
+  name: TAX RELEASE - [DEED 08W]
+  says: release
+  reason: exact type not stated by the name
+- source_id: ms.madison.recorder_index
+  code: UCC PARTIAL RELEASE - [UCC UCC
+  name: UCC PARTIAL RELEASE - [UCC UCC
+  says: release
+  reason: exact type not stated by the name
+- source_id: ms.madison.recorder_index
+  code: UCC RELEASE - [UCC UCCR]
+  name: UCC RELEASE - [UCC UCCR]
+  says: release
+  reason: exact type not stated by the name
+- source_id: ms.marion.recorder_index
+  code: RELEASE TAX SALES
+  name: RELEASE TAX SALES
+  says: release
+  reason: exact type not stated by the name
+- source_id: ms.marion.recorder_index
+  code: REVOCABLE TRUST AGRE
+  name: REVOCABLE TRUST AGRE
+  says: release
+  reason: exact type not stated by the name
+- source_id: ms.marion.recorder_index
+  code: REVOCAT/FED TAX LIEN
+  name: REVOCAT/FED TAX LIEN
+  says: release
+  reason: exact type not stated by the name
+- source_id: ms.marion.recorder_index
+  code: REVOCATFED TAX LIEN
+  name: REVOCATFED TAX LIEN
   says: release
   reason: exact type not stated by the name
 - source_id: mt.lewis_and_clark.recorder_index
@@ -9605,9 +10370,9 @@ review:
   name: Revocation of Beneficiary Deed
   says: release
   reason: exact type not stated by the name
-- source_id: ne.adams.recorder_index
-  code: CRTSAT
-  name: CERTIFICATE OF SATISFACTION
+- source_id: nc.forsyth.recorder_index
+  code: RELEASE DEED
+  name: RELEASE DEED
   says: release
   reason: exact type not stated by the name
 - source_id: ne.adams.recorder_index
@@ -9636,11 +10401,6 @@ review:
   says: release
   reason: exact type not stated by the name
 - source_id: ne.boone.recorder_index
-  code: CERSAT
-  name: CERTIFICATE OF SATISFACTION
-  says: release
-  reason: exact type not stated by the name
-- source_id: ne.boone.recorder_index
   code: FTREVO
   name: FED TAX REVOCATION
   says: release
@@ -9665,6 +10425,11 @@ review:
   name: SATISFACTION OF CONTRACT
   says: release
   reason: exact type not stated by the name
+- source_id: ne.boyd.recorder_index
+  code: REL DE
+  name: RELEASE DEED
+  says: release
+  reason: exact type not stated by the name
 - source_id: ne.brown.recorder_index
   code: RDAR
   name: RELEASE OF DEED AND RECON
@@ -9673,11 +10438,6 @@ review:
 - source_id: ne.brown.recorder_index
   code: UFSTER
   name: UCC-FINANCE STMNT TERMINATION
-  says: release
-  reason: exact type not stated by the name
-- source_id: ne.burt.recorder_index
-  code: COS
-  name: CERTIFICATE OF SATISFACTION
   says: release
   reason: exact type not stated by the name
 - source_id: ne.burt.recorder_index
@@ -9698,11 +10458,6 @@ review:
 - source_id: ne.cass.recorder_index
   code: CEDIST
   name: CERT OF DISCHARGE OF FED TAX L
-  says: release
-  reason: exact type not stated by the name
-- source_id: ne.cass.recorder_index
-  code: CERSAT
-  name: CERTIFICATE OF SATISFACTION
   says: release
   reason: exact type not stated by the name
 - source_id: ne.cass.recorder_index
@@ -9826,11 +10581,6 @@ review:
   says: release
   reason: exact type not stated by the name
 - source_id: ne.hamilton.recorder_index
-  code: CS
-  name: CERTIFICATE OF SATISFACTION
-  says: release
-  reason: exact type not stated by the name
-- source_id: ne.hamilton.recorder_index
   code: PRFETX
   name: PARTIAL RELEASE FEDERAL TAX LE
   says: release
@@ -9873,11 +10623,6 @@ review:
 - source_id: ne.harlan.recorder_index
   code: REVTOD
   name: REVOCATION TRANSFER DEATH DEED
-  says: release
-  reason: exact type not stated by the name
-- source_id: ne.hitchcock.recorder_index
-  code: CERSAT
-  name: CERTIFICATE OF SATISFACTION
   says: release
   reason: exact type not stated by the name
 - source_id: ne.hitchcock.recorder_index
@@ -9941,18 +10686,8 @@ review:
   says: release
   reason: exact type not stated by the name
 - source_id: ne.johnson.recorder_index
-  code: CERSAT
-  name: CERTIFICATE OF SATISFACTION
-  says: release
-  reason: exact type not stated by the name
-- source_id: ne.johnson.recorder_index
   code: SATCON
   name: SATISFACTION OF CONTRACT
-  says: release
-  reason: exact type not stated by the name
-- source_id: ne.kearney.recorder_index
-  code: CERSAT
-  name: CERTIFICATE OF SATISFACTION
   says: release
   reason: exact type not stated by the name
 - source_id: ne.kearney.recorder_index
@@ -9983,11 +10718,6 @@ review:
 - source_id: ne.knox.recorder_index
   code: UFT
   name: UCC FIN STAT TERMINATION
-  says: release
-  reason: exact type not stated by the name
-- source_id: ne.lancaster.recorder_index
-  code: CERTIFICATE OF SATISFACTION
-  name: CERTIFICATE OF SATISFACTION
   says: release
   reason: exact type not stated by the name
 - source_id: ne.lancaster.recorder_index
@@ -10106,11 +10836,6 @@ review:
   says: release
   reason: exact type not stated by the name
 - source_id: ne.scotts_bluff.recorder_index
-  code: CERSAT
-  name: CERTIFICATE OF SATISFACTION
-  says: release
-  reason: exact type not stated by the name
-- source_id: ne.scotts_bluff.recorder_index
   code: SATCON
   name: SATISFACTION OF CONTRACT
   says: release
@@ -10178,11 +10903,6 @@ review:
 - source_id: ne.washington.recorder_index
   code: CANTD
   name: CANCEL TRUSTEES DEED
-  says: release
-  reason: exact type not stated by the name
-- source_id: ne.washington.recorder_index
-  code: CESAT
-  name: CERTIFICATE OF SATISFACTION
   says: release
   reason: exact type not stated by the name
 - source_id: ne.washington.recorder_index
@@ -10278,6 +10998,16 @@ review:
 - source_id: nj.monmouth.recorder_index
   code: UCCTERM
   name: UCC/TERMINATION
+  says: release
+  reason: exact type not stated by the name
+- source_id: nj.salem.recorder_index
+  code: TAXC
+  name: CANCEL TAX SALE
+  says: release
+  reason: exact type not stated by the name
+- source_id: nj.salem.recorder_index
+  code: TAXD
+  name: DISCHARGE OF TAX SALE CERT
   says: release
   reason: exact type not stated by the name
 - source_id: nm.otero.recorder_index
@@ -11055,6 +11785,31 @@ review:
   name: UCC PARTIAL RELEASE
   says: release
   reason: exact type not stated by the name
+- source_id: ut.washington.recorder_index
+  code: CANCELLATION OF TRUSTEE'S DEED
+  name: CANCELLATION OF TRUSTEE'S DEED
+  says: release
+  reason: exact type not stated by the name
+- source_id: ut.washington.recorder_index
+  code: FULL REVOCATION OF TRANSFER ON DEATH DEED
+  name: FULL REVOCATION OF TRANSFER ON DEATH DEED
+  says: release
+  reason: exact type not stated by the name
+- source_id: ut.washington.recorder_index
+  code: REVOCATION OF TRUST
+  name: REVOCATION OF TRUST
+  says: release
+  reason: exact type not stated by the name
+- source_id: ut.washington.recorder_index
+  code: UCC PARTIAL RELEASE
+  name: UCC PARTIAL RELEASE
+  says: release
+  reason: exact type not stated by the name
+- source_id: ut.washington.recorder_index
+  code: UCC RELEASE
+  name: UCC RELEASE
+  says: release
+  reason: exact type not stated by the name
 - source_id: wa.benton.recorder_index
   code: UCC PARTIAL RELEASE
   name: UCC PARTIAL RELEASE
@@ -11285,6 +12040,11 @@ review:
   name: RELEASE BOND ENCUMBRANCE
   says: release
   reason: exact type not stated by the name
+- source_id: wv.doddridge.recorder_index
+  code: RELEASE DEED
+  name: RELEASE DEED
+  says: release
+  reason: exact type not stated by the name
 - source_id: wv.fayette.recorder_index
   code: RELEASE INHERITANCE TAX
   name: RELEASE INHERITANCE TAX
@@ -11385,6 +12145,11 @@ review:
   name: PARTIAL RELEASE UCC
   says: release
   reason: exact type not stated by the name
+- source_id: wv.mason.recorder_index
+  code: RELEASE DEED
+  name: RELEASE DEED
+  says: release
+  reason: exact type not stated by the name
 - source_id: wv.mingo.recorder_index
   code: UCC RELEASE
   name: UCC RELEASE
@@ -11398,6 +12163,11 @@ review:
 - source_id: wv.ohio.recorder_index
   code: PARTIAL RELEASE-UCC
   name: PARTIAL RELEASE-UCC
+  says: release
+  reason: exact type not stated by the name
+- source_id: wv.ohio.recorder_index
+  code: RELEASE DEED
+  name: RELEASE DEED
   says: release
   reason: exact type not stated by the name
 - source_id: wv.pendleton.recorder_index
@@ -11456,6 +12226,11 @@ review:
   says: release
   reason: exact type not stated by the name
 - source_id: wv.wayne.recorder_index
+  code: RELEASE DEED
+  name: RELEASE DEED
+  says: release
+  reason: exact type not stated by the name
+- source_id: wv.wayne.recorder_index
   code: REVOCATION OF DEATH DEED
   name: REVOCATION OF DEATH DEED
   says: release
@@ -11468,6 +12243,11 @@ review:
 - source_id: wv.wood.recorder_index
   code: FEDERAL TAX LIEN REVOKED
   name: FEDERAL TAX LIEN REVOKED
+  says: release
+  reason: exact type not stated by the name
+- source_id: wv.wood.recorder_index
+  code: RELEASE DEED
+  name: RELEASE DEED
   says: release
   reason: exact type not stated by the name
 - source_id: wv.wood.recorder_index

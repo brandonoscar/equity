@@ -13,9 +13,47 @@ rules are in the docstring of `equity.matching.lien_order`.
 | each row's `changed_by` | later papers on the same debt (corrections, modifications, consolidations), each with the amount it states |
 | each row's `amount_counted`, `note` | the one amount counted for the debt ([same_debt](same_debt.md)) |
 | `subordinations` | each paper: what it puts `behind` and `ahead`, its `effect`, `why`, `liens_between`, and `also_held` (the two lenders' other liens, which the paper does not cite) |
+| `doubts` | what else may change the order, though nothing here settles it (below) |
 | each position's `as_subordinated` | rank, what is ahead, the amount and the equity behind, in the stated order; only when `status` is `changed` |
 
 The existing rank, amounts and equity still follow recording order. Nothing is reordered in them.
+
+## When the order can't be settled
+
+`doubts` names the liens and papers behind each doubt. The order shown and the equity stay as they
+are, and the title report lists each doubt under its gaps.
+
+| `why` | Meaning |
+|---|---|
+| `loan_not_held` | papers on the parcel point to a loan that is not loaded (`loans_not_held`): it may be open and ahead |
+| `judgment_lapsed` | an open judgment is past the state's lien term, counted from its last recording here. It may have lapsed, or a renewal may not be loaded |
+| `date_unknown` | the judgment, or a renewal of it, has no recording date |
+| `term_unknown` | `config/sol.yaml` has no confirmed lien term for the state, so whether its judgments lapsed can't be told |
+
+A loan is not missing when a mortgage here explains the paper: its lender or a later holder signed
+it before that mortgage was paid. Assignments are followed from one holder to the next, and every
+spelling of MERS is one name. A holder whose cited assignment passed the loan on explains nothing
+later, except the same assignment made once more. A second loan by the same lender, if it isn't
+loaded, is missed. Nor is it missing when it was paid since: a later payoff that cites nothing
+names the holder the paper leaves the loan with, no mortgage, lien, land contract or financing
+statement here could be what it paid, and there is a payoff for each loan it may be for.
+
+On 150 Dauphin parcels drawn by hash, 18 showed a missing loan before those rules and 10 after. All
+18 were read by hand: none of the 8 dropped was a missing loan still open.
+
+The judgment rows appear only when another debt is open too. Renewals of renewals count; a later
+recording that no paper ties to the judgment does not. The term is counted from the recording, so where a state counts it from the day of judgment, a lien can lapse some time before
+it is listed here.
+
+## Financing statements
+
+`fixture_filings` lists the financing statements (UCC filings in the land records) on the parcel:
+`open`, `ended` by a termination that cites it or one of its continuations, or `may_have_ended`
+when a later or undated termination cites nothing and names the same secured party. A filing and
+its continuations are one row. They state no amount, so no total, rank or equity figure
+counts them, and the title report names those not ended under its gaps. A filing usually lapses
+after some years unless it is continued. That term is not applied: `last_recorded` gives the day to
+count from.
 
 ## The citation does not say who gives way
 

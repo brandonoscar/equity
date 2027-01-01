@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "PARCELNB": null,
+   "account": "R0151839",
+   "balance": "34.00",
+   "tax_year": "2021"
+  },
+  {
+   "PARCELNB": null,
+   "account": "R0205585",
+   "balance": "115.27",
+   "tax_year": "2021"
+  },
+  {
+   "PARCELNB": null,
+   "account": "R0207373",
+   "balance": "27,924.83",
+   "tax_year": "2021"
+  },
+  {
+   "PARCELNB": null,
+   "account": "M0002958",
+   "balance": "215.45",
+   "tax_year": "2022"
+  },
+  {
+   "PARCELNB": null,
+   "account": "N0000127",
+   "balance": "50.64",
+   "tax_year": "2022"
+  },
+  {
+   "PARCELNB": "0172118302002",
+   "account": "R0143466",
+   "balance": "928.52",
+   "tax_year": "2022"
+  },
+  {
+   "PARCELNB": "0157324421061",
+   "account": "R0179213",
+   "balance": "287.06",
+   "tax_year": "2022"
+  },
+  {
+   "PARCELNB": "0157110014001",
+   "account": "R0008422",
+   "balance": "110.78",
+   "tax_year": "2023"
+  }
+ ],
+ "url": "https://adamscountyco.gov/wp-content/uploads/2026/07/TPT-07.23.2026_CHL-LIEN-LIST-072426.pdf"
+}

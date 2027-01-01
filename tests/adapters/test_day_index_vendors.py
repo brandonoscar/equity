@@ -28,6 +28,7 @@ from equity.adapters import day_index as di
 from equity.adapters import duprocess as dup
 from equity.adapters import dutchess_clerk as dc
 from equity.adapters import eagleweb_filing as ew
+from equity.adapters import eagleweb_guest as ewg
 from equity.adapters import eagleweb_liber as ewb
 from equity.adapters import eagleweb_list as ewl
 from equity.adapters import edoctec_records as edt
@@ -189,6 +190,7 @@ FACTORIES = (
     lf.laserfiche_weblink_adapters,
     cg.cogov_index_adapters,
     ewf.edoctec_webforms_adapters,
+    ewg.eagleweb_guest_adapters,
     ewl.eagleweb_list_adapters,
 )
 
@@ -472,6 +474,192 @@ def test_duprocess_search_and_criteria() -> None:
     assert "CLERK USER" not in json.dumps(found.docs)
 
 
+def _dup_site(filed: list[dict[str, Any]], cap: int, codes: Mapping[str, str],
+              asked: list[str], count_stops: bool = False) -> di.DayIndexAdapter:  # fmt: skip
+    """A county whose answers stop at `cap` rows, whose count does not (unless count_stops), and
+    which takes a list of type codes, as DuProcess does."""
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if "isLoginRequired" in url:
+            return 200, _OPEN
+        if "InstrumentTypeLookup" in url:
+            return 200, json.dumps(codes)
+        kinds = json.loads(form["criteria_array"])[0]["inst_type"]
+        want = {k.strip("'") for k in kinds.split(",")} if kinds else set(codes.values())
+        rows = [r for r in filed if codes.get(r["instrument_type"], "?") in want or not kinds]
+        if "CriteriaSearchCount" in url:
+            asked.append(kinds)
+            return 200, json.dumps(json.dumps({"Count": min(len(rows), cap) if count_stops
+                                                    else len(rows), "Max": cap}))  # fmt: skip
+        return 200, json.dumps(rows[:cap])
+
+    a, _ = _adapter(dup.DuProcess, handler, base_url="https://x.test/D/", state="MS",
+                    county_fips="28029")  # fmt: skip
+    return a
+
+
+def test_duprocess_splits_a_full_day_by_type_until_the_sites_count_is_met() -> None:
+    codes = {"Deed Of Trust": "DT", "Warranty Deed": "WD", "Cancellation": "CAN", "Lease": "L"}
+    kinds = ["Deed Of Trust"] * 6 + ["Warranty Deed"] * 5 + ["Cancellation"] * 5 + ["Lease"]
+    filed = [_dup_row(n, k) for n, k in enumerate(kinds)]
+    asked: list[str] = []
+    found = _dup_site(filed, 8, codes, asked).search(DAY)
+    assert (found.total, found.read, found.full_types) == (17, 17, ())
+    assert len({d["number"] for d in found.docs}) == 17
+    # The list is halved only while its answer is full, asking stops at the site's count, and the
+    # count is then asked again.
+    assert asked == ["", "'DT','WD','CAN','L'", "'DT','WD'", "'DT'", "'WD'", "'CAN','L'", ""]
+
+
+def test_duprocess_says_which_type_is_still_full_and_what_the_type_list_lacks() -> None:
+    a = _dup_site([_dup_row(n, "Lease") for n in range(9)], 4, {"Lease": "L"}, [])
+    out = _norm(a, json.loads(a.fetch(FetchRequest({"day": "2025-06-02"})).content))
+    issues = {i["issue_code"]: i["detail"] for i in _of(out, "data_issue")
+              if str(i["issue_code"]).startswith("search")}  # fmt: skip
+    assert set(issues) == {"search_capped", "search_rows_missing"}
+    assert issues["search_capped"]["full_types"] == ["L"]
+    assert (issues["search_rows_missing"]["read"], issues["search_rows_missing"]["total"]) == (4, 9)
+    # A type the lookup does not list is never asked for: the count shows it is missing.
+    rows = [_dup_row(n, "Lease") for n in range(4)] + [_dup_row(9, "New Kind")]
+    found = _dup_site(rows, 4, {"Lease": "L"}, []).search(DAY)
+    assert (found.total, found.read) == (5, 4)
+
+
+def test_two_alike_documents_of_one_answer_stay_two_and_none_is_added_twice() -> None:
+    d = _doc("1", "DT", ["TESTOWNER A"], [])
+    docs = [d, d, _doc("2", "DT", [], [])]
+    whole = di.DaySearch(total=4, unit="documents", read=3, cap=3, pages=1, docs=docs)
+    got = di.by_type(whole, ["DT"], lambda _t: (4, [d, d, d]), counted=True, together=True)
+    assert [x["number"] for x in got.docs] == ["1", "1", "2", "1"] and got.full_types == ()
+
+
+def test_a_document_told_two_ways_is_counted_once() -> None:
+    """One document whose first grantor differs between two answers must not stand in for another
+    the site counted: the asking would stop, and the day would look whole."""
+    first, again = _doc("1", "DT", ["TESTOWNER A"], []), _doc("1", "DT", ["TESTOWNER B"], [])
+    whole = di.DaySearch(total=4, unit="documents", read=2, cap=2, pages=1,
+                         docs=[first, _doc("2", "DT", [], [])])  # fmt: skip
+    answers = {"DT": (2, [again, _doc("2", "DT", [], [])]), "WD": (1, [_doc("3", "WD", [], [])]),
+               "L": (1, [_doc("4", "L", [], [])])}  # fmt: skip
+    got = di.by_type(whole, ["DT", "WD", "L"], lambda t: answers[t[0]], counted=True,
+                     together=False)  # fmt: skip
+    assert {x["number"] for x in got.docs} == {"1", "2", "3", "4"} and got.read == 4
+    del answers["L"]
+    got = di.by_type(whole, ["DT", "WD"], lambda t: answers[t[0]], counted=True, together=False)
+    assert (got.total, got.read) == (4, 3)
+
+
+def _loaded(a: di.DayIndexAdapter) -> tuple[int, set[str]]:
+    """(the documents loaded, the warnings of a short day) of 2025-06-02."""
+    out = _norm(a, json.loads(a.fetch(FetchRequest({"day": "2025-06-02"})).content))
+    return len(_of(out, "instrument")), {
+        str(i["issue_code"]) for i in _of(out, "data_issue")
+        if str(i["issue_code"]).startswith("search")}  # fmt: skip
+
+
+def test_duprocess_a_count_of_exactly_the_cap_never_shows_a_day_whole() -> None:
+    codes = {"Deed Of Trust": "DT", "Lease": "L"}
+    filed = [_dup_row(n, k) for n, k in enumerate(["Deed Of Trust"] * 3 + ["Lease"] * 3)]
+    # Six filed and a count that stops at the cap: asking by type finds the other two.
+    assert _loaded(_dup_site(filed, 4, codes, [], count_stops=True)) == (6, {"search_capped"})
+    # Five filed, one of a type the lookup lacks: what is read meets the count, and is not all.
+    odd = [*filed[1:5], _dup_row(9, "New Kind")]
+    assert _loaded(_dup_site(odd, 4, codes, [], count_stops=True)) == (4, {"search_capped"})
+    # Four filed looks the same from here.
+    assert _loaded(_dup_site(filed[1:5], 4, codes, [])) == (4, {"search_capped"})
+    # A count past the cap is the site's own total.
+    assert _loaded(_dup_site(filed, 4, codes, [])) == (6, set())
+
+
+def _dup_answers(answer: Callable[[str, str], Any], codes: Any) -> di.DayIndexAdapter:
+    """A DuProcess county from answer("count" or "rows", the type list asked for); codes None: its
+    list of types is down."""
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if "isLoginRequired" in url:
+            return 200, _OPEN
+        if "InstrumentTypeLookup" in url:
+            return (500, "down") if codes is None else (200, json.dumps(codes))
+        kinds = json.loads(form["criteria_array"])[0]["inst_type"]
+        return 200, json.dumps(answer("count" if "SearchCount" in url else "rows", kinds))
+
+    a, _ = _adapter(dup.DuProcess, handler, base_url="https://x.test/D/", state="MS",
+                    county_fips="28029")  # fmt: skip
+    return a
+
+
+def test_duprocess_a_type_search_that_answers_nothing_does_not_end_the_doubt() -> None:
+    rows = [_dup_row(n, "Lease") for n in range(4)]
+    a = _dup_answers(lambda what, kinds: {"Count": 0 if kinds else 4, "Max": 4}
+                     if what == "count" else rows, {"Lease": "L"})  # fmt: skip
+    assert _loaded(a) == (4, {"search_capped"})
+
+
+def test_duprocess_a_document_retyped_between_two_answers_is_one() -> None:
+    rows = [_dup_row(n, "Deed Of Trust") for n in range(4)]
+    again = {**rows[0], "instrument_type": "Warranty Deed"}
+    shown = {"": rows[:2], "'WD','DT'": [again, rows[1]], "'WD'": [again], "'DT'": rows[1:3]}
+    counts = {"": 4, "'WD','DT'": 4, "'WD'": 1, "'DT'": 3}
+    a = _dup_answers(lambda what, kinds: {"Count": counts[kinds], "Max": 2} if what == "count"
+                     else shown[kinds], {"Warranty Deed": "WD", "Deed Of Trust": "DT"})  # fmt: skip
+    got, issues = _loaded(a)
+    assert got == 3 and "search_rows_missing" in issues
+
+
+def test_duprocess_a_count_that_moves_during_the_read_is_not_relied_on() -> None:
+    a1, a2, a3 = (_dup_row(n, "Lease") for n in range(3))
+    w1, w2 = _dup_row(3, "Warranty Deed"), _dup_row(4, "Warranty Deed")
+    counts = {"": 4, "'L','WD'": 5, "'L'": 3, "'WD'": 2}
+    shown = {"": [a1, w1, a2], "'L','WD'": [a1, w1, a2], "'L'": [a1, a2, a3], "'WD'": [w1, w2]}
+    a = _dup_answers(lambda what, kinds: {"Count": counts[kinds], "Max": 3} if what == "count"
+                     else shown[kinds], {"Lease": "L", "Warranty Deed": "WD"})  # fmt: skip
+    # The types count five where the day counted four: the asking goes on to the fifth.
+    assert _loaded(a) == (5, {"search_capped"})
+
+    # No type's count gives it away: the day's own, asked again, does.
+    totals = iter([4, 5])
+
+    def answer(what: str, kinds: str) -> Any:
+        if what == "count":
+            return {"Count": {"'L','WD'": 4, "'L'": 3}.get(kinds) or next(totals), "Max": 3}
+        return shown[kinds]
+
+    a = _dup_answers(answer, {"Lease": "L", "Warranty Deed": "WD"})
+    body = json.loads(a.fetch(FetchRequest({"day": "2025-06-02"})).content)
+    assert (body["total"], body["read"], body["recount"]) == (4, 4, 5)
+    assert "search_capped" in {i["issue_code"] for i in _of(_norm(a, body), "data_issue")}
+
+
+def test_duprocess_a_list_as_long_as_the_cap_is_full_whatever_the_count_says() -> None:
+    rows = [_dup_row(n, "Lease") for n in range(4)]
+    a = _dup_answers(lambda what, _k: {"Count": 3, "Max": 4} if what == "count" else rows,
+                     {"Lease": "L"})  # fmt: skip
+    assert _loaded(a) == (4, {"search_capped"})
+
+
+def test_duprocess_a_day_read_whole_past_the_cap_needs_no_type_list() -> None:
+    """Lowndes' fullest day: 2,055 counted and 2,055 in one answer."""
+    rows = [_dup_row(n, "Lease") for n in range(6)]
+    a = _dup_answers(lambda what, _k: {"Count": 6, "Max": 5} if what == "count" else rows, None)
+    assert _loaded(a) == (6, set())
+    # A site that does not heed the type is still short.
+    a = _dup_answers(lambda what, _k: {"Count": 6, "Max": 5} if what == "count" else rows[:5],
+                     {"Lease": "L", "Deed": "D"})  # fmt: skip
+    assert _loaded(a) == (5, {"search_capped", "search_rows_missing"})
+
+
+def test_duprocess_names_the_types_it_leaves_out_of_a_short_day() -> None:
+    codes = {"Lease": "L", "Birth Certificate": "BC"}
+    rows = [_dup_row(n, "Lease") for n in range(4)] + [_dup_row(9, "Birth Certificate")]
+    asked: list[str] = []
+    a = _dup_site(rows, 4, codes, asked)
+    out = _norm(a, json.loads(a.fetch(FetchRequest({"day": "2025-06-02"})).content))
+    assert asked == ["", "'L'", ""]  # never asked for
+    details = [i["detail"] for i in _of(out, "data_issue")
+               if i["issue_code"] == "search_rows_missing"]  # fmt: skip
+    assert [d["not_asked"] for d in details] == [["BC"]]
+
+
 def test_duprocess_skips_the_list_on_an_empty_day_and_refuses_bad_answers() -> None:
     calls: list[str] = []
 
@@ -494,10 +682,117 @@ def test_duprocess_skips_the_list_on_an_empty_day_and_refuses_bad_answers() -> N
         a.search(DAY)
 
 
+def test_duprocess_refuses_an_answer_that_is_no_list_of_documents() -> None:
+    def site(total: int, bad: str) -> Handler:
+        def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+            if "isLoginRequired" in url:
+                return 200, _OPEN
+            if "InstrumentTypeLookup" in url:
+                return 200, "{}"  # no types to ask for: the names are all there is
+            if "CriteriaSearchCount" in url:
+                return 200, json.dumps({"Count": total, "Max": 2})
+            (c,) = json.loads(form["criteria_array"])
+            whole = "" if c["full_name"] else "whole"
+            return 200, json.dumps({} if whole == bad else [_dup_row(0, "DEED")])
+
+        return handler
+
+    where = {"base_url": "https://x.test/D/", "state": "MS", "county_fips": "28029"}
+    a, _ = _adapter(dup.DuProcess, site(1, "whole"), **where)
+    with pytest.raises(di.SearchRefused, match="is not a list"):
+        a.search(DAY)
+    a, _ = _adapter(dup.DuProcess, site(3, ""), **where)
+    with pytest.raises(di.SearchRefused, match=r"the rest of .* is not a list"):
+        a.search(DAY)
+
+
+def test_duprocess_legal_lines_leave_out_what_a_row_leaves_blank() -> None:
+    assert dup.legal_lines({}) == []
+    row = {"lot_from": "3", "block": "B", "legal_section": "9", "legal_remarks": " PT  LOT 3 "}
+    assert dup.legal_lines(row) == ["LOT 3 BLOCK B", "S9 T R", "PT LOT 3"]
+
+
+def test_duprocess_searches_a_day_over_the_limit_by_party_initial() -> None:
+    def row(i: int) -> dict[str, Any]:
+        return dict(_dup_row(i, "DEED"), inst_num=str(100 + i), book_reel="20171", page=str(i))
+
+    asked: list[str] = []
+
+    def site(rest: dict[str, list[dict[str, Any]]]) -> Handler:
+        def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+            if "isLoginRequired" in url:
+                return 200, _OPEN
+            if "InstrumentTypeLookup" in url:
+                return 200, "{}"  # no types to ask for: the names are all there is
+            if "CriteriaSearchCount" in url:
+                return 200, json.dumps({"Count": 3, "Max": 2})
+            (c,) = json.loads(form["criteria_array"])
+            if not c["full_name"]:
+                assert c["name_direction"] is True
+                return 200, json.dumps([row(1), row(2)])
+            assert c["name_direction"] is False
+            asked.append(c["direction"] + c["full_name"])
+            return 200, json.dumps(rest.get(asked[-1], []))
+
+        return handler
+
+    where = {"base_url": "https://x.test/D/", "state": "MS", "county_fips": "28029"}
+    a, _ = _adapter(dup.DuProcess, site({"FB": [row(2), row(3)]}), **where)
+    found = a.search(DAY)
+    assert asked == ["FA", "FB"]  # stops once the day's count is reached
+    assert [d["number"] for d in found.docs] == ["101", "102", "103"]
+    assert (found.read, found.total, found.cap) == (3, 3, None)
+    asked.clear()  # one initial over the limit too: split by the second letter
+    a, _ = _adapter(dup.DuProcess, site({"FP": [row(1), row(2)], "FPB": [row(3)]}), **where)
+    found = a.search(DAY)
+    assert asked[-3:] == ["T9", "FPA", "FPB"] and (found.read, found.cap) == (3, None)
+    a, _ = _adapter(dup.DuProcess, site({}), **where)
+    found = a.search(DAY)  # nothing more: the day stays marked as capped and short
+    assert (found.read, found.total, found.cap) == (2, 3, 2)
+
+
+def test_duprocess_a_day_of_one_type_is_completed_by_names_and_counted_again() -> None:
+    """Madison's tax sale day: the one type is itself over the limit."""
+    rows = [_dup_row(n, "Tax Sale") for n in range(5)]
+
+    def load(last_count: int) -> tuple[int, set[str]]:
+        totals = iter([5, last_count])
+
+        def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+            if "isLoginRequired" in url:
+                return 200, _OPEN
+            if "InstrumentTypeLookup" in url:
+                return 200, json.dumps({"Tax Sale": "TS"})
+            (c,) = json.loads(form["criteria_array"])
+            if "CriteriaSearchCount" in url:
+                return 200, json.dumps({"Count": 5 if c["inst_type"] else next(totals), "Max": 2})
+            assert not (c["inst_type"] and c["full_name"])
+            at = ["FA", "FB", "FC"].index(k) if (k := c["direction"] + c["full_name"]) in (
+                "FA", "FB", "FC") else 0  # fmt: skip
+            return 200, json.dumps(rows[at * 2 : at * 2 + 2])
+
+        a, _ = _adapter(dup.DuProcess, handler, base_url="https://x.test/D/", state="MS",
+                        county_fips="28029")  # fmt: skip
+        return _loaded(a)
+
+    assert load(5) == (5, set())
+    assert load(6) == (5, {"search_capped"})  # one more was filed while the day was read
+
+
 def test_duprocess_numbers_a_row_without_inst_num_by_its_record_id() -> None:
     rows = [dict(_dup_row(0, "DEED"), inst_num="0"), dict(_dup_row(1, "DEED"), inst_num="")]
     rows.append(dict(_dup_row(2, "DEED"), inst_num="0", gin=0))
     assert [d["number"] for d in dup.parse_rows(rows)] == ["GIN 1835313", "GIN 1835314", ""]
+
+
+def test_duprocess_reads_the_documents_a_row_cites_where_the_config_asks() -> None:
+    cites = "124001 bk:3999/768\n2017013591 bk:13   /591\n124001 bk:3999/768\n124900 bk:4/655"
+    row = dict(_dup_row(0, "RELEASE"), related_instrument=cites + "\nbk:2232/397")
+    # The later number (124900) is the document citing this one; a bare book/page has no number.
+    assert dup.cited_numbers(row) == ["124001", "2017013591"]
+    assert dup.cited_numbers(_dup_row(1, "RELEASE")) == []
+    flags = {a.source_id: a.related for a in dup.duprocess_adapters()}  # type: ignore[attr-defined]
+    assert flags["ms.madison.recorder_index"] and not flags["ms.lowndes.recorder_index"]
 
 
 def test_duprocess_stops_where_the_county_requires_a_login() -> None:
@@ -1463,6 +1758,42 @@ def test_ccs_merges_pair_rows_into_documents_keyed_by_book_and_page() -> None:
     assert ref["to_uid"] == "nc.testcounty.recorder_index:RBK-1894-458"
 
 
+def _ccs_answers(pages: list[str], count: int) -> tuple[di.DayIndexAdapter, FakeSite]:
+    left = list(pages)
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        return 200, _ccs_count(count, count) if form["cmd"] == "search" else left.pop(0)
+
+    return _ccs_adapter(handler)
+
+
+def test_ccs_asks_again_when_the_page_is_short_or_of_another_day() -> None:
+    row = _ccs_row(724990, "D/T", 990, ("TESTOWNER", "ANNE"), ("TESTOWNER BANK", ""))
+    more = _ccs_row(724991, "D/T", 991, ("TESTOWNER", "BOB"), ("TESTOWNER BANK", ""))
+    old = row.replace("06/02/2025", "06/02/1997")
+    for first in (_ccs_page([old]), _ccs_page([row])):
+        a, _ = _ccs_answers([first, _ccs_page([row, more])], 2)
+        found = a.search(DAY)
+        assert found.read == found.total == 2
+        assert [d["filed"] for d in found.docs] == ["06/02/2025"] * 2
+    a, _ = _ccs_answers([_ccs_page([old, old])] * 2, 2)
+    with pytest.raises(di.SearchRefused, match="lists another day"):
+        a.search(DAY)
+    a, _ = _ccs_answers([_ccs_page([row])] * 2, 2)
+    assert a.search(DAY).read == 1  # still short: search_rows_missing marks the day
+
+
+def test_ccs_reads_a_citation_printed_as_the_whole_description() -> None:
+    """Orange NC leaves rki/rbk/rpg empty and prints '6593/208' or 'Other:6593/208'; a legal
+    description that only mentions a book and page is not a citation."""
+    orange = next(c for c in ccs.ccs_asp_adapters() if c.source_id == "nc.orange.recorder_index")
+    pattern = getattr(orange, "legal_citation")  # noqa: B009 (set per county)
+    texts = ("6593/0208", "Other:6593/208", "LOT: 4 SUB: ELM Other:P99/12", "6593/208 & 6594/1")
+    rows = [{"ref": None, "legal": [t]} for t in texts] + [{"ref": "RBK-1-2", "legal": ["3/4"]}]
+    ccs.cite_from_legal(rows, pattern)
+    assert [r["ref"] for r in rows] == ["RBK-6593-208", "RBK-6593-208", None, None, "RBK-1-2"]
+
+
 def test_ccs_reads_every_page_and_marks_a_day_at_the_cap(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(ccs, "PAGE_SIZE", 2)
     monkeypatch.setattr(ccs, "ANSWER_CAP", 5)
@@ -2393,3 +2724,158 @@ def test_eagleweb_filing_never_loads_a_deeds_stamp_tax_as_its_price() -> None:
     assert by["DEED_OF_TRUST"]["principal_amount"] == Decimal("585.00")
     assert [r["ref_type"] for r in _of(out, "instrument_ref")] == ["releases"]
     assert [d["issue_code"] for d in _of(out, "data_issue")] == ["party_list_truncated"]
+
+
+# --- Tyler EagleWeb public login ---------------------------------------------------------------
+
+EWL_BASE = "https://records.test/recorder/"
+EWL_LOGIN = '<form method="post" action="../web/loginPOST.jsp;jsessionid=A1">'
+EWL_FORM = """<form action="../eagleweb/docSearchPOST.jsp">
+<input class="text calendar" type="text" name="RecDateIDStart" value="02/21/1883" />
+<input type="hidden" name="docTypeTotal" value="1077"></form>"""
+
+
+def _ewl_row(kind: str, number: str, body: str, css: str = "even") -> str:
+    link = f"<a href='../eagleweb/viewDoc.jsp?node=DOC{number}'>"
+    first = f"<td><strong>{link}{kind}<br/> {number}</a></strong></td>"
+    return f"<tr class='{css}'> {first} <td><a href='x'>{body}</a></td></tr>".replace("'", '"', 2)
+
+
+# Garfield's row: labels in bold, names in table cells.
+EWL_CELLS = _ewl_row(
+    "Release Of Deed Of Trust",
+    "1007486",
+    "<b>Rec Date: </b>06/02/2025 08:25:10 AM&nbsp;<b>BookPage: </b> &nbsp;<b> Related: </b> "
+    '900001, 900002<table><tr><td width="50%"><b>Grantor: </b> TESTOWNER BANK N A</td>'
+    '<td width="50%"><b>Grantee: </b> TESTA, ANN B, TESTC, CARL</td></tr><tr><td><b>Notes: </b>'
+    "&nbsp;</td><td><b>Legal: </b>Section: 1 TEST&nbsp;</td></tr></table>",
+)
+# Its other row: names in bold after plain labels.
+EWL_BOLD = _ewl_row(
+    "Statement Of Authority",
+    "1007487",
+    "06/02/2025 08:28:47 AM <br>Grantor: <b>TESTOWNER LLC</b><br>Grantee: <b>TESTD</b>",
+    "odd",
+)
+# Washington's row: From and To, a subdivision line, no commas inside a name.
+EWL_FROM_TO = _ewl_row(
+    "Trust Deed",
+    "20250019080",
+    "&nbsp;&nbsp;06/02/2025 08:05:20 AM,&nbsp;<b>Parcel Number:&nbsp;<font>X-1</font></b>&nbsp;"
+    'Related:&nbsp;<table><tr><td width="50%"><b>From:</b> TESTA ANN, TESTB BEN</td>'
+    '<td width="50%"><b>To:</b> TESTOWNER BANK</td></tr><tr><td><b>Subdivision: TEST 1 (T) '
+    "Lot: 88</b>&nbsp;</td><td><b></b>&nbsp;</td></tr></table>",
+)
+
+
+def _ewl_page(total: int, *rows: str) -> str:
+    link = '<a href="docSearchResults.jsp?searchId=3&amp;page=2">2</a>'
+    return f"<h1><span>*{total} results</span></h1>{link}<table>{''.join(rows)}</table>"
+
+
+def _ewl_adapter(handler: Handler, style: str = "last_comma_first"
+                 ) -> tuple[ewg.EagleWebGuest, FakeSite]:  # fmt: skip
+    base = type("E", (ewg.EagleWebGuest,), {"date_field": "RecDateID", "name_style": style})
+    a, site = _adapter(base, handler, base_url=EWL_BASE, state="CO", county_fips="08045")
+    assert isinstance(a, ewg.EagleWebGuest)
+    return a, site
+
+
+def test_eagleweb_guest_logs_in_once_as_guest_and_reads_every_page() -> None:
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if url.endswith("splash.jsp"):
+            return 200, "DISCLAIMER"
+        if url.endswith("login.jsp"):
+            return 200, EWL_LOGIN
+        if "loginPOST" in url:
+            assert form == {"submit": "Public Login", "guest": "true"}
+            return 200, EWL_FORM
+        if url.endswith("docSearchPOST.jsp"):
+            assert form == {"RecDateIDStart": "06/02/2025", "RecDateIDEnd": "06/02/2025",
+                            "AllDocuments": "ALL", "docTypeTotal": "1077"}  # fmt: skip
+            return 200, _ewl_page(2, EWL_CELLS)
+        assert form == {"searchId": "3", "page": "2"}
+        return 200, _ewl_page(2, EWL_BOLD)
+
+    a, site = _ewl_adapter(handler)
+    found = a.search(DAY)
+    assert (found.total, found.read, found.pages) == (2, 2, 2)
+    a.new_session()
+    a.search(DAY)
+    assert sum("loginPOST" in url for _, url, _ in site.calls) == 1  # one session, many days
+    release, authority = found.docs
+    assert release["code"] == "RELEASE OF DEED OF TRUST" and release["number"] == "1007486"
+    assert release["refs"] == ["900001", "900002"] and release["legal"] == ["Section: 1 TEST"]
+    assert release["grantors"] == ["TESTOWNER BANK N A"]
+    assert release["grantees"] == ["TESTA, ANN B", "TESTC, CARL"]
+    assert not release["split_ambiguous"]
+    assert authority["grantors"] == ["TESTOWNER LLC"] and authority["grantees"] == ["TESTD"]
+    assert authority["split_ambiguous"]  # one word alone: a last name or a company
+    issues = [i["issue_code"] for i in _of(_norm(a, _body(found.docs)), "data_issue")]
+    assert issues.count("party_list_split_ambiguous") == 1
+
+
+def test_eagleweb_guest_logs_in_again_once_then_refuses() -> None:
+    def expired(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        return 200, EWL_FORM if "loginPOST" in url else EWL_LOGIN
+
+    a, site = _ewl_adapter(expired)
+    with pytest.raises(di.SearchRefused, match="no result count"):
+        a.search(DAY)
+    assert sum("loginPOST" in url for _, url, _ in site.calls) == 2
+    b, _ = _ewl_adapter(lambda m, u, f: (200, "<html></html>"))
+    with pytest.raises(di.SearchRefused, match="no public login form"):
+        b.search(DAY)
+    c, _ = _ewl_adapter(lambda m, u, f: (200, EWL_LOGIN))
+    with pytest.raises(di.SearchRefused, match="did not open the search"):
+        c.search(DAY)
+
+
+def test_eagleweb_guest_refuses_rows_of_another_day_and_reads_an_empty_day() -> None:
+    def answer(page: str) -> Handler:
+        def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+            if url.endswith("docSearchPOST.jsp"):
+                return 200, page
+            return 200, EWL_FORM if "loginPOST" in url else EWL_LOGIN
+
+        return handler
+
+    a, _ = _ewl_adapter(answer(_ewl_page(1, EWL_CELLS)))
+    with pytest.raises(di.SearchRefused, match="another day"):
+        a.search(date(2025, 6, 3))
+    b, _ = _ewl_adapter(answer(_ewl_page(0)))
+    empty = b.search(DAY)
+    assert (empty.total, empty.docs, empty.pages) == (0, [], 1)
+
+
+def test_eagleweb_guest_plain_names_split_at_every_comma() -> None:
+    (doc,) = ewg.parse_rows(_ewl_page(1, EWL_FROM_TO), "plain")
+    assert doc["grantors"] == ["TESTA ANN", "TESTB BEN"]
+    assert doc["grantees"] == ["TESTOWNER BANK"] and doc["refs"] == []
+    assert doc["legal"] == ["TEST 1 (T) Lot: 88"] and not doc["split_ambiguous"]
+
+
+@pytest.mark.parametrize(
+    ("joined", "names", "guessed"),
+    [
+        ("TESTA, ANN, TESTB, BEN, JR", ["TESTA, ANN", "TESTB, BEN, JR"], False),
+        ("TESTA, ANN TRUSTEE, TEST FAMILY TRUST", ["TESTA, ANN TRUSTEE", "TEST FAMILY TRUST"],
+         False),
+        ("TEST HOLDINGS, LLC, TESTA, ANN", ["TEST HOLDINGS, LLC", "TESTA, ANN"], False),
+        ("DE TESTA, ANN", ["DE TESTA, ANN"], True),
+        ("MERS, TEST BANK", ["MERS", "TEST BANK"], False),
+        ("TESTA", ["TESTA"], True),
+        ("", [], False),
+    ],
+)  # fmt: skip
+def test_eagleweb_guest_pairs_last_and_first_names(
+    joined: str, names: list[str], guessed: bool
+) -> None:
+    assert ewg.pair_names(joined) == (names, guessed)
+
+
+def test_eagleweb_guest_configs_name_a_known_style() -> None:
+    styles = {c.source_id: (c.date_field, c.name_style) for c in ewg.eagleweb_guest_adapters()
+              if issubclass(c, ewg.EagleWebGuest)}  # fmt: skip
+    assert styles["co.garfield.recorder_index"] == ("RecDateID", "last_comma_first")
+    assert styles["ut.washington.recorder_index"] == ("RecordingDateID", "plain")

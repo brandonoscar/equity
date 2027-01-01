@@ -1,0 +1,48 @@
+source_id: tx.ector.excess_proceeds
+state: TX
+county_fips: "48135"   # Ector County (Odessa)
+# Ector County District Clerk 'List of Excess Proceeds' ('Updated December 21, 2026' on the
+# District Clerk page): the 'Registry Accounts with Expected Disbursement Dates' report, money
+# left over after a sale of property under a tax judgment and held in the courts' registry for the
+# former owner and other claimants (Tax Code 34.03-34.04): case number, account type, the party
+# the money is held for, the expected disbursement date and the balance, by court.
+# 56 accounts, $1,180,552.71, as the report's own grand total prints.
+# SURPLUS FUNDS: no doc type holds money owed back to an owner, so each row is OTHER (amount =
+# the balance held). No parcel or address is printed: the case number is the lead. The date is the
+# day the report was printed; the disbursement date (up to two years ahead, or past where the money
+# is still held) is kept as printed. The same document is replaced at each update.
+api: pdf
+pdf_engine: pdfminer
+url: https://www.ectorcountytx.gov/DocumentCenter/View/3814
+min_interval_s: 20.0   # robots.txt's longest crawl delay
+header: Registry Account Type
+pdf_blocks:
+  start: 'Tax - Excess Proceeds'
+  drop: '^Printed on|^Case Number|^Grand Total|^Date Range|^Registry Accounts|^[0-9]+$|^TXECTORPROD|Court'
+  line_tolerance: 3
+  run_sep: " "
+  regions: {case: [0, 130], kind: [130, 260], party: [260, 398], account: [398, 625], due: [625, 700], held: [700, 9999]}
+  doc_fields: {printed: 'Printed on\s+([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'}
+  fields:
+    case_number: {region: case, pattern: '^([A-Z0-9][A-Z0-9,-]+)'}
+    party: {region: party, pattern: '^(\S.*?)\s*$'}
+    disburse_date: {region: due, pattern: '([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'}
+    balance: {region: held, pattern: '([0-9][0-9,]*\.[0-9]{2})'}
+  require: [case_number, party, balance]
+us_dates: [printed]
+date_field: printed
+uid: [case_number, party, balance]
+doc_type: OTHER
+doc_type_raw: Ector County District Clerk tax sale excess proceeds held in the court registry
+amount: balance
+# Each row is also a forced_sale (tax sale, excess in the court registry).
+surplus: {sale_type: tax_deed, holder: court_registry}
+parties:
+  - {role: other, name: party}
+  - {role: other, const: Ector County District Clerk, person_names: false}
+terms:
+  url: https://www.ectorcountytx.gov/243/District-Clerk
+  summary: "Ector County TX District Clerk's free PDF, linked ('List of Excess Proceeds') from the clerk's page on the county's own site; no login, CAPTCHA or fee. The site's privacy policy sets no limit on reuse (read 2026-12-29). robots.txt (CivicPlus) asks named crawlers for a crawl delay and keeps them out of admin, search and calendar pages, not /DocumentCenter. The county's former site (co.ector.tx.us) barred Claude and is not used."
+  checked_on: 2026-12-29
+  robots_checked_on: 2026-12-29
+  cost_model: free

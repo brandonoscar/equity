@@ -39,6 +39,7 @@ from typing import Any
 import duckdb
 import yaml
 
+from equity import restricted_docs
 from equity.config import CONFIG_DIR, _load
 from equity.schema.enums import DOC_TYPES
 
@@ -267,6 +268,7 @@ class Ctx:
     tables: set[str] = field(default_factory=set)
     cols: dict[str, set[str]] = field(default_factory=dict)
     placed: set[str] = field(default_factory=set)  # national sources read into _here (_in_state)
+    withheld: str = ""  # the condition leaving out child-support and medical liens
 
     def table_cols(self, table: str) -> set[str]:
         return self.cols.get(table, set())
@@ -301,14 +303,23 @@ class Part:
 def _party_rows(ids: list[str] | None, excl: str, table: str, key: str) -> str:
     """Parties of instruments or cases (table instrument_parties / case_parties, key column)
     outside the creditor roles and not flagged as a government name; ids: only these
-    sources (None: any)."""
+    sources (None: any). Where a court names the debtor, its defendants are not listed: some
+    courts print each person as both, and a defendant who is not a debtor owes nothing."""
     # both sides by source: names is the country's, and the join reads all that is not cut
     only = f"ip.source_id IN {_lit(ids)} AND n.source_id IN {_lit(ids)} AND " if (
         ids is not None) else ""  # fmt: skip
+    more = (
+        ""
+        if table != "case_parties"
+        else """
+          AND NOT (ip.role = 'defendant' AND EXISTS (
+              SELECT 1 FROM case_parties d WHERE d.source_id = ip.source_id
+              AND d.case_uid = ip.case_uid AND d.role = 'debtor'))"""
+    )
     return f"""
         SELECT ip.source_id, ip.{key}, ip.party_id, n.raw_name, n.name_key, n.address_id
         FROM {table} ip JOIN names n USING (source_id, party_id)
-        WHERE {only}ip.role NOT IN {excl} AND n.name_flag IS DISTINCT FROM 'government'
+        WHERE {only}ip.role NOT IN {excl} AND n.name_flag IS DISTINCT FROM 'government'{more}
     """  # noqa: S608
 
 
@@ -326,6 +337,7 @@ def _inst_rows(where: str, ids: list[str] | None, excl: str, ctx: Ctx,
     ids = ctx.within(ids)
     if ids is not None:
         where = f"i.source_id IN {_lit(ids)} AND {where}"
+    where += ctx.withheld
     state, addresses = _place(ids, ctx, "pn.address_id")
     parcels = "" if ids is None else f" AND x.source_id IN {_lit(ids)}"
     released = (
@@ -640,7 +652,7 @@ def _prepare(con: duckdb.DuckDBPyConnection, cfg: Config, as_of: date | None,
         "SELECT source_id, state FROM sources").fetchall()}  # fmt: skip
     return Ctx(cfg.exclude_roles, list(states), debt_kinds_map(), renewable_states(),
                as_of or _today(), states, state.upper() if state else None, tables,
-               cols)  # fmt: skip
+               cols, withheld=restricted_docs.not_hidden(con, "i"))  # fmt: skip
 
 
 def _today() -> date:
@@ -739,8 +751,8 @@ Row = tuple[Any, ...]
 
 def _run(con: duckdb.DuckDBPyConnection, sql: str, where: str, params: list[Any],
          limit: int, scope: str = "") -> list[dict[str, Any]]:  # fmt: skip
-    return [_shape(dict(zip(ROW_COLS, r, strict=True)))
-            for r in _rows(con, sql, where, params, limit, scope)]  # fmt: skip
+    return _with_status(con, [_shape(dict(zip(ROW_COLS, r, strict=True)))
+                              for r in _rows(con, sql, where, params, limit, scope)])  # fmt: skip
 
 
 def _rows(con: duckdb.DuckDBPyConnection, sql: str, where: str, params: list[Any],
@@ -1155,8 +1167,48 @@ def _shape(r: dict[str, Any]) -> dict[str, Any]:
         "name": r["raw_name"], "state": r["state"], "source_id": r["source_id"],
         "parcel_uid": r["parcel_uid"], "instrument_uid": r["instrument_uid"],
         "case_uid": r["case_uid"], "date": r["on_date"], "amount": r["amount"],
-        "detail": r["detail"],
+        "debt_status": None, "detail": r["detail"],
     }  # fmt: skip
+
+
+_FACTS = ("amount", "debt_status", "satisfied_on", "vacated_on", "partial_satisfied_on",
+          "amount_basis")  # fmt: skip
+
+
+def _with_status(con: duckdb.DuckDBPyConnection, rows: list[dict[str, Any]]
+                 ) -> list[dict[str, Any]]:  # fmt: skip
+    """Rows of a court case that has a judgment, with what the judgment list
+    (equity.court_judgments) says of that party: the amount they owe and whether it is open,
+    paid or vacated. A row it does not list (a one-word name, a case that names nobody) keeps
+    the case's total, and says that is what it is."""
+    due = [r for r in rows if r["case_uid"]]
+    if not due:
+        return rows
+    known: dict[tuple[str, str], tuple[Any, ...]] = {}
+    if {"judgment_ref", "debtor_ref", *_FACTS} <= _columns(con, "court_judgments"):
+        cases = _lit(f"{r['source_id']}:{r['case_uid']}" for r in due)
+        cols = ", ".join(f"any_value({c})" for c in _FACTS)
+        sql = f"""SELECT judgment_ref, debtor_ref, {cols} FROM court_judgments
+                  WHERE judgment_ref IN {cases} GROUP BY judgment_ref, debtor_ref"""  # noqa: S608
+        known = {(str(j), str(d)): tuple(f) for j, d, *f in con.execute(sql).fetchall()}
+    for r in due:
+        facts = known.get((f"{r['source_id']}:{r['case_uid']}", str(r["ref"])))
+        says = []
+        if facts is None:
+            if r["amount"] is not None:
+                says.append("the amount is the whole case's, and paid or not is not known")
+        else:
+            r["amount"], r["debt_status"], paid, vacated, partly, basis = facts
+            status = r["debt_status"]
+            if status and status != "open":
+                day = {"paid": paid, "vacated": vacated}.get(str(status))
+                says.append(f"{status} {day}" if day else str(status))
+            elif partly:
+                says.append(f"partly paid, or paid for one debtor, {partly}")
+            if r["amount"] is not None and basis not in (None, "judgment"):
+                says.append(f"amount from {str(basis).replace('_', ' ')}")
+        r["detail"] = "; ".join(x for x in (r["detail"], *says) if x) or None
+    return rows
 
 
 def _skip_reason(sel: Selector, cfg: Config) -> str | None:
@@ -1216,7 +1268,7 @@ def category_rows(
         rows += [{"rule": sel.rule, **_shape(dict(zip(ROW_COLS, r, strict=True)))}
                  for r in sorted(got, key=_newest_first)[:limit]]  # fmt: skip
     return {"category": cat.id, "label": cat.label, "definition": cat.definition,
-            "status": cfg.status, "note": cat.note, "rows": rows, "cut": cut,
+            "status": cfg.status, "note": cat.note, "rows": _with_status(con, rows), "cut": cut,
             "limit": limit, "skipped": skipped}  # fmt: skip
 
 
