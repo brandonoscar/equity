@@ -645,6 +645,7 @@
     "value_less_open_mortgages": 170000.0
    }
   ],
+  "fixture_filings": [],
   "lien_order": {
    "as_subordinated": [
     {
@@ -690,6 +691,7 @@
      "recorded_on": "2025-03-01"
     }
    ],
+   "doubts": [],
    "note": "recorded subordinations only: an unrecorded agreement is not here. Tax liens and lis pendens are left out. not_settled: the record does not say which lien gives way to which, or another lien stands between them",
    "status": "as_recorded",
    "subordinations": []
@@ -705,6 +707,7 @@
    "without_amount": 0
   },
   "note": "priority here is recording order; state and property tax liens count as senior whatever their date, federal tax liens by their filing date (26 U.S.C. 6323(a)), same-day recordings as senior (their order is unknown), and a purchase-money mortgage can outrank an earlier judgment lien: confirm the order with a title search. Delinquent property tax counts as senior at an unknown amount; the owner share is an equal split unless a deed states one. A land contract ahead counts only at an amount its record states; one with none is listed (land_contracts_ahead_amount_unstated), not subtracted",
+  "other_interest_loans": [],
   "owner_share": 1.0,
   "owner_share_basis": "equal_split_assumed",
   "owners_of_record": 1,
@@ -1282,6 +1285,7 @@
     "value_less_open_mortgages": 170000.0
    }
   ],
+  "fixture_filings": [],
   "lien_order": {
    "as_subordinated": [
     {
@@ -1327,6 +1331,7 @@
      "recorded_on": "2025-03-01"
     }
    ],
+   "doubts": [],
    "note": "recorded subordinations only: an unrecorded agreement is not here. Tax liens and lis pendens are left out. not_settled: the record does not say which lien gives way to which, or another lien stands between them",
    "status": "as_recorded",
    "subordinations": []
@@ -1342,6 +1347,7 @@
    "without_amount": 0
   },
   "note": "priority here is recording order; state and property tax liens count as senior whatever their date, federal tax liens by their filing date (26 U.S.C. 6323(a)), same-day recordings as senior (their order is unknown), and a purchase-money mortgage can outrank an earlier judgment lien: confirm the order with a title search. Delinquent property tax counts as senior at an unknown amount; the owner share is an equal split unless a deed states one. A land contract ahead counts only at an amount its record states; one with none is listed (land_contracts_ahead_amount_unstated), not subtracted",
+  "other_interest_loans": [],
   "owner_share": 1.0,
   "owner_share_basis": "equal_split_assumed",
   "owners_of_record": 1,
