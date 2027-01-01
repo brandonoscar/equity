@@ -58,6 +58,7 @@ import duckdb
 
 from equity import address_lines as al
 from equity import name_spellings as ns
+from equity import restricted_docs
 from equity.matching.names import trust_facts
 from equity.matching.resolve import STOP
 from equity.search_index import (
@@ -1215,6 +1216,7 @@ def case_documents(con: duckdb.DuckDBPyConnection,
     refs = {r for r in case_refs if r and ":" in r}
     if not refs or not _has(con, "instrument_cases"):
         return {}
+    hide = restricted_docs.not_hidden(con, "i")  # child-support and medical liens
     rows = _rows(con, f"""
         SELECT DISTINCT v.case_ref, v.instrument_source_id, v.instrument_uid, i.doc_type,
                i.doc_type_raw, coalesce(i.recorded_on, v.recorded_on) AS recorded_on,
@@ -1222,7 +1224,7 @@ def case_documents(con: duckdb.DuckDBPyConnection,
         FROM v_instrument_case v
         LEFT JOIN instruments i ON i.instrument_uid = v.instrument_uid
              AND (v.instrument_source_id IS NULL OR i.source_id = v.instrument_source_id)
-        WHERE v.case_uid IN {_in(r.split(":", 1)[1] for r in refs)}
+        WHERE v.case_uid IN {_in(r.split(":", 1)[1] for r in refs)}{hide}
         ORDER BY v.case_ref, recorded_on, v.instrument_uid, v.link""", [])  # noqa: S608  # fmt: skip
     out: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for r in rows:
@@ -1533,12 +1535,15 @@ def show_parcel(
             )
     docs = []
     classes = judgment_classes(con, inst)
-    hidden = restricted_sources()  # restricted debt kinds: listed, flagged, parties withheld
+    # restricted debt kinds, and child-support and medical liens among a county's recorded
+    # documents: listed, flagged, parties withheld
+    hidden, hidden_docs = restricted_sources(), restricted_docs.hidden(con, iids)
     for x in links:
         d = inst.get((x["source_id"], x["instrument_uid"]))
         if d is None:
             continue
         key = (d["source_id"], d["instrument_uid"])
+        withheld = d["source_id"] in hidden or key in hidden_docs
         docs.append(
             {
                 "parcel_uid": x["parcel_uid"],
@@ -1546,8 +1551,8 @@ def show_parcel(
                 # a recorded release, or the record itself marked paid ("... (satisfied)")
                 "released": key in released
                 or str(d.get("doc_type_raw") or "").endswith("(satisfied)"),
-                "parties": [] if d["source_id"] in hidden else parties.get(key, []),
-                "restricted": d["source_id"] in hidden,
+                "parties": [] if withheld else parties.get(key, []),
+                "restricted": withheld,
                 # as the source gives them; a declared outstanding mortgage is shown, never
                 # netted from equity (only recorded open mortgages are)
                 "facts": facts.get(key, {}),
@@ -2115,6 +2120,8 @@ def judgments(
     LookupError when the index has no judgments table (compact builds it). min_amount and
     min_value (parcel value) are search settings: a row whose amount or value is not in the
     source is left out by them, never assumed to meet them."""
+    from equity.collect import without_unjoined
+
     src = judgments_from(con)
     conds, params = [f"grade IN {_in(str(g).upper() for g in grades)}"], list[Any]()
     if state:
@@ -2154,6 +2161,7 @@ def judgments(
                            if not suppressed(r["debtor_name"], keys)], as_of)  # fmt: skip
         batch = [r for r in batch if not hide_expired or (r.get("enforce_days_left") or 0) >= 0]
         flag_creditor_is_debtor(con, batch)
+        batch = without_unjoined(con, batch)
         out += [r for r in add_collect_grade(con, batch)
                 if (r["collect_grade"] in wanted if wanted else not _not_live(r))]  # fmt: skip
     return add_case_links(con, label_amounts(out[:limit]))
@@ -2401,10 +2409,15 @@ def _print_judgments(rows: list[dict[str, Any]], totals: dict[str, Any] | None =
             print(f"     still standing: {r['partial_satisfaction_text']}")
         print(
             f"     parcel {r['parcel_uid'] or '-'}: {_money(r['parcel_value']) or '?'} "
-            f"{r['value_basis'] or ''} {r['value_tax_year'] or ''}; {seniors} senior "
-            f"({_money(r['senior_known']) or '$0'}"
-            f"{', ' + str(r['senior_unknown']) + ' unknown' if r['senior_unknown'] else ''}); "
-            f"homestead {r['homestead']}; deeds after {r['deeds_after_debt']}; "
+            f"{r['value_basis'] or ''} {r['value_tax_year'] or ''}; "
+            + (
+                f"can't tell what is ahead: {r['land_why']}; "
+                if r.get("land_why")
+                else f"{seniors} senior ({_money(r['senior_known']) or '$0'}"
+                f"{', ' + str(r['senior_unknown']) + ' unknown' if r['senior_unknown'] else ''}); "
+                f"deeds after {r['deeds_after_debt']}; "
+            )
+            + f"homestead {r['homestead']}; "
             f"name records {r['name_records_in_state']}"
         )
         if r.get("collect_grade"):

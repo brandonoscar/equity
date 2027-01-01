@@ -7,6 +7,9 @@ charges for every download.
     python -m equity.match_lanes plan [STATE ...]   the runs in at most LANES groups, as JSON
     python -m equity.match_lanes run STATE ...      match one group, one run after another
 
+After each download, tables of thousands of small files are packed into a few (equity.lake_pack):
+read as they are, Ohio's and Pennsylvania's court tables ran the machine out of memory.
+
 Before each run, the sources it does not read are deleted, so the disk never holds more than one
 run needs. A run that fails or takes too long does not stop the ones after it; the exit status is
 1 when any failed or was not started.
@@ -132,6 +135,7 @@ def run(
         for what, cmd in (
             ("download", [*py, "equity.lake_sync", "--lake", str(lake), "pull-parts", *sources,
                           "--tables", *TABLES_READ]),
+            ("packing small files", [*py, "equity.lake_pack", "--lake", str(lake), *sources]),
             ("reading the owner lookup", [*cross, "pull", "--run", state, "--out", str(lookup)]),
             ("reading the stored decisions", join),
             ("match", [*py, "equity.matching.resolve", "--state", state, "--lake", str(lake),

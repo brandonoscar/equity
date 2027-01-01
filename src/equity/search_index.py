@@ -58,11 +58,24 @@ from typing import Any
 import duckdb
 import yaml
 
-from equity import bankruptcy_facts, chain_of_title, docket_events, legal_lots, parcel_context
-from equity.matching import payoff_links
+from equity import (
+    bankruptcy_facts,
+    chain_of_title,
+    docket_events,
+    legal_lots,
+    parcel_context,
+    restricted_docs,
+)
+from equity.matching import other_interest, payoff_links
 from equity.matching.resolve import DEBT_KINDS, STOP
 from equity.matching.review import WORDS
-from equity.mortgage_search import EQUITY_LABEL, POSSIBLE_VIEWS, address_macros, county_sql
+from equity.mortgage_search import (
+    EQUITY_LABEL,
+    POSSIBLE_VIEWS,
+    address_macros,
+    county_sql,
+    unjoined_sql,
+)
 
 DEFAULT_DB = Path("data/search_index.duckdb")
 STORAGE_VERSION = "v1.5.0"
@@ -118,6 +131,16 @@ CREATE TABLE IF NOT EXISTS instrument_refs (
 CREATE TABLE IF NOT EXISTS payoff_links (
     source_id VARCHAR, mortgage_uid VARCHAR, status VARCHAR, release_uid VARCHAR,
     basis VARCHAR, candidates INTEGER, releases INTEGER, first_on DATE, last_on DATE);
+-- Mortgages on lots their borrower does not own: a gas company's or pipeline's blanket loan on its
+-- leases (equity.matching.other_interest, written by compact).
+CREATE TABLE IF NOT EXISTS other_interest_lots (
+    source_id VARCHAR, instrument_uid VARCHAR, parcel_uid VARCHAR, lots INTEGER,
+    lots_with_holder INTEGER, lots_borrower_named INTEGER, other_holders INTEGER,
+    holder_known BOOLEAN);
+-- Recorder sources whose mortgages name parcels their county's roll numbers another way, so a
+-- property with no mortgage here may have one (equity.mortgage_search, written by compact).
+CREATE TABLE IF NOT EXISTS unjoined_recorders (
+    source_id VARCHAR, fips VARCHAR, lots BIGINT, on_roll BIGINT);
 CREATE TABLE IF NOT EXISTS instrument_parties (
     source_id VARCHAR, instrument_uid VARCHAR, party_id VARCHAR, role VARCHAR);
 CREATE TABLE IF NOT EXISTS cases (
@@ -262,6 +285,12 @@ CREATE TABLE IF NOT EXISTS forced_sales (source_id VARCHAR, sale_uid VARCHAR,
 -- from config/recorders/ by compact and pull: the chain's deed_subtype.
 CREATE TABLE IF NOT EXISTS deed_subtypes (source_id VARCHAR, doc_type_raw VARCHAR,
     deed_subtype VARCHAR, label VARCHAR, config VARCHAR);
+-- The types a county's recorder index prints for child-support and hospital / medical liens
+-- (equity.restricted_docs) and those documents, refilled by compact and pull: nobody is found
+-- through them. restricted_parties: the ids taken out with them, for the matcher's totals.
+CREATE TABLE IF NOT EXISTS restricted_types (source_id VARCHAR, doc_type_raw VARCHAR);
+CREATE TABLE IF NOT EXISTS restricted_documents (source_id VARCHAR, instrument_uid VARCHAR);
+CREATE TABLE IF NOT EXISTS restricted_parties (source_id VARCHAR, party_id VARCHAR);
 -- Parcel context (equity.parcel_context): each parcel's current point (parcel_geometry: lon,
 -- lat in WGS84 and how the point was found), the number each listing of a listed source prints
 -- (registration, licence or permit number; config/parcel_context.yaml), and, stored by
@@ -535,14 +564,17 @@ LEFT JOIN mm USING (name_key, state);
 -- and has no mortgage on record, never without equity_label (an estimate, and why).
 CREATE OR REPLACE VIEW v_parcel_equity AS
 SELECT *, CASE WHEN mortgage_search = 'partly_searched' AND mortgage_check = 'searched'
-               AND mortgages = 0 THEN value END AS equity_checked_est,
+               AND mortgages = 0 AND other_interest_owner_known IS NOT false
+               THEN value END AS equity_checked_est,
        CASE WHEN equity_checked_est IS NOT NULL THEN '@EQUITY_LABEL@' END AS equity_label
 FROM (
 WITH covered AS (
     FROM v_mortgage_search
 ), mort AS (
-    SELECT x.parcel_uid, i.source_id, i.instrument_uid, i.amount, i.recorded_on
+    SELECT DISTINCT x.parcel_uid, i.source_id, i.instrument_uid, i.amount, i.recorded_on
     FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
+    ANTI JOIN other_interest_lots o ON o.parcel_uid = x.parcel_uid
+      AND o.source_id = x.source_id AND o.instrument_uid = x.instrument_uid
     WHERE i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST')
 ), released AS (
     SELECT DISTINCT source_id, to_uid FROM instrument_refs
@@ -563,10 +595,15 @@ WITH covered AS (
            min(o.recorded_on) AS oldest_open_on,
            count(*) FILTER (WHERE o.instrument_uid IS NOT NULL AND p.mortgage_uid IS NOT NULL)
              AS maybe_paid
-    FROM mort m LEFT JOIN open o USING (source_id, instrument_uid)
+    FROM mort m LEFT JOIN open o USING (parcel_uid, source_id, instrument_uid)
     LEFT JOIN payoff_links p
       ON p.source_id = m.source_id AND p.mortgage_uid = m.instrument_uid
     GROUP BY m.parcel_uid
+), other AS (
+    SELECT parcel_uid, count(*) AS loans, bool_and(holder_known) AS holder_known
+    FROM other_interest_lots o ANTI JOIN released r
+      ON r.source_id = o.source_id AND r.to_uid = o.instrument_uid
+    GROUP BY parcel_uid
 ), dtax AS (
     SELECT parcel_uid, count(DISTINCT (source_id, certificate_no)) AS listings
     FROM tax_delinquencies GROUP BY parcel_uid
@@ -580,23 +617,29 @@ SELECT v.parcel_uid, v.value, v.tax_year, coalesce(s.mortgages, 0) AS mortgages,
        coalesce(s.open_mortgages, 0) AS open_mortgages, coalesce(s.open_principal, 0)
          AS open_principal, s.oldest_open_on,
        CASE WHEN coalesce(s.open_without_amount, 0) = 0 AND c.status = 'searched'
+                 AND coalesce(h.holder_known, true)
             THEN v.value - coalesce(s.open_principal, 0) END AS equity_est,
        coalesce(s.open_without_amount, 0) > 0 AS principal_unknown,
        coalesce(t.listings, 0) AS tax_delinquency_listings,
        c.status AS mortgage_search,
        CASE WHEN coalesce(s.open_without_amount, 0) = 0 AND c.status = 'partly_searched'
+                 AND coalesce(h.holder_known, true)
             THEN v.value - coalesce(s.open_principal, 0) END AS equity_partial_est,
        CASE WHEN q.parcel_uid IS NOT NULL THEN 'possible_mortgage'
-            WHEN w.placeable AND k.parcel_uid IS NOT NULL THEN 'searched'
+            WHEN w.placeable AND k.parcel_uid IS NOT NULL
+                 AND c.fips NOT IN (SELECT fips FROM unjoined_recorders) THEN 'searched'
             ELSE 'unknown' END AS mortgage_check,
        coalesce(q.by_address, 0) AS possible_by_address,
        coalesce(q.by_owner, 0) AS possible_by_owner,
        coalesce(q.by_lot, 0) AS possible_by_lot, w.anywhere AS mortgages_anywhere,
-       coalesce(s.maybe_paid, 0) AS open_mortgages_maybe_paid
+       coalesce(s.maybe_paid, 0) AS open_mortgages_maybe_paid,
+       coalesce(h.loans, 0) AS other_interest_loans,
+       h.holder_known AS other_interest_owner_known
 FROM val v JOIN covered c ON c.fips = left(v.parcel_uid, 5)
 JOIN v_mortgage_places w USING (fips)
 LEFT JOIN poss q USING (parcel_uid) LEFT JOIN known k USING (parcel_uid)
-LEFT JOIN mstat s USING (parcel_uid) LEFT JOIN dtax t USING (parcel_uid));
+LEFT JOIN mstat s USING (parcel_uid) LEFT JOIN dtax t USING (parcel_uid)
+LEFT JOIN other h USING (parcel_uid));
 -- Facts per parcel that anyone applying the written definition to the index gets
 -- (docs/definitions.md, "Parcel facts"). No row decides anything: a screen ("absentee owners
 -- who bought before 2010") is a saved search over these columns.
@@ -651,7 +694,9 @@ LEFT JOIN deeds d USING (parcel_uid);
 # "Value history"). Filter on parcel_uid.
 VIEWS = (
     "CREATE OR REPLACE VIEW v_mortgage_search AS "
-    + county_sql("instruments", "instrument_parcels", "source_id, instrument_uid")
+    + county_sql(
+        "instruments", "instrument_parcels", "source_id, instrument_uid", "unjoined_recorders"
+    )
     + ";\n"
     + POSSIBLE_VIEWS
     + VIEWS.replace("@EQUITY_LABEL@", EQUITY_LABEL)
@@ -1608,8 +1653,9 @@ def require_files(source: Any, source_id: str) -> None:
         raise MissingFilesError(f"no files for {', '.join(lost)}")
 
 
-# Tables with a source_id that come from config, not from the lake.
-CONFIG_TABLES = ("restricted_sources", "deed_subtypes")
+# Tables with a source_id that come from config, or are read off the index itself.
+CONFIG_TABLES = ("restricted_sources", "restricted_types", "restricted_documents",
+                 "restricted_parties", "deed_subtypes")  # fmt: skip
 
 
 def source_tables(con: duckdb.DuckDBPyConnection) -> list[str]:
@@ -1738,6 +1784,12 @@ def index_source(con: duckdb.DuckDBPyConnection, source: Any, source_id: str) ->
         counts[table] = int(con.execute(
             f"SELECT count(*) FROM {table} WHERE source_id = ?", [source_id]  # noqa: S608
         ).fetchone()[0])  # type: ignore[index]  # fmt: skip
+    con.execute("DELETE FROM restricted_parties WHERE source_id = ?", [source_id])
+    if _sync_restricted_docs(con, source_id):
+        # who is named on a child-support or medical lien is not searched
+        for table, gone in restricted_docs.withhold(con, source_id).items():
+            if table in counts:
+                counts[table] -= gone
     files = source.files(source_id, "parcel_assessment")
     if files:
         have = _columns(con, files)
@@ -2233,12 +2285,16 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
                       AND r.ref_type IN ('releases', 'satisfies_judgment'))
       AND coalesce(i.doc_type_raw, '') NOT LIKE '%(satisfied)'  -- marked paid
 ), senior AS (  -- open encumbrances ahead of it: recorded earlier, or a tax lien
-    SELECT ld.lead_id, ld.parcel_uid, ld.instrument_uid, sum(m.amount) AS known,
-           count(*) FILTER (WHERE m.amount IS NULL) AS unknown
+    SELECT ld.lead_id, ld.parcel_uid, ld.instrument_uid,
+           sum(CASE WHEN oi.instrument_uid IS NULL THEN m.amount END) AS known,
+           count(*) FILTER (WHERE m.amount IS NULL OR oi.instrument_uid IS NOT NULL) AS unknown
     FROM lien_docs ld
     JOIN instrument_parcels mx ON mx.parcel_uid = ld.parcel_uid
     JOIN instruments m ON m.source_id = mx.source_id AND m.instrument_uid = mx.instrument_uid
+    LEFT JOIN other_interest_lots oi ON oi.parcel_uid = mx.parcel_uid
+         AND oi.source_id = m.source_id AND oi.instrument_uid = m.instrument_uid
     WHERE m.instrument_uid <> ld.instrument_uid
+      AND oi.holder_known IS NOT true  -- a loan on someone else's lot (other_interest)
       AND ((m.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST', __DEBT__)
             AND m.recorded_on <= ld.recorded_on)  -- same day: order unknown, count it senior
            OR m.doc_type = 'TAX_LIEN_STATE')  -- property and state tax liens: senior by statute
@@ -2256,7 +2312,8 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
            -- only where the county's mortgages are in the index: elsewhere unknown, not gross;
            -- delinquent property tax is ahead at an unknown amount: unknown too
            max(CASE WHEN coalesce(s.unknown, 0) = 0 AND dt.parcel_uid IS NULL
-                     AND left(ld.parcel_uid, 5) IN (SELECT fips FROM recorder_counties)
+                     AND left(ld.parcel_uid, 5) IN (SELECT fips FROM recorder_counties
+                           ANTI JOIN unjoined_recorders USING (fips))
                     THEN pv.value - coalesce(s.known, 0) END) AS equity_behind_lien
     FROM lien_docs ld
     LEFT JOIN senior s USING (lead_id, parcel_uid, instrument_uid)
@@ -2534,11 +2591,15 @@ dp AS (
 ), senior_rows AS (  -- open encumbrances ahead of it on that parcel (same rules as leads)
     SELECT p.lead_id, p.instrument_uid, m.source_id || ':' || m.instrument_uid AS ref,
            __SENIOR_KIND__ AS kind, m.doc_type, m.recorded_on,
-           CAST(NULL AS DATE) AS observed_on, CAST(NULL AS VARCHAR) AS status_raw, m.amount
+           CAST(NULL AS DATE) AS observed_on, CAST(NULL AS VARCHAR) AS status_raw,
+           CASE WHEN oi.instrument_uid IS NULL THEN m.amount END AS amount
     FROM on_parcel p JOIN jd USING (lead_id, instrument_uid)
     JOIN instrument_parcels mx ON mx.parcel_uid = p.parcel_uid
     JOIN instruments m ON m.source_id = mx.source_id AND m.instrument_uid = mx.instrument_uid
+    LEFT JOIN other_interest_lots oi ON oi.parcel_uid = mx.parcel_uid
+         AND oi.source_id = m.source_id AND oi.instrument_uid = m.instrument_uid
     WHERE m.instrument_uid <> p.instrument_uid
+      AND oi.holder_known IS NOT true  -- a loan on someone else's lot (other_interest)
       AND ((m.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST', __DEBT__)
             AND m.recorded_on <= jd.recorded_on)
            OR m.doc_type = 'TAX_LIEN_STATE')
@@ -2609,7 +2670,8 @@ SELECT jd.source_id || ':' || jd.instrument_uid AS judgment_ref, l.state, l.lead
        left(p.parcel_uid, 5) IN (SELECT fips FROM recorder_counties) AS mortgages_recorded,
        -- equity behind it only where the county's mortgages are in the index
        CASE WHEN p.parcel_uid IS NOT NULL AND coalesce(s.unknown, 0) = 0
-                 AND left(p.parcel_uid, 5) IN (SELECT fips FROM recorder_counties)
+                 AND left(p.parcel_uid, 5) IN (SELECT fips FROM recorder_counties
+                           ANTI JOIN unjoined_recorders USING (fips))
             THEN pv.value - coalesce(s.known, 0) END AS equity_behind_lien,
        sol.years AS enforceable_years,
        round(sol.years - date_diff('day', jd.recorded_on, current_date) / 365.25, 2)
@@ -2618,7 +2680,8 @@ SELECT jd.source_id || ':' || jd.instrument_uid AS judgment_ref, l.state, l.lead
        -- skips NULLs, so an unrecorded amount would read as the whole equity)
        CASE WHEN p.parcel_uid IS NOT NULL AND coalesce(s.unknown, 0) = 0
                  AND pv.value IS NOT NULL AND jd.amount IS NOT NULL
-                 AND left(p.parcel_uid, 5) IN (SELECT fips FROM recorder_counties)
+                 AND left(p.parcel_uid, 5) IN (SELECT fips FROM recorder_counties
+                           ANTI JOIN unjoined_recorders USING (fips))
             THEN greatest(least(jd.amount, pv.value - coalesce(s.known, 0)), 0) END
          AS recoverable,
        l.owned_parcels, l.parcel_value AS lead_parcel_value, l.net_equity_known,
@@ -2925,6 +2988,29 @@ def _store_court_judgments(con: duckdb.DuckDBPyConnection) -> int:
     return store_court_judgments(con)
 
 
+def store_unjoined(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None) -> int:
+    """unjoined_recorders (equity.mortgage_search.unjoined_sql). The roll is every
+    parcel the county's sources list, but for a recorder's own list with no values."""
+    con.execute("BEGIN TRANSACTION")
+    try:
+        con.execute("DELETE FROM unjoined_recorders")
+        rows_sql = unjoined_sql(
+            "instruments", "instrument_parcels", "source_id, instrument_uid",
+            "(SELECT parcel_uid FROM parcels WHERE source_id NOT IN (SELECT source_id FROM "
+            "instruments WHERE doc_type IN ('MORTGAGE', 'DEED_OF_TRUST')) "
+            "OR source_id IN (SELECT source_id FROM parcel_values))", "parcel_links")  # fmt: skip
+        con.execute(f"INSERT INTO unjoined_recorders {rows_sql}")
+        con.execute("COMMIT")
+    except Exception:
+        con.execute("ROLLBACK")
+        raise
+    rows = con.execute("SELECT source_id, fips, on_roll, lots FROM unjoined_recorders "
+                       "ORDER BY ALL").fetchall()  # fmt: skip
+    for sid, fips, on_roll, lots in rows:
+        log(f"unjoined_recorders: {sid} in {fips}: {on_roll:,} of {lots:,} lots are on the roll")
+    return len(rows)
+
+
 def store_recorder_coverage(con: duckdb.DuckDBPyConnection) -> int:
     """recorder_counties: the county FIPS codes (first 5 of parcel_uid) where the index holds
     recorded mortgages, deeds of trust or releases. Elsewhere senior debt on a parcel is
@@ -2990,6 +3076,50 @@ def store_leads(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
     con.execute("CHECKPOINT")
 
 
+def _sync_restricted_docs(
+    con: duckdb.DuckDBPyConnection, source_id: str | None = None, log: Any = lambda _m: None
+) -> int:
+    """restricted_docs.sync, and for a source with a type no longer hidden: the next build
+    reads it again (its names are only in the lake; not while source_id, it, is being read)
+    and loads its state's matcher rows again. Returns the documents hidden."""
+    before = restricted_docs.types(con)
+    found = restricted_docs.sync(con, source_id)
+    for sid in sorted({s for s, _t in before - restricted_docs.types(con)}):
+        con.execute("DELETE FROM matcher_runs WHERE split_part(state, '-', 1) = ?",
+                    [_state_of(sid)])  # fmt: skip
+        if con.execute("UPDATE sources SET version = '' WHERE source_id = ?", [sid]
+                       ).fetchall() != [(0,)] and not source_id:  # fmt: skip
+            log(f"{sid}: a type is no longer hidden; the next build reads its names again")
+    return found
+
+
+def _withhold_restricted_docs(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None) -> bool:
+    """equity.restricted_docs over the whole index, before the leads and other tables made from
+    it are stored: for sources read before the rule or their recorder config changed, and for
+    the matcher's rows. All of it or none (a crash part way would leave names no later run
+    looks for), with what an interrupted pull stored from them. Whether any search table's
+    rows went; locators go first."""
+    con.execute("BEGIN TRANSACTION")
+    try:
+        found = _sync_restricted_docs(con, log=log)
+        named = found > 0 and restricted_docs.named(con)
+        if named:
+            drop_locators(con)
+            restricted_docs.withhold(con)
+            for view in STORED_VIEWS:  # the chunks store_view(resume=True) would keep
+                con.execute(f"DROP TABLE IF EXISTS _{view}_new")
+                con.execute(f"DROP TABLE IF EXISTS _{view}_done")
+            if "_pull_state" in _tables(con):
+                con.execute("DELETE FROM _pull_state WHERE starts_with(step, 'step ')")
+        if found:
+            restricted_docs.withhold_matches(con)
+        con.execute("COMMIT")
+    except BaseException:
+        con.execute("ROLLBACK")
+        raise
+    return named
+
+
 def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -> None:
     """Rewrite the search tables sorted by their lookup keys, so DuckDB's per-block min/max
     skips almost everything on an exact name or word lookup. `only` re-sorts just those
@@ -3013,16 +3143,19 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
                 continue
             if table == "leads":
                 store_recorder_coverage(con)
+                store_unjoined(con, log=print)
                 store_leads(con, log=print)
                 continue
             if table == "judgments_ranked":
                 store_recorder_coverage(con)
+                store_unjoined(con, log=print)
                 store_judgments(con, log=print)
                 continue
             if table == "court_judgments":
                 from equity.court_judgments import store_court_judgments
 
                 store_recorder_coverage(con)
+                store_unjoined(con, log=print)
                 store_court_judgments(con, log=print)
                 continue
             if table == "doc_parties":
@@ -3040,6 +3173,12 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
             if table == "mortgage_lots":
                 legal_lots.store(con, log=print)
                 continue
+            if table == "other_interest_lots":
+                other_interest.build(con, log=print)
+                continue
+            if table == "unjoined_recorders":
+                store_unjoined(con, log=print)
+                continue
             if table == "docket_events":
                 docket_events.store(con, log=print)
                 continue
@@ -3047,6 +3186,8 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
                 parcel_context.store(con, log=print)
                 continue
             if table in STORED_VIEWS:
+                if table == "parcel_equity":
+                    store_unjoined(con, log=print)
                 store_view(con, table, log=print)
                 continue
             sort_table(con, table, keys[table], _sort_work(con))
@@ -3055,6 +3196,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
         return
     drop_locators(con)
     payoff_links.apply_to_index(con)  # an index built before the rule
+    _withhold_restricted_docs(con, log=print)
     for table, key in SORT_KEYS:
         sort_table(con, table, key, _sort_work(con))
     # word_sounds keeps its primary key (INSERT OR IGNORE relies on it).
@@ -3067,6 +3209,8 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     # The leads view, stored: computing it takes seconds, too slow for an MCP client.
     store_view(con, "debtor_owner_candidates")
     legal_lots.store(con)  # parcel_equity reads it
+    other_interest.build(con)  # and this
+    store_unjoined(con)  # and this
     store_view(con, "parcel_equity")
     store_view(con, "parcel_facts")
     bankruptcy_facts.store(con)
@@ -3087,7 +3231,8 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
 SHARE_PREFIX = "_search_index"
 PART_BYTES = 40_000_000  # object storage takes 50 MB per object; stay well under it
 TABLES = ("sources", *PER_SOURCE, "payoff_links", "addresses", "word_sounds", "word_edits",
-          "matcher_runs", "supplement_runs", *SUPPLEMENTS,
+          "matcher_runs", "restricted_types", "restricted_parties", "supplement_runs",
+          *SUPPLEMENTS,
           *(f"m_{t}" for t in MATCHER))  # fmt: skip
 
 
@@ -3132,6 +3277,8 @@ def losses(con: duckdb.DuckDBPyConnection, last: dict[str, Any]) -> list[str]:
     have = _tables(con)
     for t, n in sorted((last.get("rows") or {}).items()):
         got = _count(con, t) if t in have else 0
+        if t in CONFIG_TABLES:  # fewer is a type no longer hidden
+            continue
         if got < n * (1 - MAX_LOST_ROWS):
             out.append(f"table {t} had {n:,} rows and has {got:,}")
     return out
@@ -3382,8 +3529,13 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
         con.execute("INSERT OR REPLACE INTO dropped_sources VALUES (?, ?, ?)",
                     [sid, when, (manifest.get("dropped_states") or {}).get(sid)])  # fmt: skip
     chain_of_title.sync_subtypes(con)
+    if _withhold_restricted_docs(con, log):  # an export from before the rule
+        # steps an interrupted pull stored from the rows just taken out are stored again
+        done = {s for s in done if not s.startswith("step ")}
     steps: list[tuple[str, Any]] = [
         ("legal_lots", partial(legal_lots.store, con, log)),  # parcel_equity reads it
+        ("other_interest", partial(other_interest.build, con, log)),  # and this
+        ("unjoined_recorders", partial(store_unjoined, con, log)),  # and this
         *((t, partial(store_view, con, t, log, resume=True)) for t in STORED_VIEWS),
         ("bankruptcy_facts", partial(bankruptcy_facts.store, con, log)),
         ("docket_events", partial(docket_events.store, con, log)),

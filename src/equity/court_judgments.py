@@ -451,14 +451,18 @@ WITH cred AS (
     SELECT r.source_id, r.case_uid, r.party_id, r.parcel_uid,
            m.source_id || ':' || m.instrument_uid AS ref, __SENIOR_KIND__ AS kind,
            m.doc_type, m.recorded_on,
-           CAST(NULL AS DATE) AS observed_on, CAST(NULL AS VARCHAR) AS status_raw, m.amount
+           CAST(NULL AS DATE) AS observed_on, CAST(NULL AS VARCHAR) AS status_raw,
+           CASE WHEN oi.instrument_uid IS NULL THEN m.amount END AS amount
     FROM (SELECT DISTINCT source_id, case_uid, party_id, parcel_uid FROM rows
           WHERE parcel_uid IS NOT NULL) r
     JOIN _cj_debt cj USING (source_id, case_uid, party_id)
     JOIN instrument_parcels x ON x.parcel_uid = r.parcel_uid
     JOIN instruments m ON m.source_id = x.source_id AND m.instrument_uid = x.instrument_uid
+    LEFT JOIN other_interest_lots oi ON oi.parcel_uid = x.parcel_uid
+         AND oi.source_id = m.source_id AND oi.instrument_uid = m.instrument_uid
     WHERE ((m.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST', __DEBT__)
             AND m.recorded_on <= cj.entered_on) OR m.doc_type = 'TAX_LIEN_STATE')
+      AND oi.holder_known IS NOT true  -- a loan on someone else's lot (other_interest)
       AND m.source_id NOT IN (SELECT source_id FROM restricted_sources)
       AND NOT EXISTS (SELECT 1 FROM instrument_refs f WHERE f.source_id = m.source_id
                       AND f.to_uid = m.instrument_uid
@@ -514,14 +518,16 @@ SELECT r.source_id || ':' || r.case_uid AS judgment_ref,
        coalesce(s.unknown, 0) AS senior_unknown,
        left(r.parcel_uid, 5) IN (SELECT fips FROM recorder_counties) AS mortgages_recorded,
        CASE WHEN r.parcel_uid IS NOT NULL AND coalesce(s.unknown, 0) = 0
-                 AND left(r.parcel_uid, 5) IN (SELECT fips FROM recorder_counties)
+                 AND left(r.parcel_uid, 5) IN (SELECT fips FROM recorder_counties
+                           ANTI JOIN unjoined_recorders USING (fips))
             THEN pv.value - coalesce(s.known, 0) END AS equity_behind_lien,
        sol.years AS enforceable_years,
        round(sol.years - date_diff('day', cj.entered_on, current_date) / 365.25, 2)
          AS years_left,
        CASE WHEN r.parcel_uid IS NOT NULL AND coalesce(s.unknown, 0) = 0
                  AND pv.value IS NOT NULL AND cj.amount IS NOT NULL
-                 AND left(r.parcel_uid, 5) IN (SELECT fips FROM recorder_counties)
+                 AND left(r.parcel_uid, 5) IN (SELECT fips FROM recorder_counties
+                           ANTI JOIN unjoined_recorders USING (fips))
             THEN greatest(least(CAST(cj.amount AS DOUBLE), pv.value - coalesce(s.known, 0)), 0)
        END AS recoverable,
        r.owned_parcels, CAST(NULL AS DOUBLE) AS lead_parcel_value,

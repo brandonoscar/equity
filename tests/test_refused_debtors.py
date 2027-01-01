@@ -68,6 +68,56 @@ READ = "ky.jefferson.delinquent_tax_bills"  # the same PDF, its district digits 
         ("CITY AND COUNTY OF TESTVILLE", True),
         ("U.S.A.", True),
         ("IRS", True),
+        # A county by its own name, and the bodies that hold seized land (2026-12-31).
+        ("BELL COUNTY", True),
+        ("SAN PATRICIO COUNTY TRUSTEE", True),
+        ("WILLIAMSON COUNTY TEXAS", True),
+        ("WALKER COUNTY IN TRUST ET AL", True),
+        ("WALKER COUNTY ETAL IN TRUST", True),
+        ("TESTOWNER COUNTY", False),
+        ("BELL COUNTY FARM BUREAU", False),
+        ("BELL COUNTY WOMEN'S SHELTER", False),
+        ("BELL COUNTY INVESTMENTS LLC", False),
+        ("SAN PATRICIO COUNTY CO OP", False),
+        ("BELL COUNTY TESTVILLE HOMEOWNERS ASSOCIATION", False),
+        ("KENT COUNTY REALTY TRUST", False),
+        ("TESTVILLE ISD TRUSTEE", True),
+        ("TEMPLE ISD", True),
+        ("TESTVILLE INDEPENDENT SCHOOL DIST, TRUSTEE", True),
+        ("SCHOOL DISTRICT OF TESTVILLE", True),
+        ("TESTVILLE SCHOOL DISTRICT EMPLOYEES CLUB", False),
+        ("TEST SHORES MUD TRUSTEE", True),
+        ("MUD CITY HOLDINGS LTD", False),
+        ("TESTVILLE MUD PIES", False),
+        ("TEST COUNTY WATER CONTROL & IMPROVEMENT DISTRICT #2", True),
+        ("TAX APPRAISAL DISTRICT OF TEST COUNTY TRUSTEE", True),
+        ("TESTVILLE METROPOLITAN HOUSING AUTHORITY", True),
+        ("TESTVILLE HOUSING AUTHORITY, LLC", False),
+        ("TESTVILLE HOUSING AUTHORITY,", False),
+        ("TESTOWNER ALPHA & TESTVILLE HOUSING AUTHORITY", False),
+        ("TESTOWNER, ALPHA; TESTVILLE HOUSING AUTHORITY", False),
+        ("KENT COUNTY LAND REUTILIZATION CORPORATION", True),
+        ("KENT COUNTY LAND REUTILIZATION CORP", True),
+        ("KENT COUNTY LAND", True),
+        ("KENT COUNTY LAND COMPANY", False),
+        ("TESTVILLE LAND BANK", True),
+        ("FEDERAL LAND BANK", False),
+        ("TESTVILLE LANDBANKING PARTNERS", False),
+        ("TEXAS DEPARTMENT OF TRANSPORTATION", True),
+        ("DEPT OF PUBLIC PROPERTY", True),
+        ("DEPARTMENT OF COFFEE", False),
+        ("STILLHOUSE VOLUNTEER FIRE DEPARTMENT", False),
+        ("TEXAS PARKS & WILDLIFE DEPT", True),
+        ("KENT COUNTY COMMRS BOARD OF", True),
+        ("KENT COUNTY BOARD OF COUNTY COMMISSIONERS", True),
+        ("BOARD OF EDUCATION", True),
+        ("BOARD OF TRUSTEES", False),
+        ("TESTVILLE TOWNSHIP", True),
+        ("VETERANS LAND BOARD", True),
+        ("TESTVILLE UNIVERSITY", False),
+        ("PARISH TESTOWNER ALPHA", False),
+        ("BOROUGH, TESTOWNER & BRAVO", False),
+        ("TESTOWNER ALPHA % MIAMI COUNTY TREASURER", False),
     ],
 )
 def test_a_public_body_is_told_from_a_private_name(name: str, public: bool) -> None:
@@ -113,6 +163,14 @@ def _run(tmp_path: Path, source: str, debts: dict[str, list[tuple[str, str, str]
     for t in ("matches", "claims", "refused_debtors"):
         con.execute(f"CREATE VIEW {t} AS FROM '{(tmp_path / 'out' / t).as_posix()}.parquet'")
     return con
+
+
+def test_a_debtor_the_source_calls_a_person_is_kept_whatever_the_name(tmp_path: Path) -> None:
+    con = _run(tmp_path, "zz.liens", {
+        "p": [("debtor", "BELL COUNTY", "person")], "o": [("debtor", "BELL COUNTY TRUSTEE", "org")],
+    }, {})  # fmt: skip
+    got = con.execute("SELECT instrument_uid, reason FROM refused_debtors").fetchall()
+    assert got == [("o", "government")]
 
 
 def test_the_creditor_named_as_debtor_is_refused_and_the_other_debtor_stays(

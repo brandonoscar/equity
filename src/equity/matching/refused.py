@@ -8,7 +8,10 @@ each in `refused_debtors` with the reason, so nothing goes missing silently:
 
   government    the printed name is a public body's (GOVERNMENT, OFFICE) and holds no word of a
                 private one (PRIVATE): CITY OF BRIDGES PIZZA LLC and a church stay debtors, the
-                City of Temple does not (PUBLIC_ANYWAY). A
+                City of Temple does not (PUBLIC_ANYWAY). So are a county by its own name
+                (BELL COUNTY, checked against the Census list), a public agency (BODY: a housing
+                authority, a land bank, a school or utility district, a state department) and
+                either as trustee: tax rolls name them as the owner of land already seized. A
                 party the source calls a person is never refused by this rule.
   own_creditor  the debtor has the same name words as a creditor of the same debt (a recorded
                 document's creditor, or the holder of the judgment, else its case's creditor; two
@@ -22,7 +25,13 @@ kept in refused_debtors with its reason.
 
 from __future__ import annotations
 
+import re
+from functools import cache
+
 import duckdb
+
+from equity.discovery import STATES
+from equity.geo import counties
 
 GOVERNMENT = (
     r"^(THE )?(CITY|COUNTY|STATE|TOWN|VILLAGE|TOWNSHIP|BOROUGH|COMMONWEALTH) OF |"
@@ -79,6 +88,63 @@ COMPANY = (
     r"\b(CO|COMPANY|INC|INCORPORATED|LLC|L\.L\.C|CORP|CORPORATION|LTD|LIMITED|LP|LLP|PLLC|PC|"
     r"ASSOCIATES|ENTERPRISES|BANK|TRUST)\b"
 )
+# Public agencies known by what they are, not by "CITY OF". Not here: universities and colleges
+# (many are private), FANNIE MAE and FREDDIE MAC (private lenders), and "CINCINNATI CITY OF"
+# (a cut-off name can end so).
+BODY = (
+    r"\bHOUSING AUTH(ORITY)?\b|\b(REDEVELOPMENT|TRANSIT|PORT) AUTHORITY\b|\bLAND REUTILIZATION\b|"
+    r"\bLAND ?BANK( AUTHORITY)?$|^VETERANS LAND BOARD\b|^TEXAS VETERANS LAND BOARD$|"
+    r"\bBOARD OF (EDUCATION|(COUNTY )?COMMISSIONERS|COUNTY COMMRS)\b|\bCOMMRS BOARD OF$|"
+    r"\b(INDEPENDENT|IND) SCHOOL DIST(RICT)?\b|\bSCHOOL DIST(RICT)?( OF\b.*)?$|"
+    r"[A-Z] ISD( TRUSTEES?)?$|[A-Z] MUD( (NO|#) ?[0-9]+)?( TRUSTEES?)?$|"
+    r"\bMUNICIPAL UTILITY DIST(RICT)?\b|\bWATER CONTROL$|\bAPPRAISAL DISTRICT\b|"
+    r"^[A-Z]+( [A-Z]+)? TOWNSHIP( BOARD OF.*)?$|^MUNICIPALITY OF |"
+    r"^TEXAS PARKS$|^OFFICE OF THE DISTRICT AT"
+)
+# A department of a state, or one named alone: "TEXAS DEPARTMENT OF TRANSPORTATION".
+DEPARTMENT = r"^(THE )?(({states}|PA COMM) )?(DEPARTMENT|DEPT) OF [A-Z]"
+# These hold a word of PRIVATE and are public anyway: a land bank is a corporation by law, and a
+# county or school district holds seized land "IN TRUST".
+BODY_ANYWAY = (
+    r"\bCOUNTY LAND REUTILIZATION CORP(ORATION)?$|^TEMPLE (ISD|INDEPENDENT SCHOOL DIST)|"
+    r"\b(COUNTY|ISD|DISTRICT)( ET ?AL)? IN TRUST( ET ?AL)?$"
+)
+# The rest of a county's name as an owner or debtor: "BELL COUNTY TRUSTEE", "KENT COUNTY LAND" (a
+# land bank's name cut off). Any other word makes it someone else's: BELL COUNTY FARM BUREAU.
+COUNTY_NAME = (
+    r"^(?:THE )?(.+?) COUNTY(?: LAND| BOARD OF| (?:{states}))?"
+    r"(?: ET ?AL)?(?: IN TRUST)?(?: TRUSTEES?)?(?: ET ?AL)?$"
+)
+# Someone named before the body: "TESTOWNER ALPHA & TEST HOUSING AUTHORITY".
+FIRST_NAMED = r"\s+(AND|OR|A/?K/?A)\s.*$|\s*[,;/&(].*$"
+
+
+@cache
+def _county_names() -> str:
+    """The names of the country's counties as a SQL list: 'BELL', 'SAN PATRICIO'."""
+    found = {re.sub(r" COUNTY$", "", c.name.upper()) for c in counties()
+             if c.name.endswith(" County")}  # fmt: skip
+    names = sorted(found | {n.replace("'", "").replace(".", "") for n in found})
+    return ", ".join("'" + n.replace("'", "''") + "'" for n in names)
+
+
+def _is_body(owner: str) -> str:
+    """SQL: whether the name in `owner` (upper case, trimmed) is a county or a public agency."""
+    head = f"trim(regexp_replace({owner}, '{FIRST_NAMED}', ''))"
+    states = "|".join(sorted(n.upper() for n in STATES))
+    department = DEPARTMENT.format(states=states)
+    county = COUNTY_NAME.format(states=states)
+    return (
+        # A name cut at its comma was a company's: "TESTVILLE HOUSING AUTHORITY," LLC.
+        f"(NOT ends_with({owner}, ',')"
+        f" AND (regexp_matches({head}, '{BODY}') OR regexp_matches({head}, '{department}')"
+        f" OR regexp_extract({head}, '{county}', 1) IN ({_county_names()}))"
+        f" AND NOT contains({owner}, 'FEDERAL LAND BANK')"
+        f" AND (NOT regexp_matches({owner}, '{PRIVATE}')"
+        f" OR regexp_matches({owner}, '{BODY_ANYWAY}')))"
+    )
+
+
 # A name after "c/o" is only where the mail goes.
 CARE_OF = r"(\s+C\s?/\s?[O0]\s|\s+%\s?).*$"
 
@@ -97,11 +163,12 @@ def is_public(name: str) -> str:
         f" AND NOT regexp_matches({before}, '{OFFICE}|{PUBLIC_WORD}|BUREAU|DIVISION'))"
     )
     return (
-        f"(regexp_matches({owner}, '{GOVERNMENT}') OR regexp_matches({owner}, '{OFFICE}')"
+        f"({_is_body(owner)} OR"
+        f" (regexp_matches({owner}, '{GOVERNMENT}') OR regexp_matches({owner}, '{OFFICE}')"
         f" AND NOT regexp_matches({owner}, '{JOINED}') AND NOT {someone_first}"
         f" AND NOT {owner_first})"
         f" AND (NOT regexp_matches({owner}, '{PRIVATE}')"
-        f" OR regexp_matches({owner}, '{PUBLIC_ANYWAY}'))"
+        f" OR regexp_matches({owner}, '{PUBLIC_ANYWAY}')))"
     )
 
 
