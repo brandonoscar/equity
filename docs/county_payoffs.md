@@ -2,7 +2,7 @@
 
 `equity.matching.county_payoffs` decides which mortgage a payoff (satisfaction) pays when the
 payoff prints no lot and cites nothing. It reads the whole county index, by exact rules. It runs
-only for the sources listed in `config/county_payoffs.yaml`: today, Hernando County FL.
+only for the sources listed in `config/county_payoffs.yaml`: today, Hernando, Indian River and Walton Counties, FL.
 
 It adds to [release_links](release_links.md), which needs both papers on one lot. Where that rule
 says anything about a loan, its answer stays.
@@ -57,8 +57,12 @@ rule. The rest were not, except that the full runs overlap them.
 | New York City 1995-01 to 1997-05 | no | 848 | 793 | 46 | 9 | **94.5** |
 | Okeechobee FL 2016 to 2026 | overlaps | 2,164 | 1,860 | 45 | 259 | 97.6 |
 | Putnam FL 2006 to 2026 | overlaps | 6,768 | 6,484 | 179 | 105 | 97.3 |
+| Gadsden FL 2016-12 to 2026-12 | no | 1,160 | 1,107 | 34 | 19 | 97.0 |
 
-- **Florida passes 97% on the windows not used to choose the rule (418 of 425, 98.4%). New York
+- Gadsden was added on 2027-01-01, with the book and page read from its legal text. Of its 34 wrong,
+  8 pay a loan older than the index, 14 cite another paper (an assignment, a modification, a deed)
+  and 12 cite a page that is not in the index. All are counted as wrong.
+- **Florida passes 97% on the windows not used to choose the rule (1,525 of 1,566, 97.4%). New York
   does not (94.5%)**, and the six older Putnam windows, pooled, are just under (96.2%).
   New York is not listed in the config: its payoffs carry lots, so release_links covers them.
 - New York's dense citations end in 1999; only 0.5% to 1% of recent payoffs there cite a loan.
@@ -88,9 +92,76 @@ borrowers (names masked):
 | Supported, and the payoff prints the loan's lot, or the lot was sold or borrowed against again within 120 days | 76 |
 | Consistent, but resting on borrower, lender and purchase alone | 24 |
 
+## Indian River
+
+Its index starts on 2016-12-11 and has no citation between papers. Over the whole index (read
+2027-01-01, 65,958 mortgages) the rule gives:
+
+| | Mortgages |
+|---|---:|
+| Paid | 9,908 |
+| Open, `one_of_n` | 5,582 |
+| Open, `maybe_older` | 17,447 |
+| Open, no payoff could be theirs | 33,021 |
+
+Of the 9,908, the loan's own lender paid 9,664 and a recorded new lender 244. Two settings are its
+own:
+
+- Only a paper coded `SATISFACTION` closes a loan. The clerk's other code, `RELEASE`, would close
+  about 2,700 more, but it also ends a lis pendens or an assignment of rents, and in Gadsden only 1%
+  of closings rest on one, so how often it is right is not known. It can still leave a loan open.
+- A payoff that prints a court case number ends that case or its judgment, and takes no part.
+
+What was checked:
+
+- **80 closings, drawn in a fixed hash order, were read against every other paper of the same
+  borrowers**, before those two settings: 70 supported, 9 consistent only, 0 contradicted, 1 can't
+  tell. That only bounds the error below about 4%. A search for contradictions in all of them found
+  7 wrong or likely wrong: 3 payoffs of a foreclosure case, 2 papers on different property, 2 loans
+  assigned to somebody else. The two settings remove the first kind; the rest stand.
+- With the lots hidden from the rule, 487 of its closings print a lot on both papers. 451 print the
+  same one. The other 36 were read one by one: 30 are the same lot spelled another way, 2 are
+  another property, and 4 can't be told. Few payoffs print a lot (about 7%), and those name MERS
+  less often than the rest, so they are not a fair sample. It shows the right property, not the
+  right loan on it.
+- For the loan, the 97% is inferred from Putnam, Okeechobee and Gadsden, as it is for Hernando.
+  Gadsden is alike in borrowers per loan, purchases and MERS. At Indian River's mix of evidence its
+  score is 96.9%.
+
+## Walton
+
+Its index starts on 2016-12-12 and has no citation between papers. Payoffs print no land. Over the
+whole index (read 2027-01-01, 63,811 mortgages):
+
+| | Mortgages |
+|---|---:|
+| Paid | 6,150 |
+| Open, `one_of_n` | 4,240 |
+| Open, `maybe_older` | 21,763 |
+| Open, no payoff could be theirs | 31,658 |
+
+Only `SATISFACTION` closes a loan. `RELEASE` is 41% of the payoffs and seems to follow the lender's
+own wording, so many paid loans stay open: it would close about 2,700 more. A payoff that names
+another county takes no part.
+
+What was checked:
+
+- **80 closings, drawn in a fixed hash order, were read against every other paper of the same
+  borrowers**: 68 supported, 11 consistent only, 0 contradicted, 1 can't tell. That only bounds the
+  error below about 4%.
+- A search for contradictions in all of them found 3 likely wrong: 2 where the same bank recorded a
+  second payoff that fits better (the loan is paid either way), and 1 payoff of a loan in another
+  county, which the setting above now leaves out. A payoff of a loan older than the index by the same
+  lender would leave no trace, so this search would miss it.
+- The 97% is inferred from Gadsden. At Walton's mix of evidence Gadsden's score is 96.9%. Walton has
+  more MERS loans (53% against 46%) and more purchase loans (59% against 49%).
+
+Brevard, Duval and Santa Rosa FL are not listed: their indexes keep one name on each side of a paper.
+With Gadsden cut down to the first name on each side the score is 742 of 770 (96.4%), under the bar.
+
 ## Not checked
 
 - The papers themselves. Both checks read the clerks' indexes.
-- Hernando's own share right: it prints no citations, so 97% there is inferred from Putnam and
-  Okeechobee.
+- The listed counties' own share right: they print no citations, so 97% there is inferred from
+  Putnam, Okeechobee and Gadsden.
 - Any county outside Florida and New York City.
