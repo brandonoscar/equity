@@ -16,8 +16,9 @@ cannot read it through the browser. What was asked is not logged, and pages are 
 
 ## The search file
 
-It reads any search file. One file holds one state, made on this machine from the stored source
-files, so no one needs the 34 GB index. West Virginia and Indiana are built and checked:
+It reads any search file. One file holds one state, or several (`--states AR LA AL`), made on this
+machine from the stored source files, so no one needs the 34 GB index. Seventeen places are built
+and checked; see below:
 
 ```bash
 uv run python -m equity.search_index --db data/wv.duckdb build --remote --states WV --workers 8
@@ -37,7 +38,7 @@ says that it does not know.
 | Page | Shows |
 |---|---|
 | Results | properties with their value and owner; names, one line per set of name words (JR and SR share a line, and it says so), with the properties, debt papers (how many are paid off, how many do not print the side), mortgages and papers under it. The county is applied before a list is cut, and a cut list says how many there are |
-| Property | value as printed (appraised or assessed, and the year), owners, papers and tax lists that print this parcel number, and apart from those, debts, mortgages and court judgments under an owner's name. Where a state and a county each have a roll, the address is one roll's and the value is the newest year's that prints one. A number only a paper or a tax list prints has a page too, which says it is not on the roll |
+| Property | value as printed (appraised or assessed, and the year), owners, papers and tax lists that print this parcel number, and apart from those, debts, mortgages and court judgments under an owner's name. Where a state and a county each have a roll, the address is one roll's and the value is the newest year's that prints one; where two lists disagree on that year, both values are shown. A number only a paper or a tax list prints has a page too, which says it is not on the roll |
 | Name | properties, court judgments and cases (the judgments the name owes, those that do not say who owes, those it won, those another party owes, and cases with none held), debts, mortgages, payoffs, deeds and other papers by the side the name is on; linked names; addresses |
 | What it covers | per county: properties, recorded papers and their dates, papers held with no name and no parcel number, tax lists, and the first and last day its sources were read |
 
@@ -60,6 +61,8 @@ says that it does not know.
 - **A judgment stored twice** is one judgment, with every amount printed for it.
 - **No court judgment found** says which counties' courts are held.
 - **No total, equity or score** is worked out. Amounts and values are as printed.
+- **A date after today** is printed and said to be still to come or a slip in the source. It never
+  counts as how far a county's records go.
 - Names on the private do-not-show list (`equity.suppression`) are withheld wherever they would show, joint records
   and care-of lines too, and
   restricted sources withhold their names. Where that list is not on the machine, the page says so.
@@ -68,6 +71,9 @@ says that it does not know.
   31 December 2026): kept in the file, left out of names, tallies and addresses, and listed on a
   property without their names. In West Virginia, 204 papers. They are told apart by the type the
   county prints (`recorder_platform.support_or_medical_lien`, and two types it misses).
+- **Court cases about support, medical or hospital bills, children (juvenile, custody) and
+  protective orders** are left out of names, tallies and addresses the same way: 226 in
+  Pennsylvania. A malpractice claim is not a medical bill and stays.
 
 It is for recovering debts the business holds or may buy: never for credit, insurance, employment
 or housing decisions (FCRA).
@@ -95,25 +101,71 @@ or housing decisions (FCRA).
 - 17,397 listed papers have neither a name nor a parcel number. Some sales carry a date in the
   future (to 2091), shown as the state prints it.
 
+**Pennsylvania** (6.3 GB, 1 January 2027)
+
+- 4,891,994 properties in 53 of the 67 counties; 3,386,336 have their street address.
+- Recorded papers are held for 7 counties: Philadelphia most of them, then Chester, Dauphin and
+  Butler, and lists from legal journals for Carbon, Susquehanna and Wayne. 1,433,311 print no
+  parcel number, and 41,970 have neither that nor a name.
+- Court judgments are held for 16 counties (York 186,557, Dauphin 84,879, Cumberland 70,647, and
+  others). Tax or code lists are held for all 67.
+- The recorder indexes of Beaver, Cambria, Lackawanna and Lancaster had not finished loading, so
+  they are not in the file.
+- Seven judgments carry impossible dates (to the year 5022), shown as printed and marked.
+
+**Alaska, Hawaii, Kansas, Maine, North Dakota, South Dakota, Vermont and Wyoming**, one file
+(1.9 GB, 1 January 2027)
+
+- 4,249,363 properties in 174 of 312 counties; 1,889,888 of them have no street address.
+- No county's recorded papers or court judgments are held. 157 counties have tax or code lists.
+
+**Alabama, Arkansas, D.C., Idaho, Louisiana and Missouri**, one file (4.2 GB, 1 January 2027)
+
+| | Counties with property | Properties | With a street address | Counties with recorded papers |
+|---|---|---|---|---|
+| Alabama | 29 of 67 | 2,181,657 | 1,308,544 | 1 |
+| Arkansas | 75 of 75 | 2,320,148 | 1,971,959 | 0 |
+| D.C. | 1 of 1 | 221,713 | 0 | 0 |
+| Idaho | 18 of 44 | 531,190 | 234,444 | 1 |
+| Louisiana | 20 of 64 | 1,420,514 | 1,133,937 | 1 |
+| Missouri | 69 of 115 | 2,708,733 | 2,133,334 | 0 |
+
+- No court judgments are held in any of the six.
+- D.C.'s roll as read here has the owner's tax-billing address and not the property's own, so a
+  D.C. property is found by owner or parcel number only.
+
 ## Checked
 
-4 processors, one question at a time, 100 of each. Middle, and 19 of 20 within:
+4 processors, one question at a time. Middle, and 19 of 20 within:
 
-| Question | West Virginia (1,503,369 properties) | Indiana (3,819,915 properties) |
-|---|---|---|
-| Name | 1.1 s, 1.7 s | 1.3 s, 2.3 s |
-| Address | 0.4 s, 0.7 s | 0.9 s, 2.0 s |
-| Parcel number | 0.3 s, 0.3 s | 1.1 s, 1.4 s |
-| Property page | 0.2 s, 0.8 s | 0.3 s, 0.7 s |
-| Name page | 0.5 s, 1.3 s | 0.6 s, 1.4 s |
+| Question | West Virginia | Indiana | Pennsylvania | Eight small states | AL AR DC ID LA MO |
+|---|---|---|---|---|---|
+| Properties | 1,503,369 | 3,819,915 | 4,891,994 | 4,249,363 | 9,383,955 |
+| Name | 1.1 s, 1.7 s | 1.3 s, 2.3 s | 1.6 s, 3.2 s | 1.0 s, 1.5 s | 1.3 s, 2.3 s |
+| Address | 0.4 s, 0.7 s | 0.9 s, 2.0 s | 1.6 s, 3.6 s | 0.8 s, 1.4 s | 1.4 s, 2.2 s |
+| Parcel number | 0.3 s, 0.3 s | 1.1 s, 1.4 s | 1.2 s, 1.5 s | 0.8 s, 0.9 s | 1.5 s, 1.8 s |
+| Property page | 0.2 s, 0.8 s | 0.3 s, 0.7 s | 1.1 s, 2.3 s | 0.4 s, 0.6 s | 0.5 s, 1.0 s |
+| Name page | 0.5 s, 1.3 s | 0.6 s, 1.4 s | 0.5 s, 1.5 s | 0.5 s, 1.0 s | 0.6 s, 1.3 s |
 
-Most of a name search is the index's own name scoring (`equity.search.rank`). A post office box in
-wide use takes 2 seconds in West Virginia and up to 7 in Indiana.
+Most of a name search is the index's own name scoring (`equity.search.rank`). Slower than that: a
+post office box in wide use (2 seconds in West Virginia, up to 10 in the six states), and the page
+of a name with hundreds of records (up to 7 in Pennsylvania). Starting on Pennsylvania takes half a
+minute.
 
-- **Against the stored source files**, read apart from the index: West Virginia, 300 name pages and
-  250 property pages; Indiana, 400 name pages, 200 of them of court debtors with 239 judgments,
-  and 150 property pages. No difference left in either.
+- **Against the stored source files**, read apart from the index. Every difference was traced, and
+  each fault in the page fixed:
+
+| | Name pages | Property pages | Judgments |
+|---|---|---|---|
+| West Virginia | 300 | 250 | none held |
+| Indiana | 400 | 150 | 239 |
+| Pennsylvania | 240 | 220 | 435 |
+| Eight small states | 200 | 200 | none held |
+| AL AR DC ID LA MO | 200 | 200 | none held |
+
+- **Values alone**: 3,000 more properties in each of the last three files, all the source's own.
 - **Against West Virginia's own roll, live**: 150 properties. Owner, value and year the same on all.
-- **Typed back in**: West Virginia, 138 names, 387 addresses and 60 parcel numbers; Indiana, 60
-  names, 120 addresses and 60 parcel numbers, all taken from the records. Each found its own
-  record but two: a street name with no house number, and a house number with a one-letter street.
+- **Typed back in**: names, addresses and parcel numbers taken from the records, 585 in West
+  Virginia, 240 in Indiana, 200 in Pennsylvania and 180 in each of the others. All found their own
+  record but three: a street name with no house number, a house number with a one-letter street, and
+  a four-digit parcel number, which is read as a name.
