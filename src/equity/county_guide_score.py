@@ -367,7 +367,9 @@ class Scorer:
         out += [(c.id, self.judge_cited(rule, c)) for c in self.guide.citations if c.tests_ties]
         for i, other in enumerate(self.guide.ties):
             learned_here = other.kind in LEARNED and self.guide.ties.index(rule) < i
-            if other.kind != "cited" and not learned_here and rule.facts.isdisjoint(other.facts):
+            same = not rule.facts.isdisjoint(other.facts) or (
+                rule.reads_lot and other.reads_lot)  # one printed lot, read twice  # fmt: skip
+            if other.kind != "cited" and not learned_here and not same:
                 out.append((other.id, self.judge_rule(other)))
         return out
 
