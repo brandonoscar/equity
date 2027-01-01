@@ -35,7 +35,9 @@ excluded_words: ["DIVORCE", "CUSTODY", "SUPPORT", "PROTECTION FROM ABUSE", "PFA"
 # ('S - Satisfied', 'SATISFACTION'), 2 partly satisfied, 1 vacated and 4 stricken, in 27,799
 # judgments. Those words stay unmapped (data_issue judgment_disposition_unmapped) until
 # equity.matching.lien_status stops reading a source's first ending as proof that it records every
-# later one: mapped today, they would call thousands of Butler judgments unpaid.
+# later one: mapped today, they would move a judgment linked to a parcel from "releases not
+# loaded" to "no release found", which Butler's record can't show. Plain 'SATISFIED' (not seen in
+# the 10 years) is mapped and would do the same.
 dispositions:
   "JUDGMENT": ignore
   "WRIT OF EXECUTION": ignore
