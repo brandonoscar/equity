@@ -184,7 +184,17 @@ def _plaintiff_claims(con: duckdb.DuckDBPyConnection, read: Read, court: str) ->
 # money judgments, judgment liens, and entries that do not say (NULL where no rule set covers).
 _RECORDED_KINDS = ("state_money_judgment", "federal_money_judgment", "judgment_lien", "unclear")
 _BOOK_PAGE = re.compile(r"^\s*(\d+)\s*/\s*(\d+)")
-_CITED = re.compile(r"(?<!\d)(\d+)\s*/\s*(\d+)(?!\d)")  # a book/page a release names
+_CITED = re.compile(r"(?<![\d/,.$])(\d+)\s*/\s*(\d+)(?![\d/])")
+_DATE = re.compile(r"\d+\s*/\s*\d+\s*/\s*\d+")
+_WORD_BEFORE = re.compile(r"([A-Za-z/&.]+)\s*$")
+# The words clerks print before a book/page a release names (G/L 1950/709, BK 12/34, JB 48/31,
+# JUD 44/12, DOT 512/3, TDB 300/4): a number after any other word (LOTS 12/13, UNDIVIDED 1/2)
+# is not read as one.
+_BOOK_WORDS = frozenset({
+    "G/L", "GL", "G/", "G//L", "BK", "BKS", "BOOK", "BOOKS", "JB", "JMT", "JUD", "JUDGMENT", "JL",
+    "DOT", "DOTS", "DT", "D/T", "TDB", "TB", "DB", "D/B", "CLB", "CL", "STL", "OR", "T/M", "T/L",
+    "ML", "FTL", "LIEN", "TRUST", "DEED", "RELEASE", "REL",
+})  # fmt: skip
 _PARTIAL = re.compile(r"\bPARTIAL\b", re.IGNORECASE)
 # A county's releases link to their liens when this share of them prints a book/page, of at
 # least LINKED_MIN releases: then a judgment no release points at is open on the record.
@@ -200,10 +210,26 @@ class Recorded:
     book_page: str
     kind: str
     release_seen: bool
-    # where the county's releases print the book/page they release: the first release pointing
-    # at this judgment that names one of its parties, or "unclear" when one points at it but
-    # names none of them; "" when none points at it, or the county links none
+    # where the county's releases print the book/page they release: the date of the first
+    # release pointing at this judgment that names one of its parties; "unclear" when one points
+    # at it but names none of them (or has no date); "cant_tell" when the judgment prints no
+    # book/page or date; "" when none points at it, or the county links none
     released: str = ""
+
+
+def _cited(desc: str) -> set[str]:
+    """The book/pages a release's description names: after a book word, at its start, or after
+    '&' following one. Dates (12/05/2019) and amounts ($1,234/5) are not."""
+    text = _DATE.sub(" ", desc)
+    out: set[str] = set()
+    for m in _CITED.finditer(text):
+        before = text[: m.start()]
+        word = _WORD_BEFORE.search(before)
+        book_word = word[1].upper().rstrip(".").split("-")[-1] if word else ""
+        if (not before.strip() or book_word in _BOOK_WORDS or (book_word == "&" and out)
+                or (before.rstrip().endswith("-") and out)):  # fmt: skip
+            out.add(f"{int(m[1])}/{int(m[2])}")
+    return out
 
 
 def _recorded_claims(
@@ -218,13 +244,18 @@ def _recorded_claims(
     its parties, and leaves it unclear if it names none."""
     jl = read(index, "judgment_lien_filing", ("instrument_uid", "filed_on", "judgment_class",
                                               "index_reference"))  # fmt: skip
-    ins = read(index, "instrument", ("instrument_uid", "doc_type", "recorded_on",
-                                     "principal_amount", "legal_desc_raw"))  # fmt: skip
+    cols = ("instrument_uid", "doc_type", "recorded_on", "principal_amount")
     ip = read(index, "instrument_party", ("instrument_uid", "party_id", "role"))
     party = read(index, "party", ("party_id", "raw_name", "party_kind"))
     con.execute(f"CREATE OR REPLACE TEMP TABLE _p AS SELECT DISTINCT * FROM {party}")  # noqa: S608
     con.execute(f"CREATE OR REPLACE TEMP TABLE _ip AS SELECT DISTINCT * FROM {ip}")  # noqa: S608
-    con.execute(f"CREATE OR REPLACE TEMP TABLE _i AS SELECT DISTINCT * FROM {ins}")  # noqa: S608
+    try:
+        ins = read(index, "instrument", (*cols, "legal_desc_raw"))
+        con.execute(f"CREATE OR REPLACE TEMP TABLE _i AS SELECT DISTINCT * FROM {ins}")  # noqa: S608
+    except duckdb.BinderException:  # no description stored (an older fetch): links unread
+        ins = read(index, "instrument", cols)
+        con.execute(f"CREATE OR REPLACE TEMP TABLE _i AS SELECT DISTINCT *, "  # noqa: S608
+                    f"NULL::VARCHAR AS legal_desc_raw FROM {ins}")  # fmt: skip
     kinds = ", ".join(f"'{k}'" for k in _RECORDED_KINDS)
     rows = con.execute(f"""
         WITH j AS (SELECT instrument_uid, min(filed_on) AS filed_on,
@@ -242,6 +273,8 @@ def _recorded_claims(
     releases: dict[str, list[tuple[date | None, set[str]]]] = defaultdict(list)
     # a full release's cited book/page -> (recorded on, its party names as compared, groups)
     cited: dict[str, list[tuple[date | None, set[str], set[str]]]] = defaultdict(list)
+    # a full release that cites no book/page: its party names as compared -> (on, groups)
+    uncited: dict[str, list[tuple[date | None, set[str]]]] = defaultdict(list)
     full = with_ref = 0
     for _uid, on, names, doc, desc in con.execute("""
         SELECT i.instrument_uid, min(i.recorded_on), list(DISTINCT p.raw_name),
@@ -255,8 +288,11 @@ def _recorded_claims(
         if doc != "RELEASE" or _PARTIAL.search(desc or ""):
             continue  # a partial release frees one property, not the debt
         full += 1
-        refs = {f"{int(b)}/{int(pg)}" for b, pg in _CITED.findall(desc or "")}
+        refs = _cited(desc or "")
         with_ref += bool(refs)
+        if not refs:
+            for n in names:
+                uncited[_flat(clean(n))].append((on, groups))
         for ref in refs:
             cited[ref].append((on, {_flat(clean(n)) for n in names}, groups))
     linked = full >= LINKED_MIN and with_ref >= LINKED_SHARE * full
@@ -272,12 +308,22 @@ def _recorded_claims(
         m = _BOOK_PAGE.match(ref or "")
         book_page = f"{int(m[1])}/{int(m[2])}" if m else ""
         link = ""
-        if linked and book_page and filed is not None:
+        if linked and (not book_page or filed is None):
+            link = "cant_tell"  # nothing can point at it, or no date to compare: not open
+        elif linked:
+            assert filed is not None
             parties = owing | {_flat(clean(c)) for c in creditors}
-            after = sorted((on, ns, gs) for on, ns, gs in cited.get(book_page, ())
+            pointing = cited.get(book_page, [])
+            after = sorted((on, ns, gs) for on, ns, gs in pointing
                            if on is not None and on >= filed)  # fmt: skip
             named_ = [on for on, ns, gs in after if ns & parties or gs & groups]
-            link = named_[0].isoformat() if named_ else ("unclear" if after else "")
+            undated = any(on is None for on, _, _ in pointing)
+            # a later release between a debtor and this creditor that cites nothing may be its
+            # release with the book/page left off: not open
+            bare = any(on is None or on >= filed
+                       for d in owing for on, gs in uncited.get(d, ()) if gs & groups)  # fmt: skip
+            link = (named_[0].isoformat() if named_
+                    else "unclear" if after or undated or bare else "")  # fmt: skip
         for raw in creditors:
             g = _group(raw)
             # A release counts only when both dates are printed and it is not before.
@@ -285,7 +331,7 @@ def _recorded_claims(
                 g in gs and on is not None and on >= filed
                 for n, _ in debtors for on, gs in releases.get(n, ()))  # fmt: skip
             out.append(_Row(uid, filed, amount or None, Decimal(0),
-                            link not in ("", "unclear"), link == "unclear",
+                            link not in ("", "unclear", "cant_tell"), link == "unclear",
                             "RECORDED JUDGMENT", raw, debtors, len(groups) > 1))  # fmt: skip
             was = seen.get((uid, g))
             seen[(uid, g)] = Recorded(f"{m[1]}/{m[2]}" if m else "", kind or "not printed",
@@ -469,6 +515,8 @@ class Found:
         if state == "open" and any(r.others for r in self.judgment.rows):
             return "with_others"
         if state == "open" and not self.prints_endings:
+            return "cant_tell"
+        if state == "open" and self.recorded and self.recorded.released == "cant_tell":
             return "cant_tell"
         return "open_on_record" if state == "open" else state
 

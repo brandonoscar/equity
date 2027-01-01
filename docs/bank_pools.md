@@ -93,8 +93,21 @@ with the instrument, its parties and the book/page. `pools` reads a source that 
     `unclear`): the same book/page may be another lien's in another book;
   - a partial release (doc type, or "PARTIAL" in its description) frees one property, not the
     debt: it is not an ending;
+  - a later full release between a debtor and the creditor that cites no book/page at all
+    (or one the reader cannot read, such as "G/L 10-100") also makes it `unclear`;
+  - a judgment that prints no book/page or no filed date, and a citing release with no date,
+    are never read as open (`cant_tell`, `unclear`);
   - with no release citing it, the judgment is `open_on_record`, as a court that prints
     satisfactions: a debt paid and never released still shows open.
+  - A number counts as a citation only after a book word (G/L, BK, BOOK, JB, JMT, JUD, DOT, TDB,
+    DB, DT, STL, OR...), at the start of the description, or after "&" following one. Dates
+    (12/05/2019) and amounts ($1,234/5) are dropped; "LOTS 12/13" or "UNDIVIDED 1/2" are not
+    citations.
+  - Kept choice: a release naming only the creditor ends the judgment whatever book word it
+    prints. On the linked counties' data judgment and trust book numbers do not overlap, so no
+    such collision was found.
+  - An instrument table stored without descriptions (a lake fetched before this rule) reads as
+    not linked: fetch `instrument` again to read the links.
 - A release recorded after the judgment between a debtor and a name of the same creditor is
   counted in `cant_tell_release_seen` (`release_same_parties` per judgment). Both dates must be
   printed. It may be the judgment's release, or a deed of trust's: it is never read as paid.
