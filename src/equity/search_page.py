@@ -84,12 +84,13 @@ def printed_date(on: date | None) -> str:
 
 def kind_of(q: str) -> str:
     """What a question looks like: a parcel number (one run of five digits or more, or digits with
-    dashes and spaces), an address (a house number and words, a PO box, a rural route), else a
-    name."""
+    dashes and spaces), an address (a house number and words, a PO box, a rural route, a grid
+    address as Utah prints them: 455 S 1200 E), else a name."""
     said = q.strip().upper()
     route = r"(?:R\.? ?R|R\.? ?T|H\.? ?C|RTE|ROUTE|RURAL ROUTE|BOX)\.? *#?\d"
     house = r"\d+[A-Z]?(?:[-/ ]\d+/?\d*)? +.*[A-Z]{2}"
-    if re.match(rf"{route}|P\.? ?O\.? *BOX\b", said):
+    grid = r"\d+[A-Z]? +[NSEW]\.? +\d+ *[NSEW]\b"
+    if re.match(rf"{route}|P\.? ?O\.? *BOX\b|{grid}", said):
         return "address"
     if sum(c.isdigit() for c in said) >= 5 and (
         " " not in said or not re.search(r"[A-Z]{2}", said)

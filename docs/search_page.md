@@ -17,7 +17,7 @@ cannot read it through the browser. What was asked is not logged, and pages are 
 ## The search file
 
 It reads any search file. One file holds one state, or several (`--states AR LA AL`), made on this
-machine from the stored source files, so no one needs the 34 GB index. Thirty-seven places are
+machine from the stored source files, so no one needs the 34 GB index. Thirty-nine places are
 built and checked; see below:
 
 ```bash
@@ -257,6 +257,25 @@ or housing decisions (FCRA).
 - Where a state's roll and a county's print different values for one year, as in Sevier County, the
   page shows both.
 
+**Nevada and Utah**, one file (2.5 GB, 1 January 2027)
+
+| | Counties with property | Properties | With a street address | Counties with recorded papers |
+|---|---|---|---|---|
+| Nevada | 14 of 17 | 760,851 | 726,353 | 6 (Churchill, Douglas, Elko, Esmeralda, Humboldt, Lyon) |
+| Utah | 29 of 29 | 1,577,428 | 1,521,064 | 4 (Box Elder, Kane, Sevier, Washington) |
+
+- 1,345,041 recorded papers, December 2016 to December 2026: 574,276 in Nevada and 770,765 in Utah.
+  Douglas County's 44,527 are tied to their property. The rest are found by name only.
+- 36,217 papers have neither a name nor a parcel number. Nearly all are Lyon County's declarations
+  of value (35,697).
+- Court judgments: 44,002 in Clark County, Nevada, from January 2017, and 30,483 in 26 Utah
+  counties, all from late June 2026 on. Salt Lake (15,366) and Utah County (6,818) are most of them.
+- The recorder indexes of Iron, Millard, Sanpete, Summit, Tooele and Utah counties had not finished
+  loading, so they are not in the file.
+- Most Utah addresses are a number and a direction, twice ("455 S 1200 E"). The page took them for
+  parcel numbers and 7 of 44 tried did not find the property. They are read as addresses now, and
+  92 of 92 tried are found.
+
 ## Addresses the stored rolls lack
 
 Some rolls were stored before their configs named the address field, as West Virginia's was. On
@@ -296,14 +315,14 @@ which is the owner's decision. Until then those properties are found by owner or
 | Property page | 0.2 s, 0.8 s | 0.3 s, 0.7 s | 1.1 s, 2.3 s | 0.4 s, 0.6 s | 0.5 s, 1.0 s | 0.5 s, 1.2 s | 0.3 s, 0.5 s | 0.2 s, 0.6 s | 0.2 s, 0.3 s |
 | Name page | 0.5 s, 1.3 s | 0.6 s, 1.4 s | 0.5 s, 1.5 s | 0.5 s, 1.0 s | 0.6 s, 1.3 s | 0.7 s, 1.7 s | 0.3 s, 0.4 s | 0.2 s, 0.7 s | 0.2 s, 0.3 s |
 
-| Question | AZ CT | Minnesota | MD MA | Illinois | TN GA |
-|---|---|---|---|---|---|
-| Properties | 4,768,276 | 3,036,501 | 6,294,383 | 4,953,772 | 6,216,183 |
-| Name | 1.8 s, 3.0 s | 0.9 s, 1.6 s | 1.3 s, 2.5 s | 1.7 s, 3.3 s | 1.6 s, 2.6 s |
-| Address | 1.5 s, 2.5 s | 0.6 s, 0.9 s | 1.5 s, 2.5 s | 1.2 s, 3.6 s | 2.0 s, 3.3 s |
-| Parcel number | 1.1 s, 1.4 s | 0.7 s, 0.7 s | 1.6 s, 1.9 s | 1.5 s, 2.2 s | 1.3 s, 1.8 s |
-| Property page | 0.7 s, 1.2 s | 0.3 s, 0.6 s | 1.1 s, 1.5 s | 1.5 s, 3.0 s | 0.5 s, 1.1 s |
-| Name page | 0.4 s, 0.9 s | 0.3 s, 0.6 s | 0.7 s, 1.4 s | 0.6 s, 1.7 s | 0.5 s, 1.1 s |
+| Question | AZ CT | Minnesota | MD MA | Illinois | TN GA | NV UT |
+|---|---|---|---|---|---|---|
+| Properties | 4,768,276 | 3,036,501 | 6,294,383 | 4,953,772 | 6,216,183 | 2,338,279 |
+| Name | 1.8 s, 3.0 s | 0.9 s, 1.6 s | 1.3 s, 2.5 s | 1.7 s, 3.3 s | 1.6 s, 2.6 s | 1.4 s, 2.1 s |
+| Address | 1.5 s, 2.5 s | 0.6 s, 0.9 s | 1.5 s, 2.5 s | 1.2 s, 3.6 s | 2.0 s, 3.3 s | 0.9 s, 1.5 s |
+| Parcel number | 1.1 s, 1.4 s | 0.7 s, 0.7 s | 1.6 s, 1.9 s | 1.5 s, 2.2 s | 1.3 s, 1.8 s | 0.6 s, 0.8 s |
+| Property page | 0.7 s, 1.2 s | 0.3 s, 0.6 s | 1.1 s, 1.5 s | 1.5 s, 3.0 s | 0.5 s, 1.1 s | 0.2 s, 1.0 s |
+| Name page | 0.4 s, 0.9 s | 0.3 s, 0.6 s | 0.7 s, 1.4 s | 0.6 s, 1.7 s | 0.5 s, 1.1 s | 0.4 s, 0.7 s |
 
 Most of a name search is the index's own name scoring (`equity.search.rank`). Slower than that: a
 post office box in wide use (2 seconds in West Virginia, up to 10 in the larger files), the page of
@@ -330,11 +349,13 @@ minute.
 | MD MA | 200 | 200 | none held |
 | Illinois | 200 | 200 | none held |
 | TN GA | 200 | 200 | 225 |
+| NV UT | 200 | 200 | 222 |
 
-- **Values alone**: 3,000 more properties in each of the last twelve files, all the source's own.
-- **Nothing left out**: in the last nine files the page's own totals are every property, paper, sale
+- **Values alone**: 3,000 more properties in each of the last thirteen files, all the source's own.
+- **Nothing left out**: in the last ten files the page's own totals are every property, paper, sale
   and judgment in storage, but for 10,536 redemptions on Linn County, Iowa's tax-sale list, which
-  are on their property's page and not in the totals.
+  are on their property's page and not in the totals, and 5,376 notices that a Utah tax warrant
+  was paid, which print no name: each marks its warrant "paid off" on the debtor's page.
 - **Against West Virginia's own roll, live**: 150 properties. Owner, value and year the same on all.
 - **Typed back in**: names, addresses and parcel numbers taken from the records, 585 in West
   Virginia, 240 in Indiana, 200 in Pennsylvania and 180 in each of the others. All found their own
