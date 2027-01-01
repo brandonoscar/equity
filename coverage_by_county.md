@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this copy, which is built from config alone.
 
-Cost model as the source rows state it: free (3916). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (3917). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -57,7 +57,7 @@ Cost model as the source rows state it: free (3916). Adapters never log in or pa
 | SD | 66 | 20 | 40 | 3 | parcels (18), sales (16), tax (3), other (3) | sales (2), tax (1) |
 | TN | 95 | 29 | 59 | 2 | parcels (9), recorder (1), sales (8), court (2), tax (31), other (8) | parcels (2) |
 | TX | 254 | 104 | 211 | 25 | parcels (76), recorder (39), sales (12), court (21), tax (31), liens (1), other (31) | parcels (2), court (2), tax (2), liens (1), other (18) |
-| UT | 29 | 18 | 32 | 5 | parcels (9), recorder (10), tax (13) | parcels (2), court (1), tax (1), other (1) |
+| UT | 29 | 18 | 32 | 6 | parcels (9), recorder (10), tax (13) | parcels (2), court (2), tax (1), other (1) |
 | VA | 133 | 91 | 183 | 4 | parcels (84), sales (50), tax (38), other (11) | other (4) |
 | VT | 14 | 8 | 13 | 9 | tax (13) | parcels (1), sales (1), court (1), tax (2), other (4) |
 | WA | 39 | 36 | 99 | 12 | parcels (24), recorder (40), sales (18), court (2), tax (2), other (13) | parcels (1), court (1), tax (1), other (9) |
@@ -3536,6 +3536,7 @@ Cost model as the source rows state it: free (3916). Adapters never log in or pa
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 49 | Parcels / owners | `ut.lir.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 49 | Parcels / owners | `ut.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 49 | Court cases | `ut.courts.judgment_documents` | bulk | free | every 168 h, append |  |  |  |  |  |
 | (state) | 49 | Court cases | `ut.courts.weekly_judgments` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | (state) | 49 | Tax | `ut.courts.tax_liens` | bulk | free | every 168 h, append |  |  |  |  |  |
 | (state) | 49 | Other | `ut.dogm.wells` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
