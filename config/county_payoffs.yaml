@@ -13,3 +13,8 @@ sources:
   # Hernando County Clerk: "L8 Blk99 Un3 Sub... S T R", several lots joined by " | "
   fl.hernando.or:
     lot: "(?:^|\\| )L(\\S+) Blk(\\S*)"
+  # Indian River County Clerk: "SEBASTIAN HIGHLANDS UNIT 10 LOT 7 BLK 273". Only a lot printed on
+  # its own ("LOT 7") is compared, by number alone: the block is misspelled or left out too often
+  # ("BLK I" and "BLK 1", "BKL O") to rule a pair out.
+  fl.indian_river.recorder_index:
+    lot: "\\bLOT ([\\w-]+)()"

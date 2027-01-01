@@ -264,6 +264,31 @@ def test_the_match_closes_a_loan_whose_payoff_prints_no_lot(tmp_path: Path) -> N
     assert _status(lake, SRC) == ("released_parties", None, "county_lender", "R1", 0.0, 1e5, None)
 
 
+def test_indian_river_payoffs_are_tied_and_a_printed_lot_rules_a_pair_out(tmp_path: Path) -> None:
+    src = "fl.indian_river.recorder_index"
+    lake = _lake(tmp_path, src)
+    part = lake / src / "instrument" / "0.parquet"
+    con = duckdb.connect()
+
+    def texts(loan: str, payoff: str | None) -> None:
+        con.execute(f"CREATE OR REPLACE TABLE t AS SELECT * FROM '{part}' "
+                    "WHERE instrument_uid <> 'M0'")  # fmt: skip
+        con.execute("UPDATE t SET legal_desc_raw = CASE WHEN instrument_uid = 'R1' THEN ? "
+                    "ELSE ? END", [payoff, loan])  # fmt: skip
+        con.execute(f"COPY t TO '{part}' (FORMAT PARQUET)")
+
+    paid = ("released_parties", None, "county_lender", "R1")
+    texts("TESTVILLE UNIT 2 LOT 7 BLK 1", None)
+    assert _status(lake, src)[:4] == paid
+    texts("TESTVILLE UNIT 2 LOT 7 BLK I", "TESTVILLE UNIT TWO LOT 7 BKL 1")
+    assert _status(lake, src)[:4] == paid
+    texts("TESTVILLE UNIT 2 LOT 7 BLK 1", "TESTVILLE UNIT 2 LOT 8 BLK 1")
+    assert _status(lake, src)[0] == "open"
+    pattern = cp.rules()[src].lot
+    assert cp.lots("TESTVILLE LOT 16A PART LOT 17 BLK 3", pattern) == {"16A/", "17/"}
+    assert cp.lots("TESTVILLE LOTS 9 10 BLK G", pattern) == set()  # a list: nothing ruled out
+
+
 def test_the_match_says_one_of_n_and_keeps_the_debt(tmp_path: Path) -> None:
     # M0 (2015) and M1 are both the lender's; the payoff names no lot. M0 has no parcel, so the
     # county is partly searched and the figure has its own name.

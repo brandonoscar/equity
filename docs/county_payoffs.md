@@ -2,7 +2,7 @@
 
 `equity.matching.county_payoffs` decides which mortgage a payoff (satisfaction) pays when the
 payoff prints no lot and cites nothing. It reads the whole county index, by exact rules. It runs
-only for the sources listed in `config/county_payoffs.yaml`: today, Hernando County FL.
+only for the sources listed in `config/county_payoffs.yaml`: today, Hernando and Indian River Counties, FL.
 
 It adds to [release_links](release_links.md), which needs both papers on one lot. Where that rule
 says anything about a loan, its answer stays.
@@ -57,7 +57,11 @@ rule. The rest were not, except that the full runs overlap them.
 | New York City 1995-01 to 1997-05 | no | 848 | 793 | 46 | 9 | **94.5** |
 | Okeechobee FL 2016 to 2026 | overlaps | 2,164 | 1,860 | 45 | 259 | 97.6 |
 | Putnam FL 2006 to 2026 | overlaps | 6,768 | 6,484 | 179 | 105 | 97.3 |
+| Gadsden FL 2016-12 to 2026-12 | no | 1,160 | 1,107 | 34 | 19 | 97.0 |
 
+- Gadsden was added on 2027-01-01, with the book and page read from its legal text. Of its 34 wrong,
+  8 pay a loan older than the index, 14 cite another paper (an assignment, a modification, a deed)
+  and 12 cite a page that is not in the index. All are counted as wrong.
 - **Florida passes 97% on the windows not used to choose the rule (418 of 425, 98.4%). New York
   does not (94.5%)**, and the six older Putnam windows, pooled, are just under (96.2%).
   New York is not listed in the config: its payoffs carry lots, so release_links covers them.
@@ -88,9 +92,29 @@ borrowers (names masked):
 | Supported, and the payoff prints the loan's lot, or the lot was sold or borrowed against again within 120 days | 76 |
 | Consistent, but resting on borrower, lender and purchase alone | 24 |
 
+## Indian River
+
+Its index starts on 2016-12-11. No paper in it cites another, and no
+payoff read (327, on 10 days) carries a parcel. Over the whole index (read 2027-01-01, 65,958 mortgages and 76,944 payoffs) the rule gives:
+
+| | Mortgages |
+|---|---:|
+| Paid | 12,638 |
+| Open, `one_of_n` | 5,463 |
+| Open, `maybe_older` | 14,836 |
+| Open, no payoff could be theirs | 33,021 |
+
+About a fifth of its payoffs print a lot, which gives one check of its own. With the lots hidden
+from the rule, 501 of the loans it called paid print a lot on both papers. 463 print the same one.
+The other 38 were read one by one: 31 are the same lot spelled another way, 3 are another
+property, and 4 can't be told (a block that differs by a digit or a letter, a part of a lot).
+
+That shows the payoff is for the right property, not for the right loan on it. For the loan, the
+97% is inferred from Putnam, Okeechobee and Gadsden, as it is for Hernando.
+
 ## Not checked
 
 - The papers themselves. Both checks read the clerks' indexes.
-- Hernando's own share right: it prints no citations, so 97% there is inferred from Putnam and
-  Okeechobee.
+- Hernando's and Indian River's own share right: they print no citations, so 97% there is inferred from Putnam,
+  Okeechobee and Gadsden.
 - Any county outside Florida and New York City.
