@@ -687,6 +687,8 @@ def test_duprocess_refuses_an_answer_that_is_no_list_of_documents() -> None:
         def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
             if "isLoginRequired" in url:
                 return 200, _OPEN
+            if "InstrumentTypeLookup" in url:
+                return 200, "{}"  # no types to ask for: the names are all there is
             if "CriteriaSearchCount" in url:
                 return 200, json.dumps({"Count": total, "Max": 2})
             (c,) = json.loads(form["criteria_array"])
