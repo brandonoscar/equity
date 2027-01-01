@@ -434,6 +434,11 @@ rules:
   - match: [ut.courts.tax_liens]
     every_hours: 168
     mode: append
+  # Utah district court judgment papers: about six months of daily zips are up; a weekly poll
+  # reads the latest zips (POLL_DAYS in the adapter), rows already stored dropped.
+  - match: [ut.courts.judgment_documents]
+    every_hours: 168
+    mode: append
   # Minnesota liquor and cannabis tax delinquency postings: reissued each business day; a name
   # taken off stays about a month under 'Recently Removed', so a weekly poll sees every change.
   - match: [mn.dor.liquor_posting, mn.dor.cannabis_posting]
