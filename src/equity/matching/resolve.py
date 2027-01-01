@@ -107,6 +107,9 @@ that names a parcel but no debtor gets the stand-in debtor "owner-of:<parcel_uid
   lien_names_parcel         the lien itself names the parcel (instrument_parcel, or the one
                             parcel at its CITED PROPERTY address, see LOTS_SQL), and
                             that parcel is in the owner source; no name match needed -> auto
+                            (review once a tax sale list says the parcel was sold on the lien's
+                            date or later: matches.sold_at_tax_sale_on. The lien names no
+                            debtor either: no stand-in, today's owner is the buyer)
 Any debtor whose lien or judgment names a county (and every run uses this rule):
   org_name_county           same org_name, and the debtor's county is the parcel's county
                             -> review (no address to confirm it is the same business)
@@ -125,12 +128,18 @@ With street_town (CT only, approved by the project owner 2026-11-22), also:
   person_name_street_town   same person name_key, street line and town         -> auto
   org_name_street_town      same org_name, street line and town                -> auto
 
+A debtor that is really the creditor (a city, county, treasurer or state, or a name that is the
+same debt's own creditor) is refused before matching (.refused).
+
 Owners elsewhere: property in another state whose tax bill is mailed into this one
 (owner_basis 'out_of_state'), or in this state but in a list only another run reads
 ('elsewhere_in_state'), from the national lookup of equity.matching.crossstate. They are
 owners like any other, so every rule meets them. None is added in a county the run's own lists
 cover (another list may hold the same lot under another parcel id). A run without the lookup
 stops.
+
+A parcel number the debt list prints differently from the roll also counts as the roll's, by
+the checked rules of config/parcel_id_rules.yaml (.parcel_crosswalk).
 
 Parcel id history: with link sources whose parcel_link rows say a parcel was renumbered,
 split or merged, a lien or record naming the old id also names today's parcel(s).
@@ -177,6 +186,7 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
                     the debtor parties' kinds (raw inputs of the commercial_judgments search),
                     and judgment_debtor: 'named' when the judgment names every debtor listed,
                     'cant_tell' when any is only a party of its case
+  refused_debtors.parquet  each debtor refused as the creditor itself, with the reason
   mortgage_status.parquet  each mortgage on a matched lot: open, or which release closed it,
                     and a signal (sold_since) that never closes it
   lien_status.parquet      each such mortgage: released, open or unknown (releases not
@@ -580,13 +590,17 @@ def connect(
     _view(con, "d_ref", lake, debtor_sources, "instrument_ref")
     _view(con, "d_lot_raw", lake, debtor_sources, "instrument_parcel")
     _parcel_successors(con, lake, link_sources or [])
-    # A lien that names an old parcel id (renumbered, split, merged) also names today's.
-    con.execute("CREATE TEMP VIEW d_lot AS SELECT instrument_uid, parcel_uid FROM d_lot_raw "
-                "UNION SELECT l.instrument_uid, s.b FROM d_lot_raw l "
-                "JOIN parcel_succ s ON s.a = l.parcel_uid")  # fmt: skip
     _view(con, "o_party", lake, owner_sources, "party")
     _view(con, "o_snap", lake, owner_sources, "owner_snapshot")
     _view(con, "o_parcel", lake, owner_sources, "parcel")
+    from equity.matching import refused
+    from equity.matching.parcel_crosswalk import d_lot_sql
+
+    # A lien that names an old parcel id (renumbered, split, merged) also names today's, and a
+    # number the debt list prints differently from the roll also counts as the roll's
+    # (config/parcel_id_rules.yaml). After o_parcel: a printed number already on the roll keeps
+    # its own parcel only.
+    con.execute(d_lot_sql())
     _view(con, "o_assess", lake, owner_sources, "parcel_assessment")
     from equity.matching.review import street_macro
 
@@ -657,6 +671,8 @@ def connect(
         _court_debtors(con, lake, court_sources)
     if writ_sources:
         _writ_debtors(con, lake, writ_sources)
+    with step(con, "refused debtors"):
+        refused.refuse(con)
     if out_of_state:
         # Property in other states, and in this one but in no list this run reads: it needs every
         # debtor, and the owner name variants need it.
@@ -669,10 +685,12 @@ def connect(
     if parcel_on_lien:
         with step(con, "lots"):
             con.execute(LOTS_SQL)
+            con.execute(SOLD_LOTS_SQL)
         # A lien that names a parcel but no debtor (Allegheny tax liens, foreclosures) is owed
         # by whoever owns that parcel: one stand-in debtor per parcel, "owner-of:<parcel_uid>".
         # debtor_doc_types limits these too: a recorder index's deeds and trust deeds name a
-        # parcel and no debtor, and are not debts.
+        # parcel and no debtor, and are not debts. Nor is a parcel sold at a tax sale since: its
+        # owner now is the buyer, who owed nothing (sold_lots).
         con.execute(f"""
             INSERT INTO debtors
             SELECT DISTINCT 'owner-of:' || l.parcel_uid, NULL, 'unknown', NULL,
@@ -685,7 +703,11 @@ def connect(
             FROM d_inst i JOIN lots l ON l.instrument_uid = i.instrument_uid
             WHERE i.doc_type <> 'RELEASE' AND NOT EXISTS (
                 SELECT 1 FROM d_ip ip WHERE ip.instrument_uid = i.instrument_uid
-                  AND ip.role = 'debtor') {doc_filter};
+                  AND ip.role = 'debtor')
+              AND NOT EXISTS (
+                SELECT 1 FROM sold_lots s WHERE s.parcel_uid = l.parcel_uid
+                  AND (s.instrument_uid = i.instrument_uid OR i.recorded_on <= s.sold_on))
+              {doc_filter};
         """)  # noqa: S608 - doc types come from STATES (repo config), quoted
     with step(con, "debtor name variants"):
         _debtor_name_variants(con)
@@ -1177,6 +1199,33 @@ SELECT DISTINCT 'writ:' || cp.case_uid, p.party_id, p.raw_name, nullif(p.org_nam
 FROM w_cp cp JOIN w_party p ON p.party_id = cp.party_id
 WHERE cp.role IN ('creditor', 'plaintiff')
   AND 'writ:' || cp.case_uid IN (SELECT instrument_uid FROM debtors);
+"""
+# A tax sale result list prints what happened to each parcel. These two took it from the owner
+# who owed the tax: "Upset tax sale, sold", "Judicial tax sale, taken by a land bank". Not
+# "no bid", "not sold", "removed", "continued" or "sale fell through".
+SOLD_AT_TAX_SALE = r"(?i)\btax sale, (sold|taken by a land bank)$"
+SOLD_LOTS_SQL = f"""
+CREATE TEMP TABLE sold_lots AS
+SELECT l.parcel_uid, i.instrument_uid, i.recorded_on AS sold_on
+FROM d_inst i JOIN lots l ON l.instrument_uid = i.instrument_uid
+WHERE regexp_matches(coalesce(i.doc_type_raw, ''), '{SOLD_AT_TAX_SALE}');
+"""  # noqa: S608 - fixed text
+# After such a sale the lien's own parcel says who owed the tax, not who owns it: the sold debt's
+# matches to that parcel, and those of older liens that only name the parcel, are for a person
+# to check. A debtor who bought the parcel back is still found, as a review match.
+SOLD_LOTS_REVIEW_SQL = """
+ALTER TABLE matches ADD COLUMN sold_at_tax_sale_on DATE;
+UPDATE matches SET sold_at_tax_sale_on = s.sold_on, decision = 'review', corroborated_by = NULL
+FROM (
+    SELECT m.debtor_party_id, m.instrument_uid, m.parcel_uid, max(s.sold_on) AS sold_on
+    FROM matches m JOIN sold_lots s ON s.parcel_uid = m.parcel_uid
+    LEFT JOIN d_inst i ON i.instrument_uid = m.instrument_uid
+    WHERE s.instrument_uid = m.instrument_uid
+       OR (m.rule_id = 'lien_names_parcel' AND i.recorded_on <= s.sold_on)
+    GROUP BY ALL
+) s
+WHERE s.debtor_party_id = matches.debtor_party_id AND s.instrument_uid = matches.instrument_uid
+  AND s.parcel_uid = matches.parcel_uid;
 """
 PARCEL_ON_LIEN_SQL = """
 INSERT INTO candidates
@@ -1814,6 +1863,121 @@ EVIDENCE_KIND = {
 }  # fmt: skip
 
 
+# Company rules compare org_name, the name without its legal form, so SMITH INC meets
+# SMITH LLC. Two forms of different kinds are two registrations: 99.0% of the time in the New
+# York registry (docs/org_conflict.md), and 3 of 3 such review matches in the 2026-12-28 hand
+# check. Such a pair keeps an auto rule only as review, and a rule that is review already (the
+# name and a ZIP, county or town; no address in common) does not match it at all.
+ORG_REVIEW_RULES = tuple(r for r, d, _ in RULES if r.startswith("org_") and d == "review")
+ORG_FORMS_SQL = """
+SELECT DISTINCT d.raw_name, o.raw_name
+FROM candidates c
+JOIN debtors d ON d.party_id = c.debtor_party_id AND d.instrument_uid = c.instrument_uid
+JOIN owners o ON o.party_id = c.owner_party_id AND o.parcel_uid = c.parcel_uid
+WHERE starts_with(c.rule_id, 'org_') AND d.party_kind = 'org' AND o.party_kind = 'org'
+  AND d.raw_name IS NOT NULL AND o.raw_name IS NOT NULL
+"""
+
+
+# The registry rows that can show a conversion: every name of an entity that carries a name of
+# a conflicting pair, the name read with its form taken off (a first cut; conversions_from_history
+# reads the forms exactly).
+_FORM_SQL = (
+    r"\s+(LLC|L L C|INC|INCORPORATED|CORP|CORPORATION|CO|COMPANY|LP|L P|LTD|LIMITED|"
+    r"LLP|LLLP|PLLC|PLC|PC|PA|CHTD|NA|LIMITED LIABILITY COMPANY|LIMITED PARTNERSHIP)$"
+)
+_BASE_SQL = ("trim(regexp_replace(trim(regexp_replace(upper({c}), '[^A-Z0-9& ]+', ' ', 'g')), "
+             f"'{_FORM_SQL}', ''))")  # fmt: skip
+HISTORY_SQL = f"""
+WITH want AS (SELECT DISTINCT {_BASE_SQL.format(c="n")} AS base FROM org_form_names t(n)),
+ids AS (
+    SELECT DISTINCT sos_id FROM oc_business
+    WHERE sos_id IS NOT NULL AND {_BASE_SQL.format(c="name")} IN (SELECT base FROM want)
+)
+SELECT DISTINCT sos_id, name FROM oc_business WHERE sos_id IN (SELECT sos_id FROM ids)
+"""  # noqa: S608 - constants
+
+
+def _load_pairs(con: duckdb.DuckDBPyConnection, table: str, pairs: list[tuple[str, str]]) -> None:
+    """CREATE TEMP TABLE <table> (n): the names of pairs, through a temporary CSV (an
+    executemany of many rows is slow)."""
+    import csv
+
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "pairs.csv"
+        with path.open("w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(["d", "o"])
+            w.writerows(pairs)
+        con.execute(
+            f"CREATE OR REPLACE TEMP TABLE {table} AS SELECT d, o FROM read_csv(?, "  # noqa: S608
+            "header=true, delim=',', quote='\"', escape='\"', "
+            "columns={'d': 'VARCHAR', 'o': 'VARCHAR'})",
+            [str(path)],
+        )
+
+
+def registry_conversions(
+    con: duckdb.DuckDBPyConnection,
+    lake: Path,
+    registry_sources: list[str],
+    pairs: list[tuple[str, str]],
+) -> frozenset[tuple[str, frozenset[str]]]:
+    """org_conflict.conversions_from_history over the registries' rows for the entities that
+    carry a name of these pairs (each source is its own registry: one id in two is two
+    entities)."""
+    from equity.matching.org_conflict import conversions_from_history
+
+    _load_pairs(con, "org_form_pairs", pairs)
+    con.execute("CREATE OR REPLACE TEMP TABLE org_form_names AS "
+                "SELECT d AS n FROM org_form_pairs UNION SELECT o FROM org_form_pairs")  # fmt: skip
+    rows: list[tuple[str, ...]] = []
+    for source in registry_sources:
+        con.execute("DROP VIEW IF EXISTS oc_business")
+        _view(con, "oc_business", lake, [source], "business")
+        rows += [(source, i, n) for i, n in con.execute(HISTORY_SQL).fetchall()]
+    con.execute("DROP VIEW IF EXISTS oc_business; DROP TABLE org_form_pairs; "
+                "DROP TABLE org_form_names")  # fmt: skip
+    return conversions_from_history(rows)
+
+
+def org_forms(
+    con: duckdb.DuckDBPyConnection,
+    lake: Path | None = None,
+    registry_sources: list[str] | None = None,
+) -> None:
+    """org_forms (debtor_party_id, instrument_uid, owner_party_id, parcel_uid): the pairs a
+    company rule links whose names print legal forms of two kinds (org_conflict.pair_forms_
+    conflict, read on the alias that agreed), unless a registry of the run shows one entity that
+    carried both (a conversion). Their review-rule candidates are dropped here; the decide step
+    sends their auto ones to review, after the step that raises corroborated pairs."""
+    from equity.matching.org_conflict import pair_forms_conflict
+
+    rows = con.execute(ORG_FORMS_SQL).fetchall()
+    conflicts = [(a, b) for a, b in rows if pair_forms_conflict(a, b)]
+    if conflicts and lake is not None and registry_sources:
+        conversions = registry_conversions(con, lake, registry_sources, conflicts)
+        if conversions:
+            conflicts = [(a, b) for a, b in conflicts if pair_forms_conflict(a, b, conversions)]
+    _load_pairs(con, "org_form_names", conflicts)
+    review = ", ".join(f"'{r}'" for r in ORG_REVIEW_RULES)
+    con.execute(f"""
+        CREATE OR REPLACE TEMP TABLE org_forms AS
+        SELECT DISTINCT c.debtor_party_id, c.instrument_uid, c.owner_party_id, c.parcel_uid
+        FROM candidates c
+        JOIN debtors d ON d.party_id = c.debtor_party_id AND d.instrument_uid = c.instrument_uid
+        JOIN owners o ON o.party_id = c.owner_party_id AND o.parcel_uid = c.parcel_uid
+        JOIN org_form_names f ON f.d = d.raw_name AND f.o = o.raw_name
+        WHERE starts_with(c.rule_id, 'org_') AND d.party_kind = 'org' AND o.party_kind = 'org';
+        DELETE FROM candidates c USING org_forms f
+        WHERE c.rule_id IN ({review}) AND f.debtor_party_id = c.debtor_party_id
+          AND f.instrument_uid = c.instrument_uid
+          AND f.owner_party_id IS NOT DISTINCT FROM c.owner_party_id
+          AND f.parcel_uid = c.parcel_uid;
+        DROP TABLE org_form_names;
+    """)  # noqa: S608 - the rule ids are constants
+
+
 def _table_exists(con: duckdb.DuckDBPyConnection, name: str) -> bool:
     row = con.execute(
         "SELECT count(*) FROM information_schema.tables WHERE table_name = ?", [name]
@@ -1826,6 +1990,8 @@ def match(
     street_town: bool = False,
     parcel_on_lien: bool = False,
     courts: bool = False,
+    lake: Path | None = None,
+    registry_sources: list[str] | None = None,
 ) -> None:
     def timed(name: str, sql: str) -> None:
         with step(con, name):
@@ -1863,6 +2029,8 @@ def match(
     # Read only by the rules above: a big state's would sit in temp space to the end of the run.
     drop_tables(con, "nameless_lots", "nameless_one", "org_mail", "addr_hist", "addr_history",
                 "linked_lot", "deed_grantee")  # fmt: skip
+    with step(con, "org_forms"):
+        org_forms(con, lake, registry_sources)
     ranks = " ".join(f"WHEN '{r}' THEN {n}" for r, _, n in RULES)
     tenancy = tenancy_sql("raw_name")
     decisions = " ".join(f"WHEN '{r}' THEN '{d}'" for r, d, _ in RULES)
@@ -1982,6 +2150,17 @@ def match(
         -- Last, so no evidence lifts them: debts of a list that never says which were paid.
         UPDATE matches SET decision = 'review', corroborated_by = NULL
         WHERE debtor_party_id IN ({review_only_debtors()});
+        {SOLD_LOTS_REVIEW_SQL if _table_exists(con, "sold_lots") else ""}
+        -- Company names whose legal forms are of two kinds (org_forms): two registrations, so
+        -- no evidence lifts a company rule's match of them above review.
+        UPDATE matches SET decision = 'review', corroborated_by = NULL
+        FROM org_forms f
+        WHERE f.debtor_party_id = matches.debtor_party_id
+          AND f.instrument_uid = matches.instrument_uid
+          AND f.owner_party_id IS NOT DISTINCT FROM matches.owner_party_id
+          AND f.parcel_uid = matches.parcel_uid AND starts_with(matches.rule_id, 'org_')
+          AND matches.decision = 'auto';
+        DROP TABLE org_forms;
         -- The latest year that gives a value; in that year an appraisal before an assessment
         -- (an assessment can be a fraction of value), a value above 0 before a 0 (a row of
         -- land value only), then the lower of two (never overstated).
@@ -2212,6 +2391,7 @@ def run(
         holders,
         lien_status,
         payoffs,
+        refused,
         review,
         transfers,
     )
@@ -2219,7 +2399,7 @@ def run(
     con = connect(lake, debtor_sources, owner_sources, parcel_on_lien, court_sources,
                   writ_sources, debtor_doc_types, record_owner_sources,
                   out_of_state, link_sources)  # fmt: skip
-    match(con, street_town, parcel_on_lien, bool(court_sources))
+    match(con, street_town, parcel_on_lien, bool(court_sources), lake, registry_sources)
     with step(con, "payoffs"):
         payoffs.label(con, lake, sorted({*debtor_sources, *(court_sources or []),
                                          *(writ_sources or [])}))  # fmt: skip
@@ -2244,6 +2424,7 @@ def run(
         "claims",
         "review_queue",
         "value_estimates",
+        "refused_debtors",
     ]
     tables.extend(decisions.TABLES)
     if registry_sources:
@@ -2316,6 +2497,7 @@ def run(
     result = summary(con)
     result["inputs"] = inputs
     result["payoffs_not_checked"] = payoffs.summary(con)
+    result["refused_debtors"] = refused.summary(con)
     result["review"] = review.summary(con)
     result["decisions"] = decisions.append_log(con, out)
     if registry_sources:
@@ -3253,7 +3435,9 @@ STATES: dict[str, dict[str, Any]] = {
                       "ky.kenton.parcels", "ky.pendleton.parcels",
                       "ky.fayette.parcels", "ky.laurel.parcels", "ky.mccracken.parcels",
                       "ky.nelson.parcels", "ky.shelby.parcels", "ky.simpson.parcels",
-                      "ky.warren.parcels"]},
+                      "ky.warren.parcels"],
+           # Louisville's bills name the parcel and often no address of the debtor.
+           "parcel_on_lien": True},
     # The adjudicated list names each parcel by its assessment number: 4,495 of its 4,496
     # parcels are on the roll (measured 2026-12-28).
     "LA-EBR": {"debtors": ["la.ebr.adjudicated_parcels"], "courts": FEDERAL_COURTS,
@@ -3399,7 +3583,10 @@ STATES: dict[str, dict[str, Any]] = {
     # Sheriff sales on the 26 OKCounties.org county sites and Bryan County's own list, and
     # the Oklahoma Tax Commission Top 100 delinquencies (a tax warrant filed on each, with the
     # co-obligors made personally liable).
-    "OK": {"debtors": ["ok.bryan.sheriff_sales", "ok.okcounties.sheriff_sales",
+    # parcel_on_lien: the Oklahoma County tax roll (config/match_sources/debtors/OK.yaml) names
+    # each delinquent parcel; tested 2026-12-28: 19,044 new auto matches, all from that list.
+    "OK": {"parcel_on_lien": True,
+           "debtors": ["ok.bryan.sheriff_sales", "ok.okcounties.sheriff_sales",
                        "ok.otc.top100_delinquencies"],
            "courts": FEDERAL_COURTS,
            "owners": ["ok.canadian.parcels", "ok.cleveland.parcels", "ok.oklahoma.parcels",

@@ -1,0 +1,8 @@
+# Stored owner lists no run read before (docs/owner_lists.md): owners, share with a mailing
+# address, and the date the source was last read.
+sources:
+  - ia.dallas.parcels  # 52,393 owners, mailing 99%, read 2026-12-23
+  - ia.muscatine.parcels  # 24,784 owners, mailing 99%, read 2026-12-14
+  - ia.mahaska.parcels  # 22,346 owners, mailing 99%, read 2026-12-23
+  - ia.benton.parcels  # 17,684 owners, mailing 99%, read 2026-12-23
+  - ia.clinton.parcels  # 12,275 owners, mailing 99%, read 2026-12-23

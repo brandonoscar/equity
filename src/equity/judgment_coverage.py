@@ -1,7 +1,14 @@
 """Judgment coverage: where the lake holds judgments, how far back, and how fresh.
 
+    uv run python -m equity.judgment_coverage --counts-only  # today's row counts: seconds
     uv run python -m equity.judgment_coverage             # pull what is needed, write the report
     uv run python -m equity.judgment_coverage --offline   # use data/lake as it is, no storage
+
+The page is built, never committed: every branch that adds a judgment source changes its counts, so
+a committed copy put each open pull request in conflict with the next. What it costs a download to
+measure (endings, and the per-court and per-county tables) is kept in
+docs/judgment_coverage_measured.txt, which only a full run or --endings changes (not with another
+--report, unless --measured names the file).
 
 Sources: every source in config/debt_kinds.yaml whose kind is a judgment kind (court,
 recorded, administrative judgments and tax warrants), plus the federal court sources. For each
@@ -11,7 +18,8 @@ bucket into data/lake, then measured with DuckDB per court and county.
 
 Outputs:
   docs/judgment_coverage.md      counts and dates only: the repo is public, so no party table
-                                 is ever read and no name can reach the report
+                                 is ever read and no name can reach the report (git-ignored)
+  docs/judgment_coverage_measured.txt  the measured sections, committed
   data/judgment_coverage.duckdb  record_coverage rows (V0023), classes judgment, satisfaction
                                  and judgment_renewal, loaded with supersession, so each run is
                                  kept as history; also exported as Parquet to
@@ -49,6 +57,9 @@ from equity.schema.migrate import connect, migrate
 
 ROOT = Path(__file__).resolve().parents[2]
 REPORT = ROOT / "docs" / "judgment_coverage.md"
+MEASURED = ROOT / "docs" / "judgment_coverage_measured.txt"
+ENDINGS = "## Endings measured"
+DETAIL = "# Detail from the full run of "
 DEBT_KINDS = CONFIG_DIR / "debt_kinds.yaml"
 SOURCE_CONFIG_DIRS = ("liens", "courts_state", "courts_federal", "deeds")
 JUDGMENT_KINDS = (
@@ -810,19 +821,73 @@ def older_detail(page: str) -> str:
             "\n\n### " + body.removeprefix("## ").replace("\n## ", "\n### "))  # fmt: skip
 
 
+def pack(section: str) -> str:
+    """Table rows with tabs between their cells, for the kept file. Written as in the page, git
+    takes the kept file for the old page renamed, and a branch that changed the page would merge
+    its changes into the measured counts."""
+    return "\n".join(
+        "\t".join(line[2:-2].split(" | ")) if line.startswith("| ") and " | " in line else line
+        for line in section.split("\n")
+    )
+
+
+def unpack(section: str) -> str:
+    """The table rows of `pack` as the page shows them."""
+    return "\n".join("| " + " | ".join(line.split("\t")) + " |" if "\t" in line else line
+                     for line in section.split("\n"))  # fmt: skip
+
+
+def measured(text: str) -> tuple[str, str, str]:
+    """The kept file as (its opening, the endings, the full run's detail)."""
+    at = text.find(DETAIL)
+    head, detail = (text, "") if at < 0 else (text[:at], text[at:])
+    at = head.find(ENDINGS)
+    head, endings = (head, "") if at < 0 else (head[:at], head[at:])
+    return head.rstrip(), unpack(endings.rstrip()), unpack(detail.rstrip())
+
+
+def keep_measured(
+    path: Path, *, endings: str = "", detail: str = "", save: bool = True
+) -> tuple[str, str]:
+    """Put newly measured sections in the kept file (unless not `save`); one not given stays as
+    it is. Returns (endings, detail) as they are now."""
+    old = path.read_text(encoding="utf-8") if path.exists() else ""
+    head, old_endings, old_detail = measured(old)
+    now = (endings.rstrip() or old_endings, detail.rstrip() or old_detail)
+    if save and now != (old_endings, old_detail):
+        parts = [head or "# Judgment coverage: measured sections", *map(pack, now)]
+        text = "\n\n".join(p for p in parts if p) + "\n"
+        path.write_text(text, encoding="utf-8", newline="\n")
+    return now
+
+
+def read_endings(path: Path) -> str:
+    """The --endings file: one section under the ENDINGS heading."""
+    text = path.read_text(encoding="utf-8-sig").strip()
+    if not text.startswith(ENDINGS) or DETAIL in text:
+        raise ValueError(f"{path}: wants one section that starts with '{ENDINGS} (...)'")
+    return text
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="equity.judgment_coverage")
     ap.add_argument("--lake", default="data/lake")
     ap.add_argument("--offline", action="store_true", help="read data/lake as it is")
     ap.add_argument("--report", default=str(REPORT))
+    ap.add_argument("--measured", type=Path,
+                    help="the file of measured sections (default: the committed one)")  # fmt: skip
     ap.add_argument("--db", default="data/judgment_coverage.duckdb")
     ap.add_argument("--parquet", default="data/derived/judgment_coverage/record_coverage.parquet")
     ap.add_argument("--counts-only", action="store_true",
                     help="rebuild the page from each source's _counts.json alone (no tables "
-                    "downloaded); keeps the older run's per-county detail")  # fmt: skip
-    ap.add_argument("--endings", help="a markdown file of measured endings to include "
+                    "downloaded), with the kept measured sections at its end")  # fmt: skip
+    ap.add_argument("--endings", help="a markdown file of measured endings to keep "
                     "(equity.quality.endings measure)")  # fmt: skip
     args = ap.parse_args(argv)
+    # A page written elsewhere is a trial: it leaves the committed sections alone.
+    save = args.measured is not None or Path(args.report) == REPORT
+    kept: Path = args.measured or MEASURED
+    new = read_endings(Path(args.endings)) if args.endings else ""
     kinds, classes = load_kinds()
     sources = judgment_sources(kinds)
     if args.counts_only:
@@ -830,8 +895,7 @@ def main(argv: list[str] | None = None) -> int:
                       key=os.environ.get("SUPABASE_SECRET_KEY") or None)  # fmt: skip
         counts = fetch_counts(store, sources)
         page = Path(args.report)
-        detail = older_detail(page.read_text(encoding="utf-8")) if page.exists() else ""
-        endings = Path(args.endings).read_text(encoding="utf-8") if args.endings else ""
+        endings, detail = keep_measured(kept, endings=new, save=save)
         page.write_text(render_counts(counts, kinds, datetime.now(UTC).date(), endings, detail),
                         encoding="utf-8", newline="\n")  # fmt: skip
         print(f"wrote {page}: {sum(1 for c in counts.values() if c)} of {len(counts)} "
@@ -844,7 +908,13 @@ def main(argv: list[str] | None = None) -> int:
                       key=os.environ.get("SUPABASE_SECRET_KEY") or None)  # fmt: skip
         states = fetch(store, lake, sources)
     report = build(lake, sources, kinds, classes, states)
-    Path(args.report).write_text(render(report, sources), encoding="utf-8", newline="\n")
+    if not args.offline and not report.cells:
+        print("no judgment in what was downloaded: nothing written", file=sys.stderr)
+        return 1
+    page_text = render(report, sources)
+    Path(args.report).write_text(page_text, encoding="utf-8", newline="\n")
+    if not args.offline:  # a full run measured every county again
+        keep_measured(kept, endings=new, detail=older_detail(page_text), save=save)
     at = datetime.now(UTC)
     n = write_coverage(coverage_rows(report, at), Path(args.db), Path(args.parquet), at)
     print(f"wrote {args.report}: {len(report.cells)} source-county cells, "

@@ -149,7 +149,8 @@ def test_no_estimate_without_mortgages_checked_or_a_value() -> None:
     for uid in ("x", "z"):
         assert (out[uid]["equity_recorded"], out[uid]["equity_unperfected_removed"]) == (None, None)
         assert liens_ahead.basis(out[uid]).endswith(
-            "(no recorder index loaded, or not all its mortgages are tied to parcels): no estimate"
+            "(no recorder index loaded, not all its mortgages are tied to parcels, or a company's "
+            "loan on many lots may not be the owner's): no estimate"
         )
     # y10 has no date: nothing is placed ahead of it, and it is ahead of nothing.
     assert out["y10"]["liens"] == []

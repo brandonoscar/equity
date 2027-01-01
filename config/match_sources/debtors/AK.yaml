@@ -1,0 +1,12 @@
+# Tax debt lists added to AK on 2026-12-28: stored, registered on main, given a debt kind in
+# config/debt_kinds.yaml, and read by no run before. Each is limited to its debt document type
+# (TAX_LIEN_STATE, or EXECUTION for a sheriff's sale), so a release or court order in the same
+# list is never read as a debt. Counts are the stored records of that type; "named" is how many
+# name a debtor, "parcel" how many are tied to a parcel id. See docs/tax_debt_lists.md.
+sources:
+  ak.juneau.delinquent_business_property_tax: [TAX_LIEN_STATE]  # 95 debts, named 95, parcel 0
+  ak.juneau.delinquent_mobile_home_tax: [TAX_LIEN_STATE]  # 1,345 debts, named 1,345, parcel 1,345
+  ak.juneau.delinquent_property_tax: [TAX_LIEN_STATE]  # 327 debts, named 327, parcel 326
+  ak.juneau.delinquent_sales_tax: [TAX_LIEN_STATE]  # 60 debts, named 60, parcel 0
+  ak.ketchikan_gateway.delinquent_sales_tax: [TAX_LIEN_STATE]  # 134 debts, named 134, parcel 0
+  ak.kodiak_island.delinquent_property_tax: [TAX_LIEN_STATE]  # 343 debts, named 343, parcel 257

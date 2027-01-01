@@ -319,6 +319,19 @@ def _events(out: dict[str, Any], notes: list[str], events: list[dict[str, Any]])
         notes.append(f"the court shows the judgment vacated on {out['vacated_on'] or 'no date'}")
 
 
+def vacated_unpaid(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str],
+                   ) -> set[tuple[str, str]]:  # fmt: skip
+    """(source_id, judgment_uid) of every judgment the court vacated and never shows satisfied:
+    it ended, but no one paid it."""
+    from equity.matching.resolve import _view
+
+    _view(con, "ic_ends", lake, sorted(set(sources)), "judgment_event",
+          {**_COLS["judgment_event"], "superseded_at": V})  # fmt: skip
+    sql = ("SELECT source_id, judgment_uid FROM ic_ends WHERE superseded_at IS NULL GROUP BY ALL "
+           "HAVING bool_or(event = 'vacated') AND NOT bool_or(event = 'satisfied')")  # fmt: skip
+    return {(src, uid) for src, uid in con.execute(sql).fetchall()}
+
+
 def other_debtors(obligors: list[tuple[str, str]], debtor_names: str | None) -> str | None:
     """Everyone the record prints as owing the judgment but the first debtor of the sheet's own
     list (the same words in any order), each with its printed role or liability. When no printed
