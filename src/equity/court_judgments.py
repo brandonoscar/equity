@@ -41,7 +41,9 @@ Per judgment (one row per matched parcel, or one row with no parcel):
                 conflict (JR and SR); a debtor whose name matches
                 more than MAX_PARCELS parcels in the state keeps one row with no parcel and
                 owned_parcels counted, since a name that common says nothing.
-  state         the source's state; a federal source's from its court id (us.nysd -> NY)
+  state         the source's state; a federal source's from its court id (us.nysd -> NY). A court
+                id that names no district (us.district) takes the one state the debtors'
+                addresses give, else US: not known
   money         as judgments_ranked: senior open mortgages, deeds of trust and debts recorded on
                 the parcel before the judgment's date, and delinquent property tax listings
                 (kind delinquent_property_tax, amount unknown), each item labelled by kind;
@@ -219,6 +221,20 @@ WITH j AS (
                   OR coalesce(u.undone_on >= v.satisfied_on, false)) AS stands
     FROM _cj_ev v LEFT JOIN dk USING (source_id, case_uid)
     LEFT JOIN undone u USING (source_id, case_uid) WHERE v.party_id = ''
+), pl AS (  -- a federal court no district is given for: the one state its debtors' addresses give
+    -- (a defendant only where the case names no debtor, as _cj_parties reads the sides)
+    SELECT cp.source_id, cp.case_uid, min(a.state) AS state
+    FROM cases c JOIN sources cs ON cs.source_id = c.source_id AND cs.state = 'US'
+    LEFT JOIN _cj_courts fc ON fc.court_id = c.court_id
+    JOIN (SELECT *, bool_or(role = 'debtor') OVER (PARTITION BY source_id, case_uid) AS has_debtor
+          FROM case_parties WHERE source_id IN (SELECT source_id FROM _cj_src)) cp
+      ON cp.source_id = c.source_id AND cp.case_uid = c.case_uid
+    JOIN names n ON n.source_id = cp.source_id AND n.party_id = cp.party_id
+    JOIN addresses a ON a.address_id = n.address_id
+    WHERE fc.state IS NULL AND a.state IN (SELECT state FROM _cj_fips)
+      AND (cp.role = 'debtor' OR (cp.role = 'defendant' AND NOT cp.has_debtor))
+      AND c.source_id IN (SELECT source_id FROM _cj_src)
+    GROUP BY ALL HAVING count(DISTINCT a.state) = 1
 )
 SELECT j.source_id, j.case_uid, j.entered_on, j.judgment_type,
        coalesce(j.principal, jt.principal, dk.amount) AS amount,
@@ -239,7 +255,7 @@ SELECT j.source_id, j.case_uid, j.entered_on, j.judgment_type,
        coalesce(ev.vacated_on, dk.vacated_on) AS vacated_on,
        c.court_id, c.case_number, c.case_type, c.nature_of_suit, c.status AS case_status,
        printed_status(j.source_id, 'court_case', 'status', c.status) AS printed_status,
-       CASE WHEN s.state = 'US' THEN upper(substr(c.court_id, 4, 2)) ELSE s.state END AS state,
+       CASE WHEN s.state = 'US' THEN coalesce(fc.state, pl.state, 'US') ELSE s.state END AS state,
        src.county_fips, un.undone_on, dk.partial_dates,
        -- the docket's own lines, for a debtor whose judgments are not the whole case: a
        -- satisfaction dated as one of the source's events is that judgment's, not the case's
@@ -251,6 +267,7 @@ FROM j LEFT JOIN undone un USING (source_id, case_uid)
 LEFT JOIN jt USING (source_id, case_uid) LEFT JOIN dk USING (source_id, case_uid)
 LEFT JOIN ev USING (source_id, case_uid)
 LEFT JOIN cases c USING (source_id, case_uid)
+LEFT JOIN _cj_courts fc USING (court_id) LEFT JOIN pl USING (source_id, case_uid)
 JOIN sources s USING (source_id) JOIN _cj_src src USING (source_id)
 WHERE j.entered_on IS NOT NULL;
 
@@ -567,6 +584,7 @@ LEFT JOIN senior s ON s.source_id = r.source_id AND s.case_uid = r.case_uid
                   AND s.parcel_uid = r.parcel_uid
 LEFT JOIN pv ON pv.parcel_uid = r.parcel_uid
 LEFT JOIN nf ON nf.name_key = r.name_key AND nf.state = cj.state
+            AND cj.state <> 'US'  -- no state is known: not the records of every federal source
 LEFT JOIN bk ON bk.name_key = r.name_key AND bk.state = cj.state
 LEFT JOIN _j_sol sol ON sol.state = cj.state
 ORDER BY r.source_id, r.case_uid, r.party_id, r.parcel_uid
@@ -597,6 +615,21 @@ def _sources(con: duckdb.DuckDBPyConnection) -> list[tuple[str, str | None]]:
     return out
 
 
+def _federal_courts(con: duckdb.DuckDBPyConnection) -> None:
+    """_cj_courts: each federal court id and its district's state (us.flmd: FL), NULL where the
+    source names no district (us.district: EPA's judicial cases). Those cases take the one state
+    their debtors' addresses give, else state 'US': the state is not known."""
+    from equity.judgment_coverage import district_state
+
+    con.execute("CREATE OR REPLACE TEMP TABLE _cj_courts (court_id VARCHAR, state VARCHAR)")
+    rows = con.execute("""SELECT DISTINCT court_id FROM cases JOIN sources s USING (source_id)
+        WHERE s.state = 'US' AND court_id IS NOT NULL
+          AND source_id IN (SELECT source_id FROM _cj_src)""").fetchall()
+    if rows:
+        con.executemany("INSERT INTO _cj_courts VALUES (?, ?)",
+                        [[c, district_state(str(c))] for (c,) in rows])  # fmt: skip
+
+
 def store_court_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None) -> int:
     """(Re)build court_judgments. Needs a writable connection, _j_sol (search_index
     store_judgments sets it; this sets it too) and recorder_counties. Returns rows stored."""
@@ -616,6 +649,7 @@ def store_court_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: 
     fips = sorted({(c.state_fips, c.state) for c in counties()})
     con.execute("CREATE OR REPLACE TEMP TABLE _cj_fips (fips VARCHAR, state VARCHAR)")
     con.executemany("INSERT INTO _cj_fips VALUES (?, ?)", [list(f) for f in fips])
+    _federal_courts(con)
     con.execute("CREATE OR REPLACE TEMP TABLE _j_sol (state VARCHAR, years DOUBLE)")
     sol = list(_sol_years().items())
     if sol:
