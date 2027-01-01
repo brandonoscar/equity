@@ -22,17 +22,19 @@ def build(
     names: list[tuple[str, str, str]],
     refs: list[tuple[str, str, str]] | None = None,
     use: dict[str, cp.Rule] | None = None,
+    raw: dict[str, str] | None = None,
 ) -> dict[str, tuple[Any, ...]]:
     """cp_link as {mortgage: (status, release, basis, candidates, releases)}."""
     con = release_links.connect()
     con.execute(
         "CREATE TABLE i (instrument_uid VARCHAR, source_id VARCHAR, doc_type VARCHAR, "
-        "recorded_on DATE, legal_desc_raw VARCHAR)"
+        "recorded_on DATE, legal_desc_raw VARCHAR, doc_type_raw VARCHAR)"
     )
     con.execute("CREATE TABLE p (party_id VARCHAR, raw_name VARCHAR)")
     con.execute("CREATE TABLE ip (instrument_uid VARCHAR, party_id VARCHAR, role VARCHAR)")
     con.execute("CREATE TABLE r (from_uid VARCHAR, to_uid VARCHAR, ref_type VARCHAR)")
-    con.executemany("INSERT INTO i VALUES (?, ?, ?, ?, ?)", [(d[0], SRC, *d[1:]) for d in docs])
+    con.executemany("INSERT INTO i VALUES (?, ?, ?, ?, ?, ?)",
+                    [(d[0], SRC, *d[1:], (raw or {}).get(d[0])) for d in docs])  # fmt: skip
     con.executemany("INSERT INTO p VALUES (?, ?)", sorted({(n, n) for _, _, n in names}))
     con.executemany("INSERT INTO ip VALUES (?, ?, ?)", [(u, n, role) for u, role, n in names])
     if refs:
@@ -132,18 +134,19 @@ def test_mers_alone_never_closes_a_loan() -> None:
     assert build(docs, both)["M1"][:3] == ("released_parties", "R1", "lender")
 
 
+@pytest.mark.parametrize("side", ["assignor", "assignee"])  # some clerks index the borrower there
 @pytest.mark.parametrize(
     ("assigned", "status"), [("2025-02-01", "released"), ("2025-12-01", "doubt")]
 )
-def test_the_recorded_new_lender_can_pay_it_off(assigned: str, status: str) -> None:
-    # the assignment cites nothing: it names the borrower and the old lender on its giving side
+def test_the_recorded_new_lender_can_pay_it_off(assigned: str, status: str, side: str) -> None:
+    # the assignment cites nothing: it names the borrower, and the old lender on its giving side
     out = build(
         [BOUGHT, M1, ("A1", "ASSIGNMENT", assigned, None), ("R1", "RELEASE", "2025-10-01", None)],
         [
             *BUYER,
             *loan("M1"),
             ("A1", "assignor", "ALPHATEST BANK"),
-            ("A1", "assignor", "TESTOWNER ONE"),
+            ("A1", side, "TESTOWNER ONE"),
             ("A1", "assignee", "SIGMATEST SERVICING"),
             *payoff("R1", "SIGMATEST SERVICING"),
         ],
@@ -152,6 +155,32 @@ def test_the_recorded_new_lender_can_pay_it_off(assigned: str, status: str) -> N
         assert out == {"M1": ("released_parties", "R1", "assignee", 1, 1)}
     else:  # assigned only after the payoff: not yet the lender
         assert out["M1"][:2] == ("maybe_older", None)
+
+
+def test_only_a_listed_payoff_code_closes_a_loan() -> None:
+    use = {SRC: cp.Rule(None, payoff=("SATISFACTION",))}
+    docs: list[Doc] = [BOUGHT, M1, ("R1", "RELEASE", "2025-10-01", None)]
+    names = [*BUYER, *loan("M1"), *payoff("R1")]
+    assert build(docs, names, use=use, raw={"R1": "SATISFACTION"})["M1"][1] == "R1"
+    out = build(docs, names, use=use, raw={"R1": "RELEASE"})
+    assert out["M1"][:3] == ("maybe_older", None, "doubt")
+    assert build(docs, names, use={SRC: cp.Rule(None)}, raw={"R1": "RELEASE"})["M1"][1] == "R1"
+    # it may still be the paper that paid one of two loans, so it leaves both open
+    two: list[Doc] = [*docs, ("M2", "MORTGAGE", "2024-09-02", None),
+                      ("R2", "RELEASE", "2025-10-02", None)]  # fmt: skip
+    both = [*names, *loan("M2"), *payoff("R2")]
+    out = build(two, both, use=use, raw={"R1": "SATISFACTION", "R2": "RELEASE"})
+    assert {m: x[1] for m, x in out.items()} == {"M1": None, "M2": None}
+
+
+def test_a_payoff_that_prints_a_court_case_pays_no_loan() -> None:
+    use = {SRC: cp.rules()["fl.indian_river.recorder_index"]}
+    names = [*BUYER, *loan("M1"), *payoff("R1")]
+    for text, paid in (("2019 CA 000123", False), ("2021 CF 001470 A", False),
+                       ("TESTVILLE UNIT 2 LOT 1 BLK 1", True), (None, True)):  # fmt: skip
+        docs: list[Doc] = [BOUGHT, ("M1", "MORTGAGE", "2024-09-01", None),
+                           ("R1", "RELEASE", "2025-10-01", text)]  # fmt: skip
+        assert bool(build(docs, names, use=use, raw={"R1": "SATISFACTION"})) is paid
 
 
 def test_a_payoff_by_a_stranger_or_by_other_borrowers_closes_nothing() -> None:
@@ -211,15 +240,15 @@ def _lake(tmp_path: Path, source: str, citing: str | None = None) -> Path:
     tables = {
         "instrument": f"""SELECT * FROM (VALUES
             ('M0', '{source}', 'MORTGAGE', DATE '2015-01-05',
-             NULL, '100', '1', '900', NULL::DOUBLE),
+             NULL, '100', '1', '900', NULL::DOUBLE, 'MORTGAGE'),
             ('D1', '{source}', 'DEED', DATE '2024-09-01', 'L1 Blk7 Un Sub',
-             '200', '1', '901', NULL),
+             '200', '1', '901', NULL, 'DEED'),
             ('M1', '{source}', 'MORTGAGE', DATE '2024-09-01', 'L1 Blk7 Un Sub', '200', '2', '902',
-             90000.0),
+             90000.0, 'MORTGAGE'),
             ('R1', '{source}', 'RELEASE', DATE '2025-10-01', {f"'{citing}'" if citing else "NULL"},
-             '300', '1', '903', NULL))
+             '300', '1', '903', NULL, 'SATISFACTION'))
             t(instrument_uid, source_id, doc_type, recorded_on, legal_desc_raw, book, page,
-              instrument_number, principal_amount)""",
+              instrument_number, principal_amount, doc_type_raw)""",
         "instrument_party": """SELECT * FROM (VALUES
             ('M0', 'b', 'borrower'), ('M0', 'l', 'lender'), ('D1', 'b', 'grantee'),
             ('M1', 'b', 'borrower'), ('M1', 'l', 'lender'), ('R1', 'b', 'debtor'),

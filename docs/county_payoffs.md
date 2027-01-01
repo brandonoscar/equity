@@ -62,7 +62,7 @@ rule. The rest were not, except that the full runs overlap them.
 - Gadsden was added on 2027-01-01, with the book and page read from its legal text. Of its 34 wrong,
   8 pay a loan older than the index, 14 cite another paper (an assignment, a modification, a deed)
   and 12 cite a page that is not in the index. All are counted as wrong.
-- **Florida passes 97% on the windows not used to choose the rule (418 of 425, 98.4%). New York
+- **Florida passes 97% on the windows not used to choose the rule (1,525 of 1,566, 97.4%). New York
   does not (94.5%)**, and the six older Putnam windows, pooled, are just under (96.2%).
   New York is not listed in the config: its payoffs carry lots, so release_links covers them.
 - New York's dense citations end in 1999; only 0.5% to 1% of recent payoffs there cite a loan.
@@ -94,23 +94,39 @@ borrowers (names masked):
 
 ## Indian River
 
-Its index starts on 2016-12-11. No paper in it cites another, and no
-payoff read (327, on 10 days) carries a parcel. Over the whole index (read 2027-01-01, 65,958 mortgages and 76,944 payoffs) the rule gives:
+Its index starts on 2016-12-11 and has no citation between papers. Over the whole index (read
+2027-01-01, 65,958 mortgages) the rule gives:
 
 | | Mortgages |
 |---|---:|
-| Paid | 12,638 |
-| Open, `one_of_n` | 5,463 |
-| Open, `maybe_older` | 14,836 |
+| Paid | 9,908 |
+| Open, `one_of_n` | 5,582 |
+| Open, `maybe_older` | 17,447 |
 | Open, no payoff could be theirs | 33,021 |
 
-About a fifth of its payoffs print a lot, which gives one check of its own. With the lots hidden
-from the rule, 501 of the loans it called paid print a lot on both papers. 463 print the same one.
-The other 38 were read one by one: 31 are the same lot spelled another way, 3 are another
-property, and 4 can't be told (a block that differs by a digit or a letter, a part of a lot).
+Of the 9,908, the loan's own lender paid 9,664 and a recorded new lender 244. Two settings are its
+own:
 
-That shows the payoff is for the right property, not for the right loan on it. For the loan, the
-97% is inferred from Putnam, Okeechobee and Gadsden, as it is for Hernando.
+- Only a paper coded `SATISFACTION` closes a loan. The clerk's other code, `RELEASE`, would close
+  about 2,700 more, but it also ends a lis pendens or an assignment of rents, and in Gadsden only 1%
+  of closings rest on one, so how often it is right is not known. It can still leave a loan open.
+- A payoff that prints a court case number ends that case or its judgment, and takes no part.
+
+What was checked:
+
+- **80 closings, drawn in a fixed hash order, were read against every other paper of the same
+  borrowers**, before those two settings: 70 supported, 9 consistent only, 0 contradicted, 1 can't
+  tell. That only bounds the error below about 4%. A search for contradictions in all of them found
+  7 wrong or likely wrong: 3 payoffs of a foreclosure case, 2 papers on different property, 2 loans
+  assigned to somebody else. The two settings remove the first kind; the rest stand.
+- With the lots hidden from the rule, 487 of its closings print a lot on both papers. 451 print the
+  same one. The other 36 were read one by one: 30 are the same lot spelled another way, 2 are
+  another property, and 4 can't be told. Few payoffs print a lot (about 7%), and those name MERS
+  less often than the rest, so they are not a fair sample. It shows the right property, not the
+  right loan on it.
+- For the loan, the 97% is inferred from Putnam, Okeechobee and Gadsden, as it is for Hernando.
+  Gadsden is alike in borrowers per loan, purchases and MERS. At Indian River's mix of evidence its
+  score is 96.9%.
 
 ## Not checked
 
