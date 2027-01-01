@@ -1,0 +1,68 @@
+{
+ "_about": "Golden equity cases for the pilot lead check, driven through the platform's OWN netting (equity.forensic.equity_by_value): each source's value less the open mortgages' stated principal, gross, per source, never averaged. All values are synthetic round figures (no real lead data); only the arithmetic and the open/released/unknown handling are exercised. A released mortgage is dropped; a mortgage stating no amount is counted as present but not subtracted, which makes the figure an upper bound (open_mortgages_without_amount > 0).",
+ "cases": [
+  {"id": "eq-clear-equity", "modeled_on": "value well above one open mortgage", "cause_bucket": "equity-present",
+   "values": [{"source_id": "assessor", "tax_year": 2024, "basis": "appraised", "value": 300000}],
+   "docs": [{"source_id": "rec", "instrument_uid": "M1", "doc_type": "MORTGAGE", "amount": 120000, "released": false}],
+   "expect": [{"source_id": "assessor", "value_less": 180000.0, "without_amount": 0}],
+   "source_note": "300000 value, one open 120000 mortgage -> 180000 gross equity"},
+
+  {"id": "eq-underwater", "modeled_on": "mortgages exceed value (no equity)", "cause_bucket": "no-equity",
+   "values": [{"source_id": "assessor", "tax_year": 2024, "basis": "assessed", "value": 200000}],
+   "docs": [
+     {"source_id": "rec", "instrument_uid": "M1", "doc_type": "MORTGAGE", "amount": 150000, "released": false},
+     {"source_id": "rec", "instrument_uid": "M2", "doc_type": "DEED_OF_TRUST", "amount": 100000, "released": false}],
+   "expect": [{"source_id": "assessor", "value_less": -50000.0, "without_amount": 0}],
+   "source_note": "200000 value, 150000 + 100000 open liens -> -50000 (underwater)"},
+
+  {"id": "eq-released-ignored", "modeled_on": "a released mortgage does not count", "cause_bucket": "equity-present",
+   "values": [{"source_id": "assessor", "tax_year": 2024, "basis": "appraised", "value": 300000}],
+   "docs": [{"source_id": "rec", "instrument_uid": "M1", "doc_type": "MORTGAGE", "amount": 120000, "released": true}],
+   "expect": [{"source_id": "assessor", "value_less": 300000.0, "without_amount": 0}],
+   "source_note": "the only mortgage is released, so nothing is subtracted"},
+
+  {"id": "eq-unknown-amount-upper-bound", "modeled_on": "open mortgage stating no amount", "cause_bucket": "equity-upper-bound",
+   "values": [{"source_id": "assessor", "tax_year": 2024, "basis": "appraised", "value": 300000}],
+   "docs": [{"source_id": "rec", "instrument_uid": "M1", "doc_type": "MORTGAGE", "amount": null, "released": false}],
+   "expect": [{"source_id": "assessor", "value_less": 300000.0, "without_amount": 1}],
+   "source_note": "an open mortgage with no stated principal is counted but not subtracted: the figure is an upper bound"},
+
+  {"id": "eq-non-mortgage-ignored", "modeled_on": "a deed in the stack is not a lien", "cause_bucket": "equity-present",
+   "values": [{"source_id": "assessor", "tax_year": 2024, "basis": "appraised", "value": 300000}],
+   "docs": [{"source_id": "rec", "instrument_uid": "D1", "doc_type": "DEED", "amount": 999999, "released": false}],
+   "expect": [{"source_id": "assessor", "value_less": 300000.0, "without_amount": 0}],
+   "source_note": "only MORTGAGE / DEED_OF_TRUST are netted; a DEED is ignored"},
+
+  {"id": "eq-two-value-sources", "modeled_on": "appraised and assessed netted separately", "cause_bucket": "equity-present",
+   "values": [
+     {"source_id": "appraiser", "tax_year": 2024, "basis": "appraised", "value": 300000},
+     {"source_id": "assessor", "tax_year": 2024, "basis": "assessed", "value": 250000}],
+   "docs": [{"source_id": "rec", "instrument_uid": "M1", "doc_type": "MORTGAGE", "amount": 120000, "released": false}],
+   "expect": [
+     {"source_id": "appraiser", "value_less": 180000.0, "without_amount": 0},
+     {"source_id": "assessor", "value_less": 130000.0, "without_amount": 0}],
+   "source_note": "each value source is netted on its own against the same open mortgage"},
+
+  {"id": "eq-no-mortgages", "modeled_on": "parcel with no recorded mortgages", "cause_bucket": "equity-present",
+   "values": [{"source_id": "assessor", "tax_year": 2024, "basis": "appraised", "value": 300000}],
+   "docs": [],
+   "expect": [{"source_id": "assessor", "value_less": 300000.0, "without_amount": 0}],
+   "source_note": "no mortgage docs at all: full value stands as gross equity"},
+
+  {"id": "eq-mixed-known-unknown", "modeled_on": "one stated mortgage and one with no amount", "cause_bucket": "equity-upper-bound",
+   "values": [{"source_id": "assessor", "tax_year": 2024, "basis": "appraised", "value": 400000}],
+   "docs": [
+     {"source_id": "rec", "instrument_uid": "M1", "doc_type": "MORTGAGE", "amount": 100000, "released": false},
+     {"source_id": "rec", "instrument_uid": "M2", "doc_type": "MORTGAGE", "amount": null, "released": false}],
+   "expect": [{"source_id": "assessor", "value_less": 300000.0, "without_amount": 1}],
+   "source_note": "only the stated 100000 is subtracted; the no-amount mortgage leaves the figure an upper bound"},
+
+  {"id": "eq-released-and-open", "modeled_on": "one mortgage released, one still open", "cause_bucket": "equity-present",
+   "values": [{"source_id": "assessor", "tax_year": 2024, "basis": "appraised", "value": 300000}],
+   "docs": [
+     {"source_id": "rec", "instrument_uid": "M1", "doc_type": "MORTGAGE", "amount": 100000, "released": false},
+     {"source_id": "rec", "instrument_uid": "M2", "doc_type": "MORTGAGE", "amount": 50000, "released": true}],
+   "expect": [{"source_id": "assessor", "value_less": 200000.0, "without_amount": 0}],
+   "source_note": "only the open 100000 mortgage is subtracted; the released 50000 is ignored"}
+ ]
+}
