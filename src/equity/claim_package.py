@@ -204,6 +204,9 @@ def _open_mortgages_on(con: duckdb.DuckDBPyConnection, uid: str, on: date,
                 ON ri.source_id = r.source_id AND ri.instrument_uid = r.from_uid
               WHERE r.source_id = i.source_id AND r.to_uid = i.instrument_uid
                 AND r.ref_type = 'releases' AND ri.recorded_on <= ?) {paid} {own}
+          AND NOT EXISTS (  -- the same loan recorded a second time (matching.recorded_again)
+              SELECT 1 FROM instrument_refs a WHERE a.source_id = i.source_id
+                AND a.from_uid = i.instrument_uid AND a.ref_type = 'recorded_again')
         ORDER BY i.recorded_on, ref""", [uid, on, on, *([on] if paid else [])])  # noqa: S608  # fmt: skip
     known = sum(float(r["amount"]) for r in rows if r["amount"] is not None)
     return {"covered": covered, "mortgages": rows, "principal_known": known,
