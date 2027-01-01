@@ -34,7 +34,7 @@ parties:
     address: {line1: MAIL_LINE4, city: MAIL_CITY, state: MAIL_STATE, zip: MAIL_ZIP}
   - {role: creditor, const: Parish of Lafayette, person_names: false}
 parcel: {kind: pin, field: ASMNTNUM, county_fips: "22055"}
-extra_pii: [PROPERTY_LOCATION, MAIL_LINE1]
+extra_pii: [PROPERTY_LOCATION, PROPERTY_DESCRIPTION, MAIL_LINE1]
 tax_sale_events:
   - {stage: adjudicated, date: listed}
 terms:
