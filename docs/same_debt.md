@@ -62,15 +62,17 @@ payoff came between the two papers, so it may be a second loan (one is open eith
 way).
 
 **One payoff closes both papers** (`payoff_links.close_repeats`). The payoffs are read a second time
-with each repeated loan as one loan, at its last recording. A payoff from the first recording to the
-last is set aside, and one under 90 days after the last closes nothing: either may let go of the
-first, mistaken paper. Only `paid` is taken from that second reading.
+with each repeated loan as one loan. A payoff counts for it only when it fits every one of its
+papers. One recorded before the last of them, or under 90 days after it, or by a lender only one of
+them names, is a doubt: it closes neither this loan nor another. Only `paid` is taken from that
+second reading.
 
-In Dauphin 45 repeats had payoffs that fit both papers; this closes 39 of them, 3 that were
-`likely_paid`, and 12 other loans on those lots that the repeat had left in doubt. All 42 repeats were
-read against every paper on the parcel and look right. The 6 left have a second loan the payoff may
-belong to, or a payoff by another lender. In Butler, with its citations hidden, 45 of the 45 repeats it
-closes are paid, and 55 of 59 with every lender hidden behind MERS.
+In Dauphin 45 repeats had payoffs that fit both papers; this closes 39 of them, 4 that were
+`likely_paid`, and 12 other loans on those lots that the repeat had left in doubt. All 55 were read
+against the papers on the parcel and look right. The 6 left have a second loan the payoff may belong
+to, or a payoff by another lender. In Butler, with its citations hidden, 46 of the 46 repeats it
+closes are paid, and 57 of 61 with every lender hidden behind MERS. Three papers and two payoffs are
+read as one loan and closed; if they were two loans or three, one may still be open.
 
 The index stores each as an `instrument_refs` row of type `recorded_again`, from the later paper to
 the earlier. **The rule wrote it; the recorder's index does not say so.** `v_parcel_equity`,

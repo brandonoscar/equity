@@ -362,11 +362,12 @@ UPDATE rl_pair SET tie = 0 WHERE tie IN (4, 5)
     JOIN rl_names rb ON rb.instrument_uid = r.instrument_uid AND rb.role = 'borrower'
     JOIN rl_names mb ON mb.instrument_uid = m.instrument_uid AND mb.role = 'borrower'
                     AND mb.k = rb.k
+    LEFT JOIN rl_again a ON a.uid = m.instrument_uid
     WHERE r.instrument_uid IN (SELECT release_uid FROM rl_bought)
       AND m.instrument_uid NOT IN (SELECT mortgage_uid FROM rl_cited)
       AND (r.instrument_uid, m.instrument_uid)
           NOT IN (SELECT (release_uid, mortgage_uid) FROM rl_new)
-    GROUP BY r.instrument_uid HAVING count(DISTINCT m.instrument_uid) = 1)
+    GROUP BY r.instrument_uid HAVING count(DISTINCT coalesce(a.loan, m.instrument_uid)) = 1)
 """  # noqa: S608 - only the two day counts are interpolated
 
 # Only one of the papers prints the borrower's suffix: whoever the lender is, it may be a father's
@@ -379,6 +380,8 @@ OPTIONAL = {
     "k VARCHAR",
     "rl_suffix": "instrument_uid VARCHAR, k VARCHAR, sfx VARCHAR",
     "rl_source": "instrument_uid VARCHAR, source VARCHAR",
+    # the papers of one loan recorded twice, for a caller that reads them as one
+    "rl_again": "loan VARCHAR, uid VARCHAR",
 }
 
 # A pair whose tie is above this is a doubt: a possible answer that closes nothing.
@@ -586,6 +589,11 @@ def link(con: duckdb.DuckDBPyConnection) -> None:
     con.execute(BOUGHT_SQL)
     con.execute(PURCHASE_SQL)
     con.execute(SUFFIX_SQL)
+    settle(con)
+
+
+def settle(con: duckdb.DuckDBPyConnection) -> None:
+    """Build rl_link from rl_pair (and the copies)."""
     rows = resolve(
         con.execute("SELECT release_uid, mortgage_uid, tie FROM rl_pair ORDER BY ALL").fetchall()
     )

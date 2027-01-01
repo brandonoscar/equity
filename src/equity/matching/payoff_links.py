@@ -124,7 +124,8 @@ SELECT DISTINCT mortgage_uid, k FROM pl_held EXCEPT
 SELECT instrument_uid, k FROM rl_names WHERE role = 'lender';
 CREATE OR REPLACE TEMP TABLE pl_firm AS  -- held by an assignment that fits this loan alone
 SELECT DISTINCT mortgage_uid, k FROM pl_held WHERE by_uid IN (
-    SELECT by_uid FROM pl_held GROUP BY by_uid HAVING count(DISTINCT mortgage_uid) = 1)
+    SELECT h.by_uid FROM pl_held h LEFT JOIN rl_again a ON a.uid = h.mortgage_uid
+    GROUP BY h.by_uid HAVING count(DISTINCT coalesce(a.loan, h.mortgage_uid)) = 1)
 """
 
 # Pairs that are only a doubt, so they close nothing by themselves nor by counting: a payoff by an
@@ -132,7 +133,9 @@ SELECT DISTINCT mortgage_uid, k FROM pl_held WHERE by_uid IN (
 # near name and fits several.
 DOUBT_SQL = """
 CREATE OR REPLACE TEMP TABLE pl_doubt AS
-WITH many AS (SELECT release_uid FROM rl_pair GROUP BY 1 HAVING count(DISTINCT mortgage_uid) > 1),
+WITH many AS (
+    SELECT p.release_uid FROM rl_pair p LEFT JOIN rl_again a ON a.uid = p.mortgage_uid
+    GROUP BY 1 HAVING count(DISTINCT coalesce(a.loan, p.mortgage_uid)) > 1),
 by_near AS (
     SELECT DISTINCT p.release_uid, p.mortgage_uid
     FROM rl_pair p JOIN many USING (release_uid) JOIN pl_near n ON n.uid = p.release_uid
@@ -143,6 +146,26 @@ by_assignee AS (
         WHERE n.instrument_uid = p.release_uid AND n.role = 'lender'
           AND f.mortgage_uid = p.mortgage_uid))
 SELECT * FROM by_near UNION SELECT * FROM by_assignee
+"""
+
+# The papers of a loan recorded twice (rl_again) become one loan, after every paper was paired on
+# its own. A payoff that fits each of them fits the loan as the weakest of those pairs does. One
+# that does not fit them all (recorded before the last, or too soon after it, or by a lender only
+# one of them names) is a doubt: it may be this loan's, so it closes neither this nor another.
+MERGE_SQL = """
+CREATE OR REPLACE TEMP TABLE pl_merged AS
+WITH papers AS (SELECT loan, count(*) AS n FROM rl_again GROUP BY loan)
+SELECT p.release_uid, a.loan AS mortgage_uid,
+       CASE WHEN count(*) < any_value(n) THEN greatest(max(p.tie), 4) ELSE max(p.tie) END AS tie,
+       bool_and(p.same_person) AS same_person
+FROM rl_pair p JOIN rl_again a ON a.uid = p.mortgage_uid JOIN papers USING (loan)
+GROUP BY p.release_uid, a.loan;
+DELETE FROM rl_pair WHERE mortgage_uid IN (SELECT uid FROM rl_again);
+INSERT INTO rl_pair BY NAME SELECT * FROM pl_merged;
+INSERT INTO rl_soon SELECT DISTINCT s.release_uid, a.loan FROM rl_soon s
+JOIN rl_again a ON a.uid = s.mortgage_uid WHERE a.loan <> a.uid;
+INSERT INTO pl_doubt SELECT DISTINCT d.release_uid, a.loan FROM pl_doubt d
+JOIN rl_again a ON a.uid = d.mortgage_uid WHERE a.loan <> a.uid
 """
 
 
@@ -274,7 +297,9 @@ def load_heirs(path: Path = HEIRS) -> list[tuple[str, str, date]]:
 
 def solve(con: duckdb.DuckDBPyConnection, spec: Mapping[str, Any]) -> dict[str, int]:
     """Build pay_link(mortgage_uid, status, release_uid, basis, candidates, releases, first_on,
-    last_on) from pl_doc, pl_lot, pl_name and pl_cited. Returns its rows by status."""
+    last_on) from pl_doc, pl_lot, pl_name and pl_cited. Returns its rows by status. The papers of
+    one loan in rl_again(loan, uid), if the caller made it, are read as that loan."""
+    con.execute("CREATE TEMP TABLE IF NOT EXISTS rl_again (loan VARCHAR, uid VARCHAR)")
     con.execute("CREATE OR REPLACE TEMP TABLE pl_heir (was VARCHAR, now VARCHAR, on_ DATE)")
     con.executemany("INSERT INTO pl_heir VALUES (name_key(?), name_key(?), ?)", load_heirs())
     for sql in ";\n".join((INPUTS_SQL, HEIR_SQL, NEAR_SQL)).split(";\n"):
@@ -282,6 +307,9 @@ def solve(con: duckdb.DuckDBPyConnection, spec: Mapping[str, Any]) -> dict[str, 
         con.execute(sql, {k: v for k, v in given.items() if f"${k}" in sql})
     release_links.link(con)
     con.execute(DOUBT_SQL)
+    if con.execute("SELECT 1 FROM rl_again LIMIT 1").fetchone():
+        con.execute(MERGE_SQL)
+        release_links.settle(con)
     # the pairing again with every too soon payoff (whatever the purchase deeds say) and every
     # pl_doubt pair a doubt, so it neither closes its loan nor pushes another payoff onto a second
     # one (pay_sure); and what every reading would need if each doubtful pair were a good one: all
@@ -421,10 +449,10 @@ def close_repeats(
     paper of a loan that reading pays: {source: loans closed, repeats counted once}.
 
     Runs after apply_to_index and recorded_again.apply_to_index, whose references say which
-    papers are one loan. The loan is read at its last recording, so a payoff under 90 days
-    after it closes nothing, and one between the recordings is set aside: either may let go of the
-    first, mistaken paper. Only `paid` is
-    taken from this reading; a loan it does not pay keeps its first answer."""
+    papers are one loan. A payoff closes it only if it fits every one of them (MERGE_SQL). One
+    recorded between them, or under 90 days after the last, closes nothing: it may let go of the
+    first, mistaken paper. Only `paid` is taken from this reading; a loan it does not pay keeps
+    its first answer."""
     done: dict[str, int] = {}
     held = {str(s) for (s,) in con.execute(
         "SELECT DISTINCT source_id FROM instrument_refs WHERE ref_type = 'recorded_again'"
@@ -438,33 +466,22 @@ def close_repeats(
             con.execute("""CREATE OR REPLACE TEMP TABLE pl_first AS
                 SELECT * EXCLUDE (source_id) FROM payoff_links
                 WHERE source_id = ?""", [sid])  # fmt: skip
-            con.execute("""CREATE OR REPLACE TEMP TABLE pl_again AS  -- each paper, and the last
-                WITH ref AS (SELECT DISTINCT from_uid, to_uid FROM instrument_refs
-                             WHERE source_id = $sid AND ref_type = 'recorded_again'),
-                paper AS (SELECT to_uid AS loan, from_uid AS uid FROM ref
-                          UNION SELECT to_uid, to_uid FROM ref)
-                SELECT p.loan, p.uid, first(p.uid) OVER (PARTITION BY p.loan
-                           ORDER BY i.recorded_on DESC, p.uid DESC) AS last_uid
-                FROM paper p JOIN instruments i
-                  ON i.source_id = $sid AND i.instrument_uid = p.uid""", {"sid": sid})  # fmt: skip
+            con.execute(
+                """CREATE OR REPLACE TEMP TABLE rl_again AS
+                SELECT to_uid AS loan, from_uid AS uid FROM instrument_refs
+                WHERE source_id = $sid AND ref_type = 'recorded_again'
+                UNION SELECT to_uid, to_uid FROM instrument_refs
+                WHERE source_id = $sid AND ref_type = 'recorded_again'""",
+                {"sid": sid},
+            )
             _clear(con, sid)
             _read_index(con, sid)
-            # set aside: every payoff on the lot from the first recording to the last. It may have
-            # let go of the first paper, so it must not be pinned on another loan
-            con.execute("""DELETE FROM pl_doc WHERE doc_type = 'RELEASE' AND uid IN (
-                SELECT r.uid FROM pl_doc r JOIN pl_lot x USING (uid) JOIN (
-                    SELECT l.lot, min(d.recorded_on) AS since, max(d.recorded_on) AS until
-                    FROM pl_again a JOIN pl_doc d USING (uid) JOIN pl_lot l USING (uid)
-                    GROUP BY l.lot, a.loan) w
-                  ON w.lot = x.lot AND r.recorded_on BETWEEN w.since AND w.until)""")
-            con.execute("DELETE FROM pl_doc WHERE uid IN (SELECT uid FROM pl_again "
-                        "WHERE uid <> last_uid)")  # fmt: skip
             solve(con, spec)
             con.execute("""CREATE OR REPLACE TEMP TABLE pl_second AS
                 WITH new AS (
                     SELECT coalesce(a.uid, l.mortgage_uid) AS mortgage_uid,
                            l.* EXCLUDE (mortgage_uid)
-                    FROM pay_link l LEFT JOIN pl_again a ON a.last_uid = l.mortgage_uid
+                    FROM pay_link l LEFT JOIN rl_again a ON a.loan = l.mortgage_uid
                     WHERE l.status = 'paid'
                       AND coalesce(a.uid, l.mortgage_uid) NOT IN (
                           SELECT mortgage_uid FROM pl_first WHERE status = 'paid'))
@@ -473,9 +490,10 @@ def close_repeats(
                 ORDER BY mortgage_uid""")
             _store(con, sid, "pl_second")
             row = con.execute("""SELECT count(DISTINCT coalesce(a.loan, s.mortgage_uid))
-                FROM pl_second s LEFT JOIN pl_again a ON a.uid = s.mortgage_uid
+                FROM pl_second s LEFT JOIN rl_again a ON a.uid = s.mortgage_uid
                 WHERE s.status = 'paid' AND s.mortgage_uid NOT IN (
                     SELECT mortgage_uid FROM pl_first WHERE status = 'paid')""").fetchone()
+            con.execute("DROP TABLE rl_again")
             con.execute("COMMIT")
         except Exception:
             con.execute("ROLLBACK")
