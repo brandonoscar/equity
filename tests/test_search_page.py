@@ -875,6 +875,25 @@ def test_a_paper_the_index_itself_hides_finds_nobody(odd: duckdb.DuckDBPyConnect
     assert who is None or not [d for d in who["papers"] if d["source_id"] == BOOK]
 
 
+def test_papers_numbered_another_way_than_the_roll_are_told(
+    odd: duckdb.DuckDBPyConnection,
+) -> None:
+    """Dauphin County, Pennsylvania prints a longer number on its papers than on its roll."""
+    said = "recorded papers are not on its property roll"
+    site = web.Site(odd, web.Page(sp.coverage(odd, {})))
+    assert said not in _ok(site, f"/parcel?id={FAR}")  # its one paper's number is on the roll
+    odd.execute("INSERT INTO instrument_parcels (source_id, instrument_uid, parcel_uid) "
+                "VALUES (?, ?, ?)", [BOOK, f"{BOOK}:2", f"{FAR}-000-0000"])  # fmt: skip
+    site = web.Site(odd, web.Page(sp.coverage(odd, {})))
+    page = _ok(site, f"/parcel?id={FAR}")
+    assert "1 of the 2 parcel numbers" in page and said in page
+    assert "1 of the 2 numbers they print are not on the roll" in _ok(site, "/coverage")
+    odd.execute("DELETE FROM instrument_parcels WHERE parcel_uid = ?", [FAR])
+    site = web.Site(odd, web.Page(sp.coverage(odd, {})))
+    assert "All of the 1 parcel numbers" in _ok(site, f"/parcel?id={FAR}")
+    assert said not in _ok(site, f"/parcel?id={LOT}")  # another county
+
+
 def test_a_value_no_roll_lists_is_found_and_its_source_named(
     odd: duckdb.DuckDBPyConnection,
 ) -> None:

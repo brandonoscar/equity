@@ -33,6 +33,7 @@ from equity.search_index import connect
 T = TypeVar("T")
 HOST = "127.0.0.1"  # this machine only: never an option
 PORT = 8765
+OFF_ROLL = 0.05  # say so on a property's page when more than this share of numbers is off the roll
 READERS = 4  # questions answered at once
 THREADS = 2  # processor threads each may use, so several people do not queue for them
 
@@ -382,7 +383,9 @@ class Page:
                 e(self.county(c)), f"{c['properties']:,}" if c["properties"] else "none held",
                 f"{c['addressed']:,}" if c["properties"] else "",
                 f"{c['papers']:,}" if c["papers"] else "none held", e(span),
-                f"{c['on_parcel']:,}" if c["papers"] else "",
+                (f"{c['on_parcel']:,}" if c["papers"] else "") + (
+                    f"<div class=ref>{c['off_roll']:,} of the {c['numbers']:,} numbers they print "
+                    "are not on the roll</div>" if c["properties"] and c["off_roll"] else ""),
                 f"{c['lost']:,}" if c["papers"] or c["lost"] else "",
                 f"{c['sales']:,}" if c["sales"] else "none held",
                 f"{c['lists']:,}" if c["lists"] else "none held",
@@ -618,9 +621,20 @@ class Page:
         out.append(f"<p class=ref>{e(refs)}Answered in {took:.2f} seconds.</p>")
         return self.shell(place(p) or p["uid"], "".join(out))
 
+    def off_roll(self, p: dict[str, Any]) -> str:
+        """Why a paper here may be missing: the county's papers number parcels another way."""
+        c = self.by_fips.get(p["uid"][:5])
+        if not c or not c["properties"] or c["off_roll"] <= OFF_ROLL * c["numbers"]:
+            return ""
+        every = c["off_roll"] == c["numbers"]
+        return (f"<p class=note>{'All' if every else f'{c["off_roll"]:,}'} of the "
+                f"{c['numbers']:,} parcel numbers printed on {e(self.county(c))}'s recorded papers "
+                "are not on its property roll, so a mortgage or lien on this property can be "
+                "missing here. Look under the owner's name too.</p>")  # fmt: skip
+
     def on_parcel(self, p: dict[str, Any]) -> str:
         newest = f", the newest {len(p['papers'])} shown" if p["on_it"] > len(p["papers"]) else ""
-        out = [f"<h2>Recorded on this property ({p['on_it']:,}{newest})</h2>"]
+        out = [f"<h2>Recorded on this property ({p['on_it']:,}{newest})</h2>", self.off_roll(p)]
         if p["papers"]:
             out.append(table(["Date", "Paper", "Amount", "Names on it"], [
                 [e(sp.printed_date(d["recorded_on"])), paper_name(d)

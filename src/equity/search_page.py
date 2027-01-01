@@ -1103,11 +1103,12 @@ def read_dates(con: duckdb.DuckDBPyConnection, source: Any) -> dict[str, dict[st
 
 
 def coverage(con: duckdb.DuckDBPyConnection, read: dict[str, dict[str, str]]) -> dict[str, Any]:
-    """Per county of the states in the index: properties, recorded papers (how many print a parcel
-    number, how many print neither that nor a name, first and last date), sales an assessor or the
-    state lists, tax and code lists, and court judgments; what the index holds none of; and each
-    source's age. A county with nothing is listed as not held. `nowhere`: the papers and sales whose
-    source gives no county; `private`: how many papers and cases find nobody (ready)."""
+    """Per county of the states in the index: properties; recorded papers (how many print a parcel
+    number, how many print neither that nor a name, first and last date), the parcel numbers they
+    print and how many of those the roll does not list (written another way, or gone); sales an
+    assessor or the state lists, tax and code lists, and court judgments; what the index holds none
+    of; and each source's age. A county with nothing is listed as not held. `nowhere`: the papers
+    and sales whose source gives no county; `private`: how many papers and cases find nobody."""
     held = con.execute("SELECT DISTINCT state FROM sources WHERE state IS NOT NULL ORDER BY 1")
     states = [str(r[0]) for r in held.fetchall()]
     ready(con)
@@ -1116,6 +1117,8 @@ def coverage(con: duckdb.DuckDBPyConnection, read: dict[str, dict[str, str]]) ->
         "addressed",
         "papers",
         "on_parcel",
+        "numbers",
+        "off_roll",
         "lost",
         "by_name",
         "lists",
@@ -1192,6 +1195,16 @@ def coverage(con: duckdb.DuckDBPyConnection, read: dict[str, dict[str, str]]) ->
         else:
             c["sales"] += int(sold)
             c["lists"] += int(n) - int(sold)
+    for f, n, off in con.execute("""
+        WITH printed AS (SELECT DISTINCT left(parcel_uid, 5) AS fips,
+                                md5_number_lower(parcel_uid) AS h
+                         FROM instrument_parcels SEMI JOIN _books USING (source_id)),
+             roll AS (SELECT DISTINCT md5_number_lower(parcel_uid) AS h FROM parcels
+                      WHERE left(parcel_uid, 5) IN (SELECT fips FROM printed))
+        SELECT fips, count(*), count(*) FILTER (roll.h IS NULL)
+        FROM printed LEFT JOIN roll USING (h) GROUP BY 1""").fetchall():  # fmt: skip
+        if f in table:
+            table[f]["numbers"], table[f]["off_roll"] = int(n), int(off)
     unplaced = 0  # judgments whose court gives a state and no county
     for f, n, lo, hi, sids in con.execute(f"""
         WITH place AS (SELECT source_id, case_uid, min(left(jurisdiction, 5)) AS fips

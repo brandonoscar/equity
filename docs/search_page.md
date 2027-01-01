@@ -52,6 +52,8 @@ says that it does not know.
   street address.
 - **None held means looked for.** A list that is cut says how many there are. An owner whose name is
   one word or marked is named as not looked up, and a page of one county says so.
+- **A county whose papers number parcels another way** than its roll says so on every property, with
+  how many: a mortgage there can be missing from the property's own list.
 - **No debt is called open.** A payoff often does not say which paper it pays. "Paid off" is shown
   only where a recorded release cites the paper, or the record itself says satisfied.
 - **Who owes a judgment** is the court's own list of debtors where the source prints one, else the
@@ -108,6 +110,9 @@ or housing decisions (FCRA).
 - Recorded papers are held for 7 counties: Philadelphia most of them, then Chester, Dauphin and
   Butler, and lists from legal journals for Carbon, Susquehanna and Wayne. 1,475,234 print no
   parcel number, and 41,970 listed papers have neither that nor a name.
+- All 82,057 parcel numbers printed on Dauphin's papers are longer than the ones on its roll, so none
+  of its papers shows on a property's own page. They are found by name, and each Dauphin property
+  says so. In Philadelphia 862 of 495,975 are not on the roll.
 - Court judgments are held for 16 counties (York 186,557, Dauphin 84,879, Cumberland 70,647, and
   others). Tax or code lists are held for all 67.
 - The recorder indexes of Beaver, Cambria, Lackawanna and Lancaster had not finished loading, so
