@@ -900,6 +900,9 @@ SORT_KEYS = (("names", "name_key"), ("name_words", "word"), ("owners", "party_id
              ("listing_numbers", "instrument_uid"), ("role_last_seen", "sos_id"),
              ("judgment_ids", "case_uid"), ("judgment_obligors", "party_id"),
              ("instrument_cases", "instrument_uid"), ("court_land", "subject_id"))  # fmt: skip
+# how an export's tables are sorted, and loaded back by pull
+EXPORT_ORDER = dict(SORT_KEYS) | {"sources": "source_id", "word_sounds": "sound",
+                                  "word_edits": "del"}  # fmt: skip
 LAKE_TABLES = ("party", "owner_snapshot", "parcel", "parcel_assessment", "address", "instrument",
                "instrument_party",
     "instrument_parcel",
@@ -2087,6 +2090,32 @@ def sort_table(con: duckdb.DuckDBPyConnection, table: str, key: str, work: Path)
     con.execute(f"CREATE TABLE {table} AS SELECT * FROM read_parquet(?)", [files])  # noqa: S608
     con.execute("CHECKPOINT")
     shutil.rmtree(work, ignore_errors=True)
+
+
+def insert_in_order(con: duckdb.DuckDBPyConnection, table: str, key: str,
+                    files: list[str]) -> None:  # fmt: skip
+    """Load an export's parts into table in the order of its key. The export sorts a table, but
+    several threads write its parts side by side, so read back as they come the rows are only
+    roughly in order: in the 2026-11 export a block of names overlapped 52 others, and every
+    lookup read them all. One key range at a time (about SORT_CHUNK_ROWS rows, by the parts' own
+    min and max), so no sort spills much."""
+    groups = con.execute("""
+        SELECT coalesce(stats_min_value, stats_min), row_group_num_rows
+        FROM parquet_metadata(?) WHERE path_in_schema = ? AND row_group_num_rows > 0
+    """, [files, key]).fetchall()  # fmt: skip
+    # (a group without a minimum, all NULL or longer than a statistic holds, only moves the cuts)
+    cuts, rows = [], 0
+    for low, n in sorted((str(low), int(n)) for low, n in groups if low is not None):
+        if rows and rows + n > SORT_CHUNK_ROWS and low not in cuts:
+            cuts.append(low)
+            rows = 0
+        rows += n
+    load = f"INSERT INTO {table} BY NAME SELECT * FROM read_parquet(?) WHERE "  # noqa: S608
+    for lo, hi in zip([None, *cuts], [*cuts, None], strict=True):
+        of = [f"{key} {op} ?" for op, cut in ((">=", lo), ("<", hi)) if cut is not None]
+        con.execute(f"{load} {' AND '.join(of) or f'{key} IS NOT NULL'} ORDER BY {key}",
+                    [files, *(cut for cut in (lo, hi) if cut is not None)])  # fmt: skip
+    con.execute(f"{load} {key} IS NULL", [files])
 
 
 def _sort_work(con: duckdb.DuckDBPyConnection) -> Path:
@@ -3327,7 +3356,7 @@ def upload_tables(con: duckdb.DuckDBPyConnection, store: Any, folder: str,
     Returns the manifest's words for them: the parts per table, their hashes, the rows."""
     import shutil
 
-    sort = dict(SORT_KEYS) | {"sources": "source_id", "word_sounds": "sound", "word_edits": "del"}
+    sort = EXPORT_ORDER
     shutil.rmtree(work, ignore_errors=True)
     parts: dict[str, list[str]] = {}
     hashes: dict[str, str] = {}  # lets a pull check each part, and skip those it already has
@@ -3573,7 +3602,9 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
             add_missing_columns(con, t, paths)  # an export can carry columns SCHEMA lacks
         con.execute("BEGIN TRANSACTION")
         con.execute(f"DELETE FROM {t}")  # noqa: S608
-        if paths:
+        if paths and t in EXPORT_ORDER:
+            insert_in_order(con, t, EXPORT_ORDER[t], paths)
+        elif paths:
             con.execute(f"INSERT INTO {t} BY NAME SELECT * FROM read_parquet(?)",  # noqa: S608
                         [paths])  # fmt: skip
         said = (manifest.get("rows") or {}).get(t)

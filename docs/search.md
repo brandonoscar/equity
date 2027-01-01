@@ -401,6 +401,26 @@ beside part of the "before" run, so its cold times are high; the warm ones compa
 | one business | 14.1 s (20.7) | 2.1 s (8.5) | 4.2 s (15.4) | 0.6 s (3.0) |
 | a category | 17 of 36 failed | 7.1 s (60.9) | 17 of 36 failed | 3.4 s (54.9) |
 
+**What a search reads** (2026-12-30, the same index, 8 names on an idle machine). A name asked for
+the first time takes 4 to 8 s and reads 1.2 to 1.9 GB; asked again it takes about 1.5 s. The time
+is the disk, and most of what is read is in four tables that are only roughly in order:
+
+- **`pull` now loads each table in the order of its key** (`insert_in_order`). An export's parts are
+  written by several threads, so loaded as they come a block of names overlapped up to 2,013
+  others, 52 on average, and every lookup read them. Loading takes as long as before (23.4 million
+  names: 27.5 s against 26.6 s). On cuts of the real tables a lookup of six keys reads 2 to 3 times
+  less (owners 51 to 22 MB, documents 63 to 22, names 77 to 32), with the same rows. An index
+  pulled before this keeps its order until it is pulled again. How much a whole search gains is
+  not measured: that takes another 34 GB pull.
+- **The judgment list looks up only what it shows** (`_may_list`). The collect grade needs each
+  parcel's owners, which lie all over `owners`. They were read for every row a filter went
+  through; now a row the other checks rule out is not looked up.
+
+| Judgments | Cold, before | Cold, now | Warm, before | Warm, now |
+|---|---|---|---|---|
+| Florida, or every state | 7.0 s | 0.5 s | 2.6 s | 0.2 s |
+| New York, collect grade A | 19.0 s | 0.3 s | 11.7 s | 0.3 s |
+
 17 of the 36 category questions (18 categories, in Ohio and in every state) used to fill the
 memory and then the disk (2.6 GB free) and answer nothing. All 36 now answer. The 19 that did
 answer went from up to 40 s to at most 6.5 s warm. The slowest left were every-state questions;
