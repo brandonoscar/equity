@@ -1,0 +1,16 @@
+# How many loaders may read one website, or one vendor's websites, at the same moment
+# (equity.site_lease). Every website is limited to one loader without being listed here.
+#
+# A group is every source whose website matches `hosts` (shell patterns) or whose adapter is one of
+# `adapters`, split by state where `split` says so. Inside one `lake run` the limits always hold.
+# Between machines (sessions, GitHub jobs) they hold once SITE_LEASE=1 is set, which is the
+# owner's decision: it is not set anywhere yet.
+
+groups:
+  # Owner ruling 2026-12-17: at most two Tyler loads at once in all, one in Texas and one elsewhere.
+  - name: tyler
+    hosts: ["*.tylerhost.net"]
+    adapters: [TylerSelfService]
+    split:
+      tx: 1      # sources whose id starts with tx.
+      other: 1   # all others
