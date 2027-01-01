@@ -41,7 +41,7 @@ def _lake(
         for i, (p, _, _) in docs.items() if p])  # fmt: skip
     _write(
         d / "instrument_ref" / "0.parquet",
-        [{"from_uid": f, "to_uid": t, "ref_type": r} for f, t, r in refs],
+        [{"from_uid": f, "to_uid": t, "ref_type": r, "source_id": SOURCE} for f, t, r in refs],
     )
     if lots:
         _write(

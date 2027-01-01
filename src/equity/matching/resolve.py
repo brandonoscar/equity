@@ -384,20 +384,27 @@ def hidden_type_filter(con: duckdb.DuckDBPyConnection, view: str = "d_inst") -> 
           ON h.source_id = i.source_id AND h.doc_type_raw = i.doc_type_raw
         WHERE i.instrument_uid IS NOT NULL
         GROUP BY ALL HAVING bool_and(h.source_id IS NOT NULL)""")  # noqa: S608 - internal view
+    # As restricted_docs.sync does, a reference is read within its own source: a paper cites
+    # a document of the same source_id, never one of another source that has the same number.
     about = ", ".join(f"'{t}'" for t in restricted_docs.ABOUT)
     while True:
         got = con.execute(f"""
             INSERT INTO hidden_debt_docs
-            WITH cites AS (
-                SELECT r.from_uid, bool_and(d.instrument_uid IS NOT NULL) AS only_hidden
-                FROM d_ref r LEFT JOIN hidden_debt_docs d ON d.instrument_uid = r.to_uid
-                GROUP BY r.from_uid
+            WITH about AS (
+                SELECT r.source_id, r.from_uid FROM d_ref r
+                JOIN hidden_debt_docs d ON d.source_id = r.source_id
+                                       AND d.instrument_uid = r.to_uid
             )
             SELECT i.source_id, i.instrument_uid FROM {view} i
-            JOIN cites c ON c.from_uid = i.instrument_uid AND c.only_hidden
-            WHERE NOT EXISTS (SELECT 1 FROM hidden_debt_docs d
-                              WHERE d.source_id = i.source_id
-                                AND d.instrument_uid = i.instrument_uid)
+            SEMI JOIN about a ON a.source_id = i.source_id AND a.from_uid = i.instrument_uid
+            ANTI JOIN hidden_debt_docs d
+                ON d.source_id = i.source_id AND d.instrument_uid = i.instrument_uid
+            ANTI JOIN (  -- it cites an ordinary document too
+                SELECT r.source_id, r.from_uid FROM d_ref r
+                SEMI JOIN about USING (source_id, from_uid)
+                ANTI JOIN hidden_debt_docs d
+                    ON d.source_id = r.source_id AND d.instrument_uid = r.to_uid
+            ) o ON o.source_id = i.source_id AND o.from_uid = i.instrument_uid
             GROUP BY ALL
             HAVING bool_and(i.doc_type IN ({about}) AND NOT regexp_matches(
                 coalesce(i.doc_type_raw, ''), '{restricted_docs.OTHER_LIEN}', 'i'))""").fetchone()  # noqa: S608
@@ -501,7 +508,7 @@ COLUMNS: dict[str, dict[str, str]] = {
     "instrument": {"instrument_uid": V, "source_id": V, "doc_type": V, "doc_type_raw": V,
                    "recorded_on": "DATE",
                    "principal_amount": "DOUBLE", "consideration": "DOUBLE", "jurisdiction": V},
-    "instrument_ref": {"from_uid": V, "to_uid": V, "ref_type": V},
+    "instrument_ref": {"from_uid": V, "to_uid": V, "ref_type": V, "source_id": V},
     "instrument_parcel": {"instrument_uid": V, "parcel_uid": V},
     "parcel_link": {"from_parcel_uid": V, "to_parcel_uid": V, "link_type": V},
     "record_coverage": {"county_fips": V, "record_class": V, "covered_from": "DATE",
