@@ -39,8 +39,8 @@
 # owner. Consideration is the deed price and the mortgage amount (189 of 189 deeds, 261 of 261
 # mortgages in the sample).
 #
-# Parcel numbers: the UPI, municipality-map-block-lot-unit. No Dauphin parcel source is loaded
-# yet; parcel_uid is 42043-<UPI as written> so a future parcel source keyed by UPI joins on it.
+# Parcel numbers: the UPI, municipality-map-block-lot-unit. parcel_uid is 42043-<UPI as written>;
+# pa.dauphin.parcels prints the first three groups, joined by config/parcel_id_rules.yaml.
 #
 # TODO(Brandon): confirm every mapping. In particular:
 #  - No judgments or liens: Pennsylvania judgments and most liens are docketed with the
@@ -49,7 +49,6 @@
 #    and LIEN is left unmapped (an unknown_doc_code data_issue flags any that appear).
 #  - Not loaded at all: NAME CHANGE and NAME ADD CHG (personal name changes). DECREE (could be a
 #    divorce decree) is left unmapped.
-#  - The UPI parcel_uid has no parcel source to join yet.
 
 platform: acclaim
 source_id: pa.dauphin.recorder_index
