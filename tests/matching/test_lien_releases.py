@@ -333,3 +333,70 @@ def test_how_a_financing_statement_ends(
     con = _index(tmp_path / "lake", tmp_path / "x.duckdb")
     (then,) = forensic.priority_stack(con, LOT, as_of=D("2015-06-01"))["fixture_filings"]
     assert then["status"] == "open"
+
+
+def test_a_payoff_of_another_kind_of_lien_or_for_two_lenders_settles_no_loan(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("tests.matching.test_lien_releases.NAMES", NAMES | LATER)
+    old = ("a1", "ASSIGNMENT", "2018-01-05", None, {"assignor": "c", "assignee": "x"})
+    now = ("m3", "MORTGAGE", "2021-01-05", 90000, LOAN)
+    paid = ("r1", "RELEASE", "2021-02-05", None, {"borrower": "o", "lender": "x"})
+    undated: Any = ("m2", "MORTGAGE", None, 9000, {"borrower": "o", "lender": "x"})
+    for n, theirs in enumerate([
+        ("j1", "JUDGMENT_LIEN", "2019-01-05", 5000, OWED),
+        ("f1", "FIXTURE_FILING", "2019-01-05", None, OWED),
+        ("c1", "LAND_CONTRACT", "2019-01-05", 5000, {"grantor": "x", "grantee": "o"}), undated,
+    ]):  # fmt: skip
+        assert _not_held(stack(tmp_path / str(n), [old, theirs, now, paid])) == ["a1"], theirs
+    other = ("a2", "ASSIGNMENT", "2018-03-05", None, {"assignor": "l", "assignee": "k2"})
+    both = ("r1", "RELEASE", "2021-02-05", None, {"lender": "x", "lender2": "k2"})
+    assert _not_held(stack(tmp_path / "two", [old, other, now, both])) == ["a1", "a2"]
+
+
+def test_a_holder_who_passed_its_loan_on_explains_no_later_paper(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("tests.matching.test_lien_releases.NAMES", NAMES | LATER)
+    loan = ("m1", "MORTGAGE", "2017-01-05", 90000, LOAN)
+    out = ("a1", "ASSIGNMENT", "2018-01-05", None, {"assignor": "l", "assignee": "x"})
+    cited = [("a1", "m1", "assigns")]
+    more = ("a2", "ASSIGNMENT", "2019-01-05", None, {"assignor": "l", "assignee": "k2"})
+    assert _not_held(stack(tmp_path / "a", [loan, out, more], cited)) == ["a2"]
+    again = ("a2", "ASSIGNMENT", "2019-01-05", None, {"assignor": "l", "assignee": "x"})
+    assert _not_held(stack(tmp_path / "b", [loan, out, again], cited)) == []  # a correction
+    # the mortgage was paid, on a day the index does not give
+    undated: Any = ("r1", "RELEASE", None, None, LOAN)
+    assert _not_held(stack(tmp_path / "c", [loan, undated, more],
+                           [("r1", "m1", "releases")])) == ["a2"]  # fmt: skip
+
+
+def test_a_renewal_filed_as_an_extension_is_followed(tmp_path: Path) -> None:
+    docs: list[Doc] = [("j1", "JUDGMENT_LIEN", "2000-01-05", 5000, OWED),
+                       ("e1", "EXTENSION", "2009-06-05", None, OWED),
+                       ("e2", "EXTENSION", "2019-06-05", None, OWED),
+                       ("m1", "MORTGAGE", "2012-01-05", 90000, LOAN)]  # fmt: skip
+    stack(tmp_path, docs, [("e1", "j1", "extends"), ("e2", "e1", "extends")])
+    con = _index(tmp_path / "lake", tmp_path / "x.duckdb")
+    got = {y: _doubts(forensic.priority_stack(con, LOT, as_of=D(f"{y}-01-05")))
+           for y in (2019, 2020, 2025)}  # fmt: skip
+    assert not [x for x in got[2025] + got[2020] if x[0] == "judgment_lapsed"]
+
+
+def test_a_financing_statement_and_its_continuations_are_one_filing(tmp_path: Path) -> None:
+    f1 = ("f1", "FIXTURE_FILING", "2010-01-05", None, {"debtor": "o", "creditor": "x"})
+    e1 = ("e1", "FIXTURE_FILING", "2014-12-05", None, {"debtor": "o", "creditor": "x"})
+    e2 = ("e2", "EXTENSION", "2019-12-05", None, {"debtor": "o", "creditor": "x"})
+    refs = [("e1", "f1", "extends"), ("e2", "e1", "extends")]
+    (f,) = stack(tmp_path / "a", [f1, e1, e2], refs)["fixture_filings"]
+    assert (f["ref"], f["status"], f["last_recorded"]) == (f"{OR}:f1", "open", D("2019-12-05"))
+    end = ("t1", "RELEASE", "2020-01-05", None, {"other": "x"})
+    (f,) = stack(tmp_path / "b", [f1, e1, e2, end],
+                 [*refs, ("t1", "e2", "releases")])["fixture_filings"]  # fmt: skip
+    assert (f["status"], f["ended_by"]) == ("ended", [f"{OR}:t1"])
+    undated: Any = ("t1", "RELEASE", None, None, {"other": "x"})
+    (f,) = stack(tmp_path / "c", [f1, undated])["fixture_filings"]
+    assert f["status"] == "may_have_ended"
+    by_lender = ("f1", "FIXTURE_FILING", "2010-01-05", None, {"debtor": "o", "lender": "x"})
+    (f,) = stack(tmp_path / "d", [by_lender, end])["fixture_filings"]
+    assert (f["status"], f["secured_party"]) == ("may_have_ended", [NAMES["x"]])

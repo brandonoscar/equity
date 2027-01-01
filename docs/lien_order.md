@@ -32,10 +32,11 @@ are, and the title report lists each doubt under its gaps.
 
 A loan is not missing when a mortgage here explains the paper: its lender or a later holder signed
 it before that mortgage was paid. Assignments are followed from one holder to the next, and every
-spelling of MERS is one name. So a second loan by the same lender, if it isn't loaded, is missed.
-Nor is it missing when it was paid since: a later payoff that cites nothing names the holder the
-paper leaves the loan with, no mortgage here could be what it paid, and there is a payoff for each
-missing loan of that holder.
+spelling of MERS is one name. A holder whose cited assignment passed the loan on explains nothing
+later, except the same assignment made once more. A second loan by the same lender, if it isn't
+loaded, is missed. Nor is it missing when it was paid since: a later payoff that cites nothing
+names the holder the paper leaves the loan with, no mortgage, lien, land contract or financing
+statement here could be what it paid, and there is a payoff for each loan it may be for.
 
 On 150 Dauphin parcels drawn by hash, 18 showed a missing loan before those rules and 10 after. All
 18 were read by hand: none of the 8 dropped was a missing loan still open.
@@ -47,8 +48,9 @@ it is listed here.
 ## Financing statements
 
 `fixture_filings` lists the financing statements (UCC filings in the land records) on the parcel:
-`open`, `ended` by a termination that cites it, or `may_have_ended` when a later termination cites
-nothing and names the same secured party. They state no amount, so no total, rank or equity figure
+`open`, `ended` by a termination that cites it or one of its continuations, or `may_have_ended`
+when a later or undated termination cites nothing and names the same secured party. A filing and
+its continuations are one row. They state no amount, so no total, rank or equity figure
 counts them, and the title report names those not ended under its gaps. A filing usually lapses
 after some years unless it is continued. That term is not applied: `last_recorded` gives the day to
 count from.
