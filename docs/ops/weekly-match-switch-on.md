@@ -1,6 +1,6 @@
 # Weekly match: can it be switched on?
 
-Read 2027-01-01, 1:33 PM ET. The match is off (`match.yml`, switched off Dec 27). Its next date would be
+Read 2027-01-01, 4:10 PM ET. The match is off (`match.yml`, switched off Dec 27). Its next date would be
 Monday, Jan 4, 5:13 AM ET.
 
 **Answer today: no. Leave it off on Jan 4.** Switched on now, all 85 runs would download their lists, up to $24
@@ -13,13 +13,13 @@ its own test on Jan 1, but the whole Pennsylvania run has not been tried with it
 
 | Step | Where it stands | Whose |
 |---|---|---|
-| 1. Merge the owner check (#531): a debt that names a property goes to review when today's owner is someone else | tested on Jan 1, below; GitHub's checks are running | owner's yes, asked Jan 1 |
-| 2. Test the whole Pennsylvania run with it, and read 50 new matches: at most 2 wrong | not started. The Jan 1 test left out the 20 court lists, and most likely the 23 debt lists #468 added | owner's yes to the download, $0.78 last time |
-| 3. Build the owner lookup once, for every run | 75 to 90 GB, $6.80 to $8.10, and it is stored | owner's yes |
-| 4. Three runs still held for missing data | below | owner accepts a gap, or waits (UT never finishes) |
+| 1. Test the whole Pennsylvania run with the owner check (#531), and read 50 new matches: at most 2 wrong | not started. The Jan 1 test left out the 20 court lists, and most likely the 23 debt lists #468 added | owner's yes to the download, $0.78 last time |
+| 2. Build the owner lookup once, for every run | 75 to 90 GB, $6.80 to $8.10, and it is stored | owner's yes |
+| 3. Three runs still held for missing data | below | owner accepts a gap, or waits (UT never finishes) |
 
-Merged on Jan 1: the match lists (#468, which brought in #361, #392 and #418), and the fixes for memory (#503),
-properties sold at a tax sale (#504), public bodies (#505) and a mistaken hold on Ohio's first run (#500).
+Merged on Jan 1: the match lists (#468, which brought in #361, #392 and #418), the fixes for memory (#503),
+properties sold at a tax sale (#504), public bodies (#505) and a mistaken hold on Ohio's first run (#500), and the
+owner check (#531): a debt that names a property goes to review when today's owner is someone else.
 
 Done since Dec 30: the hold on a run with missing data (#386), and keeping strangers with one name apart (#381,
 #357), are in `main` through #493. "Held" keeps the last stored result, but only 7 of the 85 runs have one
@@ -63,7 +63,7 @@ read that list itself is held. Accepting a gap in `config/match_gate.yaml` doesn
 | Confirmed debts where the debtor is not on today's roll | 19,407 of 106,677 | 1,906 of 59,339 | 468 of 26,653 | 5 of 4,496 |
 
 All 12 wrong ones are debts tied to a property whose owner has changed since. Most come from Philadelphia's tax
-list, which is from January 2022. The owner check (step 1) is meant to fix this. No wrong match in 30 still
+list, which is from January 2022. The owner check (#531) is meant to fix this. No wrong match in 30 still
 leaves room for about 1 in 10. These were drawn from all confirmed matches, so they can't be compared with the
 first test's new matches. The second row is an upper estimate: a misspelled name looks like a new owner.
 
@@ -165,7 +165,7 @@ copy is done and the runs can read it, the dollars, the download minutes and the
   rewrote it. On a 4-core machine with 16 GB, matching alone then took 47 minutes for New York, 16 for
   Florida, 11 for Harris County, TX and under a minute for Alaska. No Monday run on GitHub has used it yet.
 
-## Once the four steps are done
+## Once the three steps are done
 
 1. **Copy the stored results of NH and AZ-PIMA first.** The next step is the first time everything runs together,
    and it publishes: it replaces what is stored, with no undo in the matcher.
