@@ -723,14 +723,26 @@ def _streets(line: str) -> set[str]:
     return out
 
 
+_CANADA = re.compile(
+    r"(.+?)\s*,\s*([^,]+?)[\s,]+(AB|BC|MB|NB|NL|NS|NT|NU|ON|PE|QC|SK|YT)\b"
+    r"[\s,]*(?:[A-Z]\d[A-Z]\s?\d[A-Z]\d)?[\s,]*(?:CANADA)?", re.I)  # fmt: skip
+
+
+def in_canada(q: str) -> list[al.Reading]:
+    """A typed Canadian address ("12 Elm St, Testville, AB T0T 0T0"): address_lines.read knows
+    the states only, and many an owner of Arizona property gets mail in Canada."""
+    m = _CANADA.fullmatch(q.strip())
+    return [al.Reading(m[1], m[2], m[3].upper())] if m else []
+
+
 def unsplit_at(con: duckdb.DuckDBPyConnection, q: str) -> list[dict[str, Any]]:
     """Names at this address where the record's street line also holds its city, state and ZIP
-    (street_of) or the person the mail goes through (_streets). address_search looks a street up
-    by its whole line, so it does not find them. The street must be the one asked for, and any
-    city, state or ZIP asked for the record's."""
+    (street_of) or the person the mail goes through (_streets), and names at an address in Canada.
+    address_search looks a street up by its whole line, so it does not find them. The street must
+    be the one asked for, and any city, state or ZIP asked for the record's."""
     want: dict[str, list[al.Reading]] = defaultdict(list)
     keys: list[str] = []
-    for x in (al.Reading(q), *al.read(q)):
+    for x in (al.Reading(q), *al.read(q), *in_canada(q)):
         want[al.canon(x.street)].append(x)
         keys += [k for k in al.keys(x.street) if " " in k]
     starts = sorted({(k.split(" ")[0] if k[0].isdigit() else k) + " " for k in keys})

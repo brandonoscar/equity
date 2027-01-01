@@ -64,7 +64,8 @@ SOURCES: dict[str, dict[str, list[dict[str, Any]]]] = {
                     _at("m1", "PO BOX 77"),
                     _at("g1", "9 E BIRCH TEST ST  TESTVILLE WV 26199 1234"),
                     _at("g2", "C O A HELPER 31 CEDAR TEST ST TESTVILLE WV 26199"),
-                    _at("g3", "RR 2 BOX 40"), _at("t1", "TESTVILLE WV 26199")],
+                    _at("g3", "RR 2 BOX 40"), _at("t1", "TESTVILLE WV 26199"),
+                    _at("k1", "7 MAPLE TEST ST") | {"state": "AB", "zip5": None}],
         "parcel": [
             {"parcel_uid": LOT, "jurisdiction": "54107", "situs_address_id": "a1",
              "land_use_desc": "Residential <b>1</b> family", "parid_raw": LOT[6:]},
@@ -81,7 +82,8 @@ SOURCES: dict[str, dict[str, list[dict[str, Any]]]] = {
             {"parcel_uid": LOT2, "tax_year": 2026, "assessed_value": 5000},
         ],
         "party": [_who("o1", "ALDER JOAN", aid="m1"), _who("o2", "ALDER PETE", aid="m1"),
-                  _who("o3", "ALDER JOAN", "54105"), _who("o4", "<script>alert(1)</script>"),
+                  _who("o3", "ALDER JOAN", "54105"),
+                  _who("o4", "<script>alert(1)</script>", aid="k1"),
                   _who("o5", "CEDAR AL", "54105", "g1"), _who("o6", "DOGWOOD VI", aid="g2"),
                   _who("o7", "ELM RAY", aid="g3"), _who("o8", "FIR LEE JR", aid="t1"),
                   _who("o9", "FIR LEE SR", aid="t1"), _who("o11", "JAY KIT SR"),
@@ -334,6 +336,19 @@ def test_rural_routes_and_care_of_lines_are_found(
 ) -> None:
     got = [p["raw_name"] for p in sp.find(con, q)["parties"]["rows"]]
     assert got == ([f"{T} {name}"] if name else [])
+
+
+@pytest.mark.parametrize(("q", "found"), [
+    ("7 Maple Test St, Testville, AB", True), ("7 maple test street, testville ab T0T 0T0", True),
+    ("7 Maple Test St, Testville, Ab T0T0T0, Canada", True),
+    ("7 Maple Test St, Testville, BC", False), ("7 Maple Test St, Othertown, AB", False),
+    ("70 Maple Test St, Testville, AB", False),
+])  # fmt: skip
+def test_an_owner_with_mail_in_canada_is_found(
+    con: duckdb.DuckDBPyConnection, q: str, found: bool
+) -> None:
+    got = sp.find(con, q, how="address")
+    assert _lots(got["mailed"]) == ([LOT2] if found else [])
 
 
 def test_the_repeated_city_is_shown_once() -> None:
