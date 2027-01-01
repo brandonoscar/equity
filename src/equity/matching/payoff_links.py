@@ -388,6 +388,102 @@ WHERE source_id = $sid AND ref_type = 'releases' AND to_uid IS NOT NULL AND from
 )
 
 
+def _clear(con: duckdb.DuckDBPyConnection, sid: str) -> None:
+    """Take out the rows an earlier run added: a mortgage it called paid had no citation."""
+    con.execute(
+        """DELETE FROM instrument_refs WHERE source_id = $sid AND ref_type = 'releases'
+           AND EXISTS (SELECT 1 FROM payoff_links p WHERE p.source_id = $sid
+               AND p.status = 'paid' AND p.mortgage_uid = instrument_refs.to_uid
+               AND p.release_uid IS NOT DISTINCT FROM instrument_refs.from_uid)""",
+        {"sid": sid},
+    )
+    con.execute("DELETE FROM payoff_links WHERE source_id = ?", [sid])
+
+
+def _read_index(con: duckdb.DuckDBPyConnection, sid: str) -> None:
+    """The pl_* inputs of solve, for one source."""
+    given = {"sid": sid, "first_names": sorted(first_names())}
+    for sql in INDEX_SQL.split(";\n"):
+        con.execute(sql, {k: v for k, v in given.items() if f"${k}" in sql})
+
+
+def _store(con: duckdb.DuckDBPyConnection, sid: str, table: str) -> None:
+    con.execute(f"INSERT INTO payoff_links SELECT ?, * FROM {table}", [sid])  # noqa: S608
+    con.execute(f"""INSERT INTO instrument_refs (source_id, from_uid, to_uid, ref_type)
+        SELECT ?, release_uid, mortgage_uid, 'releases' FROM {table}
+        WHERE status = 'paid' ORDER BY mortgage_uid""", [sid])  # noqa: S608  # fmt: skip
+
+
+def close_repeats(
+    con: duckdb.DuckDBPyConnection, config: Mapping[str, Mapping[str, Any]] | None = None
+) -> dict[str, int]:
+    """Read the payoffs once more with each loan recorded twice as one loan, and close every
+    paper of a loan that reading pays: {source: loans closed, repeats counted once}.
+
+    Runs after apply_to_index and recorded_again.apply_to_index, whose references say which
+    papers are one loan. The loan is read at its last recording, so a payoff under 90 days
+    after it closes nothing, and one between the recordings is set aside: either may let go of the
+    first, mistaken paper. Only `paid` is
+    taken from this reading; a loan it does not pay keeps its first answer."""
+    done: dict[str, int] = {}
+    held = {str(s) for (s,) in con.execute(
+        "SELECT DISTINCT source_id FROM instrument_refs WHERE ref_type = 'recorded_again'"
+    ).fetchall()}  # fmt: skip
+    for sid, spec in (load_config() if config is None else config).items():
+        if sid not in held:
+            continue
+        con.execute(WORDS_MACRO)
+        con.execute("BEGIN TRANSACTION")
+        try:
+            con.execute("""CREATE OR REPLACE TEMP TABLE pl_first AS
+                SELECT * EXCLUDE (source_id) FROM payoff_links
+                WHERE source_id = ?""", [sid])  # fmt: skip
+            con.execute("""CREATE OR REPLACE TEMP TABLE pl_again AS  -- each paper, and the last
+                WITH ref AS (SELECT DISTINCT from_uid, to_uid FROM instrument_refs
+                             WHERE source_id = $sid AND ref_type = 'recorded_again'),
+                paper AS (SELECT to_uid AS loan, from_uid AS uid FROM ref
+                          UNION SELECT to_uid, to_uid FROM ref)
+                SELECT p.loan, p.uid, first(p.uid) OVER (PARTITION BY p.loan
+                           ORDER BY i.recorded_on DESC, p.uid DESC) AS last_uid
+                FROM paper p JOIN instruments i
+                  ON i.source_id = $sid AND i.instrument_uid = p.uid""", {"sid": sid})  # fmt: skip
+            _clear(con, sid)
+            _read_index(con, sid)
+            # set aside: every payoff on the lot from the first recording to the last. It may have
+            # let go of the first paper, so it must not be pinned on another loan
+            con.execute("""DELETE FROM pl_doc WHERE doc_type = 'RELEASE' AND uid IN (
+                SELECT r.uid FROM pl_doc r JOIN pl_lot x USING (uid) JOIN (
+                    SELECT l.lot, min(d.recorded_on) AS since, max(d.recorded_on) AS until
+                    FROM pl_again a JOIN pl_doc d USING (uid) JOIN pl_lot l USING (uid)
+                    GROUP BY l.lot, a.loan) w
+                  ON w.lot = x.lot AND r.recorded_on BETWEEN w.since AND w.until)""")
+            con.execute("DELETE FROM pl_doc WHERE uid IN (SELECT uid FROM pl_again "
+                        "WHERE uid <> last_uid)")  # fmt: skip
+            solve(con, spec)
+            con.execute("""CREATE OR REPLACE TEMP TABLE pl_second AS
+                WITH new AS (
+                    SELECT coalesce(a.uid, l.mortgage_uid) AS mortgage_uid,
+                           l.* EXCLUDE (mortgage_uid)
+                    FROM pay_link l LEFT JOIN pl_again a ON a.last_uid = l.mortgage_uid
+                    WHERE l.status = 'paid'
+                      AND coalesce(a.uid, l.mortgage_uid) NOT IN (
+                          SELECT mortgage_uid FROM pl_first WHERE status = 'paid'))
+                SELECT * FROM new
+                UNION ALL SELECT * FROM pl_first ANTI JOIN new USING (mortgage_uid)
+                ORDER BY mortgage_uid""")
+            _store(con, sid, "pl_second")
+            row = con.execute("""SELECT count(DISTINCT coalesce(a.loan, s.mortgage_uid))
+                FROM pl_second s LEFT JOIN pl_again a ON a.uid = s.mortgage_uid
+                WHERE s.status = 'paid' AND s.mortgage_uid NOT IN (
+                    SELECT mortgage_uid FROM pl_first WHERE status = 'paid')""").fetchone()
+            con.execute("COMMIT")
+        except Exception:
+            con.execute("ROLLBACK")
+            raise
+        done[sid] = int(row[0]) if row else 0
+    return done
+
+
 def apply_to_index(
     con: duckdb.DuckDBPyConnection, config: Mapping[str, Mapping[str, Any]] | None = None
 ) -> dict[str, dict[str, int]]:
@@ -401,25 +497,13 @@ def apply_to_index(
     for sid, spec in todo.items():
         con.execute("BEGIN TRANSACTION")
         try:
-            # the rows an earlier run added: a mortgage it called paid had no citation
-            con.execute(
-                """DELETE FROM instrument_refs WHERE source_id = $sid AND ref_type = 'releases'
-                   AND EXISTS (SELECT 1 FROM payoff_links p WHERE p.source_id = $sid
-                       AND p.status = 'paid' AND p.mortgage_uid = instrument_refs.to_uid
-                       AND p.release_uid IS NOT DISTINCT FROM instrument_refs.from_uid)""",
-                {"sid": sid})  # fmt: skip
-            con.execute("DELETE FROM payoff_links WHERE source_id = ?", [sid])
+            _clear(con, sid)
             if spec is None:
                 con.execute("COMMIT")
                 continue
-            for sql in INDEX_SQL.split(";\n"):
-                given = {"sid": sid, "first_names": sorted(first_names())}
-                con.execute(sql, {k: v for k, v in given.items() if f"${k}" in sql})
+            _read_index(con, sid)
             counts = solve(con, spec)
-            con.execute("INSERT INTO payoff_links SELECT ?, * FROM pay_link", [sid])
-            con.execute("""INSERT INTO instrument_refs (source_id, from_uid, to_uid, ref_type)
-                SELECT ?, release_uid, mortgage_uid, 'releases' FROM pay_link
-                WHERE status = 'paid' ORDER BY mortgage_uid""", [sid])  # fmt: skip
+            _store(con, sid, "pay_link")
             con.execute("COMMIT")
         except Exception:
             con.execute("ROLLBACK")

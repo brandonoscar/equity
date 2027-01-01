@@ -7,8 +7,9 @@ is stored as instrument_refs rows of ref_type 'recorded_again', from the later p
 earlier one. The rule wrote them; the recorder's index does not say so. No paper is removed.
 
 Who reads them: v_parcel_equity counts the first recording only, and the lien stack groups the
-papers as one debt. It runs after payoff_links.apply_to_index, since a paid loan is left out: once
-both papers are paid, a question about a past date counts them both, as it did before this rule.
+papers as one debt. It runs after payoff_links.apply_to_index, since a paid loan is left out: where
+two payoffs close the two papers, a question about a past date counts both, as it did before this
+rule. payoff_links.close_repeats runs next and closes both papers with one payoff.
 """
 
 from __future__ import annotations

@@ -593,3 +593,70 @@ def test_an_assignment_signed_by_an_attorney_in_fact(con: duckdb.DuckDBPyConnect
     add(con, "a1", "ASSIGNMENT", "2021-01-05", give)
     payoff(con, "r1", "2022-01-02", lender="TESTBANK TWO NA BY AIF")
     assert links(con) == {"m1": ("paid", "r1", "assignee")}
+
+
+def repeats(con: duckdb.DuckDBPyConnection) -> dict[str, tuple[Any, ...]]:
+    """What an index build runs: the payoffs, the loans recorded twice, the payoffs again."""
+    payoff_links.apply_to_index(con, SPEC)
+    recorded_again.apply_to_index(con, [SID])
+    payoff_links.close_repeats(con, SPEC)
+    return {r[0]: r[1:] for r in con.execute(
+        "SELECT mortgage_uid, status, release_uid FROM payoff_links ORDER BY 1"
+    ).fetchall()}  # fmt: skip
+
+
+def priced(con: duckdb.DuckDBPyConnection, **amounts: int) -> None:
+    for uid, amount in amounts.items():
+        con.execute("UPDATE instruments SET amount = ? WHERE instrument_uid = ?", [amount, uid])
+
+
+def test_one_payoff_closes_both_copies_of_a_loan(con: duckdb.DuckDBPyConnection) -> None:
+    loan(con, "m1", "2020-01-02")
+    loan(con, "m2", "2020-01-20")
+    payoff(con, "r1", "2022-01-02")
+    assert {r[0] for r in links(con).values()} == {"one_of_n"} and closed(con) == set()
+    for _ in range(2):  # a second run changes nothing
+        assert repeats(con) == {"m1": ("paid", "r1"), "m2": ("paid", "r1")}
+        assert closed(con) == {("m1", "r1"), ("m2", "r1")}
+    before = _open_mortgages_on(con, LOT, date(2021, 1, 1), {LOT[:5]: True})["mortgages"]
+    assert [m["ref"] for m in before] == [f"{SID}:m1"]  # once, on a day before the payoff
+    assert _open_mortgages_on(con, LOT, date(2023, 1, 1), {LOT[:5]: True})["mortgages"] == []
+    con.execute("DELETE FROM instruments WHERE instrument_uid = 'r1'")
+    repeats(con)
+    assert closed(con) == set()  # nothing of the last run stays
+    assert payoff_links.close_repeats(con, {}) == {}
+
+
+def test_a_payoff_between_the_recordings_closes_nothing(con: duckdb.DuckDBPyConnection) -> None:
+    """It may let go of the first paper, so neither the repeat nor another loan is closed by it."""
+    loan(con, "m0", "2018-01-02", lender=MERS)
+    loan(con, "m1", "2022-08-02")
+    payoff(con, "r1", "2022-08-15")
+    loan(con, "m2", "2022-08-26")
+    priced(con, m0=210000)
+    got = repeats(con)
+    assert recorded_again.apply_to_index(con, [SID]) == {SID: 1}
+    assert closed(con) == set() and not [u for u, r in got.items() if r[0] == "paid"]
+
+
+def test_a_payoff_soon_after_the_second_recording_closes_nothing(
+    con: duckdb.DuckDBPyConnection,
+) -> None:
+    loan(con, "m1", "2022-01-02")
+    loan(con, "m2", "2022-01-20")
+    payoff(con, "r1", "2022-02-20")
+    repeats(con)
+    assert closed(con) == set()
+    payoff(con, "r2", "2024-02-20")  # the one that pays the loan
+    assert {r[0] for r in repeats(con).values()} == {"paid"}
+
+
+def test_a_repeat_and_another_loan_with_one_payoff_or_two(con: duckdb.DuckDBPyConnection) -> None:
+    loan(con, "m1", "2020-01-02")
+    loan(con, "m2", "2020-01-20")
+    loan(con, "m3", "2020-06-02")
+    priced(con, m3=7000)
+    payoff(con, "r1", "2022-01-02")
+    assert {r[0] for r in repeats(con).values()} == {"one_of_n"} and closed(con) == set()
+    payoff(con, "r2", "2022-03-02")  # two loans, two payoffs: which paid which is unknown
+    assert repeats(con) == dict.fromkeys(("m1", "m2", "m3"), ("paid", None))

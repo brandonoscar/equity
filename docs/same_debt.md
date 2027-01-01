@@ -59,16 +59,27 @@ chosen on that same county, so this is not a fresh test.
 
 In Dauphin it joins 212 papers, 184.7 million of principal that was counted twice. For 20 of them every paper on the parcel was read: 19 are one loan, and in one a
 payoff came between the two papers, so it may be a second loan (one is open either
-way). Where one payoff fits both papers, neither is closed by it (`one_of_n`, 45 pairs): the loan
-counts as open once, though it may be paid.
+way).
+
+**One payoff closes both papers** (`payoff_links.close_repeats`). The payoffs are read a second time
+with each repeated loan as one loan, at its last recording. A payoff from the first recording to the
+last is set aside, and one under 90 days after the last closes nothing: either may let go of the
+first, mistaken paper. Only `paid` is taken from that second reading.
+
+In Dauphin 45 repeats had payoffs that fit both papers; this closes 39 of them, 3 that were
+`likely_paid`, and 12 other loans on those lots that the repeat had left in doubt. All 42 repeats were
+read against every paper on the parcel and look right. The 6 left have a second loan the payoff may
+belong to, or a payoff by another lender. In Butler, with its citations hidden, 45 of the 45 repeats it
+closes are paid, and 55 of 59 with every lender hidden behind MERS.
 
 The index stores each as an `instrument_refs` row of type `recorded_again`, from the later paper to
 the earlier. **The rule wrote it; the recorder's index does not say so.** `v_parcel_equity`,
 `leads`, `judgments_ranked`, the court judgment list and the claim package count the first recording
 only.
 
-A pair is kept only while both papers are open. Once payoffs close both, a question about an earlier
-date counts both again, so it may state too much debt for that date, never too little.
+A pair is made of two open papers. One payoff found for both keeps the pair; two payoffs, one for each
+paper, do not, and a question about an earlier date then counts both, so it may state too much debt
+for that date, never too little.
 
 ## Agreements that cite nothing
 
