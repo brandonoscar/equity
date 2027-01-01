@@ -126,9 +126,11 @@ debtors of the judgment whose case has the same court_id and case_number_norm in
 court source ('cant_tell').
 With writ_sources (e.g. Hillsborough garnishment), defendants of cases whose docket shows an
 enforcement writ join the debtors as judgment debtors (amount unpublished).
-With street_town (CT only, approved by the project owner 2026-11-22), also:
+With street_town (CT, approved by the project owner 2026-11-22; AZ-PIMA, 2027-01-01; others
+as their STATES entry says), also:
   person_name_street_town   same person name_key, street line and town         -> auto
   org_name_street_town      same org_name, street line and town                -> auto
+  (not when both addresses print a ZIP and the ZIPs differ)
 
 A debtor that is really the creditor (a city, county, treasurer or state, or a name that is the
 same debt's own creditor) is refused before matching (.refused).
@@ -351,6 +353,71 @@ def restricted_filter() -> str:
     return f" AND i.source_id NOT IN ({', '.join(_q(s) for s in sources)})"
 
 
+def hidden_type_filter(con: duckdb.DuckDBPyConnection, view: str = "d_inst") -> str:
+    """SQL keeping out of a people run the debts whose printed type is a child-support or
+    hospital / medical lien (restricted_docs.hidden_types: a county recorder index with a
+    config in config/recorders/, and Colorado's state lien filings co.sos.ucc, whose
+    "Hospital lien" records are STATUTORY_LIEN debts). restricted_filter hides whole sources;
+    these sit beside a source's other debts. They stay in the lake for a parcel's own lien list.
+    A release, correction or the like that cites only such liens is left out with them, as
+    the index hides it. Fills the temp tables hidden_debt_types (source_id, doc_type_raw) and
+    hidden_debt_docs (source_id, instrument_uid); '' when no type is hidden. Needs d_ref."""
+    from equity import restricted_docs
+
+    printed: dict[str, list[str]] = {}
+    for sid, raw in con.execute(
+        f"SELECT DISTINCT source_id, doc_type_raw FROM {view} "  # noqa: S608 - internal view
+        "WHERE doc_type_raw IS NOT NULL AND source_id IS NOT NULL"
+    ).fetchall():
+        printed.setdefault(str(sid), []).append(str(raw))
+    rows = [(sid, t) for sid in sorted(printed)
+            for t in restricted_docs.hidden_types(sid, printed[sid])]  # fmt: skip
+    con.execute("CREATE OR REPLACE TEMP TABLE hidden_debt_types "
+                "(source_id VARCHAR, doc_type_raw VARCHAR)")  # fmt: skip
+    if not rows:
+        return ""
+    con.executemany("INSERT INTO hidden_debt_types VALUES (?, ?)", rows)
+    # The documents of those types (a number shared with a document of another type is hidden
+    # only when every row of it is), then, as restricted_docs.sync does for the index, the papers
+    # about them (a release, correction, extension ...) that cite nothing else and whose own type
+    # names no other kind of lien, and the papers about those, until none is added.
+    con.execute(f"""
+        CREATE OR REPLACE TEMP TABLE hidden_debt_docs AS
+        SELECT i.source_id, i.instrument_uid FROM {view} i
+        LEFT JOIN hidden_debt_types h
+          ON h.source_id = i.source_id AND h.doc_type_raw = i.doc_type_raw
+        WHERE i.instrument_uid IS NOT NULL
+        GROUP BY ALL HAVING bool_and(h.source_id IS NOT NULL)""")  # noqa: S608 - internal view
+    # As restricted_docs.sync does, a reference is read within its own source: a paper cites
+    # a document of the same source_id, never one of another source that has the same number.
+    about = ", ".join(f"'{t}'" for t in restricted_docs.ABOUT)
+    while True:
+        got = con.execute(f"""
+            INSERT INTO hidden_debt_docs
+            WITH about AS (
+                SELECT r.source_id, r.from_uid FROM d_ref r
+                JOIN hidden_debt_docs d ON d.source_id = r.source_id
+                                       AND d.instrument_uid = r.to_uid
+            )
+            SELECT i.source_id, i.instrument_uid FROM {view} i
+            SEMI JOIN about a ON a.source_id = i.source_id AND a.from_uid = i.instrument_uid
+            ANTI JOIN hidden_debt_docs d
+                ON d.source_id = i.source_id AND d.instrument_uid = i.instrument_uid
+            ANTI JOIN (  -- it cites an ordinary document too
+                SELECT r.source_id, r.from_uid FROM d_ref r
+                SEMI JOIN about USING (source_id, from_uid)
+                ANTI JOIN hidden_debt_docs d
+                    ON d.source_id = r.source_id AND d.instrument_uid = r.to_uid
+            ) o ON o.source_id = i.source_id AND o.from_uid = i.instrument_uid
+            GROUP BY ALL
+            HAVING bool_and(i.doc_type IN ({about}) AND NOT regexp_matches(
+                coalesce(i.doc_type_raw, ''), '{restricted_docs.OTHER_LIEN}', 'i'))""").fetchone()  # noqa: S608
+        if not got or not got[0]:
+            break
+    return (" AND NOT EXISTS (SELECT 1 FROM hidden_debt_docs h WHERE h.source_id = i.source_id"
+            " AND h.instrument_uid = i.instrument_uid)")  # fmt: skip
+
+
 def debt_kinds() -> dict[str, str]:
     """source_id -> kind of debt (court_judgment, tax_lien, ...), from config/debt_kinds.yaml."""
     data = yaml.safe_load(DEBT_KINDS.read_text())
@@ -445,7 +512,7 @@ COLUMNS: dict[str, dict[str, str]] = {
     "instrument": {"instrument_uid": V, "source_id": V, "doc_type": V, "doc_type_raw": V,
                    "recorded_on": "DATE",
                    "principal_amount": "DOUBLE", "consideration": "DOUBLE", "jurisdiction": V},
-    "instrument_ref": {"from_uid": V, "to_uid": V, "ref_type": V},
+    "instrument_ref": {"from_uid": V, "to_uid": V, "ref_type": V, "source_id": V},
     "instrument_parcel": {"instrument_uid": V, "parcel_uid": V},
     "parcel_link": {"from_parcel_uid": V, "to_parcel_uid": V, "link_type": V},
     "record_coverage": {"county_fips": V, "record_class": V, "covered_from": "DATE",
@@ -590,6 +657,7 @@ def connect(
     _view(con, "d_ip", lake, debtor_sources, "instrument_party")
     _view(con, "d_inst", lake, debtor_sources, "instrument")
     _view(con, "d_ref", lake, debtor_sources, "instrument_ref")
+    doc_filter += hidden_type_filter(con)
     _view(con, "d_lot_raw", lake, debtor_sources, "instrument_parcel")
     _parcel_successors(con, lake, link_sources or [])
     _view(con, "o_party", lake, owner_sources, "party")
@@ -1587,19 +1655,26 @@ def nick_macro(con: duckdb.DuckDBPyConnection) -> None:
 
 
 STREET_TOWN_SQL = """
+-- Two addresses whose ZIPs are both printed and differ are two places, whatever the street
+-- and town say (the same number on one street name in two parts of Tucson).
+CREATE OR REPLACE TEMP MACRO zip_conflict(a, b) AS a IS NOT NULL AND b IS NOT NULL AND a <> b;
 INSERT INTO candidates
 SELECT d.party_id, d.instrument_uid, o.party_id, o.parcel_uid, 'person_name_street_town',
        d.name_key
 FROM debtors d JOIN owners o ON o.name_key = d.name_key
 WHERE d.party_kind <> 'org' AND o.party_kind <> 'org' AND name_words(d.name_key) >= 2
   AND NOT suffix_conflict(d.suffix_key, o.suffix_key)
-  AND d.town_key IS NOT NULL AND d.town_key IN (o.mail_town, o.situs_town)
+  AND d.town_key IS NOT NULL
+  AND ((d.town_key = o.mail_town AND NOT zip_conflict(d.zip5, o.mail_zip))
+       OR (d.town_key = o.situs_town AND NOT zip_conflict(d.zip5, o.situs_zip)))
 UNION ALL
 SELECT d.party_id, d.instrument_uid, o.party_id, o.parcel_uid, 'org_name_street_town',
        d.org_name_norm
 FROM debtors d JOIN owners o ON o.org_name_norm = d.org_name_norm
 WHERE d.party_kind = 'org' AND o.party_kind = 'org' AND d.org_name_norm <> ''
-  AND d.town_key IS NOT NULL AND d.town_key IN (o.mail_town, o.situs_town);
+  AND d.town_key IS NOT NULL
+  AND ((d.town_key = o.mail_town AND NOT zip_conflict(d.zip5, o.mail_zip))
+       OR (d.town_key = o.situs_town AND NOT zip_conflict(d.zip5, o.situs_zip)));
 """
 
 # Company names one way: AND / & / THE, spaces and punctuation dropped.
@@ -3162,8 +3237,12 @@ STATES: dict[str, dict[str, Any]] = {
                     "parcel_on_lien": True, "courts": FEDERAL_COURTS},
     "MS-HINDS": {"debtors": ["ms.hinds.tax_sale_2026"], "owners": ["ms.statewide.parcels"],
                  "parcel_on_lien": True, "courts": FEDERAL_COURTS},
+    # street_town: the Pima roll's property addresses carry no ZIP, so a code lien at the
+    # owner's own street and town was only review (person_name_street_city); 29 of 30 such
+    # matches read by hand on 2026-12-28 were the owner. Approved by the project owner
+    # 2027-01-01.
     "AZ-PIMA": {"debtors": ["az.tucson.code_liens"], "owners": ["az.pima.parcels"],
-                "courts": FEDERAL_COURTS},
+                "courts": FEDERAL_COURTS, "street_town": True},
     "PA-WASHINGTON": {"debtors": ["pa.washington.sheriff_sales"],
                       "owners": ["pa.washington.parcels"], "parcel_on_lien": True,
                       "courts": ["pa.washington.civil_judgments"]},

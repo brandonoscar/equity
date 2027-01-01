@@ -20,6 +20,10 @@ One debt, recorded again (every reason needs its own evidence; a shared amount a
                    half, or is that of an agreement signed the same day, or is not stated)
   same_paper       same signing date, amount, borrowers and lots and a shared lender, recorded
                    on different days, and no two of them on one day
+  recorded_again   no paper of the county prints a signing date or cites another (the sources under
+                   `recorded_again` in config/payoff_links.yaml): two open mortgages with the same
+                   amount, borrowers and lots and a shared lender, recorded on different days, at
+                   most 30 apart, or 365 when the amount is not a whole thousand
   hud_copy         a reverse mortgage's second paper, given to HUD: the same signing date,
                    recording day, amount, borrowers and lots as exactly one mortgage to a
                    lender that is not HUD
@@ -60,7 +64,8 @@ Otherwise the mortgages are counted as recorded and `note` says why:
 
 A release of one recording of a debt closes the debt, unless another recording of it came on or
 after the release's day: that one stays open. A release of an agreement closes the
-mortgages it covers. No date or closeness of amounts ever decides that two papers are one debt.
+mortgages it covers. No date or closeness of amounts ever decides that two papers are one debt,
+except in `recorded_again`, whose two limits were measured (docs/same_debt.md).
 """
 
 from __future__ import annotations
@@ -72,7 +77,9 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Any
 
-SAME_REFS = ("corrects", "re_records", "extends")
+from equity.matching.lien_order import NOMINEE
+
+SAME_REFS = ("corrects", "re_records", "extends", "recorded_again")
 AGREEMENT_REFS = ("modifies", "extends", "corrects", "re_records")
 REFS = (*SAME_REFS, "modifies", "assigns")
 # A document type that says its paper is a correction or a second recording of another.
@@ -83,6 +90,11 @@ RENEWS = re.compile(r"\bRENEW\w*|\bREVIV\w*")
 HUD = ({"HOUSING", "URBAN", "DEVELOPMENT"}, {"HUD"})
 CENT = 0.005
 FAR_LESS = 0.5
+# recorded_again: days apart for any amount, and for one that is not a whole thousand
+AGAIN_DAYS, AGAIN_ODD_DAYS = 30, 365
+# and the most different amounts one borrower may owe on the lot: a timeshare company borrows
+# hundreds of times on one lot at a few fixed prices, and the same price there is another loan
+AGAIN_AMOUNTS = 6
 
 
 @dataclass(frozen=True)
@@ -104,6 +116,7 @@ class Paper:
     cases: frozenset[str] = frozenset()  # court cases with one judgment that it is tied to
     court: bool = False
     parties: frozenset[str] = frozenset()  # an agreement's names, whatever their role
+    suffix: str = ""  # JR, SR or a number printed after a borrower, which the name keys drop
 
 
 @dataclass
@@ -274,6 +287,42 @@ def _identity(
                     and g.root(p.uid) != g.root(q.uid)):  # fmt: skip
                 maybe[p.uid].add(q.uid)
     return g, maybe
+
+
+def recorded_again(papers: Iterable[Paper]) -> list[tuple[str, str, str]]:
+    """(later, earlier, 'recorded_again') for each open mortgage recorded a second time. Ask it
+    only about a county whose papers print no signing date and cite no other paper: elsewhere the
+    record itself says so. A paid paper is left out (a loan of the same amount after a payoff is a
+    new loan), and so is a set with two papers of one day (people do take two such loans). Pass
+    the borrowers' other mortgages on the lot too, paid ones included (AGAIN_AMOUNTS)."""
+    alike: dict[tuple[Any, ...], list[Paper]] = defaultdict(list)
+    owed: dict[tuple[Any, ...], set[float]] = defaultdict(set)
+    for p in papers:
+        if p.kind == "mortgage" and (amt := _amount(p)) is not None:
+            owed[(p.debtors, p.lots)].add(round(amt, 2))
+        if (p.kind == "mortgage" and not p.released and p.on and not p.signed_on and p.debtors
+                and p.lots and (amt := _amount(p)) is not None):  # fmt: skip
+            alike[(round(amt, 2), p.debtors, p.lots)].append(p)
+    out = []
+    for (amt, who, lots), same in alike.items():
+        same.sort(key=_key)
+        if len({p.on for p in same}) < len(same) or len(owed[(who, lots)]) > AGAIN_AMOUNTS:
+            continue
+        most = AGAIN_DAYS if amt % 1000 < CENT else AGAIN_ODD_DAYS
+        first = same[0]  # every later paper is held to the first one, so no chain outruns the limit
+        for p in same[1:]:
+            if first.on and p.on and (p.on - first.on).days <= most and _one_lender(first, p) and (
+                    first.suffix == p.suffix or not (first.suffix and p.suffix)):  # fmt: skip
+                out.append((p.uid, first.uid, "recorded_again"))
+            else:
+                first = p
+    return sorted(out)
+
+
+def _one_lender(a: Paper, b: Paper) -> bool:
+    """A shared lender. MERS, which stands in for many, is not one when each paper names its own."""
+    mine, theirs = ({c for c in p.creditors if not NOMINEE.search(c)} for p in (a, b))
+    return bool(mine & theirs if mine and theirs else a.creditors & b.creditors)
 
 
 def _unpaid(papers: list[Paper]) -> list[Paper]:

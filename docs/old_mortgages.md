@@ -32,7 +32,7 @@ keep a loan off the list. The ties are listed at the top of `src/equity/old_mort
 | a later deed from its borrower to its lender | `lender_took_land` |
 | an extension, modification, amendment or assumption; or an agreement that cites the loan | `extended` |
 | an assignment | `transferred` |
-| a new trustee; or the loan is older than the index's steady payoffs; or its date is wrong; or it names no borrower | `cant_tell` |
+| a new trustee; or a sale under the borrower's earlier loan of land that no paper describes; or the loan is older than the index's steady payoffs; or its date is wrong; or it names no borrower | `cant_tell` |
 | none of these | `nothing_on_record` |
 
 These rules came from checking loans by hand against every paper on their lots and under their
@@ -92,6 +92,18 @@ borrowers' names. Each has a test in `tests/test_old_mortgages.py`.
 21. **A title is no part of a name.** Cabell prints what a person signs as inside the name, so two
     strangers "BY ATTORNEY IN FACT" shared two words. That gave 344 of Cabell's loans the wrong status and
     kept 151 of them off the list.
+22. **A payoff can cite a stranger's loan.** When the page it cites holds somebody else's loan, it is a
+    doubt for a loan of the borrower it names: the one in the same book or one digit off, else any that no
+    other paper closed. The whole name must agree. A release that cites a book of liens or deeds is not
+    one of these.
+23. **Jefferson's clerk prints "COULD NOT RELEASE, INCORRECT REFERENCE"** on a payoff that cites the wrong
+    page. Such a paper is read the same way, unless the note says that the loan is another county's.
+24. **A copy that says "RERECORDED" and cites nothing** shares the payoff of the borrower's loan of the
+    year before, unless the two print different land or different amounts.
+25. **A sale under an earlier loan, where no paper prints the land, is a doubt.** Jefferson's entries from
+    before 1994 describe no land, so whether the later loan was on the land sold is "can't tell".
+26. **A lot can have a letter** (`D-40`, `DP 60`, `LOT E`). Those are compared like numbers.
+27. **A "trust deed" in a book of payoffs is a payoff** that got the wrong type. Cabell has fourteen.
 
 Shown beside a listed loan, without taking it off the list: a later mortgage between the same borrower and
 lender (often the one that replaced it), any other later paper naming both, and a notice that cites the
@@ -99,50 +111,54 @@ loan and changes nothing.
 
 ## Counts
 
-Run on 1 January 2027 on the stored records. Wahkiakum goes back furthest, Cabell to 1 January 1995
-and Jefferson to 31 October 2004. The others start on 12 December 2016 or later, so their loans are seven
+Run on 1 January 2027 on the stored records. Wahkiakum goes back furthest, Jefferson to 1 January 1985
+and Cabell to 1 January 1995. The others start on 12 December 2016 or later, so their loans are seven
 to ten years old and no older.
 
 | County | Loans at least | Old mortgages | Paid | Maybe paid | Foreclosure | Lender took the land | Extended | Transferred | Can't tell | **Nothing on record** |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Wahkiakum WA | 12 years old | 4,270 | 0 | 3,794 | 159 | 9 | 8 | 50 | 194 | **56** |
-| Cabell WV | 12 years old | 85,239 | 73,158 | 2,485 | 3,798 | 461 | 287 | 1,294 | 105 | **3,651** |
-| Jefferson WV | 12 years old | 35,161 | 28,595 | 267 | 2,832 | 1 | 310 | 654 | 70 | **2,432** |
-| Greenbrier WV | 9 years old | 1,142 | 670 | 274 | 16 | 0 | 10 | 14 | 1 | **157** |
-| Grant WV | 9 years old | 311 | 179 | 11 | 1 | 0 | 1 | 5 | 1 | **113** |
+| Cabell WV | 12 years old | 85,225 | 73,177 | 2,516 | 3,803 | 450 | 290 | 1,295 | 147 | **3,547** |
+| Jefferson WV | 12 years old | 94,775 | 72,871 | 12,926 | 3,842 | 1 | 420 | 1,195 | 139 | **3,381** |
+| Greenbrier WV | 9 years old | 1,142 | 670 | 275 | 16 | 0 | 10 | 14 | 1 | **156** |
+| Grant WV | 9 years old | 311 | 179 | 10 | 1 | 0 | 1 | 5 | 1 | **114** |
 | Tucker WV | 9 years old | 248 | 136 | 18 | 6 | 1 | 1 | 2 | 0 | **84** |
 | Pendleton WV | 9 years old | 206 | 118 | 5 | 8 | 0 | 2 | 0 | 4 | **69** |
 | Pleasants WV | 9 years old | 185 | 114 | 3 | 6 | 0 | 1 | 2 | 2 | **57** |
 | Wirt WV | 9 years old | 131 | 60 | 24 | 2 | 0 | 2 | 2 | 1 | **40** |
-| Dougherty GA | 7 years old | 4,927 | 2,428 | 288 | 235 | 18 | 6 | 408 | 0 | **1,544** |
-| Newton GA | 7 years old | 12,887 | 8,174 | 577 | 289 | 22 | 6 | 859 | 0 | **2,960** |
-| Crawford OH | 9 years old | 1,082 | 684 | 19 | 8 | 0 | 13 | 18 | 0 | **340** |
+| Dougherty GA | 7 years old | 4,927 | 2,428 | 289 | 235 | 18 | 6 | 408 | 0 | **1,543** |
+| Newton GA | 7 years old | 12,887 | 8,174 | 578 | 289 | 22 | 6 | 859 | 0 | **2,959** |
+| Crawford OH | 9 years old | 1,082 | 684 | 21 | 8 | 0 | 13 | 19 | 0 | **337** |
 | Meigs OH | 9 years old | 490 | 326 | 28 | 6 | 0 | 5 | 6 | 0 | **119** |
 | Noble OH | 9 years old | 373 | 246 | 8 | 0 | 1 | 4 | 1 | 0 | **113** |
-| Pickens SC | 9 years old | 3,383 | 2,291 | 99 | 9 | 3 | 48 | 57 | 0 | **876** |
-| Gadsden FL | 9 years old | 781 | 427 | 36 | 59 | 3 | 14 | 27 | 2 | **213** |
+| Pickens SC | 9 years old | 3,383 | 2,292 | 100 | 9 | 3 | 49 | 58 | 0 | **872** |
+| Gadsden FL | 9 years old | 781 | 427 | 37 | 59 | 3 | 14 | 27 | 2 | **212** |
 | Wakulla FL | 9 years old | 1,002 | 0 | 868 | 11 | 3 | 13 | 20 | 0 | **87** |
-| All seventeen | | 151,818 | 117,606 | 8,804 | 7,445 | 522 | 731 | 3,419 | 380 | **12,911** |
+| All seventeen | | 211,418 | 161,902 | 21,500 | 8,460 | 511 | 845 | 3,963 | 491 | **13,746** |
 
 What the list means in each state, with its period beside it:
 
 - **Wahkiakum**: payoffs are steady from 1997 and cite nothing, so none can be called `paid`. All 56 on
   the list were read by hand against the index; none has a payoff that the search missed. On 40 the owner
   today still shares the borrower's surname. On 17 the borrower has since deeded the land.
-- **West Virginia**: none of the 6,603 listed has reached the 35-year date; Cabell's oldest, from 1995,
-  reach it in 2030. A short loan may have reached the other one: a loan from 2017 that fell due in 2018
-  would have ended in 2023. On 230 the index names only a trustee and not the lender, nearly all in
-  Greenbrier (128) and Grant (97).
+- **West Virginia**: 7,448 listed. 117 of them, all in Jefferson and recorded from 1987 to 1991, are past
+  35 years, the period for a loan whose paper states no due date. The index does not print that, so which of
+  them ended is "can't tell" until the papers are read. Most home loans state one: a 30-year loan from
+  1987 fell due in 2017, and its lien would run to 2037. Cabell's oldest, from 1995, reach 35 years in
+  2030. On 245 the index names only a trustee and not the lender, nearly all in Greenbrier (128) and
+  Grant (97).
 - **What the longer records changed in Cabell and Jefferson**: on ten years the lists held 538 and
-  494 loans, all from 2016 and 2017 and most of them likely still being paid. Now they hold 2,580 and 1,280
-  from before 2012. In Cabell 433 are from before 1 July 1998, where the older half of West Virginia's rule
-  applies. Between 2% and 8% of the loans of each year to 2011 are listed, and 12% to 18% of those after.
-- **Georgia**: all 4,504 listed are past seven years from the day they were recorded. That is the whole
+  494 loans, all from 2016 and 2017 and most of them likely still being paid. Now they hold 2,488 and 2,234
+  from before 2012, and 406 and 348 from before 1 July 1998, where the older half of West Virginia's rule
+  applies. Between 1% and 8% of the loans of each year to 2011 are listed, and 12% to 18% of those after.
+- **Jefferson before 1992**: most payoffs cite nothing, so 62% of those loans are `maybe_paid`. The payoffs
+  are steady from 1987, so the 22 loans from 1985 and 1986 with nothing after them are `cant_tell`.
+- **Georgia**: all 4,502 listed are past seven years from the day they were recorded. That is the whole
   period only when the deed states no due date, and most home loans state one, so which ones ended is
   "can't tell" until the deeds are read. 759 have a later loan between the same borrower and lender.
 - **Ohio and South Carolina**: the periods are 21 and 20 years, so nothing stored is old enough. These
-  1,448 are loans to watch, or to ask about when the land sells. In Pickens the owner today still shares
-  the borrower's name on 571, and the borrower has sold since on 128.
+  1,441 are loans to watch, or to ask about when the land sells. In Pickens the owner today still shares
+  the borrower's name on 571, and the borrower has sold since on 127.
 - **Florida**: 5 years after the due date, or 20 with none on record. Same question as West Virginia.
   Wakulla's payoffs cite nothing, so none can be called `paid`.
 
@@ -156,6 +172,9 @@ What the list means in each state, with its period beside it:
   such papers are now left out.
 - 50 listed loans from Cabell and Jefferson on the longer records, after the last three rules above: 49
   stood. The other prints that it belongs in Berkeley County's records.
+- 56 listed loans from Jefferson once it went back to 1985: about 13 had a later paper that the search
+  missed. Rules 22 to 27 come from them. Then 72 fresh ones, 56 from Jefferson and 16 from Cabell: no
+  paper was missed. On two, partial releases may cover all the land, and the list marks them.
 - 30 loans that Jefferson's list lost to the earlier-loan rule: all 30 homes had been sold that way.
 - More than 250 others while the rules above were being fixed.
 
@@ -279,9 +298,9 @@ So that year, not the oldest trust deed, is the earliest one worth loading.
   own pace: 11 to 15 seconds a week of records, measured in Greenbrier and Nicholas. All 33 come to
   about 127 hours. Each clerk has a separate site, so four can run at once, and the
   longest takes about 9 hours.
-- **Loaded since**: Cabell back to 1 January 1995 (497,806 documents, 164 MB) and Jefferson back to
-  31 October 2004 (211,576 documents, 69 MB), both on 1 January 2027. Asking for four weeks at a time
-  took Cabell 1 hour 20 minutes, not 3 hours, and half the download of single weeks.
+- **Loaded since**, all on 1 January 2027: Cabell back to 1 January 1995 (497,806 documents, 164 MB) and
+  Jefferson back to 1 January 1985 (472,168 documents, 165 MB). Asking for four weeks at a time took
+  Cabell 1 hour 20 minutes, not 3 hours, and half the download of single weeks.
 - **Doddridge** is stored but its site did not answer on either day, so its depth is unknown.
 - Older payoffs often print no book and page (Greenbrier's of 2007 say only "RELEASE OF DEED OF
   TRUST"), so more of them will read `maybe_paid`.

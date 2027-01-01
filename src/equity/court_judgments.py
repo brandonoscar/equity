@@ -467,6 +467,9 @@ WITH cred AS (
       AND NOT EXISTS (SELECT 1 FROM instrument_refs f WHERE f.source_id = m.source_id
                       AND f.to_uid = m.instrument_uid
                       AND f.ref_type IN ('releases', 'satisfies_judgment'))
+      AND NOT EXISTS (SELECT 1 FROM instrument_refs a WHERE a.source_id = m.source_id
+                      AND a.from_uid = m.instrument_uid  -- one loan, counted at its first paper
+                      AND a.ref_type = 'recorded_again')
       AND NOT debt_closed(m.doc_type_raw)  -- marked paid, vacated or released (debt_status)
     UNION ALL  -- property tax listed delinquent on the parcel (no amount printed)
     SELECT DISTINCT r.source_id, r.case_uid, r.party_id, r.parcel_uid,

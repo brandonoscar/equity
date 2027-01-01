@@ -19,6 +19,7 @@ import duckdb
 import pytest
 import yaml
 
+from equity import lake
 from equity.adapters import compiled_idx as ci
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.http import USER_AGENT, PoliteClient
@@ -346,6 +347,62 @@ def test_fetch_drops_excluded_types_and_limit_keeps_n_of_each() -> None:
         a.fetch(FetchRequest({"from": "2026-12-07", "to": "2026-12-01"}))
     with pytest.raises(ValueError, match="1 to 31 days"):
         a.fetch(FetchRequest({"from": "2026-11-01", "to": "2026-12-02"}))
+
+
+def _week(day: str, *names: str) -> bytes:
+    return xlsx([_x(f"2026{day}", "DEED", "GRANTOR", n, "GRANTEE", "TESTOWNER E", day=day)
+                 for n in names])  # fmt: skip
+
+
+class StuckSite(FakeSite):
+    """A session that answers its first `stuck` exports with an earlier week's rows."""
+
+    def __init__(self, stuck: int, right: bytes) -> None:
+        super().__init__(total=1)
+        self.stuck, self.right = stuck, right
+
+    def post(
+        self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+    ) -> tuple[int, bytes, str]:
+        if b"ExportExcel" in body:
+            self.export = _week("46350", "TESTOWNER OLD") if self.stuck > 0 else self.right
+            self.stuck -= 1
+        return super().post(url, headers, body, timeout)
+
+
+def _sessions(site: FakeSite) -> int:
+    return sum(c[0] == "POST" and c[1].endswith("/setsession") for c in site.calls)
+
+
+def test_an_answer_for_another_week_is_asked_again_in_a_new_session() -> None:
+    week = FetchRequest({"from": "2026-12-01", "to": "2026-12-07"})
+    a, site = _adapter(StuckSite(stuck=1, right=_week("46357", "TESTOWNER NEW")))
+    rows = json.loads(a.fetch(week).content)["rows"]
+    assert [r["name"] for r in rows] == ["TESTOWNER NEW"] and _sessions(site) == 2
+    # A right answer costs nothing more: one session, one export.
+    a, site = _adapter(FakeSite(total=2))
+    a.fetch(week)
+    assert _sessions(site) == 1
+    assert sum("__EVENTTARGET" in c[2] for c in site.calls if c[0] == "POST") == 1
+
+
+def test_an_answer_wrong_twice_is_never_returned_and_the_next_week_starts_afresh() -> None:
+    a, site = _adapter(StuckSite(stuck=2, right=_week("46364", "TESTOWNER NEXT")))
+    with pytest.raises(ci.SearchRefused, match=r"2026-12-01 to 2026-12-07, got 2026-11-24") as e:
+        a.fetch(FetchRequest({"from": "2026-12-01", "to": "2026-12-07"}))
+    # The week is left for the next build; the site did not refuse us, so the build goes on.
+    assert lake._leaves_the_rest(a, e.value) and "TESTOWNER" not in str(e.value)
+    assert _sessions(site) == 2
+    data = json.loads(a.fetch(FetchRequest({"from": "2026-12-08", "to": "2026-12-14"})).content)
+    assert [r["name"] for r in data["rows"]] == ["TESTOWNER NEXT"] and _sessions(site) == 3
+
+
+def test_other_days() -> None:
+    first, last = date(2026, 12, 1), date(2026, 12, 7)
+    days = ["46357", "46363.0", "12/07/2026", "", "n/a"]  # both ends, and no readable day
+    assert ci.other_days([{"date": d} for d in days], first, last) == []
+    mixed = [{"date": d} for d in ("46364", "46357", "11/30/2026", "46364")]
+    assert ci.other_days(mixed, first, last) == [date(2026, 11, 30), date(2026, 12, 8)]
 
 
 def test_refusals_logins_and_challenges() -> None:

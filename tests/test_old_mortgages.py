@@ -188,24 +188,51 @@ def test_a_sale_under_the_borrowers_earlier_loan_ends_the_later_one(
 
 
 @pytest.mark.parametrize(
-    ("first", "later", "status"),
+    ("first", "later", "why"),
     [
-        ("PT LOT 9 BLOCK 109 CITY 90000.00", "PT LOTS 8 & 9 BLOCK 88 CITY 100000.00", False),
-        ("LOT 6 TESTWOOD SUBDIVISION 50000.00", "LOT 6 MOCKINGBIRD PLACE 84000.00", False),
-        ("LOT 6-B TESTWOOD 50000.00", "LOT 6 TESTWOOD 84000.00", False),
-        ("16,800 SQ FT TEST CREEK 42900.00", "16800 SQ FT TEST CREEK 20000.00", True),
-        ("TESTWOOD TOWNHOUSES 46000.00", "TESTWOOD TOWNHOUSES 9000.00", True),
-        ("PARCEL 46000.00", "PARCEL 9000.00", False),  # says nothing of where it is
+        ("PT LOT 9 BLOCK 109 CITY 90000.00", "PT LOTS 8 & 9 BLOCK 88 CITY 100000.00", None),
+        ("LOT 6 TESTWOOD SUBDIVISION 50000.00", "LOT 6 MOCKINGBIRD PLACE 84000.00", None),
+        ("LOT 6-B TESTWOOD 50000.00", "LOT 6 TESTWOOD 84000.00", None),
+        ("16,800 SQ FT TEST CREEK 42900.00", "16800 SQ FT TEST CREEK 20000.00", "earlier_loan"),
+        ("TESTWOOD TOWNHOUSES 46000.00", "TESTWOOD TOWNHOUSES 9000.00", "earlier_loan"),
+        ("LT D-40 SEC D TESTWOOD", "LOT D40 TESTWOOD", "earlier_loan"),  # a lettered lot
+        ("LT D-40 SEC D TESTWOOD", "LT D-41 SEC D TESTWOOD", None),
+        ("LOT E TESTWOOD", "LOT F TESTWOOD", None),
+        ("LOT NO. 7 TESTWOOD", "LOT 7 TEST HILL TESTWOOD", "earlier_loan"),
+        ("LT CT 40.98 ACS TESTWOOD", "LT 3 TESTWOOD", None),  # an area is no lot's name
     ],
 )
 def test_the_two_loans_are_on_one_piece_of_land(
-    books: Index, first: str, later: str, status: bool
+    books: Index, first: str, later: str, why: str | None
 ) -> None:
     books.loan("first", ADA, on="2004-06-01", about=first, book="1402", page="101")
     books.loan("m", ADA, about=later, book="1502", page="123", lender="TEST BANK 2")
     _sale(books, "TRUST DEED BOOK 1402 PAGE 101")
     rows, _ = books.search()
-    assert rows["m"]["why"] == ("earlier_loan" if status else None)
+    assert rows["m"]["why"] == why
+
+
+UNTOLD = "land of the borrower was sold under an earlier loan, and the papers do not print which"
+
+
+@pytest.mark.parametrize(
+    ("first", "later", "who", "status"),
+    [
+        ("PARCEL 46000.00", "PARCEL 9000.00", ADA, "cant_tell"),  # neither says where it is
+        (None, None, ADA, "cant_tell"),
+        (None, None, "TESTOWNER ADA", "cant_tell"),
+        (None, None, "TESTOWNER ADA C", "nothing_on_record"),  # another middle initial
+        (None, None, "TESTOWNER BEN ADA", "nothing_on_record"),  # two words alike, another person
+        ("PCL TESTNORTH DISTRICT", "PCL TESTSOUTH DISTRICT", ADA, "nothing_on_record"),
+    ],
+)
+def test_a_sale_of_land_that_no_paper_describes_is_a_doubt(
+    books: Index, first: str | None, later: str | None, who: str, status: str
+) -> None:
+    books.loan("first", who, on="2004-06-01", about=first, book="1402", page="101")
+    books.loan("m", ADA, about=later, book="1502", page="123", lender="TEST BANK 2")
+    _sale(books, "TRUST DEED BOOK 1402 PAGE 101", who=who)
+    assert books.said() == (status, UNTOLD if status == "cant_tell" else None)
 
 
 @pytest.mark.parametrize("ranked_behind", [True, False])
@@ -653,6 +680,107 @@ def test_a_mortgage_recorded_again_shares_its_payoff(books: Index) -> None:
     assert rows["m"]["status"] == "paid"
     assert (rows["again"]["status"], rows["again"]["why"]) == ("maybe_paid", "through_loan")
     assert rows["else"]["status"] == "nothing_on_record"
+
+
+@pytest.mark.parametrize(
+    ("first", "again", "on", "status"),
+    [
+        ("LT 5 TESTWOOD", "LT 5 TESTWOOD RERECORDED", "2005-09-01", "maybe_paid"),
+        (None, "RE-RECORDED", "2005-09-01", "maybe_paid"),
+        ("LT 5 TESTWOOD", "LT 6 TESTWOOD RERECORDED", "2005-09-01", "nothing_on_record"),
+        ("LT 5 TESTWOOD", "LT 5 TEST HILL RERECORDED", "2005-09-01", "nothing_on_record"),
+        ("LT 5 50000.00", "LT 5 RERECORDED 20000.00", "2005-09-01", "nothing_on_record"),
+        ("LT 5 TESTWOOD", "LT 5 TESTWOOD RERECORDED", "2007-09-01", "nothing_on_record"),
+        ("LT 5 TESTWOOD", "LT 5 TESTWOOD", "2005-09-01", "nothing_on_record"),  # a second loan
+    ],
+)
+def test_a_copy_that_cites_nothing_shares_the_payoff_of_the_borrowers_loan_on_that_land(
+    books: Index, first: str | None, again: str, on: str, status: str
+) -> None:
+    books.loan("first", ADA, about=first, book="300", page="12")
+    books.loan("m", ADA, on=on, about=again, book="301", page="5")
+    books.add("r", "RELEASE", {"other": ADA}, about="TRUST BK 300/12")
+    assert books.said() == (status, "through_loan" if status == "maybe_paid" else None)
+
+
+def test_two_copies_recorded_together_are_not_copies_of_each_other(books: Index) -> None:
+    for uid, page in (("first", "12"), ("m", "19")):
+        books.loan(uid, ADA, about="LT 5 TESTWOOD RERECORDED", book="300", page=page)
+    books.add("r", "RELEASE", {"other": ADA}, about="TRUST BK 300/12")
+    assert books.said() == ("nothing_on_record", None)
+
+
+@pytest.mark.parametrize(
+    ("about", "named", "why"),
+    [
+        ("TRUST BK 301/5", ADA, "near_cite"),  # a stranger's loan, one digit off in the book
+        ("TRUST BK 300/44", ADA, "near_cite"),  # a stranger's loan in the same book
+        ("TRUST BK 455/90", ADA, "name"),  # a stranger's loan, nothing like this one
+        ("TRUST BK 455/90", "TESTOWNER ADA", "name"),
+        ("TRUST BK 455/90", "TESTOWNER ADA C", None),
+        ("TRUST BK 455/90", "TESTOWNER BEN ADA", None),
+        ("LIEN BK 455 PG 90", ADA, None),  # a page of another book
+        ("DEED BOOK 455 PAGE 90", ADA, None),
+        ("TRUST BK 999/1, COULD NOT RELEASE, INCORRECT REFERENCE", ADA, "name"),
+        ("TRUST BK 999/1, WRONG BOOK", ADA, "name"),
+        ("TRUST BK 999/1, COULD NOT RELEASE, TESTSHIRE COUNTY", ADA, None),  # not this county's
+        ("TRUST BK 999/1, DOES NOT RELEASE BEN", ADA, None),
+    ],
+)
+def test_a_payoff_that_cites_a_strangers_loan_or_a_wrong_page(
+    books: Index, about: str, named: str, why: str | None
+) -> None:
+    books.loan("m", ADA, book="300", page="5")
+    for n, (book, page) in enumerate((("301", "5"), ("300", "44"), ("455", "90"))):
+        books.loan(f"s{n}", f"TESTMAN{n} CAL", on="2005-07-01", book=book, page=page)
+    books.add("r", "RELEASE", {"debtor": named, "creditor": "TEST BANK 9"}, about=about)
+    assert books.said() == ("maybe_paid" if why else "nothing_on_record", why)
+
+
+def test_a_misplaced_payoff_goes_to_the_loan_with_the_nearest_number(books: Index) -> None:
+    books.loan("m", ADA, book="300", page="5")
+    books.loan("other", ADA, book="822", page="61")
+    books.loan("s", "TESTMAN CAL", book="301", page="5")
+    books.add("r", "RELEASE", {"debtor": ADA}, about="TRUST BK 301/5")
+    rows, _ = books.search()
+    assert rows["m"]["why"] == "near_cite" and rows["other"]["status"] == "nothing_on_record"
+
+
+def test_a_misplaced_payoff_does_not_reopen_a_loan_that_another_paper_closed(books: Index) -> None:
+    books.loan("m", ADA, book="300", page="5", about="LT 16")
+    _sale(books, "LT 16, TRUST BK 300/5")
+    books.add("r", "RELEASE", {"debtor": ADA}, about="TRUST BK 999/1, INCORRECT REFERENCE")
+    assert books.said() == ("foreclosure", "cited")
+
+
+@pytest.mark.parametrize(
+    ("lender", "named", "why"),
+    [
+        ("TESTLAW PLLC TRUSTEE", ADA, "empty_page"),  # no lender to tell by: her name is enough
+        ("TESTLAW PLLC TRUSTEE", "TESTOWNER BEN ADA", None),
+        (BANK, ADA, None),  # the loan names a lender, and the payoff is another's
+    ],
+)
+def test_a_payoff_that_cites_an_empty_page_when_the_loan_names_no_lender(
+    books: Index, lender: str, named: str, why: str | None
+) -> None:
+    books.loan("m", ADA, book="300", page="5", lender=lender)
+    for n in range(om.BOOK_LOANS):
+        books.loan(f"n{n}", f"TESTFILLER{n} BOB", book="701", page=str(500 + n))
+    books.add("r", "RELEASE", {"debtor": named, "creditor": "TEST BANK 9"}, about="TRUST BK 701/9")
+    assert books.said() == ("maybe_paid" if why else "nothing_on_record", why)
+
+
+def test_a_loan_filed_in_a_book_of_payoffs_is_a_payoff(books: Index) -> None:
+    books.loan("m", ADA, book="300", page="5")
+    books.loan("typed", ADA, on="2012-02-01", about="TRUST DEED BOOK 300 PAGE 5", book="88",
+               page="40")  # fmt: skip
+    for n in range(om.MISFILED_SHARE + 10):
+        books.add(f"x{n}", "RELEASE", {"other": f"TESTFILLER{n} BOB"}, on="2012-02-01", book="88",
+                  page=str(100 + n), about="TRUST BK 17/3")  # fmt: skip
+    rows, _ = books.search()
+    assert "typed" not in rows
+    assert (rows["m"]["status"], rows["m"]["payoff_ref"]) == ("paid", "typed")
 
 
 @pytest.mark.parametrize(

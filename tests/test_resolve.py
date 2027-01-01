@@ -3150,3 +3150,11 @@ def test_company_names_of_two_legal_forms_are_two_companies(tmp_path: Path) -> N
         "d4": ("o4", "org_name_address", "auto"),
         "d5": ("o5", "org_name_address", "auto"),
     }
+
+
+def test_pima_matches_on_street_and_town_because_its_roll_has_no_zip() -> None:
+    """The Pima roll's property addresses carry no ZIP: the owner's own street and town is an
+    automatic match there, as in CT (approved 2027-01-01). Cochise, the other Arizona run, is
+    left as it was."""
+    assert resolve.STATES["AZ-PIMA"]["street_town"] is True
+    assert not resolve.STATES["AZ-COCHISE"].get("street_town")
