@@ -1,0 +1,26 @@
+# Which court sources record payments, and from which entry year (equity.matching.payoffs).
+# Written by: uv run python -m equity.quality.endings since --lake LAKE SOURCE ... --out FILE
+# from each source's stored endings (the density rule in equity.quality.endings). Counts only.
+# since_year null: the source records no payments the rule can rely on. An open judgment of a
+# source listed here reads "payoffs not checked" unless it was entered in or after since_year
+# (and not after the day the run is made). A source not listed is not changed by this file.
+measured_on: '2026-12-31'
+sources:
+  ny.westchester.civil_judgments:
+    since_year: 2017
+    label: prints endings
+    judgments: 101244
+    ended: 35536
+    entry_years: 2014-3036
+  pa.butler.civil_judgments:
+    since_year: null
+    label: never prints endings
+    judgments: 27799
+    ended: 0
+    entry_years: 1987-2049
+  pa.dauphin.civil_judgments:
+    since_year: 2016
+    label: prints endings
+    judgments: 84879
+    ended: 22978
+    entry_years: 1988-2026

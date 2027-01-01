@@ -3,6 +3,7 @@
     uv run python -m equity.quality.endings measure --lake data/lake SOURCE ... [--out FILE]
     uv run python -m equity.quality.endings compare BEFORE.json AFTER.json
     uv run python -m equity.quality.endings index --lake data/lake SOURCE ...
+    uv run python -m equity.quality.endings since --lake data/lake SOURCE ... --out FILE
 
 measure reads each source's stored rows from a lake folder (judgment, judgment_event,
 judgment_lien_filing, clock_event, instrument, instrument_ref, docket_entry: whatever it has)
@@ -42,6 +43,11 @@ first and last dates, and how many carry a release reference to the record they 
 (instrument_ref releases, satisfies_judgment, partial_release), how many of those cite a record
 in the loaded rows, and how many cite a judgment. An ending with no reference can be tied to
 its debt only by the parties' names, which equity.matching.claim_events does not do.
+
+since writes the committed measure (config/payment_records.yaml) that
+equity.matching.payoffs reads: per source, the entry year from which it records payments
+(records_payments_since; null when no year qualifies), with the counts it was derived from and
+the day it was measured. Counts only. Re-run it when a source's judgments are reloaded.
 
 compare puts two measures of the same sources side by side (two loads) and raises an alarm
 for a source whose ending rate fell sharply: over the entry years both measures hold, with at
@@ -217,6 +223,37 @@ def _status(ended_by: str | None) -> str:
     if ended_by not in ENDED_STATUS:
         raise ValueError(f"no status for ending {ended_by!r}")
     return ENDED_STATUS[ended_by]
+
+
+RECORDS_HEADER = """\
+# Which court sources record payments, and from which entry year (equity.matching.payoffs).
+# Written by: uv run python -m equity.quality.endings since --lake LAKE SOURCE ... --out FILE
+# from each source's stored endings (the density rule in equity.quality.endings). Counts only.
+# since_year null: the source records no payments the rule can rely on. An open judgment of a
+# source listed here reads "payoffs not checked" unless it was entered in or after since_year
+# (and not after the day the run is made). A source not listed is not changed by this file.
+"""
+
+
+def since_table(measured: Iterable[SourceEndings],
+                as_of: dt.date | None = None) -> dict[str, Any]:  # fmt: skip
+    """The committed measure (module docstring): {measured_on, sources: {source: {...}}}."""
+    day = as_of or dt.datetime.now(dt.UTC).date()
+    out: dict[str, Any] = {}
+    for m in measured:
+        ys = sorted(y for y in m.years if y.isdigit())
+        out[m.source_id] = {"since_year": records_payments_since(m, day), "label": m.label,
+                            "judgments": m.judgments, "ended": m.ended,
+                            "entry_years": f"{ys[0]}-{ys[-1]}" if ys else None}  # fmt: skip
+    return {"measured_on": day.isoformat(), "sources": dict(sorted(out.items()))}
+
+
+def write_since(table: Mapping[str, Any], out: Path) -> None:
+    import yaml
+
+    out.parent.mkdir(parents=True, exist_ok=True)
+    body = yaml.safe_dump(dict(table), sort_keys=False, default_flow_style=False)
+    out.write_text(RECORDS_HEADER + body, encoding="utf-8")
 
 
 def _files(lake: Path, source: str, table: str) -> list[str]:
@@ -480,6 +517,10 @@ def main(argv: list[str] | None = None) -> int:
     x = sub.add_parser("index")
     x.add_argument("sources", nargs="+")
     x.add_argument("--lake", default="data/lake")
+    w = sub.add_parser("since")
+    w.add_argument("sources", nargs="+")
+    w.add_argument("--lake", default="data/lake")
+    w.add_argument("--out", required=True, help="the YAML file to write")
     c = sub.add_parser("compare")
     c.add_argument("before")
     c.add_argument("after")
@@ -490,6 +531,13 @@ def main(argv: list[str] | None = None) -> int:
             Path(args.out).parent.mkdir(parents=True, exist_ok=True)
             Path(args.out).write_text(json.dumps(to_json(measured), indent=1, sort_keys=True))
         print(render(measured))
+        return 0
+    if args.cmd == "since":
+        table = since_table(measure(Path(args.lake), args.sources))
+        write_since(table, Path(args.out))
+        for sid, d in table["sources"].items():
+            print(f"{sid}: since {d['since_year']} ({d['judgments']:,} judgments, "
+                  f"{d['ended']:,} ended)")  # fmt: skip
         return 0
     if args.cmd == "index":
         print(render_index(index(Path(args.lake), args.sources)))
