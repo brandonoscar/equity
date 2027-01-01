@@ -139,3 +139,15 @@ def test_families() -> None:
     assert form_family("INC") == form_family("CORP")
     assert form_family("CO") != form_family("LLC")  # a kind of its own, which conflicts with none
     assert form_family(None) is None and form_family("XYZ") is None
+
+
+def test_the_pair_check_reads_the_alias_that_agreed() -> None:
+    from equity.matching.org_conflict import pair_forms_conflict
+
+    assert pair_forms_conflict("TESTCO ALPHA, INC", "TESTCO ALPHA, LLC")
+    assert not pair_forms_conflict("TESTCO ALPHA LLC", "TESTCO ALPHA L.L.C.")
+    assert not pair_forms_conflict("TESTCO ALPHA INC", "TESTCO ALPHA CORP")
+    assert not pair_forms_conflict("TESTCO ALPHA CO", "TESTCO ALPHA LLC")  # CO: no kind
+    # The alias that agrees in form decides: the LLC the INC became.
+    assert not pair_forms_conflict("TESTCO ALPHA INC AKA TESTCO ALPHA LLC", "TESTCO ALPHA LLC")
+    assert not pair_forms_conflict("", "TESTCO ALPHA LLC")
