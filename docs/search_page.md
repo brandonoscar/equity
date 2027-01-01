@@ -17,7 +17,7 @@ cannot read it through the browser. What was asked is not logged, and pages are 
 ## The search file
 
 It reads any search file. One file holds one state, or several (`--states AR LA AL`), made on this
-machine from the stored source files, so no one needs the 34 GB index. Seventeen places are built
+machine from the stored source files, so no one needs the 34 GB index. Twenty-two places are built
 and checked; see below:
 
 ```bash
@@ -121,7 +121,7 @@ or housing decisions (FCRA).
 
 - 4,249,363 properties in 174 of 312 counties; 1,889,888 of them have no street address.
 - No county's recorded papers or court judgments are held. 157 counties have tax or code lists.
-- 32,772 listed sales have neither a name nor a parcel number, and 33,475 sales and lines on lists
+- 32,772 listed papers have neither a name nor a parcel number, and 33,475 sales and lines on lists
   give the state and no county, so no county's count has them. The page says both.
 
 **Alabama, Arkansas, D.C., Idaho, Louisiana and Missouri**, one file (4.2 GB, 1 January 2027)
@@ -139,22 +139,37 @@ or housing decisions (FCRA).
 - D.C.'s roll as read here has the owner's tax-billing address and not the property's own, so a
   D.C. property is found by owner or parcel number only.
 
+**Michigan, New Hampshire, Rhode Island, Virginia and Wisconsin**, one file (5.2 GB, 1 January 2027)
+
+| | Counties with property | Properties | With a street address | Counties with recorded papers |
+|---|---|---|---|---|
+| Michigan | 45 of 83 | 3,496,834 | 2,997,455 | 0 |
+| New Hampshire | 10 of 10 | 777,372 | 759,484 | 1 (Merrimack) |
+| Rhode Island | 5 of 5 | 470,717 | 162,083 | 1 (Providence) |
+| Virginia | 83 of 133 | 2,781,320 | 2,109,629 | 0 |
+| Wisconsin | 72 of 72 | 3,514,577 | 1,840,490 | 0 |
+
+- No court cases are held in any of the five.
+- 17,910 listed papers have neither a name nor a parcel number.
+- The recorder index of Muskegon, Michigan had not finished loading, so it is not in the file.
+
 ## Checked
 
 4 processors, one question at a time. Middle, and 19 of 20 within:
 
-| Question | West Virginia | Indiana | Pennsylvania | Eight small states | AL AR DC ID LA MO |
-|---|---|---|---|---|---|
-| Properties | 1,503,369 | 3,819,915 | 4,891,994 | 4,249,363 | 9,383,955 |
-| Name | 1.1 s, 1.7 s | 1.3 s, 2.3 s | 1.6 s, 3.2 s | 1.0 s, 1.5 s | 1.3 s, 2.3 s |
-| Address | 0.4 s, 0.7 s | 0.9 s, 2.0 s | 1.6 s, 3.6 s | 0.8 s, 1.4 s | 1.4 s, 2.2 s |
-| Parcel number | 0.3 s, 0.3 s | 1.1 s, 1.4 s | 1.2 s, 1.5 s | 0.8 s, 0.9 s | 1.5 s, 1.8 s |
-| Property page | 0.2 s, 0.8 s | 0.3 s, 0.7 s | 1.1 s, 2.3 s | 0.4 s, 0.6 s | 0.5 s, 1.0 s |
-| Name page | 0.5 s, 1.3 s | 0.6 s, 1.4 s | 0.5 s, 1.5 s | 0.5 s, 1.0 s | 0.6 s, 1.3 s |
+| Question | West Virginia | Indiana | Pennsylvania | Eight small states | AL AR DC ID LA MO | MI NH RI VA WI |
+|---|---|---|---|---|---|---|
+| Properties | 1,503,369 | 3,819,915 | 4,891,994 | 4,249,363 | 9,383,955 | 11,040,820 |
+| Name | 1.1 s, 1.7 s | 1.3 s, 2.3 s | 1.6 s, 3.2 s | 1.0 s, 1.5 s | 1.3 s, 2.3 s | 1.7 s, 3.5 s |
+| Address | 0.4 s, 0.7 s | 0.9 s, 2.0 s | 1.6 s, 3.6 s | 0.8 s, 1.4 s | 1.4 s, 2.2 s | 2.0 s, 3.2 s |
+| Parcel number | 0.3 s, 0.3 s | 1.1 s, 1.4 s | 1.2 s, 1.5 s | 0.8 s, 0.9 s | 1.5 s, 1.8 s | 2.0 s, 2.6 s |
+| Property page | 0.2 s, 0.8 s | 0.3 s, 0.7 s | 1.1 s, 2.3 s | 0.4 s, 0.6 s | 0.5 s, 1.0 s | 0.5 s, 1.2 s |
+| Name page | 0.5 s, 1.3 s | 0.6 s, 1.4 s | 0.5 s, 1.5 s | 0.5 s, 1.0 s | 0.6 s, 1.3 s | 0.7 s, 1.7 s |
 
 Most of a name search is the index's own name scoring (`equity.search.rank`). Slower than that: a
-post office box in wide use (2 seconds in West Virginia, up to 10 in the six states), and the page
-of a name with hundreds of records (up to 7 in Pennsylvania). Starting on Pennsylvania takes half a
+post office box in wide use (2 seconds in West Virginia, up to 10 in the larger files), the page of
+a name with hundreds of records (up to 7 in Pennsylvania), and a bank's or registry's with hundreds
+of thousands (up to 20). Starting on Pennsylvania takes half a
 minute.
 
 - **Against the stored source files**, read apart from the index. Every difference was traced, and
@@ -167,8 +182,11 @@ minute.
 | Pennsylvania | 240 | 220 | 435 |
 | Eight small states | 200 | 200 | none held |
 | AL AR DC ID LA MO | 200 | 200 | none held |
+| MI NH RI VA WI | 200 | 200 | none held |
 
-- **Values alone**: 3,000 more properties in each of the last three files, all the source's own.
+- **Values alone**: 3,000 more properties in each of the last four files, all the source's own.
+- **Nothing left out**: in the file of MI, NH, RI, VA and WI the page's own totals are every property
+  (11,040,820) and every paper (8,182,047) in storage.
 - **Against West Virginia's own roll, live**: 150 properties. Owner, value and year the same on all.
 - **Typed back in**: names, addresses and parcel numbers taken from the records, 585 in West
   Virginia, 240 in Indiana, 200 in Pennsylvania and 180 in each of the others. All found their own
