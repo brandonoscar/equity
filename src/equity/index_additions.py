@@ -417,7 +417,11 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI over t
             publish(args.db, share, Path("data/work/index_additions"))
             return 0
         source = search_index.RemoteSource(search_index._store())
-        ids, unread = judgment_ids(source) if args.judgments else (args.only, [])
+        if args.judgments:
+            ids, unread = judgment_ids(source)
+        else:  # one being read again holds old files and new ones
+            ids = source.sources(args.only)
+            unread = sorted(set(args.only) - set(ids))
         todo = plan(source, json.loads(search_index.stored_manifest(share) or b"{}"), ids)
         now, left = take(todo, args.max_files, args.max_gb)
         print(report(now, unread))

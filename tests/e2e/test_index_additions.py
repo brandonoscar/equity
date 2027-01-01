@@ -576,3 +576,18 @@ def test_a_build_stopped_while_downloading_leaves_no_older_file_to_publish(
     with pytest.raises(KeyboardInterrupt):
         ia.main(["--db", str(db), "build", "--only", FCIV])
     assert not db.exists()
+
+
+def test_a_source_being_read_again_is_not_added_by_name(
+    bucket: Bucket, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: Any
+) -> None:
+    """A load that starts over takes back its finished counts; its old files are still stored."""
+    (bucket.lake / FCIV / "_state.json").write_text(json.dumps({"_withdrawn.json": "{}"}))
+    monkeypatch.setattr(search_index, "_store", lambda: bucket.store)
+    monkeypatch.setattr(search_index, "_index_store", MemStore)
+    db = tmp_path / "data" / "x.duckdb"
+    assert ia.main(["--db", str(db), "build", "--only", FCIV, REC]) == 0
+    con = connect(db, read_only=True)
+    assert con.execute("SELECT source_id FROM sources").fetchall() == [(REC,)]
+    con.close()
+    assert f"{FCIV}: no finished build in the lake" in capsys.readouterr().out
