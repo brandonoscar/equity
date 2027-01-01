@@ -4,6 +4,7 @@ the export and its additions is the index a full build gives, table by table."""
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -238,3 +239,161 @@ def test_nothing_is_published_without_a_whole_read(
         ia.build(FileSource(lake), tmp_path / "x.duckdb", todo, workers=1, log=quiet)
     with pytest.raises(ia.AdditionError, match="no shared index"):
         ia.publish(built[1] / "add.duckdb", MemStore(), tmp_path / "up", log=quiet)
+
+
+def _names_by_number(store: MemStore) -> None:
+    """An export as it was written before parts were named by their content: no folder, no
+    hash in the names."""
+    m = json.loads(store.objects[MANIFEST])
+    folder = m.pop("folder")
+    del m["supplements"]
+    for t, names in m["tables"].items():
+        for name in names:
+            plain = f"{name.split('-')[0]}.parquet"
+            store.objects[f"{SHARE_PREFIX}/{t}/{plain}"] = store.objects.pop(
+                f"{SHARE_PREFIX}/{folder}/{t}/{name}")  # fmt: skip
+            m["sha256"][f"{t}/{plain}"] = m["sha256"].pop(f"{t}/{name}")
+        m["tables"][t] = [f"{n.split('-')[0]}.parquet" for n in names]
+    store.objects[MANIFEST] = json.dumps(m).encode()
+
+
+@pytest.mark.parametrize("cached", [False, True])
+def test_an_export_with_the_old_part_names_takes_an_addition(
+    built: tuple[Path, Path, MemStore, bytes], tmp_path: Path, cached: bool
+) -> None:
+    """The shared export of 2026-11-28 is one. A table both have empty is the same part twice."""
+    _lake, tmp, _store, before = built
+    store = MemStore()
+    store.objects = {**built[2].objects, MANIFEST: before}
+    _names_by_number(store)
+    ia.publish(tmp / "add.duckdb", store, tmp_path / "up", log=quiet)
+    db = tmp_path / "p.duckdb"
+    search_index.pull(store, db, tmp_path / "w", log=quiet,
+                      cache=tmp_path / "c" if cached else None)  # fmt: skip
+    con = connect(db, read_only=True)
+    assert con.execute("SELECT count(*) > 0 FROM judgments WHERE source_id = ?",
+                       [FCIV]).fetchone() == (True,)  # fmt: skip
+
+
+def test_a_source_without_its_endings_is_left_out(tmp_path: Path) -> None:
+    """A paid judgment whose ending was not read would look open."""
+    lake = tmp_path / "lake"
+    write_sources(lake, {FCIV: town()[FCIV], FOWN: town()[FOWN]})
+    counts = lake / FCIV / "_counts.json"
+    counts.write_text(json.dumps(json.loads(counts.read_text()) | {"judgment_event": 2}))
+    todo = ia.plan(FileSource(lake), {}, [FCIV, FOWN])
+    said: list[str] = []
+    db = tmp_path / "x.duckdb"
+    out = ia.build(FileSource(lake), db, todo, workers=1, log=said.append)
+    assert set(out) == {FOWN} and any(f"{FCIV}: left out" in x for x in said)
+    con = connect(db, read_only=True)
+    for t in ("sources", "names", "judgments", "supplement_runs"):
+        assert con.execute(f"SELECT count(*) FROM {t} WHERE source_id = ?",
+                           [FCIV]).fetchone() == (0,), t  # fmt: skip
+
+
+def test_a_build_that_stopped_leaves_nothing_to_publish(
+    built: tuple[Path, Path, MemStore, bytes], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def stop(*_a: Any, **_k: Any) -> None:
+        raise KeyboardInterrupt
+
+    db = tmp_path / "x.duckdb"
+    db.write_bytes(b"an earlier one")
+    todo = ia.plan(FileSource(built[0]), {}, [FCIV])
+    monkeypatch.setattr(search_index, "index_supplements", stop)
+    with pytest.raises(KeyboardInterrupt):
+        ia.build(FileSource(built[0]), db, todo, workers=1, log=quiet)
+    assert not db.exists()
+
+
+@pytest.mark.parametrize("how", ["read", "dropped"])
+def test_an_older_file_does_not_replace_what_was_read_since(
+    built: tuple[Path, Path, MemStore, bytes], tmp_path: Path, how: str
+) -> None:
+    _lake, tmp, _store, _before = built
+    m = json.loads(built[2].objects[MANIFEST])
+    if how == "read":
+        m["sources"][FCIV], m["indexed"][FCIV] = "newer", m["indexed"][FCIV] + 60
+    else:
+        m["dropped"] = {FCIV: "2099-01-01 00:00:00+00:00"}
+        del m["sources"][FCIV]
+    store = MemStore()
+    store.objects = {MANIFEST: json.dumps(m).encode()}
+    with pytest.raises(ia.AdditionError, match=FCIV):
+        ia.publish(tmp / "add.duckdb", store, tmp_path / "up", log=quiet)
+    assert list(store.objects) == [MANIFEST]
+
+
+def test_the_plan_sees_endings_the_shared_index_never_read(
+    built: tuple[Path, Path, MemStore, bytes],
+) -> None:
+    """The courts already in an export too old to have a table of endings, and a rule's table
+    written again, change no source version."""
+    lake, _tmp, store, before = built
+    source, base = FileSource(lake), json.loads(before)
+    now = json.loads(store.objects[MANIFEST])
+    assert ia.plan(source, now, [FCIV]) == []
+    base["sources"][FCIV] = source.version(FCIV)
+    assert ia.plan(source, base, [FCIV]) == []  # nothing in the lake the export has no table for
+
+    class Ended(FileSource):
+        def tables(self, source_id: str) -> set[str]:
+            return super().tables(source_id) | {"judgment_event"}
+
+    assert ia.plan(Ended(lake), base, [FCIV]) == []
+    del base["tables"]["judgment_events"]
+    assert [r["source_id"] for r in ia.plan(Ended(lake), base, [FCIV])] == [FCIV]
+    out = lake / FCIV / "rule_output"
+    out.mkdir()
+    (out / "court_land.parquet").write_bytes(b"written again")
+    try:
+        assert [r["source_id"] for r in ia.plan(source, now, [FCIV])] == [FCIV]
+    finally:
+        (out / "court_land.parquet").unlink()
+        out.rmdir()
+
+
+def test_an_export_from_before_an_addition_is_refused(
+    built: tuple[Path, Path, MemStore, bytes],
+) -> None:
+    """It changed sources only, so no source is missing: the versions tell."""
+    _lake, tmp, store, _before = built
+    con = connect(tmp / "old.duckdb", read_only=True)
+    lost = search_index.losses(con, json.loads(store.objects[MANIFEST]))
+    con.close()
+    assert any(REC in x and "older here" in x for x in lost)
+
+
+def test_matcher_rows_stay_out_when_the_source_is_read_again(
+    built: tuple[Path, Path, MemStore, bytes], tmp_path: Path
+) -> None:
+    store = MemStore()
+    store.objects = dict(built[2].objects)
+    m = json.loads(store.objects[MANIFEST])
+    m["additions"][0]["matcher_again"] = ["FL"]  # said by the addition a later one replaced
+    assert len(ia.layers(m)) == 2
+    con = connect(tmp_path / "m.duckdb")
+    con.execute("DELETE FROM matcher_runs")
+    con.execute("INSERT INTO matcher_runs (state) VALUES ('FL'), ('OH')")
+    out = tmp_path / "m.parquet"
+    con.execute(f"COPY matcher_runs TO '{out}' (FORMAT parquet)")
+    con.close()
+    data = out.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    store.objects[f"{SHARE_PREFIX}/{m['folder']}/matcher_runs/new.parquet"] = data
+    m["tables"]["matcher_runs"], m["rows"]["matcher_runs"] = ["new.parquet"], 2
+    m["sha256"]["matcher_runs/new.parquet"] = digest
+    store.objects[MANIFEST] = json.dumps(m).encode()
+    got = _pulled(store, tmp_path / "p.duckdb")
+    assert got.execute("SELECT state FROM matcher_runs").fetchall() == [("OH",)]
+
+
+def test_force_pulls_over_a_broken_index(
+    built: tuple[Path, Path, MemStore, bytes], tmp_path: Path
+) -> None:
+    db = tmp_path / "p.duckdb"
+    db.write_bytes(b"not a database")
+    mark = search_index.manifest_path(db)
+    mark.write_bytes(built[2].objects[MANIFEST])
+    assert search_index.pull(built[2], db, tmp_path / "w", log=quiet, force=True) > 1

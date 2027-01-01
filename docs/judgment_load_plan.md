@@ -4,21 +4,37 @@ Plan of 2026-12-30, rewritten 2027-01-01 for loading them as an *addition*
 (`equity.index_additions`): the shared index is not rebuilt, pulled or moved. Nothing here has
 been run on the shared index. **Publishing needs the owner's yes.**
 
-62 stored sources with 1,828,430 judgments are not in the shared index (exported 2026-11-28).
-Counts are from `docs/judgment_coverage.md` (2026-12-28). File counts and sizes were listed from
-storage on 2026-12-30 for the tables the index reads. Sources loaded since (a sheriff's writ list in
-Polk County, Iowa, Las Vegas justice court and others) are not counted: `plan` lists them.
+70 stored sources with 2,217,965 judgments are not in the shared index (exported 2026-11-28), by
+the counts in `docs/judgment_coverage.md` (2026-12-30), which hold 2,707,606 judgments in all. For
+62 of them the file counts and sizes of the tables the index reads were listed from storage on
+2026-12-30. The other eight were loaded since and were not listed: their size below is an estimate
+at the same bytes a judgment, and `plan` gives the real one.
 
-None of the 62 is in `config/paused_sources.yaml`. Their terms were not read again for this plan.
-`ca.dir.labor_judgments` stays out: its paid status is not read.
+| Newer source | Judgments |
+|---|---|
+| `ia.polk.sheriff_writs` (each row is a writ the sheriff received; one judgment can have several) | 261,933 |
+| `nv.clark.justice_civil_judgments` | 44,002 |
+| `tx.williamson.jp_civil_judgments` | 39,391 |
+| `ut.courts.judgment_documents` | 26,473 |
+| `ga.clayton.court_judgments` | 6,237 |
+| `ga.richmond.civil_judgments` | 3,947 |
+| `ga.dougherty.magistrate_judgments` | 3,346 |
+| `oh.sandusky.county_civil_judgments` | 2,857 |
+
+None of the 70 is in `config/paused_sources.yaml`. Their terms were not read again for this plan.
+`ca.dir.labor_judgments` stays out: it is not loaded and its paid status is not read.
 
 ## How many are searchable
 
-| | Judgments | Of 2.37 million |
+| | Judgments | Of 2,707,606 |
 |---|---|---|
-| In the shared index now (counted in a pulled copy, 2027-01-01) | 489,680 | 21% |
-| After steps 1 and 2 | 1,523,318 | 64% |
-| After step 3 | 2,318,110 | 98% |
+| In the shared index now (counted in a pulled copy, 2027-01-01) | 489,680 | 18% |
+| After steps 1 and 2 | 1,523,318 | 56% |
+| After step 3 | 2,318,110 | 86% |
+| After step 4 | 2,707,645 | all |
+
+The last row includes 1,349 judgments the 62 gained since 2026-12-28. It is 39 over the total: three sources in the index had that many more judgments
+when it was built than they have now.
 
 ## In what order
 
@@ -27,7 +43,8 @@ None of the 62 is in `config/paused_sources.yaml`. Their terms were not read aga
 | 1. Those stored in few files | 16 | 759,431 (42%) | 5,905 | 0.66 GB | about 6 minutes |
 | 2. The pilot counties | 4 | 274,207 (15%) | 74,308 | 0.56 GB | 50 to 75 minutes |
 | 3. The rest | 42 | 794,792 (43%) | 521,438 | 2.83 GB | 5.5 to 9 hours |
-| All | 62 | 1,828,430 | 601,651 | 4.05 GB | 6.5 to 10 hours |
+| Steps 1 to 3 | 62 | 1,828,430 | 601,651 | 4.05 GB | 6.5 to 10 hours |
+| 4. The eight newer sources | 8 | 388,186 | not listed | about 0.9 GB (estimate) | not known |
 
 The time goes on the number of files, not their size: 1,000 to 1,570 files a minute in two county
 builds on 2026-12-30. Step 3 would take minutes if its small files were merged in storage first.
@@ -37,8 +54,8 @@ Merging rewrites stored data, so it needs its own yes.
 
 | | As an addition | As a full rebuild (the plan of 2026-12-30) |
 |---|---|---|
-| Download | 4.05 GB, $0.36 | 71 GB, $6.41 |
-| Time | 6.5 to 10 hours; steps 1 and 2 alone, 1 to 1.5 | 14 to 19 hours |
+| Download | about 4.9 GB, $0.44 | 71 GB, $6.41 |
+| Time | 6.5 to 10 hours and step 4; steps 1 and 2 alone, 1 to 1.5 | 14 to 19 hours |
 | Disk | a few GB: any machine, a GitHub one too | about 200 GB |
 | Kept in storage | the addition, under 2 GB (estimate): about $0.04 a month | a second copy: $0.72 a month |
 | To take it back | one command | one upload by hand |
@@ -54,8 +71,8 @@ index is $3.02 and about 2.5 hours; the next session that needs the index does t
 1. `uv run python -m equity.index_additions plan --judgments`: what is new or changed, its size
    and cost. It lists files and downloads none.
 2. `uv run python -m equity.index_additions build --only <the sources of a step>`: reads them into
-   `data/index_additions.duckdb` and stops if a source with judgments brought none. It prints the
-   judgments read beside those stored.
+   `data/index_additions.duckdb`. It prints the judgments read beside those stored, and leaves out
+   a source with under half of them or without its courts' endings.
 3. Look up ten judgments picked at random in that file (`equity.search --db`).
 4. **Stop. Ask the owner.** Then `uv run python -m equity.index_additions publish`. The shared
    manifest is switched last: until then a pull gets the index as it was.
@@ -67,10 +84,10 @@ index without the additions.
 ## Keeping it current
 
 `.github/workflows/judgment-index.yml` does steps 1, 2 and 4 by itself on Tuesdays, Thursdays and
-Saturdays: new sources first, then the ones longest unread, at most 300,000 files and 6 GB a run.
+Saturdays: new sources first, then the ones longest unread, at most 200,000 files and 6 GB a run.
 It is **off** until the owner sets the repository variable `INDEX_ADDITIONS` to `on`. If every
-source changed each week that is about 4 GB, $0.36 a week past the allowance. Step 3 alone is more
-files than one run reads, so it would take two runs.
+source changed each week that is about 5 GB, $0.44 a week past the allowance. Step 3 alone is more
+files than one run reads, so it would take three runs.
 
 An addition whose every source was read again later is skipped by a pull; one that is partly
 replaced is still downloaded whole. A full `refresh` folds them all into a new export.

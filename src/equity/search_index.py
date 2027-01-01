@@ -50,7 +50,7 @@ import os
 import re
 import sys
 import time
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -3141,6 +3141,11 @@ def losses(con: duckdb.DuckDBPyConnection, last: dict[str, Any]) -> list[str]:
         if at >= read.get(s, 0)} if "dropped_sources" in _tables(con) else set()  # fmt: skip
     out = [f"source {s} is missing, and was not dropped" for s in
            sorted(set(last.get("sources") or {}) - set(now) - dropped)]  # fmt: skip
+    # an addition may have read a source again since this index was pulled
+    here = con.execute("SELECT source_id, version, epoch(indexed_at) FROM sources ORDER BY 1")
+    for s, v, at in here.fetchall():
+        if v != (last.get("sources") or {}).get(s, v) and at < read.get(s, 0):
+            out.append(f"source {s} is older here than in the shared index")
     for s, n in sorted((last.get("source_rows") or {}).items()):
         if n and s in now and not sum(now[s].values()):
             out.append(f"source {s} had {n:,} rows and has none")
@@ -3194,11 +3199,22 @@ def upload_tables(con: duckdb.DuckDBPyConnection, store: Any, folder: str,
     return {"tables": parts, "sha256": hashes, "rows": rows}
 
 
+def versions_stamp(versions: Mapping[str, str]) -> str:
+    """What the supplement tables of a source were read at, in one short word: a table added to
+    SUPPLEMENTS, or a rule's table written again, changes it where the source's version does not."""
+    return hashlib.sha256(json.dumps(versions, sort_keys=True).encode()).hexdigest()[:16]
+
+
 def source_words(con: duckdb.DuckDBPyConnection) -> dict[str, dict[str, Any]]:
-    """The manifest's words for the sources of an index: versions, rows, when they were read."""
+    """The manifest's words for the sources of an index: versions (of their supplement tables
+    too), rows, when they were read."""
     listed = con.execute(
         "SELECT source_id, version, rows, epoch(indexed_at) FROM sources").fetchall()  # fmt: skip
+    supplements = con.execute("SELECT source_id, counts FROM supplement_runs").fetchall()
     return {
+        "supplements": {
+            s: versions_stamp(json.loads(c or "{}").get("_versions") or {}) for s, c in supplements
+        },
         "sources": {s: v for s, v, _, _ in listed},
         "source_rows": {s: sum(json.loads(r or "{}").values()) for s, _, r, _ in listed},
         "indexed": {s: at for s, _, _, at in listed},
@@ -3330,10 +3346,10 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
     # Current only if the saved manifest matches and db was not written after it (a local
     # build since then means db is no longer that export), and db holds the additions (code
     # from before them loads the export without).
-    current = (db.exists() and mark.exists() and mark.read_bytes() == raw
+    current = (not force and db.exists() and mark.exists() and mark.read_bytes() == raw
                and db.stat().st_mtime <= mark.stat().st_mtime
                and index_additions.holds(db, layers[1:]))  # fmt: skip
-    if current and not force:
+    if current:
         log(f"{db} is already the shared export of {json.loads(raw).get('exported_at')}; "
             "nothing downloaded")  # fmt: skip
         ro = connect(db, read_only=True)
@@ -3357,12 +3373,15 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
         log(f"resuming an interrupted pull: {len(done) - 1} steps already done")
     fetched = reused = 0
 
-    def fetch(layer: dict[str, Any], t: str, name: str) -> bool:
-        """Download one part unless a whole copy is here. True when it was downloaded."""
+    def fetch(t: str, wanted: Mapping[str, Any], name: str) -> bool:
+        """Download one part unless a whole copy is here. True when it was downloaded.
+        wanted: every part this pull loads of the table, and the layer it is of."""
+        layer = wanted[name]
         home = (cache or work) / t
         part, want = home / name, (layer.get("sha256") or {}).get(f"{t}/{name}")
         plain = home / f"{name.split('-')[0]}.parquet"  # a cache from before parts named by hash
-        if want and not part.exists() and plain.exists() and _sha256(plain) == want:
+        if (want and not part.exists() and plain.name not in wanted
+                and plain.exists() and _sha256(plain) == want):  # fmt: skip
             plain.replace(part)
         if part.exists() and (_sha256(part) == want if want else cache is None):
             return False  # without a cache, work holds only this export's finished parts
@@ -3387,7 +3406,7 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
         # by name: an addition's part that is the export's too (named by its content) is one
         parts = {name: layer for layer in layers for name in layer["tables"].get(t, ())}
         with ThreadPoolExecutor(PULL_WORKERS) as ex:
-            new = sum(ex.map(lambda p, t=t: fetch(p[1], t, p[0]), parts.items()))
+            new = sum(ex.map(partial(fetch, t, parts), parts))
         fetched += new
         reused += len(parts) - new
         paths = [str(home / f) for f in manifest["tables"].get(t, ())]
@@ -3421,7 +3440,9 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
     for sid, when in (manifest.get("dropped") or {}).items():
         con.execute("INSERT OR REPLACE INTO dropped_sources VALUES (?, ?, ?)",
                     [sid, when, (manifest.get("dropped_states") or {}).get(sid)])  # fmt: skip
-    for layer in layers[1:]:  # a source dropped before is back: so are its states' matcher rows
+    # a source dropped before is back: so are its states' matcher rows (said by the addition that
+    # brought it, even one not loaded because a later one read the source again)
+    for layer in manifest.get("additions") or ():
         con.execute("DELETE FROM matcher_runs WHERE state IN (SELECT unnest(?::VARCHAR[]))",
                     [layer.get("matcher_again") or []])  # fmt: skip
     chain_of_title.sync_subtypes(con)

@@ -35,9 +35,10 @@ import duckdb
 DEFAULT_DB = Path("data/index_additions.duckdb")
 EGRESS_USD_PER_GB = 0.09  # the lake bucket's list price past the monthly allowance
 # What one run reads at most (`take`); the rest is left for the next. 1,000 to 1,570 files a
-# minute were read in two county builds on 2026-12-30: 300,000 is 3 to 5 hours.
+# minute were read in two county builds on 2026-12-30: 200,000 is 2 to 3.5 hours, and a run that
+# is cut off has to start over.
 MAX_GB = 6.0
-MAX_FILES = 300_000
+MAX_FILES = 200_000
 # Tables whose rows several sources share, and what tells two rows apart. word_edits is worked
 # out from the word alone, so a word the index has brings nothing.
 SHARED = {"addresses": "address_id", "word_sounds": "word", "word_edits": "word"}
@@ -129,15 +130,27 @@ def judgment_ids(source: Any) -> tuple[list[str], list[str]]:
 
 def plan(source: Any, manifest: Mapping[str, Any], ids: Iterable[str]) -> list[dict[str, Any]]:
     """The sources of ids that the shared index lacks (most judgments first), then those it has
-    an older version of (longest unread first), with what reading each one takes. Lists files;
-    downloads none."""
-    from equity.search_index import LAKE_TABLES, SUPPLEMENTS
+    an older version of (longest unread first), with what reading each one takes. A source whose
+    supplement tables are behind (a rule's table written again, or a table the shared export is
+    too old to have, as the courts' endings) is changed too. Lists files; downloads none."""
+    from equity.search_index import LAKE_TABLES, SUPPLEMENTS, _supplement_versions, versions_stamp
 
     read = {*LAKE_TABLES, *(lake for lake, _c, _f in SUPPLEMENTS.values())}
     have, when = manifest.get("sources") or {}, manifest.get("indexed") or {}
+    stamps = manifest.get("supplements") or {}
+    lacks = {lake for t, (lake, _c, _f) in SUPPLEMENTS.items()
+             if t not in (manifest.get("tables") or {})}  # fmt: skip
+
+    def current(sid: str, version: str) -> bool:
+        if version != have.get(sid):
+            return False
+        if sid in stamps:
+            return bool(stamps[sid] == versions_stamp(_supplement_versions(source, sid)))
+        return not lacks & source.tables(sid)  # an export from before the stamps
+
     out = []
     for sid in ids:
-        if (version := source.version(sid)) == have.get(sid):
+        if current(sid, version := source.version(sid)):
             continue
         counts = source.counts(sid)
         sizes = [n for t in sorted(read & set(counts)) for n in source.sizes(sid, t)]
@@ -176,29 +189,73 @@ def report(todo: list[dict[str, Any]], unread: Iterable[str] = ()) -> str:
 def build(source: Any, db: Path, todo: list[dict[str, Any]], workers: int = 6,
           remote: bool = False, log: Any = print) -> dict[str, tuple[int, int]]:  # fmt: skip
     """Read the planned sources into a new index at db. Returns the judgments in it and stored,
-    per source; raises when a source with judgments brought none."""
+    per source. A source that was not read whole is left out, and said: one with under half its
+    stored judgments, or without a table its build wrote (the courts' endings, say, without
+    which a paid judgment looks open). Raises when none is left. db appears only once all of
+    that is checked, so a build that stopped cannot be published."""
     from equity import search_index
 
-    for old in (db, Path(f"{db}.wal")):
+    part = db.with_suffix(".part.duckdb")
+    for old in (db, Path(f"{db}.wal"), part, Path(f"{part}.wal")):
         old.unlink(missing_ok=True)
     db.parent.mkdir(parents=True, exist_ok=True)
     ids = [r["source_id"] for r in todo]
     if not ids:
         return {}
-    con = search_index.connect(db)
+    con = search_index.connect(part)
     try:
-        if remote:
-            con.execute("LOAD httpfs")
+        if remote:  # the workers' own connections load what is installed here
+            con.execute("INSTALL httpfs; LOAD httpfs")
         done = search_index.build(con, source, only=ids, workers=workers, remote=remote, log=log)
-        search_index.index_supplements(con, source, only=done, log=log)
+        for _ in range(2):  # a source that could not be read just then is asked for once more
+            search_index.index_supplements(con, source, only=done, log=log)
+        runs = con.execute("SELECT source_id, counts FROM supplement_runs").fetchall()
+        every = set(search_index.SUPPLEMENTS)
+        whole = {s for s, c in runs if every <= set(json.loads(c).get("_versions", {}))}
         got = dict(con.execute(
             "SELECT source_id, count(*) FROM judgments GROUP BY 1").fetchall())  # fmt: skip
+        out, bad = {}, []
+        for r in todo:
+            sid, stored = str(r["source_id"]), int(r["judgments"])
+            n = int(got.get(sid, 0))
+            if sid in done and sid in whole and (not stored or n * 2 >= stored):
+                out[sid] = (n, stored)
+            else:
+                bad.append(sid)
+                log(f"{sid}: left out, not read whole ({n:,} of {stored:,} judgments)")
+        for t in tables():
+            if t not in SHARED and bad:
+                con.execute(f"DELETE FROM {t} WHERE source_id IN (SELECT unnest(?::VARCHAR[]))",  # noqa: S608
+                            [bad])  # fmt: skip
     finally:
         con.close()
-    out = {r["source_id"]: (int(got.get(r["source_id"], 0)), int(r["judgments"])) for r in todo}
-    if bad := sorted(s for s, (n, stored) in out.items() if s not in done or (stored and not n)):
-        raise AdditionError(f"not read whole: {', '.join(bad)}")
+    if not out:
+        raise AdditionError(f"not read whole: {', '.join(sorted(bad))}")
+    part.replace(db)
     return out
+
+
+def refuse_older(about: Mapping[str, Any], manifest: Mapping[str, Any]) -> None:
+    """Raise when the shared index has read one of these sources since this file did, or dropped
+    it since: publishing would put the older rows back."""
+    have, when = manifest.get("sources") or {}, manifest.get("indexed") or {}
+    stamps = manifest.get("supplements") or {}
+    dropped = manifest.get("dropped") or {}
+    old = []
+    for sid, at in about["indexed"].items():
+        same = (have.get(sid), stamps.get(sid)) == (about["sources"][sid],
+                                                    about["supplements"].get(sid))  # fmt: skip
+        if (not same and when.get(sid, 0) > at) or (
+                sid in dropped and _epoch(dropped[sid]) > at):  # fmt: skip
+            old.append(sid)
+    if old:
+        raise AdditionError("the shared index has read or dropped since this was built: "
+                            f"{', '.join(sorted(old))}; build it again")  # fmt: skip
+
+
+def _epoch(when: str) -> float:
+    at = datetime.fromisoformat(when)
+    return (at if at.tzinfo else at.replace(tzinfo=UTC)).timestamp()
 
 
 def publish(db: Path, share: Any, work: Path, log: Any = print) -> str:
@@ -213,8 +270,9 @@ def publish(db: Path, share: Any, work: Path, log: Any = print) -> str:
         about = search_index.source_words(con)
         if not about["sources"]:
             raise AdditionError("nothing to publish")
-        if search_index.stored_manifest(share) is None:
+        if (raw := search_index.stored_manifest(share)) is None:
             raise AdditionError("there is no shared index to add to: export one first")
+        refuse_older(about, json.loads(raw))
         at = datetime.now(UTC)
         folder = f"add-{at:%Y%m%dT%H%M%S%fZ}"
         addition: dict[str, Any] = {
@@ -226,13 +284,14 @@ def publish(db: Path, share: Any, work: Path, log: Any = print) -> str:
     # read only now: another machine may have published during the upload
     raw = search_index.stored_manifest(share) or b"{}"
     manifest = json.loads(raw)
+    refuse_older(about, manifest)
     dropped, states = manifest.get("dropped") or {}, manifest.get("dropped_states") or {}
     again: set[str] = set()
     for sid in about["sources"]:  # back after a drop
         dropped.pop(sid, None)
         again |= {s for s in (states.pop(sid, None) or "").split(",") if s}
     addition["matcher_again"] = sorted(again)
-    for key in ("sources", "source_rows", "indexed"):  # what the shared index holds now
+    for key in about:  # what the shared index holds now
         manifest[key] = (manifest.get(key) or {}) | about[key]
     manifest["additions"] = [*(manifest.get("additions") or []), addition]
     share.upload(f"{SHARE_PREFIX}/{folder}/{BEFORE}", raw)
@@ -299,8 +358,11 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI over t
             print("\nLeft for the next run (over --max-files or --max-gb):\n" + report(left))
         if args.cmd == "plan":
             return 0
-        for sid, (n, stored) in build(source, args.db, now, args.workers, remote=True).items():
+        read = build(source, args.db, now, args.workers, remote=True)
+        for sid, (n, stored) in read.items():
             print(f"{sid}: {n:,} judgments, {stored:,} stored")
+        for sid in sorted({r["source_id"] for r in now} - set(read)):
+            print(f"::warning::{sid} was left out: it was not read whole")
     except AdditionError as exc:
         print(exc, file=sys.stderr)
         return 1

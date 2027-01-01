@@ -3,11 +3,11 @@ name: judgment-index
 # Keeps court judgments in the shared search index current without rebuilding it
 # (equity.index_additions): reads the judgment sources that are new or changed from storage and
 # publishes them as an addition beside the export. Three runs a week, each reading at most
-# 300,000 files and 6 GB; a run goes on with what the one before left, and a source that has not
+# 200,000 files and 6 GB; a run goes on with what the one before left, and a source that has not
 # changed is not read again.
 #
 # OFF until the owner sets the repository variable INDEX_ADDITIONS to "on": reading storage is
-# billed (about 4 GB, $0.36, when every source changed) and publishing changes what everyone
+# billed (about 5 GB, $0.44, when every source changed) and publishing changes what everyone
 # pulls. By hand it only prints the plan unless `publish` is ticked. To take the last addition
 # back: `python -m equity.index_additions undo`.
 # Needs the secret SUPABASE_SECRET_KEY. The log holds source names and counts only.
