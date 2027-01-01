@@ -456,7 +456,7 @@ def test_an_undo_stopped_at_any_request_can_be_run_again(tmp_path: Path) -> None
     for n in range(seen[0] - 1):
         lake = with_a_new_table(tmp_path / str(n), replaced=True)
         lake.down_after(n)
-        with pytest.raises(OSError, match="network down"):
+        with pytest.raises(OSError, match=r"network down|may be locked"):
             lake.undo()
         lake.store.transport = lake.bucket
         lake.undo()

@@ -125,6 +125,25 @@ def test_the_command_reads_what_is_stored_once(
     assert gaps.main(["--offline", "--out", str(tmp_path)]) == 0
 
 
+def test_a_source_with_no_record_here_is_not_called_free_of_gaps(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert gaps.main(["xx.typo", "--offline", "--out", str(tmp_path)]) == 1
+    said = capsys.readouterr()
+    assert "xx.typo: not read" in said.err and "0 sources read, 0 with a gap" in said.out
+
+
+def test_offline_reads_a_loaders_own_lake_folder(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (tmp_path / "xx.a").mkdir()
+    state = json.dumps(bundle(between(date(2024, 7, 1), date(2024, 8, 25))))
+    (tmp_path / "xx.a" / "_state.json").write_text(state)
+    for asked in (["xx.a"], []):
+        assert gaps.main([*asked, "--offline", "--out", str(tmp_path)]) == 0
+        assert "1 sources read, 1 with a gap" in capsys.readouterr().out
+
+
 def test_a_finished_build_says_its_gaps(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     parts = tmp_path / "xx.a" / "_parts"
     parts.mkdir(parents=True)
