@@ -17,7 +17,7 @@ cannot read it through the browser. What was asked is not logged, and pages are 
 ## The search file
 
 It reads any search file. One file holds one state, or several (`--states AR LA AL`), made on this
-machine from the stored source files, so no one needs the 34 GB index. Thirty-four places are
+machine from the stored source files, so no one needs the 34 GB index. Thirty-five places are
 built and checked; see below:
 
 ```bash
@@ -232,6 +232,16 @@ or housing decisions (FCRA).
 - Maryland's state roll has no street address here: see *Addresses the stored rolls lack*.
 - 31,252 listed papers have neither a name nor a parcel number.
 
+**Illinois** (7.1 GB, 1 January 2027)
+
+- 4,953,772 properties in 71 of the 102 counties; 4,381,366 have their street address.
+- Recorded papers are held for Cook County only: 857,803, January 2011 to March 2015, all with a
+  parcel number. 31,853 of its 696,470 numbers are not on today's roll.
+- No court judgments are held as court cases. 8,534,967 lines of other lists are, most of
+  them Cook County's value appeals and Chicago's permits and violations, and 5,950,677 listed sales
+  stand in for deeds.
+- 1,320 listed papers have neither a name nor a parcel number.
+
 ## Addresses the stored rolls lack
 
 Some rolls were stored before their configs named the address field, as West Virginia's was. On
@@ -271,14 +281,14 @@ which is the owner's decision. Until then those properties are found by owner or
 | Property page | 0.2 s, 0.8 s | 0.3 s, 0.7 s | 1.1 s, 2.3 s | 0.4 s, 0.6 s | 0.5 s, 1.0 s | 0.5 s, 1.2 s | 0.3 s, 0.5 s | 0.2 s, 0.6 s | 0.2 s, 0.3 s |
 | Name page | 0.5 s, 1.3 s | 0.6 s, 1.4 s | 0.5 s, 1.5 s | 0.5 s, 1.0 s | 0.6 s, 1.3 s | 0.7 s, 1.7 s | 0.3 s, 0.4 s | 0.2 s, 0.7 s | 0.2 s, 0.3 s |
 
-| Question | AZ CT | Minnesota | MD MA |
-|---|---|---|---|
-| Properties | 4,768,276 | 3,036,501 | 6,294,383 |
-| Name | 1.8 s, 3.0 s | 0.9 s, 1.6 s | 1.3 s, 2.5 s |
-| Address | 1.5 s, 2.5 s | 0.6 s, 0.9 s | 1.5 s, 2.5 s |
-| Parcel number | 1.1 s, 1.4 s | 0.7 s, 0.7 s | 1.6 s, 1.9 s |
-| Property page | 0.7 s, 1.2 s | 0.3 s, 0.6 s | 1.1 s, 1.5 s |
-| Name page | 0.4 s, 0.9 s | 0.3 s, 0.6 s | 0.7 s, 1.4 s |
+| Question | AZ CT | Minnesota | MD MA | Illinois |
+|---|---|---|---|---|
+| Properties | 4,768,276 | 3,036,501 | 6,294,383 | 4,953,772 |
+| Name | 1.8 s, 3.0 s | 0.9 s, 1.6 s | 1.3 s, 2.5 s | 1.7 s, 3.3 s |
+| Address | 1.5 s, 2.5 s | 0.6 s, 0.9 s | 1.5 s, 2.5 s | 1.2 s, 3.6 s |
+| Parcel number | 1.1 s, 1.4 s | 0.7 s, 0.7 s | 1.6 s, 1.9 s | 1.5 s, 2.2 s |
+| Property page | 0.7 s, 1.2 s | 0.3 s, 0.6 s | 1.1 s, 1.5 s | 1.5 s, 3.0 s |
+| Name page | 0.4 s, 0.9 s | 0.3 s, 0.6 s | 0.7 s, 1.4 s | 0.6 s, 1.7 s |
 
 Most of a name search is the index's own name scoring (`equity.search.rank`). Slower than that: a
 post office box in wide use (2 seconds in West Virginia, up to 10 in the larger files), the page of
@@ -303,9 +313,10 @@ minute.
 | AZ CT | 200 | 200 | none held |
 | Minnesota | 200 | 200 | none held |
 | MD MA | 200 | 200 | none held |
+| Illinois | 200 | 200 | none held |
 
-- **Values alone**: 3,000 more properties in each of the last ten files, all the source's own.
-- **Nothing left out**: in the last seven files the page's own totals are every property, paper, sale
+- **Values alone**: 3,000 more properties in each of the last eleven files, all the source's own.
+- **Nothing left out**: in the last eight files the page's own totals are every property, paper, sale
   and judgment in storage, but for 10,536 redemptions on Linn County, Iowa's tax-sale list, which
   are on their property's page and not in the totals.
 - **Against West Virginia's own roll, live**: 150 properties. Owner, value and year the same on all.
