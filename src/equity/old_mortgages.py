@@ -32,9 +32,9 @@ How a later paper is tied to a loan (kinds in config/old_mortgages.yaml):
   through_loan  it is tied to the borrower's other mortgage, where one of the two cites the other:
               recorded again, corrected or renewed.
   earlier_loan  the borrower's land was sold under an earlier loan: a report of a sale, or the deed
-              it gave, names the borrower and cites a loan recorded before this one on the same lot
-              (by the index, by the lot number the descriptions print, or by the same description).
-              Such a sale normally ends a later loan's hold on the land.
+              it gave, names the borrower and cites a loan recorded before this one, or one that
+              this loan's lender let go first, on the same land (by the index, or by what the two
+              descriptions print). Such a sale normally ends a later loan's hold on the land.
 Every tie but `cited` is only a doubt, and a doubt is enough to keep a loan off the list.
 
 What is said of each old loan, first that fits:
@@ -447,9 +447,9 @@ SELECT u FROM off WHERE off AND (SELECT count(*) FILTER (WHERE off) * {MISDATED_
 SOLD = (r"(doc_type IN ('TRUSTEE_REPORT', 'DEED') OR regexp_matches(raw, 'SALE|REPORT|RPT|DEED')) "
         r"AND NOT regexp_matches(raw, 'NOTICE|\bLIS PEND')")  # fmt: skip
 # The borrower's land, as two descriptions print it: the same lot, unit or measured area, or the
-# same words. Every subdivision has a lot 6, so two that print different blocks, or names and none alike,
-# are different land. FORMS are no names. Nor does a name settle it that stands in more than one
-# description of COMMON, as a district or the county seat does: two of those may be one place.
+# same words. Every subdivision has a lot 6, so two that print different blocks, or names and none
+# alike, are different land. FORMS are no names. Nor does a name settle it that stands in more than
+# one description of COMMON, as a district or the county seat does: two of those may be one place.
 COMMON = 50
 FORMS = ("LOT", "LOTS", "LTS", "UNIT", "UNITS", "PART", "BLOCK", "BLK", "SEC", "SECTION", "PHASE",
          "PARCEL", "PARCELS", "PCL", "TRACT", "ACRE", "ACRES", "ACS", "FEET", "SUBDIVISION", "SUB",
