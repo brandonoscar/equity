@@ -1,0 +1,89 @@
+# The old-mortgage search (src/equity/old_mortgages.py, docs/old_mortgages.md): which papers count
+# as a payoff, an extension, a transfer or a foreclosure, and the clerks it reads.
+version: 1
+
+# A loan is old at this many years from the day it was recorded to the last day its index holds.
+# 12 is the age Brandon set on 2026-12-15 for dormant_mortgages (config/opportunity_categories.yaml).
+min_years: 12
+
+# What a paper does, first that fits. `types` are instrument.doc_type; `raw` is matched on the
+# clerk's printed type, upper case, only where doc_type is OTHER; `about` on the printed type and
+# the description together, whatever the doc_type.
+kinds:
+  # a payoff of part of the land or of the debt: shown beside the loan, closes nothing
+  partial:
+    types: [PARTIAL_RELEASE]
+    raw: '\bPART(IAL)?\b.*\bREL'
+  payoff:
+    types: [RELEASE]
+    raw: '\bREL(EASED?)?\b|RELEAS|RECONVEY|SATISFACTION|DISCHARGE|CANCELL'
+  extension:
+    types: [MODIFICATION, EXTENSION]
+    raw: 'MODIF|\bEXT(ENSION)?\b|AMEND|RE-?RECORD|REINSTATE|ASSUMPTION'
+    about: 'MATURITY'
+  transfer:
+    types: [ASSIGNMENT]
+    raw: '\bASSIG|\bASGN?\b|\bASGMT\b'
+  foreclosure:
+    types: [NOTICE_OF_SALE, NOTICE_OF_DEFAULT, TRUSTEE_REPORT, LIS_PENDENS]
+    raw: 'TRUST(EE''?S?)? (SALE|REPORT|RPT)|REPORT OF TRUSTEE|FORECLOS|SHERIFF.*SALE'
+    about: 'FORECLOS'
+    # a deed of this printed type: the land was sold over the owner's head
+    deeds: 'TRUSTEE''?S? DEED|SHERIFF|TREASURER|\bTAX DEED|FORECLOS|COMMISSIONER'
+  # a new trustee is usually named to pay a loan off or to foreclose it, and some lenders' paper
+  # also releases the loan while the clerk indexes only the new trustee (docs/old_mortgages.md)
+  trustee:
+    types: [SUBSTITUTE_TRUSTEE]
+    raw: 'SUB.*TRUSTE|SUCC?ESSOR TRUSTEE|APPOINTMENT TRUSTEE|RESIGNATION.*TRUSTEE'
+  # the lender lets another loan go first: nothing is paid, extended or passed on
+  subordination:
+    types: [SUBORDINATION]
+    raw: 'SUBORD'
+# Printed types filed as deeds of trust that lend nothing: a family trust's papers.
+not_loans: 'MEMORANDUM OF TRUST|CERTIFICAT.* OF TRUST|TRUST AGREEMENT'
+
+# What a later paper prints when it names an earlier one by book and page (its dates and dollar
+# amounts are taken out first). A paper that prints one and fits no stored loan is about a paper
+# this index does not hold, so its names alone tie it to nothing.
+cites: '[0-9]+ *,? *(AT +)?(PAGES?|PGS?|P)\b[ .#]*[0-9]+|\b(BOOK|BK|TRUST|DEED|JMT|VOL)[ .#]*[0-9]+ */ *[0-9]+'
+
+# A paper of type OTHER about one of these is none of the above.
+not_land_loans: '\bO ?& ?G|\bOIL\b|\bLEASE|\bLEAS\b|\bRENT|\bUCC|FIXTURE|ESTATE|CLAIM|\bBOND|APPR|COVENANT|EASEMENT|\bROW\b|\bHEIR|DEATH|\bUNIFORM TRANSFER|CHURCH|\bCONTRACT|LAND/C|CANCELLATION$'
+# A payoff that names one of these debts and no mortgage pays another kind of debt.
+other_debts: 'JUDG|\bTAX|MECHANIC|LIS PENDENS|CHILD SUPP|\bDHHR|\bDHR|HOSPITAL|UNEMPLOY|\bUCC|BOND'
+loan_words: 'TRUST|\bT\.?/?D\b|\bD\.?/?O?\.?/?T\b|MORT|\bMTG'
+
+# The clerks. `lots`: the index ties papers to parcels, so a paper on another lot is another loan's.
+# `owners`: the parcel source whose owner list says who has the lot now.
+sources:
+  wa.wahkiakum.recorder_index: {state: WA, lots: true, owners: wa.wahkiakum.parcels}
+  wv.cabell.recorder_index: {state: WV, lots: false}
+  wv.jefferson.recorder_index: {state: WV, lots: false}
+  wv.wirt.recorder_index: {state: WV, lots: false}
+  fl.putnam.or: {state: FL, lots: false}
+
+# When a state's law ends an old mortgage. Drafts: approved_by stays null until the owner says so,
+# and no loan is ever called expired here: the list prints the dates and the statute beside them.
+# after_due_years: years from the due date the paper prints. no_due_date_years: years from the
+# paper's own date when it prints none. null: the state's statute sets no such period.
+expiry:
+  WV:
+    after_due_years: 5
+    no_due_date_years: 35
+    # a lien in effect before this day keeps the older periods
+    before: {day: 1998-07-01, after_due_years: 20, no_due_date_years: 35}
+    cite: "W. Va. Code 55-2-5"
+    url: https://code.wvlegislature.gov/55-2-5/
+    approved_by: null
+  FL:
+    after_due_years: 5
+    no_due_date_years: 20
+    cite: "Fla. Stat. 95.281"
+    url: http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0095/Sections/0095.281.html
+    approved_by: null
+  WA:
+    after_due_years: null
+    no_due_date_years: null
+    cite: "RCW 7.28.300"
+    url: https://app.leg.wa.gov/rcw/default.aspx?cite=7.28.300
+    approved_by: null
