@@ -167,7 +167,10 @@ def test_an_old_loan_with_nothing_after_it_is_listed(index: Index) -> None:
         ("PARTIAL_RELEASE", "PARTIAL RECONVEYANCE", "nothing_on_record"),
         ("RELEASE", "PARTIAL RELEASE", "nothing_on_record"),
         ("RELEASE", "RELEASE OF JUDGMENT LIEN", "nothing_on_record"),
-        ("ASSIGNMENT", "ASSIGNMENT OF RENTS", "transferred"),  # a lender still collecting
+        ("ASSIGNMENT", "ASSIGNMENT OF RENTS", "nothing_on_record"),  # the borrower gives it
+        ("OTHER", "LIS PENDIN", "foreclosure"),
+        ("OTHER", "TRUSTEES DEED", "foreclosure"),
+        ("OTHER", "SUB AGREEMENT", "nothing_on_record"),
         ("OTHER", "RELEASE OF OIL LEASE", "nothing_on_record"),
     ],
 )
@@ -595,3 +598,130 @@ def test_a_payoff_that_prints_the_loans_own_date(books: Index, about: str, statu
     books.loan("m", "TESTOWNER ADA", book="100", page="510", signed="2005-05-20")
     books.add("r", "RELEASE", {"other": "TESTOWNER ADA"}, about=about)
     assert books.said()[0] == status
+
+
+@pytest.mark.parametrize(
+    ("kind", "raw", "about", "status"),
+    [
+        ("OTHER", "AFFIDAVIT & EXTENSION NOTICE", None, "extended"),
+        ("OTHER", "AGREEMENT", "EXTENSION AGREEMENT; DT BOOK 101 PAGE 22", "extended"),
+        ("OTHER", "AGREEMENT", "NOVATION REGARDING TRUST DEED BOOK 101 APGE 22", "extended"),
+        ("OTHER", "CONTRACT", "LOAN ASSUMPTION AGREEMENT 9 TEST ST", "extended"),
+        ("DEED_OF_TRUST", "TRUST DEED", "AMENDMENT TO DEED OF TRUST BK 101 PG 22", "extended"),
+        # an agreement about the loan that does not say what it agrees
+        ("OTHER", "AGREEMENT", "TRUST DEED BOOK 101 PAGE 22", "extended"),
+        ("OTHER", "AGREEMENT", "SUBORDINATION, TRUST DEED BOOK 101 PAGE 22", "nothing_on_record"),
+        ("OTHER", "AGREEMENT", "MEMORANDUM OF TRUST, DEED BOOK 101 PAGE 22", "nothing_on_record"),
+        ("OTHER", "AGREEMENT", "PRIVATE ROAD MAINTENANCE", "nothing_on_record"),
+        # an amendment of something else
+        ("OTHER", "AMENDMENT", "AMENDED OIL & GAS LEASE", "nothing_on_record"),
+        ("OTHER", "AMENDMENT", "POWER OF ATTORNEY", "nothing_on_record"),
+        ("AFFIDAVIT", "AFFIDAVIT", "MODIFICATION OF RESTRICTIVE COVENANT", "nothing_on_record"),
+        # a mobile home's title and an estate's inventory
+        ("OTHER", "MISCELLANEOUS", "CANCELLATION OF TITLE", "nothing_on_record"),
+        ("OTHER", "AMENDED INVENTORY", None, "nothing_on_record"),
+    ],
+)
+def test_what_the_description_says_the_paper_does(
+    books: Index, kind: str, raw: str, about: str | None, status: str
+) -> None:
+    books.loan("m", "TESTOWNER ADA", book="101", page="22")
+    role = "borrower" if kind == "DEED_OF_TRUST" else "other"
+    books.add("x", kind, {role: "TESTOWNER ADA"}, raw=raw, about=about)
+    assert books.said()[0] == status
+
+
+def test_an_extension_recorded_with_the_loan_is_of_another_loan(books: Index) -> None:
+    books.loan("m", "TESTOWNER ADA")
+    books.add("x", "MODIFICATION", {"other": "TESTOWNER ADA"}, on="2005-06-01")
+    assert books.said() == ("nothing_on_record", None)
+
+
+@pytest.mark.parametrize(
+    "seller",
+    [
+        "TESTMAN CAL STATE AUDITOR",
+        "TESTMAN CAL DEPUTY COMMISSIONER",
+        "TESTMAN SPECIAL COMMISSIONER",
+    ],
+)
+def test_west_virginias_tax_and_court_sales_are_filed_as_plain_deeds(
+    books: Index, seller: str
+) -> None:
+    books.loan("m", "TESTOWNER ADA")
+    books.add("d", "DEED", {"grantor": ["TESTOWNER ADA", seller], "grantee": "TESTWIFE EVE"})
+    assert books.said() == ("foreclosure", "name")
+
+
+@pytest.mark.parametrize(
+    "about",
+    ["TRUST DEED BK-9 PG-7", "TRUST DEED BK:9 PG:7", "TD 912/34", "BK 912@34",
+     "INSTRUMENT NUMBER 200500123"],
+)  # fmt: skip
+def test_how_clerks_print_a_book_and_page(books: Index, about: str) -> None:
+    books.loan("m", "TESTOWNER ADA", book="101", page="22")
+    books.add("r", "RELEASE", {"other": "TESTOWNER ADA"}, about=about)
+    assert books.said() == ("nothing_on_record", None)  # it pays a paper not held here
+
+
+@pytest.mark.parametrize("about", ["JDG BK 101 PG 22", "STL BK 101 PG 22"])
+def test_the_release_of_a_judgment_or_tax_lien_is_no_payoff(books: Index, about: str) -> None:
+    books.loan("m", "TESTOWNER ADA", book="101", page="22")
+    books.add("r", "RELEASE", {"other": "TESTOWNER ADA"}, about=about)
+    assert books.said() == ("nothing_on_record", None)
+
+
+def test_a_lawyer_who_is_trustee_for_many_lenders_is_not_the_lender(books: Index) -> None:
+    lawyer = "TESTLAWYER GUY J TRUSTEE"
+    books.loan("m", "TESTOWNER ADA", lender=lawyer)
+    books.loan("bank", "TESTMAN CAL", lender=[lawyer, BANK])
+    books.loan("trustco", "TESTWIFE EVE", lender="TESTSAVINGS BANK TRUSTEE")
+    for n, who in enumerate(("TESTOWNER ADA", "TESTMAN CAL", "TESTWIFE EVE")):
+        lender = lawyer if n < 2 else "TESTSAVINGS BANK TRUSTEE"
+        books.loan(f"later{n}", who, on="2012-01-01", lender=lender)
+    rows, counts = books.search()
+    assert rows["m"]["lender_is_only_a_trustee"] and rows["m"]["later_loan_ref"] is None
+    assert not rows["bank"]["lender_is_only_a_trustee"] and rows["bank"]["later_loan_ref"] is None
+    assert not rows["trustco"]["lender_is_only_a_trustee"]  # a bank may be both
+    assert rows["trustco"]["later_loan_ref"] == "later2"
+    assert counts["listed_lender_is_only_a_trustee"] == 3
+
+
+def test_rents_pledged_beside_a_loan_are_no_loan_and_no_transfer(books: Index) -> None:
+    books.loan("m", "TESTOWNER ADA", lender="TESTLAWYER GUY TRUSTEE", book="101", page="22")
+    books.loan("rents", "TESTOWNER ADA", book="11", page="7", about="ASSIGNMENT OF RENTS LOT TWO")
+    assert books.said() == ("nothing_on_record", None)
+    assert "rents" not in books.search()[0]
+    books.add("r", "RELEASE", {"other": ["TESTOWNER ADA", BANK]}, about="ASSIGNMENT BK 11 PG 7")
+    assert books.said() == ("maybe_paid", "beside")
+
+
+@pytest.mark.parametrize(
+    ("about", "lender"),
+    [
+        ("DEED OF TRUST, ASSIGNMENT OF LEASES AND RENTS", BANK),
+        ("2 ACRES ALSO ASSIGNMENT OF LEASES RENTS & PROFITS", BANK),
+        ("CREDT LINE, ASSIGNMENT OF LEASES AND RENTS", "TESTLAWYER GUY TRUSTEE"),
+    ],
+)
+def test_a_loan_that_also_pledges_the_rents_is_a_loan(
+    books: Index, about: str, lender: str
+) -> None:
+    books.loan("m", "TESTOWNER ADA", lender=lender, about=about)
+    assert books.said() == ("nothing_on_record", None)
+
+
+@pytest.mark.parametrize(
+    "about", ["MANUFACTURED HOME AFFIDAVIT OF AFFIXATION", "AFFIDVIT/ BK 9 PG 7", "UCC 15762"]
+)
+def test_an_affidavit_filed_as_a_trust_deed_is_no_loan(books: Index, about: str) -> None:
+    books.loan("m", "TESTOWNER ADA", about=about)
+    assert "m" not in books.search()[0]
+
+
+def test_a_notice_that_only_cites_the_loan_is_shown_beside_it(books: Index) -> None:
+    books.loan("m", "TESTOWNER ADA", book="101", page="22")
+    books.add("x", "OTHER", {"other": "TESTOWNER ADA"}, raw="LIMITATION OF FUTURE ADVANCE",
+              about="BK 101 PG 22")  # fmt: skip
+    row = books.search()[0]["m"]
+    assert (row["status"], row["other_ref"]) == ("nothing_on_record", "x")

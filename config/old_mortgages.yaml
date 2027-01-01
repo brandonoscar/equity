@@ -21,20 +21,27 @@ kinds:
   extension:
     types: [MODIFICATION, EXTENSION]
     raw: '\bMOD\b|MODIF|\bEXT(ENSION)?\b|AMEND|\bRE-?REC(ORD|\b)|REINSTATE|ASSUMPTION'
-    about: 'MATURITY'
+    about: 'MATURITY|EXTENSION (NOTICE|AGREE)|\bNOVATION|MODIFICATION|ASSUMPTION AGREE|\bASSUMES\b'
+    # an agreement that cites a loan and does not say what it agrees
+    agreements: '^(AGREE(MENT)?|AGREEMENT - MORT|AGREE MTG|M/AGREE)$'
+    # the description of a paper the clerk filed as a mortgage, when it only changes one
+    filed_as_loan: 'MATURITY|\bMODIF(Y|ICATION)|\bAMENDMENT\b|ASSUMPTION AGREE'
+    # unless what it changes is one of these
+    not_about: 'LEASE|POWER OF ATT|\bUSE\b|COVENANT|RESTRICTI|RIGHTS?[ -]OF[ -]WAY|EASEMENT'
   transfer:
     types: [ASSIGNMENT]
     raw: '\bASSIG|\bASGN?\b|\bASGMT\b'
+    not_about: '\bRENTS?\b|\bLEASES?\b'
   foreclosure:
     types: [NOTICE_OF_SALE, NOTICE_OF_DEFAULT, TRUSTEE_REPORT, LIS_PENDENS]
-    raw: 'TRUST(EE''?S?)? (SALE|REPORT|RPT)|REPORT OF TRUSTEE|FORECLOS|SHERIFF.*SALE'
+    raw: 'TRUST(EE''?S?)? (SALE|REPORT|RPT)|REPORT OF TRUSTEE|FORECLOS|SHERIFF.*SALE|\bLIS PEND'
     about: 'FORECLOS'
     # a deed of this printed type: the land was sold over the owner's head
     deeds: 'SHERIFF|TREASURER|\bTAX (SALE )?DEED|FORECLOS|COMMISSIONER|CERTIFICATE OF TITLE'
     # so was one of these, where a loan is a deed of trust (elsewhere a family trust gives it)
     trustee_deeds: 'TRUSTEE''?S? DEED'
     # or the deed names one of these as its seller
-    sellers: 'SHERIFF OF\b|COUNTY SHERIFF|MASTER IN EQUITY|SPECIAL REFEREE|CLERK OF (THE )?(CIRCUIT |SUPERIOR )?COURT|DELINQUENT TAX|TAX COLLECTOR|COUNTY TREASURER'
+    sellers: 'SHERIFF OF\b|COUNTY SHERIFF|MASTER IN EQUITY|SPECIAL REFEREE|CLERK OF (THE )?(CIRCUIT |SUPERIOR )?COURT|DELINQUENT TAX|TAX COLLECTOR|COUNTY TREASURER|\bAUDITOR\b|(DEPUTY|SPECIAL|FORECLOSURE) COMMISSIONER'
   # a new trustee is usually named to pay a loan off or to foreclose it, and some lenders' paper
   # also releases the loan while the clerk indexes only the new trustee (docs/old_mortgages.md)
   trustee:
@@ -43,19 +50,25 @@ kinds:
   # the lender lets another loan go first: nothing is paid, extended or passed on
   subordination:
     types: [SUBORDINATION]
-    raw: 'SUBORD'
-# Printed types filed as deeds of trust that lend nothing: a family trust's papers.
-not_loans: 'MEMORANDUM OF TRUST|CERTIFICAT.* OF TRUST|TRUST AGREEMENT'
+    raw: 'SUBORD|\bSUB AGREEMENT'
+    about: 'SUBORD|DISTURBANCE|PRIORITY'
+# Papers filed as loans that lend nothing, by the printed type and the description: a family trust's
+# papers, an affidavit, a financing statement.
+not_loans: 'MEMORANDUM OF TRUST|CERTIFICAT.* OF TRUST|TRUST AGREEMENT|\| (DESCRIPTION )?(MANUFACTURED HOME )?AFFID|\| UCC [0-9]'
+
+# The rents of the land, pledged beside a loan: neither a loan nor a transfer of one, though clerks
+# file it as both. Matched on the printed type, or on a description that names no loan itself.
+rents: 'ASSI?GN[A-Z]* *(OF *)?(ALL *)?(LEASE|RENT)|\bLEASES? *(AND|&|,|/) *RENTS?|\bRENTS? *(AND|&|,|/) *LEASES?'
 
 # What a later paper prints when it names an earlier one by book and page (its dates and dollar
 # amounts are taken out first). A paper that prints one and fits no stored loan is about a paper
 # this index does not hold, so its names alone tie it to nothing.
-cites: '[0-9]+[A-Z]? *,? *(AT +)?(PAGES?|PGS?F?|P)[ .#]*[0-9]+|\b(BOOK|BK|TRUST|DEED|JMT|VOL|MTG|DE|LN)[ .#]*[0-9]+[A-Z]? */ *[0-9]+|\bBK *[0-9]+ +[0-9]+|INSTRUMENT( NO)?[ .:#]*[0-9]{6}'
+cites: '[0-9]+[A-Z]? *,? *(AT +)?(PAGES?|PGS?F?|P)[ .:#-]*[0-9]+|\b(BOOK|BK|TRUST|DEED|JMT|VOL|MTG|DE|LN)[ .:#-]*[0-9]+[A-Z]? */ *[0-9]+|\bBK *[0-9]+ +[0-9]+|\b[0-9]{2,4} *[/@] *[0-9]{1,4}\b|INSTRUMENT( NO| NUMBER)?[ .:#]*[0-9]{6}'
 
 # A paper of type OTHER about one of these is none of the above.
-not_land_loans: '\bO ?& ?G|\bOIL\b|\bLEASE|\bLEAS\b|\bLSE\b|\bLC\b|\bESM|\bTAX\b|\bTX\b|BWC\b|WORKERS COMP|\bEMP LN|JOB & FAMILY|\bOPTION\b|1ST REF|FINANC|POWER OF ATT|\bRENT|\bUCC|FIXTURE|ESTATE|CLAIM|\bBOND|APPR|COVENANT|EASEMENT|\bROW\b|\bHEIR|DEATH|\bUNIFORM TRANSFER|CHURCH|\bCONTRACT|LAND/C|CANCELLATION$'
+not_land_loans: '\bO ?& ?G|\bOIL\b|\bLEASE|\bLEAS\b|\bLSE\b|\bLC\b|\bESM|\bTAX\b|\bTX\b|BWC\b|WORKERS COMP|\bEMP LN|JOB & FAMILY|\bOPTION\b|1ST REF|FINANC|POWER OF ATT|\bRENT|\bUCC|FIXTURE|ESTATE|CLAIM|\bBOND|APPR|COVENANT|EASEMENT|\bROW\b|\bHEIR|DEATH|\bUNIFORM TRANSFER|CHURCH|\bCONTRACT|LAND/C|CANCELLATION( OF TITLE)?$|\bINVENTORY'
 # A payoff that names one of these debts and no mortgage pays another kind of debt.
-other_debts: 'WAIVER (&|AND) RELEASE|JUDG|\bTAX|MECHANIC|LIS PENDENS|CHILD SUPP|\bDHHR|\bDHR|HOSPITAL|UNEMPLOY|\bUCC|BOND'
+other_debts: 'WAIVER (&|AND) RELEASE|JUDG|\bTAX|MECHANIC|LIS PEND|CHILD SUPP|\bDHHR|\bDHR|HOSPITAL|UNEMPLOY|\bUCC|BOND|\bSTL\b|\bJDG'
 loan_words: 'TRUST|\bT\.?/?D\b|\bD\.?/?O?\.?/?T\b|MORT|\bMTG'
 
 # The clerks. `lots`: the index ties papers to parcels, so a paper on another lot is another loan's.
@@ -65,7 +78,12 @@ loan_words: 'TRUST|\bT\.?/?D\b|\bD\.?/?O?\.?/?T\b|MORT|\bMTG'
 sources:
   wa.wahkiakum.recorder_index: {state: WA, lots: true, owners: wa.wahkiakum.parcels}
   wv.cabell.recorder_index: {state: WV, lots: false, years: 9}
+  wv.grant.recorder_index: {state: WV, lots: false, years: 9}
+  wv.greenbrier.recorder_index: {state: WV, lots: false, years: 9}
   wv.jefferson.recorder_index: {state: WV, lots: false, years: 9}
+  wv.pendleton.recorder_index: {state: WV, lots: false, years: 9}
+  wv.pleasants.recorder_index: {state: WV, lots: false, years: 9}
+  wv.tucker.recorder_index: {state: WV, lots: false, years: 9}
   wv.wirt.recorder_index: {state: WV, lots: false, years: 9}
   ga.dougherty.recorder_index: {state: GA, lots: false, years: 7, trust_deeds: false, lot_text: '\bLT [0-9]+[A-Z]?\b'}
   ga.newton.recorder_index: {state: GA, lots: false, years: 7, trust_deeds: false, lot_text: '\bLT [0-9]+[A-Z]?\b'}

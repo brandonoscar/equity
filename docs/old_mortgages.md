@@ -28,9 +28,9 @@ keep a loan off the list. The ties are listed at the top of `src/equity/old_mort
 |---|---|
 | a payoff that cites it and names its borrower | `paid` |
 | a payoff tied to it in a weaker way; or a later deed from its lender to its borrower | `maybe_paid` |
-| a notice of sale, a suit, or a deed by a trustee, a sheriff, a court officer or the tax collector | `foreclosure` |
+| a notice of sale, a suit, or a deed by a trustee, a sheriff, a court officer, the tax collector or the State Auditor | `foreclosure` |
 | a later deed from its borrower to its lender | `lender_took_land` |
-| an extension, modification or amendment | `extended` |
+| an extension, modification, amendment or assumption; or an agreement that cites the loan | `extended` |
 | an assignment | `transferred` |
 | a new trustee; or the loan is older than the index's steady payoffs; or its date is wrong; or it names no borrower | `cant_tell` |
 | none of these | `nothing_on_record` |
@@ -46,7 +46,7 @@ borrowers' names. Each has a test in `tests/test_old_mortgages.py`.
    it is a doubt for the loan.
 3. **A date can be wrong.** Wahkiakum gave 96 papers the same recording day in 2008, among them
    papers numbered decades apart. A loan whose date does not fit its number is `cant_tell`.
-4. **A family trust's "memorandum of trust" is not a mortgage**, though two West Virginia indexes
+4. **A family trust's "memorandum of trust" is not a mortgage**, though five West Virginia indexes
    file it as one.
 5. **A payoff that gives only the loan's date** ("deed of trust dated 5/20/2013") cites no book and
    page, so it is a doubt for every loan of that borrower.
@@ -65,9 +65,26 @@ borrowers' names. Each has a test in `tests/test_old_mortgages.py`.
     ("PROPERTY MANAGEMENT").
 11. **A "trust deed" or a "trustee's deed" in Georgia, Ohio, South Carolina or Florida is a family
     trust's paper**, neither a loan nor a foreclosure: loans there are mortgages or security deeds.
+12. **A trustee is not the lender.** A West Virginia deed of trust names a trustee, usually a lawyer who
+    serves many banks. The same lawyer on two loans does not make them one lender's. Greenbrier and Grant
+    often index only the trustee, so who lent the money is "can't tell" there without the paper; the list
+    marks those loans `lender_is_only_a_trustee`.
+13. **West Virginia's tax and court sales are filed as plain deeds.** The seller is the State Auditor or a
+    deputy or special commissioner. Such a deed naming the borrower counts as a foreclosure.
+14. **A pledge of the rents is neither a loan nor a transfer**, though clerks file it as both. What
+    releases it is a doubt for the loan recorded the same day.
+15. **An extension can be filed as a plain "agreement" or "contract".** Wirt does it with extensions,
+    Georgia with loan assumptions. A change to a lease, a covenant, a right of way or a power of attorney
+    extends no loan.
+16. **A modification recorded the same day as the loan is about another loan**, often the first mortgage
+    beside a second one from HUD.
+17. **Clerks print a book and page in many shapes** (`BK-12 PG-34`, `912/34`, `912@34`). A paper that
+    cites a book and page not held here is about another loan, and its names alone are no doubt.
+18. **An affidavit or a financing statement filed as a trust deed lends nothing.**
 
-Two things are shown beside a listed loan and do not take it off the list: a later mortgage between the
-same borrower and lender (often the one that replaced it), and any other later paper naming both.
+Shown beside a listed loan, without taking it off the list: a later mortgage between the same borrower and
+lender (often the one that replaced it), any other later paper naming both, and a notice that cites the
+loan and changes nothing.
 
 ## Counts
 
@@ -76,41 +93,51 @@ elsewhere the loans are seven to ten years old and no older.
 
 | County | Loans at least | Old mortgages | Paid | Maybe paid | Foreclosure | Lender took the land | Extended | Transferred | Can't tell | **Nothing on record** |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Wahkiakum WA | 12 years old | 4,270 | 0 | 3,798 | 158 | 9 | 8 | 50 | 193 | **54** |
-| Cabell WV | 9 years old | 2,374 | 1,514 | 105 | 46 | 21 | 32 | 144 | 2 | **510** |
-| Jefferson WV | 9 years old | 2,200 | 1,600 | 19 | 20 | 1 | 33 | 29 | 4 | **494** |
-| Wirt WV | 9 years old | 131 | 60 | 24 | 1 | 1 | 0 | 1 | 1 | **43** |
-| Dougherty GA | 7 years old | 4,927 | 2,428 | 288 | 235 | 18 | 0 | 408 | 0 | **1,550** |
-| Newton GA | 7 years old | 12,887 | 8,174 | 579 | 287 | 26 | 0 | 860 | 0 | **2,961** |
-| Crawford OH | 9 years old | 1,082 | 684 | 18 | 8 | 0 | 12 | 19 | 0 | **341** |
-| Meigs OH | 9 years old | 490 | 326 | 28 | 5 | 0 | 5 | 6 | 0 | **120** |
-| Noble OH | 9 years old | 373 | 246 | 8 | 0 | 1 | 5 | 1 | 0 | **112** |
-| Pickens SC | 9 years old | 3,390 | 2,293 | 103 | 9 | 3 | 50 | 58 | 0 | **874** |
-| Gadsden FL | 9 years old | 783 | 427 | 36 | 60 | 3 | 14 | 27 | 2 | **214** |
+| Wahkiakum WA | 12 years old | 4,270 | 0 | 3,796 | 158 | 9 | 8 | 50 | 193 | **56** |
+| Cabell WV | 9 years old | 2,373 | 1,514 | 101 | 82 | 18 | 30 | 87 | 3 | **538** |
+| Jefferson WV | 9 years old | 2,200 | 1,600 | 20 | 21 | 1 | 33 | 27 | 4 | **494** |
+| Greenbrier WV | 9 years old | 1,142 | 670 | 275 | 16 | 1 | 10 | 14 | 1 | **155** |
+| Grant WV | 9 years old | 311 | 179 | 11 | 1 | 0 | 1 | 5 | 1 | **113** |
+| Tucker WV | 9 years old | 248 | 136 | 18 | 6 | 1 | 1 | 2 | 0 | **84** |
+| Pendleton WV | 9 years old | 206 | 118 | 5 | 8 | 0 | 2 | 0 | 4 | **69** |
+| Pleasants WV | 9 years old | 185 | 114 | 3 | 6 | 0 | 2 | 2 | 2 | **56** |
+| Wirt WV | 9 years old | 131 | 60 | 24 | 2 | 0 | 2 | 2 | 1 | **40** |
+| Dougherty GA | 7 years old | 4,927 | 2,428 | 288 | 235 | 18 | 6 | 408 | 0 | **1,544** |
+| Newton GA | 7 years old | 12,887 | 8,174 | 579 | 287 | 26 | 6 | 859 | 0 | **2,956** |
+| Crawford OH | 9 years old | 1,082 | 684 | 18 | 9 | 0 | 13 | 18 | 0 | **340** |
+| Meigs OH | 9 years old | 490 | 326 | 28 | 6 | 0 | 5 | 6 | 0 | **119** |
+| Noble OH | 9 years old | 373 | 246 | 8 | 0 | 1 | 4 | 1 | 0 | **113** |
+| Pickens SC | 9 years old | 3,383 | 2,291 | 100 | 9 | 3 | 48 | 57 | 0 | **875** |
+| Gadsden FL | 9 years old | 781 | 427 | 36 | 59 | 3 | 14 | 27 | 2 | **213** |
 | Wakulla FL | 9 years old | 1,002 | 0 | 868 | 11 | 3 | 13 | 20 | 0 | **87** |
-| All twelve | | 33,909 | 17,752 | 5,874 | 840 | 86 | 172 | 1,623 | 202 | **7,360** |
+| All seventeen | | 35,991 | 18,967 | 6,178 | 916 | 84 | 198 | 1,585 | 211 | **7,852** |
 
 What the list means in each state, with its period beside it:
 
-- **Wahkiakum**: payoffs are steady from 1997 and cite nothing, so none can be called `paid`. All 54 on
-  the list were read by hand against the index; none has a payoff that the search missed. On 38 the owner
+- **Wahkiakum**: payoffs are steady from 1997 and cite nothing, so none can be called `paid`. All 56 on
+  the list were read by hand against the index; none has a payoff that the search missed. On 40 the owner
   today still shares the borrower's surname. On 17 the borrower has since deeded the land.
-- **West Virginia**: none of the 1,047 listed has reached the 35-year date. A short loan may have reached
-  the other one: a loan from 2017 that fell due in 2018 would have ended in 2023.
-- **Georgia**: all 4,511 listed are past seven years from the day they were recorded. That is the whole
+- **West Virginia**: none of the 1,549 listed has reached the 35-year date. A short loan may have reached
+  the other one: a loan from 2017 that fell due in 2018 would have ended in 2023. On 227 the index names
+  only a trustee and not the lender, nearly all in Greenbrier (127) and Grant (97).
+- **Georgia**: all 4,500 listed are past seven years from the day they were recorded. That is the whole
   period only when the deed states no due date, and most home loans state one, so which ones ended is
-  "can't tell" until the deeds are read. 762 have a later loan between the same borrower and lender.
+  "can't tell" until the deeds are read. 760 have a later loan between the same borrower and lender.
 - **Ohio and South Carolina**: the periods are 21 and 20 years, so nothing stored is old enough. These
   1,447 are loans to watch, or to ask about when the land sells. In Pickens the owner today still shares
-  the borrower's name on 568, and the borrower has sold since on 128.
+  the borrower's name on 570, and the borrower has sold since on 128.
 - **Florida**: 5 years after the due date, or 20 with none on record. Same question as West Virginia.
   Wakulla's payoffs cite nothing, so none can be called `paid`.
 
 **No stored index prints the due date**, so no loan on any list is called expired.
 
-**Checked by hand.** Wahkiakum's whole list; 37 loans in West Virginia, then about 90 more in Georgia,
-Ohio, South Carolina and Florida while the rules above were being fixed. On the final code a fresh sample
-of 36 from seven counties was read against every later paper naming the borrower: all 36 stand.
+**Checked by hand.** Each fresh sample was read against every later paper naming the borrower.
+
+- Wahkiakum's whole list.
+- 36 listed loans from seven counties, before the five newest West Virginia counties: all 36 stood.
+- 56 listed loans from those five and Cabell: 55 stood. The other was an affidavit filed as a trust deed;
+  such papers are now left out.
+- More than 200 others while the rules above were being fixed.
 
 ## West Virginia's rule (draft, not approved)
 
