@@ -5,6 +5,10 @@
 # queries disabled, the official download host (data.geographic.texas.gov) refuses non-browser
 # clients, and its API robots.txt answers 500 (RFC 9309: disallow). The same county zips are
 # published in TxGIO's public S3 bucket, whose robots.txt answers 403 (RFC 9309: allow).
+#
+# The copy stored on 2026-11-19 was read before the situs fields below were: it has no property
+# address in any county, so nothing can be tied to a parcel by its street until it is read again.
+# A full read downloads about 1.4 GB (the tables only; the zips are 6.2 GB).
 source_id: tx.statewide.parcels
 state: TX
 # The StratMap 2026 Land Parcels collection in the bucket. New vintages get a new collection id.
