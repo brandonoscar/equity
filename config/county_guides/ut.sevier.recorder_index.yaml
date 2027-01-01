@@ -1,0 +1,207 @@
+# How Sevier County, UT prints the land on a recorded document. Format: docs/county_guides.md.
+#   1-48-74 4-307-3                         the county's own parcel numbers, spelled as on the owner list, a space between two
+#   2-C9-12   3-33G-31   6-107-2A           letters stand inside the second part or after the last
+#   4-27-22 PART OF                         the paper takes in a part of the parcel
+#   5-37-12 63-3123 (IRRIGATION COMPANY)    63- and 61- stand before a water right; it is on no list of land and ties nothing
+version: 1
+source_id: ut.sevier.recorder_index
+roll:
+  source_id: ut.sevier.parcels
+  county: "49041"
+  owners_as_of: 2025-12-31
+  owners_as_of_how: "the last day the list has the buyer of the county's own deeds (--show list-day)"
+ties:
+  - id: parcel_number
+    kind: number
+    document:
+      part: '\b(?:PT|PART|PORTION) OF\b|\bP/O\b'
+      pattern: '(?<!\S)(?P<n>[A-Z0-9]+(?:-[A-Z0-9.]+)+)(?!\S)'
+  - id: cited_paper
+    kind: cited
+    why: the parcel of the loan or lien that the county's own cross-reference names. It tells whether both papers print the same number
+    doc_types: [RELEASE, ASSIGNMENT, MODIFICATION, SUBORDINATION, SUBSTITUTE_TRUSTEE]
+citations:
+  - {id: stored, stored: true}
+# Counts below: the tuning half (even files) of the 120 spread files, 884 papers of ten years.
+not_possible:
+  - what: the loan a reconveyance pays off
+    why: >-
+      the index stores the 161 reconveyances (FULL RECONVEYENCE, DEED OF RECONVEYANCE, SUB OF TRUSTEE
+      & RECONVEYENCE) as OTHER and without a cross-reference, and only 7 papers as RELEASE. Their
+      parcel numbers are printed, and 159 of them tie; the loan is not named
+  - what: numbers that are no longer on the list, and water rights
+    why: >-
+      144 of 1,462 printed numbers. Only 3 of 293 deeds and 2 of 185 deeds of trust are left without
+      any parcel
+  - what: papers without land
+    why: no text is stored for 4 of 7 releases and 4 of 5 court orders (judgments and tax liens)
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 2155204722
+  half: held
+  files: 74
+  documents: 1426
+  first_day: 2017-01-11
+  last_day: 2026-11-06
+  files_checked: 225
+  owners_as_of: 2025-12-31
+  ties:
+    parcel_number:
+      DEED:
+        documents: 459
+        printed: 459
+        one_parcel: 325
+        more_parcels: 128
+        no_single_fit: 0
+        checks:
+          owner: {right: 146, of: 148, unknown: 103, chance: 0.0023}
+        verdict: links
+        tested_on: [DEED_OF_TRUST]
+      DEED_OF_TRUST:
+        documents: 276
+        printed: 276
+        one_parcel: 227
+        more_parcels: 47
+        no_single_fit: 0
+        checks:
+          owner: {right: 160, of: 162, unknown: 18, chance: 0.0}
+        verdict: links
+      SUBSTITUTE_TRUSTEE:
+        documents: 94
+        printed: 94
+        one_parcel: 83
+        more_parcels: 11
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED_OF_TRUST]
+      ASSIGNMENT:
+        documents: 25
+        printed: 24
+        one_parcel: 23
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED_OF_TRUST]
+      NOTICE_OF_DEFAULT:
+        documents: 9
+        printed: 9
+        one_parcel: 3
+        more_parcels: 6
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED_OF_TRUST]
+      SUBORDINATION:
+        documents: 8
+        printed: 8
+        one_parcel: 8
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED_OF_TRUST]
+      PARTIAL_RELEASE:
+        documents: 6
+        printed: 6
+        one_parcel: 5
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED_OF_TRUST]
+      AFFIDAVIT:
+        documents: 9
+        printed: 7
+        one_parcel: 3
+        more_parcels: 4
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED_OF_TRUST]
+    cited_paper:
+      SUBSTITUTE_TRUSTEE:
+        documents: 94
+        printed: 88
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          parcel_number: {right: 6, of: 6, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 25
+        printed: 22
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          parcel_number: {right: 4, of: 4, chance: 0.0}
+        verdict: possible
+      RELEASE:
+        documents: 2
+        printed: 2
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          parcel_number: {right: 1, of: 1, chance: 0.0}
+        verdict: possible
+      SUBORDINATION:
+        documents: 8
+        printed: 3
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+  alone: {}
+  several:
+    parcel_number: {right: 68, of: 73, verdict: links}
+  first_rule:
+    DEED: {documents: 459, tied: 453, parcel_number: 453}
+    DEED_OF_TRUST: {documents: 276, tied: 274, parcel_number: 274}
+    SUBSTITUTE_TRUSTEE: {documents: 94, tied: 94, parcel_number: 94}
+    ASSIGNMENT: {documents: 25, tied: 24, parcel_number: 24}
+    COURT_ORDER: {documents: 9, tied: 0}
+    RELEASE: {documents: 2, tied: 0}
+    NOTICE_OF_DEFAULT: {documents: 9, tied: 9, parcel_number: 9}
+    SUBORDINATION: {documents: 8, tied: 8, parcel_number: 8}
+    PARTIAL_RELEASE: {documents: 6, tied: 6, parcel_number: 6}
+    AFFIDAVIT: {documents: 9, tied: 7, parcel_number: 7}
+  citations:
+    stored:
+      SUBSTITUTE_TRUSTEE:
+        documents: 94
+        printed: 88
+        found: 2
+        several: 0
+        checks:
+          any_name: {right: 1, of: 2, unknown: 6, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 25
+        printed: 22
+        found: 2
+        several: 0
+        checks:
+          any_name: {right: 2, of: 2, unknown: 2, chance: 0.0}
+        verdict: possible
+      RELEASE:
+        documents: 2
+        printed: 2
+        found: 1
+        several: 0
+        checks:
+          any_name: {right: 6, of: 6, chance: 0.0625}
+        verdict: possible
+      SUBORDINATION:
+        documents: 8
+        printed: 3
+        found: 0
+        several: 0
+        checks: {}
+        verdict: possible

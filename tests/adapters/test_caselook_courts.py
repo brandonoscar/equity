@@ -79,16 +79,20 @@ class Site:
                 return "<html>Page Expired</html>"
             self.query = urllib.parse.parse_qsl(at.query, keep_blank_values=True)
             rows = [k for k in self.cases for _ in range(2 if self.twice else 1)]
+            at_row = (int(dict(self.query).get("page", 1)) - 1) * c.PER_PAGE
+            shown = list(enumerate(rows, 1))[at_row : at_row + c.PER_PAGE]
+            self.shown = {k for _, k in shown}
             hits = "".join(
                 f'<h4 class="mb-0"><span class="badge badge-dark">{i}</span>{k.replace(" ", "")}'
                 f'</h4><h4><a href="{HOST}/record/7201/{urllib.parse.quote(k)}">open</a></h4>'
-                for i, k in enumerate(rows, 1)
+                for i, k in shown
             )
             return f"<h4>{self.total or len(rows)} Matches Found</h4>{hits}"
         name = urllib.parse.unquote(at.path.rsplit("/", 1)[1])
         if at.path.startswith("/docket/"):
             return next(d for k, (_, d) in self.cases.items() if k.split()[1] == name[2:])
-        return self.cases[name][0]
+        # the site opens only the cases of the result page it showed last
+        return self.cases[name][0] if name in self.shown else "An error occurred"
 
     def get(self, url: str, headers: Any, timeout: float) -> tuple[int, bytes, str]:
         if url.endswith("/robots.txt"):
@@ -122,6 +126,29 @@ def test_every_court_config_is_a_trial_or_lien_court() -> None:
     assert all(x.case_types == ("JL",) for x in configs if x.kind == "liens")
     assert all(all(t.startswith("CV") for t in x.case_types) for x in configs if x.kind == "trial")
     assert all(x.first_day == date(2016, 12, 11) for x in configs)
+
+
+def test_every_page_of_a_busy_day_is_read() -> None:
+    site = Site({f"JL 2018{i:04d}": ("", "") for i in range(300)}, twice=True)
+    total, cases = site.adapter(LIENS).day_cases(date(2018, 3, 5))
+    assert total == 600 and len(cases) == 300  # 250 rows a page, one row per party
+    assert [dict(urllib.parse.parse_qsl(u)).get("page") for u in site.asked[-3:]] == [
+        None,
+        "2",
+        "3",
+    ]
+
+
+def test_the_cases_of_every_page_are_opened() -> None:
+    people = party("Plaintiff", "TESTOWNER BANK NA") + party("Defendant", "TESTOWNER, ANN")
+    names = [f"JL 2018{i:04d}" for i in range(300)]
+    names = names[::2] + names[1::2]  # not listed by number
+    site = Site(
+        {n: (page(n, people), docket(("03/05/2018", "NOTHING"))) for n in names}, twice=True
+    )
+    day = body(site.adapter(LIENS))
+    assert day["cases_opened"] == 300 and not day["broken"]
+    assert sum("/records/" in u for u in site.asked) == 3 + 3  # listed, then page by page
 
 
 def test_a_certificate_of_judgment() -> None:
@@ -441,3 +468,14 @@ def test_the_recorded_certificates() -> None:
     assert all(r["principal"] for t, r in rows if t == "judgment")
     assert sum(t == "judgment" for t, _ in rows) == 6
     assert sum(t == "judgment_event" for t, _ in rows) == 4
+
+
+def test_a_site_that_shows_the_first_page_again_is_not_taken_for_whole() -> None:
+    class Deaf(Site):
+        def answer(self, url: str) -> str:
+            return super().answer(re.sub(r"&page=\d+", "", url))
+
+    for total in (300, 500):  # 500: twice the first page is just the count
+        site = Deaf({f"JL 2018{i:04d}": ("", "") for i in range(total)})
+        with pytest.raises(RuntimeError, match="repeats an earlier one"):
+            body(site.adapter(LIENS))
