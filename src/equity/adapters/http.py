@@ -244,6 +244,8 @@ class PoliteClient:
     ) -> Response:
         robots = self._robots_for(full)
         if not robots.can_fetch(self.user_agent, full) and not self._script_permitted(full):
+            if getattr(robots, "disallow_all", False):  # not a refusal: the site may be down
+                raise AccessDenied(f"robots.txt could not be read, so not asked for {full}")
             raise AccessDenied(f"robots.txt disallows {full}")
         host = urllib.parse.urlsplit(full).netloc
         # A robots.txt Crawl-delay longer than our own spacing wins.

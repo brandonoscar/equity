@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from functools import lru_cache
 
 # Entity-form suffixes, longest first, normalized without punctuation.
 _FORMS: tuple[tuple[str, str], ...] = (
@@ -61,6 +62,7 @@ def clean(raw: str) -> str:
     return _SPACES.sub(" ", text).strip()
 
 
+@lru_cache(maxsize=256)  # the matcher asks about one string several times in a row
 def classify(raw: str) -> NameClass:
     text = clean(raw)
     if not text:
@@ -127,6 +129,7 @@ def join_spaced_forms(text: str) -> str:
 _CO_TRUSTEE = re.compile(r"\bCO\s*(?:TRS?|TRUSTEES?|TTEES?|TRSTEES?)\b")
 
 
+@lru_cache(maxsize=256)
 def company_form(raw: str) -> str | None:
     """The company form a raw name ends in (LLC, INC, PC ...), read as classify does plus the
     spellings above; None for a name with no form at its end."""

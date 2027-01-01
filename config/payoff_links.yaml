@@ -1,0 +1,13 @@
+# Recorder sources whose payoff papers cite no mortgage: equity.matching.payoff_links ties them to
+# the mortgages they pay when the search index is built (docs/payoff_links.md).
+#
+# A source belongs here only when none of its payoffs name the loan, book and page, or document
+# they pay, its papers print a parcel number, and what each release code does is known.
+#   payoff    raw codes (instrument.doc_type_raw) that pay a whole mortgage off
+#   partial   raw codes that release something else; listed so nobody adds them by mistake
+sources:
+  pa.dauphin.recorder_index:
+    payoff: [SATP, DIS, DISC]
+    # REL MTG frees part of the land from a mortgage (mostly builders' lots at a sale; the loan
+    # stays open on the rest). REL is any other release. TERM ends a UCC filing.
+    partial: [REL MTG, REL, TERM]

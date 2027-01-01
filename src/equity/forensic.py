@@ -329,6 +329,8 @@ def _party_releases(
     mtgs = [d for d in docs if d["doc_type"] in MORTGAGES]
     for d in mtgs:
         d["release_link"] = None
+    stored = _stored_payoffs(con, mtgs, as_of)
+    mtgs = [d for d in mtgs if d["source_id"] not in stored]
     if not mtgs:
         return
     cut = "" if as_of is None else "AND i.recorded_on <= ?"
@@ -337,6 +339,7 @@ def _party_releases(
         FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
         WHERE x.parcel_uid = ? AND i.doc_type = 'RELEASE' {cut}""",  # noqa: S608
         [parcel] if as_of is None else [parcel, as_of])  # fmt: skip
+    rels = [x for x in rels if x["source_id"] not in stored]
     if not rels:
         return
     other = _papers_across_lots(con, parcel, rels, as_of)
@@ -386,6 +389,50 @@ def _party_releases(
                              "candidates": candidates, "releases": releases}  # fmt: skip
         if status == "released_parties":
             d["released"] = True
+
+
+def _stored_payoffs(
+    con: duckdb.DuckDBPyConnection, mtgs: list[dict[str, Any]], as_of: date | None
+) -> set[str]:
+    """Set release_link from payoff_links on the mortgages of the sources that table covers, and
+    return those sources: release_links' lot rule is not run on them, since it would take a
+    partial release or a refinance's payoff for theirs. 'paid' there reads released_parties;
+    its other statuses (likely_paid, recent_loan, one_of_n) leave the mortgage open.
+    With as_of, a link whose payoffs were all recorded later is left out; a mortgage paid by an
+    unknown one of several payoffs, some recorded by then and some not, reads date_unknown and
+    stays open."""
+    has = con.execute(
+        "SELECT count(*) FROM duckdb_tables() WHERE table_name = 'payoff_links'"
+    ).fetchone()  # fmt: skip
+    if not mtgs or not has or not has[0]:
+        return set()
+    covered = {str(r[0]) for r in con.execute(f"""
+        SELECT DISTINCT source_id FROM payoff_links
+        WHERE source_id IN {_in(d["source_id"] for d in mtgs)}""").fetchall()}  # noqa: S608  # fmt: skip
+    if not covered:
+        return covered
+    rows = {(r["source_id"], r["mortgage_uid"]): r for r in _rows(con, f"""
+        SELECT * FROM payoff_links
+        WHERE mortgage_uid IN {_in(d["instrument_uid"] for d in mtgs)}""", [])}  # noqa: S608  # fmt: skip
+    for d in mtgs:
+        r = rows.get((d["source_id"], d["instrument_uid"]))
+        if r is None:
+            continue
+        status = "released_parties" if r["status"] == "paid" else r["status"]
+        if as_of is not None and r["status"] == "paid":
+            # its row in instrument_refs names no payoff when several fit, which reads undated
+            d["release_without_date"] = False
+            d["release_recorded_on"] = d.get("release_recorded_on") or r["last_on"]
+        if as_of is not None and (r["first_on"] is None or r["first_on"] > as_of):
+            continue
+        if as_of is not None and status == "released_parties" and r["last_on"] > as_of:
+            status = "date_unknown"
+        d["release_link"] = {"status": status, "release_uid": r["release_uid"],
+                             "basis": r["basis"], "candidates": r["candidates"],
+                             "releases": r["releases"], "last_on": r["last_on"]}  # fmt: skip
+        if status == "released_parties":
+            d["released"] = True
+    return covered
 
 
 def _lien_party_releases(
@@ -1018,6 +1065,10 @@ def _debts(con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]], parcel: s
         elif kind == "debt":
             kind = str(d["doc_type"]).lower()  # a tax lien is only ever another tax lien
         on = paid.get(key, [])
+        link = d.get("release_link") or {}
+        if link.get("status") == "released_parties" and link.get("last_on"):
+            # tied by payoff_links: paid by then, even when which of several payoffs is unknown
+            on = [x for x in on if x] + [link["last_on"]]
         return same_debt.Paper(
             uid=":".join(key), kind=kind, on=d["recorded_on"],
             amount=None if d["amount"] is None else float(d["amount"]), raw=d["doc_type_raw"],
