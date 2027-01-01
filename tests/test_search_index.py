@@ -1635,7 +1635,9 @@ def test_title_report_of_a_parcel(forensic: duckdb.DuckDBPyConnection, tmp_path:
          "before the holding ended (start unknown)"),
         ("SMITH, JOHN A", "oh.franklin.parcels:o1", "oh.cuyahoga.liens:i1",
          "holding dates unknown")}  # fmt: skip
-    assert r["gaps"] == ["documents recorded after each source's last load, and in sources "
+    assert r["gaps"] == ["can't tell whether these judgment liens lapsed: the state's lien term is "
+                         "not confirmed (config/sol.yaml): oh.cuyahoga.liens:i1",
+                         "documents recorded after each source's last load, and in sources "
                          "not loaded, are not in this report"]  # fmt: skip
     md = title_report.write(r, tmp_path).read_text()
     # each cited ref carries the date its source was last read (equity.freshness); the rest of
