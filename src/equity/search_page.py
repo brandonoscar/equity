@@ -147,6 +147,12 @@ def ready(con: duckdb.DuckDBPyConnection) -> None:
         SELECT DISTINCT source_id, instrument_uid FROM instruments
         SEMI JOIN _books USING (source_id) WHERE list_contains(?::VARCHAR[], doc_type_raw)""",
                 [kinds])  # fmt: skip
+    # An index built since equity.restricted_docs lists more: a release that cites only such a
+    # lien, a kind a county's own codes name, and those among a state's filings.
+    if con.execute("SELECT 1 FROM duckdb_tables() WHERE table_name = 'restricted_documents'"
+                   ).fetchone():  # fmt: skip
+        con.execute("""INSERT INTO _private_docs SELECT DISTINCT source_id, instrument_uid
+            FROM restricted_documents ANTI JOIN _private_docs USING (source_id, instrument_uid)""")
     suits = [(t or "", n or "") for t, n in con.execute(
         "SELECT DISTINCT case_type, nature_of_suit FROM cases").fetchall()
         if private_suit(t, n)]  # fmt: skip
@@ -1158,13 +1164,14 @@ def coverage(con: duckdb.DuckDBPyConnection, read: dict[str, dict[str, str]]) ->
                              true AS tie
                       FROM instrument_parcels JOIN src USING (source_id) GROUP BY 1, 2),
              paper AS (SELECT s, {paper} AS h, max(recorded_on) AS recorded_on,
-                              bool_or(doc_type IN ('DEED', 'LAND_CONTRACT')) AS sale
+                              bool_or(doc_type IN ('DEED', 'LAND_CONTRACT')) AS sale,
+                              bool_or(NOT ({OPEN_DOC})) AS shut  -- its names are left out
                        FROM instruments JOIN src USING (source_id)
                        WHERE (book OR doc_type NOT IN {PAYOFFS}) {not_restricted("source_id")}
                        GROUP BY 1, 2),
              told AS (SELECT coalesce(p.fips, t.fips, h.fips) AS fips, i.s, count(*) AS n,
                              count(tie) AS tied,
-                             count(*) FILTER (p.h IS NULL AND tie IS NULL) AS lost,
+                             count(*) FILTER (p.h IS NULL AND tie IS NULL AND NOT shut) AS lost,
                              count(*) FILTER (p.h IS NOT NULL AND tie IS NULL) AS alone,
                              count(*) FILTER (sale) AS sold, min(recorded_on) AS lo,
                              max(recorded_on) FILTER (recorded_on <= current_date) AS hi

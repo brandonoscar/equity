@@ -844,6 +844,24 @@ def test_papers_that_give_no_county_are_counted_and_said(odd: duckdb.DuckDBPyCon
     assert "1 papers are held with no name and no parcel number" in home
 
 
+def test_a_paper_the_index_itself_hides_finds_nobody(odd: duckdb.DuckDBPyConnection) -> None:
+    """equity.restricted_docs also hides what no printed type tells: a release of such a lien."""
+    plat = odd.execute(
+        """SELECT source_id, instrument_uid FROM instruments WHERE source_id = ?
+        AND instrument_uid NOT IN (SELECT instrument_uid FROM instrument_parties)
+        AND instrument_uid NOT IN (SELECT instrument_uid FROM instrument_parcels)""",
+        [BOOK],
+    )
+    odd.execute("INSERT INTO restricted_documents VALUES (?, ?)", plat.fetchone())
+    odd.execute("""INSERT INTO restricted_documents SELECT source_id, instrument_uid
+        FROM instrument_parties JOIN names USING (source_id, party_id)
+        WHERE source_id = ? AND name_key = ?""", [BOOK, f"BIRCH {T} WILMA"])  # fmt: skip
+    site = web.Site(odd, web.Page(sp.coverage(odd, {})))
+    assert site.page.cover["nowhere"]["lost"] == 0  # not one that no search finds: one kept back
+    who = sp.person(odd, f"BIRCH {T} WILMA")
+    assert who is None or not [d for d in who["papers"] if d["source_id"] == BOOK]
+
+
 def test_a_value_no_roll_lists_is_found_and_its_source_named(
     odd: duckdb.DuckDBPyConnection,
 ) -> None:
