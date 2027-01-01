@@ -12,6 +12,13 @@ search_id: 200
 locations: ["------ All County Courts ------"]
 uid_prefix: tx.denton.county
 result_cap: 400  # a five-day search stopped at exactly 400 on its fourth day (2026-12-22)
+# A day at the cap is searched court by court. Two courts of the location answer an error when asked
+# alone and are not on the site's own list of courts; on three days (2019-03-12, 2023-09-06,
+# 2025-06-10) the other nine listed every case of the location (read 2027-01-01).
+refused_nodes: [1270, 1280]
+# The Probate Court took in old files on 2023-09-05 ("Kofile Conversion"): its own list stops at 400
+# that day. It files no debt case: all 1,286 cases in 120 stored days are County Court At Law #2's.
+cut_nodes: [1101]
 first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
 # Judgments come weeks or months after filing; one entered later than this is not seen.
 index_lag_days: 150
