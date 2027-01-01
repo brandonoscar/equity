@@ -2,8 +2,9 @@
 
 35 sources hold days for which the site counted more rows than were stored. The days came from a
 read-only scan of the stored warnings (pull request 407, `docs/short_days.csv`). This page says,
-for each source, what is missing, what was fixed and what to run. **None of the days
-listed below has been replaced yet.** Replacing stored days needs the owner's yes, source by source.
+for each source, what is missing, what was fixed and what to run. **Erie, Westchester and six Oregon
+sources are replaced (see the end); the others are not.** Replacing stored days needs the owner's
+yes, source by source.
 
 ## What to run
 
@@ -35,8 +36,6 @@ One day of each was read end to end on 28 December 2026 and compared with what i
 | Source | Days | Stored now | Reading time | Trial day: stored, then read | Command |
 |---|---|---|---|---|---|
 | Osceola FL recorder | 124 | 65 MB, 1,113 files | 12 to 20 hours | 2020-07-23: 439, then 459 documents and 2,462, then 12,756 names | `read fl.osceola.recorder_index` |
-| Erie NY clerk | 26 | 13 MB, 207 files for 23 of them | 3 to 8 hours | 2019-10-28: 521, then 588 documents | `read ny.erie.clerk_index` |
-| Westchester NY clerk | 19 | 9 MB, 152 files | 15 minutes | 2017-06-09: 606, then 635 documents | `read ny.westchester.clerk_index` |
 | Modoc CA recorder | 1 | 28 KB, 7 files | 5 minutes | 2023-06-07: 3, then 391 documents | `read ca.modoc.recorder_index` |
 | Sandusky OH liens | 3 | 0.9 MB, 42 files | 1 hour | 2017-10-13: 198, then 233 judgments | `read oh.sandusky.judgment_liens` |
 | Butler OH area 2 court | 2 | 57 KB, 17 files | 10 minutes | 2019-05-28: 1, then 3 judgments | `read oh.butler_area2.county_civil_judgments` |
@@ -47,12 +46,7 @@ Reading times are estimates from the trial days. Every trial day kept all it had
 - **Osceola and Erie** show 1,000 rows of a search and no more. A code that goes over is now asked
   again by the first letter of the party name, then the second, until it is whole. The largest day,
   11,305 rows of one code, came back whole.
-- **Erie** gained three days on 30 December 2026 (2026-06-25, 2026-10-30, 2026-11-19), found by the
-  check of the pilot counties. Their sizes were not measured.
-- **Erie, 2019-10-28** keeps its warning: one deed names one city 1,476 times, and the site shows
-  1,000 of those rows.
 - **Modoc** keeps its warning too: the site says it cut the deeds of that day.
-- **Westchester** cuts a list of 20 pages. A full list is now read once for each side.
 - **Sandusky and Butler** read only the first 250 rows. All pages are read now. On both sites a
   case opens only while the page that lists it is the last one shown, so cases are opened page by
   page. Seven other Sandusky days were cut too, but the missing pages hold no new case.
@@ -118,3 +112,21 @@ Klamath, Lincoln, Umatilla, Tillamook, Malheur and Wasco OR. Their loads had sto
 
 Umatilla's old files hold 34 masked or whole private numbers inside names, from before
 `equity.privacy` cut them. The new files do not; the saved copies still do.
+
+## Replaced on 1 January 2027, with the owner's yes
+
+Every short day of two New York clerks. Nothing already stored was lost: every document, its type and
+every name on it is in the new files too. The saved copies were compared byte by byte with the old
+files, and the stored files with the new reading. The counts are of the replaced days only.
+
+| Source | Days | Documents before | After | Files saved | Reading time | Stamp |
+|---|---|---|---|---|---|---|
+| ny.westchester.clerk_index | 19 | 12,004 | 12,482 | 152 | 12 minutes | 20270101T002012Z |
+| ny.erie.clerk_index | 26 | 24,688 | 26,405 | 234 | 5.7 hours | 20270101T055040Z |
+
+- **Westchester** gained 204 mortgages, 131 assignments, 29 releases and 114 others. No warning is
+  left on these days. The one short day of its judgments, a separate source, is not repaired.
+- **Erie** gained 1,395 state tax liens, 255 judgments and 67 deeds. Two days keep their warning,
+  because the site still shows only part of them: 2019-10-28 (1,341 of 1,817 deed rows; one deed
+  names one city 1,476 times, and the site shows 1,000 of those) and 2026-10-30 (1,159 of 1,348 rows
+  of one code of state tax liens, `108T`).

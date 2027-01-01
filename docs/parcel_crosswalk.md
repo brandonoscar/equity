@@ -67,6 +67,48 @@ The rule adds 1,985 auto matches and removes none. 1,984 of those 1,985 parcels 
 matched through the delinquent tax bills. So the rule ties a second debt, the tax-sale bill,
 to parcels we already had, and adds one new parcel.
 
+## Accepted: Dauphin County PA recorder index
+
+`pa.dauphin.recorder_index` prints five groups (`NN-NNN-NNN-000-0000`); the county roll prints
+the first three. Rule: drop a last `-000-0000`, and leave every other ending as printed (it may
+be a unit inside the parcel).
+
+| Measured on the full stored index | Count |
+|---|---:|
+| Parcel numbers printed | 82,057 |
+| Join the roll as printed | 0 |
+| Join with the rule | 80,622 |
+| Different printed numbers landing on one roll number | 0 |
+| Document and parcel links that join (of 323,460) | 320,856 |
+| Of those, a borrower or buyer with exactly today's owner's name | 153,549 (48%) |
+| Same, random pairs | 2 of 114,393 |
+
+Papers go back to December 2016, so many name an earlier owner; that is why 48% is not higher.
+
+```bash
+uv run python -m equity.matching.parcel_crosswalk check --lake data/lake --source pa.dauphin.recorder_index --owners pa.dauphin.parcels --county 42043 --roles borrower grantee --steps '[{"replace": {"pattern": "^(\\d{2}-\\d{3}-\\d{3})-000-0000$", "with": "\\1"}}]'
+```
+
+These are mortgages, deeds and releases, not a debt list, so the rule is marked `index: true`:
+the **search index** applies it (`apply_to_index`, run by `search_index` build and compact), which is where
+the packet, the title report and `--parcel` read recorded documents. The roll's number takes the
+printed one's place there, because one deed on two numbers would read as two parcels sold.
+`instrument_parcels.method` ends in `parcel_id_rule` on those rows. The lake keeps the printed
+number. After taking the rule out, index the source again (`build --only
+pa.dauphin.recorder_index --force`) and run a full `compact`, which rebuilds the tables worked
+out from it.
+
+**A tied mortgage is not known to be unpaid.** The index holds 109,447 releases, but nothing in
+them names the loan they pay off, so none is linked. Every tied mortgage (97,439) therefore
+counts as open. In a 1-in-50 sample, about half (969 of 1,871) had a later release on the same
+parcel with the same borrower's name. Read `open_mortgages` and `open_principal` here as
+"recorded", not "owed", until releases are linked.
+
+One parcel, a timeshare resort, takes 3,480 of the documents. The recorder does print its
+number on them; the total says nothing of what that parcel's owner owes.
+
+The weekly match does not read this recorder index, so the rule adds nothing to it yet.
+
 ## In the matcher
 
 `resolve.connect` builds its `d_lot` view with `d_lot_sql()`, and the KY run reads the parcel a

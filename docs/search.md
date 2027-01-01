@@ -103,6 +103,8 @@ first.
 
 1. **Add the 43 missing sources that hold judgments first.** All 1,184,878 missing judgments are
    in 3.1M names, about 0.4 GB: the index stays the size it is.
+   `docs/judgment_load_plan.md` has the sources, hours, cost and undo (2026-12-30: 62 sources,
+   1,828,430 judgments).
 2. **Then one full index, built on one machine with about 250 GB of disk, exported in slices**:
    one per state and one for the national sources (`us.*`). A session pulls its state and,
    when it needs them, the national lists. A cloud session has about 60 GB of disk, so it cannot
@@ -136,6 +138,24 @@ they change with the state's next match. `leftovers` lists rows of unlisted sour
 export has none; 2.4M of its 134M addresses are of no record, and lead nowhere; 1 to 3 minutes). Each source is replaced in one transaction. The file (`data/search_index.duckdb`, git-ignored)
 is written in DuckDB's v1.5 storage format so the MCP server, which pins its own DuckDB, can
 open it.
+
+### Adding sources without rebuilding it
+
+`equity.index_additions` reads only the sources asked for from the lake and publishes them beside
+the shared export as an *addition*. It needs a few GB of disk, and no pull. A `pull` loads the
+export, then the additions: a source read again replaces the one from before. The leads and other
+stored tables are worked out by the pull, so they cover the added sources; the matcher's output is
+not in an addition.
+
+```
+uv run python -m equity.index_additions plan --judgments    # what is new or changed, size, cost
+uv run python -m equity.index_additions build --judgments   # into data/index_additions.duckdb
+uv run python -m equity.index_additions publish             # needs the owner's yes
+uv run python -m equity.index_additions undo                # take the last one back (same)
+```
+
+Name other sources with `--only`. `judgment-index.yml` does this three times a week once the owner
+switches it on ([the load plan](judgment_load_plan.md)).
 
 ## Search
 
