@@ -1,0 +1,6 @@
+# Stored owner lists no run read before (docs/owner_lists.md): owners, share with a mailing
+# address, and the date the source was last read.
+# ms.statewide.parcels holds 16,580 Winston owners but mailing on only 19%; this roll has it on 99%.
+# Added to every MS run, as each reads the statewide roll.
+sources:
+  - ms.winston.parcels  # 20,061 owners, mailing 99%, read 2026-12-23

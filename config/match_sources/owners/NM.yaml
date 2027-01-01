@@ -1,0 +1,6 @@
+# Stored owner lists no run read before (docs/owner_lists.md): owners, share with a mailing
+# address, and the date the source was last read.
+sources:
+  - nm.taos.parcels  # 65,063 owners, mailing 100%, read 2026-12-14
+  - nm.eddy.parcels  # 52,675 owners, mailing 98%, read 2026-12-14
+  - nm.san_miguel.parcels  # 24,847 owners, mailing 100%, read 2026-12-23

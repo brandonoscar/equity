@@ -1,0 +1,8 @@
+# Stored owner lists no run read before (docs/owner_lists.md): owners, share with a mailing
+# address, and the date the source was last read.
+sources:
+  - ks.crawford.parcels  # 24,880 owners, mailing 0%, read 2026-12-14
+  - ks.mcpherson.parcels  # 18,436 owners, mailing 100%, read 2026-12-14
+  - ks.pottawatomie.parcels  # 17,643 owners, mailing 100%, read 2026-12-14
+  - ks.atchison.parcels  # 9,871 owners, mailing 0%, read 2026-12-14
+  - ks.cloud.parcels  # 9,362 owners, mailing 0%, read 2026-12-15

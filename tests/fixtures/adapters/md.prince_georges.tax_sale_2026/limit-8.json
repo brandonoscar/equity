@@ -1,0 +1,77 @@
+{
+ "rows": [
+  {
+   "account": "0399113",
+   "assessment": "513,567.00",
+   "bidder_number": "1",
+   "district": "05",
+   "owner": "TESTOWNER 1542EE LTD",
+   "taxes": "388,801.47",
+   "winning_bid": "388,801.47"
+  },
+  {
+   "account": "0310631",
+   "assessment": "127,800.00",
+   "bidder_number": "1",
+   "district": "05",
+   "owner": "TESTOWNER C11128",
+   "taxes": "205,420.85",
+   "winning_bid": "205,420.85"
+  },
+  {
+   "account": "2938017",
+   "assessment": "223,000.00",
+   "bidder_number": "1",
+   "district": "05",
+   "owner": "TESTOWNER C11128",
+   "taxes": "98,022.55",
+   "winning_bid": "98,022.55"
+  },
+  {
+   "account": "2248672",
+   "assessment": "438,600.00",
+   "bidder_number": "1",
+   "district": "20",
+   "owner": "TESTOWNER 5E9CD3 LLC",
+   "taxes": "7,343.21",
+   "winning_bid": "7,343.21"
+  },
+  {
+   "account": "4061826",
+   "assessment": "279,900.00",
+   "bidder_number": "1",
+   "district": "15",
+   "owner": "TESTOWNER 01908C",
+   "taxes": "4,755.69",
+   "winning_bid": "4,755.69"
+  },
+  {
+   "account": "3199726",
+   "assessment": "28,100.00",
+   "bidder_number": "1",
+   "district": "14",
+   "owner": "TESTOWNER 8F3D21",
+   "taxes": "1,134.08",
+   "winning_bid": "1,134.08"
+  },
+  {
+   "account": "0326975",
+   "assessment": "30,600.00",
+   "bidder_number": "1",
+   "district": "05",
+   "owner": "TESTOWNER D1458B",
+   "taxes": "22,314.37",
+   "winning_bid": "22,314.37"
+  },
+  {
+   "account": "2039139",
+   "assessment": "20,967.00",
+   "bidder_number": "1",
+   "district": "18",
+   "owner": "TESTOWNER F3A130 CO",
+   "taxes": "33,915.87",
+   "winning_bid": "33,915.87"
+  }
+ ],
+ "url": "https://taxsale.princegeorgescountymd.gov/2026Taxsaleresults.pdf"
+}

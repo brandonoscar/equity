@@ -187,7 +187,9 @@ def _today_outputs(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
 def test_without_a_date_every_output_is_unchanged(con: duckdb.DuckDBPyConnection) -> None:
     """The stack, the title report and the claim package with no as-of date are exactly what
     the code gave before the as-of cut was added (as_of_today.json was written from it, and
-    changed since only where an answer was wrong: a recorded assignment names the holder)."""
+    changed since only where an answer was wrong: a recorded assignment names the holder; or a
+    list was added, empty here: lien-order doubts, financing statements, other-interest loans,
+    recorders whose numbers are not the roll's)."""
     assert _today_outputs(con) == json.loads(SNAPSHOT.read_text())
 
 
@@ -204,7 +206,8 @@ def test_the_stack_is_cut_to_the_date(con: duckdb.DuckDBPyConnection) -> None:
     assert docs["i9"]["release_without_date"] is True
     assert docs["i1"]["assignments"] == []  # the assignment a1 is recorded 2025-01-10
     assert s["mortgages_open"] == {"refs": [f"{OR}:m2"], "principal_known": 40000.0,
-                                   "without_amount": 0}  # fmt: skip
+                                   "without_amount": 0, "debts": 1,
+                                   "principal_papers": 40000.0}  # fmt: skip
     # the value of the latest tax year up to 2024 (2023, from value_history), and no tax
     # delinquency observed by then
     assert (s["value"], s["value_tax_year"], s["value_basis"]) == (150000, 2023, "appraised")

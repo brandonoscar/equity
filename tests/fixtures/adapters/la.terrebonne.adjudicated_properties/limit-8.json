@@ -1,0 +1,94 @@
+{
+ "layer": "https://gis.tpcg.org/server/rest/services/Hosted/Adjudicated_Properties_Online/FeatureServer/1",
+ "rows": [
+  {
+   "adjudicated_to": "Terrebonne Parish Consolidated Government",
+   "adjudicationtype": "TOTAL",
+   "assessed_v": 30,
+   "objectid": 1,
+   "owner_name": "TESTOWNER A22A3A",
+   "parcelnumber": 4647,
+   "percentageofownership": "100%",
+   "physicaladdress": "4299 TEST ST",
+   "yearoftaxsale": "2006"
+  },
+  {
+   "adjudicated_to": "Terrebonne Parish Consolidated Government",
+   "adjudicationtype": "TOTAL",
+   "assessed_v": 1070,
+   "objectid": 2,
+   "owner_name": "TESTOWNER 9FC1DB",
+   "parcelnumber": 6291,
+   "percentageofownership": "100%",
+   "physicaladdress": "6065 TEST ST",
+   "yearoftaxsale": "2012"
+  },
+  {
+   "adjudicated_to": "Terrebonne Parish Consolidated Government",
+   "adjudicationtype": "TOTAL",
+   "assessed_v": 130,
+   "objectid": 3,
+   "owner_name": "TESTOWNER A22A3A",
+   "parcelnumber": 6551,
+   "percentageofownership": "100%",
+   "physicaladdress": "6805 TEST ST",
+   "yearoftaxsale": "2004"
+  },
+  {
+   "adjudicated_to": "Terrebonne Parish Consolidated Government",
+   "adjudicationtype": "TOTAL",
+   "assessed_v": 5990,
+   "objectid": 4,
+   "owner_name": "TESTOWNER A22A3A",
+   "parcelnumber": 9759,
+   "percentageofownership": "100%",
+   "physicaladdress": "336 TEST ST",
+   "yearoftaxsale": "2000"
+  },
+  {
+   "adjudicated_to": "Terrebonne Parish Consolidated Government",
+   "adjudicationtype": "TOTAL",
+   "assessed_v": 90,
+   "objectid": 7,
+   "owner_name": "TESTOWNER A22A3A",
+   "parcelnumber": 15860,
+   "percentageofownership": "100%",
+   "physicaladdress": "7154 TEST ST",
+   "yearoftaxsale": "2003"
+  },
+  {
+   "adjudicated_to": "Terrebonne Parish Consolidated Government",
+   "adjudicationtype": "TOTAL",
+   "assessed_v": 110,
+   "objectid": 8,
+   "owner_name": "TESTOWNER 23BE16",
+   "parcelnumber": 16256,
+   "percentageofownership": "100%",
+   "physicaladdress": "8550 TEST ST",
+   "yearoftaxsale": "2012"
+  },
+  {
+   "adjudicated_to": "Terrebonne Parish Consolidated Government",
+   "adjudicationtype": "TOTAL",
+   "assessed_v": 1080,
+   "objectid": 10,
+   "owner_name": "TESTOWNER CB4F05",
+   "parcelnumber": 20501,
+   "percentageofownership": "100%",
+   "physicaladdress": "7879 TEST ST",
+   "yearoftaxsale": "2015"
+  },
+  {
+   "adjudicated_to": "Terrebonne Parish Consolidated Government",
+   "adjudicationtype": "TOTAL",
+   "assessed_v": 270,
+   "objectid": 11,
+   "owner_name": "TESTOWNER 7E25AE",
+   "parcelnumber": 21772,
+   "percentageofownership": "100%",
+   "physicaladdress": "8823 TEST ST",
+   "yearoftaxsale": "2011"
+  }
+ ],
+ "where": "(UPPER(adjudicationtype) = 'TOTAL' AND removedfromdisplay = 0)"
+}

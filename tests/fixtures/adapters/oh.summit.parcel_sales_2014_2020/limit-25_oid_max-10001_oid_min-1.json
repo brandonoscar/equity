@@ -1,0 +1,256 @@
+{
+ "layer": "https://services3.arcgis.com/3Ukh5HzAdI6WZ3KP/arcgis/rest/services/Tax_Parcel_Sales2099/FeatureServer/0",
+ "rows": [
+  {
+   "ESRI_OID": 1,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER D83654",
+   "grantor": "TESTOWNER 47BCA6",
+   "parcelid": "2304424",
+   "saleamnt": 128000,
+   "saletype": "1",
+   "transdt": 1412294400000
+  },
+  {
+   "ESRI_OID": 2,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER 6D0AA4",
+   "grantor": "TESTOWNER DF266A",
+   "parcelid": "2304423",
+   "saleamnt": 170000,
+   "saletype": "1",
+   "transdt": 1607299200000
+  },
+  {
+   "ESRI_OID": 3,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER DB90D3",
+   "grantor": "TESTOWNER F9E927",
+   "parcelid": "2300376",
+   "saleamnt": 152500,
+   "saletype": "1",
+   "transdt": 1479254400000
+  },
+  {
+   "ESRI_OID": 4,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER 5DDDC8",
+   "grantor": "TESTOWNER 89FD6A",
+   "parcelid": "2303946",
+   "saleamnt": 159000,
+   "saletype": "1",
+   "transdt": 1529452800000
+  },
+  {
+   "ESRI_OID": 5,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER AA81C0",
+   "grantor": "TESTOWNER 453603",
+   "parcelid": "2304425",
+   "saleamnt": 118000,
+   "saletype": "D",
+   "transdt": 1429488000000
+  },
+  {
+   "ESRI_OID": 6,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER AA81C0",
+   "grantor": "TESTOWNER 453603",
+   "parcelid": "2304427",
+   "saleamnt": 118000,
+   "saletype": "D",
+   "transdt": 1429488000000
+  },
+  {
+   "ESRI_OID": 7,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER 47106A",
+   "grantor": "TESTOWNER F11067",
+   "parcelid": "2304484",
+   "saleamnt": 220000,
+   "saletype": "1",
+   "transdt": 1567641600000
+  },
+  {
+   "ESRI_OID": 8,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER 2BCDAF",
+   "grantor": "TESTOWNER E778B0",
+   "parcelid": "2302914",
+   "saleamnt": 67000,
+   "saletype": "C",
+   "transdt": 1398902400000
+  },
+  {
+   "ESRI_OID": 9,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER 8F0552",
+   "grantor": "TESTOWNER EE76B3",
+   "parcelid": "2303586",
+   "saleamnt": 153000,
+   "saletype": "1",
+   "transdt": 1560729600000
+  },
+  {
+   "ESRI_OID": 10,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER 5B2B63",
+   "grantor": "TESTOWNER E06A1B",
+   "parcelid": "2301346",
+   "saleamnt": 100000,
+   "saletype": "D",
+   "transdt": 1477440000000
+  },
+  {
+   "ESRI_OID": 11,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER 5B2B63",
+   "grantor": "TESTOWNER E06A1B",
+   "parcelid": "2301345",
+   "saleamnt": 100000,
+   "saletype": "D",
+   "transdt": 1477440000000
+  },
+  {
+   "ESRI_OID": 12,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER C29BB1",
+   "grantor": "TESTOWNER DE6221",
+   "parcelid": "2300148",
+   "saleamnt": 64000,
+   "saletype": "8",
+   "transdt": 1421971200000
+  },
+  {
+   "ESRI_OID": 13,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER 265618",
+   "grantor": "TESTOWNER AA3024",
+   "parcelid": "2301741",
+   "saleamnt": 30005,
+   "saletype": "C",
+   "transdt": 1401926400000
+  },
+  {
+   "ESRI_OID": 14,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER 663229",
+   "grantor": "TESTOWNER C20D2F",
+   "parcelid": "2302657",
+   "saleamnt": 26500,
+   "saletype": "V",
+   "transdt": 1546905600000
+  },
+  {
+   "ESRI_OID": 15,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER 1CC2F9",
+   "grantor": "TESTOWNER B3B62B LLC",
+   "parcelid": "2303274",
+   "saleamnt": 60000,
+   "saletype": "C",
+   "transdt": 1558483200000
+  },
+  {
+   "ESRI_OID": 16,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER 6C2074",
+   "grantor": "TESTOWNER 4E79EA",
+   "parcelid": "2302533",
+   "saleamnt": 164900,
+   "saletype": "1",
+   "transdt": 1512086400000
+  },
+  {
+   "ESRI_OID": 17,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER 7A3285",
+   "grantor": "TESTOWNER 7A4A53",
+   "parcelid": "2302330",
+   "saleamnt": 148000,
+   "saletype": "1",
+   "transdt": 1472515200000
+  },
+  {
+   "ESRI_OID": 18,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER 98E1A4",
+   "grantor": "TESTOWNER D92487",
+   "parcelid": "2302899",
+   "saleamnt": 179900,
+   "saletype": "1",
+   "transdt": 1424217600000
+  },
+  {
+   "ESRI_OID": 19,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER 8AF189",
+   "grantor": "TESTOWNER 1E1DC2",
+   "parcelid": "2300110",
+   "saleamnt": 98000,
+   "saletype": "1",
+   "transdt": 1457481600000
+  },
+  {
+   "ESRI_OID": 20,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER 3D9333",
+   "grantor": "TESTOWNER 3A6DB6",
+   "parcelid": "2302632",
+   "saleamnt": 240000,
+   "saletype": "D",
+   "transdt": 1590105600000
+  },
+  {
+   "ESRI_OID": 21,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER 3D9333",
+   "grantor": "TESTOWNER 3A6DB6",
+   "parcelid": "2302633",
+   "saleamnt": 240000,
+   "saletype": "D",
+   "transdt": 1590105600000
+  },
+  {
+   "ESRI_OID": 22,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER 3D9333",
+   "grantor": "TESTOWNER 3A6DB6",
+   "parcelid": "2302631",
+   "saleamnt": 240000,
+   "saletype": "D",
+   "transdt": 1590105600000
+  },
+  {
+   "ESRI_OID": 23,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER 6ED1D6",
+   "grantor": "TESTOWNER 980FE6",
+   "parcelid": "2304240",
+   "saleamnt": 76000,
+   "saletype": "8",
+   "transdt": 1431388800000
+  },
+  {
+   "ESRI_OID": 24,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER 81D18C",
+   "grantor": "TESTOWNER EE704B",
+   "parcelid": "2301358",
+   "saleamnt": 188000,
+   "saletype": "1",
+   "transdt": 1604620800000
+  },
+  {
+   "ESRI_OID": 25,
+   "cvttxcd": "23",
+   "grantee": "TESTOWNER 3F97BB",
+   "grantor": "TESTOWNER EAD2D5",
+   "parcelid": "2305475",
+   "saleamnt": 212500,
+   "saletype": "C",
+   "transdt": 1450224000000
+  }
+ ],
+ "where": "ESRI_OID >= 1 AND ESRI_OID < 10001"
+}

@@ -188,6 +188,55 @@ def test_lien_order_names_tls_and_unlinked_satisfactions() -> None:
     assert ok["outcome"] == "match"
 
 
+def test_lien_sale_notices_are_repeats_only_within_one_sale_year() -> None:
+    from equity.audit_software import LIEN_SALE_NOTICES, compare_lien_order
+
+    def notice(n: int, day: str) -> dict[str, Any]:
+        return {"uid": f"x:N{n}", "doc_type": "TAX_LIEN_STATE", "released": False,
+                "source_id": LIEN_SALE_NOTICES, "recorded_on": day}  # fmt: skip
+
+    exp: dict[str, Any] = {"order": []}
+    sw = {"parcel_found": True, "encumbrances": [notice(1, "2025-02-01"), notice(2, "2025-03-01")]}
+    repeated = compare_lien_order(exp, sw, "NYC")
+    assert repeated["outcome"] == "miss" and "once per tax lien sale notice" in repeated["cause"]
+    # the taxes of two sale years are two debts, which the recorded documents cannot settle
+    sw["encumbrances"] = [notice(1, "2021-09-13"), notice(2, "2025-02-01")]
+    assert compare_lien_order(exp, sw, "NYC")["outcome"] == "unverifiable"
+
+
+def test_the_final_sale_list_is_found_by_any_notice_date_of_the_debt() -> None:
+    from equity.audit_software import LIEN_SALE_NOTICES, NOTICE_DAYS, compare_tax_sale
+
+    case = {"expected": {}, "stratum": "final_sale_list_2025",
+            "subject": {"bbl": "1-9011-12", "lien_sale": {"month": "2025-06-01"}}}  # fmt: skip
+    debt = {"instrument_uid": "d1", "recorded_on": "2025-02-01"}  # dated by its first notice
+
+    def result(*days: str) -> dict[str, Any]:
+        docs = {LIEN_SALE_NOTICES: [debt], NOTICE_DAYS: [{"event_date": d} for d in days]}
+        return compare_tax_sale(case, {"parcel_found": True}, docs)
+
+    assert result("2025-02-01", "2025-06-01")["checks"]["final_sale_listing_found"]
+    assert result("2025-02-01")["cause"] == "NYC lien sale listing not on parcel"
+
+
+def test_notice_days_reads_a_lots_notices_and_an_index_without_them() -> None:
+    import duckdb
+
+    from equity.audit_software import LIEN_SALE_NOTICES, notice_days
+
+    con = duckdb.connect()
+    assert notice_days(con, "p1", LIEN_SALE_NOTICES) == []  # built before the table
+    con.execute("CREATE TABLE tax_sale_events (source_id VARCHAR, parcel_uid VARCHAR, "
+                "record_key VARCHAR, event_date DATE, status_raw VARCHAR)")  # fmt: skip
+    con.execute("INSERT INTO tax_sale_events VALUES "
+                f"('{LIEN_SALE_NOTICES}', 'p1', '2025-1', '2025-06-01', 'offered: Final Sale'), "
+                f"('{LIEN_SALE_NOTICES}', 'p1', '2025-1', '2025-02-01', 'offered: 90 Day Notice'), "
+                f"('{LIEN_SALE_NOTICES}', 'p2', '2025-2', '2025-03-01', 'offered: 60 Day Notice'), "
+                "('zz.other', 'p1', '2025-1', '2025-04-01', 'offered')")  # fmt: skip
+    days = notice_days(con, "p1", LIEN_SALE_NOTICES)
+    assert [str(d["event_date"]) for d in days] == ["2025-02-01", "2025-06-01"]
+
+
 def test_bankruptcy_case_uid_with_and_without_an_office() -> None:
     from equity.audit_software import bk_case_uid
 

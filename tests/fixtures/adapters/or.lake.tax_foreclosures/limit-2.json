@@ -1,0 +1,29 @@
+{
+ "rows": [
+  {
+   "account": "1300",
+   "amount_due": "307.92",
+   "mail_city": "TESTOWNER 6906BB",
+   "mail_state": "OR",
+   "mail_street": "TESTOWNER 2FEA6E",
+   "mail_zip": "97701",
+   "map_lot": "26S16E310005500",
+   "owner": "TESTOWNER C8F3B8",
+   "tax_code": "1402",
+   "years_owed": "2025-26 // 2024-25 // 2023-24 // 2022-23"
+  },
+  {
+   "account": "15320",
+   "amount_due": "1879.55",
+   "mail_city": "TESTOWNER 04A697",
+   "mail_state": "CA",
+   "mail_street": "TESTOWNER FD620D",
+   "mail_zip": "95673",
+   "map_lot": "39S22E000000500",
+   "owner": "TESTOWNER 74A07A",
+   "tax_code": "702",
+   "years_owed": "2025-26 // 2024-25 // 2023-24 // 2022-23"
+  }
+ ],
+ "url": "https://cms3.revize.com/revize/lakecounty/government/docs/2026%20FORECLOSURE%20PUBLICATION%20LIST.pdf"
+}

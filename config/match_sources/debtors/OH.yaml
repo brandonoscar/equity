@@ -1,0 +1,5 @@
+# Debt lists read for their debts (docs/tax_debt_lists.md).
+sources:
+  oh.ashtabula.delinquent_manufactured_homes: [TAX_LIEN_STATE]  # 168 debts, named 168
+  oh.ashtabula.delinquent_taxes: [TAX_LIEN_STATE]  # 3123 debts, named 3123
+  oh.marion.delinquent_taxes: [TAX_LIEN_STATE]  # 2513 debts, named 2513

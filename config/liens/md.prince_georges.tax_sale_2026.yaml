@@ -1,0 +1,51 @@
+source_id: md.prince_georges.tax_sale_2026
+state: MD
+county_fips: "24033"   # Prince George's County
+# Prince George's County Treasury Division, '2026 Tax Sale Results' (PDF, 69 pages): the 2,116
+# accounts whose unpaid taxes were sold at the online sale awarded on May 11, 2026,
+# $18,240,744.89 (our sum: no total is printed). Each row has the batch and order number, the
+# district, the seven-digit State account that md.prince_georges.parcels keys, the owner's name
+# (the county cuts it at 20 characters), the assessment, the bidder's number, the winning bid, the
+# taxes (loaded as the amount), the bid premium and the bidder's total. Bidder 1 is the county:
+# its 107 accounts are those nobody bid on, and the 91 accounts we read in the county's 2026
+# assignment list are all among them. Unpaid Maryland property taxes are a lien on the property,
+# sold at the county's tax sale (MD Tax-Property 14-804, 14-808), as in
+# md.anne_arundel.tax_sale_2026. The file has no date: rows carry the sale date that the site's
+# bidding rules give. A lien redeemed since the sale still reads as sold. Debt kind:
+# tax_lien.
+# 2,108 of the 2,116 accounts are in md.prince_georges.parcels (2026-12-29).
+api: pdf
+url: https://taxsale.princegeorgescountymd.gov/2026Taxsaleresults.pdf
+header: "TAX SALE RESULTS"
+pdf_engine: pdfminer
+pdf_blocks:
+  start: '^\s*[0-9]{1,3}\s*[0-9]{1,5}\s*[0-9]{2}\s*[0-9]{7} '
+  drop: 'TAX SALE RESULTS|Batch Order'
+  run_sep: ' '
+  regions: {number: [0, 90], left: [90, 285], assessment: [285, 385], bidder: [385, 412], money: [412, 792]}
+  fields:
+    account: {region: left, pattern: '^\s*[0-9]{2}\s+([0-9]{7}) '}
+    owner: {region: left, pattern: '^\s*[0-9]{2}\s+[0-9]{7}\s+(\S.*?)\s*$'}
+    district: {region: left, pattern: '^\s*([0-9]{2})\s'}
+    assessment: {region: assessment, pattern: '([0-9,]+\.[0-9]{2})'}
+    bidder_number: {region: bidder, pattern: '([0-9]+)'}
+    winning_bid: {region: money, pattern: '^\D*([0-9,]+\.[0-9]{2})'}
+    taxes: {region: money, pattern: '^\D*[0-9,]+\.[0-9]{2}\D+([0-9,]+\.[0-9]{2})'}
+  require: [account, owner, taxes]
+listed_on: sale_date
+list_date: "2026-05-11"
+date_field: sale_date
+uid: account
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Prince George's County 2026 tax sale lien
+amount: taxes
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Prince George's County Treasury Division, person_names: false}
+parcel: {kind: pin, field: account, zfill: 7, county_fips: "24033"}
+terms:
+  url: https://taxsale.princegeorgescountymd.gov/BiddingRules.aspx
+  summary: "Prince George's County MD public tax sale site: the 2026 results are a free PDF linked from its home page, no login, CAPTCHA or fee to read it. The home, dates, bidding rules and tax information pages (read 2026-12-29) set rules for bidders and none on reading or reusing the lists. The host has no robots.txt (404). The county's main site refuses our requests (403), so it was not read."
+  checked_on: 2026-12-29
+  robots_checked_on: 2026-12-29
+  cost_model: free

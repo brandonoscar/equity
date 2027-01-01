@@ -103,6 +103,8 @@ first.
 
 1. **Add the 43 missing sources that hold judgments first.** All 1,184,878 missing judgments are
    in 3.1M names, about 0.4 GB: the index stays the size it is.
+   `docs/judgment_load_plan.md` has the sources, hours, cost and undo (2026-12-30: 62 sources,
+   1,828,430 judgments).
 2. **Then one full index, built on one machine with about 250 GB of disk, exported in slices**:
    one per state and one for the national sources (`us.*`). A session pulls its state and,
    when it needs them, the national lists. A cloud session has about 60 GB of disk, so it cannot
@@ -177,6 +179,24 @@ uv run python -m equity.lake_sync pull-dir derived/pilots/pa-butler data/county
 ```
 
 It holds names, so it stays private, and `search_index export` refuses to publish one.
+
+### Adding sources without rebuilding it
+
+`equity.index_additions` reads only the sources asked for from the lake and publishes them beside
+the shared export as an *addition*. It needs a few GB of disk, and no pull. A `pull` loads the
+export, then the additions: a source read again replaces the one from before. The leads and other
+stored tables are worked out by the pull, so they cover the added sources; the matcher's output is
+not in an addition.
+
+```
+uv run python -m equity.index_additions plan --judgments    # what is new or changed, size, cost
+uv run python -m equity.index_additions build --judgments   # into data/index_additions.duckdb
+uv run python -m equity.index_additions publish             # needs the owner's yes
+uv run python -m equity.index_additions undo                # take the last one back (same)
+```
+
+Name other sources with `--only`. `judgment-index.yml` does this three times a week once the owner
+switches it on ([the load plan](judgment_load_plan.md)).
 
 ## Search
 
@@ -519,6 +539,24 @@ can have hundreds): the right name comes back, and `--state` or `--kind` narrows
   withheld. The config is read at query time (`EQUITY_DEBT_KINDS` overrides the path), so
   restricting a kind hides leads an older build stored at once; `refresh` or `compact`
   stores the list (`restricted_sources`) so the rebuilt candidates leave them out.
+- **Child-support and medical liens in county recorder indexes, and Colorado's hospital liens**
+  (`equity.restricted_docs`). They sit beside a county's deeds or a state's UCC filings
+  (`co.sos.ucc`), so they are told apart by the printed type
+  (`recorder_platform.support_or_medical_lien`, read through the county's own code list where
+  it prints codes), releases and amendments included, and so is a release, correction,
+  extension, modification, assignment or subordination that cites only such liens, unless its
+  own type names another kind of lien (a mortgage, a tax). A number two documents share is
+  hidden only when both are such liens. The index keeps the document and its parcel, and leaves
+  out who is named on it: no name search, lead, candidate, network, address or category reaches
+  a person through one. Someone also named on another document stays, with that one only.
+  `--parcel` lists it with `restricted: true` and its parties withheld, and it still counts as
+  a lien ahead there. The lake keeps every row. Applied as a source is indexed, and by a full
+  `compact`, or the `pull` of a new export, to rows an older index stored (`restricted_types`
+  lists the printed types, `restricted_documents` the documents, `restricted_parties` the ids
+  taken out); a pull that finds nothing new to download changes nothing. When a type stops
+  being hidden, the next `build` reads that source, and its state's matcher rows, again. Only
+  sources with a file in `config/recorders/`, and `co.sos.ucc`: elsewhere a printed type can be
+  a business's name.
 - **Suppression lists.** Lead reports leave out debtors whose name is on the private
   suppression lists (`config/private/suppression/`, `equity.suppression`: protected person,
   do not contact, deletion request): the `leads` MCP tool, `equity.facts --top` and `--out`
@@ -699,8 +737,12 @@ the case ended: the source's own `judgment_event` rows first (satisfied or vacat
 judgment of the case has ended; `satisfaction_text` then reads `judgment_event: satisfied`;
 a partial payment, or a case where only some judgments ended, is a partial satisfaction with
 the amount paid where the source prints it), else the first docket entry mentioning a
-satisfaction or vacatur. The index reads the events from `judgment_events`; until it loads
-that table, only the docket text counts. `debt_status` and `debt_status_reason` give one
+satisfaction or vacatur. The index reads the events from `judgment_events`, loaded from the
+lake's `judgment_event` table; a source with no such events falls back to the docket text.
+An ending does not count when the judgment was renewed or revived after it, when the docket sets
+that satisfaction aside or gives it as one defendant's, or when its date is in the future or
+before the judgment was entered: the case stays open and `partial_satisfaction_text` says why.
+`debt_status` and `debt_status_reason` give one
 status per case (`equity.debt_status`): paid or vacated from a dated ending, else the case's
 printed status word as `config/debt_status.yaml` maps it (open, paid, dismissed, ...); a word
 the config does not list stops the build. A partial satisfaction (the entry
@@ -710,7 +752,13 @@ list. `obligors` lists every party the source prints as owing the case's judgmen
 (`judgment_obligors`: ref, name, role, liability), or, for a source that writes none yet, the
 debtor side with an empty role; `released_on` marks the obligor whose name key equals the name
 a partial satisfaction gives after "AS TO" (exact key, else nothing is marked). The text output
-prints them as "owed by ..."; the claim package carries each one's printed role, liability and
+prints them as "owed by ...". Where one case number holds several debtors' separate judgments
+(Westchester files up to 95 under one) and the source names who owes each, every debtor's row
+carries only the judgments that name them (`judgment_uids`): their amount, date, ending and
+co-debtors, and a claim each in the totals. Where it does not, the case stands as one, at its
+largest amount. The amount and date are those of the judgments still standing, where any is: not
+of one already paid or vacated. A debtor who owes several judgments shows the largest, so the
+totals are a floor. The claim package carries each one's printed role, liability and
 release under question 3. `--grades ABC` widens the default
 `A`; `--court-only` keeps only court judgments. Every row carries the statute dates
 (`enforce_until`, `lien_until`, days left to each, the statute). Leads are flagged, never
@@ -828,7 +876,9 @@ kinds, doc types, judgment types, docket text, bankruptcy cases, gate blocks, de
 transfer flags, leads columns, parcel land use, owner names and types, delinquency listings,
 assessment ratios); each row names the rule that put it there and carries its refs
 (`ref` = source_id:party_id, `parcel_uid`, `instrument_uid`, `case_uid`), date, amount and
-what the record says. `--limit` applies per rule. A rule whose owner parameter is null (how
+what the record says. A court judgment shows what that party owes and, in `debt_status` and the
+detail, whether it is open, paid or vacated, as the judgment list has it (several awards in one
+case: the largest). `--limit` applies per rule. A rule whose owner parameter is null (how
 many years make a mortgage dormant; how far above the town ratio counts as over-assessed) is
 not run and is listed under `skipped` as "parameter not set". Creditor roles and government
 names are never tagged, and restricted debt kinds never come back.

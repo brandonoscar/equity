@@ -1,0 +1,5 @@
+# Stored owner lists no run read before (docs/owner_lists.md): owners, share with a mailing
+# address, and the date the source was last read.
+sources:
+  - mo.clay.parcels  # 128,746 owners, mailing 100%, read 2026-12-14
+  - mo.cole.parcels  # 35,713 owners, mailing 100%, read 2026-12-14

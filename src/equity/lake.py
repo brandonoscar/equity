@@ -26,23 +26,27 @@ import time
 import traceback
 import urllib.parse
 import uuid
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import duckdb
 import yaml
 
+from equity import site_lease
 from equity.build_report import describe, failure_in, failure_line, left_summary
 from equity.config import CONFIG_DIR
-from equity.lake_sync import START_FAILED, STOPPED, write_whole
+from equity.lake_sync import DEFAULT_URL, START_FAILED, STOPPED, write_whole
 from equity.paused import paused, refuse_paused
 from equity.quality.gaps import note_gaps
 from equity.schema.catalog import FACT_TABLES, all_tables
 from equity.schema.clock import system_clock
 from equity.schema.migrate import connect, migrate
+
+if TYPE_CHECKING:
+    from equity.lake_sync import Store
 
 DATA = Path("data")
 LAKE = DATA / "lake"
@@ -271,7 +275,7 @@ def _leaves_the_rest(adapter: Any, error: Exception) -> bool:
     return not (refused(error) or isinstance(error, machine) or disk or polls)
 
 
-def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
+def build(source_id: str, raw_dir: Path = DATA / "raw", lake: Path | None = None) -> dict[str, int]:
     """Ingest one source partition by partition. Each partition gets a small scratch DB,
     is exported to its own Parquet part and marked done, so disk stays bounded and an
     interrupted build resumes where it stopped. (First-load semantics: partitions of one
@@ -285,11 +289,13 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
     with partitions left ends in PartitionsLeft and writes no _counts.json, so it is never
     taken for a finished source, and the next build asks for them again."""
     from equity.adapters.registry import by_source_id
+    from equity.extend import resume
     from equity.ingest import partitions, run
 
     refuse_paused(source_id)
     WORK.mkdir(parents=True, exist_ok=True)
-    out = LAKE / source_id
+    out = (lake or LAKE) / source_id
+    resume(out)  # new days that a stopped `refresh finish` had begun to put in place
     done_dir = out / "_parts"
     done_dir.mkdir(parents=True, exist_ok=True)
     adapter = by_source_id(source_id)()
@@ -382,6 +388,20 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
     note_gaps(out)
     (out / "_counts.json").write_text(json.dumps(dict(total), indent=2, sort_keys=True))
     return dict(total)
+
+
+def build_reread(source_id: str) -> None:
+    """Read the newest finished days a second time, when a refresh asked for it (equity.extend),
+    into the folder beside the lake that its `finish` compares with the stored parts. Read after the
+    new days: where a finished day still shows its documents, the site answered to the end."""
+    from equity.extend import reread_folder
+
+    aside = reread_folder(LAKE, source_id)
+    if (aside / "_plan.json").exists() and not (aside / "_counts.json").exists():
+        try:
+            build(source_id, aside.parent / "_raw", aside.parent)
+        except PartitionsLeft as e:  # `finish` compares the others, and counts these
+            print(f"second reading: {e}", file=sys.stderr)
 
 
 # Rows of one table that note_repeats compares: a hosted runner has 16 GB of memory.
@@ -637,6 +657,8 @@ def _host(source_id: str) -> str:
 
     cls = by_source_id(source_id)
     url = getattr(cls, "layer_url", "") or getattr(cls, "url", "")
+    if url and not isinstance(url, str):  # worked out by the adapter itself
+        url = getattr(cls(), "url", "")
     if not url:
         # Adapters without a URL attribute name their endpoint in the source row.
         url = cls().source_row().get("base_url", "")
@@ -649,6 +671,12 @@ def manual_sources() -> set[str]:
     from equity.adapters.registry import REGISTRY
 
     return {c.source_id for c in REGISTRY if c.access_method == "manual"}
+
+
+def hosted_sources() -> set[str]:
+    """Every source the hosted loader builds until it is finished (host_groups)."""
+    by_hand = manual_sources() | paused().keys()
+    return {*parcel_sources(), *hosted_recorders().sources} - by_hand
 
 
 def host_groups(lake: Path = LAKE) -> list[dict[str, str]]:
@@ -695,6 +723,9 @@ def hosted_recorders() -> HostedRecorders:
                            cfg["push_every_s"])  # fmt: skip
 
 
+BUSY_WAIT_S = 300.0  # before a site that another machine is reading is asked for again
+MAX_WAITS = 5  # leases of builds that ended here without giving them back, for one site
+LAPSE_S = site_lease.HOURS * 3600 + BUSY_WAIT_S  # a killed build's site is free by then
 _REFUSED = re.compile(r"\bHTTP 40[13]\b|captcha", re.I)
 
 
@@ -715,8 +746,23 @@ def note_refusal(source_id: str, error: Exception, lake: Path) -> None:
     print(f"stopped {source_id}: the site refused; not tried again", flush=True)
 
 
+FEED_LIMIT_S = 270  # a feed is one small file: four tries of 60 seconds each and their waits
+DEAD_FEEDS = 6  # so many stopped in one run: the courts' system is down, not one court
+
+
+def is_court_feed(source_id: str) -> bool:
+    """A federal court's RSS feed. It lists about one day of filings: what no run reads in that
+    time is gone, while every other source still has it tomorrow."""
+    return source_id.endswith(".rss")
+
+
 def plan(source_ids: list[str]) -> list[str]:
+    """The order to build in: court feeds, then by PRIORITY. A feed takes seconds and a slow list
+    hours, so four lists started first left 103 of 104 feeds unread (2026-12-30)."""
+
     def rank(sid: str) -> tuple[int, str]:
+        if is_court_feed(sid):
+            return -1, sid
         for i, prefix in enumerate(PRIORITY):
             if sid.startswith(prefix):
                 return i, sid
@@ -806,10 +852,16 @@ def parcel_sources() -> list[str]:
 
 
 def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None) -> None:
-    """Build sources in priority order, at most one per host at a time, stopping new builds
-    when free disk drops below min_free_gb. The end of a failed build's log is printed as
-    equity.build_report words it (the hosted loader's log is public), and the source is added
-    to data/logs/failed_builds.txt, which is emptied first."""
+    """Build sources in priority order, at most one per host at a time and no more of a vendor's
+    than config/site_limits.yaml allows, stopping new builds when free disk drops below
+    min_free_gb. A source whose site another machine is reading (equity.site_lease) is tried
+    again while other builds run, or while the lease of a build killed here may be what keeps it
+    out, and left for the next run after that. The end of a failed
+    build's log is printed as equity.build_report words it (the hosted loader's log is public),
+    and the source is added to data/logs/failed_builds.txt, which is emptied first.
+    Court feeds go first (plan). While something else waits they leave it one place, and one
+    that takes more than FEED_LIMIT_S is stopped. After DEAD_FEEDS of those they get one place
+    only, so that courts that are down hold up nothing."""
     queue = plan(only or parcel_sources())
     if barred := [s for s in queue if s in paused()]:
         print(f"paused, not built: {' '.join(barred)}", flush=True)
@@ -818,35 +870,78 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
              and not (LAKE / s / START_FAILED).exists()
              and not (LAKE / s / STOPPED).exists()]  # fmt: skip
     running: dict[str, tuple[subprocess.Popen[bytes], str]] = {}
-    busy_hosts: set[str] = set()
+    started: dict[str, float] = {}
+    dead_feeds = 0
     hosts = {s: _host(s) for s in queue}
+    needs = {s: site_lease.groups(s) for s in queue}
+    in_use: Counter[str] = Counter()
+    again: dict[str, float] = {}  # source: when its site may be asked for again
+    left_at: dict[str, float] = {}  # site or group: when a build that had it was killed here
+    waits: Counter[str] = Counter()
+    for note in LAKE.glob(".*.site_kept"):  # a run before this one, here, left a site locked
+        ago = time.time() - note.stat().st_mtime
+        if ago < LAPSE_S:
+            sid = note.name[1 : -len(".site_kept")]
+            left_at |= {g.name: time.monotonic() - ago for g in site_lease.groups(sid)}
+
+    def startable(s: str) -> bool:
+        return (all(in_use[g.name] < g.at_once for g in needs[s])
+                and time.monotonic() >= again.get(s, 0.0))  # fmt: skip
+
     logs = DATA / "logs"
     logs.mkdir(parents=True, exist_ok=True)
     failed = logs / FAILED_BUILDS
     failed.write_text("")
     while queue or running:
         for sid, (proc, host) in list(running.items()):
+            if (is_court_feed(sid) and proc.poll() is None
+                    and time.monotonic() - started[sid] > FEED_LIMIT_S):  # fmt: skip
+                print(f"stopped {sid}: not read in {FEED_LIMIT_S} seconds", flush=True)
+                proc.kill()
+                proc.wait()
+                dead_feeds += 1
             if proc.poll() is not None:
                 print(f"done {sid} rc={proc.returncode}", flush=True)
-                if proc.returncode:
+                if proc.returncode == site_lease.BUSY:
+                    print(f"busy {sid}: another loader is reading {host}", flush=True)
+                    again[sid] = time.monotonic() + BUSY_WAIT_S
+                    queue.insert(0 if is_court_feed(sid) else len(queue), sid)  # feeds go first
+                elif proc.returncode:
                     why = f"{sid}: {failure_in(logs / f'lake_{sid}.log')}"
                     print(f"failed {why}", flush=True)
                     with failed.open("a") as fh:
                         fh.write(why + "\n")
-                busy_hosts.discard(host)
+                in_use.subtract(g.name for g in needs[sid])
+                if proc.returncode < 0 or site_lease.kept_note(LAKE, sid).exists():
+                    # It could not give its site back: the lease has to lapse. Waited for so
+                    # often and no more, or a run could go on for ever.
+                    waits.update(g.name for g in needs[sid])
+                    left_at |= {g.name: time.monotonic() for g in needs[sid]
+                                if waits[g.name] <= MAX_WAITS}  # fmt: skip
                 del running[sid]
+        ours = {n for n, at in left_at.items() if time.monotonic() < at + LAPSE_S}
+        hopeless = [s for s in queue if s in again and ours.isdisjoint(g.name for g in needs[s])]
+        if queue and not running and hopeless == queue:
+            print(f"stopping: other loaders are reading the sites of {queue}", flush=True)
+            break
         free_gb = shutil.disk_usage(DATA).free / 1e9
         for sid in list(queue):
             if len(running) >= max_parallel or free_gb < min_free_gb:
                 break
-            if hosts[sid] in busy_hosts:
+            if not startable(sid):
+                continue
+            feeds = sum(map(is_court_feed, running))
+            others = any(not is_court_feed(s) and startable(s) for s in queue)
+            places = 1 if dead_feeds >= DEAD_FEEDS else max(1, max_parallel - 1)
+            if is_court_feed(sid) and others and feeds >= places:
                 continue
             log = (logs / f"lake_{sid}.log").open("wb")
             proc = subprocess.Popen(  # noqa: S603
                 [sys.executable, "-m", "equity.lake", "build", sid], stdout=log, stderr=log
             )
             running[sid] = (proc, hosts[sid])
-            busy_hosts.add(hosts[sid])
+            in_use.update(g.name for g in needs[sid])
+            started[sid] = time.monotonic()
             queue.remove(sid)
             print(f"start {sid} on {hosts[sid]} (free {free_gb:.1f} GB)", flush=True)
         if free_gb < min_free_gb and not running:
@@ -863,25 +958,58 @@ def status(lake: Path = LAKE) -> dict[str, dict[str, int]]:
     return out
 
 
+def _store() -> Store:
+    from equity.lake_sync import Store
+
+    return Store(base_url=os.environ.get("SUPABASE_STORAGE_URL", DEFAULT_URL),
+                 key=os.environ.get("SUPABASE_SECRET_KEY") or None)  # fmt: skip
+
+
 def storage_ahead(source_id: str, lake: Path | None = None) -> list[str]:
     """lake_sync.stored_ahead for one source, from the storage the loaders push to. Storage
     that can't be reached counts as holding nothing: a build here uploads nothing, and push
     makes the same check before it does. A source a refresh is rebuilding whole (it has
     cleared its parts and marked them unaccepted) is not asked: storage is meant to be ahead."""
-    from equity.lake_sync import DEFAULT_URL, UNACCEPTED, Store, stored_ahead
+    from equity.lake_sync import UNACCEPTED, stored_ahead
 
     src = (lake or LAKE) / source_id
     if (src / UNACCEPTED).exists():
         return []
 
-    store = Store(base_url=os.environ.get("SUPABASE_STORAGE_URL", DEFAULT_URL),
-                  key=os.environ.get("SUPABASE_SECRET_KEY") or None)  # fmt: skip
     try:
-        return stored_ahead(store, src)
+        return stored_ahead(_store(), src)
     except Exception as e:  # offline or no access: push checks again
         print(f"{source_id}: could not ask storage what it holds ({e}); building",
               file=sys.stderr)  # fmt: skip
         return []
+
+
+def build_command(source_id: str, storage_check: bool = True) -> int:
+    """`lake build`: returns its exit code."""
+    if storage_check and (ahead := storage_ahead(source_id)):
+        print(f"{source_id}: storage holds {len(ahead)} finished parts this copy lacks "
+              f"(first {ahead[0]}); building would fetch them again and the push would "
+              f"replace the stored ones. Run `equity.lake_sync pull-state --only "
+              f"{source_id}` first.", file=sys.stderr)  # fmt: skip
+        return 3
+    from equity.extend import began
+
+    LAKE.mkdir(parents=True, exist_ok=True)
+    began(LAKE, source_id).touch()
+    try:
+        try:
+            print(json.dumps(build(source_id), indent=2, sort_keys=True))
+        except PartitionsLeft:  # the site answers, only not for some days
+            build_reread(source_id)
+            raise
+        build_reread(source_id)
+    except Exception as e:
+        note_refusal(source_id, e, LAKE)
+        traceback.print_exc()
+        mine = isinstance(e, PartitionsLeft)  # its message is build_report's own
+        print(failure_line(str(e).partition(": ")[2] if mine else describe(e)), flush=True)
+        return 1
+    return 0
 
 
 def main(argv: list[str]) -> int:
@@ -907,21 +1035,24 @@ def main(argv: list[str]) -> int:
     sub.add_parser("hosts", help="unfinished sources grouped by host, as JSON")
     args = ap.parse_args(argv)
     if args.cmd == "build":
-        if not args.no_storage_check and (ahead := storage_ahead(args.source_id)):
-            print(f"{args.source_id}: storage holds {len(ahead)} finished parts this copy lacks "
-                  f"(first {ahead[0]}); building would fetch them again and the push would "
-                  f"replace the stored ones. Run `equity.lake_sync pull-state --only "
-                  f"{args.source_id}` first.", file=sys.stderr)  # fmt: skip
-            return 3
-        try:
-            print(json.dumps(build(args.source_id), indent=2, sort_keys=True))
-        except Exception as e:
-            note_refusal(args.source_id, e, LAKE)
-            traceback.print_exc()
-            mine = isinstance(e, PartitionsLeft)  # its message is build_report's own
-            print(failure_line(str(e).partition(": ")[2] if mine else describe(e)), flush=True)
-            return 1
-    elif args.cmd == "run":
+        check = not args.no_storage_check
+        note = site_lease.busy_note(LAKE, args.source_id)
+        still = site_lease.kept_note(LAKE, args.source_id)
+        still.unlink(missing_ok=True)
+
+        def load() -> int:
+            note.unlink(missing_ok=True)  # not before: a stop while the site is asked for keeps it
+            return build_command(args.source_id, check)
+
+        if not site_lease.is_on():
+            return load()
+        # The site first: what storage holds may have changed until it is ours.
+        rc = site_lease.guarded(_store(), args.source_id, load, still)
+        if rc == site_lease.BUSY:
+            LAKE.mkdir(parents=True, exist_ok=True)
+            note.touch()
+        return rc
+    if args.cmd == "run":
         run_all(args.max_parallel, args.min_free_gb, args.only)
     elif args.cmd == "plan":
         extra = dict(kv.split("=", 1) for kv in args.set)

@@ -28,6 +28,7 @@ from equity.adapters.liens import (
     split_address,
 )
 from equity.adapters.sale_listings import (
+    ca_default_docx,
     calhoun_foreclosures,
     caption_from_file,
     catawba_last_sales,
@@ -573,6 +574,31 @@ def test_aspnet_grid_pages(tmp_path: Path) -> None:
     assert len(posted) == 2
     assert posted[0] == {"__VIEWSTATE": "a&b", "__EVENTTARGET": "grid",
                          "__EVENTARGUMENT": "Page$2"}  # fmt: skip
+
+
+def test_ca_default_docx() -> None:
+    def docx(*lines: str) -> bytes:
+        ns = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+        pars = "".join(
+            "<w:p><w:r>" + "<w:tab/>".join(f"<w:t>{c}</w:t>" for c in line.split("|"))
+            + "</w:r></w:p>" for line in lines)  # fmt: skip
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr(
+                "word/document.xml", f"<w:document {ns}><w:body>{pars}</w:body></w:document>"
+            )
+        return buf.getvalue()
+
+    rows = ca_default_docx(docx(
+        "PROPERTY TAX DEFAULT (DELINQUENT) LIST",
+        "1|DEF240000001|001-002-003-000|TESTOWNER ANN &amp; BOB JT|||1,552.31",
+        "2|DEF240000002|001-002-004-000|TESTOWNER TRUST 1994|| 62.56"))  # fmt: skip
+    assert [(r["item"], r["apn"], r["assessee"], r["amount"]) for r in rows] == [
+        ("1", "001-002-003-000", "TESTOWNER ANN & BOB JT", "1,552.31"),
+        ("2", "001-002-004-000", "TESTOWNER TRUST 1994", "62.56"),
+    ]
+    with pytest.raises(ValueError, match="after item 0"):
+        ca_default_docx(docx("1|DEF240000001|001-002-003-000|TESTOWNER ANN"))
 
 
 def test_gulf_surplus_reads_only_cases_marked_surplus() -> None:

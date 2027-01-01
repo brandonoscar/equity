@@ -1,0 +1,121 @@
+{
+ "_about": "Golden docket cases for the pilot lead check, driven through the PLATFORM's own paid/unpaid logic (equity.intake_docket.paid and unpaid_satisfactions) so a change to that code breaks these tests. Each case is modeled on a lead checked by hand against a real docket, but every value here is synthetic: no real names, addresses, case numbers or dollar figures. Only the event shape (kinds, relative dates, entry numbers) drives the outcome, and that is what is kept. Grow toward 50; see GAPS.md for the checks no pure function covers yet.",
+ "cases": [
+  {"id": "dk-satisfied-after", "modeled_on": "NY satisfied-after-judgment (a REJECT)", "cause_bucket": "paid-or-vacated",
+   "facts": {"status": "found", "docket_number": "TEST-0001",
+     "events": [
+       {"kind": "judgment", "entry": 40, "date": "2020-03-01", "text": "JUDGMENT"},
+       {"kind": "satisfaction", "entry": 90, "date": "2021-06-15", "text": "SATISFACTION"}]},
+   "expect_paid_entries": [90], "expect_unpaid_entries": [],
+   "source_note": "satisfaction dated after the only judgment entry: the debt the row is for was paid"},
+
+  {"id": "dk-satisfied-same-day", "modeled_on": "PA satisfied on entry day", "cause_bucket": "paid-or-vacated",
+   "facts": {"status": "found", "docket_number": "TEST-0002",
+     "events": [
+       {"kind": "judgment", "entry": 30, "date": "2022-05-20", "text": "JUDGMENT"},
+       {"kind": "satisfaction", "entry": 31, "date": "2022-05-20", "text": "SATISFACTION"}]},
+   "expect_paid_entries": [31], "expect_unpaid_entries": [],
+   "source_note": "satisfaction on the judgment date counts as paid (>= latest judgment)"},
+
+  {"id": "dk-earlier-satisfaction", "modeled_on": "an earlier judgment's satisfaction, flagged not screened", "cause_bucket": "unpaid-noise",
+   "facts": {"status": "found", "docket_number": "TEST-0003",
+     "events": [
+       {"kind": "satisfaction", "entry": 12, "date": "2015-01-02", "text": "SATISFACTION (earlier judgment)"},
+       {"kind": "judgment", "entry": 40, "date": "2020-03-01", "text": "JUDGMENT"}]},
+   "expect_paid_entries": [], "expect_unpaid_entries": [12],
+   "source_note": "satisfaction predates the latest judgment: does not show THIS judgment paid"},
+
+  {"id": "dk-partial", "modeled_on": "partial satisfaction after judgment", "cause_bucket": "unpaid-noise",
+   "facts": {"status": "found", "docket_number": "TEST-0004",
+     "events": [
+       {"kind": "judgment", "entry": 40, "date": "2020-03-01", "text": "JUDGMENT"},
+       {"kind": "partial_satisfaction", "entry": 88, "date": "2021-02-02", "text": "PARTIAL SATISFACTION"}]},
+   "expect_paid_entries": [], "expect_unpaid_entries": [88],
+   "source_note": "a partial satisfaction never shows the judgment fully paid: unpaid-side flag"},
+
+  {"id": "dk-motion", "modeled_on": "motion for satisfaction, not granted", "cause_bucket": "unpaid-noise",
+   "facts": {"status": "found", "docket_number": "TEST-0005",
+     "events": [
+       {"kind": "judgment", "entry": 40, "date": "2020-03-01", "text": "JUDGMENT"},
+       {"kind": "satisfaction_motion", "entry": 95, "date": "2021-09-09", "text": "MOTION FOR SATISFACTION"}]},
+   "expect_paid_entries": [], "expect_unpaid_entries": [95],
+   "source_note": "a motion for satisfaction is not a satisfaction: unpaid-side flag, never paid"},
+
+  {"id": "dk-undated-judgment", "modeled_on": "undated judgment, later satisfaction", "cause_bucket": "unpaid-noise",
+   "facts": {"status": "found", "docket_number": "TEST-0006",
+     "events": [
+       {"kind": "judgment", "entry": 40, "date": null, "text": "JUDGMENT"},
+       {"kind": "satisfaction", "entry": 90, "date": "2019-05-15", "text": "SATISFACTION"}]},
+   "expect_paid_entries": [], "expect_unpaid_entries": [90],
+   "source_note": "no dated judgment to compare against, so a satisfaction cannot be shown to pay it"},
+
+  {"id": "dk-clean-open", "modeled_on": "open money judgment, nothing paid (a PASS candidate)", "cause_bucket": "open",
+   "facts": {"status": "found", "docket_number": "TEST-0007",
+     "events": [
+       {"kind": "judgment", "entry": 40, "date": "2022-05-20", "text": "JUDGMENT"},
+       {"kind": "execution", "entry": 55, "date": "2023-01-05", "text": "WRIT OF EXECUTION"}]},
+   "expect_paid_entries": [], "expect_unpaid_entries": [],
+   "source_note": "an entered judgment with a later writ and no satisfaction of any kind: not shown paid, no satisfaction noise"},
+
+  {"id": "dk-multi-judgment-satisfied", "modeled_on": "debtor with two judgments, the latest satisfied", "cause_bucket": "paid-or-vacated",
+   "facts": {"status": "found", "docket_number": "TEST-0008",
+     "events": [
+       {"kind": "judgment", "entry": 20, "date": "2019-04-10", "text": "JUDGMENT (first)"},
+       {"kind": "judgment", "entry": 41, "date": "2024-02-01", "text": "JUDGMENT (second)"},
+       {"kind": "satisfaction", "entry": 99, "date": "2024-08-01", "text": "SATISFACTION"}]},
+   "expect_paid_entries": [99], "expect_unpaid_entries": [],
+   "source_note": "satisfaction after the LATEST judgment entry counts as paid against it"},
+
+  {"id": "dk-multi-judgment-earlier-sat", "modeled_on": "two judgments, satisfaction between them", "cause_bucket": "unpaid-noise",
+   "facts": {"status": "found", "docket_number": "TEST-0009",
+     "events": [
+       {"kind": "judgment", "entry": 20, "date": "2019-04-10", "text": "JUDGMENT (first)"},
+       {"kind": "satisfaction", "entry": 60, "date": "2021-01-01", "text": "SATISFACTION (of first)"},
+       {"kind": "judgment", "entry": 41, "date": "2024-02-01", "text": "JUDGMENT (second)"}]},
+   "expect_paid_entries": [], "expect_unpaid_entries": [60],
+   "source_note": "satisfaction dated before the latest judgment does not show the latest judgment paid"},
+
+  {"id": "dk-vacatur-not-paid", "modeled_on": "vacated judgment (handled by the operator, not paid/unpaid)", "cause_bucket": "open",
+   "facts": {"status": "found", "docket_number": "TEST-0010",
+     "events": [
+       {"kind": "judgment", "entry": 40, "date": "2020-03-01", "text": "JUDGMENT"},
+       {"kind": "vacatur", "entry": 70, "date": "2021-07-01", "text": "ORDER VACATING JUDGMENT"}]},
+   "expect_paid_entries": [], "expect_unpaid_entries": [],
+   "source_note": "paid/unpaid read satisfaction events only; a vacatur is neither, so both are empty (vacatur is an operator-level reject handled elsewhere)"},
+
+  {"id": "dk-assignment-not-paid", "modeled_on": "judgment assigned to a buyer (still open)", "cause_bucket": "open",
+   "facts": {"status": "found", "docket_number": "TEST-0011",
+     "events": [
+       {"kind": "judgment", "entry": 40, "date": "2020-03-01", "text": "JUDGMENT"},
+       {"kind": "assignment", "entry": 85, "date": "2022-02-01", "text": "NOTICE OF ASSIGNMENT OF JUDGMENT"}]},
+   "expect_paid_entries": [], "expect_unpaid_entries": [],
+   "source_note": "an assignment transfers the judgment; it is not a satisfaction, so the debt is still open"},
+
+  {"id": "dk-two-satisfactions", "modeled_on": "an earlier and a later satisfaction around the judgment", "cause_bucket": "paid-or-vacated",
+   "facts": {"status": "found", "docket_number": "TEST-0012",
+     "events": [
+       {"kind": "satisfaction", "entry": 15, "date": "2019-01-01", "text": "SATISFACTION (earlier)"},
+       {"kind": "judgment", "entry": 40, "date": "2020-03-01", "text": "JUDGMENT"},
+       {"kind": "satisfaction", "entry": 92, "date": "2021-06-15", "text": "SATISFACTION (this judgment)"}]},
+   "expect_paid_entries": [92], "expect_unpaid_entries": [15],
+   "source_note": "the satisfaction after the judgment shows it paid; the earlier one is unpaid-side noise"},
+
+  {"id": "dk-execution-only-open", "modeled_on": "judgment with a writ of execution, nothing satisfied", "cause_bucket": "open",
+   "facts": {"status": "found", "docket_number": "TEST-0013",
+     "events": [
+       {"kind": "judgment", "entry": 40, "date": "2021-03-01", "text": "JUDGMENT"},
+       {"kind": "execution", "entry": 58, "date": "2022-02-05", "text": "WRIT OF EXECUTION"},
+       {"kind": "execution", "entry": 59, "date": "2023-02-05", "text": "ALIAS WRIT OF EXECUTION"}]},
+   "expect_paid_entries": [], "expect_unpaid_entries": [],
+   "source_note": "executions are collection steps, not satisfactions: judgment still open"},
+
+  {"id": "dk-motion-then-satisfaction", "modeled_on": "a motion for satisfaction followed by an actual satisfaction", "cause_bucket": "paid-or-vacated",
+   "facts": {"status": "found", "docket_number": "TEST-0014",
+     "events": [
+       {"kind": "judgment", "entry": 40, "date": "2020-03-01", "text": "JUDGMENT"},
+       {"kind": "satisfaction_motion", "entry": 95, "date": "2021-09-09", "text": "MOTION FOR SATISFACTION"},
+       {"kind": "satisfaction", "entry": 98, "date": "2022-01-10", "text": "SATISFACTION"}]},
+   "expect_paid_entries": [98], "expect_unpaid_entries": [95],
+   "source_note": "the granted satisfaction shows it paid; the earlier motion stays unpaid-side noise"}
+ ]
+}

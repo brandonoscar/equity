@@ -71,6 +71,8 @@ fetched bytes and returns one dict of text fields per sale, with dates as ISO te
   in_tax_sale     an Indiana county's 'Notice of Real Property Tax Sale' (PDF or web page): one
                   form for every county, 'SALE_NO PARCEL $AMOUNT OWNER PROPERTY' run on in
                   columns (see the function).
+  ca_default_docx a California county's published 'Property Tax Default (Delinquent) List' as a
+                  Word file (Colusa): 'NO DEFAULT_NO APN ASSESSEE AMOUNT' lines set by tabs.
   ks_tax_notice   a Kansas county's delinquent real estate publication on its web page, run on
                   as 'OWNER PARCEL_NO(S) LEGAL AMOUNT' (Woodson; see the function).
   gulf_surplus    the Gulf County, FL Clerk's tax deed page: each case is a <div class="shadow
@@ -106,6 +108,7 @@ from datetime import UTC, date, datetime
 from decimal import Decimal
 from html.parser import HTMLParser
 from typing import Any
+from xml.etree import ElementTree
 
 from python_calamine import CalamineWorkbook
 
@@ -1852,6 +1855,30 @@ def rightful_owner(content: bytes) -> list[dict[str, Any]]:
     return out
 
 
+WORD = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+CA_DEFAULT = re.compile(r"(\d+) (DEF\d+) (\d{3}-\d{3}-\d{3}-\d{3}) (\S.*?) \$? ?([\d,]+\.\d{2})")
+
+
+def ca_default_docx(content: bytes) -> list[dict[str, Any]]:
+    """One dict per parcel of a California 'Property Tax Default (Delinquent) List' in Word:
+    item, default_number, apn, assessee, amount. A numbered line that does not read whole stops
+    the load: it would be a parcel left out."""
+    with zipfile.ZipFile(io.BytesIO(content)) as z:
+        root = ElementTree.fromstring(z.read("word/document.xml"))  # noqa: S314
+    out: list[dict[str, Any]] = []
+    for par in root.iter(f"{WORD}p"):
+        text = _clean("".join(
+            " " if el.tag == f"{WORD}tab" else el.text or ""
+            for el in par.iter() if el.tag in (f"{WORD}t", f"{WORD}tab")
+        ))  # fmt: skip
+        if m := CA_DEFAULT.fullmatch(text):
+            keys = ("item", "default_number", "apn", "assessee", "amount")
+            out.append(dict(zip(keys, m.groups(), strict=True)))
+        elif re.search(r"\bDEF\d{6}", text):
+            raise ValueError(f"unread line of the default list after item {len(out)}")
+    return out
+
+
 _NOT_NAMED = re.compile(
     r"(?i)^(?:(?:the )?unknown (?:spouse|heirs|tenant|part)|(?:et|at)\.? ?al"
     r"|[a-z]+ (?:spouse of|tenants?)\b)"  # 'UNKOWN TENANT #1'
@@ -2233,6 +2260,7 @@ PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
     "volusia_surplus": volusia_surplus,
     "countysuite_sales": countysuite_sales,
     "in_tax_sale": in_tax_sale,
+    "ca_default_docx": ca_default_docx,
     "ks_tax_notice": ks_tax_notice,
     "ks_tax_petition": ks_tax_petition,
     "ky_dtax": ky_dtax,
