@@ -692,6 +692,19 @@ def test_which_rules_test_a_rule(tmp_path: Path) -> None:
     assert "lot" in [name for name, _ in s.checks(below)]  # it stands below the lot rule
 
 
+def test_two_rules_on_one_printed_lot_do_not_test_each_other(tmp_path: Path) -> None:
+    """Both read the lot the clerk prints, so a lot read wrong would look right twice."""
+    _roll(tmp_path, [_parcel("OAK7")])
+    _part(tmp_path, REC, "instrument", [_doc("a", "Oak lot 7")])
+    by_number = {"id": "by_number", "kind": "number", "reads_lot": True,
+                 "document": {"pattern": r"(?P<plat>[A-Z]+) LOT (?P<lot>\d+)",
+                              "key": "{plat}{lot}"},
+                 "roll": {"fields": {"n": {"from": "parid_raw"}}}}  # fmt: skip
+    by_text = {**by_number, "id": "by_text", "roll": {"fields": {"n": {"from": "legal_desc_raw"}}}}
+    s = _score(tmp_path, _guide([by_number, by_text, {**STREET, "id": "street"}]))
+    assert [name for name, _ in s.checks(s.guide.ties[1])] == ["owner", "deed", "street"]
+
+
 def test_a_learned_rule_teaches_no_other(tmp_path: Path) -> None:
     """`a` prints the number and teaches lot 5; `b` takes the parcel from it. A second learned
     rule may learn from `a`, never from `b`, or `a` would be confirmed by its own lesson."""
@@ -995,6 +1008,53 @@ def test_a_number_built_from_a_printed_lot_waits_for_the_owner(
         _write_guide(config, [rule], measured={"ties": ties})
         cg.run(lake, [REC], log=lambda _: None)
         assert len(list((lake / REC / "instrument_parcel").glob(cg.FILE))) == n
+
+
+def test_a_lot_the_list_prints_in_its_legal_text(
+    tmp_path: Path, config: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The clerk and the owner list print the same plat, block and lot. The tie reads a lot, so it
+    waits for the owner. A parcel stored with two different texts ties nothing."""
+    lake = tmp_path / "lake"
+    _roll(lake, [_parcel("1"), _parcel("2"), _parcel("3"), _parcel("4")])
+    texts = {"1": "OAK PARK BLK 2 L 14", "2": "OAK PARK BLK 3 L 14", "3": "OAK PARK L 14",
+             "4": None}  # fmt: skip
+    _part(lake, ROLL, "parcel", [
+        {"parcel_uid": f"99001-{n}", "parid_raw": n, "situs_address_id": None,
+         "legal_desc_raw": text, "superseded_at": None} for n, text in texts.items()])  # fmt: skip
+    _part(lake, ROLL, "parcel", [
+        {"parcel_uid": "99001-5", "parid_raw": "5", "situs_address_id": None,
+         "legal_desc_raw": f"ELM L {n}", "superseded_at": None} for n in (1, 2)], 2)  # fmt: skip
+    _part(lake, REC, "instrument", [
+        _doc("block", "Subdivision: OAK PARK Lot: 14 Block: 3"),
+        _doc("no_block", "Subdivision: OAK PARK Lot: 14"),
+        _doc("other_lot", "Subdivision: OAK PARK Lot: 15 Block: 3"),
+        _doc("two_texts", "Subdivision: ELM Lot: 1"),
+        _doc("no_land", "SEE INSTRUMENT")])  # fmt: skip
+    legal = {"from": "legal_desc_raw"}
+    rule = {"id": "lot", "kind": "number", "reads_lot": True,
+            "document": {"pattern": r"SUBDIVISION: (?P<plat>.+?) LOT: (?P<lot>\d+)"
+                                    r"(?: BLOCK: (?P<block>\d+))?$",
+                         "key": "{plat}|{block?}|{lot}"},
+            "roll": {"fields": {
+                         "plat": legal | {"pattern": r"^(.+?)(?: BLK \d+)? L \d+$"},
+                         "block": legal | {"pattern": r" BLK (\d+) L"},
+                         "lot": legal | {"pattern": r" L (\d+)$"}},
+                     "key": "{plat}|{block?}|{lot}"}}  # fmt: skip
+    with pytest.raises(cg.GuideError, match="say reads_lot: true"):
+        _guide([{k: v for k, v in rule.items() if k != "reads_lot"}])
+    _write_guide(config, [rule], measured={"ties": {"lot": {"DEED": PASSED}}})
+    assert _tied(lake, cg.load(REC)) == {"block": ("2",), "no_block": ("3",)}
+    assert cg.load(REC).ties[0].facts == {"lot"}
+    _run(lake)
+    assert _links(lake) == []
+    monkeypatch.setattr(cg, "lots_approved", lambda: True)
+    _run(lake)
+    assert _links(lake) == [("block", "99001-2", cg.LOT_METHOD),
+                            ("no_block", "99001-3", cg.LOT_METHOD)]  # fmt: skip
+    path = lake / REC / "instrument_parcel" / cg.FILE
+    said = duckdb.connect().execute(f"SELECT evidence FROM '{path.as_posix()}'").fetchall()
+    assert all(json.loads(e[0])["label"] == cg.LABEL for e in said)
 
 
 def test_lots_are_written_once_the_owner_has_approved_them(tmp_path: Path, config: Path) -> None:

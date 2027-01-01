@@ -8,7 +8,7 @@ from typing import Any
 import pytest
 
 from equity.schema.clock import fixed_clock
-from equity.schema.load import LoadError, LoadStats, canonical, load_rows
+from equity.schema.load import LoadError, LoadStats, canonical, load_rows, prepare_fact
 
 T1 = fixed_clock(datetime(2026, 2, 1, tzinfo=UTC))
 T2 = fixed_clock(datetime(2026, 3, 1, tzinfo=UTC))
@@ -35,6 +35,20 @@ def _assessment(total: str, retrieved: str = "2026-01-10T00:00:00+00:00") -> dic
         "valid_from": "2025-07-01",
         **_prov(retrieved=retrieved),
     }
+
+
+def test_a_parcel_without_legal_text_keeps_the_hash_it_had_before_the_column() -> None:
+    """Every stored parcel was hashed before V0067. Were the empty new column hashed too, the next
+    poll of each county roll would store all its parcels a second time."""
+    before = {"parcel_uid": "VARCHAR", "parid_raw": "VARCHAR", "zoning": "VARCHAR"}
+    now = before | {"legal_desc_raw": "VARCHAR"}
+    row = {"parcel_uid": "99001-1", "parid_raw": "1", **_prov()}
+    was = prepare_fact("parcel", row, before).fact_hash
+    assert prepare_fact("parcel", row, now).fact_hash == was
+    assert prepare_fact("parcel", row | {"legal_desc_raw": None}, now).fact_hash == was
+    texts = [prepare_fact("parcel", row | {"legal_desc_raw": t}, now).fact_hash
+             for t in ("OAK PARK L 1", "OAK PARK L 2")]  # fmt: skip
+    assert len({was, *texts}) == 3  # text that appears or changes is a new version
 
 
 def test_reload_identical_content_is_noop(empty_db) -> None:  # type: ignore[no-untyped-def]

@@ -188,6 +188,8 @@ def test_fixture_normalizes() -> None:
     assert t["parcel"] > 0 and t["owner_snapshot"] > 0 and t["parcel_assessment"] > 0
     uids = {r.row["parcel_uid"] for r in rows if r.table == "parcel"}
     assert all(u.startswith("48261-") for u in uids)
+    legal = [r.row["legal_desc_raw"] for r in rows if r.table == "parcel"]
+    assert "ABS 0001 J J BALLI, PT TR 4, ACRES 622.5" in legal  # the land as the roll prints it
     src = by_source_id("tx.statewide.parcels")().source_row()  # type: ignore[abstract]
     assert src["access_method"] == "bulk" and src["jurisdiction"] == "48"
     assert TexasStratMapParcels.attributes(f) and TexasStratMapParcels().layer_of(f) == 0

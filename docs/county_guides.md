@@ -154,7 +154,8 @@ that reads the document's own book and page needs the only document of its kind 
 by the day the owner list was read. Every rule can
 carry `doc_types: [DEED]` or `raw: [CODE]`, a `why`, and `fact: word` when it reads something else
 than it seems to (rules on the same fact do not check each other). A `number` rule whose key holds a
-lot or block read out of the legal text must say `reads_lot: true`: it is measured, and written only
+lot or block read out of the legal text must say `reads_lot: true`, and a rule that reads the owner list's own legal text (`legal_desc_raw`) is
+refused without it: it is measured, and written only
 once the owner has approved that (`config/lot_rule.yaml`).
 
 ### Reading text (`document`, `roll`)
@@ -172,7 +173,7 @@ document:
 roll:
   fields:
     n: {from: parid_raw, pattern: '^(\d{9})000$', steps: [keep_alnum]}
-    # from: parid_raw, parcel_tail (parcel_uid without the county), situs_line1, situs_city, situs_zip5, deed
+    # from: parid_raw, parcel_tail (parcel_uid without the county), legal_desc_raw (the land as the list describes it), situs_line1, situs_city, situs_zip5, deed
   key: '{n}'
 ```
 

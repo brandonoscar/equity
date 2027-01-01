@@ -114,9 +114,10 @@ YEAR = 366  # days between our date of a paper and the second source's
 KINDS = ("number", "stored", "list_deed", "same_paper", "same_lot", "lot_in_number", "cited")
 LEARNED = ("same_lot", "lot_in_number")
 DOC_FROM = ("legal_desc_raw", "stored_parcel", "instrument_number", "book_page")
-ROLL_FROM = ("parid_raw", "parcel_tail", "situs_line1", "situs_city", "situs_zip5", "deed")
+ROLL_FROM = ("parid_raw", "parcel_tail", "legal_desc_raw", "situs_line1", "situs_city",
+             "situs_zip5", "deed")  # fmt: skip
 STREETS = frozenset({"situs_line1", "situs_city", "situs_zip5"})
-_FACT = {"parid_raw": "number", "parcel_tail": "number", "deed": "deed",
+_FACT = {"parid_raw": "number", "parcel_tail": "number", "deed": "deed", "legal_desc_raw": "lot",
          "situs_line1": "street", "situs_city": "street", "situs_zip5": "street"}  # fmt: skip
 REF_TYPES = ("releases", "partial_release", "assigns", "modifies", "extends", "subordinates",
              "substitutes_trustee")  # fmt: skip
@@ -576,6 +577,9 @@ def _rule(where: str, d: Any, tables: Mapping[str, Mapping[str, str]], check: bo
     roll = None
     if kind in ("number", "lot_in_number") or d.get("roll"):
         roll = _roll_reader(f"{where}.roll", d.get("roll"), tables)
+    legal = roll is not None and any(f.source == "legal_desc_raw" for f in roll.fields)
+    if legal and kind != "lot_in_number" and d.get("reads_lot") is not True:
+        raise GuideError(f"{where}: the list's legal text holds a lot, so say reads_lot: true")
     if (kind == "same_paper") != ("paper" in d):
         raise GuideError(f"{where}: paper goes with the kind same_paper")
     paper = _paper(f"{where}.paper", d.get("paper"))
@@ -815,11 +819,13 @@ def roll_of(con: duckdb.DuckDBPyConnection, lake: Path, guide: Guide) -> Roll:
     used = {f.source for r in (*guide.ties, *guide.checks) if r.roll for f in r.roll.fields}
     rows: dict[str, dict[str, str | None]] = {}
     want = "left(parcel_uid, 5) = ?"
-    listed = current(con, parcels, ("parid_raw", "situs_address_id"))
-    for uid, parid, address in con.execute(f"""SELECT parcel_uid, any_value(parid_raw),
-            any_value(situs_address_id) FROM {listed} WHERE {want}
-            GROUP BY 1 ORDER BY 1""", [guide.county]).fetchall():  # noqa: S608  # fmt: skip
-        rows[uid] = {"parid_raw": parid, "parcel_tail": uid.split("-", 1)[-1], "address": address}
+    listed = current(con, parcels, ("parid_raw", "situs_address_id", "legal_desc_raw"))
+    for uid, parid, address, legal in con.execute(f"""SELECT parcel_uid, any_value(parid_raw),
+            any_value(situs_address_id),
+            CASE WHEN min(legal_desc_raw) = max(legal_desc_raw) THEN min(legal_desc_raw) END
+            FROM {listed} WHERE {want} GROUP BY 1 ORDER BY 1""", [guide.county]).fetchall():  # noqa: S608  # fmt: skip
+        rows[uid] = {"parid_raw": parid, "parcel_tail": uid.split("-", 1)[-1],
+                     "address": address, "legal_desc_raw": legal}  # fmt: skip
     if not rows:
         raise RuntimeError(f"{guide.roll}: no parcel of county {guide.county} in {lake}")
     if used & STREETS:
@@ -1301,7 +1307,8 @@ def parcel_rows(ties: Ties, lots: bool) -> Iterator[Row]:
                 evidence: dict[str, Any] = {
                     "rule": f"county_guide.{rule.id}@{guide.version}", "key": key,
                     "parcel_source_id": source, "part_of_parcel": parcel in got.parts}  # fmt: skip
-                if "number" not in rule.facts:  # a street, a deed's page, a lot: worked out
+                # a street, a deed's page, a lot: worked out
+                if "number" not in rule.facts or "lot" in rule.facts:
                     evidence["label"] = LABEL
                 yield {"instrument_uid": doc.uid, "parcel_uid": parcel,
                        "method": rule.method(lots), "evidence": evidence}  # fmt: skip
