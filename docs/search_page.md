@@ -17,7 +17,7 @@ cannot read it through the browser. What was asked is not logged, and pages are 
 ## The search file
 
 It reads any search file. One file holds one state, or several (`--states AR LA AL`), made on this
-machine from the stored source files, so no one needs the 34 GB index. Thirty-five places are
+machine from the stored source files, so no one needs the 34 GB index. Thirty-seven places are
 built and checked; see below:
 
 ```bash
@@ -242,6 +242,21 @@ or housing decisions (FCRA).
   stand in for deeds.
 - 1,320 listed papers have neither a name nor a parcel number.
 
+**Tennessee and Georgia**, one file (3.7 GB, 1 January 2027)
+
+| | Counties with property | Properties | With a street address | Counties with recorded papers |
+|---|---|---|---|---|
+| Tennessee | 91 of 95 | 2,869,688 | 2,863,185 | 1 (Shelby) |
+| Georgia | 69 of 159 | 3,346,495 | 2,344,329 | 3 (Dougherty, Muscogee, Newton) |
+
+- 2,040,873 recorded papers, December 2016 to December 2026. None prints a parcel number the page can
+  use, so they are found by name only.
+- Court judgments are held for Davidson County in Tennessee (1,969) and 32 Georgia counties (21,799
+  in all). Clayton 6,237, Richmond 3,947, Dougherty 3,346 and Columbia 2,739 are most of them; eleven
+  of the 32 start in September 2026.
+- Where a state's roll and a county's print different values for one year, as in Sevier County, the
+  page shows both.
+
 ## Addresses the stored rolls lack
 
 Some rolls were stored before their configs named the address field, as West Virginia's was. On
@@ -281,14 +296,14 @@ which is the owner's decision. Until then those properties are found by owner or
 | Property page | 0.2 s, 0.8 s | 0.3 s, 0.7 s | 1.1 s, 2.3 s | 0.4 s, 0.6 s | 0.5 s, 1.0 s | 0.5 s, 1.2 s | 0.3 s, 0.5 s | 0.2 s, 0.6 s | 0.2 s, 0.3 s |
 | Name page | 0.5 s, 1.3 s | 0.6 s, 1.4 s | 0.5 s, 1.5 s | 0.5 s, 1.0 s | 0.6 s, 1.3 s | 0.7 s, 1.7 s | 0.3 s, 0.4 s | 0.2 s, 0.7 s | 0.2 s, 0.3 s |
 
-| Question | AZ CT | Minnesota | MD MA | Illinois |
-|---|---|---|---|---|
-| Properties | 4,768,276 | 3,036,501 | 6,294,383 | 4,953,772 |
-| Name | 1.8 s, 3.0 s | 0.9 s, 1.6 s | 1.3 s, 2.5 s | 1.7 s, 3.3 s |
-| Address | 1.5 s, 2.5 s | 0.6 s, 0.9 s | 1.5 s, 2.5 s | 1.2 s, 3.6 s |
-| Parcel number | 1.1 s, 1.4 s | 0.7 s, 0.7 s | 1.6 s, 1.9 s | 1.5 s, 2.2 s |
-| Property page | 0.7 s, 1.2 s | 0.3 s, 0.6 s | 1.1 s, 1.5 s | 1.5 s, 3.0 s |
-| Name page | 0.4 s, 0.9 s | 0.3 s, 0.6 s | 0.7 s, 1.4 s | 0.6 s, 1.7 s |
+| Question | AZ CT | Minnesota | MD MA | Illinois | TN GA |
+|---|---|---|---|---|---|
+| Properties | 4,768,276 | 3,036,501 | 6,294,383 | 4,953,772 | 6,216,183 |
+| Name | 1.8 s, 3.0 s | 0.9 s, 1.6 s | 1.3 s, 2.5 s | 1.7 s, 3.3 s | 1.6 s, 2.6 s |
+| Address | 1.5 s, 2.5 s | 0.6 s, 0.9 s | 1.5 s, 2.5 s | 1.2 s, 3.6 s | 2.0 s, 3.3 s |
+| Parcel number | 1.1 s, 1.4 s | 0.7 s, 0.7 s | 1.6 s, 1.9 s | 1.5 s, 2.2 s | 1.3 s, 1.8 s |
+| Property page | 0.7 s, 1.2 s | 0.3 s, 0.6 s | 1.1 s, 1.5 s | 1.5 s, 3.0 s | 0.5 s, 1.1 s |
+| Name page | 0.4 s, 0.9 s | 0.3 s, 0.6 s | 0.7 s, 1.4 s | 0.6 s, 1.7 s | 0.5 s, 1.1 s |
 
 Most of a name search is the index's own name scoring (`equity.search.rank`). Slower than that: a
 post office box in wide use (2 seconds in West Virginia, up to 10 in the larger files), the page of
@@ -314,9 +329,10 @@ minute.
 | Minnesota | 200 | 200 | none held |
 | MD MA | 200 | 200 | none held |
 | Illinois | 200 | 200 | none held |
+| TN GA | 200 | 200 | 225 |
 
-- **Values alone**: 3,000 more properties in each of the last eleven files, all the source's own.
-- **Nothing left out**: in the last eight files the page's own totals are every property, paper, sale
+- **Values alone**: 3,000 more properties in each of the last twelve files, all the source's own.
+- **Nothing left out**: in the last nine files the page's own totals are every property, paper, sale
   and judgment in storage, but for 10,536 redemptions on Linn County, Iowa's tax-sale list, which
   are on their property's page and not in the totals.
 - **Against West Virginia's own roll, live**: 150 properties. Owner, value and year the same on all.
