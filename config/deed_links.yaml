@@ -12,6 +12,8 @@
 #              the recorder's whole book, one group: the roll's book
 #   sales      (optional) a sales source that prints book and page and the parcel sold for each
 #              sale (fl.dor.sdf). Rule deed_link.sale_book_page.
+#   named      (optional) true: an owner on the list must share a word with a party of the deed.
+#              For a list that prints wrong numbers.
 # A link needs: the same county, the same book and the same page (leading zeros ignored), the
 # only document of the recorder source at that book and page, and a recording date on or before
 # the day the parcel roll was read.
@@ -41,6 +43,17 @@
 # West Virginia: buyer or seller agrees on 94.7% or more in each county. Not listed: Marion
 # 54049 (83 pairs, no name agrees) and Marshall 54051 (no pair): their assessors number the deed
 # books differently from the county clerk.
+# Westchester NY 36119 (120 of 2,460 days, 2016-12-12 .. 2026-10-29; read 2026-12-29): 4,580 of
+# 7,514 deeds have a parcel; the same person (not just a shared word) is buyer and owner on 88.4%,
+# buyer or seller and owner on 92.1%, 0.0% at random. For 2025 deeds 68.7% and 92.1%.
+# Three more, read 2026-12-29 from 120 files spread over each index (and Sussex's files of the half
+# year before its list), counted as for Westchester:
+#   county (recorded dates sampled)        deeds, with a parcel  buyer = owner  buyer or seller  random
+#   Beaver PA 42007 (2016-12 .. 2019-11)     2,423,  1,395 58%   99.0% of  1,274    99.0%          0.1%
+#   Sussex DE 10005 (2016-12 .. 2026-10)     8,035,  4,284 53%   96.4% of 10,446    97.5%          0.0%
+#   Yancey NC 37199 (2016-12 .. 2026-11)       542,    188 35%   81.4% of    188    93.6%          1.1%
+# Yancey's list still names the seller on most deeds of 2026. Beaver's instrument number is the
+# book and the page: 1234567 is book 1234, page 567.
 # Dutchess: 97% to 99% agree for deeds of 2016 to 2024. For 2025 deeds 49% do, because the roll
 # prints the owner of spring 2025 beside a later deed: buyer or seller agrees on 97.7% of them.
 # Read 2026-12-27 (complete sources, or evenly spread recorded days where marked *):
@@ -63,19 +76,21 @@
 # parcel: 97.1%, 94.5%, 96.5%, 98.0%, 92.9%, 93.8%, 95.4%, 94.3%, 90.2%; at random 4% to 12%.
 # 99.0% of Duval's deeds at a sale's book and page were recorded in the sale month or the three
 # after it; 2 of 56,477 came before it.
-# Not listed, no match possible yet: Westchester NY, Orleans NY and Rio Arriba NM (the clerk's
-# number is not on the roll); Orange and Johnston NC, Madison, Lowndes, Marion and Copiah MS (the
+# Not listed, no match possible yet: Orleans NY and Rio Arriba NM (the clerk's number is not on
+# the roll); Orange and Johnston NC, Madison, Lowndes, Marion and Copiah MS (the
 # state's roll prints no deed there).
 # No two documents loaded for the North Carolina counties share a book and page. DeSoto numbers
 # each book type on its own, so 6,151 of its documents do (a deed book against another book);
 # those are not linked. Its roll is the state's August 2024 release: a parcel sold since then
 # links to the deed the roll cites, not to its latest one.
 # Avery's count leaves out 10 pairs whose grantee was not loaded yet.
-# Not listed: Yancey 37199 (5 pairs from 329 deeds), until enough of its deeds match to test;
-# Robeson 37155, whose roll prints the parcel id, not the deed.
+# Not listed: Robeson 37155, whose roll prints the parcel id, not the deed.
 recorders:
   al.dekalb.recorder_index:
     parcels: al.dekalb.parcels
+    doc_types: [DEED]
+  de.sussex.recorder_index:
+    parcels: de.sussex.parcels
     doc_types: [DEED]
   fl.brevard.recorder_index:
     parcels: fl.statewide.parcels
@@ -141,6 +156,9 @@ recorders:
   nc.transylvania.recorder_index:
     parcels: nc.statewide.parcels
     doc_types: [DEED]
+  nc.yancey.recorder_index:
+    parcels: nc.statewide.parcels
+    doc_types: [DEED]
   ne.cass.recorder_index:
     parcels: ne.cass.parcels
     doc_types: [DEED]
@@ -154,9 +172,20 @@ recorders:
   ny.erie.clerk_index:
     parcels: ny.local_rolls.parcels
     doc_types: [DEED]
+  ny.westchester.clerk_index:
+    parcels: ny.statewide.parcels
+    doc_types: [DEED]
+    number: '([0-9]{5})([0-9]{4})'    # the clerk's control number '999990123'
+    roll_book: '([0-9]{5})'           # the state roll's book '99999', page '0123'
+    named: true
   oh.meigs.recorder_index:
     parcels: oh.meigs.parcels
     doc_types: [DEED]
+  pa.beaver.recorder_index:
+    parcels: pa.beaver.parcels
+    doc_types: [DEED]
+    number: '([0-9]{4})([0-9]{3})'    # deed 1234567
+    roll_book: '([0-9]{4})'           # the roll's book 1234, page 567
   pa.chester.recorder_index:
     parcels: pa.chester.parcels
     doc_types: [DEED]

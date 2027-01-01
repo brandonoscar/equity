@@ -213,7 +213,7 @@ codes:
   "PART RELEASE NOTICE INTEREST": {name: "PART RELEASE NOTICE INTEREST", doc_type: OTHER, grantors: other, grantees: other}
   "PART RELEASE OF JUDGMENT LIEN": {name: "PART RELEASE OF JUDGMENT LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "PART RELEASE OF MORTGAGE": {name: "PART RELEASE OF MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
-  "PARTIAL DEED OF RECON": {name: "PARTIAL DEED OF RECON", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL DEED OF RECON": {name: "PARTIAL DEED OF RECON", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "PARTIAL REASSIGN OF LEASES & R": {name: "PARTIAL REASSIGN OF LEASES & R", doc_type: OTHER, grantors: other, grantees: other}
   "PARTIAL RELEASE OF LIEN": {name: "PARTIAL RELEASE OF LIEN", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "PARTIAL RELEASE": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
@@ -240,7 +240,7 @@ codes:
   "REC DEEDS CABINET (BK 4A - 297 AND BK 3C - 3Z)": {name: "REC DEEDS CABINET (BK 4A - 297 AND BK 3C - 3Z)", doc_type: OTHER, grantors: other, grantees: other}
   "REC PLAT CABNIET": {name: "REC PLAT CABNIET", doc_type: OTHER, grantors: other, grantees: other}
   "RECISSION OF RECON": {name: "RECISSION OF RECON", doc_type: OTHER, grantors: other, grantees: other}
-  "RECONVEYANCE": {name: "RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "RECONVEYANCE": {name: "RECONVEYANCE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RECORDER COPIES": {name: "RECORDER COPIES", doc_type: OTHER, grantors: other, grantees: other}
   "REFORMATION OF TRUST DEED": {name: "REFORMATION OF TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE ATTORNEYS LIEN": {name: "RELEASE ATTORNEYS LIEN", doc_type: OTHER, grantors: other, grantees: other}
@@ -287,9 +287,9 @@ codes:
   "STATEMENT OF SOLE SUPPLY": {name: "STATEMENT OF SOLE SUPPLY", doc_type: OTHER, grantors: other, grantees: other}
   "STIPULATION": {name: "STIPULATION", doc_type: OTHER, grantors: other, grantees: other}
   "SUB AGRMT & CAN NOT DEFAULT": {name: "SUB AGRMT & CAN NOT DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
-  "SUB OF TRUST/RECON": {name: "SUB OF TRUST/RECON", doc_type: OTHER, grantors: other, grantees: other}
+  "SUB OF TRUST/RECON": {name: "SUB OF TRUST/RECON", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "SUB OF TRUSTEE & ASSIGN": {name: "SUB OF TRUSTEE & ASSIGN", doc_type: OTHER, grantors: other, grantees: other}
-  "SUB OF TRUSTEE & PARTIAL RECON": {name: "SUB OF TRUSTEE & PARTIAL RECON", doc_type: OTHER, grantors: other, grantees: other}
+  "SUB OF TRUSTEE & PARTIAL RECON": {name: "SUB OF TRUSTEE & PARTIAL RECON", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "SUBDIVISION PLAT": {name: "SUBDIVISION PLAT", doc_type: OTHER, grantors: other, grantees: other}
   "SUBORDINATION AGREEMENT": {name: "SUBORDINATION AGREEMENT", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
   "SUBSTITUTION OF LIABILITY": {name: "SUBSTITUTION OF LIABILITY", doc_type: OTHER, grantors: other, grantees: other}

@@ -60,12 +60,20 @@ class Machine:
             assert set(cmd[cmd.index("--lake") + 2 :]) == {p.name for p in self.lake.iterdir()}
             self.steps.append("pack")
             return 1 if self.fail == "pack" else 0
+        elif "equity.matching.crossstate" in cmd:
+            self.steps.append(f"lookup {cmd[cmd.index('--run') - 1]}")
+            return 1 if self.fail == "lookup" and "pull" in cmd else 0
+        elif cmd[-1] == f"derived/{match_lanes.FOLDER}":
+            self.steps.append("store lookup")
         elif "push-dir" in cmd:
             self.pushed.append(cmd[-1])
             self.steps.append("upload")
         elif "equity.matching.decisions" in cmd:
             self.steps.append(" ".join(cmd[cmd.index("join") :]))
             return 1 if self.fail == "join" else 0
+        elif "equity.matching.run_gate" in cmd:
+            self.steps.append("accept" if "--accept" in cmd else "check")
+            return match_lanes.HELD if self.fail == "gate" and "--accept" not in cmd else 0
         else:
             state = cmd[cmd.index("--state") + 1]
             if state == self.fail:
@@ -100,13 +108,40 @@ def test_decisions_are_joined_before_the_match_and_before_the_upload(tmp_path: P
     m = Machine(tmp_path / "lake", tmp_path / "derived")
     assert match_lanes.run(["AK"], m.lake, m.derived, m) == {}
     join = f"join --run ak --derived {m.derived}"
-    assert m.steps == ["pack", join, "match", join, "upload"]
+    assert m.steps == ["pack", "lookup pull", join, "match", "lookup build",
+                       "store lookup", join, "check", "upload"]  # fmt: skip
+
+
+def test_a_held_run_is_not_uploaded_unless_a_person_accepts_it(tmp_path: Path) -> None:
+    m = Machine(tmp_path / "lake", tmp_path / "derived", fail="gate")
+    failed = match_lanes.run(["AK", "UT"], m.lake, m.derived, m, accept=["UT"])
+    assert list(failed) == ["AK"]
+    assert "held, not uploaded" in failed["AK"]
+    assert m.pushed == ["derived/ut"]
+
+
+def test_accept_takes_one_list_of_runs_being_run(monkeypatch: pytest.MonkeyPatch) -> None:
+    ran: list[tuple[list[str], list[str]]] = []
+    monkeypatch.setattr(
+        match_lanes, "run", lambda states, accept=(): ran.append((list(states), list(accept))) or {}
+    )
+    assert match_lanes.main(["run", "AK", "UT", "--accept", "AK, UT"]) == 0
+    assert ran == [(["AK", "UT"], ["AK", "UT"])]
+    with pytest.raises(SystemExit):  # a run not in this lane: a typo, not a pass
+        match_lanes.main(["run", "AK", "--accept", "UT"])
 
 
 def test_files_that_could_not_be_packed_stop_the_run(tmp_path: Path) -> None:
     m = Machine(tmp_path / "lake", tmp_path / "derived", fail="pack")
     failed = match_lanes.run(["AK"], m.lake, m.derived, m)
     assert failed == {"AK": "packing small files failed (exit 1)"}
+    assert (m.matched, m.pushed) == ([], [])
+
+
+def test_a_run_without_the_owner_lookup_stops(tmp_path: Path) -> None:
+    m = Machine(tmp_path / "lake", tmp_path / "derived", fail="lookup")
+    failed = match_lanes.run(["AK"], m.lake, m.derived, m)
+    assert failed == {"AK": "reading the owner lookup failed (exit 1)"}
     assert (m.matched, m.pushed) == ([], [])
 
 
@@ -140,3 +175,13 @@ def test_runs_the_machine_has_no_time_for_are_reported(tmp_path: Path) -> None:
 def test_a_command_over_its_time_is_stopped() -> None:
     assert match_lanes._step(["sleep", "5"], 0.1) == 124
     assert match_lanes._step(["true"], 5) == 0
+
+
+def test_the_command_prints_each_failed_run_and_exits_1(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(match_lanes, "run", lambda states, accept=(): {"AK": "held"})
+    assert match_lanes.main(["run", "AK", "UT"]) == 1
+    assert "::error::AK: held" in capsys.readouterr().out
+    monkeypatch.setattr(match_lanes, "run", lambda states, accept=(): {})
+    assert match_lanes.main(["run", "AK"]) == 0

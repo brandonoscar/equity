@@ -1,0 +1,186 @@
+# How Muskegon County, MI prints the parcel on a recorded document. Format: docs/county_guides.md.
+# Most deeds and mortgages print the town, the plat, the lot and block (or a piece of a section), then the parcel number:
+#   CITY OF MUSKEGON , <PLAT NAME>, MUSK Lot: 5 Block: 272 , Parcel: 24-205-272-0005-00
+# The owner list has the same number with 61- in front (the county). It holds the town (24), the plat (205), the block
+# (272), the lot (0005) and a split (00). Outside a plat it holds the town, the section and the quarter. The stored text
+# is the short line of the search list on most papers, cut off with "...", so the number is lost on some.
+# No parcel link was stored for this county before this guide.
+version: 1
+source_id: mi.muskegon.recorder_index
+roll:
+  source_id: mi.muskegon.parcels
+  county: "26121"
+tables:
+  # the town as the number writes it; counted on the even files, used by a check only, never by a tie
+  town: {
+    BLUE LAKE TOWNSHIP: "04", CASNOVIA TOWNSHIP: "13", CEDAR CREEK TOWNSHIP: "08", CITY OF MONTAGUE: "21",
+    CITY OF MUSKEGON: "24", CITY OF MUSKEGON HTS: "26", CITY OF NORTH MUSKEGON: "23", CITY OF NORTON SHORES: "27",
+    CITY OF ROOSEVELT PARK: "25", CITY OF WHITEHALL: "22", DALTON TOWNSHIP: "07", EGELSTON TOWNSHIP: "11",
+    FRUITLAND TOWNSHIP: "06", FRUITPORT TOWNSHIP: "15", HOLTON TOWNSHIP: "05", LAKETON TOWNSHIP: "09",
+    MONTAGUE TOWNSHIP: "02", MOORLAND TOWNSHIP: "12", MUSKEGON TOWNSHIP: "10", RAVENNA TOWNSHIP: "17",
+    SULLIVAN TOWNSHIP: "16", VILLAGE OF FRUITPORT: "41", VILLAGE OF RAVENNA: "43", WHITE RIVER TOWNSHIP: "01",
+    WHITEHALL TOWNSHIP: "03"}
+ties:
+  - id: printed_number
+    kind: number
+    why: the county's own parcel number, always in this form; the owner list puts 61- in front
+    document: {pattern: 'PARCEL: ?(?P<n>\d\d-\d{3}-\d{3}-\d{4}-\d\d)(?!\d)'}
+    roll: {fields: {n: {from: parid_raw, steps: [{drop_left: 3}]}}}
+  - id: plat_lot
+    kind: lot_in_number
+    owner_teaches: true
+    why: >-
+      for papers that print a plat and whole lots but no number, most of them assignments. A lot printed with "exc", "part of" or
+      a measure is left alone. It learns a plat's code from papers with a number, or from an owner's own lot on the list
+    document:
+      split: ' ?\| ?| , (?=PARCEL:)'
+      carry: {town: '^(CITY OF [A-Z ]+?|[A-Z ]+? TOWNSHIP|VILLAGE OF [A-Z ]+?)(?= ?,| ?$)'}
+      pattern: '(?:^|, )(?P<plat>(?!CITY OF |VILLAGE OF |[A-Z ]+TOWNSHIP )[^:A-Z]*[A-Z][^:]*?) (?:LOT|UNIT): (?P<lot>\d{1,4})(?: BLOCK: (?P<block>\d{1,3}))?(?= ,| ?$)'
+      steps:
+        plat: [{replace: {pattern: '\s*,\s*', with: ', '}}]
+        lot: [{pad_left: 4}]
+        block: [{pad_left: 3}]
+      key: '{plat}|{block?}|{lot}'
+    roll:
+      fields:
+        code: {from: parid_raw, pattern: '^61-(\d\d-\d{3})-'}
+        block: {from: parid_raw, pattern: '^61-\d\d-\d{3}-(\d{3})-', steps: [{replace: {pattern: '^000$', with: ''}}]}
+        lot: {from: parid_raw, pattern: '^61-\d\d-\d{3}-\d{3}-(\d{4})-'}
+citations: []
+checks:
+  - id: printed_town_lot
+    kind: number
+    why: >-
+      the town and the lot or unit, against the six digits of the number that hold them. A floor: a parcel of several lots has
+      the number of one of them, not always one that is printed
+    document:
+      split: ' ?\| ?'
+      carry: {town: '^(CITY OF [A-Z ]+?|[A-Z ]+? TOWNSHIP|VILLAGE OF [A-Z ]+?)(?= ?,| ?$)'}
+      pattern: '\b(?:LOT|UNIT): (?P<lot>\d{1,4})\b'
+      steps: {town: [{table: town}], lot: [{pad_left: 4}]}
+      key: '{town}|{lot}'
+    roll:
+      fields:
+        town: {from: parid_raw, pattern: '^61-(\d\d)-'}
+        lot: {from: parid_raw, pattern: '^61-\d\d-\d{3}-\d{3}-(\d{4})-'}
+      key: '{town}|{lot}'
+  - id: printed_block
+    kind: number
+    why: the block, against the three digits that hold it (000 where the plat has no blocks)
+    document:
+      pattern: '\bBLOCK: (?P<block>\d{1,3})(?![0-9A-Z])'
+      steps: {block: [{pad_left: 3}]}
+    roll: {fields: {block: {from: parid_raw, pattern: '^61-\d\d-\d{3}-((?!000)\d{3})-'}}}
+# Counts below: the even files, 10 of the 20 days stored, 13 December 2016 to 12 January 2017.
+not_possible:
+  - what: a check of the printed number by the owner's name
+    why: >-
+      the index stored so far is one month, 12 December 2016 to 12 January 2017, and the owner list is of 23 December 2026, so no
+      document falls in the six months before the list
+  - what: the parcel of a loan's release, or the loan it pays off
+    why: >-
+      text on 43 of 486 releases. 11 releases (all files) name an earlier paper, none of them recorded inside the stored month
+  - what: the number of a paper whose stored line is cut off
+    why: cut on 139 of 356 deeds, 82 of 234 mortgages and 27 of 80 assignments; 34, 17 and 18 of these are left without a number
+  - what: tax liens and judgment liens
+    why: no text on 13 of 13 state tax liens, 4 of 4 federal tax liens and 5 of 5 judgment liens; they name the debtor only
+  - what: parcels split, joined or retired since the document
+    why: 32 of 718 printed numbers are not on the list
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 2937318641
+  half: held
+  files: 10
+  documents: 1301
+  first_day: 2016-12-12
+  last_day: 2017-01-11
+  files_checked: 10
+  owners_as_of: 2026-12-23
+  ties:
+    printed_number:
+      RELEASE:
+        documents: 325
+        printed: 27
+        one_parcel: 23
+        more_parcels: 3
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [MORTGAGE]
+      MORTGAGE:
+        documents: 288
+        printed: 251
+        one_parcel: 245
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          printed_town_lot: {right: 158, of: 159, unknown: 86, chance: 0.0021}
+          printed_block: {right: 53, of: 53, unknown: 192, chance: 0.0191}
+        verdict: links
+      DEED:
+        documents: 282
+        printed: 242
+        one_parcel: 234
+        more_parcels: 2
+        no_single_fit: 0
+        checks:
+          printed_town_lot: {right: 137, of: 139, unknown: 95, chance: 0.0024}
+          printed_block: {right: 54, of: 55, unknown: 179, chance: 0.0182}
+        verdict: links
+        tested_on: [MORTGAGE]
+      ASSIGNMENT:
+        documents: 94
+        printed: 60
+        one_parcel: 60
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_town_lot: {right: 39, of: 39, unknown: 21, chance: 0.0}
+          printed_block: {right: 7, of: 7, unknown: 53, chance: 0.0952}
+        verdict: links
+        tested_on: [MORTGAGE]
+    plat_lot:
+      MORTGAGE:
+        documents: 288
+        printed: 162
+        one_parcel: 101
+        more_parcels: 0
+        no_single_fit: 3
+        checks:
+          printed_town_lot: {right: 101, of: 101, chance: 0.0033}
+          printed_block: {right: 32, of: 32, unknown: 69, chance: 0.011}
+          printed_number: {right: 94, of: 94, unknown: 7, chance: 0.0}
+        verdict: possible
+      DEED:
+        documents: 282
+        printed: 139
+        one_parcel: 99
+        more_parcels: 1
+        no_single_fit: 2
+        checks:
+          printed_town_lot: {right: 99, of: 99, chance: 0.0068}
+          printed_block: {right: 38, of: 38, unknown: 61, chance: 0.0273}
+          printed_number: {right: 89, of: 89, unknown: 10, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 94
+        printed: 48
+        one_parcel: 26
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_town_lot: {right: 26, of: 26, chance: 0.0132}
+          printed_block: {right: 7, of: 7, unknown: 19, chance: 0.0952}
+          printed_number: {right: 21, of: 21, unknown: 5, chance: 0.0}
+        verdict: possible
+  alone: {}
+  several:
+    printed_number: {right: 0, of: 0, verdict: links}
+  first_rule:
+    RELEASE: {documents: 325, tied: 26, printed_number: 26}
+    MORTGAGE: {documents: 288, tied: 253, plat_lot: 7, printed_number: 246}
+    DEED: {documents: 282, tied: 246, plat_lot: 10, printed_number: 236}
+    ASSIGNMENT: {documents: 94, tied: 65, plat_lot: 5, printed_number: 60}
+  citations: {}

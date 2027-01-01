@@ -1,0 +1,298 @@
+version: 1
+source_id: pa.chester.recorder_index
+roll:
+  source_id: pa.chester.parcels
+  county: "42029"
+  owners_as_of: 2026-09-21
+  owners_as_of_how: >-
+    the last day the list has the buyer of the county's own deeds (--show list-day); its
+    last-deed column stops in the same days
+sides:
+  EASEMENT: [grantor]
+tables:
+  town: {
+    ATGLEN BOROUGH: "7", AVONDALE BOROUGH: "4", BIRMINGHAM: "65", CALN TOWNSHIP: "39",
+    CHARLESTOWN TOWNSHIP: "35", COATESVILLE CITY: "16", DOWNINGTOWN BOROUGH: "11",
+    EAST BRADFORD: "51", EAST BRANDYWINE TOWNSHIP: "30", EAST CALN TOWNSHIP: "40",
+    EAST COVENTRY TOWNSHIP: "18", EAST FALLOWFIELD TOWNSHIP: "47", EAST GOSHEN: "53",
+    EAST MARLBOROUGH: "61", EAST NANTMEAL TOWNSHIP: "24", EAST NOTTINGHAM TOWNSHIP: "69",
+    EAST PIKELAND TOWNSHIP: "26", EAST VINCENT TOWNSHIP: "21", EAST WHITELAND TOWNSHIP: "42",
+    EASTTOWN: "55", ELK TOWNSHIP: "70", ELVERSON: "13", FRANKLIN TOWNSHIP: "72",
+    HIGHLAND TOWNSHIP: "45", HONEYBROOK BOROUGH: "12", HONEYBROOK TOWNSHIP: "22",
+    KENNETT SQUARE BOROUGH: "3", KENNETT TOWNSHIP: "62", LONDON BRITAIN TOWNSHIP: "73",
+    LONDON GROVE TOWNSHIP: "59", LONDONDERRY TOWNSHIP: "46", LOWER OXFORD TOWNSHIP: "56",
+    MALVERN BOROUGH: "2", MODENA BOROUGH: "10", NEW GARDEN TOWNSHIP: "60",
+    NEW LONDON TOWNSHIP: "71", NEWLIN: "49", NORTH COVENTRY TOWNSHIP: "17", OXFORD BOROUGH: "6",
+    PARKESBURG BOROUGH: "8", PENN TOWNSHIP: "58", PENNSBURY: "64", PHOENIXVILLE BOROUGH: "15",
+    POCOPSON: "63", SADSBURY TOWNSHIP: "37", SCHUYLKILL TOWNSHIP: "27",
+    SOUTH COATESVILLE BOROUGH: "9", SOUTH COVENTRY TOWNSHIP: "20", SPRING CITY BOROUGH: "14",
+    THORNBURY: "66", TREDYFFRIN: "43", UPPER OXFORD TOWNSHIP: "57", UPPER UWCHLAN TOWNSHIP: "32",
+    UWCHLAN TOWNSHIP: "33", VALLEY TOWNSHIP: "38", WALLACE TOWNSHIP: "31", WARWICK TOWNSHIP: "19",
+    WEST BRADFORD TOWNSHIP: "50", WEST BRANDYWINE TOWNSHIP: "29", WEST CALN TOWNSHIP: "28",
+    WEST CHESTER: "1", WEST FALLOWFIELD TOWNSHIP: "44", WEST GOSHEN: "52",
+    WEST GROVE BOROUGH: "5", WEST MARLBOROUGH: "48", WEST NANTMEAL: "23",
+    WEST NOTTINGHAM TOWNSHIP: "68", WEST PIKELAND TOWNSHIP: "34", WEST SADSBURY TOWNSHIP: "36",
+    WEST VINCENT TOWNSHIP: "25", WEST WHITELAND: "41", WESTTOWN: "67", WILLISTOWN TOWNSHIP: "54"}
+ties:
+  - id: printed_number
+    kind: number
+    why: >-
+      the county's own parcel number, printed on the document; a number cut off by "..." and a
+      lot cut out of a larger parcel (P/O) are left alone
+    document:
+      pattern: '(?<![\dA-Z.\-])(?P<n>\d{1,2}-\d{1,2}[A-Z]?-\d+(?:\.\d+)?[A-Z]?)(?![\dA-Z.\-])(?! ?P/O)'
+  - id: easement_on_part
+    kind: number
+    why: an easement crosses part of the parcel, so P/O is the usual wording and the parcel is right
+    doc_types: [EASEMENT]
+    document:
+      pattern: '(?<![\dA-Z.\-])(?P<n>\d{1,2}-\d{1,2}[A-Z]?-\d+(?:\.\d+)?[A-Z]?)(?![\dA-Z.\-])(?P<po> ?P/O)'
+      part: 'P/O'
+      key: '{n}'
+    roll: {fields: {n: {from: parid_raw}}}
+  - id: list_deed
+    kind: list_deed
+    why: >-
+      the owner list prints the book and page of each parcel's last deed; reaches deeds whose
+      number is cut off
+    doc_types: [DEED]
+  - id: same_lot
+    kind: same_lot
+    why: >-
+      deeds print town, lot and plat name before the number; another deed of the same lot
+      gives the parcel
+    doc_types: [DEED]
+    document:
+      split: ', (?=[A-Z])'
+      pattern: '^(?P<lot>[A-Z][A-Z .]* LOT/UNIT \S+ .*?[A-Z]{3}.*?)(?:,? (?P<block>\d{1,2}-\d{1,2}[A-Z]?)-[\dA-Z.\-]*|,? \d{1,2}-[\dA-Z.\-]*)?(?: ?P/O)?,?$'
+      key: '{lot}|{block?}'
+  - id: cited_loan
+    kind: cited
+    why: >-
+      a satisfaction or assignment is on the parcel of the mortgage it names; Release of
+      Mortgage (MSA) can free one lot of several, so it is left out
+    doc_types: [RELEASE, ASSIGNMENT]
+    raw: [Satisfaction, Assignment Of Mortgage]
+citations:
+  - {id: stored, stored: true}
+checks:
+  - id: printed_town
+    why: >-
+      the town printed right before the number against the town code the number starts with.
+      Lines with a lot or P/O are not read, because the town alone must not pass the rules for
+      those
+    document:
+      split: ', (?=[A-Z])'
+      skip: 'LOT/UNIT|P/O'
+      pattern: '^(?P<town>[A-Z][A-Z .]*?)(?= MODIFICATION\b| \d{1,2}-)'
+      steps: {town: [{table: town}]}
+    roll:
+      fields: {town: {from: parid_raw, pattern: '^(\d+)-'}}
+not_possible:
+  - what: deeds cut off before the parcel number
+    why: >-
+      the index keeps 60 characters of each line and deeds print lot and plat name first; the
+      ones that are not the parcel's last deed need another deed of the same lot, the rest
+      need the full text read again
+  - what: condominium units
+    why: >-
+      the owner list is the map of land parcels and lacks whole ranges of unit numbers that
+      documents print
+  - what: the parcel of a lot cut out of a larger one (P/O)
+    why: >-
+      the printed number is the larger parcel's; only the list's last deed or another deed of
+      the lot gives the new one
+  - what: the borrower on a satisfaction
+    why: the index names only the lender, so it is tested by the parcel of the mortgage it cites
+  - what: loans recorded before the index begins (2016-12)
+    why: a satisfaction names them by book and page, but the document itself is not in the index
+  - what: judgments and liens
+    why: they are not in this index
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 550684752
+  half: held
+  files: 71
+  documents: 18898
+  first_day: 2016-12-12
+  last_day: 2026-07-07
+  files_checked: 309
+  owners_as_of: 2026-09-21
+  ties:
+    printed_number:
+      MORTGAGE:
+        documents: 6420
+        printed: 6380
+        one_parcel: 5969
+        more_parcels: 176
+        no_single_fit: 0
+        checks:
+          owner: {right: 3704, of: 3716, unknown: 480, chance: 0.0}
+          printed_town: {right: 22646, of: 22652, unknown: 48, chance: 0.0218}
+        verdict: links
+      RELEASE:
+        documents: 5998
+        printed: 5978
+        one_parcel: 5585
+        more_parcels: 141
+        no_single_fit: 0
+        checks:
+          printed_town: {right: 21532, of: 21537, unknown: 16, chance: 0.0223}
+        verdict: links
+      DEED:
+        documents: 3453
+        printed: 2846
+        one_parcel: 2614
+        more_parcels: 108
+        no_single_fit: 0
+        checks:
+          owner: {right: 1764, of: 1764, unknown: 422, chance: 0.0}
+          deed: {right: 7942, of: 7950, unknown: 3090, chance: 0.0}
+          printed_town: {right: 2047, of: 2047, unknown: 8993, chance: 0.0235}
+          list_deed: {right: 7927, of: 7934, unknown: 3106, chance: 0.0}
+        verdict: links
+      ASSIGNMENT:
+        documents: 592
+        printed: 592
+        one_parcel: 546
+        more_parcels: 16
+        no_single_fit: 0
+        checks:
+          printed_town: {right: 2340, of: 2341, chance: 0.0201}
+        verdict: links
+      POWER_OF_ATTORNEY:
+        documents: 180
+        printed: 61
+        one_parcel: 51
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          printed_town: {right: 213, of: 214, unknown: 2, chance: 0.0236}
+        verdict: links
+      EASEMENT:
+        documents: 121
+        printed: 59
+        one_parcel: 37
+        more_parcels: 22
+        no_single_fit: 0
+        checks:
+          owner: {right: 7, of: 8, unknown: 6, chance: 0.0}
+          printed_town: {right: 107, of: 108, unknown: 2, chance: 0.0187}
+        verdict: links
+        tested_on: [MORTGAGE, RELEASE, DEED, ASSIGNMENT, POWER_OF_ATTORNEY]
+      COURT_ORDER:
+        documents: 10
+        printed: 9
+        one_parcel: 9
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_town: {right: 38, of: 38, unknown: 8, chance: 0.0727}
+        verdict: links
+        tested_on: [MORTGAGE, RELEASE, DEED, ASSIGNMENT, POWER_OF_ATTORNEY]
+      LEASE:
+        documents: 11
+        printed: 11
+        one_parcel: 11
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_town: {right: 27, of: 27, unknown: 1, chance: 0.0649}
+        verdict: links
+        tested_on: [MORTGAGE, RELEASE, DEED, ASSIGNMENT, POWER_OF_ATTORNEY]
+    easement_on_part:
+      EASEMENT:
+        documents: 121
+        printed: 71
+        one_parcel: 59
+        more_parcels: 11
+        no_single_fit: 0
+        checks:
+          owner: {right: 17, of: 18, unknown: 12, chance: 0.0}
+          printed_town: {right: 32, of: 36, unknown: 232, chance: 0.0194}
+        verdict: possible
+    list_deed:
+      DEED:
+        documents: 3453
+        printed: 3453
+        one_parcel: 2274
+        more_parcels: 80
+        no_single_fit: 0
+        checks:
+          owner: {right: 2144, of: 2144, unknown: 422, chance: 0.0}
+          printed_town: {right: 1469, of: 1469, unknown: 8171, chance: 0.0216}
+          printed_number: {right: 7927, of: 7934, unknown: 1706, chance: 0.0}
+        verdict: links
+    same_lot:
+      DEED:
+        documents: 3453
+        printed: 1987
+        one_parcel: 151
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 100, of: 110, unknown: 47, chance: 0.0}
+          deed: {right: 247, of: 281, unknown: 410, chance: 0.0}
+          printed_town: {right: 2, of: 2, unknown: 689, chance: 1.0}
+          printed_number: {right: 559, of: 594, unknown: 97, chance: 0.0}
+          list_deed: {right: 245, of: 279, unknown: 412, chance: 0.0012}
+        verdict: possible
+    cited_loan:
+      RELEASE:
+        documents: 5998
+        printed: 5884
+        one_parcel: 382
+        more_parcels: 3
+        no_single_fit: 0
+        checks:
+          printed_town: {right: 1044, of: 1046, chance: 0.022}
+          printed_number: {right: 1043, of: 1045, unknown: 1, chance: 0.0}
+        verdict: links
+      ASSIGNMENT:
+        documents: 592
+        printed: 572
+        one_parcel: 33
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_town: {right: 148, of: 148, chance: 0.0205}
+          printed_number: {right: 148, of: 148, chance: 0.0}
+        verdict: possible
+  alone:
+    list_deed:
+      owner: {right: 409, of: 409}
+      printed_town: {right: 5, of: 5}
+    cited_loan:
+      printed_town: {right: 1, of: 1}
+  several:
+    printed_number: {right: 136, of: 139, verdict: links}
+  first_rule:
+    MORTGAGE: {documents: 6420, tied: 6145, printed_number: 6145}
+    RELEASE: {documents: 5998, tied: 5726, printed_number: 5726}
+    DEED: {documents: 3453, tied: 3104, list_deed: 362, printed_number: 2722, same_lot: 20}
+    ASSIGNMENT: {documents: 592, tied: 562, printed_number: 562}
+    POWER_OF_ATTORNEY: {documents: 180, tied: 52, printed_number: 52}
+    EASEMENT: {documents: 121, tied: 120, easement_on_part: 61, printed_number: 59}
+    COURT_ORDER: {documents: 10, tied: 9, printed_number: 9}
+    LEASE: {documents: 11, tied: 11, printed_number: 11}
+  citations:
+    stored:
+      RELEASE:
+        documents: 5998
+        printed: 5931
+        found: 412
+        several: 0
+        checks:
+          same_name: {right: 1, of: 1, unknown: 1132, chance: 0.0}
+          any_name: {right: 413, of: 414, unknown: 719, chance: 0.0153}
+        verdict: links
+      ASSIGNMENT:
+        documents: 592
+        printed: 572
+        found: 34
+        several: 0
+        checks:
+          any_name: {right: 105, of: 105, unknown: 58, chance: 0.0417}
+        verdict: possible

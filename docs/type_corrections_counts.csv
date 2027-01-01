@@ -1,0 +1,210 @@
+source_id,codes_corrected,files_read,files_stored,releases,liens,margin,share_of_other_pct,largest
+or.polk.recorder_index,11,40,2502,35403,63,10926,63,DEED OF RECONVEYANCE -> RELEASE (35341)
+wa.spokane.recorder_index,6,40,380,28006,6716,4440,81,RECONVEYANCE -> RELEASE (21793)
+wa.kitsap.recorder_index,21,40,652,29291,4254,3914,59,RECONVEYANCE -> RELEASE (24727)
+or.umatilla.recorder_index,129,40,2501,32576,750,6939,63,TRUST DEED - APPOINTMENT OR SUBSTITUTION OF TRUSTEE & RECONVEYANCE (FULL OR PARTIAL) -> PARTIAL_RELEASE (19633)
+wa.clallam.recorder_index,9,40,2038,29704,3617,7518,52,RECONVEYANCE -> RELEASE (24558)
+ny.westchester.clerk_index,2,40,2460,30135,0,5975,23,UCC TERMINATION -> RELEASE (30135)
+nc.johnston.recorder_index,3,40,1000,27975,0,2588,59,SATISFACTION -> RELEASE (27975)
+de.newcastle.recorder_index,2,40,2452,25685,0,5805,39,"MORTGAGE MOD, SUBOR OR RELEASE -> RELEASE (25685)"
+ca.mendocino.recorder_index,5,40,2282,22478,0,4635,48,RECONVEYANCE (R) -> RELEASE (16487)
+mt.lewis_and_clark.recorder_index,10,40,2300,19838,920,8531,43,RECONVEYANCE OF MORTGAGE -> RELEASE (14318)
+ut.tooele.recorder_index,10,40,1243,18459,839,4430,23,RECONVEYANCE -> RELEASE (17278)
+ut.box_elder.recorder_index,9,40,2473,15765,1422,4327,34,RECONVEYANCE -> RELEASE (15580)
+ut.summit.recorder_index,13,40,624,9656,967,1690,68,RECONVEYENCE -> RELEASE (6458)
+nm.grant.recorder_index,5,40,2440,1525,8235,11511,44,CLAIM OF LIEN -> STATUTORY_LIEN (8235)
+or.benton.recorder_index,47,40,2503,7509,1126,4105,9,CLERKS - LIEN PERSONAL PROPERTY SATISFACTION -> RELEASE (3442)
+ut.sevier.recorder_index,15,40,2481,7629,0,2104,50,DEED OF RECONVEYANCE -> RELEASE (3908)
+ut.kane.recorder_index,10,40,2483,6394,435,2036,43,DEED OF RECONVEYANCE -> RELEASE (4345)
+wa.island.recorder_index,8,40,1225,3369,2971,1957,29,LIEN -> STATUTORY_LIEN (2756)
+wa.jefferson.recorder_index,10,40,815,5664,672,895,41,RECONVEYANCE - FULL -> RELEASE (4584)
+wa.grant.recorder_index,8,40,333,5012,1049,1142,38,FULL RECONVEY -> RELEASE (3713)
+wa.lewis.recorder_index,3,40,1920,0,5424,1783,27,LIEN -> STATUTORY_LIEN (5184)
+wa.benton.recorder_index,3,40,1011,531,4423,1270,13,LIEN -> STATUTORY_LIEN (4423)
+or.lincoln.recorder_index,22,40,2508,4326,0,2323,31,RELEASE OF PERSONAL PROPERTY TAX LIEN -> RELEASE (3072)
+or.wasco.recorder_index,7,40,2496,3806,0,2913,28,COUNTY LIEN RELEASE -> RELEASE (3058)
+tx.tom_green.recorder_index,8,40,2458,0,3626,3017,12,LIEN -> STATUTORY_LIEN (3626)
+ne.lancaster.recorder_index,6,40,1536,1728,1843,2307,13,REQUEST FOR RECONVEYANCE -> RELEASE (1728)
+ut.iron.recorder_index,11,40,255,2595,76,355,53,DEED OF RECONVEYANCE -> RELEASE (2193)
+wv.mineral.recorder_index,1,40,521,0,2644,1246,13,"JUDGMENT,TAX LIENS -> JUDGMENT_LIEN (2644)"
+nc.forsyth.recorder_index,2,40,2482,1924,310,769,3,RELEASE DEED -> RELEASE (1924)
+ne.madison.recorder_index,2,40,522,2049,0,509,25,SUB OF TR & DEED OF RECONVEYAN -> RELEASE (2049)
+wa.walla_walla.recorder_index,13,40,994,522,1367,633,31,LIEN -> STATUTORY_LIEN (1292)
+tx.donley.recorder_index,1,40,11730,0,1760,1753,12,LIEN -> STATUTORY_LIEN (1760)
+mt.missoula.recorder_index,1,40,2472,1730,0,1661,5,RELEASE OF NOTICE OF RIGHT TO CLAIM A LIEN -> RELEASE (1730)
+wa.pacific.recorder_index,4,40,2100,0,1680,672,11,LIEN -> STATUTORY_LIEN (1418)
+ok.canadian.recorder_index,8,40,2468,247,1419,899,3,STATE TAX LIEN REFILE -> TAX_LIEN_STATE (740)
+tx.somervell.recorder_index,1,40,3169,0,1584,1362,15,LIEN -> STATUTORY_LIEN (1584)
+tx.washington.recorder_index,2,40,2476,62,1238,1243,4,HOSPITAL LIEN -> STATUTORY_LIEN (1238)
+tx.mitchell.recorder_index,1,40,2341,1288,0,563,17,RELEASE OF LIEN/DT -> RELEASE (1288)
+wa.thurston.recorder_index,8,40,618,46,1236,507,3,LIEN -> STATUTORY_LIEN (1236)
+ne.hall.recorder_index,6,40,522,392,822,278,11,STATE TAX LIEN-NOTIC -> TAX_LIEN_STATE (496)
+ne.phelps.recorder_index,5,40,522,953,13,272,26,SUB TRUSTEE & DEED RECONVEYANC -> RELEASE (561)
+tx.llano.recorder_index,7,40,2378,59,892,432,4,MECHANICS LIEN CONTRACT WITH TRANSFER -> MECHANICS_LIEN (476)
+wv.ohio.recorder_index,3,40,521,795,0,243,3,RELEASE DEED -> RELEASE (795)
+ne.red_willow.recorder_index,5,40,522,757,0,222,18,SUB TRUSTEE & RECONVEY -> RELEASE (535)
+wa.whitman.recorder_index,4,40,169,756,0,119,24,SAT/RECONVEYANCE -> RELEASE (744)
+oh.gallia.recorder_index,6,40,521,742,13,355,10,LIEN RELEASE - MTG -> RELEASE (612)
+or.yamhill.recorder_index,8,40,2498,375,375,467,6,JUDGEMENT/ABSTRACT -> JUDGMENT_LIEN (187)
+id.washington.recorder_index,3,40,2497,687,0,425,7,MORTGAGE - AFFIDAVITS AND RELEASES -> RELEASE (562)
+or.tillamook.recorder_index,30,40,2479,620,62,456,3,UCC TERMINATION -> RELEASE (372)
+ne.merrick.recorder_index,5,40,521,677,0,208,15,SUBSTITUTION/DEED OF RECONVEY -> RELEASE (456)
+nj.burlington.recorder_index,10,40,120,528,0,102,0,CONSTRUCTION LIEN - DISCHARGE -> RELEASE (402)
+tn.shelby.recorder_index,1,40,2490,498,0,465,1,UCC TERMINATION -> RELEASE (498)
+ne.platte.recorder_index,5,40,520,429,13,138,5,UCC TERMINATION -> RELEASE (429)
+ne.pierce.recorder_index,5,40,522,431,0,149,17,SUB OF TRUSTE/DEED OF RECONVEY -> RELEASE (326)
+ca.trinity.recorder_index,1,40,574,0,402,195,26,LIEN -> STATUTORY_LIEN (402)
+ne.cass.recorder_index,13,40,521,391,0,216,4,REQ FOR RECONVEYANCE -> RELEASE (339)
+tx.lampasas.recorder_index,3,40,881,0,330,144,11,MECHANIC'S LIEN CONTRACT -> MECHANICS_LIEN (198)
+or.malheur.recorder_index,8,40,2501,313,0,356,2,COUNTY TAX LIEN RELEASE -> RELEASE (188)
+tx.wood.recorder_index,1,40,947,0,308,590,3,LIEN -> STATUTORY_LIEN (308)
+tx.camp.recorder_index,1,40,2440,0,305,348,3,HOSPITAL LIEN -> STATUTORY_LIEN (305)
+ny.dutchess.clerk_index,2,40,2962,0,296,277,0,CONDO / HOMEOWNERS ASSOCIATION LIEN -> HOA_LIEN (296)
+ne.nemaha.recorder_index,4,40,522,287,0,116,17,SUBST TRUSTEE DEED RECONVEYANC -> RELEASE (274)
+ne.cedar.recorder_index,2,40,521,274,0,149,9,UCC TERMINATION -> RELEASE (274)
+nm.hidalgo.recorder_index,3,40,1740,0,261,193,1,LIEN -> STATUTORY_LIEN (174)
+or.clatsop.recorder_index,4,40,2498,250,0,291,2,RELEASE OF MORTGAGE -> RELEASE (187)
+or.klamath.recorder_index,2,40,2503,250,0,340,2,SATISFACTION OF LIEN RECORD ABSTRACT -> RELEASE (125)
+ne.knox.recorder_index,3,40,522,248,0,111,7,SUB OF TRUST/DEED OF RECONVEY -> RELEASE (248)
+wv.mason.recorder_index,2,40,521,247,0,116,1,RELEASE DEED -> RELEASE (247)
+tx.coryell.recorder_index,3,40,2457,0,246,286,1,TRANSFER MECHANICS LIEN -> MECHANICS_LIEN (184)
+or.harney.recorder_index,7,40,2432,243,0,371,7,STATE LIEN RELEASE -> RELEASE (122)
+ne.adams.recorder_index,10,40,521,234,0,105,3,UCC TERMINATION -> RELEASE (156)
+ok.oklahoma.recorder_index,1,40,229,0,218,165,2,LIEN -> STATUTORY_LIEN (218)
+ne.boone.recorder_index,9,40,521,208,0,104,9,DEED OF RECONVEYANCE/TSTEE SUB -> RELEASE (182)
+ne.johnson.recorder_index,3,40,522,196,0,98,14,SUB OF TRUSTEE/RECONVEYANCE -> RELEASE (170)
+ne.antelope.recorder_index,4,40,521,195,0,115,4,UCC-TERMINATION -> RELEASE (169)
+ne.keith.recorder_index,10,40,522,170,13,134,6,UCC TERMINATION -> RELEASE (144)
+ne.fillmore.recorder_index,3,40,521,182,0,103,5,SUB OF TRUSTEE/RECONVEYANCE -> RELEASE (156)
+wv.ritchie.recorder_index,3,40,521,0,182,119,1,JUDG/LIEN -> JUDGMENT_LIEN (156)
+ut.sanpete.recorder_index,8,40,1203,0,180,196,3,NOTICE OF LIEN -> STATUTORY_LIEN (180)
+al.shelby.recorder_index,1,40,65,0,166,73,11,LIEN -> STATUTORY_LIEN (166)
+tx.randall.recorder_index,1,40,625,0,156,126,4,LIEN -> STATUTORY_LIEN (156)
+or.wheeler.recorder_index,4,40,1433,107,36,133,20,DEED OF RECONVEYANCE -> RELEASE (72)
+wa.garfield.recorder_index,1,40,1075,0,134,109,20,LIEN -> STATUTORY_LIEN (134)
+ne.gosper.recorder_index,2,40,522,130,0,77,6,TRSTEE DEED RECONVEYANCE -> RELEASE (91)
+ms.lowndes.recorder_index,6,40,2474,0,124,168,1,JUDGEMENT-DEED -> JUDGMENT_LIEN (124)
+sc.greenwood.recorder_index,1,40,2479,124,0,168,2,UCC TERMINATION -> RELEASE (124)
+tx.falls.recorder_index,2,40,2419,0,121,235,1,HOSPITAL LIEN -> STATUTORY_LIEN (121)
+ne.hamilton.recorder_index,17,40,522,117,0,90,2,INDEMINTY & REQ FOR RECONVEYAN -> RELEASE (52)
+nv.humboldt.recorder_index,2,40,127,0,108,36,0,LIEN -> STATUTORY_LIEN (108)
+ne.pawnee.recorder_index,3,40,521,78,0,83,7,UCC-TERMINATION -> RELEASE (78)
+ne.perkins.recorder_index,3,40,521,78,0,83,6,REQUEST FOR DEED OF RECONVEYAN -> RELEASE (52)
+oh.meigs.recorder_index,2,40,521,0,78,66,4,EMPLOYMENT LIEN -> STATUTORY_LIEN (78)
+wv.wood.recorder_index,3,40,521,78,0,56,0,RELEASE DEED -> RELEASE (65)
+co.montrose.recorder_index,1,40,304,0,76,43,3,LIEN -> STATUTORY_LIEN (76)
+co.costilla.recorder_index,1,40,680,0,68,77,4,LIEN -> STATUTORY_LIEN (68)
+ne.cuming.recorder_index,3,40,520,65,0,72,2,TRUSTEES DEED OF PART RECONVEY -> RELEASE (65)
+ne.garfield.recorder_index,3,40,513,64,0,62,10,DEED OF PARTIAL RECONVEYANCE -> PARTIAL_RELEASE (51)
+ms.copiah.recorder_index,4,40,2488,62,0,121,0,RELEASE DEED -> RELEASE (62)
+oh.union.recorder_index,3,40,2486,62,0,121,1,UCC TERMINATION -> RELEASE (62)
+tx.lubbock.recorder_index,1,40,2484,0,62,121,0,LIEN -> STATUTORY_LIEN (62)
+wa.whatcom.recorder_index,1,40,2500,62,0,122,0,CANCELLATION OF RECONVEYANCE -> RELEASE (62)
+nm.rio_arriba.recorder_index,1,40,2438,0,61,118,0,LIEN -> STATUTORY_LIEN (61)
+ne.howard.recorder_index,6,40,522,52,0,59,1,REQUEST FOR RECONVEYANCE -> RELEASE (39)
+oh.crawford.recorder_index,22,40,521,26,26,47,1,JUDGEMENT ENTRY - DEED -> JUDGMENT_LIEN (26)
+nv.esmeralda.recorder_index,2,40,2038,51,0,99,0,DEED OF RECONVEYANCE -> RELEASE (51)
+ne.burt.recorder_index,6,40,521,39,0,74,1,DEED OF PARTIAL RECONVEYANCE -> PARTIAL_RELEASE (39)
+ne.butler.recorder_index,6,40,521,39,0,54,1,TERMINATION OF LIEN -> RELEASE (13)
+ne.dakota.recorder_index,2,40,521,39,0,41,1,UCC TERMINATION -> RELEASE (26)
+ne.dawes.recorder_index,8,40,521,26,13,54,2,ORDER FOR DEFAULT JUDGEMENT -> JUDGMENT_LIEN (13)
+ne.harlan.recorder_index,2,40,521,39,0,41,3,CORRECTED DEED OF RECONVEYENC -> RELEASE (39)
+ne.jefferson.recorder_index,1,40,522,39,0,41,1,REQUEST FOR DEED OF RECONVEYAN -> RELEASE (39)
+ne.kearney.recorder_index,8,40,522,26,13,41,2,REQUEST FOR RECONVEYANCE -> RELEASE (13)
+wv.doddridge.recorder_index,1,40,520,39,0,41,0,RELEASE DEED -> RELEASE (39)
+wv.marion.recorder_index,5,40,520,0,39,41,0,AFF JUDGEMENT -> JUDGMENT_LIEN (39)
+co.ouray.recorder_index,1,40,753,0,38,50,2,LIEN -> STATUTORY_LIEN (38)
+tx.carson.recorder_index,1,40,1340,0,34,65,2,LIEN -> STATUTORY_LIEN (34)
+tx.dallam.recorder_index,1,40,1263,0,32,61,3,LIEN -> STATUTORY_LIEN (32)
+ne.clay.recorder_index,3,40,521,26,0,34,1,REQUEST FOR DEED OF RECONVEYAN -> RELEASE (26)
+wv.cabell.recorder_index,1,40,521,26,0,34,0,UCC TERMINATION -> RELEASE (26)
+wv.pendleton.recorder_index,1,40,521,26,0,34,0,UCC TERMINATION -> RELEASE (26)
+ne.brown.recorder_index,3,40,521,13,0,25,1,REQUEST FOR DEED OF RECONVEYAN -> RELEASE (13)
+ne.colfax.recorder_index,5,40,520,13,0,24,0,CORRECTED DEED OF RECONVEY -> RELEASE (13)
+ne.rock.recorder_index,6,40,517,13,0,24,3,DEED OF RECONVEYANCE/TSTEE SUB -> RELEASE (13)
+ne.saline.recorder_index,2,40,520,13,0,24,1,TERMINATION OF LIEN -> RELEASE (13)
+ga.newton.recorder_index,1,40,41,0,5,1,0,LIEN -> STATUTORY_LIEN (5)
+ne.saunders.recorder_index,2,40,184,5,0,8,0,TERMINATION OF LIEN -> RELEASE (5)
+mi.muskegon.recorder_index,1,20,20,0,3,0,1,CLAIM OF LIEN -> STATUTORY_LIEN (3)
+ne.chase.recorder_index,2,40,128,3,0,5,1,REQUEST FOR DEED OF RECONVEYAN -> RELEASE (3)
+ga.dougherty.recorder_index,1,40,41,0,1,0,0,LIEN -> STATUTORY_LIEN (1)
+az.gila.recorder_index,1,40,262,0,0,0,0,none seen in the sample
+ca.del_norte.recorder_index,1,40,454,0,0,0,0,none seen in the sample
+co.rio_grande.recorder_index,1,40,797,0,0,0,0,none seen in the sample
+ky.henderson.recorder_index,1,40,2461,0,0,0,0,none seen in the sample
+mn.mille_lacs.recorder_index,1,40,224,0,0,0,0,none seen in the sample
+mt.gallatin.recorder_index,1,12,12,0,0,0,0,none seen in the sample
+nc.surry.recorder_index,1,40,2473,0,0,0,0,none seen in the sample
+ne.banner.recorder_index,3,40,495,0,0,0,0,none seen in the sample
+ne.box_butte.recorder_index,5,40,520,0,0,0,0,none seen in the sample
+ne.boyd.recorder_index,3,40,520,0,0,0,0,none seen in the sample
+ne.frontier.recorder_index,1,40,520,0,0,0,0,none seen in the sample
+ne.furnas.recorder_index,3,40,128,0,0,0,0,none seen in the sample
+ne.gage.recorder_index,3,40,521,0,0,0,0,none seen in the sample
+ne.garden.recorder_index,1,40,520,0,0,0,0,none seen in the sample
+ne.greeley.recorder_index,2,40,522,0,0,0,0,none seen in the sample
+ne.hitchcock.recorder_index,9,40,522,0,0,0,0,none seen in the sample
+ne.nance.recorder_index,3,40,521,0,0,0,0,none seen in the sample
+ne.nuckolls.recorder_index,1,40,522,0,0,0,0,none seen in the sample
+ny.orleans.recorder_index,1,40,364,0,0,0,0,none seen in the sample
+oh.noble.recorder_index,4,40,521,0,0,0,0,none seen in the sample
+oh.trumbull.recorder_index,8,40,2476,0,0,0,0,none seen in the sample
+tx.delta.recorder_index,1,40,699,0,0,0,0,none seen in the sample
+tx.fayette.recorder_index,34,40,2454,0,0,0,0,none seen in the sample
+tx.potter.recorder_index,1,14,14,0,0,0,0,none seen in the sample
+wv.brooke.recorder_index,2,40,520,0,0,0,0,none seen in the sample
+wv.gilmer.recorder_index,1,40,521,0,0,0,0,none seen in the sample
+wv.grant.recorder_index,1,40,521,0,0,0,0,none seen in the sample
+wv.greenbrier.recorder_index,1,40,521,0,0,0,0,none seen in the sample
+wv.lincoln.recorder_index,3,40,520,0,0,0,0,none seen in the sample
+wv.marshall.recorder_index,1,40,520,0,0,0,0,none seen in the sample
+wv.mingo.recorder_index,1,40,516,0,0,0,0,none seen in the sample
+wv.pleasants.recorder_index,1,40,521,0,0,0,0,none seen in the sample
+wv.pocahontas.recorder_index,3,40,521,0,0,0,0,none seen in the sample
+wv.randolph.recorder_index,2,40,521,0,0,0,0,none seen in the sample
+wv.summers.recorder_index,2,40,521,0,0,0,0,none seen in the sample
+wv.taylor.recorder_index,2,40,521,0,0,0,0,none seen in the sample
+wv.wayne.recorder_index,1,40,520,0,0,0,0,none seen in the sample
+mi.wexford.recorder_index,1,0,0,,,,,not stored
+ne.scotts_bluff.recorder_index,2,0,0,,,,,not stored
+ne.seward.recorder_index,11,0,0,,,,,not stored
+ne.sioux.recorder_index,4,0,0,,,,,not stored
+ne.stanton.recorder_index,3,0,0,,,,,not stored
+ne.thayer.recorder_index,6,0,0,,,,,not stored
+ne.thurston.recorder_index,9,0,0,,,,,not stored
+ne.valley.recorder_index,3,0,0,,,,,not stored
+ne.washington.recorder_index,9,0,0,,,,,not stored
+ne.wayne.recorder_index,2,0,0,,,,,not stored
+ne.webster.recorder_index,3,0,0,,,,,not stored
+ne.york.recorder_index,2,0,0,,,,,not stored
+nm.otero.recorder_index,3,0,0,,,,,not stored
+sc.marlboro.recorder_index,2,0,0,,,,,not stored
+tx.andrews.recorder_index,1,0,0,,,,,not stored
+tx.ector.recorder_index,1,0,0,,,,,not stored
+tx.kaufman.recorder_index,1,0,0,,,,,not stored
+tx.lamar.recorder_index,1,0,0,,,,,not stored
+tx.mills.recorder_index,1,0,0,,,,,not stored
+tx.palo_pinto.recorder_index,1,0,0,,,,,not stored
+tx.rockwall.recorder_index,2,0,0,,,,,not stored
+tx.winkler.recorder_index,1,0,0,,,,,not stored
+ut.juab.recorder_index,5,0,0,,,,,not stored
+wa.adams.archive_land_records,1,0,0,,,,,not stored
+wa.benton.archive_land_records,1,0,0,,,,,not stored
+wa.clallam.archive_land_records,1,0,0,,,,,not stored
+wa.clark.archive_land_records,1,0,0,,,,,not stored
+wa.franklin.archive_land_records,1,0,0,,,,,not stored
+wa.grays_harbor.archive_land_records,1,0,0,,,,,not stored
+wa.island.archive_land_records,1,0,0,,,,,not stored
+wa.jefferson.archive_land_records,5,0,0,,,,,not stored
+wa.klickitat.archive_land_records,1,0,0,,,,,not stored
+wa.lincoln.recorder_index,1,0,0,,,,,not stored
+wa.mason.archive_land_records,1,0,0,,,,,not stored
+wa.okanogan.archive_land_records,6,0,0,,,,,not stored
+wa.pacific.archive_land_records,1,0,0,,,,,not stored
+wa.pierce.archive_land_records,2,0,0,,,,,not stored
+wa.snohomish.archive_land_records,1,0,0,,,,,not stored
+wa.thurston.archive_land_records,1,0,0,,,,,not stored
+wa.walla_walla.archive_land_records,6,0,0,,,,,not stored
+wa.whatcom.archive_land_records,5,0,0,,,,,not stored
+wa.whitman.archive_land_records,1,0,0,,,,,not stored
+wy.fremont.recorder_index,6,0,0,,,,,not stored

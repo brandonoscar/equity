@@ -1,0 +1,10 @@
+# May links that read a lot, block or unit out of a document's legal text be written?
+#
+# docs/definitions.md: "legal-description matching ... needs an approved rule". The rules are the
+# ones each county guide measures (docs/county_guides.md, column "lot rule"): right at least 98
+# times in 100 over 150 or more held-out documents, checked with something the rule did not read.
+#
+# Only the owner fills this in: the day of the approval, for example `approved: 2027-01-04`.
+# Until then `equity.county_guides run` writes none of these links. After it, they are written
+# with the method `legal_desc_rule`, so they can be told apart, counted and removed.
+approved: null
