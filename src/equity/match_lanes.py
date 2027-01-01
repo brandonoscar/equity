@@ -10,6 +10,14 @@ charges for every download.
 Before each run, the sources it does not read are deleted, so the disk never holds more than one
 run needs. A run that fails or takes too long does not stop the ones after it; the exit status is
 1 when any failed or was not started.
+
+Each run also rebuilds its part of the owner lookup from the lists it has just downloaded, for the
+next week's runs. The very first lookup has to be built before (equity.matching.crossstate build
+--from-storage, once per run): without it every run stops at "reading the owner lookup".
+
+A run whose data is incomplete or whose matches collapsed is held: the last good result stays in
+storage (equity.matching.run_gate says why). Once a person has read the reasons,
+`run STATE --accept STATE` publishes it.
 """
 
 from __future__ import annotations
@@ -27,6 +35,9 @@ from pathlib import Path
 LANES = 8
 RUN_MINUTES = 150  # New York, the longest, takes 47 minutes plus its download
 LANE_MINUTES = 330  # GitHub ends a job at 360
+HELD = 3  # equity.matching.run_gate's exit status for a run that must not be uploaded
+
+FOLDER = "_national/owners_elsewhere"  # equity.matching.crossstate, in derived/
 
 # Minutes each long run spent downloading on 2026-12-21 (Actions run 50778706763, 12 files at a
 # time; it is 48 now). Only their size against each other matters, to share the runs out.
@@ -96,6 +107,7 @@ def run(
     derived: Path = Path("data/derived"),
     step: Step = _step,
     clock: Callable[[], float] = time.monotonic,
+    accept: Sequence[str] = (),
 ) -> dict[str, str]:
     """Match each run in turn. Returns {run: why} for those that did not finish."""
     from equity.matching.resolve import TABLES_READ, state_sources
@@ -114,23 +126,42 @@ def run(
         # The stored decision log, before matching and again before the upload replaces it: a
         # person's decisions are kept, those saved while the match ran included.
         join = [*py, "equity.matching.decisions", "join", "--run", name, "--derived", str(derived)]
+        lookup = derived / FOLDER  # last week's owner lookup; this run's part of the next one
+        part = derived / "_lookup_part"
+        cross = [*py, "equity.matching.crossstate"]
         for what, cmd in (
             ("download", [*py, "equity.lake_sync", "--lake", str(lake), "pull-parts", *sources,
                           "--tables", *TABLES_READ]),
+            ("reading the owner lookup", [*cross, "pull", "--run", state, "--out", str(lookup)]),
             ("reading the stored decisions", join),
             ("match", [*py, "equity.matching.resolve", "--state", state, "--lake", str(lake),
                        "--out", str(derived)]),
+            ("this run's part of the owner lookup",
+             [*cross, "build", "--run", state, "--lake", str(lake), "--out", str(part),
+              "--before", str(lookup)]),
+            ("storing the owner lookup",
+             [*py, "equity.lake_sync", "push-dir", str(part), f"derived/{FOLDER}"]),
             ("keeping the stored decisions", join),
+            ("the check against the stored run",
+             [*py, "equity.matching.run_gate", "--run", state, "--lake", str(lake),
+              "--derived", str(derived), *(["--accept"] if state in accept else [])]),
             ("upload", [*py, "equity.lake_sync", "push-dir", str(out), f"derived/{name}"]),
         ):  # fmt: skip
             code = step(cmd, max(end - clock(), 1))
             if code:
-                failed[state] = f"{what} failed (exit {code})"
+                failed[state] = (
+                    "held, not uploaded: its data is incomplete or its matches collapsed"
+                    if code == HELD and "equity.matching.run_gate" in cmd
+                    else f"{what} failed (exit {code})"
+                )
                 break
         else:
             _summary(state, out / "summary.json")
         print(f"{state}: {failed.get(state, 'done')}", flush=True)
         shutil.rmtree(out, ignore_errors=True)
+        shutil.rmtree(part, ignore_errors=True)
+        shutil.rmtree(derived / "_gate", ignore_errors=True)  # run_gate has read it
+    shutil.rmtree(derived / FOLDER, ignore_errors=True)  # kept until now: Texas's runs share it
     return failed
 
 
@@ -140,14 +171,23 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="equity.match_lanes")
     ap.add_argument("cmd", choices=("plan", "run"))
     ap.add_argument("states", nargs="*", metavar="STATE")
-    args = ap.parse_args(argv)
-    unknown = sorted(set(args.states) - set(STATES))
+    # One value, so it cannot swallow the states after it; empty (a workflow input left blank)
+    # accepts none.
+    ap.add_argument("--accept", default="", metavar="STATES",
+                    help="comma- or space-separated runs to publish even if held: a person has "
+                         "read the reasons; each must also be one of the states run")  # fmt: skip
+    # Intermixed: Python 3.12 reads no states after an option that follows the command.
+    args = ap.parse_intermixed_args(argv)
+    accept = args.accept.replace(",", " ").split()
+    unknown = sorted({*args.states, *accept} - set(STATES))
     if unknown:
         ap.error(f"not STATES keys: {', '.join(unknown)}")
+    if extra := sorted(set(accept) - set(args.states)):
+        ap.error(f"--accept names runs not being run: {', '.join(extra)}")
     if args.cmd == "plan":
         print(json.dumps(plan(args.states or sorted(STATES))))
         return 0
-    failed = run(args.states)
+    failed = run(args.states, accept=accept)
     for state, why in failed.items():
         print(f"::error::{state}: {why}")
     return 1 if failed else 0
