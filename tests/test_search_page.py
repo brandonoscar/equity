@@ -64,7 +64,9 @@ SOURCES: dict[str, dict[str, list[dict[str, Any]]]] = {
                     _at("m1", "PO BOX 77"),
                     _at("g1", "9 E BIRCH TEST ST  TESTVILLE WV 26199 1234"),
                     _at("g2", "C O A HELPER 31 CEDAR TEST ST TESTVILLE WV 26199"),
-                    _at("g3", "RR 2 BOX 40"), _at("t1", "TESTVILLE WV 26199")],
+                    _at("g3", "RR 2 BOX 40"), _at("t1", "TESTVILLE WV 26199"),
+                    _at("k1", "7 MAPLE TEST ST") | {"state": "AB", "zip5": None},
+                    _at("u1", "455 S 1200 E")],
         "parcel": [
             {"parcel_uid": LOT, "jurisdiction": "54107", "situs_address_id": "a1",
              "land_use_desc": "Residential <b>1</b> family", "parid_raw": LOT[6:]},
@@ -72,7 +74,7 @@ SOURCES: dict[str, dict[str, list[dict[str, Any]]]] = {
              "parid_raw": LOT2[6:]},
             {"parcel_uid": FAR, "jurisdiction": "54105"},
             {"parcel_uid": SAME, "jurisdiction": "54105", "parid_raw": SAME[6:]},
-            {"parcel_uid": KIT, "jurisdiction": "54105"},
+            {"parcel_uid": KIT, "jurisdiction": "54105", "situs_address_id": "u1"},
             {"parcel_uid": ONE, "jurisdiction": "54105"},
         ],
         "parcel_assessment": [
@@ -81,7 +83,8 @@ SOURCES: dict[str, dict[str, list[dict[str, Any]]]] = {
             {"parcel_uid": LOT2, "tax_year": 2026, "assessed_value": 5000},
         ],
         "party": [_who("o1", "ALDER JOAN", aid="m1"), _who("o2", "ALDER PETE", aid="m1"),
-                  _who("o3", "ALDER JOAN", "54105"), _who("o4", "<script>alert(1)</script>"),
+                  _who("o3", "ALDER JOAN", "54105"),
+                  _who("o4", "<script>alert(1)</script>", aid="k1"),
                   _who("o5", "CEDAR AL", "54105", "g1"), _who("o6", "DOGWOOD VI", aid="g2"),
                   _who("o7", "ELM RAY", aid="g3"), _who("o8", "FIR LEE JR", aid="t1"),
                   _who("o9", "FIR LEE SR", aid="t1"), _who("o11", "JAY KIT SR"),
@@ -218,10 +221,17 @@ def no_list(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     ("RR 2 Box 40, Testville", "address"), ("Rt. 3 Box 12", "address"), ("HC 61 Box 5", "address"),
     ("Rtown Test", "name"), ("12 E Alpha St", "address"), ("0101NOMP000000000001", "parcel"),
     ("PO Box 77", "address"), ("P.O. Box 77", "address"), ("TESTOWNER ALDER JOAN", "name"),
+    ("455 S 1200 E", "address"), ("455 s. 1200 e., 84000", "address"), ("9 N 90W", "address"),
+    ("12345 S 1200", "parcel"), ("12-S-34567-E", "parcel"),
     ("3M", "name"), ("1st National Test Bank", "name"), ("12", "name"), ("", "name"),
 ])  # fmt: skip
 def test_kind_of(q: str, kind: str) -> None:
     assert sp.kind_of(q) == kind
+
+
+def test_a_grid_address_is_read_as_an_address(con: duckdb.DuckDBPyConnection) -> None:
+    got = sp.find(con, "455 S 1200 E")
+    assert (got["kind"], _lots(got["parcels"]), got["notes"]) == ("address", [KIT], [])
 
 
 @pytest.mark.parametrize(
@@ -334,6 +344,19 @@ def test_rural_routes_and_care_of_lines_are_found(
 ) -> None:
     got = [p["raw_name"] for p in sp.find(con, q)["parties"]["rows"]]
     assert got == ([f"{T} {name}"] if name else [])
+
+
+@pytest.mark.parametrize(("q", "found"), [
+    ("7 Maple Test St, Testville, AB", True), ("7 maple test street, testville ab T0T 0T0", True),
+    ("7 Maple Test St, Testville, Ab T0T0T0, Canada", True),
+    ("7 Maple Test St, Testville, BC", False), ("7 Maple Test St, Othertown, AB", False),
+    ("70 Maple Test St, Testville, AB", False),
+])  # fmt: skip
+def test_an_owner_with_mail_in_canada_is_found(
+    con: duckdb.DuckDBPyConnection, q: str, found: bool
+) -> None:
+    got = sp.find(con, q, how="address")
+    assert _lots(got["mailed"]) == ([LOT2] if found else [])
 
 
 def test_the_repeated_city_is_shown_once() -> None:
@@ -561,7 +584,7 @@ def test_coverage_says_what_is_held_and_what_is_not(con: duckdb.DuckDBPyConnecti
     wood, other, bare = by["54107"], by["54105"], by["54001"]
     assert (wood["properties"], wood["papers"], wood["on_parcel"], wood["lists"]) == (2, 13, 1, 3)
     assert wood["lost"] == 1  # the plat prints no name and no parcel
-    assert (wood["addressed"], other["addressed"]) == (2, 0)
+    assert (wood["addressed"], other["addressed"]) == (2, 1)
     assert (str(wood["first"]), str(wood["last"])) == ("2019-02-03", "2024-07-09")
     assert (wood["oldest_read"], wood["newest_read"]) == ("2026-11-25", "2026-11-27")
     assert wood["sources"] == sorted([ROLL, BOOK, TAX, COURT])
@@ -600,7 +623,7 @@ def test_pages_say_what_the_data_can_bear(site: web.Site) -> None:
     assert "2 of 55" in home
     assert "between 2026-11-25 and 2026-11-27" in home
     assert "never proves there is nothing" in home
-    assert "4 of 6 properties are held without their street address" in home
+    assert "3 of 6 properties are held without their street address" in home
     assert "1 papers are held with no name and no parcel number" in home
     assert "none held" in _ok(site, "/coverage")
     lot = _ok(site, f"/parcel?id={LOT}")
@@ -1062,3 +1085,72 @@ def test_main_reads_the_dates_once_and_then_serves(
     assert web.main(["--db", str(db), "--port", "9"]) == 0
     assert asked == [("127.0.0.1", 9)]
     assert "this machine only" in capsys.readouterr().out
+
+
+SALES = "wv.testwood.sheriff_sales"
+
+
+@pytest.fixture(scope="module")
+def cited(tmp_path_factory: pytest.TempPathFactory) -> Iterator[duckdb.DuckDBPyConnection]:
+    """A sheriff's list that prints an address and nobody's name. 12 Alpha stands in two towns of
+    the county, and two properties share 14 Alpha."""
+    root = tmp_path_factory.mktemp("cited")
+    spot = {"raw_name": sp.CITED, "party_kind": "unknown", "jurisdiction": "54107"}
+    places = [_at("s1", "12 ALPHA TEST ST") | {"zip5": None},  # same town, no ZIP
+              _at("s2", "12 ALPHA TEST ST") | {"zip5": None, "city": "OTHERVILLE"},
+              _at("s3", "14 ALPHA TEST ST") | {"city": "OTHERVILLE"},  # same ZIP, other town name
+              _at("s4", "ALPHA TEST ST"), _at("s5", "12 ALPHA TEST ST")]  # fmt: skip
+    write_sources(root / "lake", {
+        ROLL: {
+            "address": [_at("a1", "12 ALPHA TEST ST"), _at("a2", "14 ALPHA TEST ST"),
+                        _at("a3", "ALPHA TEST ST")],
+            "parcel": [{"parcel_uid": u, "jurisdiction": u[:5], "situs_address_id": a}
+                       for u, a in ((LOT, "a1"), (LOT2, "a2"), (OFF, "a2"), (FAR, "a1"),
+                                    (KIT, "a3"))],
+        },
+        SALES: {
+            "address": places,
+            "party": [{**spot, "party_id": f"p{n}", "address_id": f"s{n}"} for n in range(1, 6)],
+            "instrument": [{"instrument_uid": f"{SALES}:{n}", "doc_type": "OTHER",
+                            "recorded_on": f"2026-03-0{n}", "doc_type_raw": "SHERIFF SALE"}
+                           for n in range(1, 6)],
+            "instrument_party": [{"instrument_uid": f"{SALES}:{n}", "party_id": f"p{n}",
+                                  "role": "other"} for n in range(1, 6)],
+            # the fifth prints a parcel number too: it is on that property already
+            "instrument_parcel": [{"instrument_uid": f"{SALES}:5", "parcel_uid": LOT2}],
+        },
+    })  # fmt: skip
+    _index(root / "lake", root / "wv.duckdb").close()
+    c = connect(root / "wv.duckdb", read_only=True)
+    yield c
+    c.close()
+
+
+@pytest.mark.parametrize(("uid", "papers", "sharing"), [
+    (LOT, [1], 1), (LOT2, [3], 2),
+    (FAR, [], 1),  # the same address in another county
+    (KIT, [], 0),  # no house number
+])  # fmt: skip
+def test_a_list_that_prints_only_the_address_is_on_the_property(
+    cited: duckdb.DuckDBPyConnection, uid: str, papers: list[int], sharing: int
+) -> None:
+    got = sp.parcel(cited, uid)
+    assert got is not None
+    assert [d["instrument_uid"] for d in got["cited"]["rows"]] == [f"{SALES}:{n}" for n in papers]
+    assert (got["cited"]["total"], got["cited"]["sharing"]) == (len(papers), sharing)
+
+
+def test_an_address_only_list_is_told_as_a_lead(cited: duckdb.DuckDBPyConnection) -> None:
+    site = web.Site(cited, web.Page(sp.coverage(cited, {})))
+    one, two = _ok(site, f"/parcel?id={LOT}"), _ok(site, f"/parcel?id={LOT2}")
+    assert "Printed with this street address (1)" in one
+    assert "That is a lead, not proof." in one
+    assert "2 properties held here have this address, so which one is meant is not known." in two
+    found = _ok(site, "/search?q=12+Alpha+Test+St,+Testville")
+    assert "Lists that print this address (2)" in found
+    assert "SHERIFF SALE" in found
+    assert sp.CITED not in found
+    assert "Names recorded at this address" not in found
+    here = sp.find(cited, "12 Alpha Test St", "address", "54107")
+    assert (here["cited"]["total"], sp.find(cited, "12 Alpha Test St", "address", "54105")[
+        "cited"]["total"]) == (3, 0)  # fmt: skip

@@ -170,6 +170,16 @@ def amount_of(d: dict[str, Any]) -> str:
     return "<span class=soft>none printed</span>"
 
 
+def paper_table(docs: list[dict[str, Any]]) -> str:
+    """Papers with the names on each; a place printed with no name is not one."""
+    return table(["Date", "Paper", "Amount", "Names on it"], [
+        [e(sp.printed_date(d["recorded_on"])), paper_name(d) + cite(d), amount_of(d),
+         "names withheld" if d["restricted"]
+         else "<br>".join(few([f"{names_link(x)} <span class=soft>{e(x['role'])}</span>"
+                               for x in d["parties"] if x["raw_name"] != sp.CITED], 40))]
+        for d in docs], (2,))  # fmt: skip
+
+
 def debts_of(x: dict[str, Any]) -> str:
     """Debt papers under a name, never called open: how many are paid off, and how many do not
     print which side the name is on."""
@@ -408,7 +418,7 @@ class Page:
         where = f" in {e(sp.county_name(county))}" if county else ""
         out = [f"<h1>{said}{where}</h1>"]
         out += [f"<p class=note>{e(x)}</p>" for x in r["notes"]]
-        lists = ("parcels", "mailed", "parties")
+        lists = ("parcels", "mailed", "parties", "cited")
         named = r["names"] or r["unread"] or r["kept_back"]
         if not named and not any(r[k]["total"] for k in lists):
             out.append("<p>Nothing found. Check the spelling, or choose what you typed "
@@ -430,6 +440,9 @@ class Page:
                             else link("/search", p["raw_name"], q=p["raw_name"], how="name"),
                             e(place(p)), f'<span class=ref>{e(p["ref"])}</span>']
                            for p in r["parties"]["rows"]]))  # fmt: skip
+        if r["cited"]["total"]:
+            out.append(f"<h2>Lists that print this address ({counted(r['cited'])})</h2>"
+                       + paper_table(r["cited"]["rows"]))  # fmt: skip
         if r["names"] or r["unread"]:
             out.append(self.name_list(r, county))
         out.append(f"<p class='soft small'>Answered in {took:.2f} seconds.</p>")
@@ -636,15 +649,16 @@ class Page:
         newest = f", the newest {len(p['papers'])} shown" if p["on_it"] > len(p["papers"]) else ""
         out = [f"<h2>Recorded on this property ({p['on_it']:,}{newest})</h2>", self.off_roll(p)]
         if p["papers"]:
-            out.append(table(["Date", "Paper", "Amount", "Names on it"], [
-                [e(sp.printed_date(d["recorded_on"])), paper_name(d)
-                 + cite(d),
-                 amount_of(d), "names withheld" if d["restricted"]
-                 else "<br>".join(few([f"{names_link(x)} <span class=soft>{e(x['role'])}</span>"
-                                       for x in d["parties"]], 40))]
-                for d in p["papers"]], (2,)))  # fmt: skip
+            out.append(paper_table(p["papers"]))
         else:
             out.append("<p>No recorded paper held here prints this parcel number.</p>")
+        if p["cited"]["total"]:
+            n = p["cited"]["sharing"]
+            shared = (f"{n:,} properties held here have this address, so which one is meant is "
+                      "not known." if n > 1 else "That is a lead, not proof.")  # fmt: skip
+            out.append(f"<h2>Printed with this street address ({counted(p['cited'])})</h2>"
+                       "<p class=note>These print the address and no parcel number or owner. "
+                       f"{shared}</p>" + paper_table(p["cited"]["rows"]))  # fmt: skip
         if p["tax_lists"]:
             out.append("<h2>Delinquent tax list</h2>" + table(
                 ["Seen on", "Status printed", "Times listed", "Certificate"],
