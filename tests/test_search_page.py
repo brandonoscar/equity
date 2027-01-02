@@ -1085,3 +1085,72 @@ def test_main_reads_the_dates_once_and_then_serves(
     assert web.main(["--db", str(db), "--port", "9"]) == 0
     assert asked == [("127.0.0.1", 9)]
     assert "this machine only" in capsys.readouterr().out
+
+
+SALES = "wv.testwood.sheriff_sales"
+
+
+@pytest.fixture(scope="module")
+def cited(tmp_path_factory: pytest.TempPathFactory) -> Iterator[duckdb.DuckDBPyConnection]:
+    """A sheriff's list that prints an address and nobody's name. 12 Alpha stands in two towns of
+    the county, and two properties share 14 Alpha."""
+    root = tmp_path_factory.mktemp("cited")
+    spot = {"raw_name": sp.CITED, "party_kind": "unknown", "jurisdiction": "54107"}
+    places = [_at("s1", "12 ALPHA TEST ST") | {"zip5": None},  # same town, no ZIP
+              _at("s2", "12 ALPHA TEST ST") | {"zip5": None, "city": "OTHERVILLE"},
+              _at("s3", "14 ALPHA TEST ST") | {"city": "OTHERVILLE"},  # same ZIP, other town name
+              _at("s4", "ALPHA TEST ST"), _at("s5", "12 ALPHA TEST ST")]  # fmt: skip
+    write_sources(root / "lake", {
+        ROLL: {
+            "address": [_at("a1", "12 ALPHA TEST ST"), _at("a2", "14 ALPHA TEST ST"),
+                        _at("a3", "ALPHA TEST ST")],
+            "parcel": [{"parcel_uid": u, "jurisdiction": u[:5], "situs_address_id": a}
+                       for u, a in ((LOT, "a1"), (LOT2, "a2"), (OFF, "a2"), (FAR, "a1"),
+                                    (KIT, "a3"))],
+        },
+        SALES: {
+            "address": places,
+            "party": [{**spot, "party_id": f"p{n}", "address_id": f"s{n}"} for n in range(1, 6)],
+            "instrument": [{"instrument_uid": f"{SALES}:{n}", "doc_type": "OTHER",
+                            "recorded_on": f"2026-03-0{n}", "doc_type_raw": "SHERIFF SALE"}
+                           for n in range(1, 6)],
+            "instrument_party": [{"instrument_uid": f"{SALES}:{n}", "party_id": f"p{n}",
+                                  "role": "other"} for n in range(1, 6)],
+            # the fifth prints a parcel number too: it is on that property already
+            "instrument_parcel": [{"instrument_uid": f"{SALES}:5", "parcel_uid": LOT2}],
+        },
+    })  # fmt: skip
+    _index(root / "lake", root / "wv.duckdb").close()
+    c = connect(root / "wv.duckdb", read_only=True)
+    yield c
+    c.close()
+
+
+@pytest.mark.parametrize(("uid", "papers", "sharing"), [
+    (LOT, [1], 1), (LOT2, [3], 2),
+    (FAR, [], 1),  # the same address in another county
+    (KIT, [], 0),  # no house number
+])  # fmt: skip
+def test_a_list_that_prints_only_the_address_is_on_the_property(
+    cited: duckdb.DuckDBPyConnection, uid: str, papers: list[int], sharing: int
+) -> None:
+    got = sp.parcel(cited, uid)
+    assert got is not None
+    assert [d["instrument_uid"] for d in got["cited"]["rows"]] == [f"{SALES}:{n}" for n in papers]
+    assert (got["cited"]["total"], got["cited"]["sharing"]) == (len(papers), sharing)
+
+
+def test_an_address_only_list_is_told_as_a_lead(cited: duckdb.DuckDBPyConnection) -> None:
+    site = web.Site(cited, web.Page(sp.coverage(cited, {})))
+    one, two = _ok(site, f"/parcel?id={LOT}"), _ok(site, f"/parcel?id={LOT2}")
+    assert "Printed with this street address (1)" in one
+    assert "That is a lead, not proof." in one
+    assert "2 properties held here have this address, so which one is meant is not known." in two
+    found = _ok(site, "/search?q=12+Alpha+Test+St,+Testville")
+    assert "Lists that print this address (2)" in found
+    assert "SHERIFF SALE" in found
+    assert sp.CITED not in found
+    assert "Names recorded at this address" not in found
+    here = sp.find(cited, "12 Alpha Test St", "address", "54107")
+    assert (here["cited"]["total"], sp.find(cited, "12 Alpha Test St", "address", "54105")[
+        "cited"]["total"]) == (3, 0)  # fmt: skip

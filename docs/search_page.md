@@ -17,7 +17,7 @@ cannot read it through the browser. What was asked is not logged, and pages are 
 ## The search file
 
 It reads any search file. One file holds one state, or several (`--states AR LA AL`), made on this
-machine from the stored source files, so no one needs the 34 GB index. Thirty-nine places are
+machine from the stored source files, so no one needs the 34 GB index. Forty places are
 built and checked; see below:
 
 ```bash
@@ -37,8 +37,8 @@ says that it does not know.
 
 | Page | Shows |
 |---|---|
-| Results | properties with their value and owner; names, one line per set of name words (JR and SR share a line, and it says so), with the properties, debt papers (how many are paid off, how many do not print the side), mortgages and papers under it. The county is applied before a list is cut, and a cut list says how many there are |
-| Property | value as printed (appraised or assessed, and the year), owners, papers and tax lists that print this parcel number, and apart from those, debts, mortgages and court judgments under an owner's name. Where a state and a county each have a roll, the address is one roll's and the value is the newest year's that prints one; where two lists disagree on that year, both values are shown. A number only a paper or a tax list prints has a page too, which says it is not on the roll |
+| Results | properties with their value and owner; lists that print the address asked for; names, one line per set of name words (JR and SR share a line, and it says so), with the properties, debt papers (how many are paid off, how many do not print the side), mortgages and papers under it. The county is applied before a list is cut, and a cut list says how many there are |
+| Property | value as printed (appraised or assessed, and the year), owners, papers and tax lists that print this parcel number, and apart from those, debts, mortgages and court judgments under an owner's name. Where a state and a county each have a roll, the address is one roll's and the value is the newest year's that prints one; where two lists disagree on that year, both values are shown. A number only a paper or a tax list prints has a page too, which says it is not on the roll. Sheriff's sales, code violations and utility charges that print a street address and no owner or parcel number are listed apart when the street line is the property's, in its county, with the same ZIP or town: a lead, and the page says so when several properties share the address |
 | Name | properties, court judgments and cases (the judgments the name owes, those that do not say who owes, those it won, those another party owes, and cases with none held), debts, mortgages, payoffs, deeds and other papers by the side the name is on; linked names; addresses |
 | What it covers | per county: properties, recorded papers and their dates, papers held with no name and no parcel number, tax lists, and the first and last day its sources were read |
 
@@ -276,6 +276,18 @@ or housing decisions (FCRA).
   parcel numbers and 7 of 44 tried did not find the property. They are read as addresses now, and
   92 of 92 tried are found.
 
+**North Carolina** (3.6 GB, 2 January 2027)
+
+- 5,948,958 properties in 99 of the 100 counties (none for Clay); 2,807,655 have their street
+  address. The state roll's stored copy lacks the rest (next section).
+- 1,217,292 recorded papers, December 2016 to December 2026, in nine counties: Avery, Columbus,
+  Forsyth, McDowell, Orange, Robeson, Surry, Transylvania and Yancey. 87,162 of them, in Forsyth and
+  Surry, are tied to their property. The rest are found by name only.
+- The recorder index of Johnston had not finished loading, so it is not in the file.
+- No court judgments are held as court cases.
+- 109,201 code violations in Greensboro and Fayetteville print an address only, and their counties'
+  rolls hold no street address, so they are found by typing the address and not on a property.
+
 ## Addresses the stored rolls lack
 
 Some rolls were stored before their configs named the address field, as West Virginia's was. On
@@ -315,14 +327,18 @@ which is the owner's decision. Until then those properties are found by owner or
 | Property page | 0.2 s, 0.8 s | 0.3 s, 0.7 s | 1.1 s, 2.3 s | 0.4 s, 0.6 s | 0.5 s, 1.0 s | 0.5 s, 1.2 s | 0.3 s, 0.5 s | 0.2 s, 0.6 s | 0.2 s, 0.3 s |
 | Name page | 0.5 s, 1.3 s | 0.6 s, 1.4 s | 0.5 s, 1.5 s | 0.5 s, 1.0 s | 0.6 s, 1.3 s | 0.7 s, 1.7 s | 0.3 s, 0.4 s | 0.2 s, 0.7 s | 0.2 s, 0.3 s |
 
-| Question | AZ CT | Minnesota | MD MA | Illinois | TN GA | NV UT |
-|---|---|---|---|---|---|---|
-| Properties | 4,768,276 | 3,036,501 | 6,294,383 | 4,953,772 | 6,216,183 | 2,338,279 |
-| Name | 1.8 s, 3.0 s | 0.9 s, 1.6 s | 1.3 s, 2.5 s | 1.7 s, 3.3 s | 1.6 s, 2.6 s | 1.4 s, 2.1 s |
-| Address | 1.5 s, 2.5 s | 0.6 s, 0.9 s | 1.5 s, 2.5 s | 1.2 s, 3.6 s | 2.0 s, 3.3 s | 0.9 s, 1.5 s |
-| Parcel number | 1.1 s, 1.4 s | 0.7 s, 0.7 s | 1.6 s, 1.9 s | 1.5 s, 2.2 s | 1.3 s, 1.8 s | 0.6 s, 0.8 s |
-| Property page | 0.7 s, 1.2 s | 0.3 s, 0.6 s | 1.1 s, 1.5 s | 1.5 s, 3.0 s | 0.5 s, 1.1 s | 0.2 s, 1.0 s |
-| Name page | 0.4 s, 0.9 s | 0.3 s, 0.6 s | 0.7 s, 1.4 s | 0.6 s, 1.7 s | 0.5 s, 1.1 s | 0.4 s, 0.7 s |
+| Question | AZ CT | Minnesota | MD MA | Illinois | TN GA | NV UT | N. Carolina |
+|---|---|---|---|---|---|---|---|
+| Properties | 4,768,276 | 3,036,501 | 6,294,383 | 4,953,772 | 6,216,183 | 2,338,279 | 5,948,958 |
+| Name | 1.8 s, 3.0 s | 0.9 s, 1.6 s | 1.2 s, 2.5 s | 1.8 s, 3.1 s | 1.6 s, 2.6 s | 1.4 s, 2.1 s | 1.4 s, 2.5 s |
+| Address | 1.5 s, 2.5 s | 0.6 s, 0.9 s | 1.1 s, 1.6 s | 0.9 s, 2.7 s | 2.0 s, 3.3 s | 0.9 s, 1.5 s | 1.1 s, 1.8 s |
+| Parcel number | 1.1 s, 1.4 s | 0.7 s, 0.7 s | 1.4 s, 1.6 s | 1.3 s, 1.9 s | 1.3 s, 1.8 s | 0.6 s, 0.8 s | 1.3 s, 1.5 s |
+| Property page | 0.7 s, 1.2 s | 0.3 s, 0.6 s | 0.7 s, 0.7 s | 0.7 s, 1.8 s | 0.5 s, 1.1 s | 0.2 s, 1.0 s | 0.7 s, 1.0 s |
+| Name page | 0.4 s, 0.9 s | 0.3 s, 0.6 s | 0.4 s, 1.0 s | 0.1 s, 0.6 s | 0.5 s, 1.1 s | 0.4 s, 0.7 s | 0.5 s, 0.7 s |
+
+MD MA, Illinois and North Carolina were timed after short lists of papers were looked up by position
+(2 January): property pages took 1.1 s and 1.5 s in the first two before it. The other files were
+timed before.
 
 Most of a name search is the index's own name scoring (`equity.search.rank`). Slower than that: a
 post office box in wide use (2 seconds in West Virginia, up to 10 in the larger files), the page of
@@ -350,16 +366,20 @@ minute.
 | Illinois | 200 | 200 | none held |
 | TN GA | 200 | 200 | 225 |
 | NV UT | 200 | 200 | 222 |
+| North Carolina | 200 | 200 | none held |
 
-- **Values alone**: 3,000 more properties in each of the last thirteen files, all the source's own.
-- **Nothing left out**: in the last ten files the page's own totals are every property, paper, sale
+- **Printed with an address only**: 71 such records in Minnesota, North Carolina, Illinois and
+  Maryland, each matched to a property by street, county and ZIP or town. All 71 were found by
+  address, 66 on the property's page; the other five are past the newest 60 a page lists.
+- **Values alone**: 3,000 more properties in each of the last fourteen files, all the source's own.
+- **Nothing left out**: in the last eleven files the page's own totals are every property, paper, sale
   and judgment in storage, but for 10,536 redemptions on Linn County, Iowa's tax-sale list, which
   are on their property's page and not in the totals, and 5,376 notices that a Utah tax warrant
   was paid, which print no name: each marks its warrant "paid off" on the debtor's page.
 - **Against West Virginia's own roll, live**: 150 properties. Owner, value and year the same on all.
 - **Typed back in**: names, addresses and parcel numbers taken from the records, 585 in West
-  Virginia, 240 in Indiana and in each of the last two files, 200 in Pennsylvania and 180 in each other. All found their own
-  record but three: a street name with no house number, a house number with a one-letter street, and
+  Virginia, 240 in Indiana, Tennessee and Georgia, and Nevada and Utah, 200 in Pennsylvania and 180 in each
+  of the others. All found their own record but three: a street name with no house number, a house number with a one-letter street, and
   a four-digit parcel number, which is read as a name.
 - **Mail in Canada**: 25 owners' addresses typed with their province, all found. About 9,700 addresses in
   the Arizona and Connecticut file are in Canada.

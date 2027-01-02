@@ -23,7 +23,7 @@ from equity import search
 from equity.adapters.recorder_platform import support_or_medical_lien
 from equity.forensic import HOLDS, OWES
 from equity.geo import counties
-from equity.search_index import DEBT_TYPES, not_restricted, restricted_sources
+from equity.search_index import DEBT_TYPES, by_key, not_restricted, restricted_sources
 
 LOANS = ("MORTGAGE", "DEED_OF_TRUST", "LAND_CONTRACT", "ASSIGNMENT", "MODIFICATION")
 MAX_NAMES = 40  # names on a results page, and with "show more"
@@ -633,7 +633,8 @@ def find(con: duckdb.DuckDBPyConnection, q: str, how: str = "auto", county: str 
     none = {"rows": [], "total": 0}
     ready(con)
     out: dict[str, Any] = {"q": q, "kind": kind, "parcels": none, "mailed": none, "parties": none,
-                           "names": [], "more": 0, "unread": 0, "kept_back": 0}  # fmt: skip
+                           "cited": none, "names": [], "more": 0, "unread": 0,
+                           "kept_back": 0}  # fmt: skip
     out["notes"] = []
     if not q:
         return out
@@ -675,6 +676,9 @@ def at_address(con: duckdb.DuckDBPyConnection, q: str, county: str | None,
             WHERE left(jurisdiction, 5) = ? AND list_contains(?, source_id || ':' || party_id)""",
                                                  [county, list(parties)]).fetchall()}  # fmt: skip
         parties = {r: p for r, p in parties.items() if r in inside}
+    spots = [x for x, p in parties.items() if p["raw_name"] == CITED]
+    cited = cited_papers(con, [(x.split(":", 1)[0], x.split(":", 1)[1]) for x in spots], hidden)
+    parties = {x: p for x, p in parties.items() if p["raw_name"] != CITED}
     mailed = [u for u in owned_by(con, list(parties)) if u not in set(here)
               and county in (None, u[:5])]  # fmt: skip
     # one line per name: a roll repeats an owner for each property
@@ -688,6 +692,7 @@ def at_address(con: duckdb.DuckDBPyConnection, q: str, county: str | None,
         "parcels": lots(con, here, hidden),
         "mailed": lots(con, mailed, hidden),
         "parties": {"rows": rows[:MAX_PARTIES], "total": len(rows)},
+        "cited": cited,
         "notes": notes,
     }
 
@@ -763,12 +768,74 @@ def unsplit_at(con: duckdb.DuckDBPyConnection, q: str) -> list[dict[str, Any]]:
             for h in _streets(street_of(a)) for x in want.get(h, ())
         ):  # fmt: skip
             ids.append(a["address_id"])
+    if not ids:
+        return []
+    at = by_key(con, "names", "address_id", ids, "n")
     return _rows(con, f"""
         SELECT n.source_id || ':' || n.party_id AS ref, n.raw_name, n.party_kind, a.line1, a.city,
                a.state, a.zip5
         FROM names n JOIN addresses a USING (address_id)
-        WHERE list_contains(?, n.address_id) {open_names("n")}
-        ORDER BY n.raw_name, ref""", [ids]) if ids else []  # noqa: S608  # fmt: skip
+        WHERE {at} {open_names("n")}
+        ORDER BY n.raw_name, ref""")  # noqa: S608  # fmt: skip
+
+
+CITED = "CITED PROPERTY"  # what an adapter calls a place its source prints with no name
+
+
+def cited_papers(con: duckdb.DuckDBPyConnection, who: list[tuple[str, str]], hidden: Hidden,
+                 untied: bool = False) -> dict[str, Any]:  # fmt: skip
+    """Papers that print these places ((source_id, party_id)) and nobody's name (a sheriff's
+    sale, a code violation, an unpaid utility charge), the newest first; `untied`: only those
+    that print no parcel number either."""
+    if not who:
+        return {"rows": [], "total": 0}
+    docs = _rows(con, f"""
+        WITH said AS (SELECT DISTINCT source_id, instrument_uid FROM instrument_parties
+                      WHERE list_contains(?, party_id)
+                        AND list_contains(?, source_id || ':' || party_id))
+        SELECT DISTINCT {PAPER} FROM instruments SEMI JOIN said USING (source_id, instrument_uid)
+        WHERE {OPEN_DOC} ORDER BY recorded_on DESC NULLS LAST, instrument_uid""",  # noqa: S608
+                 [[p for _s, p in who], [f"{s}:{p}" for s, p in who]])  # fmt: skip
+    if untied and docs:
+        uids = [str(d["instrument_uid"]) for d in docs]
+        sql = f"""SELECT source_id, instrument_uid FROM instrument_parcels
+                  WHERE {_of(con, "instrument_parcels", uids)}"""  # noqa: S608
+        tied = set(con.execute(sql, [uids]).fetchall())
+        docs = [d for d in docs if (d["source_id"], d["instrument_uid"]) not in tied]
+    return {"rows": _drawn(con, docs[:MAX_PAPERS], hidden), "total": len(docs)}
+
+
+def cited_at(con: duckdb.DuckDBPyConnection, address_ids: list[str],
+             county: str) -> list[tuple[str, str]]:  # fmt: skip
+    """The places a county's sources print with no name, at these addresses."""
+    at = by_key(con, "names", "address_id", address_ids)
+    sql = f"""SELECT source_id, party_id FROM names WHERE {at} AND raw_name = ?
+              AND left(jurisdiction, 5) = ? {open_names()}"""  # noqa: S608
+    return [(str(a), str(b)) for a, b in con.execute(sql, [CITED, county]).fetchall()]
+
+
+def same_place(con: duckdb.DuckDBPyConnection, uid: str) -> tuple[list[str], int]:
+    """The addresses that are this parcel's own, by the matcher's rule (resolve.LOTS_SQL): the
+    same street line with a house number, and the same ZIP or the same town; and how many
+    properties of its county stand there."""
+    own = _rows(con, """SELECT DISTINCT street_key, zip5, upper(city) AS city
+                        FROM parcels JOIN addresses ON address_id = situs_address_id
+                        WHERE parcel_uid = ? AND regexp_matches(street_key, '^[0-9]+[A-Z]? .')""",
+                [uid])  # fmt: skip
+    if not own:
+        return [], 0
+    at = by_key(con, "addresses", "street_key", (o["street_key"] for o in own))
+    ids = [str(a["address_id"]) for a in _rows(con, f"""
+        SELECT address_id, street_key, zip5, upper(city) AS city FROM addresses
+        WHERE {at}""")  # noqa: S608
+        if any(a["street_key"] == o["street_key"]
+               and any(a[k] and a[k] == o[k] for k in ("zip5", "city")) for o in own)]  # fmt: skip
+    if not ids:
+        return [], 0
+    on = by_key(con, "parcels", "situs_address_id", ids)
+    ((n,),) = con.execute(f"""SELECT count(DISTINCT parcel_uid) FROM parcels
+        WHERE {on} AND left(parcel_uid, 5) = ?""", [uid[:5]]).fetchall()  # noqa: S608  # fmt: skip
+    return ids, int(n)
 
 
 def owned_by(con: duckdb.DuckDBPyConnection, refs: list[str]) -> list[str]:
@@ -785,6 +852,16 @@ def owned_by(con: duckdb.DuckDBPyConnection, refs: list[str]) -> list[str]:
 PAPER = "source_id, instrument_uid, doc_type, doc_type_raw, recorded_on, amount, consideration"
 
 
+FEW = 20  # papers looked up by their rows' positions: for more, reading the column is as quick
+
+
+def _of(con: duckdb.DuckDBPyConnection, table: str, uids: list[str]) -> str:
+    """The condition "a paper of this list", with the list itself as the query's parameter."""
+    said = "list_contains(?, instrument_uid)"
+    near = by_key(con, table, "instrument_uid", uids) if len(uids) <= FEW else ""
+    return f"{near} AND {said}" if near else said
+
+
 def _drawn(con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]],
            hidden: Hidden) -> list[dict[str, Any]]:  # fmt: skip
     """The papers with every party, the parcels they print and whether a recorded release cites
@@ -795,8 +872,8 @@ def _drawn(con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]],
     uids = list({d["instrument_uid"] for d in docs})
     sides: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     seen = set()
-    on = """SELECT DISTINCT source_id, instrument_uid, party_id, role
-            FROM instrument_parties WHERE list_contains(?, instrument_uid)"""
+    on = f"""SELECT DISTINCT source_id, instrument_uid, party_id, role
+             FROM instrument_parties WHERE {_of(con, "instrument_parties", uids)}"""  # noqa: S608
     for r in sorted(_with_names(con, _rows(con, on, [uids])), key=lambda r: str(r["role"])):
         line = (r["source_id"], r["instrument_uid"], r["role"], r["raw_name"])
         if line in seen:
@@ -806,8 +883,8 @@ def _drawn(con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]],
             r.update(raw_name=WITHHELD, name_key=None)
         sides[(r["source_id"], r["instrument_uid"])].append(r)
     printed: dict[tuple[str, str], list[str]] = defaultdict(list)
-    lots_on = """SELECT DISTINCT source_id, instrument_uid, parcel_uid FROM instrument_parcels
-                 WHERE list_contains(?, instrument_uid) ORDER BY parcel_uid"""
+    lots_on = f"""SELECT DISTINCT source_id, instrument_uid, parcel_uid FROM instrument_parcels
+                  WHERE {_of(con, "instrument_parcels", uids)} ORDER BY parcel_uid"""  # noqa: S608
     for a, b, lot in con.execute(lots_on, [uids]).fetchall():
         printed[(a, b)].append(str(lot))
     paid = search.released_docs(con, uids)
@@ -986,11 +1063,14 @@ def parcel(con: duckdb.DuckDBPyConnection, uid: str) -> dict[str, Any] | None:
         o["ref"] = f"{o['source_id']}:{o['party_id']}"
         o["mail"] = mail_of(mail.get(o["address_id"] or ""), hidden)
     seen = [o for o in owners if not hidden(o["raw_name"])]
+    spots, sharing = same_place(con, uid)
     return {
         **top, "uid": uid, "land_use": use[0]["land_use_desc"] if use else None,
         "acres": acres[0]["acres"], "sources": sorted({r["source_id"] for r in use}),
         "owners": seen, "kept_back": len(owners) - len(seen),
         "papers": papers, "on_it": len(docs), "tax_lists": lists,
+        "cited": {**cited_papers(con, cited_at(con, spots, uid[:5]), hidden, untied=True),
+                  "sharing": sharing},
         "same_name": same_name_debts(con, seen, on_it),
     }  # fmt: skip
 
