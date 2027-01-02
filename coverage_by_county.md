@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this copy, which is built from config alone.
 
-Cost model as the source rows state it: free (3917). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (3918). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -50,7 +50,7 @@ Cost model as the source rows state it: free (3917). Adapters never log in or pa
 | OH | 88 | 81 | 302 | 3 | parcels (72), recorder (11), sales (58), court (45), tax (77), liens (3), other (36) | parcels (1), other (2) |
 | OK | 77 | 12 | 28 | 5 | parcels (10), recorder (3), sales (5), court (3), tax (2), other (5) | court (1), tax (1), other (3) |
 | OR | 36 | 29 | 56 | 13 | parcels (25), recorder (12), sales (11), court (2), tax (2), other (4) | court (1), tax (1), liens (2), business (1), other (8) |
-| PA | 67 | 58 | 212 | 8 | parcels (52), recorder (11), sales (37), court (47), tax (49), liens (1), other (15) | parcels (2), tax (1), liens (2), business (1), other (2) |
+| PA | 67 | 58 | 213 | 8 | parcels (52), recorder (11), sales (37), court (47), tax (50), liens (1), other (15) | parcels (2), tax (1), liens (2), business (1), other (2) |
 | PR | 78 | 1 | 1 | 2 | sales (1) | parcels (2) |
 | RI | 5 | 2 | 9 | 14 | parcels (1), recorder (1), sales (4), tax (2), other (1) | parcels (10), tax (2), business (1), other (1) |
 | SC | 46 | 40 | 92 | 0 | parcels (32), recorder (4), sales (21), court (4), tax (30), other (1) | — |
@@ -2915,6 +2915,7 @@ Cost model as the source rows state it: free (3917). Adapters never log in or pa
 | Dauphin County | 42043 | Recorder index | `pa.dauphin.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Dauphin County | 42043 | Court cases | `pa.dauphin.civil_judgments` | api | free | by hand |  |  |  |  |  |
 | Dauphin County | 42043 | Court cases | `pa.dauphin.sheriff_sales` | bulk | free | by hand |  |  |  |  |  |
+| Dauphin County | 42043 | Tax | `pa.dauphin.upset_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Erie County | 42049 | Parcels / owners | `pa.erie.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Erie County | 42049 | Tax | `pa.erie.upset_sale` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Erie County | 42049 | Other | `pa.erie.excess_funds` | bulk | free | every 720 h, listing |  |  |  |  |  |
