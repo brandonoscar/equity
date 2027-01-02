@@ -125,6 +125,43 @@ def unread(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> No
     con.execute("DROP TABLE po_cd; DROP TABLE po_cd_ending")
 
 
+def court_ending(lake: Path, src: str, uids: list[str],
+                 config_dir: Path | None = None) -> str | None:  # fmt: skip
+    """The court-ending reading (module docstring) for these judgments of one source, or None
+    when the record states no such ending. For a source on a closed-case platform only
+    (equity.matching.claim_events.closed_case_sources: CountySuite); None for any other source
+    and for a judgment the court marks ended (satisfied, vacated or released): the caller reads
+    that ending from its own record. The claim package (equity.claim_package) reads this so the
+    payoff it prints agrees with what claims.payoffs and the exports print: a judgment whose
+    court printed a disposition the config does not map, or whose case the court closed with no
+    disposition on it, is a payoff not stated, never a figure. The precedence is payoffs.unread's:
+    an unread disposition, then a satisfied co-/same-/twin line, then a closed case."""
+    from equity.matching import claim_events
+
+    if not uids or src not in claim_events.closed_case_sources(config_dir):
+        return None
+    con = duckdb.connect()
+    try:
+        claim_events.build(con, lake, [src], "ce_rd", config_dir)
+        claim_events.endings(con, "ce_rd")
+        # uids are bound parameters below; only their count is inlined into the IN list.
+        rows = con.execute(
+            "SELECT coalesce(unread_dispositions, 0) > 0, coalesce(same_debtor_satisfied, false),"  # noqa: S608
+            " coalesce(co_debtor_satisfied, false), coalesce(twin_debtor_unknown, false),"
+            " coalesce(case_closed, false) FROM ce_rd_ending"
+            f" WHERE uid IN ({', '.join('?' for _ in uids)}) AND NOT coalesce(ended, false)",
+            uids,
+        ).fetchall()
+    finally:
+        con.close()
+    readings = ((0, DISPOSITION_NOT_READ), (1, SAME_DEBTOR_SATISFIED), (2, CO_DEBTOR_SATISFIED),
+                (3, TWIN_DEBTOR_UNKNOWN), (4, CASE_CLOSED))  # fmt: skip
+    for i, word in readings:
+        if any(r[i] for r in rows):
+            return word
+    return None
+
+
 def summary(con: duckdb.DuckDBPyConnection) -> dict[str, int]:
     """Labelled debts by source."""
     return dict(
