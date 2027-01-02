@@ -17,7 +17,7 @@ import pytest
 
 from equity import match_store as ms
 from equity.lake_sync import BUNDLE
-from equity.matching import bankruptcy, resolve
+from equity.matching import bankruptcy, claim_events, resolve
 from tests.match_runs import world
 
 SRC = Path(ms.__file__).parent
@@ -242,6 +242,31 @@ def test_another_list_of_columns_copies_the_source_again(
         "content_sha256"]  # fmt: skip
 
 
+def test_a_closed_case_source_reads_again_only_the_tables_that_lack_a_column(
+    make: Make, lake: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _parquet(lake / "xx.small/case_party/0.parquet", "SELECT 'c' AS case_uid, 'xx' AS source_id")
+    _parquet(lake / "xx.small/data_issue/0.parquet", "SELECT 'i' AS row_id, '{}' AS detail")
+    copier, _, bucket = make()
+    copier.run(BOTH)
+    before = json.loads(bucket.held["manifest/xx.small.json"])
+    assert set(before["tables"]) == {"party", "case_party"}
+    monkeypatch.setattr(ms, "_closed_case_sources", lambda: frozenset({"xx.small"}))
+    again, store, _ = make(bucket=bucket)
+    assert again.run(BOTH) == {}
+    got = {k.rsplit("/", 1)[0] for k, _ in store.gets if k.endswith(".parquet")}
+    assert got == {"xx.small/case_party", "xx.small/data_issue"}
+    found = ms.check(bucket, BOTH)
+    assert (found["broken"], found["stale"]) == ([], [])
+    assert found["rows"]["party"]["copy"] == 40_030
+    now = json.loads(bucket.held["manifest/xx.small.json"])
+    assert now["tables"]["case_party"]["left_out"] == []
+    assert now["tables"]["party"] == before["tables"]["party"]
+    third, store, _ = make(bucket=bucket)
+    third.run(BOTH)
+    assert store.gets == []
+
+
 def test_the_cap_stops_the_copy_before_it_is_passed_and_a_later_run_finishes(
     make: Make, lake: Path
 ) -> None:
@@ -311,7 +336,7 @@ def test_a_pack_short_of_rows_or_values_is_refused(tmp_path: Path) -> None:
     a = tmp_path / "a.parquet"
     _parquet(a, PARTIES.format(0, 10))
     real, connect = duckdb.DuckDBPyConnection.execute, duckdb.connect
-    assert ms.pack([a], "party", tmp_path / "ok.parquet").rows == 10
+    assert ms.pack([a], "party", tmp_path / "ok.parquet", "xx.any").rows == 10
 
     class Short:
         """A connection that writes one row too few."""
@@ -331,7 +356,7 @@ def test_a_pack_short_of_rows_or_values_is_refused(tmp_path: Path) -> None:
     with pytest.MonkeyPatch.context() as mp:
         mp.setattr(ms.duckdb, "connect", Short)
         with pytest.raises(RuntimeError, match="10 rows stored, 10 read, 9 packed"):
-            ms.pack([a], "party", tmp_path / "short.parquet")
+            ms.pack([a], "party", tmp_path / "short.parquet", "xx.any")
 
 
 def test_private_numbers_are_cut_from_names_and_text(tmp_path: Path) -> None:
@@ -341,7 +366,7 @@ def test_private_numbers_are_cut_from_names_and_text(tmp_path: Path) -> None:
         ('3', '000-00-0000', NULL), ('4', 'TESTCO SSN 000-00-0000', 'TESTCO SSN 000 00 0000'),
         ('5', 'O''TESTOWNER FIVE', NULL), ('6', NULL, NULL))
         t(party_id, raw_name, org_name_norm)""")  # fmt: skip
-    done = ms.pack([names], "party", tmp_path / "n2.parquet")
+    done = ms.pack([names], "party", tmp_path / "n2.parquet", "xx.any")
     got = dict(duckdb.execute(f"SELECT party_id, raw_name FROM '{tmp_path}/n2.parquet'").fetchall())
     assert got == {"1": "TESTOWNER ONE", "2": "TESTOWNER TWO", "3": "-", "4": "TESTCO",
                    "5": "O'TESTOWNER FIVE", "6": None}  # fmt: skip
@@ -351,7 +376,7 @@ def test_private_numbers_are_cut_from_names_and_text(tmp_path: Path) -> None:
     lines = tmp_path / "d.parquet"
     _parquet(lines, "SELECT 'c' AS case_uid, 'Debtor born January 2, 1900, files' AS text, "
              "'000-00-0000' AS source_id")  # fmt: skip
-    ms.pack([lines], "docket_entry", tmp_path / "d2.parquet")
+    ms.pack([lines], "docket_entry", tmp_path / "d2.parquet", "xx.any")
     text, kept = duckdb.execute(f"SELECT text, source_id FROM '{tmp_path}/d2.parquet'").fetchall()[
         0
     ]
@@ -363,7 +388,7 @@ def test_files_whose_columns_differ_pack_together(tmp_path: Path) -> None:
     _parquet(tmp_path / "a.parquet", "SELECT 'p' AS parcel_uid, 1 AS tax_year")
     _parquet(tmp_path / "b.parquet", "SELECT 'q' AS parcel_uid, 2 AS tax_year, true AS homestead")
     done = ms.pack([tmp_path / "a.parquet", tmp_path / "b.parquet"], "parcel_assessment",
-                   tmp_path / "c.parquet")  # fmt: skip
+                   tmp_path / "c.parquet", "xx.any")  # fmt: skip
     assert done.rows == 2
     assert duckdb.execute(f"SELECT * FROM '{tmp_path}/c.parquet' ORDER BY 1").fetchall() == [
         ("p", 1, None), ("q", 2, True)]  # fmt: skip
@@ -402,12 +427,14 @@ def test_batches_hold_the_limits_and_every_file(monkeypatch: pytest.MonkeyPatch)
     assert got == [["00", "01", "02"], ["03"], ["04"], ["05"], ["06"]]
 
 
-def _asked() -> dict[str, set[str]]:
+def _asked() -> tuple[dict[str, set[str]], dict[str, set[str]]]:
     """Every column the code of a match run asks a lake table for: each
-    _view(con, name, lake, sources, "table", COLS) in equity/matching, and bankruptcy's own."""
+    _view(con, name, lake, sources, "table", COLS) in equity/matching, and bankruptcy's own.
+    Second, those asked only of `closed`, claim_events' name for the closed-case sources."""
     asked: dict[str, set[str]] = {t: set(c) for t, c in resolve.COLUMNS.items()}
     for table, cols in bankruptcy.COLS.items():
         asked[table] |= set(cols)
+    of_closed: dict[str, set[str]] = {}
     calls = 0
     for path in sorted((SRC / "matching").glob("*.py")):
         module = importlib.import_module(f"equity.matching.{path.stem}")
@@ -426,22 +453,29 @@ def _asked() -> dict[str, set[str]]:
                 named = {str(k.value) for k in cols.keys if isinstance(k, ast.Constant)}
                 if None in cols.keys:  # {**COLUMNS[table], more}: those are in already
                     assert "'COLUMNS'" in ast.dump(cols), ast.dump(node)
-            asked.setdefault(str(table.value), set()).update(named)
+            closed = path.stem == "claim_events" and getattr(node.args[3], "id", "") == "closed"
+            into = of_closed if closed else asked
+            into.setdefault(str(table.value), set()).update(named)
             calls += 1
     assert calls > 20  # the reading above still finds the calls
-    return asked
+    return asked, of_closed
 
 
 def test_every_column_the_matcher_reads_is_copied() -> None:
-    asked = _asked()
+    asked, of_closed = _asked()
+    assert "data_issue" in of_closed
+    closed = "pa.york.civil_judgments"
+    assert closed in claim_events.closed_case_sources()
     for table in resolve.TABLES_READ:
-        assert table in ms.COLUMNS, table
-        missing = asked.get(table, set()) - set(ms.wanted(table))
-        assert not missing, f"{table}: {sorted(missing)}"
+        assert table in ms.COLUMNS or table in of_closed, table
+        for source, cols in (("xx.any", asked), (closed, asked), (closed, of_closed)):
+            if table in cols:
+                missing = cols[table] - set(ms.wanted(table, source))
+                assert not missing, f"{table}: {sorted(missing)}"
 
 
 def test_no_birth_date_or_ssn_column_is_copied() -> None:
-    for table, cols in ms.COLUMNS.items():
+    for table, cols in [*ms.COLUMNS.items(), *ms.CLOSED_CASE_COLUMNS.items()]:
         assert not [c for c in cols if re.search(r"ssn|birth|dob|social", c)], table
 
 

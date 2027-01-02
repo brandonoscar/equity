@@ -32,6 +32,7 @@ from --account or CLOUDFLARE_ACCOUNT_ID.
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import http.client
 import json
@@ -119,6 +120,15 @@ COLUMNS: dict[str, tuple[str, ...]] = {
     "clock_event": ("row_id", "source_id", "judgment_uid", "event", "event_date"),
     "record_coverage": ("county_fips", "record_class", "covered_from", "covered_to", "complete"),
 }  # fmt: skip
+# What a match reads besides, of the sources whose court marks a case closed
+# (equity.matching.claim_events.closed_case_sources).
+CLOSED_CASE_COLUMNS: dict[str, tuple[str, ...]] = {
+    "court_case": ("row_id", "status"),
+    "case_party": ("source_id",),
+    "claim_holder": ("source_id",),
+    "judgment_obligor": ("role",),
+    "data_issue": ("row_id", "source_id", "issue_code", "detail"),
+}
 ALWAYS = ("superseded_at",)  # on every table: whether a later row replaced this one
 
 
@@ -278,8 +288,23 @@ def _files(paths: Iterable[Path]) -> str:
     return "[" + ", ".join(_sql(p.as_posix()) for p in paths) + "]"
 
 
-def wanted(table: str) -> tuple[str, ...]:
-    return (*COLUMNS[table], *ALWAYS)
+@functools.cache
+def _closed_case_sources() -> frozenset[str]:
+    from equity.matching.claim_events import closed_case_sources
+
+    return closed_case_sources()
+
+
+def columns_of(source: str) -> dict[str, tuple[str, ...]]:
+    """The tables and columns copied of one source."""
+    if source not in _closed_case_sources():
+        return COLUMNS
+    more = CLOSED_CASE_COLUMNS
+    return {t: (*COLUMNS.get(t, ()), *more.get(t, ())) for t in {**COLUMNS, **more}}
+
+
+def wanted(table: str, source: str) -> tuple[str, ...]:
+    return (*columns_of(source)[table], *ALWAYS)
 
 
 def fetch(lake: Lake, key: str, size: int, tag: str, columns: Sequence[str], dest: Path) -> None:
@@ -339,7 +364,7 @@ class Packed:
     left_out: list[str]  # columns stored but not copied
 
 
-def pack(files: Sequence[Path], table: str, out: Path) -> Packed:
+def pack(files: Sequence[Path], table: str, out: Path, source: str) -> Packed:
     """Write the files' rows, with the table's copied columns only, to one file. Raises unless it
     has as many rows, and as many values in each column, as they have."""
     with duckdb.connect() as con:
@@ -349,7 +374,7 @@ def pack(files: Sequence[Path], table: str, out: Path) -> Packed:
         con.execute(f"SET temp_directory = {_sql(out.parent / (out.name + '.spill'))}")
         src = f"read_parquet({_files(files)}, union_by_name = true)"
         have = {r[0]: r[1] for r in con.execute(f"DESCRIBE SELECT * FROM {src}").fetchall()}  # noqa: S608
-        cols = [c for c in wanted(table) if c in have]
+        cols = [c for c in wanted(table, source) if c in have]
         if not cols:
             raise ValueError(f"{table}: none of its copied columns are stored")
         text = {c for c in cols if have[c] == "VARCHAR" and c not in _KEYS and not _KEY.search(c)}
@@ -434,7 +459,7 @@ class Copier:
     def listed(self, source: str) -> tuple[dict[str, tuple[int, str]], dict[str, Any]]:
         top, folders = self.lake.list_tags(f"{source}/")
         tables = {}
-        for table in sorted(set(folders) & set(COLUMNS)):
+        for table in sorted(set(folders) & set(columns_of(source))):
             files = {n: v for n, v in self.lake.list_tags(f"{source}/{table}/")[0].items()
                      if n.endswith(".parquet")}  # fmt: skip
             if files:
@@ -444,10 +469,14 @@ class Copier:
     def source(self, source: str, stored: dict[str, Any] | None) -> dict[str, Any]:
         """Copy one source and return its manifest; `stored` itself when nothing has changed."""
         top, tables = self.listed(source)
+        # a table of the same stored files, packed with every column it has of those wanted now
+        kept = {t for t, f in tables.items() if stored and t in stored["tables"]
+                and stored["files"].get(t) == {n: list(v) for n, v in f.items()}
+                and not set(stored["tables"][t]["left_out"]) & set(wanted(t, source))}  # fmt: skip
         files = {t: {n: list(v) for n, v in f.items()} for t, f in tables.items()}
         state = list(top[BUNDLE]) if BUNDLE in top else None
         if (stored and stored["files"] == files and stored["state"] == state
-                and stored["columns"] == _digest(COLUMNS)):  # fmt: skip
+                and stored["columns"] == _digest(columns_of(source))):  # fmt: skip
             return stored
         sent: dict[str, tuple[int, str]] = {}
         made: dict[str, Any] = {}
@@ -458,8 +487,13 @@ class Copier:
         shutil.rmtree(work, ignore_errors=True)
         try:
             for table, listing in tables.items():
-                key = [_digest(COLUMNS), files[table]]
+                key = [_digest(columns_of(source)), files[table]]
                 here: dict[str, tuple[int, str]] = {}
+                if stored and table in kept:
+                    made[table] = stored["tables"][table]
+                    sent |= {k: (int(n), str(md5)) for k, (n, md5) in stored["objects"].items()
+                             if k.startswith(f"{LAKE}{source}/{table}/")}  # fmt: skip
+                    continue
                 if (old := before.get(table)) and old["key"] == key:
                     made[table] = old["made"]
                     here = {k: (int(n), str(md5)) for k, (n, md5) in old["sent"].items()}
@@ -482,8 +516,9 @@ class Copier:
         for name, (size, md5) in sent.items():
             if held.get(name) != (size, md5):
                 raise RuntimeError(f"{name}: the bucket holds {held.get(name)}, sent {(size, md5)}")
-        manifest = {"source": source, "columns": _digest(COLUMNS), "state": state, "files": files,
-                    "tables": made, "objects": {k: list(v) for k, v in sent.items()},
+        manifest = {"source": source, "columns": _digest(columns_of(source)), "state": state,
+                    "files": files, "tables": made,
+                    "objects": {k: list(v) for k, v in sent.items()},
                     "counts": json.loads(counts) if counts else None}  # fmt: skip
         self.bucket.upload(f"{MANIFEST}{source}.json", json.dumps(manifest).encode())
         self.save_spent()
@@ -501,7 +536,7 @@ class Copier:
         for batch in _batches(listing):
             work.mkdir(parents=True, exist_ok=True)
             jobs = [self._files.submit(fetch, self.lake, f"{source}/{table}/{n}", *listing[n],
-                                       wanted(table), work / n) for n in batch]  # fmt: skip
+                                       wanted(table, source), work / n) for n in batch]  # fmt: skip
             try:
                 for job in jobs:
                     job.result()
@@ -515,7 +550,7 @@ class Copier:
             name = f"pack-{total['packs']:05d}.parquet"
             out = work.parent / f"{table}-{name}"
             with self._packing:
-                done = pack([work / n for n in batch], table, out)
+                done = pack([work / n for n in batch], table, out, source)
             shutil.rmtree(work)
             self._send(f"{LAKE}{source}/{table}/{name}", out, sent)
             out.unlink()
