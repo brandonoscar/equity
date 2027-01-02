@@ -1390,6 +1390,7 @@ sources:
   pa.berks.sheriff_sale_results: foreclosure
   pa.berks.tax_sale_sold: tax_delinquency
   pa.butler.upset_sale: tax_delinquency
+  pa.dauphin.upset_sale: tax_delinquency
   pa.butler.judicial_sales: tax_delinquency
   pa.butler.repository_list: tax_delinquency
   pa.cambria.unsold_tax_properties: tax_delinquency

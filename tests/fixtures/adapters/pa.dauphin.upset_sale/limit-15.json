@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "municipality": "CITY OF HARRISBURG - Ward 01",
+   "owners": "TESTOWNER 8B7BA0",
+   "parcel_number": "01-007-052-000-0000",
+   "printed_on": "2026-09-28",
+   "sale_number": "3",
+   "sale_price": "14,905.00",
+   "site_address": "7402 TEST ST"
+  },
+  {
+   "municipality": "CITY OF HARRISBURG - Ward 01",
+   "owners": "TESTOWNER 9018DE LLC",
+   "parcel_number": "01-032-022-000-0000",
+   "printed_on": "2026-09-28",
+   "sale_number": "17",
+   "sale_price": "60,362.94",
+   "site_address": "6792 TEST ST"
+  },
+  {
+   "municipality": "CITY OF HARRISBURG - Ward 01",
+   "owners": "TESTOWNER 5FCA89",
+   "parcel_number": "01-035-005-000-0000",
+   "printed_on": "2026-09-28",
+   "sale_number": "18",
+   "sale_price": "9,392.19",
+   "site_address": "183 TEST ST"
+  },
+  {
+   "municipality": "CITY OF HARRISBURG - Ward 01",
+   "owners": "TESTOWNER 1ED528",
+   "parcel_number": "01-035-007-000-0000",
+   "printed_on": "2026-09-28",
+   "sale_number": "19",
+   "sale_price": "10,853.29",
+   "site_address": "6929 TEST ST"
+  },
+  {
+   "municipality": "CITY OF HARRISBURG - Ward 01",
+   "owners": "TESTOWNER 2AE789",
+   "parcel_number": "01-035-034-000-0000",
+   "printed_on": "2026-09-28",
+   "sale_number": "27",
+   "sale_price": "405,421.87",
+   "site_address": "7793 TEST ST"
+  },
+  {
+   "municipality": "CITY OF HARRISBURG - Ward 01",
+   "owners": "TESTOWNER 80F978 LLC",
+   "parcel_number": "02-007-011-000-0000",
+   "printed_on": "2026-09-28",
+   "sale_number": "41",
+   "sale_price": "12,140.20",
+   "site_address": "8454 TEST ST"
+  },
+  {
+   "municipality": "CITY OF HARRISBURG - Ward 01",
+   "owners": "TESTOWNER C8271C",
+   "parcel_number": "02-012-020-000-0000",
+   "printed_on": "2026-09-28",
+   "sale_number": "48",
+   "sale_price": "1,510.69",
+   "site_address": "4702 TEST ST"
+  },
+  {
+   "municipality": "CITY OF HARRISBURG - Ward 01",
+   "owners": "TESTOWNER 006984 LLC",
+   "parcel_number": "02-012-063-000-0000",
+   "printed_on": "2026-09-28",
+   "sale_number": "49",
+   "sale_price": "3,429.95",
+   "site_address": "8753 TEST ST"
+  },
+  {
+   "municipality": "CITY OF HARRISBURG - Ward 01",
+   "owners": "TESTOWNER 3860FE",
+   "parcel_number": "02-018-005-000-0000",
+   "printed_on": "2026-09-28",
+   "sale_number": "58",
+   "sale_price": "5,520.56",
+   "site_address": "2702 TEST ST"
+  },
+  {
+   "municipality": "CITY OF HARRISBURG - Ward 01",
+   "owners": "TESTOWNER 11E839",
+   "parcel_number": "02-018-029-000-0000",
+   "printed_on": "2026-09-28",
+   "sale_number": "59",
+   "sale_price": "37,146.91",
+   "site_address": "5121 TEST ST"
+  },
+  {
+   "municipality": "CITY OF HARRISBURG - Ward 01",
+   "owners": "TESTOWNER CE33F1",
+   "parcel_number": "02-019-057-000-0000",
+   "printed_on": "2026-09-28",
+   "sale_number": "77",
+   "sale_price": "4,136.69",
+   "site_address": "2517 TEST ST"
+  },
+  {
+   "municipality": "CITY OF HARRISBURG - Ward 01",
+   "owners": "TESTOWNER 9B21DB LLC",
+   "parcel_number": "02-020-017-000-0000",
+   "printed_on": "2026-09-28",
+   "sale_number": "78",
+   "sale_price": "14,138.30",
+   "site_address": "8885 TEST ST"
+  },
+  {
+   "municipality": "CITY OF HARRISBURG - Ward 01",
+   "owners": "TESTOWNER C6BBBD LLC",
+   "parcel_number": "02-020-024-000-0000",
+   "printed_on": "2026-09-28",
+   "sale_number": "80",
+   "sale_price": "9,062.35",
+   "site_address": "3499 TEST ST"
+  },
+  {
+   "municipality": "CITY OF HARRISBURG - Ward 01",
+   "owners": "TESTOWNER 7FB7E7",
+   "parcel_number": "02-021-027-000-0000",
+   "printed_on": "2026-09-28",
+   "sale_number": "87",
+   "sale_price": "8,147.24",
+   "site_address": "1778 TEST ST"
+  },
+  {
+   "municipality": "CITY OF HARRISBURG - Ward 01",
+   "owners": "TESTOWNER C0B032",
+   "parcel_number": "02-021-048-000-0000",
+   "printed_on": "2026-09-28",
+   "sale_number": "89",
+   "sale_price": "2,630.58",
+   "site_address": "6224 TEST ST"
+  }
+ ],
+ "url": "https://www.dauphincounty.gov/docs/default-source/tax-assessments/tax-claim/salelist82af5359-d8e6-4d94-8e68-f86f1e19baee.pdf"
+}

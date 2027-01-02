@@ -1006,7 +1006,7 @@ Found and loaded: `pa.cambria.parcels`, `pa.scranton.parcels` and, from the Virg
 | Tillamook OR | ArcGIS Online, query.co.tillamook.or.us/PSO | only Bay City's 1,823 taxlots, in a student's account; the county's property search needs a browser running its JavaScript |
 | Cumberland TN | `CumberlandCoParcels_0423` (65,395 parcels with owners), the state's assessment site | the layer is in an unnamed person's account with no licence or source; assessment.cot.tn.gov answers 403 |
 
-## Pilot counties: unpaid property tax, checked 2026-12-30
+## Pilot counties: unpaid property tax, checked 2026-12-30 and 2027-01-01
 
 Property tax is paid ahead of a judgment, so a parcel's unpaid tax comes off its equity first.
 
@@ -1015,10 +1015,17 @@ Property tax is paid ahead of a judgment, so a parcel's unpaid tax comes off its
 | Westchester NY | No county list: each city and town enforces its own taxes | See the cities and towns below |
 | Mount Vernon NY | Every property two or more years behind, December 18, 2024 (660 rows, owner and amount) | **Built**: `ny.mount_vernon.delinquent_taxes` |
 | Mount Vernon NY | 2026 foreclosure petition; September and December 2025 lien sale lists | Not read: the same liens under the same serial numbers. The petition prints no amount |
-| Yonkers, Greenburgh NY | Not known | The sites answer 403 to every request |
+| Yonkers, Greenburgh, Rye city, Harrison, Lewisboro, Ardsley, Dobbs Ferry NY | Not known (search shows a 2023 Lewisboro petition) | The sites turn every automated request away |
+| Sleepy Hollow NY | Tax Lien Sale 2025: about 45 properties, $337,937.19, scanned May 13, 2025 | Not read: a picture with no text layer, and no OCR is used. No 2026 list posted |
+| Hastings-on-Hudson NY | A Tax Liens workbook, linked from its tax page | Not read: it is kept on SharePoint, whose robots.txt is `Disallow: /` |
+| Mount Kisco NY | March 2026 petition | Not read: one property, last day to redeem September 17, 2026. Other balances by telephone only |
+| Tarrytown NY | Notice of its March sale | No list posted: it is kept in print at the treasurer's office |
 | Peekskill NY | A 2026 petition is reported in the press; the city sends its list to people who sign up | No file linked from the pages read |
 | Town of Rye NY | January 2025 petition | The page is gone |
-| White Plains, New Rochelle, other towns | Published in a newspaper (White Plains says so) | No list found on their sites; not every page was read |
-| Butler PA | Upset, judicial, repository and surplus lists | Already read: `pa.butler.upset_sale` and three more |
-| Dauphin PA | Upset and judicial sale lists | Taken down after the 2026 sales; look again before the 2027 upset sale |
+| White Plains NY | Properties the city already took for taxes (December 5, 2025); the lien sale runs in a newspaper | Not read: the city's own lots, no one's debt |
+| New Rochelle; Bedford, Cortlandt, Eastchester, Mamaroneck, Mount Pleasant, New Castle, North Castle, North Salem, Pelham, Scarsdale, Somers, Yorktown; villages of Briarcliff Manor, Buchanan, Croton-on-Hudson, Irvington, Larchmont, Mamaroneck, Pelham, Pleasantville, Port Chester, Tuckahoe NY | Nothing | No list on the tax, treasurer and notice pages (up to 15 pages a site) |
+| Bronxville, Elmsford, Ossining, Pelham Manor, Pound Ridge, Rye Brook NY | Not known | The site did not answer, or gave no list of its pages |
+| Butler PA | Upset (2026), judicial, repository and surplus lists | Already read: `pa.butler.upset_sale` and three more |
+| Dauphin PA | 2026 upset sale list, printed September 28, 2026: 327 properties, $5,781,464.24 | **Built**: `pa.dauphin.upset_sale`. The county took the link down after the sale but still serves the file; the 2027 list is due in mid-August 2027, at a new address |
+| Dauphin PA | Judicial sale list | Taken down after the 2026 sale |
 | Dauphin PA | Repository list, November 16, 2026 (7 pages) | Not read: no owner, no tax owed and an empty bid column, for lots no one bought, some since 1983 |
