@@ -90,9 +90,14 @@
   count: {encumbrances: 0}
   says: [not covered, recorded documents]
 - ask: Crowd owner 11 in Kentucky, what is ahead of BIGCO there? (short)
+  why: the county's recorder holds no mortgages tied to a parcel, so senior mortgage debt is
+    unknown, not zero (search_index "senior debt is unknown, not zero"); equity behind the lien
+    can't be stated, even though BIGCO's lien is rank 1 at a value of 110000
   tool: lien_stack
   args: {parcel: 21001-010, lien: kj10, form: short}
-  has: {value: 110000, position.rank: 1, position.equity_behind_lien: 110000, positions.0.amount: 6000}
+  has: {value: 110000, position.rank: 1, position.equity_behind_lien: null,
+        position.senior_amount_unknown: ['21001: county not fully searched for mortgages'],
+        positions.0.amount: 6000}
 - ask: Stack for 23 ELM by the county's own number, 23
   why: the parcel tool finds the parcel by it, so an empty stack would read as a clean title
   tool: lien_stack

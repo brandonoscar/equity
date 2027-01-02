@@ -1823,12 +1823,13 @@ def priority_stack(
     unjoined = _unjoined(con, parcel)
     maybe += [{"instrument_uid": f"{x['source_id']}: parcel numbers not the roll's",
                "recorded_on": date.min} for x in unjoined]  # fmt: skip
-    # the county's mortgages can't all be found by parcel (under SEARCHED_SHARE are tied): an
-    # open loan may be untied to this parcel, so its equity is not known either — the same gate
-    # equity.claim_package applies, kept here so the two equity paths agree
+    # the county is not confirmed `searched` for mortgages (under SEARCHED_SHARE of them are tied
+    # to a parcel, or none are): an open loan may be senior and untied to this parcel, so its
+    # equity is unknown, not the full value ("senior debt is unknown, not zero"). The same gate
+    # equity.claim_package applies, kept here so the two equity paths agree.
     searched = county_searched(con, parcel[:5])
     if not searched:
-        maybe.append({"instrument_uid": f"{parcel[:5]}: county only partly searched for mortgages",
+        maybe.append({"instrument_uid": f"{parcel[:5]}: county not fully searched for mortgages",
                       "recorded_on": date.min})  # fmt: skip
     _assignment_chains(con, docs, as_of)
     _party_releases(con, docs, parcel, as_of)
