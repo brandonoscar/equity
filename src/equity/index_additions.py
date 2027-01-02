@@ -133,6 +133,19 @@ def judgment_ids(source: Any) -> tuple[list[str], list[str]]:
     return ([s for s in built if source.counts(s).get("judgment")], sorted(set(ids) - set(built)))
 
 
+def named_ids(source: Any, named: Iterable[str]) -> tuple[list[str], list[str]]:
+    """(sources of those named that the lake holds a finished build of, the rest). One being read
+    again holds old files and new ones. Each is asked for with all the store's retries."""
+    ids: list[str] = []
+    unread: list[str] = []
+    for sid in dict.fromkeys(named):
+        try:
+            (ids if source.counts(sid) else unread).append(sid)
+        except (OSError, http.client.HTTPException):
+            unread.append(sid)
+    return ids, unread
+
+
 def plan(source: Any, manifest: Mapping[str, Any], ids: Iterable[str]) -> list[dict[str, Any]]:
     """The sources of ids that the shared index lacks (most judgments first), then those it has
     an older version of (longest unread first), with what reading each one takes. A source whose
@@ -230,6 +243,9 @@ class Fetched:
                         if not (dest.exists() and _same(dest, dest.stat().st_size, has)):
                             jobs.append((f"{sid}/{table}/{n}", dest))
                 download_all(self.remote.store, jobs, in_flight)
+                if not self.remote.same_build(sid):
+                    log(f"{sid}: not read, its build changed while it was downloaded")
+                    continue
             # after every retry; the other sources go on
             except (OSError, http.client.HTTPException) as exc:
                 log(f"{sid}: not downloaded ({exc})")
@@ -417,16 +433,14 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI over t
             publish(args.db, share, Path("data/work/index_additions"))
             return 0
         source = search_index.RemoteSource(search_index._store())
-        if args.judgments:
-            ids, unread = judgment_ids(source)
-        else:  # one being read again holds old files and new ones
-            ids = source.sources(args.only)
-            unread = sorted(set(args.only) - set(ids))
+        ids, unread = judgment_ids(source) if args.judgments else named_ids(source, args.only)
         todo = plan(source, json.loads(search_index.stored_manifest(share) or b"{}"), ids)
         now, left = take(todo, args.max_files, args.max_gb)
         print(report(now, unread))
         if left:
             print("\nLeft for the next run (over --max-files or --max-gb):\n" + report(left))
+        if args.only and not ids:
+            raise AdditionError("none of the sources named has a finished build to read")
         if args.cmd == "plan":
             return 0
         args.db.unlink(missing_ok=True)  # a build that stops while downloading leaves none
@@ -437,7 +451,9 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI over t
         shutil.rmtree(home, ignore_errors=True)
         for sid, (n, stored) in read.items():
             print(f"{sid}: {n:,} judgments, {stored:,} stored")
-        for sid in sorted({r["source_id"] for r in now} - set(read)):
+        for sid in sorted(
+            {r["source_id"] for r in now} - set(read) | {*(unread if args.only else ())}
+        ):
             print(f"::warning::{sid} was left out: it was not read whole")
     except AdditionError as exc:
         print(exc, file=sys.stderr)

@@ -27,7 +27,9 @@ published. Not checked: a pull of the whole index with them, which is a 34 GB do
 
 - York was being read again when the load began, so its stored files were old ones and new ones
   mixed. `--only` did not check for that and would have added them; it now leaves such a source
-  out, as `--judgments` always did. York was added after its reading had finished.
+  out, as `--judgments` always did, and both leave out one that starts over while it downloads.
+  York was added after its reading had finished. For the other 50, each progress file was compared
+  again before publishing: only Polk's had changed, by a note that a refresh had failed.
 - 253 rows are a judgment that storage holds twice: 184 in Montgomery PA, 45 in Polk IA, 19 in
   Lebanon PA, 4 in Centre PA and 1 in Butler OH area 2. They were added as stored. This was not
   counted for steps 1 and 2.

@@ -1321,6 +1321,14 @@ class RemoteSource:
                 out.append(sid)
         return out
 
+    def same_build(self, source_id: str) -> bool:
+        """Whether storage still holds the build whose progress file was read here. A failed
+        refresh only leaves a note in that file, so the note is not compared."""
+        now = self.store.download(f"{source_id}/_state.json").decode()
+        then, now = ({k: v for k, v in json.loads(text).items() if k != "_refresh_failed.json"}
+                     for text in (self._bundles[source_id], now))  # fmt: skip
+        return bool(then == now)
+
     def gone(self, source_id: str) -> bool:
         """Whether storage lists nothing at all under the source's folder. A listing that fails
         raises: an error is not an answer."""

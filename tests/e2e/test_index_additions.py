@@ -591,3 +591,64 @@ def test_a_source_being_read_again_is_not_added_by_name(
     assert con.execute("SELECT source_id FROM sources").fetchall() == [(REC,)]
     con.close()
     assert f"{FCIV}: no finished build in the lake" in capsys.readouterr().out
+
+
+@pytest.fixture
+def command(bucket: Bucket, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Any:
+    monkeypatch.setattr(search_index, "_store", lambda: bucket.store)
+    monkeypatch.setattr(search_index, "_index_store", MemStore)
+    db = tmp_path / "data" / "x.duckdb"
+    return db, lambda *a: ia.main(["--db", str(db), *a])
+
+
+def built_in(db: Path) -> list[str]:
+    con = connect(db, read_only=True)
+    try:
+        return [r[0] for r in con.execute("SELECT source_id FROM sources ORDER BY 1").fetchall()]
+    finally:
+        con.close()
+
+
+def test_names_that_match_nothing_stop_before_the_last_build_is_removed(
+    command: Any, capsys: Any
+) -> None:
+    db, run = command
+    assert run("build", "--only", REC, "no.such") == 0
+    assert "::warning::no.such was left out" in capsys.readouterr().out
+    assert run("build", "--only", "no.such") == 1
+    assert built_in(db) == [REC]
+
+
+def test_a_named_source_refused_twice_is_asked_for_again(command: Any, bucket: Bucket) -> None:
+    db, run = command
+    asked: list[str] = []
+
+    def refuse(_method: str, key: str) -> None:
+        if key.endswith("_state.json"):
+            asked.append(key)
+            if len(asked) <= 2:
+                raise OSError("HTTP Error 500")
+
+    bucket.hook = refuse
+    assert run("build", "--only", FCIV) == 0
+    assert built_in(db) == [FCIV]
+
+
+@pytest.mark.parametrize(
+    ("note", "kept"), [({"_withdrawn.json": "{}"}, [FCIV]), (None, [FCIV, REC])]
+)
+def test_a_source_read_again_while_it_downloads_is_left_out(
+    command: Any, bucket: Bucket, note: dict[str, str] | None, kept: list[str]
+) -> None:
+    """A load that starts over mixes old files and new; a failed refresh only leaves a note."""
+    db, run = command
+    state = bucket.lake / REC / "_state.json"
+    after = note or {**json.loads(state.read_text()), "_refresh_failed.json": "{}"}
+
+    def start_over(method: str, key: str) -> None:
+        if method == "GET" and key.startswith(FCIV) and key.endswith(".parquet"):
+            state.write_text(json.dumps(after))
+
+    bucket.hook = start_over
+    assert run("build", "--only", FCIV, REC) == 0
+    assert built_in(db) == sorted(kept)
