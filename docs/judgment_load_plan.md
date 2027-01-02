@@ -2,8 +2,7 @@
 
 Plan of 2026-12-30, rewritten 2027-01-01 for loading them as an *addition*
 (`equity.index_additions`): the shared index is not rebuilt, pulled or moved. **Publishing needs
-the owner's yes.** Steps 1 and 2 were published on 2027-01-01 with that yes; steps 3 and 4 were
-not run.
+the owner's yes.** All four steps were published on 2027-01-01 and 2027-01-02 with that yes.
 
 ## Published
 
@@ -11,11 +10,29 @@ not run.
 |---|---|---|---|---|
 | 1 | `add-20270101T171450747701Z` | 16 | 766,021 | 6 minutes |
 | 2 | `add-20270101T174545175913Z` | 4 | 274,398 | 52 minutes |
+| 3 and 4 | `add-20270101T205518046900Z` | 10 | 719,146 | 56 minutes |
+| 3 and 4 | `add-20270101T220107453484Z` | 10 | 235,748 | 72 minutes |
+| 3 and 4 | `add-20270101T231442600700Z` | 10 | 114,861 | 73 minutes |
+| 3 and 4 | `add-20270102T002541387085Z` | 9 | 69,047 | 70 minutes |
+| 3 and 4 | `add-20270102T013649133793Z` | 11 | 46,818 | 71 minutes |
+| `pa.york.civil_judgments`, loaded since the plan | `add-20270102T014708768554Z` | 1 | 187,133 | 10 minutes |
 
-Checked: the rows read match the rows stored, but for Hamilton IN (below); 28 judgments picked at
+Steps 3 and 4 and York downloaded 3.7 GB ($0.33 at list price). Together they are six additions, so
+taking all of them back is six `undo` commands.
+
+Checked: the rows read match the rows stored, but for Hamilton IN (below); judgments picked at
 random, at least one from each court, were each found by the debtor's name and by reference; and
-the judgments, their ids and their endings, downloaded again from the shared index, equal the file
+the judgments, their ids and their endings, downloaded again from the shared index, equal the files
 published. Not checked: a pull of the whole index with them, which is a 34 GB download.
+
+- York was being read again when the load began, so its stored files were old ones and new ones
+  mixed. `--only` did not check for that and would have added them; it now leaves such a source
+  out, as `--judgments` always did. York was added after its reading had finished.
+- 253 rows are a judgment that storage holds twice: 184 in Montgomery PA, 45 in Polk IA, 19 in
+  Lebanon PA, 4 in Centre PA and 1 in Butler OH area 2. They were added as stored. This was not
+  counted for steps 1 and 2.
+- Not in the index: `tx.denton.county_civil_judgments` (13,541 judgments), whose first build
+  finished after the owner's yes, and what the courts already in it have filed since they were read.
 
 - `in.hamilton.judgment_dockets` has 55,253 judgments and a stored count of 51,640. The progress
   files of two yearly folders (small claims 2020 and 2022) count no judgments, while their files
@@ -54,13 +71,13 @@ None of the 70 is in `config/paused_sources.yaml`. Their terms were not read aga
 | | Judgments | Of 2,707,606 |
 |---|---|---|
 | Before (counted in a pulled copy, 2027-01-01) | 489,680 | 18% |
-| **Now: with steps 1 and 2** | 1,530,099 | 56% |
-| After step 3 | 2,318,110 | 86% |
-| After step 4 | 2,707,645 | all |
+| With steps 1 and 2 | 1,530,099 | 56% |
+| With steps 3 and 4 | 2,715,719 | all |
+| **Now: with York PA, loaded since** | 2,902,852 | |
 
-Steps 1 and 2 were planned at 1,523,318; the courts had filed more since, and Hamilton held more
-than it counted. The last row includes 1,349 judgments the 62 gained since 2026-12-28. It is 39 over the total: three sources in the index had that many more judgments
-when it was built than they have now.
+It is over the total of 2026-12-30 because courts have filed more since, York was not in that total
+and Hamilton held more than it counted. 261,933 of them are Polk IA's writs, where one judgment can
+have several.
 
 ## In what order
 
