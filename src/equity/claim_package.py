@@ -69,7 +69,7 @@ from equity.collect import judgment_sheet, land_reach
 from equity.forensic import AS_OF_RULE, _same_name, priority_stack
 from equity.forensic import value_on as _value_on
 from equity.matching import payoffs
-from equity.mortgage_search import EQUITY_LABEL, county_sql
+from equity.mortgage_search import EQUITY_LABEL
 from equity.payoff import owed
 from equity.search import (
     _doc_table,
@@ -161,16 +161,10 @@ MORTGAGES = ("MORTGAGE", "DEED_OF_TRUST")
 
 def _county_searched(con: duckdb.DuckDBPyConnection, fips: str, known: dict[str, bool]) -> bool:
     """Whether the county's mortgages can be found by parcel (equity.mortgage_search
-    `searched`), asked once per county. Reads the tables, not v_mortgage_search: an index
-    built before the view existed has none."""
-    if fips not in known:
-        docs = ("(SELECT * FROM instruments WHERE source_id IN (SELECT DISTINCT source_id "
-                "FROM instrument_parcels WHERE left(parcel_uid, 5) = $1))")  # fmt: skip
-        bad = "unjoined_recorders" if _has(con, "unjoined_recorders") else None
-        rule = county_sql(docs, "instrument_parcels", "source_id, instrument_uid", bad)
-        row = con.execute(f"SELECT status FROM ({rule}) WHERE fips = $1", [fips]).fetchone()  # noqa: S608
-        known[fips] = row is not None and row[0] == "searched"
-    return known[fips]
+    `searched`), asked once per county. The one rule the forensic stack uses too."""
+    from equity.mortgage_search import county_searched
+
+    return county_searched(con, fips, known)
 
 
 def _open_mortgages_on(con: duckdb.DuckDBPyConnection, uid: str, on: date,

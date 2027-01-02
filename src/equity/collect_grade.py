@@ -305,7 +305,11 @@ def checks(
     if court:
         why = "no recorded judgment lien linked (official records not collected)"
         out.append(_check("lien_recorded", "unknown", why))
-    elif (r.get("lien_days_left") or 0) < 0:
+    elif r.get("lien_days_left") is None:
+        # no confirmed lien period for the state: unknown, never "pass" (an unknown-age lien is
+        # not a live one) — mirrors enforce_window's None handling above
+        out.append(_check("lien_recorded", "unknown", "no confirmed lien period for the state"))
+    elif r["lien_days_left"] < 0:
         out.append(_check("lien_recorded", "fail", f"lien period ended {r.get('lien_until')}"))
     else:
         out.append(_check("lien_recorded", "pass", f"{r.get('doc_type')} {r.get('recorded_on')}"))

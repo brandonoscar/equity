@@ -292,6 +292,7 @@
  },
  "stack": {
   "agreements": [],
+  "county_searched": true,
   "encumbrances": [
    {
     "amount": 80000.0,
@@ -933,6 +934,7 @@
  },
  "stack_lien": {
   "agreements": [],
+  "county_searched": true,
   "encumbrances": [
    {
     "amount": 80000.0,

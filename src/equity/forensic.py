@@ -84,6 +84,7 @@ from equity import chain_of_title
 from equity.config import _load
 from equity.matching import lien_order, same_debt
 from equity.matching.holders import holder_of_record
+from equity.mortgage_search import county_searched
 from equity.search import (
     DEBT_TYPES,
     _doc_table,
@@ -1822,6 +1823,13 @@ def priority_stack(
     unjoined = _unjoined(con, parcel)
     maybe += [{"instrument_uid": f"{x['source_id']}: parcel numbers not the roll's",
                "recorded_on": date.min} for x in unjoined]  # fmt: skip
+    # the county's mortgages can't all be found by parcel (under SEARCHED_SHARE are tied): an
+    # open loan may be untied to this parcel, so its equity is not known either — the same gate
+    # equity.claim_package applies, kept here so the two equity paths agree
+    searched = county_searched(con, parcel[:5])
+    if not searched:
+        maybe.append({"instrument_uid": f"{parcel[:5]}: county only partly searched for mortgages",
+                      "recorded_on": date.min})  # fmt: skip
     _assignment_chains(con, docs, as_of)
     _party_releases(con, docs, parcel, as_of)
     _lien_party_releases(con, docs, parcel, as_of)
@@ -1844,9 +1852,18 @@ def priority_stack(
         d["vesting_at_recording"] = (None if periods is None or on is None
                                      else chain_of_title.owners_on(periods, on))  # fmt: skip
     if as_of is None:
-        value = con.execute("""
-            SELECT max(coalesce(appraised_total, assessed_value)), max(tax_year)
-            FROM parcel_values WHERE parcel_uid = ?""", [parcel]).fetchone()  # fmt: skip
+        # the value of the LATEST tax year, not max(value) and max(year) taken apart: those two
+        # maxes can come from different years (and different sources), overstating equity when a
+        # parcel's value has fallen. One source per year, deterministic on a tie (value_on's rule).
+        value = con.execute(
+            """
+            SELECT coalesce(appraised_total, assessed_value), tax_year
+            FROM parcel_values WHERE parcel_uid = ?
+              AND coalesce(appraised_total, assessed_value) IS NOT NULL
+            ORDER BY tax_year DESC NULLS LAST, source_id LIMIT 1""",
+            [parcel],
+        ).fetchone()
+        value = value or (None, None)
     else:
         v = value_on(con, parcel, as_of)
         value = (v["value"], v["tax_year"]) if v else (None, None)
@@ -1878,6 +1895,7 @@ def priority_stack(
         "fixture_filings": _fixture_filings(con, parcel, as_of),
         "other_interest_loans": [x["other_interest"] for x in elsewhere],
         "unjoined_recorders": unjoined,
+        "county_searched": searched,
         "tax_delinquencies": tax,
         "owners_of_record": n_owners, "owner_share": share,
         "owner_share_basis": "equal_split_assumed" if share is not None else None,

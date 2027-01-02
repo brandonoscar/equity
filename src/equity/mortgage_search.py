@@ -62,6 +62,8 @@ How often the rule misses, and what it was measured on: docs/mortgage_search.md.
 
 from __future__ import annotations
 
+import duckdb
+
 from equity.matching.review import WORDS, pub28_words
 
 SEARCHED_SHARE = 0.95
@@ -133,6 +135,30 @@ def county_sql(instruments: str, lots: str, key: str, unjoined: str | None = Non
         FROM here JOIN by_source s USING (source_id) JOIN tied_by_source t USING (source_id)
         LEFT JOIN bad ON bad.source_id = here.source_id AND bad.fips = here.fips
         GROUP BY here.fips HAVING count(bad.fips) < count(*)"""  # noqa: S608
+
+
+def county_searched(con: duckdb.DuckDBPyConnection, fips: str,
+                    known: dict[str, bool] | None = None) -> bool:  # fmt: skip
+    """Whether the county's mortgages can be found by parcel (county_sql status 'searched', not
+    'partly_searched'): the gate equity needs before "no open mortgage" on a parcel can mean
+    there is none. False when fewer than SEARCHED_SHARE of the county's mortgages are tied to a
+    parcel, or a recorder's numbers are not the roll's (unjoined_recorders). Reads the tables,
+    not v_mortgage_search (an index built before that view has none). `known`: an optional
+    cache dict, so a county is asked once. One rule for the match, the search index, the claim
+    packet and the forensic stack."""
+    if known is not None and fips in known:
+        return known[fips]
+    docs = ("(SELECT * FROM instruments WHERE source_id IN (SELECT DISTINCT source_id "
+            "FROM instrument_parcels WHERE left(parcel_uid, 5) = $1))")  # fmt: skip
+    has_bad = con.execute("SELECT count(*) FROM duckdb_tables() "
+                          "WHERE table_name = 'unjoined_recorders'").fetchone()  # fmt: skip
+    bad = "unjoined_recorders" if has_bad and has_bad[0] else None
+    rule = county_sql(docs, "instrument_parcels", "source_id, instrument_uid", bad)
+    row = con.execute(f"SELECT status FROM ({rule}) WHERE fips = $1", [fips]).fetchone()  # noqa: S608
+    ok = row is not None and row[0] == "searched"
+    if known is not None:
+        known[fips] = ok
+    return ok
 
 
 # Street types (USPS Publication 28 suffixes, less the unit words, which street_norm maps too)
