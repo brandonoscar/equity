@@ -17,7 +17,7 @@ cannot read it through the browser. What was asked is not logged, and pages are 
 ## The search file
 
 It reads any search file. One file holds one state, or several (`--states AR LA AL`), made on this
-machine from the stored source files, so no one needs the 34 GB index. Forty-four places are
+machine from the stored source files, so no one needs the 34 GB index. Forty-five places are
 built and checked; see below:
 
 ```bash
@@ -341,6 +341,22 @@ or housing decisions (FCRA).
   found by name only. The recorder index of Monmouth had not finished loading.
 - No court judgments are held as court cases.
 
+**Colorado** (4.9 GB, 2 January 2027)
+
+- 2,614,315 properties in 50 of the 64 counties. No roll is held for Alamosa, Baca, Bent, Conejos,
+  Crowley, Delta, Fremont, Jackson, Kiowa, Lincoln, Mineral, Otero, Phillips and Prowers.
+- 375,952 have their street address, in nine counties. The state roll's stored copy lacks the rest
+  (next section), Denver included.
+- 1,684,441 recorded papers in four counties: Eagle 1,304,267, from 1969 to December 2026, and
+  Broomfield, Garfield and Grand, from December 2016. None is tied to a property, so they are found
+  by name only. The recorder indexes of Montrose, Morgan, Costilla, Ouray, San Miguel and Rio Grande
+  had not finished loading.
+- The state's list of business loans, federal tax liens and other liens is in, without a county, so a
+  county filter leaves it out. Its 540,893 releases mark their filing "paid off" and are not listed
+  on their own. 292,106 of its papers print neither a name nor a parcel number.
+- 99,520 hospital liens are stored and kept out of every page.
+- No court judgments are held as court cases.
+
 ## Addresses the stored rolls lack
 
 Some rolls were stored before their configs named the address field, as West Virginia's was. On
@@ -380,14 +396,14 @@ which is the owner's decision. Until then those properties are found by owner or
 | Property page | 0.2 s, 0.8 s | 0.3 s, 0.7 s | 1.1 s, 2.3 s | 0.4 s, 0.6 s | 0.5 s, 1.0 s | 0.5 s, 1.2 s | 0.3 s, 0.5 s | 0.2 s, 0.6 s | 0.2 s, 0.3 s |
 | Name page | 0.5 s, 1.3 s | 0.6 s, 1.4 s | 0.5 s, 1.5 s | 0.5 s, 1.0 s | 0.6 s, 1.3 s | 0.7 s, 1.7 s | 0.3 s, 0.4 s | 0.2 s, 0.7 s | 0.2 s, 0.3 s |
 
-| Question | AZ CT | Minnesota | MD MA | Illinois | TN GA | NV UT | N. Carolina | Nebraska | Oregon | S. Carolina | New Jersey |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Properties | 4,768,276 | 3,036,501 | 6,294,383 | 4,953,772 | 6,216,183 | 2,338,279 | 5,948,958 | 1,169,930 | 1,647,466 | 2,652,215 | 3,484,227 |
-| Name | 1.8 s, 3.0 s | 0.9 s, 1.6 s | 1.2 s, 2.5 s | 1.8 s, 3.1 s | 1.6 s, 2.6 s | 1.4 s, 2.1 s | 1.4 s, 2.5 s | 0.8 s, 1.3 s | 1.0 s, 1.9 s | 1.4 s, 2.1 s | 0.9 s, 1.8 s |
-| Address | 1.5 s, 2.5 s | 0.6 s, 0.9 s | 1.1 s, 1.6 s | 0.9 s, 2.7 s | 2.0 s, 3.3 s | 0.9 s, 1.5 s | 1.1 s, 1.8 s | 0.3 s, 0.5 s | 0.4 s, 0.6 s | 0.6 s, 0.9 s | 0.5 s, 0.9 s |
-| Parcel number | 1.1 s, 1.4 s | 0.7 s, 0.7 s | 1.4 s, 1.6 s | 1.3 s, 1.9 s | 1.3 s, 1.8 s | 0.6 s, 0.8 s | 1.3 s, 1.5 s | 0.3 s, 0.3 s | 0.3 s, 0.3 s | 0.6 s, 0.6 s | 0.5 s, 0.7 s |
-| Property page | 0.7 s, 1.2 s | 0.3 s, 0.6 s | 0.7 s, 0.7 s | 0.7 s, 1.8 s | 0.5 s, 1.1 s | 0.2 s, 1.0 s | 0.7 s, 1.0 s | 0.2 s, 0.3 s | 0.3 s, 0.4 s | 0.4 s, 0.9 s | 0.1 s, 0.3 s |
-| Name page | 0.4 s, 0.9 s | 0.3 s, 0.6 s | 0.4 s, 1.0 s | 0.1 s, 0.6 s | 0.5 s, 1.1 s | 0.4 s, 0.7 s | 0.5 s, 0.7 s | 0.1 s, 0.4 s | 0.1 s, 0.4 s | 0.3 s, 0.9 s | 0.2 s, 0.4 s |
+| Question | AZ CT | Minnesota | MD MA | Illinois | TN GA | NV UT | N. Carolina | Nebraska | Oregon | S. Carolina | New Jersey | Colorado |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Properties | 4,768,276 | 3,036,501 | 6,294,383 | 4,953,772 | 6,216,183 | 2,338,279 | 5,948,958 | 1,169,930 | 1,647,466 | 2,652,215 | 3,484,227 | 2,614,315 |
+| Name | 1.8 s, 3.0 s | 0.9 s, 1.6 s | 1.2 s, 2.5 s | 1.8 s, 3.1 s | 1.6 s, 2.6 s | 1.4 s, 2.1 s | 1.4 s, 2.5 s | 0.8 s, 1.3 s | 1.0 s, 1.9 s | 1.4 s, 2.1 s | 0.9 s, 1.8 s | 2.0 s, 3.7 s |
+| Address | 1.5 s, 2.5 s | 0.6 s, 0.9 s | 1.1 s, 1.6 s | 0.9 s, 2.7 s | 2.0 s, 3.3 s | 0.9 s, 1.5 s | 1.1 s, 1.8 s | 0.3 s, 0.5 s | 0.4 s, 0.6 s | 0.6 s, 0.9 s | 0.5 s, 0.9 s | 0.9 s, 1.8 s |
+| Parcel number | 1.1 s, 1.4 s | 0.7 s, 0.7 s | 1.4 s, 1.6 s | 1.3 s, 1.9 s | 1.3 s, 1.8 s | 0.6 s, 0.8 s | 1.3 s, 1.5 s | 0.3 s, 0.3 s | 0.3 s, 0.3 s | 0.6 s, 0.6 s | 0.5 s, 0.7 s | 0.8 s, 1.0 s |
+| Property page | 0.7 s, 1.2 s | 0.3 s, 0.6 s | 0.7 s, 0.7 s | 0.7 s, 1.8 s | 0.5 s, 1.1 s | 0.2 s, 1.0 s | 0.7 s, 1.0 s | 0.2 s, 0.3 s | 0.3 s, 0.4 s | 0.4 s, 0.9 s | 0.1 s, 0.3 s | 0.7 s, 0.9 s |
+| Name page | 0.4 s, 0.9 s | 0.3 s, 0.6 s | 0.4 s, 1.0 s | 0.1 s, 0.6 s | 0.5 s, 1.1 s | 0.4 s, 0.7 s | 0.5 s, 0.7 s | 0.1 s, 0.4 s | 0.1 s, 0.4 s | 0.3 s, 0.9 s | 0.2 s, 0.4 s | 0.3 s, 1.1 s |
 
 MD MA, Illinois and the states from North Carolina on were timed after short lists of papers were looked up by position
 (2 January): property pages took 1.1 s and 1.5 s in the first two before it. The other files were
@@ -424,16 +440,17 @@ minute.
 | Oregon | 200 | 200 | none held |
 | South Carolina | 200 | 200 | none held |
 | New Jersey | 200 | 200 | none held |
+| Colorado | 300 | 200 | none held |
 
 - **Printed with an address only**: 71 such records in Minnesota, North Carolina, Illinois and
   Maryland, each matched to a property by street, county and ZIP or town. All 71 were found by
   address, 66 on the property's page; the other five are past the newest 60 a page lists.
-- **Values alone**: 3,000 more properties in each of the last eighteen files but New Jersey's, which
+- **Values alone**: 3,000 more properties in each of the last nineteen files but New Jersey's, which
   holds no values, all the source's own.
-- **Nothing left out**: in the last fifteen files the page's own totals are every property, paper, sale
+- **Nothing left out**: in the last sixteen files the page's own totals are every property, paper, sale
   and judgment in storage, but for 10,536 redemptions on Linn County, Iowa's tax-sale list, which
-  are on their property's page and not in the totals, and 5,376 notices that a Utah tax warrant
-  was paid, which print no name: each marks its warrant "paid off" on the debtor's page.
+  are on their property's page and not in the totals, and two kinds of release that mark their paper
+  "paid off" on the debtor's page: 5,376 of Utah tax warrants and 540,893 of Colorado state filings.
 - **Against West Virginia's own roll, live**: 150 properties. Owner, value and year the same on all.
 - **Typed back in**: names, addresses and parcel numbers taken from the records, 585 in West
   Virginia, 240 in Indiana, Tennessee and Georgia, and Nevada and Utah, 200 in Pennsylvania and 180 in each
