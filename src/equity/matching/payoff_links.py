@@ -11,9 +11,10 @@ the sources in config/payoff_links.yaml, and adds what such an index needs:
   assignments         one that cites no mortgage counts for a mortgage on its parcel, recorded on
                       or before it, whose lender (or an earlier assignee) is its assignor.
                       When it may be of several loans, its assignee's payoffs are doubts.
-  names printed       "BY AIF" left off; a name one letter or one initial off (NEAR_SQL); a bank
-  differently         taken over or renamed, from that day on (config/bank_successors.yaml). A
-                      near name that fits several loans is a doubt (DOUBT_SQL).
+  names printed       "BY AIF" and "BY TR" left off; "L.P." read as "LP" (FORMS); a name one letter,
+  differently         one initial or one company word off (NEAR_SQL); a bank taken over or renamed,
+                      from that day on (config/bank_successors.yaml). A near name that fits
+                      several loans is a doubt (DOUBT_SQL).
 
 Statuses, one row per mortgage some payoff may pay:
 
@@ -49,10 +50,21 @@ import duckdb
 import yaml
 
 from equity.matching import release_links
+from equity.matching.names import first_names
 
 CONFIG = Path(__file__).resolve().parents[3] / "config" / "payoff_links.yaml"
 HEIRS = Path(__file__).resolve().parents[3] / "config" / "bank_successors.yaml"
-SIGNER = r"(\s+BY\s+(AIF|POA|IAF)\.?)+\s*$"  # by an attorney in fact
+SIGNER = r"(\s+BY\s+(AIF|POA|IAF|TR)\.?)+\s*$"  # by an attorney in fact or a trustee
+# A company form spelled out or with its letters apart, and how the other paper prints it. LP and
+# LLP are read only right after a comma or in a name with none: 'SMITH, JOHN L.P.' is a person.
+FORMS = (
+    (r"\b(LIMITED|LTD\.?)\s+LIABILITY\s+(COMPANY|CO)\.?\s*$", "LLC"),
+    (r"\bL\.?\s?L\.?\s?C\.?\s*$", "LLC"),
+    (r"^(.*,\s?|[^,]*\S\s)\s*L\.?\s?L\.?\s?P\.?\s*$", r"\1LLP"),
+    (r"^(.*,\s?|[^,]*\S\s)\s*L\.?\s?P\.?\s*$", r"\1LP"),
+)
+WORDS_MACRO = """CREATE OR REPLACE TEMP MACRO name_words(k) AS
+    CASE WHEN k = '' THEN 0 ELSE len(string_split(k, ' ')) END"""  # usable_name reads it
 STATUSES = ("paid", "likely_paid", "recent_loan", "one_of_n")
 
 
@@ -138,7 +150,10 @@ SELECT * FROM by_near UNION SELECT * FROM by_assignee
 # 'SPENCER B', 'LEE W' for 'LEE WILLIAM', 'NAOH BANK' for 'NOAH BANK'. Two name keys are near when
 # at least one word is the same and they differ only by
 #   an initial one of them leaves out, or prints as a whole word (two more words the same), or
-#   one word of 4 letters or more, by one letter added, dropped, changed or swapped.
+#   one word of 4 letters or more, by one letter added, dropped, changed or swapped, or
+#   a company form one paper leaves out (TESTFIRM REALTY, TESTFIRM REALTY LLC) or shortens
+#   (CORP, CORPORATION). LLC and LP are two companies, never near. The name without the form must
+#   not be a person's (pl_org): PAT SMITH is not PAT SMITH LLC.
 # Numbers are never near (1141 and 1142 TESTSTREET LLC), nor are two first names in DISTINCT
 # (JOAN, JOHN), nor an initial's worth of a company name (PROPERTIES A). Lenders that share only a
 # common word (CITY BANK, CITI BANK) are near only by two letters swapped.
@@ -173,6 +188,9 @@ FIRM = [
     "GROUP", "FUND", "MORTGAGE", "LENDING", "FINANCIAL", "SERVICES", "BK",
     "NA", "FCU", "ACA",
 ]  # fmt: skip
+FORM_WORDS = ("LLC", "INC", "INCORPORATED", "LP", "LLP", "LTD", "LIMITED", "CORP", "CORPORATION",
+              "CO", "COMPANY")  # fmt: skip
+SAME_FORM = ("CORP CORPORATION", "INC INCORPORATED", "CO COMPANY", "LIMITED LTD")
 NEAR_SQL = f"""
 CREATE OR REPLACE TEMP TABLE pl_on AS  -- each name on each parcel
 SELECT d.lot_uid, d.doc_type, n.role, n.k, d.instrument_uid AS uid, d.recorded_on
@@ -201,7 +219,10 @@ one AS (
            list_has_any(string_split(rk || ' ' || mk, ' '), {FIRM}) AS firm
     FROM word WHERE len(both_) >= 1 AND len(ro) <= 1 AND len(mo) <= 1)
 SELECT role, rk, mk FROM one
-WHERE NOT regexp_matches(concat(r, m), '[0-9]') AND (
+WHERE (same >= 2 AND r IS NULL AND m IN {FORM_WORDS} AND rk IN (SELECT k FROM pl_org))
+   OR (same >= 2 AND m IS NULL AND r IN {FORM_WORDS} AND mk IN (SELECT k FROM pl_org))
+   OR concat_ws(' ', least(r, m), greatest(r, m)) IN {SAME_FORM}
+   OR NOT regexp_matches(concat(r, m), '[0-9]') AND (
     (same >= 2 AND NOT firm AND (r IS NULL OR m IS NULL) AND length(coalesce(r, m)) = 1)
     OR (same >= 2 AND NOT firm AND least(length(r), length(m)) = 1
         AND greatest(length(r), length(m)) > 1 AND left(r, 1) = left(m, 1))
@@ -312,6 +333,13 @@ def solve(con: duckdb.DuckDBPyConnection, spec: Mapping[str, Any]) -> dict[str, 
     return {s: int(counts.get(s, 0)) for s in STATUSES}
 
 
+def _formed(col: str) -> str:
+    """SQL: a printed name with the company form at its end read one way (FORMS)."""
+    for pattern, form in FORMS:
+        col = f"regexp_replace({col}, '{pattern}', '{form}', 'i')"
+    return col
+
+
 INDEX_SQL = (
     """
 CREATE OR REPLACE TEMP TABLE pl_doc AS
@@ -321,6 +349,24 @@ WHERE source_id = $sid
 CREATE OR REPLACE TEMP TABLE pl_lot AS
 SELECT DISTINCT instrument_uid AS uid, parcel_uid AS lot FROM instrument_parcels
 WHERE source_id = $sid AND parcel_uid IS NOT NULL AND instrument_uid IN (SELECT uid FROM pl_doc);
+CREATE OR REPLACE TEMP TABLE pl_read AS  -- each name without who signed for it ('BY AIF')
+WITH unsigned AS (
+    SELECT party_id, raw_name, name_key, regexp_replace(raw_name, '{signer}', '', 'i') AS said
+    FROM names WHERE source_id = $sid
+), formed AS (SELECT *, {formed} AS as_read FROM unsigned)
+SELECT party_id, raw_name, as_read,
+       -- an older index may hold a word name_key now drops (2ND TESTSTREET LLC): it is kept
+       CASE WHEN as_read IS DISTINCT FROM raw_name THEN array_to_string(list_sort(list_distinct(
+            string_split(name_key(as_read), ' ') || list_filter(string_split(name_key, ' '),
+                lambda w: NOT list_contains(string_split(name_key(raw_name), ' '), w)))), ' ')
+            ELSE name_key END AS name_key
+FROM formed;
+CREATE OR REPLACE TEMP TABLE pl_org AS  -- names that are not a person's: none printed with a
+-- comma, and no name of three words or fewer with a first name in it and no company word
+SELECT name_key AS k FROM pl_read GROUP BY 1
+HAVING NOT bool_or(contains(as_read, ',')) AND (
+    name_words(name_key) > 3 OR list_has_any(string_split(name_key, ' '), {firm})
+    OR NOT list_has_any(string_split(name_key, ' '), $first_names));
 CREATE OR REPLACE TEMP TABLE pl_name AS
 WITH side AS (
     SELECT instrument_uid AS uid, party_id, role FROM instrument_parties
@@ -328,16 +374,15 @@ WITH side AS (
                                          'grantor', 'grantee')
       AND instrument_uid IN (SELECT uid FROM pl_doc))
 SELECT DISTINCT s.uid, s.role, n.name_key AS k, {suffix} AS sfx
-FROM side s JOIN (  -- 'SMITH, PAT BY AIF': who signed for a person is no part of the name
-    SELECT party_id, raw_name, CASE WHEN regexp_matches(raw_name, '{signer}', 'i')
-        THEN name_key(regexp_replace(raw_name, '{signer}', '', 'i')) ELSE name_key END AS name_key
-    FROM names WHERE source_id = $sid) n USING (party_id)
+FROM side s JOIN pl_read n USING (party_id)
 WHERE CASE WHEN s.role IN ('borrower', 'grantor', 'grantee') THEN n.name_key LIKE '% %'
            ELSE {usable} END;
 CREATE OR REPLACE TEMP TABLE pl_cited AS
 SELECT to_uid AS mortgage_uid, from_uid AS release_uid FROM instrument_refs
 WHERE source_id = $sid AND ref_type = 'releases' AND to_uid IS NOT NULL AND from_uid IS NOT NULL
-""".replace("{signer}", SIGNER)
+""".replace("{firm}", str(FIRM))
+    .replace("{formed}", _formed("said"))
+    .replace("{signer}", SIGNER)
     .replace("{suffix}", release_links.suffix_sql("n.raw_name"))
     .replace("{usable}", release_links.usable_name("n.name_key"))
 )
@@ -352,10 +397,7 @@ def apply_to_index(
     todo: dict[str, Mapping[str, Any] | None] = dict(load_config() if config is None else config)
     for (sid,) in con.execute("SELECT DISTINCT source_id FROM payoff_links").fetchall():
         todo.setdefault(str(sid), None)  # taken out of the config: its rows go
-    con.execute(  # usable_name reads it
-        "CREATE OR REPLACE TEMP MACRO name_words(k) AS "
-        "CASE WHEN k = '' THEN 0 ELSE len(string_split(k, ' ')) END"
-    )
+    con.execute(WORDS_MACRO)
     for sid, spec in todo.items():
         con.execute("BEGIN TRANSACTION")
         try:
@@ -371,7 +413,8 @@ def apply_to_index(
                 con.execute("COMMIT")
                 continue
             for sql in INDEX_SQL.split(";\n"):
-                con.execute(sql, {"sid": sid})
+                given = {"sid": sid, "first_names": sorted(first_names())}
+                con.execute(sql, {k: v for k, v in given.items() if f"${k}" in sql})
             counts = solve(con, spec)
             con.execute("INSERT INTO payoff_links SELECT ?, * FROM pay_link", [sid])
             con.execute("""INSERT INTO instrument_refs (source_id, from_uid, to_uid, ref_type)

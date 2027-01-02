@@ -16,7 +16,8 @@ pay an older loan from the same lender. So a payoff closes a loan only with thes
   2. the same borrowers: every borrower name on one is on the other (name_key, 2+ words);
   3. the payoff's releasing party is the loan's lender, or the new lender of a recorded
      assignment from that borrower's loan: an assignment that cites the loan, or one naming the
-     loan's borrower and its lender (or MERS, when the loan names MERS) on its giving side.
+     loan's borrower (on either side: some clerks index it beside the new lender) and, on its
+     giving side, its lender (or MERS, when the loan names MERS).
      MERS as the only releasing party never closes a loan here: it stands for every lender;
   4. the loan was at least SETTLE_DAYS old. A payoff recorded sooner usually pays the loan that
      this one replaced;
@@ -41,11 +42,13 @@ Inputs, as tables on the connection:
   cp_lots(instrument_uid, lot_uid)       lots, where a paper names them
   cp_cited(from_uid, to_uid)             citations from payoffs: both sides are settled
   cp_assigns(assignment_uid, mortgage_uid)  assignments that cite the loan
+  cp_weak(instrument_uid)                optional: releases that may pay a loan but close none
 
 Output: cp_link(mortgage_uid, status, release_uid, basis, candidates, releases):
   released_parties  paid by release_uid in every pairing
   one_of_n          a payoff by its lender could pay it or another of the group's N loans
-  maybe_older       the only payoffs that could pay it may pay an older loan (or another lien)
+  maybe_older       the only payoffs that could pay it may pay an older loan (or another lien),
+                    or the one that fits is not of a kind shown to pay loans (Rule.payoff)
 """
 
 from __future__ import annotations
@@ -120,14 +123,15 @@ pair AS (
       AND (rl.ls IS NULL OR ml.ls IS NULL OR list_has_any(rl.ls, ml.ls))),
 lend AS (SELECT instrument_uid, k FROM cp_names WHERE role = 'lender' AND k <> ''),
 -- assignments of a candidate loan: they cite it, or they name one of its borrowers and its
--- lender (or MERS, when the loan names MERS) on the giving side, recorded on or after it
+-- lender (or MERS, when the loan names MERS) on the giving side, recorded on or after it.
+-- The borrower may be indexed on either side
 asg AS (
     SELECT assignment_uid, mortgage_uid FROM cp_assigns
     UNION
     SELECT a.instrument_uid, m.mortgage_uid
     FROM (SELECT DISTINCT mortgage_uid, source_id, m_on FROM pair) m
     JOIN b mb ON mb.instrument_uid = m.mortgage_uid
-    JOIN cp_names ab ON ab.role = 'assignor' AND ab.k = mb.k
+    JOIN cp_names ab ON ab.role IN ('assignor', 'assignee') AND ab.k = mb.k
     JOIN cp_docs a ON a.instrument_uid = ab.instrument_uid AND a.doc_type = 'ASSIGNMENT'
                   AND a.source_id = m.source_id AND a.recorded_on >= m.m_on
     JOIN cp_names al ON al.instrument_uid = a.instrument_uid AND al.role = 'assignor'
@@ -140,7 +144,8 @@ holder AS (
     UNION
     SELECT asg.mortgage_uid, n.k, 2, d.recorded_on FROM asg
     JOIN cp_docs d ON d.instrument_uid = asg.assignment_uid
-    JOIN cp_names n ON n.instrument_uid = asg.assignment_uid AND n.role = 'assignee'),
+    JOIN cp_names n ON n.instrument_uid = asg.assignment_uid AND n.role = 'assignee'
+    WHERE n.k NOT IN (SELECT b.k FROM b WHERE b.instrument_uid = asg.mortgage_uid)),
 tie AS (
     SELECT p.release_uid, p.mortgage_uid,
         min(CASE
@@ -226,7 +231,8 @@ def settle(
 
 
 def link(con: duckdb.DuckDBPyConnection) -> None:
-    """Build cp_pair and cp_link from the cp_* input tables (cp_suffix is optional)."""
+    """Build cp_pair and cp_link from the cp_* input tables (cp_suffix and cp_weak are optional)."""
+    con.execute("CREATE TEMP TABLE IF NOT EXISTS cp_weak (instrument_uid VARCHAR)")
     con.execute(
         "CREATE TEMP TABLE IF NOT EXISTS cp_suffix (instrument_uid VARCHAR, k VARCHAR, sfx VARCHAR)"
     )
@@ -234,6 +240,10 @@ def link(con: duckdb.DuckDBPyConnection) -> None:
     rows = settle(
         con.execute("SELECT release_uid, mortgage_uid, tie FROM cp_pair ORDER BY ALL").fetchall()
     )
+    weak = {u for (u,) in con.execute("SELECT instrument_uid FROM cp_weak").fetchall()}
+    rows = [(m, "maybe_older", None, "doubt", n, k) if release in weak
+            else (m, status, release, basis, n, k)
+            for m, status, release, basis, n, k in rows]  # fmt: skip
     con.execute("""CREATE OR REPLACE TEMP TABLE cp_link (mortgage_uid VARCHAR, status VARCHAR,
                    release_uid VARCHAR, basis VARCHAR, candidates INTEGER, releases INTEGER)""")
     if rows:
@@ -245,6 +255,8 @@ class Rule:
     """One source's entry in config/county_payoffs.yaml."""
 
     lot: str | None
+    payoff: tuple[str, ...] = ()  # raw codes that close a loan; none given: every RELEASE
+    other: str | None = None  # legal text of a payoff that ends something else (a court case)
 
 
 def rules(config_dir: Path | None = None) -> dict[str, Rule]:
@@ -255,7 +267,12 @@ def rules(config_dir: Path | None = None) -> dict[str, Rule]:
         lot = (spec or {}).get("lot")
         if lot is not None and re.compile(str(lot)).groups != 2:
             raise ValueError(f"{CONFIG}: {sid}: lot needs two groups (lots, block)")
-        out[str(sid)] = Rule(None if lot is None else str(lot))
+        other = (spec or {}).get("other")
+        if other is not None:
+            re.compile(str(other))
+        out[str(sid)] = Rule(None if lot is None else str(lot),
+                             tuple(str(c) for c in (spec or {}).get("payoff") or ()),
+                             None if other is None else str(other))  # fmt: skip
     return out
 
 
@@ -301,7 +318,8 @@ def build_inputs(
 ) -> None:
     """The cp_* inputs from views shaped like the lake's instrument (with source_id and
     legal_desc_raw), instrument_party, party and instrument_ref, for the sources in `use`.
-    cp_cited starts with every citation from a payoff; where: a predicate on instruments."""
+    cp_cited starts with every citation from a payoff; inst needs doc_type_raw where a rule
+    lists payoff codes; where: a predicate on instruments."""
     con.execute(f"""
 CREATE OR REPLACE TEMP TABLE cp_docs AS
 SELECT instrument_uid, any_value(source_id) AS source_id,
@@ -311,7 +329,25 @@ SELECT instrument_uid, any_value(source_id) AS source_id,
 FROM {inst}
 WHERE source_id IN {_in(use)} AND recorded_on IS NOT NULL AND ({where})
   AND doc_type IN {_in((*MORTGAGES, *LIENS, "RELEASE", "ASSIGNMENT", "DEED"))}
-GROUP BY instrument_uid;
+GROUP BY instrument_uid""")  # noqa: S608 - fixed type lists, and the caller's table names
+    con.execute("CREATE OR REPLACE TEMP TABLE cp_weak (instrument_uid VARCHAR)")
+    for sid, rule in use.items():
+        if rule.other:  # it ends something else: no part in the pairing
+            con.execute(
+                f"""DELETE FROM cp_docs WHERE doc_type = 'RELEASE' AND source_id = ?
+                    AND instrument_uid IN (SELECT instrument_uid FROM {inst}
+                        WHERE source_id = ? AND regexp_matches(legal_desc_raw, ?))""",  # noqa: S608
+                [sid, sid, rule.other],
+            )
+        if rule.payoff:
+            con.execute(
+                f"""INSERT INTO cp_weak SELECT d.instrument_uid FROM cp_docs d
+                    WHERE d.doc_type = 'RELEASE' AND d.source_id = ? AND d.instrument_uid NOT IN
+                        (SELECT instrument_uid FROM {inst}
+                         WHERE source_id = ? AND list_contains(?, doc_type_raw))""",  # noqa: S608
+                [sid, sid, list(rule.payoff)],
+            )
+    con.execute(f"""
 CREATE OR REPLACE TEMP TABLE cp_names AS
 SELECT DISTINCT ip.instrument_uid,
        CASE WHEN ip.role IN {_in(BORROWER_ROLES)} THEN 'borrower'

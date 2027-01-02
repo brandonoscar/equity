@@ -67,7 +67,7 @@ from equity import (
     parcel_context,
     restricted_docs,
 )
-from equity.matching import other_interest, parcel_crosswalk, payoff_links
+from equity.matching import other_interest, parcel_crosswalk, payoff_links, recorded_again
 from equity.matching.resolve import DEBT_KINDS, STOP
 from equity.matching.review import WORDS
 from equity.mortgage_search import (
@@ -550,7 +550,8 @@ SELECT d.state, n.debtor_name, d.name_key, d.debts, d.debt_amount, d.doc_types,
 FROM debt d JOIN dnames n USING (name_key, state) JOIN own o USING (name_key, state)
 LEFT JOIN mm USING (name_key, state);
 -- Net equity per parcel where recorder data exists: the latest value minus mortgages and
--- deeds of trust recorded against the parcel that no recorded release points at. Only
+-- deeds of trust recorded against the parcel that no recorded release points at, a loan marked
+-- as recorded twice (equity.matching.recorded_again) once. Only
 -- counties where a recorded mortgage is tied to a parcel get a row: elsewhere senior debt is
 -- unknown, not zero. mortgage_search says how well the county was searched (the rule is in
 -- equity.mortgage_search): `partly_searched` leaves equity_est NULL, and equity_partial_est
@@ -583,6 +584,8 @@ WITH covered AS (
 ), open AS (
     SELECT m.* FROM mort m
     ANTI JOIN released r ON r.source_id = m.source_id AND r.to_uid = m.instrument_uid
+    ANTI JOIN (FROM instrument_refs WHERE ref_type = 'recorded_again') a  -- one loan, one count
+      ON a.source_id = m.source_id AND a.from_uid = m.instrument_uid
 ), val AS (
     SELECT parcel_uid, max(coalesce(appraised_total, assessed_value)) AS value,
            max(tax_year) AS tax_year
@@ -2023,6 +2026,7 @@ def build(
             index(sid, version, source)
         parcel_crosswalk.apply_to_index(con)  # before anything reads the documents by parcel
         payoff_links.apply_to_index(con)
+        recorded_again.apply_to_index(con)
         return done
     tmp = scratch or Path("data/work/search_index")
     queue = list(todo)
@@ -2045,6 +2049,7 @@ def build(
     done.sort()
     parcel_crosswalk.apply_to_index(con)
     payoff_links.apply_to_index(con)
+    recorded_again.apply_to_index(con)
     return done
 
 
@@ -2327,6 +2332,9 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
       AND NOT EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = m.source_id
                       AND r.to_uid = m.instrument_uid
                       AND r.ref_type IN ('releases', 'satisfies_judgment'))
+      AND NOT EXISTS (SELECT 1 FROM instrument_refs a WHERE a.source_id = m.source_id
+                      AND a.from_uid = m.instrument_uid  -- one loan, counted at its first paper
+                      AND a.ref_type = 'recorded_again')
       AND coalesce(m.doc_type_raw, '') NOT LIKE '%(satisfied)'  -- marked paid
     GROUP BY ALL
 ), dtax AS (  -- owned parcels listed delinquent for property tax (no amount printed)
@@ -2632,6 +2640,9 @@ dp AS (
       AND NOT EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = m.source_id
                       AND r.to_uid = m.instrument_uid
                       AND r.ref_type IN ('releases', 'satisfies_judgment'))
+      AND NOT EXISTS (SELECT 1 FROM instrument_refs a WHERE a.source_id = m.source_id
+                      AND a.from_uid = m.instrument_uid  -- one loan, counted at its first paper
+                      AND a.ref_type = 'recorded_again')
       AND coalesce(m.doc_type_raw, '') NOT LIKE '%(satisfied)'  -- marked paid
     UNION ALL  -- property tax listed delinquent on the parcel (no amount printed)
     SELECT DISTINCT p.lead_id, p.instrument_uid, t.source_id || ':' || t.certificate_no,
@@ -3223,6 +3234,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     drop_locators(con)
     parcel_crosswalk.apply_to_index(con)  # an index built before the rule
     payoff_links.apply_to_index(con)  # an index built before the rule
+    recorded_again.apply_to_index(con)
     _withhold_restricted_docs(con, log=print)
     for table, key in SORT_KEYS:
         sort_table(con, table, key, _sort_work(con))
@@ -3640,8 +3652,11 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
 
 
 def _payoffs_mark(con: duckdb.DuckDBPyConnection) -> tuple[Any, ...]:
-    """Changes when any payoff_links row does."""
-    row = con.execute("SELECT count(*), bit_xor(hash(p)) FROM payoff_links p").fetchone()
+    """Changes when any payoff_links row or recorded_again reference does."""
+    row = con.execute("""
+        SELECT (SELECT (count(*), bit_xor(hash(p))) FROM payoff_links p),
+               (SELECT (count(*), bit_xor(hash(r))) FROM instrument_refs r
+                WHERE ref_type = 'recorded_again')""").fetchone()
     return tuple(row or ())
 
 

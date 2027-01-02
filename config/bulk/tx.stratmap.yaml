@@ -5,6 +5,10 @@
 # queries disabled, the official download host (data.geographic.texas.gov) refuses non-browser
 # clients, and its API robots.txt answers 500 (RFC 9309: disallow). The same county zips are
 # published in TxGIO's public S3 bucket, whose robots.txt answers 403 (RFC 9309: allow).
+#
+# The copy stored on 2026-11-19 was read before the situs fields below were: it has no property
+# address in any county, so nothing can be tied to a parcel by its street until it is read again.
+# A full read downloads about 1.4 GB (the tables only; the zips are 6.2 GB).
 source_id: tx.statewide.parcels
 state: TX
 # The StratMap 2026 Land Parcels collection in the bucket. New vintages get a new collection id.
@@ -30,6 +34,7 @@ fields:
   situs_city: SITUS_CITY
   situs_state: SITUS_STAT
   situs_zip: SITUS_ZIP
+  legal_desc: LEGAL_DESC      # "OAK PARK BLK 2 L 14": the only land some clerks print (Lubbock, Taylor)
   land_use_code: STAT_LAND_   # Comptroller state property category (e.g. A1 single-family)
 extra_pii: [NAME_CARE, MAIL_ADDR]   # care-of name and one-string mailing address: personal data
 value_basis: "LAND_VALUE/IMP_VALUE/MKT_VALUE = appraisal district land, improvement and market value, filled where the district supplied them (TxGIO land parcel schema). TAX_YEAR = roll year supplied by the district. NAME_CARE (care-of) is not mapped as an owner."

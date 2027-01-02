@@ -421,6 +421,75 @@ def test_a_citation_is_tested_by_names_and_by_the_amount(tmp_path: Path) -> None
     assert row["verdict"] == "possible" and row["found"] == 3
 
 
+@pytest.mark.parametrize(
+    ("bad", "loans_off", "tests", "verdict"),
+    [(3, 0, True, "links"), (4, 0, True, "possible"), (0, 9, True, "possible"),
+     (0, 0, False, "possible")],
+)  # fmt: skip
+def test_a_release_s_parcel_is_tested_by_the_loan_it_cites(
+    tmp_path: Path, bad: int, loans_off: int, tests: bool, verdict: str
+) -> None:
+    """The owner check cannot test a release. The loan it cites can, once loans passed their own
+    check (`loans_off`: too many are on a stranger's parcel), and only where the guide asks."""
+    n = 160
+    names = [f"TESTOWNER{'ABCDEFGH'[i // 26]}{chr(65 + i % 26)}, ANNA" for i in range(n)]
+    _roll(tmp_path, [_parcel(str(i), who) for i, who in enumerate(names)])
+    _part(tmp_path, REC, "instrument", [
+        *(_doc(f"m{i}", f"Parcel: {(i + 1) % n if i < loans_off else i}", "MORTGAGE")
+          for i in range(n)),
+        *(_doc(f"r{i}", f"Parcel: {(i + 1) % n if i < bad else i}", "RELEASE", "2026-06-01")
+          for i in range(n)),
+        _doc("two", "Parcel: 1", "RELEASE"),
+        _doc("early", "Parcel: 7", "RELEASE", "2026-04-01")])  # fmt: skip
+    _people(tmp_path, [(f"m{i}", "borrower", names[i]) for i in range(n)])
+    live = {"ref_type": "releases", "superseded_at": None}
+    _part(tmp_path, REC, "instrument_ref", [
+        *({"from_uid": f"r{i}", "to_uid": f"m{i}", **live} for i in range(n)),
+        {"from_uid": "two", "to_uid": "m1", **live},  # two loans: no single answer
+        {"from_uid": "early", "to_uid": "m3", **live},  # a loan recorded after it: a misprint
+        {"from_uid": "two", "to_uid": "m2", **live}])  # fmt: skip
+    cites = [{"id": "its_loan", "stored": True, **({"tests_ties": True} if tests else {})}]
+    # a rule that reads a lot: a release does not pass on the word of other types
+    s = _score(tmp_path, _guide([{**NUMBER, "reads_lot": True}], citations=cites))
+    row = s.report()["ties"]["printed"]["RELEASE"]
+    want = {"right": n - bad, "of": n, "unknown": 2, "chance": 0.0}
+    assert row["checks"] == ({"its_loan": want} if tests and not loans_off else {})
+    assert row["verdict"] == verdict
+    assert ("printed", "RELEASE") not in s.tested  # a release proves no other paper
+
+
+@pytest.mark.parametrize(("bad", "verdict"), [(2, "links"), (3, "possible")])
+def test_loans_that_fall_afterwards_vouch_for_no_release(
+    tmp_path: Path, bad: int, verdict: str
+) -> None:
+    """20 loans are tied by the lot alone. With 3 of them wrong the lot rule falls for loans,
+    though 157 of all 160 are right, and the releases it ties like their loans fall with them."""
+    n = 160
+    names = [f"TESTOWNER{'ABCDEFGH'[i // 26]}{chr(65 + i % 26)}, ANNA" for i in range(n)]
+    lots = [i - bad if i >= n - bad else i for i in range(n)]
+    _roll(tmp_path, [_parcel(str(i), who) for i, who in enumerate(names)])
+    _part(tmp_path, REC, "instrument", [
+        *(_doc(f"m{i}", f"Lot: {lots[i]}" + (f" Parcel: {i}" if i < n - 20 else ""), "MORTGAGE")
+          for i in range(n)),
+        *(_doc(f"r{i}", f"Lot: {lots[i]}", "RELEASE", "2026-06-01")
+          for i in range(n))])  # fmt: skip
+    _people(tmp_path, [(f"m{i}", "borrower", names[i]) for i in range(n)])
+    _part(tmp_path, REC, "instrument_ref", [
+        {"from_uid": f"r{i}", "to_uid": f"m{i}", "ref_type": "releases", "superseded_at": None}
+        for i in range(n)])  # fmt: skip
+    reader = {"pattern": r"LOT: (?P<n>[0-9-]+)", "steps": {"n": ["keep_alnum"]}}
+    lot = {**NUMBER, "id": "lot", "reads_lot": True, "document": reader}
+    cites = [{"id": "its_loan", "stored": True, "tests_ties": True}]
+    rows = _score(tmp_path, _guide([NUMBER, lot], citations=cites)).report()["ties"]["lot"]
+    assert rows["MORTGAGE"]["verdict"] == rows["RELEASE"]["verdict"] == verdict
+    assert ("its_loan" in rows["RELEASE"]["checks"]) is (verdict == "links")
+
+
+def test_only_a_stored_citation_can_test_a_release() -> None:
+    with pytest.raises(cg.GuideError, match="tests_ties"):
+        _guide([NUMBER], citations=[{**CITES["citations"][0], "tests_ties": True}])
+
+
 def test_one_of_a_couple_on_each_paper_says_nothing(tmp_path: Path) -> None:
     """The release names the husband and the loan the wife: neither right nor wrong. A company
     that begins with their surname is somebody else."""
@@ -690,6 +759,19 @@ def test_which_rules_test_a_rule(tmp_path: Path) -> None:
     assert [name for name, _ in s.checks(lot)] == [
         "owner", "deed", "printed", "again", "street", "own"]  # fmt: skip
     assert "lot" in [name for name, _ in s.checks(below)]  # it stands below the lot rule
+
+
+def test_two_rules_on_one_printed_lot_do_not_test_each_other(tmp_path: Path) -> None:
+    """Both read the lot the clerk prints, so a lot read wrong would look right twice."""
+    _roll(tmp_path, [_parcel("OAK7")])
+    _part(tmp_path, REC, "instrument", [_doc("a", "Oak lot 7")])
+    by_number = {"id": "by_number", "kind": "number", "reads_lot": True,
+                 "document": {"pattern": r"(?P<plat>[A-Z]+) LOT (?P<lot>\d+)",
+                              "key": "{plat}{lot}"},
+                 "roll": {"fields": {"n": {"from": "parid_raw"}}}}  # fmt: skip
+    by_text = {**by_number, "id": "by_text", "roll": {"fields": {"n": {"from": "legal_desc_raw"}}}}
+    s = _score(tmp_path, _guide([by_number, by_text, {**STREET, "id": "street"}]))
+    assert [name for name, _ in s.checks(s.guide.ties[1])] == ["owner", "deed", "street"]
 
 
 def test_a_learned_rule_teaches_no_other(tmp_path: Path) -> None:
@@ -995,6 +1077,53 @@ def test_a_number_built_from_a_printed_lot_waits_for_the_owner(
         _write_guide(config, [rule], measured={"ties": ties})
         cg.run(lake, [REC], log=lambda _: None)
         assert len(list((lake / REC / "instrument_parcel").glob(cg.FILE))) == n
+
+
+def test_a_lot_the_list_prints_in_its_legal_text(
+    tmp_path: Path, config: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The clerk and the owner list print the same plat, block and lot. The tie reads a lot, so it
+    waits for the owner. A parcel stored with two different texts ties nothing."""
+    lake = tmp_path / "lake"
+    _roll(lake, [_parcel("1"), _parcel("2"), _parcel("3"), _parcel("4")])
+    texts = {"1": "OAK PARK BLK 2 L 14", "2": "OAK PARK BLK 3 L 14", "3": "OAK PARK L 14",
+             "4": None}  # fmt: skip
+    _part(lake, ROLL, "parcel", [
+        {"parcel_uid": f"99001-{n}", "parid_raw": n, "situs_address_id": None,
+         "legal_desc_raw": text, "superseded_at": None} for n, text in texts.items()])  # fmt: skip
+    _part(lake, ROLL, "parcel", [
+        {"parcel_uid": "99001-5", "parid_raw": "5", "situs_address_id": None,
+         "legal_desc_raw": f"ELM L {n}", "superseded_at": None} for n in (1, 2)], 2)  # fmt: skip
+    _part(lake, REC, "instrument", [
+        _doc("block", "Subdivision: OAK PARK Lot: 14 Block: 3"),
+        _doc("no_block", "Subdivision: OAK PARK Lot: 14"),
+        _doc("other_lot", "Subdivision: OAK PARK Lot: 15 Block: 3"),
+        _doc("two_texts", "Subdivision: ELM Lot: 1"),
+        _doc("no_land", "SEE INSTRUMENT")])  # fmt: skip
+    legal = {"from": "legal_desc_raw"}
+    rule = {"id": "lot", "kind": "number", "reads_lot": True,
+            "document": {"pattern": r"SUBDIVISION: (?P<plat>.+?) LOT: (?P<lot>\d+)"
+                                    r"(?: BLOCK: (?P<block>\d+))?$",
+                         "key": "{plat}|{block?}|{lot}"},
+            "roll": {"fields": {
+                         "plat": legal | {"pattern": r"^(.+?)(?: BLK \d+)? L \d+$"},
+                         "block": legal | {"pattern": r" BLK (\d+) L"},
+                         "lot": legal | {"pattern": r" L (\d+)$"}},
+                     "key": "{plat}|{block?}|{lot}"}}  # fmt: skip
+    with pytest.raises(cg.GuideError, match="say reads_lot: true"):
+        _guide([{k: v for k, v in rule.items() if k != "reads_lot"}])
+    _write_guide(config, [rule], measured={"ties": {"lot": {"DEED": PASSED}}})
+    assert _tied(lake, cg.load(REC)) == {"block": ("2",), "no_block": ("3",)}
+    assert cg.load(REC).ties[0].facts == {"lot"}
+    _run(lake)
+    assert _links(lake) == []
+    monkeypatch.setattr(cg, "lots_approved", lambda: True)
+    _run(lake)
+    assert _links(lake) == [("block", "99001-2", cg.LOT_METHOD),
+                            ("no_block", "99001-3", cg.LOT_METHOD)]  # fmt: skip
+    path = lake / REC / "instrument_parcel" / cg.FILE
+    said = duckdb.connect().execute(f"SELECT evidence FROM '{path.as_posix()}'").fetchall()
+    assert all(json.loads(e[0])["label"] == cg.LABEL for e in said)
 
 
 def test_lots_are_written_once_the_owner_has_approved_them(tmp_path: Path, config: Path) -> None:

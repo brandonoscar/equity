@@ -10,7 +10,7 @@ import duckdb
 import pytest
 
 from equity import forensic
-from equity.matching import equity, liens_ahead, release_links
+from equity.matching import equity, liens_ahead, recorded_again, release_links, same_debt
 from equity.matching.same_debt import Debt, Paper, group, total
 from tests.e2e.test_scenarios import _index
 from tests.e2e.world import write_sources
@@ -114,6 +114,57 @@ def test_equal_loans_on_two_days_need_every_field(change: dict[str, Any]) -> Non
     papers = [loan("M1", "2020-02-20", signed_on="2020-01-17"),
               loan("M2", "2020-09-18", other.pop("amount", 100000.0), **other)]  # fmt: skip
     assert len(group(papers)) == 2
+
+
+def _again(*papers: Paper) -> list[tuple[str, str]]:
+    return [(a, b) for a, b, _ in same_debt.recorded_again(papers)]
+
+
+def test_a_loan_recorded_again_with_no_signing_date() -> None:
+    first = loan("m1", "2020-01-02", 123450)
+    assert _again(loan("m2", "2020-12-31", 123450), first) == [("m2", "m1")]
+    assert _again(first, loan("m2", "2021-01-02", 123450)) == []  # 366 days
+    round_ = loan("m1", "2020-01-02", 150000)
+    assert _again(round_, loan("m2", "2020-02-01", 150000)) == [("m2", "m1")]  # 30 days
+    assert _again(round_, loan("m2", "2020-02-02", 150000)) == []
+    three = [first, loan("m2", "2020-03-02", 123450), loan("m3", "2020-05-02", 123450)]
+    assert _again(*three) == [("m2", "m1"), ("m3", "m1")]
+    late = loan("m4", "2021-02-02", 123450)  # within a year of m3, not of the first paper
+    assert _again(*three, late) == [("m2", "m1"), ("m3", "m1")]
+    refs = same_debt.recorded_again(three)
+    assert one(group(three, refs)).amount == 123450
+
+
+@pytest.mark.parametrize("change", [
+    {"amount": 123451.0}, {"debtors": ["TESTOWNER TWO"]}, {"lots": ["L1", "L2"]},
+    {"creditors": ["BETATEST BANK"]}, {"released": True}, {"signed_on": "2020-01-01"},
+    {"kind": "judgment"}, {"amount": None}, {"debtors": []}, {"lots": []},
+])  # fmt: skip
+def test_recorded_again_needs_every_field(change: dict[str, Any]) -> None:
+    amount = change.pop("amount", 123450)
+    other = loan("m2", "2020-02-02", amount, **change)
+    assert _again(loan("m1", "2020-01-02", 123450), other) == []
+
+
+@pytest.mark.parametrize(("first", "second", "joined"), [
+    ({"creditors": ["MERS"]}, {"creditors": ["MERS"]}, True),
+    ({"creditors": ["MERS"]}, {"creditors": ["MERS", "BETATEST BANK"]}, True),
+    ({"creditors": ["MERS", "ALPHATEST BANK"]}, {"creditors": ["MERS", "BETATEST BANK"]}, False),
+    ({"suffix": "SR"}, {"suffix": "JR"}, False),
+    ({"suffix": "SR"}, {}, True),
+])  # fmt: skip
+def test_mers_and_a_father_and_son(first: Any, second: Any, joined: bool) -> None:
+    pair = loan("m1", "2020-01-02", 123450, **first), loan("m2", "2020-02-02", 123450, **second)
+    assert _again(*pair) == ([("m2", "m1")] if joined else [])
+
+
+def test_equal_loans_that_are_not_one_recorded_again() -> None:
+    twin = [loan("m1", "2020-01-02", 123450), loan("m2", "2020-02-02", 123450)]
+    assert _again(*twin, loan("m3", "2020-02-02", 123450)) == []  # two of one day
+    # a timeshare company: many loans on one lot at a few fixed prices
+    many = [loan(f"x{i}", "2019-01-02", 9000 + i, released=i % 2 == 0) for i in range(5)]
+    assert _again(*twin, *many) == [("m2", "m1")]
+    assert _again(*twin, *many, loan("x9", "2019-01-02", 9100)) == []
 
 
 def test_a_third_equal_loan_of_the_same_day_leaves_the_pair_unjoined() -> None:
@@ -408,7 +459,8 @@ def test_two_equal_judgments_nothing_ties_are_counted_twice_and_named(tmp_path: 
 
 
 def _match(tmp: Path, docs: list[tuple[str, str, str, float | None, str | None]],
-           refs: list[Ref] | None = None) -> duckdb.DuckDBPyConnection:  # fmt: skip
+           refs: list[Ref] | None = None, lender: str = "ALPHATEST BANK",
+           ) -> duckdb.DuckDBPyConnection:  # fmt: skip
     """equity.compute over one lot worth 1,000,000. docs: uid, doc type, day, amount, signed."""
     src, con = "ny.testcounty.or", release_links.connect()
 
@@ -429,7 +481,7 @@ def _match(tmp: Path, docs: list[tuple[str, str, str, float | None, str | None]]
          [(u, p, r) for u in loans for p, r in (("b", "borrower"), ("l", "lender"))]
          + [(d[0], p, "other") for d in docs if d[1] == "MODIFICATION" for p in "bl"])  # fmt: skip
     part("party", "party_id VARCHAR, raw_name VARCHAR",
-         [("b", "TESTOWNER ONE"), ("l", "ALPHATEST BANK")])  # fmt: skip
+         [("b", "TESTOWNER ONE"), ("l", lender)])  # fmt: skip
     part("instrument_parcel", "instrument_uid VARCHAR, parcel_uid VARCHAR",
          [(d[0], LOT) for d in docs])  # fmt: skip
     part("instrument_ref", "from_uid VARCHAR, to_uid VARCHAR, ref_type VARCHAR", list(refs or []))
@@ -454,6 +506,20 @@ def test_the_match_counts_a_mortgage_recorded_twice_once(tmp_path: Path) -> None
     assert con.execute("SELECT instrument_uid, status, debt_uid, debt_same_as FROM mortgage_status "
                        "ORDER BY 1").fetchall() == [
         ("m1", "open", "m1", []), ("m2", "open", "m1", ["same_paper m1"])]  # fmt: skip
+
+
+@pytest.mark.parametrize("lender", ["ALPHATEST BANK", "MERS"])
+def test_the_match_reads_a_repeat_only_in_a_county_it_is_on_for(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, lender: str
+) -> None:
+    docs: list[tuple[str, str, str, float | None, str | None]] = [
+        ("x.y:m1", "MORTGAGE", "2020-02-20", 99500.0, None),
+        ("x.y:m2", "MORTGAGE", "2020-04-20", 99500.0, None)]  # fmt: skip
+    off = _match(tmp_path / "off", docs, lender=lender).execute(TOTALS).fetchone()
+    monkeypatch.setattr(recorded_again, "load_sources", lambda: ["x.y"])
+    on = _match(tmp_path / "on", docs, lender=lender).execute(TOTALS).fetchone()
+    assert off == (2, 2, 199000, 199000, 0, 801000)
+    assert on == (2, 1, 99500, 199000, 0, 900500)
 
 
 def test_the_match_keeps_two_equal_loans_and_names_them(tmp_path: Path) -> None:

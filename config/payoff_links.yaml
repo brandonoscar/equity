@@ -11,3 +11,9 @@ sources:
     # REL MTG frees part of the land from a mortgage (mostly builders' lots at a sale; the loan
     # stays open on the rest). REL is any other release. TERM ends a UCC filing.
     partial: [REL MTG, REL, TERM]
+
+# Recorder sources whose papers print no signing date and cite no other paper. Two open mortgages
+# there with the same amount, borrowers and lots and a shared lender, recorded close together, are
+# one loan recorded twice: equity.matching.recorded_again marks them (docs/same_debt.md).
+recorded_again:
+  - pa.dauphin.recorder_index

@@ -14,7 +14,7 @@ import pytest
 from equity import search_index
 from equity.claim_package import _open_mortgages_on
 from equity.forensic import priority_stack
-from equity.matching import payoff_links
+from equity.matching import payoff_links, recorded_again
 from equity.title_report import _payoff_note, _release
 
 SID = "pa.test.recorder_index"
@@ -351,6 +351,10 @@ def test_the_shipped_config_and_its_checks(tmp_path: Path) -> None:
         f.write_text(f"sources:\n  x.y:\n    {body}\n")
         with pytest.raises(ValueError, match=r"x\.y"):
             payoff_links.load_config(f)
+    assert recorded_again.load_sources() == ["pa.dauphin.recorder_index"]
+    f.write_text("recorded_again: pa.x")
+    with pytest.raises(ValueError, match="source ids"):
+        recorded_again.load_sources(f)
 
 
 @pytest.mark.parametrize(
@@ -361,6 +365,22 @@ def test_the_shipped_config_and_its_checks(tmp_path: Path) -> None:
         ("TESTOWNER, RALPH C", "TESTOWNER, RALPH", True),  # an initial left out
         ("TESTOWNER, LEE W.", "TESTOWNER, LEE WILLIAM", True),  # an initial spelled out
         ("TESTOWNER, PAT BY AIF", "TESTOWNER, PAT", True),  # signed by an attorney in fact
+        ("TESTOWNER FAMILY TRUST BY TR", "TESTOWNER FAMILY TRUST", True),  # by a trustee
+        ("TESTOWNER & SONS, L.P.", "TESTOWNER & SONS LP", True),
+        ("TESTOWNER RE L.L.C.", "TESTOWNER RE LLC", True),
+        ("TESTOWNER REALTY LIMITED LIABILITY COMPANY", "TESTOWNER REALTY, LLC", True),
+        ("TESTOWNER REALTY LTD LIABILITY CO", "TESTOWNER REALTY, LLC", True),
+        ("TESTOWNER REALTY, LLC", "TESTOWNER REALTY", True),  # the form left out
+        ("TESTOWNER REALTY", "TESTOWNER REALTY, INC.", True),
+        ("TESTOWNER REALTY CORP.", "TESTOWNER REALTY CORPORATION", True),
+        ("TESTOWNER REALTY, LLC", "TESTOWNER REALTY, LP", False),  # two companies
+        ("TESTOWNER REALTY, INC.", "TESTOWNER REALTY, LLC", False),
+        ("TESTOWNER PAT LLC", "TESTOWNER, PAT", False),  # the company and the person
+        ("PAT TESTOWNER LLC", "PAT TESTOWNER", False),  # the same, printed with no comma
+        ("TESTOWNER, PAT L P", "TESTOWNER, PAT LP", False),  # initials, not a partnership
+        ("TESTOWNER, PAT L.P.", "TESTOWNER, PAT L P", True),
+        ("TESTOWNER REALTY L.P.", "TESTOWNER REALTY L P", True),
+        ("TESTOWNER REALTY, L.L.P.", "TESTOWNER REALTY L L P", True),
         ("TESTOWNER, JAMES G", "TESTOWNER, JAMES H", False),  # two initials: maybe two people
         ("TESTOWNER, LEE W.", "TESTOWNER, LEE THOMAS", False),
         ("TESTOWNER, JANE", "TESTOWNER, JOHN", False),
@@ -458,6 +478,77 @@ def test_names_that_look_near_and_are_not(con: duckdb.DuckDBPyConnection, a: str
     loan(con, "m1", "2020-01-02", who=a)
     payoff(con, "r1", "2022-01-02", who=b)
     assert links(con) == {}
+
+
+def test_a_form_left_out_is_a_doubt_when_two_companies_fit(
+    con: duckdb.DuckDBPyConnection,
+) -> None:
+    loan(con, "m1", "2020-01-02", who="TESTOWNER REALTY, LLC")
+    loan(con, "m2", "2020-01-02", who="TESTOWNER REALTY, INC.")
+    payoff(con, "r1", "2022-01-02", who="TESTOWNER REALTY")
+    links(con)
+    assert closed(con) == set()
+
+
+def test_a_loan_recorded_twice_is_ahead_of_a_judgment_once(
+    con: duckdb.DuckDBPyConnection, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    con.execute("INSERT INTO sources VALUES (?, 'PA', '1', now(), '{}')", [SID])
+    con.execute("INSERT INTO parcels (source_id, parcel_uid) VALUES (?, ?)", [SID, LOT])
+    con.execute("INSERT INTO parcel_values (source_id, parcel_uid, tax_year, appraised_total) "
+                "VALUES (?, ?, 2025, 1000000)", [SID, LOT])  # fmt: skip
+    loan(con, "m1", "2020-02-20", lender=MERS)
+    loan(con, "m2", "2020-04-20", lender=MERS)
+    con.execute("UPDATE instruments SET amount = 99500")
+    add(con, "j1", "JUDGMENT_LIEN", "2021-01-02",
+        {"debtor": OWNER, "creditor": "TESTCREDITOR GAMMA"}, raw="JUDG")  # fmt: skip
+    con.execute("INSERT INTO owners (source_id, parcel_uid, party_id) VALUES (?, ?, 'j1-debtor')",
+                [SID, LOT])  # fmt: skip
+    monkeypatch.setattr(payoff_links, "load_config", lambda: SPEC)
+    before = search_index._payoffs_mark(con)
+    monkeypatch.setattr(recorded_again, "load_sources", lambda: [SID])
+    search_index.compact(con)
+    assert search_index._payoffs_mark(con) != before  # refresh compacts and shares the change
+    assert con.execute("SELECT net_equity_known, equity_behind_lien FROM leads").fetchall() == [
+        (900500, 900500)]  # fmt: skip
+    assert con.execute("SELECT senior_known, equity_behind_lien FROM judgments_ranked "
+                       ).fetchall() == [(99500, 900500)]  # fmt: skip
+    at = priority_stack(con, LOT, lien="j1")["position"]
+    assert (at["senior_amount_known"], at["equity_behind_lien"]) == (99500, 900500)
+
+
+def test_a_loan_recorded_twice_counts_once_in_the_parcel_readers(
+    con: duckdb.DuckDBPyConnection,
+) -> None:
+    con.execute("INSERT INTO sources VALUES (?, 'PA', '1', now(), '{}')", [SID])
+    con.execute("INSERT INTO parcel_values (source_id, parcel_uid, tax_year, appraised_total) "
+                "VALUES (?, ?, 2025, 900000)", [SID, LOT])  # fmt: skip
+    loan(con, "m1", "2020-01-02")
+    loan(con, "m2", "2020-01-20")
+    loan(con, "m3", "2020-06-01")  # a whole thousand, months later: another loan
+    con.execute("UPDATE instruments SET amount = 150000")
+
+    def equity() -> Any:
+        return con.execute("SELECT mortgages, open_mortgages, open_principal, oldest_open_on "
+                           "FROM v_parcel_equity").fetchone()  # fmt: skip
+
+    def claim() -> set[str]:
+        found = _open_mortgages_on(con, LOT, date(2021, 1, 1), {LOT[:5]: True})["mortgages"]
+        return {m["ref"] for m in found}
+
+    assert equity() == (3, 3, 450000, date(2020, 1, 2)) and len(claim()) == 3
+    assert recorded_again.apply_to_index(con, [SID]) == {SID: 1}
+    assert recorded_again.apply_to_index(con, [SID]) == {SID: 1}  # a second run adds nothing
+    assert con.execute("SELECT from_uid, to_uid FROM instrument_refs").fetchall() == [("m2", "m1")]
+    assert equity() == (3, 2, 300000, date(2020, 1, 2))
+    assert claim() == {f"{SID}:m1", f"{SID}:m3"}
+    debts = priority_stack(con, LOT)["mortgage_debts"]
+    assert (debts["principal_known"], debts["principal_papers"]) == (300000, 450000)
+    # a payoff found for the first paper: the pair is no longer two open papers
+    con.execute("INSERT INTO instrument_refs (source_id, from_uid, to_uid, ref_type) "
+                "VALUES (?, 'r1', 'm1', 'releases')", [SID])  # fmt: skip
+    assert recorded_again.apply_to_index(con, [SID]) == {}
+    assert recorded_again.apply_to_index(con, []) == {}
 
 
 @pytest.mark.parametrize(("a", "b"), [("CITY BANK", "CITI BANK"), ("UNITED BANK", "UNITEK BANK"),

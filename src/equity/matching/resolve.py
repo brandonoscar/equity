@@ -106,10 +106,12 @@ With parcel_on_lien (liens recorded against a parcel id, e.g. Allegheny PINs), f
 that names a parcel but no debtor gets the stand-in debtor "owner-of:<parcel_uid>":
   lien_names_parcel         the lien itself names the parcel (instrument_parcel, or the one
                             parcel at its CITED PROPERTY address, see LOTS_SQL), and
-                            that parcel is in the owner source; no name match needed -> auto
-                            (review once a tax sale list says the parcel was sold on the lien's
-                            date or later: matches.sold_at_tax_sale_on. The lien names no
-                            debtor either: no stand-in, today's owner is the buyer)
+                            that parcel is in the owner source; no name match needed -> auto,
+                            unless no owner on the roll now shares the debtor's name
+                            (matches.debtor_on_roll false)                        -> review
+                            (review too once a tax sale list says the parcel was sold on the
+                            lien's date or later: matches.sold_at_tax_sale_on. A lien that
+                            names no debtor either: no stand-in, today's owner is the buyer)
 Any debtor whose lien or judgment names a county (and every run uses this rule):
   org_name_county           same org_name, and the debtor's county is the parcel's county
                             -> review (no address to confirm it is the same business)
@@ -124,9 +126,11 @@ debtors of the judgment whose case has the same court_id and case_number_norm in
 court source ('cant_tell').
 With writ_sources (e.g. Hillsborough garnishment), defendants of cases whose docket shows an
 enforcement writ join the debtors as judgment debtors (amount unpublished).
-With street_town (CT only, approved by the project owner 2026-11-22), also:
+With street_town (CT, approved by the project owner 2026-11-22; AZ-PIMA, 2027-01-01; others
+as their STATES entry says), also:
   person_name_street_town   same person name_key, street line and town         -> auto
   org_name_street_town      same org_name, street line and town                -> auto
+  (not when both addresses print a ZIP and the ZIPs differ)
 
 A debtor that is really the creditor (a city, county, treasurer or state, or a name that is the
 same debt's own creditor) is refused before matching (.refused).
@@ -349,6 +353,71 @@ def restricted_filter() -> str:
     return f" AND i.source_id NOT IN ({', '.join(_q(s) for s in sources)})"
 
 
+def hidden_type_filter(con: duckdb.DuckDBPyConnection, view: str = "d_inst") -> str:
+    """SQL keeping out of a people run the debts whose printed type is a child-support or
+    hospital / medical lien (restricted_docs.hidden_types: a county recorder index with a
+    config in config/recorders/, and Colorado's state lien filings co.sos.ucc, whose
+    "Hospital lien" records are STATUTORY_LIEN debts). restricted_filter hides whole sources;
+    these sit beside a source's other debts. They stay in the lake for a parcel's own lien list.
+    A release, correction or the like that cites only such liens is left out with them, as
+    the index hides it. Fills the temp tables hidden_debt_types (source_id, doc_type_raw) and
+    hidden_debt_docs (source_id, instrument_uid); '' when no type is hidden. Needs d_ref."""
+    from equity import restricted_docs
+
+    printed: dict[str, list[str]] = {}
+    for sid, raw in con.execute(
+        f"SELECT DISTINCT source_id, doc_type_raw FROM {view} "  # noqa: S608 - internal view
+        "WHERE doc_type_raw IS NOT NULL AND source_id IS NOT NULL"
+    ).fetchall():
+        printed.setdefault(str(sid), []).append(str(raw))
+    rows = [(sid, t) for sid in sorted(printed)
+            for t in restricted_docs.hidden_types(sid, printed[sid])]  # fmt: skip
+    con.execute("CREATE OR REPLACE TEMP TABLE hidden_debt_types "
+                "(source_id VARCHAR, doc_type_raw VARCHAR)")  # fmt: skip
+    if not rows:
+        return ""
+    con.executemany("INSERT INTO hidden_debt_types VALUES (?, ?)", rows)
+    # The documents of those types (a number shared with a document of another type is hidden
+    # only when every row of it is), then, as restricted_docs.sync does for the index, the papers
+    # about them (a release, correction, extension ...) that cite nothing else and whose own type
+    # names no other kind of lien, and the papers about those, until none is added.
+    con.execute(f"""
+        CREATE OR REPLACE TEMP TABLE hidden_debt_docs AS
+        SELECT i.source_id, i.instrument_uid FROM {view} i
+        LEFT JOIN hidden_debt_types h
+          ON h.source_id = i.source_id AND h.doc_type_raw = i.doc_type_raw
+        WHERE i.instrument_uid IS NOT NULL
+        GROUP BY ALL HAVING bool_and(h.source_id IS NOT NULL)""")  # noqa: S608 - internal view
+    # As restricted_docs.sync does, a reference is read within its own source: a paper cites
+    # a document of the same source_id, never one of another source that has the same number.
+    about = ", ".join(f"'{t}'" for t in restricted_docs.ABOUT)
+    while True:
+        got = con.execute(f"""
+            INSERT INTO hidden_debt_docs
+            WITH about AS (
+                SELECT r.source_id, r.from_uid FROM d_ref r
+                JOIN hidden_debt_docs d ON d.source_id = r.source_id
+                                       AND d.instrument_uid = r.to_uid
+            )
+            SELECT i.source_id, i.instrument_uid FROM {view} i
+            SEMI JOIN about a ON a.source_id = i.source_id AND a.from_uid = i.instrument_uid
+            ANTI JOIN hidden_debt_docs d
+                ON d.source_id = i.source_id AND d.instrument_uid = i.instrument_uid
+            ANTI JOIN (  -- it cites an ordinary document too
+                SELECT r.source_id, r.from_uid FROM d_ref r
+                SEMI JOIN about USING (source_id, from_uid)
+                ANTI JOIN hidden_debt_docs d
+                    ON d.source_id = r.source_id AND d.instrument_uid = r.to_uid
+            ) o ON o.source_id = i.source_id AND o.from_uid = i.instrument_uid
+            GROUP BY ALL
+            HAVING bool_and(i.doc_type IN ({about}) AND NOT regexp_matches(
+                coalesce(i.doc_type_raw, ''), '{restricted_docs.OTHER_LIEN}', 'i'))""").fetchone()  # noqa: S608
+        if not got or not got[0]:
+            break
+    return (" AND NOT EXISTS (SELECT 1 FROM hidden_debt_docs h WHERE h.source_id = i.source_id"
+            " AND h.instrument_uid = i.instrument_uid)")  # fmt: skip
+
+
 def debt_kinds() -> dict[str, str]:
     """source_id -> kind of debt (court_judgment, tax_lien, ...), from config/debt_kinds.yaml."""
     data = yaml.safe_load(DEBT_KINDS.read_text())
@@ -443,7 +512,7 @@ COLUMNS: dict[str, dict[str, str]] = {
     "instrument": {"instrument_uid": V, "source_id": V, "doc_type": V, "doc_type_raw": V,
                    "recorded_on": "DATE",
                    "principal_amount": "DOUBLE", "consideration": "DOUBLE", "jurisdiction": V},
-    "instrument_ref": {"from_uid": V, "to_uid": V, "ref_type": V},
+    "instrument_ref": {"from_uid": V, "to_uid": V, "ref_type": V, "source_id": V},
     "instrument_parcel": {"instrument_uid": V, "parcel_uid": V},
     "parcel_link": {"from_parcel_uid": V, "to_parcel_uid": V, "link_type": V},
     "record_coverage": {"county_fips": V, "record_class": V, "covered_from": "DATE",
@@ -588,6 +657,7 @@ def connect(
     _view(con, "d_ip", lake, debtor_sources, "instrument_party")
     _view(con, "d_inst", lake, debtor_sources, "instrument")
     _view(con, "d_ref", lake, debtor_sources, "instrument_ref")
+    doc_filter += hidden_type_filter(con)
     _view(con, "d_lot_raw", lake, debtor_sources, "instrument_parcel")
     _parcel_successors(con, lake, link_sources or [])
     _view(con, "o_party", lake, owner_sources, "party")
@@ -1235,6 +1305,105 @@ FROM debtors d JOIN lots l ON l.instrument_uid = d.instrument_uid
 WHERE l.parcel_uid IN (SELECT parcel_uid FROM o_parcel)
   AND (NOT starts_with(d.party_id, 'owner-of:') OR d.party_id = 'owner-of:' || l.parcel_uid);
 """
+# Words that say what kind of name it is, not whose: they never make two names one party's.
+ROLL_GENERIC = (*STOP, "TRUST", "TRUSTS", "TRUSTEES", "TTEES", "TRS", "REVOCABLE", "REV",
+                "IRREVOCABLE", "LIVING", "FAMILY", "ESTATE", "EST", "HEIRS", "DECEASED", "DECD",
+                "ETUX", "UX", "ETVIR", "VIR", "LLC", "INC", "CORP", "CORPORATION", "COMPANY",
+                "LP", "LLP", "LTD", "PC", "PLLC", "NA", "LIMITED", "PROPERTIES", "PROPERTY",
+                "GROUP", "HOLDINGS", "HOLDING", "INVESTMENTS", "INVESTMENT", "REALTY", "REAL",
+                "MANAGEMENT", "ENTERPRISES", "ASSOCIATES", "PARTNERS", "PARTNERSHIP", "VENTURES",
+                "DEVELOPMENT", "CAPITAL", "SERVICES", "HOMES")  # fmt: skip
+# A debt that names its parcel (lien_names_parcel) is matched to it with no name check. Is
+# its debtor one of the parcel's owners on the roll now? matches.debtor_on_roll:
+#   true   some owner name (each joint owner alone, not the string that prints them all) shares
+#          two of the debtor's words, with nicknames read as formal names; or the debtor has
+#          one such word (a company's, or a person's with an initial), the owner shares it, and
+#          an initial on one side is the first letter of a word on the other, or both are a
+#          surname and initials and an initial is the same ("TESTOWNER A M" / "TESTOWNER A")
+#   false  every owner name is told apart from the debtor's: it shares too few words, a person
+#          owner's JR / SR differs, or it is a company's name with no word to compare against a
+#          person's name of two words or more (or the reverse). A surname one letter off is told
+#          apart too: without a list of given names, a sibling one letter off (FRANCIS /
+#          FRANCES) could not be.
+#   NULL   the owner-of: stand-in, a debtor with no word to compare, a bare surname (no
+#          initial) the owner shares, a parcel with no owner names, or an owner name that
+#          can't be told apart and none that matches
+# Words are of two letters or more and not ROLL_GENERIC (THE, TRUST, ESTATE, LLC, ...).
+# false makes the match review, not auto: the property has likely changed hands since the
+# list was made, and a tax debt can still sit on it.
+OWNER_ON_ROLL_SQL = """
+CREATE OR REPLACE TEMP MACRO roll_words(n) AS list_distinct(list_filter(string_split(trim(
+    regexp_replace(upper(coalesce(n, '')), '[^A-Z0-9]+', ' ', 'g')), ' '),
+    lambda w: length(w) >= 2 AND w NOT IN ({generic})));
+CREATE OR REPLACE TEMP MACRO roll_initials(k) AS list_distinct(list_filter(
+    string_split(coalesce(k, ''), ' '), lambda w: length(w) = 1));
+CREATE OR REPLACE TEMP MACRO roll_firsts(ws, drop_) AS list_transform(
+    list_filter(ws, lambda w: NOT list_contains(drop_, w)), lambda w: left(w, 1));
+ALTER TABLE matches ADD COLUMN debtor_on_roll BOOLEAN;
+CREATE TEMP TABLE onroll_lot AS
+SELECT DISTINCT debtor_party_id, instrument_uid, parcel_uid FROM matches
+WHERE rule_id = 'lien_names_parcel' AND NOT starts_with(debtor_party_id, 'owner-of:');
+CREATE TEMP TABLE onroll_d AS
+SELECT DISTINCT l.debtor_party_id, l.instrument_uid, l.parcel_uid,
+       d.party_kind = 'org' AS org, coalesce(d.suffix_key, '') AS sfx,
+       roll_words(CASE WHEN d.party_kind = 'org'
+                       THEN coalesce(nullif(d.org_name_norm, ''), d.raw_name)
+                       ELSE nick_key(d.name_key) END) AS w,
+       CASE WHEN d.party_kind = 'org' THEN []::VARCHAR[]
+            ELSE roll_initials(d.name_key) END AS i
+FROM onroll_lot l JOIN debtors d ON d.party_id = l.debtor_party_id
+ AND d.instrument_uid = l.instrument_uid
+WHERE NOT (d.name_variant IS NULL AND EXISTS (
+    SELECT 1 FROM debtors x WHERE x.party_id = d.party_id
+      AND x.instrument_uid = d.instrument_uid AND x.name_variant = 'joint'));
+CREATE TEMP TABLE onroll_o AS
+SELECT DISTINCT o.parcel_uid, o.party_kind = 'org' AS org, coalesce(o.suffix_key, '') AS sfx,
+       roll_words(CASE WHEN o.party_kind = 'org'
+                       THEN coalesce(nullif(o.org_name_norm, ''), o.raw_name)
+                       ELSE nick_key(o.name_key) END) AS w,
+       CASE WHEN o.party_kind = 'org' THEN []::VARCHAR[]
+            ELSE roll_initials(o.name_key) END AS i
+FROM owners o
+WHERE o.parcel_uid IN (SELECT parcel_uid FROM onroll_lot)
+  AND NOT (o.name_variant IS NULL AND EXISTS (
+    SELECT 1 FROM owners x WHERE x.party_id = o.party_id AND x.parcel_uid = o.parcel_uid
+      AND x.name_variant = 'joint'));
+UPDATE matches SET debtor_on_roll = r.on_roll
+FROM (
+    SELECT debtor_party_id, instrument_uid, parcel_uid,
+           -- an owner name that can't be told apart leaves it undecided, not false
+           CASE WHEN bool_or(v) THEN true WHEN bool_or(v IS NULL) THEN NULL ELSE false END
+               AS on_roll
+    FROM (
+        SELECT d.debtor_party_id, d.instrument_uid, d.parcel_uid,
+               CASE WHEN len(d.w) = 0 OR len(o.w) = 0 THEN
+                        -- a person's name (two words or more) is not a company's with none
+                        CASE WHEN o.org AND NOT d.org AND len(d.w) >= 2 THEN false
+                             WHEN d.org AND NOT o.org AND len(o.w) >= 2 THEN false END
+                    WHEN NOT d.org AND NOT o.org AND suffix_conflict(d.sfx, o.sfx) THEN false
+                    WHEN len(list_intersect(d.w, o.w)) >= 2 THEN true
+                    WHEN len(list_intersect(d.w, o.w)) = 0 THEN false
+                    WHEN len(d.w) >= 2 AND len(o.w) >= 2 THEN false
+                    WHEN d.org THEN len(d.w) = 1
+                    WHEN len(d.w) = 1 AND len(o.w) = 1 THEN CASE
+                         WHEN len(d.i) = 0 OR len(o.i) = 0 THEN NULL
+                         ELSE len(list_intersect(d.i, o.i)) > 0 END
+                    WHEN len(d.w) = 1 AND len(list_intersect(
+                             d.i, roll_firsts(o.w, d.w))) > 0 THEN true
+                    WHEN len(o.w) = 1 AND len(list_intersect(
+                             o.i, roll_firsts(d.w, o.w))) > 0 THEN true
+                    WHEN len(d.w) = 1 AND len(d.i) = 0 THEN NULL
+                    ELSE false END AS v
+        FROM onroll_d d JOIN onroll_o o ON o.parcel_uid = d.parcel_uid
+    ) GROUP BY ALL
+) r
+WHERE r.debtor_party_id = matches.debtor_party_id
+  AND r.instrument_uid = matches.instrument_uid AND r.parcel_uid = matches.parcel_uid
+  AND matches.rule_id = 'lien_names_parcel';
+UPDATE matches SET decision = 'review', corroborated_by = NULL
+WHERE rule_id = 'lien_names_parcel' AND decision = 'auto' AND NOT debtor_on_roll;
+DROP TABLE onroll_lot; DROP TABLE onroll_d; DROP TABLE onroll_o;
+"""
 # Every address and the addresses it counts as: itself, and, for a unit, its building
 # without the unit ("12 MAIN ST APT 3" <-> "12 MAIN ST"; two different units never pair).
 # Every address rule below joins through addr_alias, so a unit never hides a match.
@@ -1486,19 +1655,26 @@ def nick_macro(con: duckdb.DuckDBPyConnection) -> None:
 
 
 STREET_TOWN_SQL = """
+-- Two addresses whose ZIPs are both printed and differ are two places, whatever the street
+-- and town say (the same number on one street name in two parts of Tucson).
+CREATE OR REPLACE TEMP MACRO zip_conflict(a, b) AS a IS NOT NULL AND b IS NOT NULL AND a <> b;
 INSERT INTO candidates
 SELECT d.party_id, d.instrument_uid, o.party_id, o.parcel_uid, 'person_name_street_town',
        d.name_key
 FROM debtors d JOIN owners o ON o.name_key = d.name_key
 WHERE d.party_kind <> 'org' AND o.party_kind <> 'org' AND name_words(d.name_key) >= 2
   AND NOT suffix_conflict(d.suffix_key, o.suffix_key)
-  AND d.town_key IS NOT NULL AND d.town_key IN (o.mail_town, o.situs_town)
+  AND d.town_key IS NOT NULL
+  AND ((d.town_key = o.mail_town AND NOT zip_conflict(d.zip5, o.mail_zip))
+       OR (d.town_key = o.situs_town AND NOT zip_conflict(d.zip5, o.situs_zip)))
 UNION ALL
 SELECT d.party_id, d.instrument_uid, o.party_id, o.parcel_uid, 'org_name_street_town',
        d.org_name_norm
 FROM debtors d JOIN owners o ON o.org_name_norm = d.org_name_norm
 WHERE d.party_kind = 'org' AND o.party_kind = 'org' AND d.org_name_norm <> ''
-  AND d.town_key IS NOT NULL AND d.town_key IN (o.mail_town, o.situs_town);
+  AND d.town_key IS NOT NULL
+  AND ((d.town_key = o.mail_town AND NOT zip_conflict(d.zip5, o.mail_zip))
+       OR (d.town_key = o.situs_town AND NOT zip_conflict(d.zip5, o.situs_zip)));
 """
 
 # Company names one way: AND / & / THE, spaces and punctuation dropped.
@@ -2037,6 +2213,8 @@ def match(
     evidence = " ".join(f"WHEN '{r}' THEN '{k}'" for k, rules in EVIDENCE_KIND.items()
                         for r in rules)  # fmt: skip
     variant_rank = "CASE WHEN name_variant IN ('trust', 'estate') THEN 1 ELSE 0 END"
+    generic = ", ".join(f"'{w}'" for w in ROLL_GENERIC)
+    owner_on_roll = OWNER_ON_ROLL_SQL.replace("{generic}", generic)
     timed(
         "decide",
         f"""
@@ -2161,6 +2339,7 @@ def match(
           AND f.parcel_uid = matches.parcel_uid AND starts_with(matches.rule_id, 'org_')
           AND matches.decision = 'auto';
         DROP TABLE org_forms;
+        {owner_on_roll}
         -- The latest year that gives a value; in that year an appraisal before an assessment
         -- (an assessment can be a fraction of value), a value above 0 before a 0 (a row of
         -- land value only), then the lower of two (never overstated).
@@ -3058,8 +3237,12 @@ STATES: dict[str, dict[str, Any]] = {
                     "parcel_on_lien": True, "courts": FEDERAL_COURTS},
     "MS-HINDS": {"debtors": ["ms.hinds.tax_sale_2026"], "owners": ["ms.statewide.parcels"],
                  "parcel_on_lien": True, "courts": FEDERAL_COURTS},
+    # street_town: the Pima roll's property addresses carry no ZIP, so a code lien at the
+    # owner's own street and town was only review (person_name_street_city); 29 of 30 such
+    # matches read by hand on 2026-12-28 were the owner. Approved by the project owner
+    # 2027-01-01.
     "AZ-PIMA": {"debtors": ["az.tucson.code_liens"], "owners": ["az.pima.parcels"],
-                "courts": FEDERAL_COURTS},
+                "courts": FEDERAL_COURTS, "street_town": True},
     "PA-WASHINGTON": {"debtors": ["pa.washington.sheriff_sales"],
                       "owners": ["pa.washington.parcels"], "parcel_on_lien": True,
                       "courts": ["pa.washington.civil_judgments"]},
