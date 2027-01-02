@@ -59,23 +59,24 @@ A mortgage with no row has no payoff that could be its own in the loaded records
 | | Mortgages |
 |---|---:|
 | All | 97,839 |
-| `paid` | 32,974 |
-| **Still counted open** | **64,865** |
+| `paid` | 33,072 |
+| **Still counted open** | **64,767** |
 | of those: no payoff found | 54,354 |
 | `recent_loan` | 5,451 |
-| `likely_paid` | 2,177 |
-| `one_of_n` | 2,883 |
-| open papers that repeat another open one (`docs/same_debt.md`) | 212 |
-| **Loans counted open** | **64,653** |
+| `likely_paid` | 2,169 |
+| `one_of_n` | 2,793 |
+| open papers that repeat another open one (`docs/same_debt.md`) | 169 |
+| **Loans counted open** | **64,598** |
 
 Before the rules for names printed differently, 30,500 were `paid`; before `BY TR` and company forms,
 32,841. Those two closed 133 more loans and reopened none. For 30 of them every paper on the parcel was
-read: all 30 look right.
+read: all 30 look right. Reading a loan recorded twice as one loan (`docs/same_debt.md`) closed 55 more
+loans, on 98 papers.
 
 There are 99,506 papers with a payoff code. The records start on 2016-12-12, so a large share pay
 older loans that are not loaded. **An open mortgage here means "no payoff could be tied to it",
-not "unpaid".** `basis` for the paid ones: lender 18,970, MERS 12,745, assignee 887, purchase 372.
-For 8,138 which payoff paid it is unknown: `first_on` and `last_on` bound the day.
+not "unpaid".** `basis` for the paid ones: lender 19,020, MERS 12,782, assignee 894, purchase 376.
+For 8,187 which payoff paid it is unknown: `first_on` and `last_on` bound the day.
 
 ## How often it is right
 
@@ -90,13 +91,15 @@ satisfaction cites that loan. As in Dauphin, one name per side was kept.
 | `recent_loan` | 2,243 | 637 (28.4%) |
 | `one_of_n` | 2,100 | 1,480 (70.5%) |
 
+This is before loans recorded twice are read as one; the check of that step is in `docs/same_debt.md`.
+
 The payoff named is the one that cites the loan in 98.5% of 11,697. The 90-day rule was checked on
 this same data, not on a county held back.
 
 Butler never prints MERS, and Dauphin does on most loans, so the 98.7% does not carry over as it
 is. Two stand-ins, again on Butler: with half the lenders reprinted as MERS, `paid` is right 98.3%
 (MERS ties alone 97.9%); with every lender reprinted as MERS, 96.3%. Dauphin's own rate has not
-been measured directly. At 96% to 98.5%, 490 to 1,320 of the 32,974 would be closed in error.
+been measured directly. At 96% to 98.5%, 490 to 1,320 of the 33,072 would be closed in error.
 
 **What Butler cannot test: bank takeovers.** Its satisfactions carry the old lender's name. The check
 is the day itself. In Dauphin, payoffs by the new bank that fit an old bank's loan (same parcel and

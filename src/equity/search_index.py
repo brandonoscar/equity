@@ -2027,6 +2027,7 @@ def build(
         parcel_crosswalk.apply_to_index(con)  # before anything reads the documents by parcel
         payoff_links.apply_to_index(con)
         recorded_again.apply_to_index(con)
+        payoff_links.close_repeats(con)
         return done
     tmp = scratch or Path("data/work/search_index")
     queue = list(todo)
@@ -2050,6 +2051,7 @@ def build(
     parcel_crosswalk.apply_to_index(con)
     payoff_links.apply_to_index(con)
     recorded_again.apply_to_index(con)
+    payoff_links.close_repeats(con)
     return done
 
 
@@ -3235,6 +3237,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     parcel_crosswalk.apply_to_index(con)  # an index built before the rule
     payoff_links.apply_to_index(con)  # an index built before the rule
     recorded_again.apply_to_index(con)
+    payoff_links.close_repeats(con)
     _withhold_restricted_docs(con, log=print)
     for table, key in SORT_KEYS:
         sort_table(con, table, key, _sort_work(con))

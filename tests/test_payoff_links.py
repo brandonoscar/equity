@@ -593,3 +593,129 @@ def test_an_assignment_signed_by_an_attorney_in_fact(con: duckdb.DuckDBPyConnect
     add(con, "a1", "ASSIGNMENT", "2021-01-05", give)
     payoff(con, "r1", "2022-01-02", lender="TESTBANK TWO NA BY AIF")
     assert links(con) == {"m1": ("paid", "r1", "assignee")}
+
+
+def repeats(con: duckdb.DuckDBPyConnection) -> dict[str, tuple[Any, ...]]:
+    """What an index build runs: the payoffs, the loans recorded twice, the payoffs again."""
+    payoff_links.apply_to_index(con, SPEC)
+    recorded_again.apply_to_index(con, [SID])
+    payoff_links.close_repeats(con, SPEC)
+    return {r[0]: r[1:] for r in con.execute(
+        "SELECT mortgage_uid, status, release_uid FROM payoff_links ORDER BY 1"
+    ).fetchall()}  # fmt: skip
+
+
+def priced(con: duckdb.DuckDBPyConnection, **amounts: int) -> None:
+    for uid, amount in amounts.items():
+        con.execute("UPDATE instruments SET amount = ? WHERE instrument_uid = ?", [amount, uid])
+
+
+def test_one_payoff_closes_both_copies_of_a_loan(con: duckdb.DuckDBPyConnection) -> None:
+    loan(con, "m1", "2020-01-02")
+    loan(con, "m2", "2020-01-20")
+    payoff(con, "r1", "2022-01-02")
+    assert {r[0] for r in links(con).values()} == {"one_of_n"} and closed(con) == set()
+    for _ in range(2):  # a second run changes nothing
+        assert repeats(con) == {"m1": ("paid", "r1"), "m2": ("paid", "r1")}
+        assert closed(con) == {("m1", "r1"), ("m2", "r1")}
+    before = _open_mortgages_on(con, LOT, date(2021, 1, 1), {LOT[:5]: True})["mortgages"]
+    assert [m["ref"] for m in before] == [f"{SID}:m1"]  # once, on a day before the payoff
+    assert _open_mortgages_on(con, LOT, date(2023, 1, 1), {LOT[:5]: True})["mortgages"] == []
+    con.execute("DELETE FROM instruments WHERE instrument_uid = 'r1'")
+    repeats(con)
+    assert closed(con) == set()  # nothing of the last run stays
+    assert payoff_links.close_repeats(con, {}) == {}
+
+
+def test_a_payoff_between_the_recordings_closes_nothing(con: duckdb.DuckDBPyConnection) -> None:
+    """It may let go of the first paper, so neither the repeat nor another loan is closed by it."""
+    loan(con, "m0", "2018-01-02", lender=MERS)
+    loan(con, "m1", "2022-08-02")
+    payoff(con, "r1", "2022-08-15")
+    loan(con, "m2", "2022-08-26")
+    priced(con, m0=210000)
+    got = repeats(con)
+    assert recorded_again.apply_to_index(con, [SID]) == {SID: 1}
+    assert closed(con) == set() and not [u for u, r in got.items() if r[0] == "paid"]
+
+
+def test_a_payoff_soon_after_the_second_recording_closes_nothing(
+    con: duckdb.DuckDBPyConnection,
+) -> None:
+    loan(con, "m1", "2022-01-02")
+    loan(con, "m2", "2022-01-20")
+    payoff(con, "r1", "2022-02-20")
+    repeats(con)
+    assert closed(con) == set()
+    payoff(con, "r2", "2024-02-20")  # the one that pays the loan
+    assert {r[0] for r in repeats(con).values()} == {"paid"}
+
+
+def test_a_repeat_and_another_loan_with_one_payoff_or_two(con: duckdb.DuckDBPyConnection) -> None:
+    loan(con, "m1", "2020-01-02")
+    loan(con, "m2", "2020-01-20")
+    loan(con, "m3", "2020-06-02")
+    priced(con, m3=7000)
+    payoff(con, "r1", "2022-01-02")
+    assert {r[0] for r in repeats(con).values()} == {"one_of_n"} and closed(con) == set()
+    payoff(con, "r2", "2022-03-02")  # two loans, two payoffs: which paid which is unknown
+    assert repeats(con) == dict.fromkeys(("m1", "m2", "m3"), ("paid", None))
+
+
+FUND = "TESTFUND TWO LLC"
+
+
+@pytest.mark.parametrize(
+    "case",
+    ["assigned between", "lender on the first only", "another lender on the first only",
+     "soon after the last"],
+)  # fmt: skip
+def test_a_payoff_that_fits_one_copy_is_never_pinned_on_another_loan(
+    con: duckdb.DuckDBPyConnection, case: str
+) -> None:
+    """The payoff may be the repeated loan's, so the older loan beside it stays open."""
+    payer, when, last = BANK, "2024-02-02", "2022-01-20"
+    if case == "another lender on the first only":
+        payer = FUND
+    if case == "soon after the last":
+        when, last = "2022-05-20", "2022-04-01"
+    loan(con, "x", "2018-01-02", lender=payer)
+    loan(con, "m1", "2022-01-02")
+    loan(con, "m2", last, lender=MERS if case == "lender on the first only" else BANK)
+    if case == "assigned between":
+        add(con, "a1", "ASSIGNMENT", "2022-01-10", {"assignor": BANK, "assignee": FUND})
+        payer = FUND
+    if case == "another lender on the first only" or case == "lender on the first only":
+        other = FUND if payer == FUND else MERS
+        con.execute("INSERT INTO names (source_id, party_id, raw_name, name_key) "
+                    "VALUES (?, 'm1-too', ?, name_key(?))", [SID, other, other])  # fmt: skip
+        con.execute("INSERT INTO instrument_parties VALUES (?, 'm1', 'm1-too', 'lender')", [SID])
+    payoff(con, "r", when, lender=payer)
+    priced(con, x=210000, m1=123450, m2=123450)
+    repeats(con)
+    assert recorded_again.apply_to_index(con, [SID]) == {SID: 1}
+    assert closed(con) == set()
+
+
+def test_a_repeat_assigned_after_both_recordings(con: duckdb.DuckDBPyConnection) -> None:
+    loan(con, "m1", "2020-01-02")
+    loan(con, "m2", "2020-01-20")
+    add(con, "a1", "ASSIGNMENT", "2020-03-01", {"assignor": BANK, "assignee": FUND})
+    payoff(con, "r1", "2022-01-02", lender=FUND)
+    assert closed(con) == set()
+    assert repeats(con) == {"m1": ("paid", "r1"), "m2": ("paid", "r1")}
+
+
+def test_a_repeat_whose_purchase_is_on_record_is_the_only_loan(
+    con: duckdb.DuckDBPyConnection,
+) -> None:
+    """The borrower bought the lot and has one loan there, so a shortened lender still fits it."""
+    sides = {"grantor": "TESTOWNER BETA", "grantee": OWNER}
+    add(con, "d1", "DEED", "2020-01-02", sides, raw="DEED")
+    loan(con, "m1", "2020-01-02", lender="TESTMEMBERS FEDERAL CREDIT UNION")
+    loan(con, "m2", "2020-01-20", lender="TESTMEMBERS FEDERAL CREDIT UNION")
+    payoff(con, "r1", "2022-01-02", lender="TESTMEMBERS FCU")
+    assert repeats(con) == {"m1": ("paid", "r1"), "m2": ("paid", "r1")}
+    loan(con, "m3", "2020-06-02", lender="TESTMEMBERS FEDERAL CREDIT UNION")
+    priced(con, m3=7000)
+    assert repeats(con) and closed(con) == set()
