@@ -1,0 +1,150 @@
+# The old-mortgage search (src/equity/old_mortgages.py, docs/old_mortgages.md): which papers count
+# as a payoff, an extension, a transfer or a foreclosure, and the clerks it reads.
+version: 1
+
+# A loan is old at this many years from the day it was recorded to the last day its index holds.
+# 12 is the age Brandon set on 2026-12-15 for dormant_mortgages (config/opportunity_categories.yaml).
+# A clerk stored for only ten years has its own `years` below.
+min_years: 12
+
+# What a paper does, first that fits. `types` are instrument.doc_type; `raw` is matched on the
+# clerk's printed type, upper case, only where doc_type is OTHER; `about` on the printed type and
+# the description together, whatever the doc_type.
+kinds:
+  # a payoff of part of the land or of the debt: shown beside the loan, closes nothing
+  partial:
+    types: [PARTIAL_RELEASE]
+    raw: '\bPART(IAL)?\b.*\bREL'
+  payoff:
+    types: [RELEASE]
+    raw: '\bREL(EASED?)?\b|RELEAS|RECONVEY|SATISFACTION|DISCHARGE|CANCELL'
+  extension:
+    types: [MODIFICATION, EXTENSION]
+    raw: '\bMOD\b|MODIF|\bEXT(ENSION)?\b|AMEND|\bRE-?REC(ORD|\b)|REINSTATE|ASSUMPTION'
+    about: 'MATURITY|EXTENSION (NOTICE|AGREE)|\bNOVATION|MODIFICATION|ASSUMPTION AGREE|\bASSUMES\b'
+    # an agreement that cites a loan and does not say what it agrees
+    agreements: '^(AGREE(MENT)?|AGREEMENT - MORT|AGREE MTG|M/AGREE)$'
+    # the description of a paper the clerk filed as a mortgage, when it only changes one
+    filed_as_loan: 'MATURITY|\bMODIF(Y|ICATION)|\bAMENDMENT\b|ASSUMPTION AGREE'
+    # unless what it changes is one of these
+    not_about: 'LEASE|POWER OF ATT|\bUSE\b|COVENANT|RESTRICTI|RIGHTS?[ -]OF[ -]WAY|EASEMENT'
+  transfer:
+    types: [ASSIGNMENT]
+    raw: '\bASSIG|\bASGN?\b|\bASGMT\b'
+    not_about: '\bRENTS?\b|\bLEASES?\b'
+  foreclosure:
+    types: [NOTICE_OF_SALE, NOTICE_OF_DEFAULT, TRUSTEE_REPORT, LIS_PENDENS]
+    raw: 'TRUST(EE''?S?)? (SALE|REPORT|RPT)|REPORT OF TRUSTEE|FORECLOS|SHERIFF.*SALE|\bLIS PEND'
+    about: 'FORECLOS'
+    # a deed of this printed type: the land was sold over the owner's head
+    deeds: 'SHERIFF|TREASURER|\bTAX (SALE )?DEED|FORECLOS|COMMISSIONER|CERTIFICATE OF TITLE'
+    # so was one of these, where a loan is a deed of trust (elsewhere a family trust gives it)
+    trustee_deeds: 'TRUSTEE''?S? DEED'
+    # or the deed names one of these as its seller
+    sellers: 'SHERIFF OF\b|COUNTY SHERIFF|MASTER IN EQUITY|SPECIAL REFEREE|CLERK OF (THE )?(CIRCUIT |SUPERIOR )?COURT|DELINQUENT TAX|TAX COLLECTOR|COUNTY TREASURER|\bAUDITOR\b|(DEPUTY|SPECIAL|FORECLOSURE) COMMISSIONER'
+  # a new trustee is usually named to pay a loan off or to foreclose it, and some lenders' paper
+  # also releases the loan while the clerk indexes only the new trustee (docs/old_mortgages.md)
+  trustee:
+    types: [SUBSTITUTE_TRUSTEE]
+    raw: 'SUB.*TRUSTE|SUCC?ESSOR TRUSTEE|APPOINTMENT TRUSTEE|RESIGNATION.*TRUSTEE'
+  # the lender lets another loan go first: nothing is paid, extended or passed on
+  subordination:
+    types: [SUBORDINATION]
+    raw: 'SUBORD|\bSUB AGREEMENT'
+    about: 'SUBORD|DISTURBANCE|PRIORITY'
+# Papers filed as loans that lend nothing, by the printed type and the description: a family trust's
+# papers, an affidavit, a financing statement.
+not_loans: 'MEMORANDUM OF TRUST|CERTIFICAT.* OF TRUST|TRUST AGREEMENT|\| (DESCRIPTION )?(MANUFACTURED HOME )?AFFID|\| UCC [0-9]'
+
+# The rents of the land, pledged beside a loan: neither a loan nor a transfer of one, though clerks
+# file it as both. Matched on the printed type, or on a description that names no loan itself.
+rents: 'ASSI?GN[A-Z]* *(OF *)?(ALL *)?(LEASE|RENT)|\bLEASES? *(AND|&|,|/) *RENTS?|\bRENTS? *(AND|&|,|/) *LEASES?'
+
+# What a later paper prints when it names an earlier one by book and page (its dates and dollar
+# amounts are taken out first). A paper that prints one and fits no stored loan is about a paper
+# this index does not hold, so its names alone tie it to nothing.
+cites: '[0-9]+[A-Z]? *,? *(AT +)?(PAGES?|PGS?F?|P)[ .:#-]*[0-9]+|\b(BOOK|BK|TRUST|DEED|JMT|VOL|MTG|DE|LN)[ .:#-]*[0-9]+[A-Z]? */ *[0-9]+|\bBK *[0-9]+ +[0-9]+|\b[0-9]{2,4} *[/@] *[0-9]{1,4}\b|INSTRUMENT( NO| NUMBER)?[ .:#]*[0-9]{6}'
+
+# A paper of type OTHER about one of these is none of the above.
+not_land_loans: '\bO ?& ?G|\bOIL\b|\bLEASE|\bLEAS\b|\bLSE\b|\bLC\b|\bESM|\bTAX\b|\bTX\b|BWC\b|WORKERS COMP|\bEMP LN|JOB & FAMILY|\bOPTION\b|1ST REF|FINANC|POWER OF ATT|\bRENT|\bUCC|FIXTURE|ESTATE|CLAIM|\bBOND|APPR|COVENANT|EASEMENT|\bROW\b|\bHEIR|DEATH|\bUNIFORM TRANSFER|CHURCH|\bCONTRACT|LAND/C|CANCELLATION( OF TITLE)?$|\bINVENTORY'
+# A payoff that names one of these debts and no mortgage pays another kind of debt.
+other_debts: 'WAIVER (&|AND) RELEASE|JUDG|\bTAX|MECHANIC|LIS PEND|CHILD SUPP|\bDHHR|\bDHR|HOSPITAL|UNEMPLOY|\bUCC|BOND|\bSTL\b|\bJDG|\bLEASES?\b'
+loan_words: 'TRUST|\bT\.?/?D\b|\bD\.?/?O?\.?/?T\b|MORT|\bMTG'
+
+# What a clerk prints on a paper that cites the wrong page: it then cites nothing, and its names tie it.
+wrong_cites: '\b(COULD|CAN) ?NOT (RELEASE|ASSIGN)|\bUNABLE TO (RELEASE|ASSIGN)|\b(INCORRECT|WRONG|NO SUCH) (REF|BOOK|BK|DOC)'
+# ... unless the note says that the loan is in another county's records.
+other_county: '\bC(OU?)?U?NTY\b|\bCO\b'
+# A paper that cites one of these books, and prints no word of a loan, is about no loan here.
+other_books: '\bLIEN *(B|[0-9])|\bDEED *B'
+# A loan recorded a second time, when it does not cite the first.
+again: '\bRE-? ?REC(ORD|\b)'
+
+# The clerks. `lots`: the index ties papers to parcels, so a paper on another lot is another loan's.
+# `owners`: the parcel source whose owner list says who has the lot now. `years`: how old a loan must
+# be there, in place of min_years. `lot_text`: how a description there prints a lot. `trust_deeds:
+# false`: no loan there is a deed of trust, so a paper filed as one is a family trust's.
+sources:
+  wa.wahkiakum.recorder_index: {state: WA, lots: true, owners: wa.wahkiakum.parcels}
+  wv.cabell.recorder_index: {state: WV, lots: false}
+  wv.grant.recorder_index: {state: WV, lots: false, years: 9}
+  wv.greenbrier.recorder_index: {state: WV, lots: false, years: 9}
+  wv.jefferson.recorder_index: {state: WV, lots: false}
+  wv.pendleton.recorder_index: {state: WV, lots: false, years: 9}
+  wv.pleasants.recorder_index: {state: WV, lots: false, years: 9}
+  wv.tucker.recorder_index: {state: WV, lots: false, years: 9}
+  wv.wirt.recorder_index: {state: WV, lots: false, years: 9}
+  ga.dougherty.recorder_index: {state: GA, lots: false, years: 7, trust_deeds: false, lot_text: '\bLT [0-9]+[A-Z]?\b'}
+  ga.newton.recorder_index: {state: GA, lots: false, years: 7, trust_deeds: false, lot_text: '\bLT [0-9]+[A-Z]?\b'}
+  fl.gadsden.recorder_index: {state: FL, lots: false, years: 9, trust_deeds: false, lot_text: '\bLOT [0-9]+\b'}
+  fl.wakulla.recorder_index: {state: FL, lots: false, years: 9, trust_deeds: false}
+  fl.putnam.or: {state: FL, lots: false, trust_deeds: false}
+  oh.crawford.recorder_index: {state: OH, lots: false, years: 9, trust_deeds: false}
+  oh.meigs.recorder_index: {state: OH, lots: false, years: 9, trust_deeds: false}
+  oh.noble.recorder_index: {state: OH, lots: false, years: 9, trust_deeds: false}
+  sc.pickens.recorder_index: {state: SC, lots: true, years: 9, trust_deeds: false, lot_text: '\bLOT [0-9]+\b', owners: sc.pickens.parcels}
+
+# When a state's law ends an old mortgage. Drafts: approved_by stays null until the owner says so,
+# and no loan is ever called expired here: the list prints the dates and the statute beside them.
+# after_due_years: years from the due date the paper prints. no_due_date_years: years from the
+# paper's own date when it prints none. null: the state's statute sets no such period.
+expiry:
+  WV:
+    after_due_years: 5
+    no_due_date_years: 35
+    # a lien in effect before this day keeps the older periods
+    before: {day: 1998-07-01, after_due_years: 20, no_due_date_years: 35}
+    cite: "W. Va. Code 55-2-5"
+    url: https://code.wvlegislature.gov/55-2-5/
+    approved_by: null
+  FL:
+    after_due_years: 5
+    no_due_date_years: 20
+    cite: "Fla. Stat. 95.281"
+    url: http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0095/Sections/0095.281.html
+    approved_by: null
+  WA:
+    after_due_years: null
+    no_due_date_years: null
+    cite: "RCW 7.28.300"
+    url: https://app.leg.wa.gov/rcw/default.aspx?cite=7.28.300
+    approved_by: null
+  GA:
+    after_due_years: 7
+    # 20 when the deed itself says the lender's interest is perpetual or indefinite
+    no_due_date_years: 7
+    cite: "O.C.G.A. 44-14-80(a)"
+    url: https://law.onecle.com/georgia/title-44/44-14-80.html
+    approved_by: null
+  OH:
+    after_due_years: 21
+    no_due_date_years: 21
+    cite: "Ohio Rev. Code 5301.30"
+    url: https://codes.ohio.gov/ohio-revised-code/section-5301.30
+    approved_by: null
+  SC:
+    after_due_years: 20
+    no_due_date_years: 20
+    cite: "S.C. Code 29-1-10"
+    url: https://www.scstatehouse.gov/code/t29c001.php
+    approved_by: null

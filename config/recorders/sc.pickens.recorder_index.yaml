@@ -65,8 +65,11 @@ search:
   # Some days (2017-06-06, 2018-02-02, 2025-10-13; read 2026-12-28) hold something the site's own
   # query fails on: every search that covers it answers only "ShowError( 'Error in executing the
   # search. ')". Those days are read by document type; on 2025-10-13 all but two deed types gave
-  # 116 of the day's 118 instrument numbers. On 2017-06-06 the type that fails is DEED itself:
-  # a day is loaded without the types in may_lack only, so that day stays refused.
+  # 116 of the day's 118 instrument numbers. On 2017-06-06 the type that fails is DEED itself,
+  # on 2018-02-02 MTG: such a type is read through the name search (by_name), which lists the
+  # names that begin with a letter and then the documents of the names picked. Read 2027-01-01: on
+  # 2017-06-05, a day without the fault, it gave the same 24 deeds as the type search; on the two
+  # days 25 deeds and 11 mortgages. A day is loaded without the types in may_lack only.
   by_type:
     form: search/SearchTypeDocType
     path: search/SearchTypeDocType?Length=6
@@ -75,6 +78,15 @@ search:
              ShowAllNames: "true", ShowAllLegals: "false", X-Requested-With: XMLHttpRequest}
     error: Error in executing the search
     may_lack: [D/MEMO, D/REST]
+    by_name:
+      path: search/SearchTypeName?Length=6
+      fields: {Both: Both, PartyType: Both, SearchOnName: "{name}", DateRangeList: " ",
+               RecordDateFrom: "{m}/{d}/{yyyy}", RecordDateTo: "{m}/{d}/{yyyy}",
+               BookTypesDisplay: All, BookTypes: "1,2,3,4,5", DocTypesDisplay-input: All,
+               DocTypesDisplay: "", DocTypes: "{types}", ShowAllNames: "true",
+               ShowAllLegals: "false", X-Requested-With: XMLHttpRequest}
+      pick: Search/SearchTypePreName
+      none_found: No names found
 grid:
   path: Search/GridResults?Length=6
   fields: {page: "{page}", size: "{size}", orderBy: TransactionItemId-asc, groupBy: "",

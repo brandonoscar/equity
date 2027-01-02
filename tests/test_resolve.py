@@ -544,10 +544,13 @@ def test_a_lien_that_names_its_parcel_matches_it(lake: Path, tmp_path: Path) -> 
     assert on["matches_by_rule"]["lien_names_parcel"] == 1
     con = duckdb.connect()
     row = con.execute(
-        "SELECT owner_party_id, parcel_uid, decision FROM "
+        "SELECT owner_party_id, parcel_uid, decision, debtor_on_roll FROM "
         f"'{(tmp_path / 'on').as_posix()}/matches.parquet' WHERE rule_id = 'lien_names_parcel'"
     ).fetchone()
-    assert row == (None, "p3", "auto")
+    # The parcel is matched with no name needed. Its owner on the roll now (MARY JONES) does
+    # not carry the debtor's surname (SMITH), so the match is review, not auto
+    # (test_a_debt_on_a_parcel_whose_owner_now_is_someone_else_is_only_review).
+    assert row == (None, "p3", "review", False)
 
 
 def test_liens_without_a_named_debtor_are_owed_by_the_parcel_owner(tmp_path: Path) -> None:
@@ -2997,6 +3000,76 @@ def test_two_records_with_no_known_address_share_no_address(tmp_path: Path) -> N
     assert got == {"d1": ("person_name_zip", "review"), "d2": ("person_name_address", "auto")}
 
 
+def test_a_debt_on_a_parcel_whose_owner_now_is_someone_else_is_only_review(
+    tmp_path: Path,
+) -> None:
+    """A debt that names its parcel is matched with no name check. When no owner on the roll
+    now shares the debtor's name (two of its words, or its one word), the property has likely
+    changed hands since the list: review, with debtor_on_roll false. Word order, initials and a
+    second owner do not matter; a debt naming no debtor (owner-of:) is as before."""
+    lk = tmp_path / "lake"
+    d, o = lk / "zz.liens", lk / "zz.parcels"
+    debts = {  # instrument: (debtor party, printed name, parcel)
+        "t1": ("d1", "TESTOWNER ALPHA J", "p1"),  # owner ALPHA TESTOWNER: on the roll
+        "t2": ("d2", "TESTOWNER BRAVO", "p2"),  # owner TESTBUYER CHARLIE: not on the roll
+        "t3": ("d3", "TESTCO DELTA LLC", "p3"),  # one of two owners: on the roll
+        "t4": ("d4", "TESTOWNER ECHO", "p4"),  # shares only the surname: not on the roll
+        "t5": (None, None, "p5"),  # names no debtor: the owner-of: stand-in, as before
+        "t6": ("d6", "TESTOWNER A M & TESTOWNER M", "p6"),  # the same couple, by initials
+        "t7": ("d7", "TESTOWNER K", "p7"),  # another initial: not on the roll
+        "t8": ("d8", "TESTOWNER INDIA", "p8"),  # surname one letter off: told apart, review
+        "t9": ("d9", "TESTOWNER JULIET", "p9"),  # a company of initials owns it now: not
+    }
+    orgs = {"TESTCO DELTA LLC": "TESTCO DELTA", "TESTCO DELTA, LLC": "TESTCO DELTA",
+            "T & K INVESTMENT LLC": "T & K INVESTMENT"}  # fmt: skip
+    _write(d / "instrument" / "0.parquet", [
+        {"instrument_uid": i, "source_id": "zz.liens", "doc_type": "TAX_LIEN_STATE",
+         "recorded_on": "2022-01-01", "principal_amount": 100.0} for i in debts])  # fmt: skip
+    _write(
+        d / "instrument_parcel" / "0.parquet",
+        [{"instrument_uid": i, "parcel_uid": p} for i, (_, _, p) in debts.items()],
+    )
+    _write(d / "party" / "0.parquet", [
+        {"party_id": k, "raw_name": n, "party_kind": "org" if (n or "") in orgs else "person",
+         "org_name_norm": orgs.get(n or ""), "address_id": None}
+        for k, n, _ in debts.values() if k])  # fmt: skip
+    _write(d / "instrument_party" / "0.parquet", [
+        {"instrument_uid": i, "party_id": k, "role": "debtor"}
+        for i, (k, _, _) in debts.items() if k])  # fmt: skip
+    owners = [("o1", "ALPHA TESTOWNER", "p1"), ("o2", "TESTBUYER CHARLIE", "p2"),
+              ("o3a", "TESTOWNER FOXTROT", "p3"), ("o3b", "TESTCO DELTA, LLC", "p3"),
+              ("o4", "TESTOWNER GOLF", "p4"), ("o5", "TESTOWNER HOTEL", "p5"),
+              ("o6", "TESTOWNER A M & TESTOWNER M", "p6"), ("o7", "TESTOWNER J", "p7"),
+              ("o8", "TESTOWNNER INDIA", "p8"), ("o9", "T & K INVESTMENT LLC", "p9")]  # fmt: skip
+    _write(o / "party" / "0.parquet", [
+        {"party_id": k, "raw_name": n, "party_kind": "org" if (n or "") in orgs else "person",
+         "org_name_norm": orgs.get(n or ""), "address_id": None}
+        for k, n, _ in owners])  # fmt: skip
+    _write(
+        o / "owner_snapshot" / "0.parquet", [{"parcel_uid": p, "party_id": k} for k, _, p in owners]
+    )
+    _write(
+        o / "parcel" / "0.parquet",
+        [{"parcel_uid": f"p{n}", "situs_address_id": None} for n in range(1, 10)],
+    )
+    out = tmp_path / "out"
+    run(lk, out, ["zz.liens"], ["zz.parcels"], parcel_on_lien=True)
+    m = {r[0]: r[1:] for r in duckdb.connect().execute(
+        f"SELECT instrument_uid, rule_id, decision, debtor_on_roll "
+        f"FROM '{out.as_posix()}/matches.parquet'").fetchall()}  # fmt: skip
+    assert m == {
+        "t1": ("lien_names_parcel", "auto", True),
+        "t2": ("lien_names_parcel", "review", False),
+        "t3": ("lien_names_parcel", "auto", True),
+        "t4": ("lien_names_parcel", "review", False),
+        "t5": ("lien_names_parcel", "auto", None),
+        "t6": ("lien_names_parcel", "auto", True),
+        "t7": ("lien_names_parcel", "review", False),
+        "t8": ("lien_names_parcel", "review", False),
+        "t9": ("lien_names_parcel", "review", False),
+    }
+
+
 def test_company_names_of_two_legal_forms_are_two_companies(tmp_path: Path) -> None:
     """TESTCO ALPHA INC and TESTCO ALPHA LLC are two registrations: at one address the pair is
     only review, by county alone it is no match. One form spelled two ways (LLC, L.L.C.), INC
@@ -3077,3 +3150,11 @@ def test_company_names_of_two_legal_forms_are_two_companies(tmp_path: Path) -> N
         "d4": ("o4", "org_name_address", "auto"),
         "d5": ("o5", "org_name_address", "auto"),
     }
+
+
+def test_pima_matches_on_street_and_town_because_its_roll_has_no_zip() -> None:
+    """The Pima roll's property addresses carry no ZIP: the owner's own street and town is an
+    automatic match there, as in CT (approved 2027-01-01). Cochise, the other Arizona run, is
+    left as it was."""
+    assert resolve.STATES["AZ-PIMA"]["street_town"] is True
+    assert not resolve.STATES["AZ-COCHISE"].get("street_town")

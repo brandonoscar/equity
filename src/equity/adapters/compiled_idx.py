@@ -45,8 +45,13 @@ mortgages and the judgment, execution and lien types) it is the instrument's pri
 an amount_ambiguous data_issue. Releases, modifications and every other type keep the text
 only: their amount is not what the document secures or orders paid.
 
+A session sometimes answers with the rows of the search before it, and can go on doing so (five
+weeks in a row were stored that way). A window whose rows hold a day outside it is asked once
+more in a new session; if that answer is wrong too, the window raises and is left for the next
+build, never stored.
+
 Pacing: min_interval_s (2 s or more) between requests; the session is opened once per
-adapter instance and reused for every window.
+adapter instance and reused for every window, unless an answer was for other days.
 """
 
 from __future__ import annotations
@@ -58,7 +63,7 @@ import json
 import re
 import zipfile
 from collections import defaultdict
-from collections.abc import Iterator, Mapping, Sequence
+from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
@@ -350,6 +355,13 @@ def excel_day(value: str) -> date | None:
         return None
 
 
+def other_days(rows: Iterable[Mapping[str, str]], first: date, last: date) -> list[date]:
+    """The recording days of these rows that were not asked for, in order. A row with no readable
+    day says nothing."""
+    days = {d for r in rows if (d := excel_day(r["date"])) is not None}
+    return sorted(d for d in days if not first <= d <= last)
+
+
 def xlsx_rows(content: bytes) -> list[dict[str, str]]:
     """The export's sheet as dicts keyed by COLUMNS (header row first in the sheet)."""
     with zipfile.ZipFile(io.BytesIO(content)) as z:
@@ -628,6 +640,13 @@ class CompiledIdx(Adapter):
         if last < first or (last - first).days >= MAX_SPAN_DAYS:
             raise ValueError(f"{self.source_id}: a search spans 1 to {MAX_SPAN_DAYS} days")
         total, rows = self.search(first, last)
+        if other_days(rows, first, last):  # a stuck session: ask once more in a new one
+            self.open_session()
+            total, rows = self.search(first, last)
+            if strays := other_days(rows, first, last):
+                self._form = None  # the next window starts a new session too
+                raise SearchRefused(f"{self.source_id}: asked for {first} to {last}, got "
+                                    f"{strays[0]} to {strays[-1]}")  # fmt: skip
         kept = [r for r in rows if not dropped(r, cfg.excluded)]
         limit = p.get("limit")
         if limit is not None:

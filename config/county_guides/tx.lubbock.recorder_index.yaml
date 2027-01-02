@@ -1,9 +1,28 @@
 # How Lubbock County, TX prints the land on a recorded document. Format: docs/county_guides.md. The numbers in the examples are made up.
 #   Subdivision: OAK PARK Lot: 123 Block: 4        a lot, on most deeds and loans and on half of the releases and assignments
 #   SEE INSTRUMENT                                 most other releases and assignments, all judgments and all tax liens
-# No parcel number and no street is printed. The state's owner list has a running number (R12345), an owner, a mailing address and a value, and nothing
-# that says plat, lot or street. So this guide ties no document to a parcel. It reads the county's own cross-reference: the number of the paper that a
-# release, an assignment or a modification acts on, already stored.
+# No parcel number and no street is printed. The copy of the state's list stored in November 2026 has a running number (R12345), an owner, a mailing address
+# and a value, and nothing that says plat, lot or street, so this guide ties no document to a parcel yet. It reads the county's own cross-reference: the
+# number of the paper that a release, an assignment or a modification acts on, already stored.
+#
+# WAITS FOR THE TEXAS LIST TO BE READ AGAIN. The state's file does print the land of every Lubbock parcel ("OAK PARK BLK 4 L 123"), and our reader now keeps
+# it (parcel.legal_desc_raw). Once the list is read again, put this under ties, set owners_as_of (--show list-day) and score it. Tried on 2027-01-01 on
+# the state's 2026 file and the county's papers of 2025-11-17 to 2026-11-13, held-out half: deeds 1,456 of 1,466 right by owner and 54.7% on one parcel;
+# loans 1,510 of 1,525 and 59.3%. Releases 27.0%, no check of their own. It reads a lot, so its links also wait for config/lot_rule.yaml.
+#   - id: printed_lot
+#     kind: number
+#     reads_lot: true
+#     document:
+#       split: '[|;]'
+#       pattern: '^ ?SUBDIVISION: (?P<plat>.+?) LOT: (?P<lot>[\w-]+)(?: BLOCK: (?P<block>[\w-]+))? ?$'
+#       steps: {plat: [words], lot: [keep_alnum, strip_zeros], block: [keep_alnum, strip_zeros]}
+#       key: '{plat}|{block?}|{lot}'
+#     roll:
+#       fields:
+#         plat: {from: legal_desc_raw, pattern: '^(.+?)(?: BLK \w+)? L [\w-]+$', steps: [words]}
+#         block: {from: legal_desc_raw, pattern: '^.+? BLK (\w+) L [\w-]+$', steps: [strip_zeros]}
+#         lot: {from: legal_desc_raw, pattern: '^.+? L ([\w-]+)$', steps: [keep_alnum, strip_zeros]}
+#       key: '{plat}|{block?}|{lot}'
 version: 1
 source_id: tx.lubbock.recorder_index
 roll:
@@ -17,7 +36,7 @@ checks: []
 not_possible:
   - what: the parcel of any document
     why: >-
-      the list has no plat, lot, legal text, street or deed number. An earlier draft placed lots by the order of the parcel numbers inside a plat (parcel
+      the stored copy of the list has no plat, lot, legal text, street or deed number (see the top). An earlier draft placed lots by the order of the parcel numbers inside a plat (parcel
       number minus lot number). That is an inference and was right only 83 to 86 times in 100, so it is not used
   - what: releases of loans made before the index begins (12 December 2016)
     why: 972 of the 2,513 releases with a usable number name a paper of 2016 or earlier; 243 of 2,770 releases have no number stored

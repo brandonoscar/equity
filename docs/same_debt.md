@@ -11,6 +11,7 @@ module's docstring.
 | `court_and_recorded` | a court's judgment and its recorded paper: one of each, alike in amount, debtor and creditor |
 | `correction_type` | the paper's type says it is a correction, and exactly one earlier paper on the lot fits |
 | `same_paper` | same signing date, amount, borrowers, lots and lender, recorded on different days |
+| `recorded_again` | a county with no signing dates: same amount, borrowers and lots, a shared lender, both open, recorded close together (below) |
 | `modifies`, `assignment`, `earlier_agreement`, `amounts_add_up` | a consolidation or modification covers the loan: its stated amount is counted instead of the loans it joins |
 
 What is never done:
@@ -31,6 +32,43 @@ What is never done:
 
 A release of one recording closes the whole debt, unless another recording of it came on or
 after the release's day.
+
+## A county that prints no signing date
+
+Dauphin County, PA prints no signing date and no reference to another paper, so nothing on a second
+recording says it is one. For the sources under `recorded_again` in `config/payoff_links.yaml`, two
+open mortgages with the same amount, borrowers and lots and a shared lender are one loan when
+recorded on different days, counted from the first paper:
+
+- up to 30 days apart, for any amount;
+- up to 365 days apart, when the amount is not a whole thousand. People do borrow 50,000 from one
+  bank twice in a year; 123,450 twice is one loan.
+
+MERS stands in for many lenders. When each paper also names its own lender, those must match. 73 of
+Dauphin's 212 pairs name MERS alone, so their lender is not known to be the same.
+
+Not joined: borrowers printed JR and SR, a set with two papers of one day, a paper some payoff
+already closed, and a borrower with more than 6 different amounts on the lot. The last is a timeshare company: hundreds of loans on one
+lot at a few fixed prices, which made 90 false pairs before the limit. Any limit from 5 to 8 gives
+the same pairs in Dauphin, give or take one.
+
+Butler County, PA prints signing dates and correction types. With both hidden from the rule, 107 of
+the 109 pairs it joins there are one loan (78 of 80 with an odd amount, 29 of 29 with a whole
+thousand). With every lender there also hidden behind MERS, 111 of 115. The limits were
+chosen on that same county, so this is not a fresh test.
+
+In Dauphin it joins 212 papers, 184.7 million of principal that was counted twice. For 20 of them every paper on the parcel was read: 19 are one loan, and in one a
+payoff came between the two papers, so it may be a second loan (one is open either
+way). Where one payoff fits both papers, neither is closed by it (`one_of_n`, 45 pairs): the loan
+counts as open once, though it may be paid.
+
+The index stores each as an `instrument_refs` row of type `recorded_again`, from the later paper to
+the earlier. **The rule wrote it; the recorder's index does not say so.** `v_parcel_equity`,
+`leads`, `judgments_ranked`, the court judgment list and the claim package count the first recording
+only.
+
+A pair is kept only while both papers are open. Once payoffs close both, a question about an earlier
+date counts both again, so it may state too much debt for that date, never too little.
 
 ## Agreements that cite nothing
 
@@ -83,6 +121,7 @@ named to each other.
 | lien stack, each document | `debt`: the debt it belongs to, `same_as` with the reason, the amount counted, `note`, `maybe_same` |
 | lien stack | `agreements` (the consolidations and modifications on the lot), `mortgage_debts` (`principal_known` once per debt, `principal_papers` as recorded) |
 | lien stack, position | `senior_debts`, `senior_papers_amount`, `own_debt_papers`; rank and amount ahead count each debt once |
+| `v_parcel_equity` | `open_mortgages`, `open_principal` and the equity columns count a `recorded_again` loan once; `mortgages` counts papers |
 | match, `mortgage_status` | `debt_uid`, `debt_open`, `debt_amount`, `debt_papers_amount`, `debt_same_as`, `debt_agreement`, `debt_note`, `debt_maybe_same`; `status` is unchanged |
 | match, `debtor_summary` | `open_mortgages` still counts papers; `open_mortgage_debts` counts debts; `open_mortgage_amount` and `equity_est` count each debt once |
 | liens ahead of a claim | `debts_ahead`, `papers_amount_ahead`; each lien says `counted` and `same_debt_as` |

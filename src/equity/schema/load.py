@@ -183,7 +183,8 @@ def prepare_fact(table: str, row: dict[str, Any], types: Mapping[str, str]) -> P
     for c in key_cols:
         if c not in row:
             raise LoadError(f"{table}: missing domain-key column {c}")
-    fact_cols = [c for c in _fact_columns(types) if c not in spec.unhashed]
+    fact_cols = [c for c in _fact_columns(types) if c not in spec.unhashed
+                 and not (c in spec.hashed_if_filled and row.get(c) is None)]  # fmt: skip
     fact_hash = _content_hash(table, row, fact_cols)
     # The domain key is part of the id: two facts with identical content but different keys
     # (e.g. the same issue on two records) are different rows.

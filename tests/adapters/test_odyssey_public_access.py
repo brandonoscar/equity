@@ -187,6 +187,7 @@ CFG = opa.OdysseyConfig(
     locations=("All Courts",),
     result_cap=200,
     refused_nodes=frozenset(),
+    cut_nodes=frozenset(),
     first_day=date(2025, 3, 1),
     index_lag_days=150,
     case_types={"Debt Claim": "money", "Tax Case": "tax"},
@@ -318,6 +319,60 @@ def test_a_court_at_the_cap_or_courts_that_miss_a_case_are_refused() -> None:
     short = {"10,20": _results(ALL[:2]), "10": _results(ALL[:1]), "20": _results([])}
     with pytest.raises(RuntimeError, match="fewer cases"):
         _adapter(Site(short), result_cap=2).fetch(DAY)
+
+
+def _two_locations(lists: Mapping[str, str], **changes: Any) -> opa.OdysseyPublicAccess:
+    more = {"30,40": _results([_row(31, "JP3", "Divorce", "Open"), ALL[5]]),
+            "30": _results(ALL[5:6]), "40": _results([])}  # fmt: skip
+    a = _adapter(Site({**lists, **more}), **changes, locations=("All Courts", "More Courts"))
+    a._open = lambda: a._nodes.update(  # type: ignore[method-assign]
+        {"All Courts": "10,20", "More Courts": "30,40"}
+    )
+    return a
+
+
+def test_a_day_at_the_cap_names_the_courts_it_could_not_ask() -> None:
+    site = Site({"10,20": _results(ALL[:2]), "10": _results(ALL[:1] + ALL[1:2])})
+    a = _adapter(site, result_cap=2, refused_nodes=frozenset({"20"}), cut_nodes=frozenset())
+    with pytest.raises(RuntimeError, match="the site's cap"):
+        a.fetch(DAY)
+    lists = {"10,20,30": _results(ALL[:2]), "10": _results(ALL[:1]), "20": _results(ALL[1:2])}
+    a = _adapter(Site(lists), result_cap=2, refused_nodes=frozenset({"30"}))
+    a._open = lambda: a._nodes.update({"All Courts": "10,20,30"})  # type: ignore[method-assign]
+    fetched = a.fetch(DAY)
+    assert json.loads(fetched.content)["unasked_courts"] == ["30"]
+    assert [i["issue_code"] for i in _tables(a, fetched)["data_issue"]] == ["search_capped"]
+
+
+def test_a_court_without_debt_cases_may_be_cut_and_the_day_says_so() -> None:
+    """Denton 2023-09-05: the Probate Court's old files fill the location's list and its own."""
+    old = [_row(n, "Probate Court", "Kofile Conversion", "Disposed") for n in (21, 22, 23)]
+    lists = {"10,20": _results(old[:2]), "10": _results(ALL[:1]), "20": _results(old[1:])}
+    day: dict[str, Any] = {"result_cap": 2, "cut_nodes": frozenset({"20"})}
+    a = _adapter(Site(lists), **day)
+    fetched = a.fetch(DAY)
+    body = json.loads(fetched.content)
+    assert (body["kept"], body["cut_courts"]) == (1, {"20": 2})
+    (issue,) = _tables(a, fetched)["data_issue"]
+    assert issue["issue_code"] == "search_capped"
+    # Another court at the cap, or a debt case in the cut list, still stops the day.
+    with pytest.raises(RuntimeError, match="the site's cap"):
+        _adapter(Site(lists), result_cap=2).fetch(DAY)
+    mixed = {**lists, "20": _results([old[0], ALL[1]])}
+    with pytest.raises(RuntimeError, match="lists 1 to load"):
+        _adapter(Site(mixed), **day).fetch(DAY)
+    # So does a debt case of the location that no court lists.
+    with pytest.raises(RuntimeError, match="fewer cases"):
+        _adapter(Site({**lists, "10,20": _results([old[0], ALL[1]])}), **day).fetch(DAY)
+    # A cut court of one location does not excuse the next location's missing case.
+    with pytest.raises(RuntimeError, match="fewer cases"):
+        _two_locations(lists, **day).fetch(DAY)
+    # The next day, whose list is not cut, says nothing of it.
+    site = Site(lists)
+    a = _adapter(site, **day)
+    a.fetch(DAY)
+    site.lists["10,20"] = _results(ALL[:1])
+    assert "cut_courts" not in json.loads(a.fetch(DAY).content)
 
 
 def test_a_count_that_disagrees_with_the_list_is_refused() -> None:

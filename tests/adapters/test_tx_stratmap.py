@@ -84,6 +84,15 @@ class FakeS3:
     def __init__(self, objects: dict[str, bytes], page: int = 1000) -> None:
         self.objects, self.page = objects, page
         self.calls: list[str] = []
+        self.sent = 0  # bytes of files given out
+
+    def get_range(self, url: str, first: int, last: int) -> Response:
+        """S3: a range that runs past the end is cut short; one that begins there gets 416."""
+        self.calls.append(url)
+        data = self.objects[url.split("data.tnris.org/", 1)[1]]
+        part = data[first : last + 1]
+        self.sent += len(part)
+        return Response(url, 206 if part else 416, part, "application/zip", AT)
 
     def now(self) -> datetime:
         return AT
@@ -100,8 +109,7 @@ class FakeS3:
             if more:
                 xml += f"<NextContinuationToken>{start + self.page}</NextContinuationToken>"
             return Response(url, 200, xml.encode(), "application/xml", AT)
-        key = url.split("data.tnris.org/", 1)[1]
-        return Response(url, 200, self.objects[key], "application/zip", AT)
+        raise AssertionError(f"{url}: the whole zip is never asked for")
 
 
 PREFIX = "1d33dafb-6e9c-40ac-887d-f4577909ed9b/resources/"
@@ -139,11 +147,11 @@ def test_fetch_slices_cache_and_cleanup(tmp_path: Path) -> None:
     assert (tmp_path / Path(key).name).exists()  # kept for the next slice
     body = json.loads(first.content)
     assert body["rows"] == [0, 5] and [r["_row"] for r in body["attributes"]] == list("01234")
+    asked = len(a.client.calls)  # type: ignore[attr-defined]
     second = a.fetch(FetchRequest({**base, "slice": "1"}))
     assert json.loads(second.content)["rows"] == [5, 10]
     assert not (tmp_path / Path(key).name).exists()  # removed after the last slice
-    downloads = [c for c in a.client.calls if c.endswith(".zip")]  # type: ignore[attr-defined]
-    assert len(downloads) == 1  # second slice read the cache
+    assert len(a.client.calls) == asked  # type: ignore[attr-defined]  # it read the cache
     lim = a.fetch(FetchRequest({**base, "slice": "0", "limit": "2"}))
     assert len(json.loads(lim.content)["attributes"]) == 2
 
@@ -162,6 +170,89 @@ def test_fetch_rejects_bad_downloads(tmp_path: Path) -> None:
     a = adapter({key: empty.getvalue()}, tmp_path)
     with pytest.raises(ValueError, match=r"no \.dbf"):
         a.fetch(FetchRequest({"key": key, "size": str(len(empty.getvalue()))}))
+
+
+def test_only_the_table_is_downloaded(tmp_path: Path) -> None:
+    """The map shapes are most of a county's zip (Tom Green: 17 of 22 MB) and hold no fact we
+    store."""
+    key = PREFIX + "stratmap26-landparcels_48261_lp.zip"
+    buf = io.BytesIO(make_zip(make_dbf(ROWS)))
+    with zipfile.ZipFile(buf, "a") as zf:
+        zf.writestr("shp/x_48261.shp", b"m" * 400_000)
+        zf.writestr("shp/x_48261.sbn", b"index")
+        zf.writestr("shp/x_48261.sbx", b"m" * 70_000)
+    blob = buf.getvalue()
+    a = adapter({key: blob}, tmp_path)
+    got = json.loads(a.fetch(FetchRequest({"key": key, "size": str(len(blob))})).content)
+    assert [r["PROP_ID"] for r in got["attributes"]] == [f"P{i}" for i in range(10)]
+    assert a.client.sent < 70_000  # type: ignore[attr-defined]
+
+
+@pytest.mark.parametrize("change", [b"more", -1, -70_000])
+def test_a_county_file_that_changed_since_it_was_listed_is_refused(
+        tmp_path: Path, change: bytes | int) -> None:  # fmt: skip
+    key = PREFIX + "stratmap26-landparcels_48261_lp.zip"
+    buf = io.BytesIO(make_zip(make_dbf(ROWS)))
+    with zipfile.ZipFile(buf, "a") as zf:
+        zf.writestr("shp/x_48261.shp", b"m" * 100_000)
+    blob = buf.getvalue()
+    now = blob + change if isinstance(change, bytes) else blob[:change]
+    a = adapter({key: now}, tmp_path)
+    with pytest.raises(ValueError, match="bytes that was listed"):
+        a.fetch(FetchRequest({"key": key, "size": str(len(blob))}))
+    assert not list(tmp_path.iterdir())
+
+
+def test_a_kept_table_of_an_older_file_is_read_again(tmp_path: Path) -> None:
+    key = PREFIX + "stratmap26-landparcels_48261_lp.zip"
+    old, new = make_zip(make_dbf(ROWS[:4])), make_zip(make_dbf(ROWS))
+    a = adapter({key: old}, tmp_path)
+    a.fetch(FetchRequest({"key": key, "size": str(len(old)), "slice": "0", "slices": "2"}))
+    a = adapter({key: new}, tmp_path)
+    got = a.fetch(FetchRequest({"key": key, "size": str(len(new)), "slice": "1", "slices": "2"}))
+    assert json.loads(got.content)["rows"] == [5, 10]
+
+
+def test_two_runs_that_share_the_cache_do_not_spoil_each_other(tmp_path: Path) -> None:
+    """Another run reads the same county, and deletes its copy, while this one downloads it."""
+    key = PREFIX + "stratmap26-landparcels_48261_lp.zip"
+    blob = make_zip(make_dbf(ROWS))
+    request = FetchRequest({"key": key, "size": str(len(blob))})
+    other, a = adapter({key: blob}, tmp_path), adapter({key: blob}, tmp_path)
+    plain, seen = a.client.get_range, []
+
+    def get_range(url: str, first: int, last: int) -> Response:
+        seen.append(json.loads(other.fetch(request).content)["attributes"])
+        return plain(url, first, last)
+
+    a.client.get_range = get_range
+    got = json.loads(a.fetch(request).content)["attributes"]
+    assert [r["PROP_ID"] for r in got] == [f"P{i}" for i in range(10)]
+    assert len(seen) > 2 and all(rows == got for rows in seen)
+    assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize("status", [200, 403])
+def test_an_answer_that_is_not_a_range_is_an_error(tmp_path: Path, status: int) -> None:
+    """The loader stops a build at 'HTTP 403': the site has refused us."""
+    key = PREFIX + "stratmap26-landparcels_48261_lp.zip"
+    blob = make_zip(make_dbf(ROWS))
+    a = adapter({key: blob}, tmp_path)
+    a.client.get_range = lambda url, first, last: Response(url, status, blob, "", AT)
+    with pytest.raises(RuntimeError, match=f"HTTP {status} for a Range request"):
+        a.fetch(FetchRequest({"key": key, "size": str(len(blob))}))
+    assert not list(tmp_path.iterdir())
+
+
+def test_two_tables_of_one_name_are_refused(tmp_path: Path) -> None:
+    key = PREFIX + "stratmap26-landparcels_48201_lp.zip"
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as zf:
+        zf.writestr("east/harris.dbf", make_dbf(ROWS[:5]))
+        zf.writestr("west/harris.dbf", make_dbf(ROWS[5:]))
+    a = adapter({key: buf.getvalue()}, tmp_path)
+    with pytest.raises(ValueError, match="several files named"):
+        a.fetch(FetchRequest({"key": key, "size": str(len(buf.getvalue()))}))
 
 
 def test_split_county_files_read_as_one_table(tmp_path: Path) -> None:
@@ -188,6 +279,8 @@ def test_fixture_normalizes() -> None:
     assert t["parcel"] > 0 and t["owner_snapshot"] > 0 and t["parcel_assessment"] > 0
     uids = {r.row["parcel_uid"] for r in rows if r.table == "parcel"}
     assert all(u.startswith("48261-") for u in uids)
+    legal = [r.row["legal_desc_raw"] for r in rows if r.table == "parcel"]
+    assert "ABS 0001 J J BALLI, PT TR 4, ACRES 622.5" in legal  # the land as the roll prints it
     src = by_source_id("tx.statewide.parcels")().source_row()  # type: ignore[abstract]
     assert src["access_method"] == "bulk" and src["jurisdiction"] == "48"
     assert TexasStratMapParcels.attributes(f) and TexasStratMapParcels().layer_of(f) == 0

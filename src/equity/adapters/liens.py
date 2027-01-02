@@ -25,6 +25,8 @@ Config keys:
                       wrap_around: the column whose long text wraps onto the line above its
                       row, or above and below it;
                       with `files`, cuts and require may each be keyed by file;
+                      gap (with pdf_engine: pdfminer; default 1.0): how many font sizes of space
+                      end a run, for cells that nearly touch;
                       panels: [[x0, x1], ...] reads a list set in side-by-side columns, each
                       with the same cuts counted from its x0)
                       or nd_cpt (+ url, cid: a North Dakota county on ndpropertytax.org, slices:
@@ -1057,6 +1059,13 @@ def _party_applies(party: Mapping[str, Any], row: Mapping[str, Any]) -> bool:
 def _join(row: Mapping[str, Any], spec: Any) -> str | None:
     parts = [_text(row.get(f)) for f in _fields(spec)]
     return " ".join(p for p in parts if p) or None
+
+
+def _join_lines(row: Mapping[str, Any], spec: Any) -> str | None:
+    """_join with the cells' line breaks kept, for a name printed above its mailing address."""
+    cells = [str(row.get(f) or "").splitlines() for f in _fields(spec)]
+    texts = ["\n".join(x for x in map(_text, lines) if x) for lines in cells]
+    return " ".join(x for x in texts if x) or None
 
 
 def _book_page(row: Mapping[str, Any], book: Any, page: Any) -> tuple[str | None, str | None]:
@@ -3768,7 +3777,8 @@ class LienAdapter(Adapter):
             found = [r for panel in (panels or [None]) for r in
                      pdf_rows(content, names, edges, str(cfg["header"]),
                               require=require, panel=panel,
-                               wrap_around=cols.get("wrap_around"))]  # fmt: skip
+                               wrap_around=cols.get("wrap_around"),
+                               gap=float(cols.get("gap", 1.0)))]  # fmt: skip
             table = [names, *([r[n] for n in names] for r in found)]
         else:
             table = pdf_table(content, str(cfg["header"]))
@@ -3795,7 +3805,10 @@ class LienAdapter(Adapter):
             for p in self.config["parties"]:
                 if not _party_applies(p, row) or (roles is not None and p["role"] not in roles):
                     continue
-                raw = _text(p["const"]) if "const" in p else _join(row, p.get("name"))
+                cuts = p.get("cut_at") or []  # 'DOE LLC, 1 MAIN ST, CANTON OH' -> 'DOE LLC'
+                cuts = [str(c) for c in (cuts if isinstance(cuts, list) else [cuts])]
+                join = _join_lines if "\n" in cuts else _join  # _join squeezes the line breaks out
+                raw = _text(p["const"]) if "const" in p else join(row, p.get("name"))
                 spec = p.get("split")
                 seps = [s for s in (str(x).strip() for x in (
                     spec if isinstance(spec, list) else [spec or ""])) if s]  # fmt: skip
@@ -3808,9 +3821,8 @@ class LienAdapter(Adapter):
                     names = list(split_people(raw))
                 if p.get("strip"):  # quote marks around each name: '"DOE, JANE"'
                     names = [n.strip(str(p["strip"])).strip() if n else n for n in names]
-                cuts = p.get("cut_at") or []  # 'DOE LLC, 1 MAIN ST, CANTON OH' -> 'DOE LLC'
-                for cut in cuts if isinstance(cuts, list) else [cuts]:
-                    names = [n.split(str(cut), 1)[0].strip() if n else n for n in names]
+                for cut in cuts:
+                    names = [n.split(cut, 1)[0].strip() if n else n for n in names]
                 if p.get("skip_match"):  # 'PARISH ADJUDICATION 2012' among the owners
                     names = [n for n in names if not (n and re.search(str(p["skip_match"]), n))]
                 a = p.get("address") or {}

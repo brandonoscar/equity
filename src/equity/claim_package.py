@@ -68,6 +68,7 @@ from equity import freshness
 from equity.collect import judgment_sheet, land_reach
 from equity.forensic import AS_OF_RULE, _same_name, priority_stack
 from equity.forensic import value_on as _value_on
+from equity.matching import payoffs
 from equity.mortgage_search import EQUITY_LABEL, county_sql
 from equity.payoff import owed
 from equity.search import (
@@ -204,6 +205,9 @@ def _open_mortgages_on(con: duckdb.DuckDBPyConnection, uid: str, on: date,
                 ON ri.source_id = r.source_id AND ri.instrument_uid = r.from_uid
               WHERE r.source_id = i.source_id AND r.to_uid = i.instrument_uid
                 AND r.ref_type = 'releases' AND ri.recorded_on <= ?) {paid} {own}
+          AND NOT EXISTS (  -- the same loan recorded a second time (matching.recorded_again)
+              SELECT 1 FROM instrument_refs a WHERE a.source_id = i.source_id
+                AND a.from_uid = i.instrument_uid AND a.ref_type = 'recorded_again')
         ORDER BY i.recorded_on, ref""", [uid, on, on, *([on] if paid else [])])  # noqa: S608  # fmt: skip
     known = sum(float(r["amount"]) for r in rows if r["amount"] is not None)
     return {"covered": covered, "mortgages": rows, "principal_known": known,
@@ -479,12 +483,16 @@ def payoff(
     releases: list[dict[str, Any]],
     as_of: date,
     only: list[str] | None = None,
+    court_ending: str | None = None,
 ) -> dict[str, Any]:
     """What is owed on the date (equity.payoff.owed) from the court's own record: the amount,
     the entry date and the rate the court prints, less the payments it records. "Not
     calculated", with the reason, when the record leaves any of them open; no state rate is
     approved (config/state_rules_proposed.yaml), so none is ever used. `only`: the judgments of
-    the file that are this debtor's own (collect.own_judgments)."""
+    the file that are this debtor's own (collect.own_judgments). `court_ending`: the reading
+    the platform writes to claims.payoffs when the court printed a disposition the config does
+    not map, or closed the case with no disposition (equity.matching.payoffs.court_ending), so
+    the package refuses the figure the same way the exports do."""
     src = str(row["source_id"])
 
     def refuse(why: str) -> dict[str, Any]:
@@ -498,6 +506,10 @@ def payoff(
     for key, word in (("satisfied_on", "satisfied"), ("vacated_on", "vacated")):
         if row.get(key) and row[key] <= as_of:
             return refuse(f"the court record shows the judgment {word} on {row[key]}")
+    # The court printed a disposition the config does not map, or closed the case with no
+    # disposition: its own record says something happened, so no figure (matches claims.payoffs).
+    if court_ending:
+        return refuse(court_ending)
     if case is not None and "writ:" in str(case["case_uid"]):
         return refuse("this is a sale notice: its date may be the writ's or the sale's, not the "
                       "judgment's, so interest cannot be started")  # fmt: skip
@@ -797,6 +809,12 @@ def package(
                 releases,
                 as_of,
                 None if file is None else file["judgment_uids"],
+                payoffs.court_ending(
+                    lake,
+                    src,
+                    file["judgment_uids"] if file is not None else [] if recorded else [uid],
+                    config_dir,
+                ),
             ),
             "collect_grade": {
                 **sheet["collect"],

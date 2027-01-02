@@ -174,7 +174,7 @@ CANONICAL = (
     "deed_number", "deed_date", "deed_type", "situs_line1", "situs_full", "situs_city",
     "situs_state", "situs_zip", "owner_type", "homestead", "land_use_code", "land_use_desc",
     "zoning", "lat", "lon", "point", "year_built", "effective_year_built", "living_sqft",
-    "building_count", "residential_units", "land_sqft", "census_block",
+    "building_count", "residential_units", "land_sqft", "census_block", "legal_desc",
 )  # fmt: skip
 VALUE_FIELDS = ("land_value", "bldg_value", "total_value", "assessed_value")
 # Situs addresses are often the owner's home: pseudonymized in fixtures like mailing addresses.
@@ -1380,6 +1380,7 @@ class StateParcelAdapter(ArcGISCountyAdapter):
                            land_use_code=_text(self._get(a, "land_use_code")),
                            land_use_desc=_text(self._get(a, "land_use_desc")),
                            zoning=_text(self._get(a, "zoning")),
+                           legal_desc_raw=_text(self._get(a, "legal_desc")),
                            **self._building(a, observed))  # fmt: skip
             loc = self._location(a, shape, [s for _, s in groups[local_id]])
             if loc is not None:

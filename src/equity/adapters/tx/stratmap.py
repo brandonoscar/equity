@@ -2,8 +2,8 @@
 
 The county zips sit in TxGIO's public S3 bucket (access decision in config/bulk/tx.stratmap.yaml).
 Each partition is a slice of one county's .dbf, so the largest counties (Harris: about 1.6M
-parcels) never have to be held in memory at once. A county's zip is downloaded once into a
-local cache, read slice by slice, and deleted after its last slice.
+parcels) never have to be held in memory at once. Only the table of a county's zip is downloaded
+(Range requests), once, into a local cache; it is read slice by slice and deleted after the last.
 
 Normalization is the shared statewide-parcel code: the .dbf attributes are handed over in the
 same shape an ArcGIS layer would return.
@@ -11,20 +11,24 @@ same shape an ArcGIS layer would return.
 
 from __future__ import annotations
 
-import io
+import contextlib
 import json
 import math
+import os
 import re
+import tempfile
 import urllib.parse
 import zipfile
 from collections.abc import Iterator, Mapping
 from pathlib import Path
-from typing import Any, ClassVar
+from typing import IO, Any, ClassVar
 
 from equity.adapters.base import Fetched, FetchRequest, HealthReport
 from equity.adapters.dbf import read_records, record_count
+from equity.adapters.http import RangeClient
 from equity.adapters.rows import canonical_json
 from equity.adapters.state_parcels import adapter_for, load_config
+from equity.adapters.tx.cad_rolls import RemoteZip
 from equity.config import CONFIG_DIR
 
 CONFIG = load_config(CONFIG_DIR / "bulk" / "tx.stratmap.yaml")
@@ -47,6 +51,9 @@ def list_bucket(xml: str) -> list[tuple[str, int]]:
 class TexasStratMapParcels(_Base):  # type: ignore[valid-type,misc]
     access_method: ClassVar[str] = "bulk"
     cache_dir: ClassVar[Path] = Path("data") / "work" / "tx_stratmap"
+
+    def __init__(self, client: RangeClient | None = None) -> None:
+        super().__init__(client or RangeClient(min_interval_s=self.config.min_interval_s))
 
     def source_row(self) -> Mapping[str, Any]:
         return {**super().source_row(), "access_method": "bulk"}
@@ -84,28 +91,52 @@ class TexasStratMapParcels(_Base):  # type: ignore[valid-type,misc]
                        "slice": str(i), "slices": str(slices)}  # fmt: skip
 
     # -- fetching -----------------------------------------------------------------------
-    def _zip_bytes(self, key: str, size: int) -> tuple[bytes, Any]:
-        """The county zip, from the local cache when a complete copy is there."""
+    def _table_zip(self, key: str, size: int) -> tuple[IO[bytes], Any]:
+        """A local zip with the county's table (.dbf) and its encoding (.cpg), from the cache
+        when it is there, opened: another run may delete the copy. The map shapes, most of the
+        county's zip, are not read."""
         base, _ = self._bucket_and_prefix()
         cached = self.cache_dir / Path(key).name
-        if cached.exists() and cached.stat().st_size == size:
-            return cached.read_bytes(), self.client.now()
-        resp = self.client.get(base + key)
-        if resp.status != 200 or len(resp.content) != size:
-            raise ValueError(f"{key}: status {resp.status}, {len(resp.content)} of {size} bytes")
+        listed = str(size).encode()
+        with contextlib.suppress(FileNotFoundError, zipfile.BadZipFile):
+            kept = cached.open("rb")
+            try:
+                if zipfile.ZipFile(kept).comment == listed:
+                    return kept, self.client.now()
+            except zipfile.BadZipFile:
+                kept.close()
+                raise
+            kept.close()
+        retrieved_at = self.client.now()
+        remote = RemoteZip(self.client, base + key, size=size)
+        wanted = [n for n in remote.members() if n.endswith((".dbf", ".cpg"))]
+        if twice := remote.repeated.intersection(wanted):
+            raise ValueError(f"{key}: several files named {sorted(twice)}")
         self.cache_dir.mkdir(parents=True, exist_ok=True)
-        tmp = cached.with_suffix(".part")
-        tmp.write_bytes(resp.content)
-        tmp.replace(cached)
-        return resp.content, resp.retrieved_at
+        # A name of its own: two runs that share the folder never write to one file.
+        fd, name = tempfile.mkstemp(suffix=".part", prefix=cached.stem, dir=self.cache_dir)
+        out = os.fdopen(fd, "w+b")
+        try:
+            with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zf:
+                zf.comment = listed
+                for member in wanted:
+                    with zf.open(remote.member(member).name, "w", force_zip64=True) as copy:
+                        for piece in remote.chunks(member):
+                            copy.write(piece)
+            Path(name).replace(cached)
+        except BaseException:
+            out.close()
+            Path(name).unlink(missing_ok=True)
+            raise
+        return out, retrieved_at
 
     def fetch(self, request: FetchRequest) -> Fetched:
         """params: key, size, slice, slices (from partitions); optional limit (fixtures)."""
         p = request.params
         key, size = p["key"], int(p["size"])
         index, slices = int(p.get("slice", "0")), int(p.get("slices", "1"))
-        content, retrieved_at = self._zip_bytes(key, size)
-        with zipfile.ZipFile(io.BytesIO(content)) as zf:
+        table, retrieved_at = self._table_zip(key, size)
+        with table, zipfile.ZipFile(table) as zf:
             # Large counties ship split files (Harris: -east and -west): read them in name
             # order as one table, so record numbers are stable across slices.
             dbfs = sorted(n for n in zf.namelist() if n.lower().endswith(".dbf"))

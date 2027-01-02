@@ -33,6 +33,10 @@ class FactTable:
     # Columns excluded from change detection: the first loaded value is kept (e.g. the date a
     # snapshot value was first observed).
     unhashed: tuple[str, ...] = ()
+    # Columns added after rows were stored: part of change detection only where they are filled.
+    # Hashed when empty too, they would give every stored row another fact_hash, and the next
+    # poll of each source would store all its rows a second time.
+    hashed_if_filled: tuple[str, ...] = ()
 
 
 FACT_TABLES: dict[str, FactTable] = {
@@ -43,7 +47,7 @@ FACT_TABLES: dict[str, FactTable] = {
         FactTable("data_issue", ("record_key", "issue_code")),
         FactTable("business", ("sos_id", "valid_from"), interval=True),
         FactTable("business_role", ("sos_id", "party_id", "role", "valid_from"), interval=True),
-        FactTable("parcel", ("parcel_uid",)),
+        FactTable("parcel", ("parcel_uid",), hashed_if_filled=("legal_desc_raw",)),  # V0067
         # One current location per (source, parcel); valid_from = first observed (V0037).
         FactTable("parcel_geometry", ("parcel_uid",), interval=True, unhashed=("valid_from",)),
         FactTable("zoning_district", ("zone_uid",)),

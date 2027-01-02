@@ -27,6 +27,7 @@ make fixtures   # regenerate the synthetic test county
 | `src/equity/adapters/` | adapter contract and registry; nightly health check |
 | `src/equity/rules/`, `matching/` | Phases 4 and 3 (deterministic, config-driven) |
 | `src/equity/search_index.py`, `search.py` | search index over the lake, name and address search, MCP SQL access (`docs/search.md`) |
+| `src/equity/search_page.py`, `search_page_web.py` | the private search page, on this machine only (`docs/search_page.md`) |
 | `config/` | doc-type classes, rule thresholds, statute-of-limitations table (Brandon fills) |
 | `config/private/` | git-ignored business settings |
 | `tests/golden/` | hand-verified cases written by Brandon (CODEOWNERS) |
