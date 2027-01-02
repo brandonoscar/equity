@@ -17,7 +17,7 @@ cannot read it through the browser. What was asked is not logged, and pages are 
 ## The search file
 
 It reads any search file. One file holds one state, or several (`--states AR LA AL`), made on this
-machine from the stored source files, so no one needs the 34 GB index. Forty-two places are
+machine from the stored source files, so no one needs the 34 GB index. Forty-three places are
 built and checked; see below:
 
 ```bash
@@ -312,6 +312,22 @@ or housing decisions (FCRA).
 - The state's 203,188 business-loan filings (UCC) print no county, so a county filter leaves them out.
 - No court judgments are held as court cases.
 
+**South Carolina** (2.5 GB, 2 January 2027)
+
+- 2,652,215 properties in 32 of the 46 counties. No roll is held for Abbeville, Aiken, Allendale,
+  Bamberg, Cherokee, Chester, Chesterfield, Clarendon, Fairfield, Lee, Marion, Marlboro, Newberry and
+  Union.
+- 1,217,249 have their street address. Eleven rolls hold none: Anderson, Charleston, Darlington,
+  Dillon, Greenville, Horry, McCormick, Oconee, Orangeburg, Richland and Williamsburg.
+- Nine rolls print a value: Anderson, Calhoun, Greenville, Hampton, Kershaw, Lexington, Saluda,
+  Williamsburg and York. The other 23 show none.
+- 5,437,912 recorded papers in three counties: Horry 5,134,251, from 1971 (few before 1980) to
+  December 2026, and Pickens 200,014 and Greenwood 103,647, from December 2016. 340,946 of them, in
+  Horry and Pickens, are tied to their property. The rest are found by name only.
+- 15,059 of Horry's papers are ones the county blanked. They are marked "expunged" and print almost no
+  names.
+- No court judgments are held as court cases.
+
 ## Addresses the stored rolls lack
 
 Some rolls were stored before their configs named the address field, as West Virginia's was. On
@@ -351,14 +367,14 @@ which is the owner's decision. Until then those properties are found by owner or
 | Property page | 0.2 s, 0.8 s | 0.3 s, 0.7 s | 1.1 s, 2.3 s | 0.4 s, 0.6 s | 0.5 s, 1.0 s | 0.5 s, 1.2 s | 0.3 s, 0.5 s | 0.2 s, 0.6 s | 0.2 s, 0.3 s |
 | Name page | 0.5 s, 1.3 s | 0.6 s, 1.4 s | 0.5 s, 1.5 s | 0.5 s, 1.0 s | 0.6 s, 1.3 s | 0.7 s, 1.7 s | 0.3 s, 0.4 s | 0.2 s, 0.7 s | 0.2 s, 0.3 s |
 
-| Question | AZ CT | Minnesota | MD MA | Illinois | TN GA | NV UT | N. Carolina | Nebraska | Oregon |
-|---|---|---|---|---|---|---|---|---|---|
-| Properties | 4,768,276 | 3,036,501 | 6,294,383 | 4,953,772 | 6,216,183 | 2,338,279 | 5,948,958 | 1,169,930 | 1,647,466 |
-| Name | 1.8 s, 3.0 s | 0.9 s, 1.6 s | 1.2 s, 2.5 s | 1.8 s, 3.1 s | 1.6 s, 2.6 s | 1.4 s, 2.1 s | 1.4 s, 2.5 s | 0.8 s, 1.3 s | 1.0 s, 1.9 s |
-| Address | 1.5 s, 2.5 s | 0.6 s, 0.9 s | 1.1 s, 1.6 s | 0.9 s, 2.7 s | 2.0 s, 3.3 s | 0.9 s, 1.5 s | 1.1 s, 1.8 s | 0.3 s, 0.5 s | 0.4 s, 0.6 s |
-| Parcel number | 1.1 s, 1.4 s | 0.7 s, 0.7 s | 1.4 s, 1.6 s | 1.3 s, 1.9 s | 1.3 s, 1.8 s | 0.6 s, 0.8 s | 1.3 s, 1.5 s | 0.3 s, 0.3 s | 0.3 s, 0.3 s |
-| Property page | 0.7 s, 1.2 s | 0.3 s, 0.6 s | 0.7 s, 0.7 s | 0.7 s, 1.8 s | 0.5 s, 1.1 s | 0.2 s, 1.0 s | 0.7 s, 1.0 s | 0.2 s, 0.3 s | 0.3 s, 0.4 s |
-| Name page | 0.4 s, 0.9 s | 0.3 s, 0.6 s | 0.4 s, 1.0 s | 0.1 s, 0.6 s | 0.5 s, 1.1 s | 0.4 s, 0.7 s | 0.5 s, 0.7 s | 0.1 s, 0.4 s | 0.1 s, 0.4 s |
+| Question | AZ CT | Minnesota | MD MA | Illinois | TN GA | NV UT | N. Carolina | Nebraska | Oregon | S. Carolina |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Properties | 4,768,276 | 3,036,501 | 6,294,383 | 4,953,772 | 6,216,183 | 2,338,279 | 5,948,958 | 1,169,930 | 1,647,466 | 2,652,215 |
+| Name | 1.8 s, 3.0 s | 0.9 s, 1.6 s | 1.2 s, 2.5 s | 1.8 s, 3.1 s | 1.6 s, 2.6 s | 1.4 s, 2.1 s | 1.4 s, 2.5 s | 0.8 s, 1.3 s | 1.0 s, 1.9 s | 1.4 s, 2.1 s |
+| Address | 1.5 s, 2.5 s | 0.6 s, 0.9 s | 1.1 s, 1.6 s | 0.9 s, 2.7 s | 2.0 s, 3.3 s | 0.9 s, 1.5 s | 1.1 s, 1.8 s | 0.3 s, 0.5 s | 0.4 s, 0.6 s | 0.6 s, 0.9 s |
+| Parcel number | 1.1 s, 1.4 s | 0.7 s, 0.7 s | 1.4 s, 1.6 s | 1.3 s, 1.9 s | 1.3 s, 1.8 s | 0.6 s, 0.8 s | 1.3 s, 1.5 s | 0.3 s, 0.3 s | 0.3 s, 0.3 s | 0.6 s, 0.6 s |
+| Property page | 0.7 s, 1.2 s | 0.3 s, 0.6 s | 0.7 s, 0.7 s | 0.7 s, 1.8 s | 0.5 s, 1.1 s | 0.2 s, 1.0 s | 0.7 s, 1.0 s | 0.2 s, 0.3 s | 0.3 s, 0.4 s | 0.4 s, 0.9 s |
+| Name page | 0.4 s, 0.9 s | 0.3 s, 0.6 s | 0.4 s, 1.0 s | 0.1 s, 0.6 s | 0.5 s, 1.1 s | 0.4 s, 0.7 s | 0.5 s, 0.7 s | 0.1 s, 0.4 s | 0.1 s, 0.4 s | 0.3 s, 0.9 s |
 
 MD MA, Illinois and the states from North Carolina on were timed after short lists of papers were looked up by position
 (2 January): property pages took 1.1 s and 1.5 s in the first two before it. The other files were
@@ -393,12 +409,13 @@ minute.
 | North Carolina | 200 | 200 | none held |
 | Nebraska | 200 | 200 | none held |
 | Oregon | 200 | 200 | none held |
+| South Carolina | 200 | 200 | none held |
 
 - **Printed with an address only**: 71 such records in Minnesota, North Carolina, Illinois and
   Maryland, each matched to a property by street, county and ZIP or town. All 71 were found by
   address, 66 on the property's page; the other five are past the newest 60 a page lists.
-- **Values alone**: 3,000 more properties in each of the last sixteen files, all the source's own.
-- **Nothing left out**: in the last thirteen files the page's own totals are every property, paper, sale
+- **Values alone**: 3,000 more properties in each of the last seventeen files, all the source's own.
+- **Nothing left out**: in the last fourteen files the page's own totals are every property, paper, sale
   and judgment in storage, but for 10,536 redemptions on Linn County, Iowa's tax-sale list, which
   are on their property's page and not in the totals, and 5,376 notices that a Utah tax warrant
   was paid, which print no name: each marks its warrant "paid off" on the debtor's page.
